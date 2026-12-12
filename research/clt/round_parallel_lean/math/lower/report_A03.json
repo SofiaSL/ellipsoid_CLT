@@ -1,0 +1,172 @@
+{
+ "worker_id": "A03",
+ "summary": "Lower (SAT) side audited and proved in prose at f_K=K d^(-1/14) L^(5/14) with beta^7 d=L, gamma=beta/(dL), h=beta, for all K>=K_* absolute; total SAT failure O(d^(-10/7)L^(-4/7)) explicit. p_T quantified by re-tracing KS Sec. 3: p_T<=4d^2 exp(-(log d-1)^2/2)+C exp(-c sqrt d), uniform in n<=0.3d^2, inheriting ALPTJ11 (46) as transcribed and standard anti-concentration tools. No Lean code. Round 2: Lean conditional assembly tighter/lower_conditional.lean compiled; lower_tendsto_one_conditional proved for every K>0 from four named Prop hypotheses (no sorry, axioms propext/Classical.choice/Quot.sound). Round 3: LOOHansonWrightHyp discharged in Lean (looHansonWrightHyp_lowerK); KSExactifierHyp reduced to KS Lemma 2.2, Prop 3.1(45), Prop 3.3, Prop 3.4 (ksExactifierHyp_of_subLemmas); canonical reference law = A04 designMeasure pushed by featG (refFeatureSample); final assembly lower_tendsto_one_final compiled (lake build tighter.lower_final, exit 0) after A05's rename. Round 4: KSDualityLemma proved; coupled KSBoxComparisonHyp+GaussianWitnessHyp replaced by decoupled KS mean/variance inputs on the box + integrability + Gordon min-max (FIT_G via fit_final_gordon_only); successor theorem lower_tendsto_one_final2 compiled. Round 5: LowerKSVarianceInput and LowerBoxIntegrability discharged (domain-generic A06/A02 argument); KSSparseHyp via A06's KS44Hyp; lower_tendsto_one_final3 compiled; final4 (Gordon discharged) pending A04 rebuild. Round 7 (light tail split with A11): Gaussian small ball lt_smallBall proved (no Brascamp\u2013Lieb), per-block bound lt_block_bound proved modulo LtNuclearCovering (KS Lemma 3.10).",
+ "proved": [
+  "FIT_G with corrected width (1/2-s)d-4s sqrt d-2 (explicit thresholds d>=360000, sqrt d>=8, fd>=72)",
+  "SAT_BOX uniformity of KS Thm 2.9/Lemma 2.11 on the moving box",
+  "Phi_W(box;beta)<=C1 beta with failure 128C_KS d^(-10/7)L^(-4/7)+24 d^(-13/7)L^(-1/7)+FIT_G failure",
+  "LOO residual bounds with correct conditioning; HW union 4d^(-10); E_obj failure added once",
+  "Exactification + rescaling without traceless assumption; optional normalized spectrum [f/197,2463/f]",
+  "p_T rate (prose, with inherited-tool caveat)",
+  "Theorem LOWER"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_conditional",
+   "type": "theorem lower_tendsto_one_conditional {K : \u211d} (hK : 0 < K) (\u03bd : (d : \u2115) \u2192 Measure (Fin (mMinus (fK K) d) \u2192 Mat d)) (h\u03bd : \u2200 d, IsProbabilityMeasure (\u03bd d)) (hcmp : KSBoxComparisonHyp (mMinus (fK K)) betaL (lowerBoxK K) \u03bd) (hwit : GaussianWitnessHyp (mMinus (fK K)) (lowerBoxK K) \u03bd) (hHW : LOOHansonWrightHyp (mMinus (fK K)) betaL (lowerEpsK K) (lowerBoxK K)) (hKS : KSExactifierHyp (mMinus (fK K))) (n : \u2115 \u2192 \u2115) (hn : \u2200\u1da0 d in atTop, (n d : \u211d) \u2264 (1 - fK K d) * center d) : Tendsto (fun d => fitProb d (n d)) atTop (\ud835\udcdd 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "python3 scripts/check_file.py tighter/lower_conditional.lean; flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.lower_conditional",
+   "exit_code": 0,
+   "status": "conditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_endpoint_tendsto_one_conditional",
+   "type": "same hypotheses (no n) : Tendsto (fun d => fitProb d (mMinus (fK K) d)) atTop (\ud835\udcdd 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exit_code": 0,
+   "status": "conditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_witness / loo_sq_le / value_failure_le / lower_rate / phiVal_le_of_witness",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exit_code": 0,
+   "status": "unconditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.looHansonWrightHyp_lowerK",
+   "type": "theorem looHansonWrightHyp_lowerK {K : \u211d} (hK : 0 < K) : LOOHansonWrightHyp (mMinus (fK K)) betaL (lowerEpsK K) (lowerBoxK K)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.lower_hw",
+   "exit_code": 0,
+   "status": "unconditional (uses A05 stdGaussianPoint_quadForm_two_sided, proved)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksExactifierHyp_of_subLemmas",
+   "type": "theorem ksExactifierHyp_of_subLemmas {m : \u2115 \u2192 \u2115} (hm : \u2200\u1da0 d in atTop, 0 < m d) (hdual : KSDualityLemma) (hup : KSUpperHyp m) (hsp : KSSparseHyp m) (hlt : KSLightTailHyp m) : KSExactifierHyp m",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "lake build tighter.lower_exactifier",
+   "exit_code": 0,
+   "status": "conditional on four named sub-lemma hypotheses"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.gaussFeatureSample / refFeatureSample",
+   "type": "noncomputable def refFeatureSample (d n : \u2115) : Measure (Fin n \u2192 Mat d) := (designMeasure (MatE d) n).map fun X => featG X  (+ IsProbabilityMeasure instance)",
+   "status": "refFeatureSample in tighter/lower_final.lean (not yet compiled, import clash); gaussFeatureSample compiled in tighter/lower_features.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final",
+   "type": "theorem lower_tendsto_one_final {K : \u211d} (hK : 0 < K) (hcmp : KSBoxComparisonHyp (mMinus (fK K)) betaL (lowerBoxK K) (fun d => refFeatureSample d (mMinus (fK K) d))) (hwit : GaussianWitnessHyp (mMinus (fK K)) (lowerBoxK K) (fun d => refFeatureSample d (mMinus (fK K) d))) (hdual : KSDualityLemma) (hup : KSUpperHyp (mMinus (fK K))) (hsp : KSSparseHyp (mMinus (fK K))) (hlt : KSLightTailHyp (mMinus (fK K))) (n : \u2115 \u2192 \u2115) (hn : \u2200\u1da0 d in atTop, (n d : \u211d) \u2264 (1 - fK K d) * center d) : Tendsto (fun d => fitProb d (n d)) atTop (\ud835\udcdd 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.lower_final",
+   "exit_code": 0,
+   "status": "conditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final2",
+   "type": "theorem lower_tendsto_one_final2 {K Cm Cv n0 : \u211d} (hK : 0 < K) (hCm : 0 \u2264 Cm) (hG : \u2200 d : \u2115, GordonMinMaxStatement (MatE d)) (hmean : LowerKSMeanInput Cm n0) (hvar : LowerKSVarianceInput Cv n0) (hint : LowerBoxIntegrability) (hup : KSUpperHyp (mMinus (fK K))) (hsp : KSSparseHyp (mMinus (fK K))) (hlt : KSLightTailHyp (mMinus (fK K))) (n : \u2115 \u2192 \u2115) (hn : \u2200\u1da0 d in atTop, (n d : \u211d) \u2264 (1 - fK K d) * center d) : Tendsto (fun d => fitProb d (n d)) atTop (\ud835\udcdd 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.lower_final2",
+   "exit_code": 0,
+   "status": "conditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksDualityLemma",
+   "type": "theorem ksDualityLemma : KSDualityLemma",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exit_code": 0,
+   "status": "unconditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4",
+   "type": "theorem lower_tendsto_one_final4 {K Cm n0 : \u211d} (hK : 0 < K) (hCm : 0 \u2264 Cm) (hmean : LowerKSMeanInput Cm n0) (hup : KSUpperHyp (mMinus (fK K))) (h44 : KS44Hyp (mMinus (fK K))) (hlt : KSLightTailHyp (mMinus (fK K))) (n : \u2115 \u2192 \u2115) (hn : \u2200\u1da0 d in atTop, (n d : \u211d) \u2264 (1 - fK K d) * center d) : Tendsto (fun d => fitProb d (n d)) atTop (\ud835\udcdd 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.lower_final4",
+   "exit_code": 0,
+   "status": "conditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_conditional",
+   "type": "theorem two_sided_window_conditional {CmU n0U CmL n0L : \u211d} (hCmU : 0 \u2264 CmU) (hCmL : 0 \u2264 CmL) (hmeanU : UpperKSMeanInput CmU n0U) (hmeanL : LowerKSMeanInput CmL n0L) (hup : \u2200 K : \u211d, 0 < K \u2192 KSUpperHyp (mMinus (fK K))) (h44 : \u2200 K : \u211d, 0 < K \u2192 KS44Hyp (mMinus (fK K))) (hlt : \u2200 K : \u211d, 0 < K \u2192 KSLightTailHyp (mMinus (fK K))) : \u2203 K : \u211d, 0 < K \u2227 RelativeWindow (fK K)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.two_sided_conditional",
+   "exit_code": 0,
+   "status": "conditional"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_rowInput",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "build_command": "lake build tighter.two_sided_rowinput",
+   "exit_code": 0,
+   "status": "conditional"
+  }
+ ],
+ "conditional": [
+  "All prose results are conditional on KS Theorem 2.9 (proof not re-read), ALPTJ11 Thm 3.2 as transcribed in KS eq. (46), MW Lemma 2.3, and standard tools listed in lower_proof.md Section 0/6. KS is an unrefereed preprint.",
+  "Lean: lower_tendsto_one_conditional depends on hypotheses KSBoxComparisonHyp, GaussianWitnessHyp, LOOHansonWrightHyp, KSExactifierHyp (definitions in tighter/lower_conditional.lean and tighter/exactification_conditional.lean). KSExactifierHyp matches prose ExactifierBound (sup norm via upper bound B, L=log(e d) >= log d)."
+ ],
+ "open_gaps": [
+  "LowerKSMeanInput (A02)",
+  "KSUpperHyp, KS44Hyp (A04)",
+  "KSLightTailHyp (A11)",
+  "LtNuclearCovering (KS Lemma 3.10): needs Urysohn's inequality / nuclear-ball volume; not in Mathlib. A cheaper route via \u03c7\u00b2+op-norm halves the exponent and fails the union bound at \u03b1=1/4.",
+  "Lemma 3.10 Lean route: Sudakov minoration + rectangular op-norm expectation + column-profile covering (see lower_proof.md \u00a712)."
+ ],
+ "corrections": [
+  "Width bound must be (1/2-s)d-4s sqrt d-2 (confirmed).",
+  "Trace floor Tr P_s>=sqrt(d)/25 needs d>=360000.",
+  "Lower anchor Markov term only needs F_G: 3/(n beta).",
+  "p_T is quantified (Section 6), superseding 'unquantified o(1)' subject to the cited-tool caveat.",
+  "Lean assembly shows the lower side holds for every K>0 (not only K>=K_*): f_K/sqrt(beta)=K L^(2/7) -> infinity absorbs the exactifier constant."
+ ],
+ "interface_offers": [
+  "lower_tendsto_one_conditional, lower_endpoint_tendsto_one_conditional, lower_tendsto_one_generic (signatures in tighter/lower_conditional.lean)",
+  "Hypothesis defs: KSBoxComparisonHyp, GaussianWitnessHyp, LOOHansonWrightHyp, LOOChaosGood, lowerBox, lowerBoxK, lowerEpsK"
+ ],
+ "interface_requests": [
+  "A06: canonical law is refFeatureSample (A04 designMeasure+featG), not gaussFeatureSample."
+ ]
+}

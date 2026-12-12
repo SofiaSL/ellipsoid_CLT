@@ -1,0 +1,1125 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,graphicx,xcolor,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The critical center in ellipsoid fitting}
+\fancyhead[R]{\small Research audit}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\PSD}{\mathbb S_+^d}\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\Normal}{\mathcal N}
+\newcommand{\kap}{\kappa_*}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\symtr}{\operatorname{SymTr}}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\xto}{\xrightarrow{\mathrm{law}}}
+\newcommand{\reviewstatus}[1]{\begin{center}\fcolorbox{blue!25!black}{blue!3}{\parbox{0.92\linewidth}{#1}}\end{center}}
+\title{\textbf{The critical center in Gaussian ellipsoid fitting}\\[8pt]
+\large An audit of the Haar heuristic, computable comparison models,\\and a revised research program}
+\author{Research memorandum}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\reviewstatus{\textbf{Status.} The critical-window CLT for the original Gaussian rank-one model remains unproved. This report separates established reference theorems, analytic deductions proved here for comparison models, finite-dimensional numerical evidence, and the remaining response estimates. No numerical extrapolation is labeled a proof of the limiting center.}
+\begin{abstract}
+The Gaussian surrogate in the blog post gives a correct Haar-cone prediction. The unsupported step is transferring that prediction, including its order-$d$ center, to quadratic rank-one measurements. We make this distinction quantitative. A trace-axis deformation of the PSD cone by $c/d$ changes its critical center by $-16c\,d/(9\pi^2)$ while preserving the leading threshold and Gaussian width. This yields smooth independent feature distributions with exactly the Gaussian first three moments and arbitrarily prescribed critical centers. A second, more closely related proxy retains the true Gaussian radii and replaces only the angular quadratic features; its center is shifted by $-32d/(9\pi^2)$. The latter provides a solved baseline for the remaining angular comparison. An exact spherical Stein identity reduces that comparison to signed curvature contractions of a regularized SDP. Independent computations examine the actual model, including the candidate center $d^2/4$. They provide evidence about finite-dimensional displacement, not a determination of its limiting coefficient.
+\end{abstract}
+\vfill
+\textbf{Reading guide.} Sections 1--3 explain the issue and the numerical evidence. Sections 4--7 give the main analytic results. Sections 8--11 develop the angular comparison, an alternative using only the actual endpoint, and questions for the next agents. The accompanying JSON contains the complete handoff, source notes, executable numerical code, and an evidence bundle.
+\newpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+
+\section{What should change in the conjecture?}
+
+Let $g_1,\ldots,g_m$ be independent $\Normal(0,I_d)$ vectors. The original event is
+\begin{equation}\label{eq:original}
+\exists X\succeq0:\qquad g_i^\top Xg_i=1\quad(1\le i\le m).
+\end{equation}
+Write
+\[
+p=\frac{d(d+1)}2,\qquad \mu_d=\frac p2,\qquad
+\sigma^2=\frac4{\pi^2}-\frac14,\qquad
+\kap=\frac{16}{9\pi^2}.
+\]
+Numerically, $\sigma=0.3940618410\ldots$ and $\kap=0.1801265487\ldots$.
+Throughout, $\Phi$ is the \emph{standard} normal CDF. The blog uses a CDF already scaled to variance $\sigma^2$; these conventions are equivalent.
+For an arbitrary feature-row law, $q_B(d,m)$ denotes the probability that a nonzero PSD matrix has a common measurement $\langle B_i,X\rangle$ for all $i$. An affine level-one interpretation additionally requires positivity of the average affine measurement matrix.
+
+The blog conjectures that, for every fixed $\alpha$,
+\begin{equation}\label{eq:old-target}
+m=\mu_d-\alpha d+o(d)
+\quad\Longrightarrow\quad
+\Pp(\text{fit})\longrightarrow\Phi(\alpha/\sigma).
+\end{equation}
+The appropriate current research target allows
+\begin{equation}\label{eq:new-target}
+\Pp(\text{fit})\longrightarrow
+\Phi\!\left(\frac{\alpha+b}{s}\right),
+\end{equation}
+with the existence of a Gaussian limit, the center $b$, and the width $s$ all to be established. In this convention $b>0$ means greater feasibility, and the transition location is $\mu_d+bd+o(d)$.
+
+\textbf{Assessment.} The supplied WP01 report and the independent computations in this audit support a negative finite-dimensional rank-one/Haar discrepancy. They do not prove $b\ne0$, do not identify $b=-1/4$, and do not establish that the profile changes only by translation. The zero-shift claim should be treated as an open hypothesis rather than a required cancellation in every work package.
+
+The value $b=-1/4$ is a natural candidate to test because
+\[
+\mu_d-\frac d4=\frac{d^2}4.
+\]
+It is not justified merely by the familiarity of the leading threshold $d^2/4$. At a window of width $d$, the difference $\mu_d-d^2/4=d/4$ is substantive.
+
+\subsection{A shifted center would leave the proposed slack order intact}
+
+Even if \eqref{eq:new-target} holds with a nonzero finite $b$, the zero-one conclusion outside a window $d\,g(d)$, with $g(d)\to\infty$, still follows. For any fixed $A$, monotonicity in $m$ compares $\mu_d-dg(d)$ to $\mu_d-Ad$ eventually. First take $d\to\infty$, then $A\to\infty$. The upper side is analogous. Thus a finite $b$ would refute the blog's exact centering and displayed profile, while remaining compatible with its proposed slack \emph{order} $g(d)/d$. Tightness of a sequential threshold gives the same conclusion without assuming a Gaussian shape.
+
+\section{Audit of the blog's heuristic}
+
+The blog \cite{blog} replaces $W_i=g_ig_i^\top-I$ by independent GOE matrices with matching first two moments. The calculation has the following logical structure.
+
+\begin{center}\small
+\begin{tabular}{p{0.44\linewidth}p{0.47\linewidth}}
+\toprule
+Step & Audit result\\\midrule
+Center the quadratic features; match mean and covariance. & Exact algebra.\\
+Reduce the affine Gaussian surrogate to a nonzero PSD matrix in a contrast kernel. & Valid with exponentially small error at $m\asymp d^2$.\\
+Identify the Gaussian contrast kernel as Haar. & Exact Gaussian invariance.\\
+Use PSD self-duality to locate its statistical dimension at $p/2$. & Exact for the Haar reference.\\
+Apply the intrinsic-volume CLT with variance $\sigma^2d^2$. & Established reference theorem.\\
+Transfer this center and profile to the actual rank-one model. & Additional critical-window universality assertion; presently open.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The problem is therefore not an arithmetic error in $p$, a missing Gaussian factor, or the order-one difference between $m$ and $m-1$. It is the precision of the last replacement.
+
+\subsection{The affine Gaussian reduction loses no order-$d$ term}
+
+Let $H_i$ be canonical Frobenius Gaussians on $\Sym(d)$: their diagonal entries have variance one and off-diagonal entries variance $1/2$. Put $G_i=\sqrt2 H_i$. The affine surrogate asks for $X\succeq0$ with
+\[
+\ip{I+G_i}{X}=1\quad\text{for all }i.
+\]
+Let $\overline G=m^{-1}\sum_iG_i$. On $I+\overline G\succ0$, any nonzero PSD matrix annihilating all contrasts $G_i-G_1$ has a common \emph{positive} affine measurement. Dividing by this measurement produces a fit. The converse is immediate.
+
+A $1/4$-net of the unit sphere with at most $9^d$ points and $u^\top\overline Gu\sim\Normal(0,2/m)$ give
+\begin{equation}\label{eq:affine-error}
+\Pp(\norm{\overline G}_{\op}\ge1)
+\le2\exp(d\log9-m/16).
+\end{equation}
+Thus the discrepancy between the affine surrogate and the Haar-cone event is at most $\exp(-c d^2)$ for some $c>0$ in the critical regime. For actual Gaussian points, the sample covariance is positive definite almost surely once $m\ge d$, so the corresponding affine/common-level equivalence is exact almost surely.
+
+An orthogonal transformation in the sample-index space separates the Gaussian mean from $m-1$ independent Gaussian contrasts. This proves both Haar orientation and independence of the mean. Covariance isotropy alone does not supply either statement.
+
+\subsection{Self-duality protects the Gaussian center, not every measurement law}
+
+Put $Q_i=(g_ig_i^\top-I)/\sqrt2$. Then
+\[
+\E Q_i=0,\qquad
+\E\ip{Q_i}{A}\ip{Q_i}{B}=\Tr(AB).
+\]
+Its law is invariant under $Q\mapsto OQO^\top$ for $O\in O(d)$. A canonical Gaussian on $\Sym(d)$ is invariant under the much larger group $O(p)$ acting on the whole Frobenius space. These are different symmetry statements.
+
+For example, the actual contrast span contains the nonzero rank-at-most-two matrix
+\[
+Q_i-Q_j=(g_ig_i^\top-g_jg_j^\top)/\sqrt2.
+\]
+A Haar $k$-plane in $\Sym(d)$ almost surely contains no such nonzero matrix when
+\begin{equation}\label{eq:rank-two-condition}
+k+(2d-1)\le p.
+\end{equation}
+To prove this, the rank-two symmetric variety has affine dimension $2d-1$ and projective dimension $2d-2$. The incidence set of its lines with $k$-planes has dimension at most $(2d-2)+(k-1)(p-k)$, strictly smaller than $k(p-k)$ under \eqref{eq:rank-two-condition}. Lower-dimensional smooth charts have zero Haar volume. Rank one has smaller dimension. The condition holds for $k=m-1$ throughout a fixed critical window when $d$ is large.
+
+Consequently, the two subspace laws are mutually singular. This does not rule out agreement of their PSD-intersection probabilities. It shows why that agreement must be proved for the particular event; approximation of the entire Grassmannian law in total variation is impossible.
+
+\subsection{Leading-order universality leaves room for a critical bias}
+
+The centers $\mu_d$ and $\mu_d+bd$ both satisfy $m/d^2\to1/4$. A theorem at fixed $m/d^2$ cannot distinguish them. Likewise, a small averaged fitting loss need not certify exact feasibility; the published comparison literature treats this distinction explicitly \cite{BM,KS,MW}. Its general limitations already have counterexamples \cite[Remark 1.8 and Appendix A.3]{KS}.
+
+A Gaussian limit for a fixed linear probe $\langle Q,A\rangle$ also does not control a matrix $A$ chosen adaptively by the feasibility problem. Here the number of constraints, the feature dimension, and the family of candidate PSD witnesses all grow. The comparison must control this joint optimization at its critical scale.
+
+Below we give a more targeted diagnostic: a regular family whose leading threshold and Gaussian width are the same as the reference, whose first \emph{three} feature moments agree exactly, and whose critical center is arbitrary. This isolates the precision issue without zero constraints or rare outliers.
+
+\section{What the numerical evidence establishes}
+\label{sec:numerics}
+
+\input{numerical_section.tex}
+\clearpage
+
+\section{Exact Haar calibration and a controlled cone deformation}
+\label{sec:deformation}
+
+Let $K_d=\PSD$ and let $V_d$ have its conic intrinsic-volume distribution. The conic Crofton and interlacing formulas \cite{ALMT} give, for a Haar subspace of codimension $m-1$,
+\[
+q_H(d,m)=2\sum_{j\ge m,\ j\equiv m\ (2)}\Pp(V_d=j),
+\qquad
+\Pp(V_d\ge m)\le q_H(d,m)\le\Pp(V_d\ge m-1).
+\]
+Self-duality gives $\E V_d=\mu_d$. The variance asymptotic and intrinsic-volume CLT are \cite{MT,GNP}
+\[
+\Var(V_d)=\sigma^2d^2+o(d^2),\qquad
+(V_d-\mu_d)/d\xto\Normal(0,\sigma^2).
+\]
+They prove the blog's surrogate profile.
+
+For the largest feasible prefix $N_H$, exact self-duality also gives
+\begin{equation}\label{eq:haar-exact}
+q_H(m)+q_H(p+2-m)=1,\qquad
+\E N_H=\mu_d+\tfrac12,\qquad
+\Var(N_H)=\Var(V_d)-\tfrac14.
+\end{equation}
+Indeed, if $r_j=\Pp(N_H=j)$ and $v_j=\Pp(V_d=j)$, Crofton implies $r_j+r_{j+1}=2v_j$. Hence $V_d$ has the law of $N_H-B$ on a constructed coupling with an independent $B\sim\mathrm{Bernoulli}(1/2)$. The probability-profile reflection midpoint is $\mu_d+1$, whereas the sequential mean is $\mu_d+1/2$. Both offsets are order one.
+
+\subsection{A deformation visible exactly at the critical scale}
+
+Define
+\[
+P_I X=\frac{\Tr X}{d}I,\qquad A_t=\Id+tP_I,\qquad C_{d,t}=A_tK_d\quad(t>-1).
+\]
+This stretches the trace direction while leaving traceless matrices fixed. It is not, in general, matrix congruence.
+
+\begin{theorem}[Critical profile of a trace deformation]\label{thm:trace}
+If $t_d=c/d+o(d^{-1})$ and $m=\mu_d-\alpha d+o(d)$, then a Haar subspace $L$ of codimension $m-1$ satisfies
+\[
+\Pp(L\cap C_{d,t_d}\ne\{0\})
+\longrightarrow\Phi\!\left(\frac{\alpha-\kap c}{\sigma}\right).
+\]
+Moreover, $\delta(C_{d,t_d})=\mu_d-\kap c d+o(d)$, and the intrinsic-volume variance divided by $d^2$ tends to $\sigma^2$.
+\end{theorem}
+
+\begin{proof}
+For canonical Gaussian $H\in\Sym(d)$, let
+\[
+F_t(H)=\norm{\Pi_{C_{d,t}}H}_F^2
+=\max_{X\succeq0}\{2\ip{H}{A_tX}-\norm{A_tX}_F^2\}.
+\]
+The optimizer is unique; at $t=0$ it is $X_0=H_+$. For $|t|\le1/2$, projection contraction gives $\norm{X_t}_F\le2\norm H_F$. Summing the variational inequalities at $X_t,X_0$ yields
+\[
+\norm{X_t-X_0}_F\le14|t|\norm H_F.
+\]
+Expand the objective at $t=0$. Its first variation at $X_0$ is
+\[
+D_d(H)=-\frac2d\Tr(H_+)\Tr(H_-),
+\]
+where $H_-$ is the PSD negative part. Using $X_0$ as a competitor gives the lower remainder bound; the preceding Lipschitz bound on $X_t$ gives the upper bound. Together,
+\begin{equation}\label{eq:projection-expansion}
+|F_t(H)-F_0(H)-tD_d(H)|\le112t^2\norm H_F^2.
+\end{equation}
+The constant is dimension independent and deliberately loose.
+
+The spectrum of $H/\sqrt d$ follows the semicircle law with density $\pi^{-1}\sqrt{2-x^2}$ on $[-\sqrt2,\sqrt2]$. Its positive first moment is $2\sqrt2/(3\pi)$. Consequently,
+\[
+D_d(H)/d^2\longrightarrow-16/(9\pi^2)=-\kap
+\quad\text{in }L^2.
+\]
+Uniform integrability follows from $\Tr H_\pm\le\sqrt d\norm H_F$ and Gaussian norm moments. Equation \eqref{eq:projection-expansion} now gives
+\[
+(F_{t_d}-F_0)/d\longrightarrow-\kap c\quad\text{in }L^2.
+\]
+In particular, the expectation shifts by $-\kap cd+o(d)$, while the centered difference is $o_{L^2}(d)$.
+
+The base projection-energy variance is $(4/\pi^2+1/4)d^2+o(d^2)$ \cite{MT}. The Master Steiner identity gives $\Var(V_C)=\Var(\norm{\Pi_C H}^2)-2\delta(C)$. Therefore $\Var(V_{d,t_d})/d^2\to\sigma^2$ and $\Var(V_{d,t_d})/\delta(C_{d,t_d})\to4\sigma^2>0$. The general cone CLT of Goldstein--Nourdin--Peccati \cite[Theorem 1.1]{GNP} applies to this sequence of deformed cones. Crofton and interlacing give the event limit.
+\end{proof}
+
+The projection-energy variance and the intrinsic-volume variance differ by $2\delta(C)$; they must not be interchanged. Read literally, the blog's phrase about the variance of the squared projection norm omits this Master Steiner conversion. Its displayed final constant is nevertheless the correct intrinsic-volume constant. This wording issue does not explain the possible rank-one centering error.
+
+\begin{corollary}[Gaussian trace-margin calibration]\label{cor:margin}
+For $\tau_L=\max\{\lambda_{\min}(X):X\in L,\ \Tr X=d\}$,
+\[
+\kap d\tau_L\xto\Normal(\alpha,\sigma^2).
+\]
+\end{corollary}
+\begin{proof}
+For $s<1$, $\{\tau_L\ge s\}$ is exactly $\{L\cap C_{d,s/(1-s)}\ne\{0\}\}$. Indeed, $X$ of trace $d$ with $X\succeq sI$ can be written $X=(1-s)Y+sI$ with $Y\succeq0$, $\Tr Y=d$. Apply Theorem \ref{thm:trace} with $s=z/(\kap d)$.
+\end{proof}
+
+The cones are nested: $C_{d,t_2}\subset C_{d,t_1}$ when $t_2\ge t_1>-1$. This follows because $A_{t_1}^{-1}A_{t_2}$ adds a nonnegative multiple of the trace to a PSD matrix. It allows a random $t_d=c/d+o_P(d^{-1})$ to be sandwiched between deterministic deformations, even if it is correlated with the reference subspace.
+
+\section{A moment-matched family with arbitrary critical center}
+\label{sec:symmetric-example}
+
+This construction addresses the logic of Gaussian replacement. It is not the actual rank-one distribution.
+The associated affine matrices $I+\sqrt2 B_i$ need not be PSD; the theorem concerns the common-level cone event. Their average is positive definite with probability tending to one, so the affine level-one event has the same limit as well.
+
+Let $e=I/\sqrt d$ and $\mathcal H_d^0=e^\perp$. Let $H^0$ be a canonical Gaussian on this traceless space, and let $T\sim\Normal(0,1)$ be independent. Define the smooth, bounded, even function
+\[
+f(t)=1-\sqrt{\mathrm e}\cos t.
+\]
+Gaussian characteristic-function differentiation gives $\E f(T)=0$ and $\E[T^2f(T)]=1$ exactly.
+
+Fix $\eta\in\R$ and define
+\begin{equation}\label{eq:symmetric-family}
+s_d(T)^2=1+\frac{2\eta}{d}f(T),\qquad
+B=T e+s_d(T)H^0,
+\end{equation}
+with $T,H^0$ independent. For every sufficiently large $d$, $s_d(T)^2>0$.
+
+\begin{theorem}[Arbitrary center despite matching first three moments]\label{thm:symmetric-family}
+Independent rows from \eqref{eq:symmetric-family} have mean zero and covariance identity on $\Sym(d)$, are centrally symmetric, and thus have exactly the same first three feature moments as GOE. Their trace coordinate is exactly Gaussian. Their law has a smooth strictly positive density, is invariant under matrix conjugation, has uniformly subgaussian deterministic unit-Frobenius linear probes, and every such probe approaches $\Normal(0,1)$ in $W_2$ at rate $O_\eta(d^{-1})$. They also satisfy a Gaussian-scale quadratic-form concentration bound stated below. Nevertheless,
+\[
+q_B(d,\mu_d-\alpha d+o(d))
+\longrightarrow\Phi\!\left(\frac{\alpha+\kap\eta}{\sigma}\right).
+\]
+The critical centering coefficient $b=\kap\eta$ can be any real number.
+\end{theorem}
+
+\begin{proof}
+Exact moment matching follows from $\E T=0$, $\E T^2=1$, $\E s^2=1$, and the independent centered traceless Gaussian. Since $s$ is even, replacing $(T,H^0)$ by $(-T,-H^0)$ negates $B$ without changing its law. Its conditional Gaussian density is smooth and strictly positive everywhere. Uniform boundedness of $s$ and conditioning prove the subgaussian probe bound. For a probe $A=a e+A_0$ with $a^2+\norm{A_0}_F^2=1$, use the coupling
+\[
+\ip BA=aT+s\norm{A_0}_F Z',\qquad
+aT+\norm{A_0}_F Z'\sim\Normal(0,1).
+\]
+Here $Z'$ is independent and $\norm{s-1}_{L^2}=O_\eta(d^{-1})$, giving the uniform $W_2$ bound.
+
+For the critical event, write $X=X_0+t e$. Divide each common-level equation by $s_i$. With $w_i=1/s_i$ and $u_i=T_i/s_i$, the constraints become
+\[
+\ip{H_i^0}{X_0}+u_i t=\ell w_i.
+\]
+Project onto $w^\perp$ in sample space. Conditional on $(T_i)$, the traceless design is still an independent Gaussian matrix with $k=m-1$ rows. By left rotational invariance, only the squared norm of the trace column matters:
+\begin{equation}\label{eq:general-effective-S}
+S_d=\sum_i\frac{T_i^2}{s_i^2}
+-\frac{(\sum_iT_i/s_i^2)^2}{\sum_i1/s_i^2}.
+\end{equation}
+Use $(1+x)^{-1}=1-x+O(x^2)$ uniformly, since $f$ is bounded. Symmetry makes the weighted sample-mean correction $O_P(1)$. The first sum has deterministic correction $-(2\eta/d)m\E[T^2f(T)]=-2\eta m/d$, fluctuation $O_P(d^{-1}\sqrt m)=O_P(1)$, and reciprocal remainder $O_P(m/d^2)=O_P(1)$. Therefore
+\[
+S_d=\sum_i(T_i-\overline T)^2-\frac{2\eta m}{d}+O_P(1).
+\]
+Using the \emph{same} exact Gaussian $T_i$, the leading centered sum of squares is $S_G\sim\chi^2_{m-1}$. Hence
+\[
+S_d=(1-2\eta/d)S_G+O_P(1),\qquad
+\sqrt{S_d/S_G}=1-\eta/d+O_P(d^{-2}).
+\]
+Conditional rotation makes the Gaussian bulk independent of $(S_d,S_G)$. Introduce an independent uniform direction for the trace column; multiplying it by $\sqrt{S_G}$ makes that column standard Gaussian. Together with the Gaussian traceless design this is fully Gaussian. Scaling its trace column corresponds to the cone deformation of Theorem \ref{thm:trace}, with $c=-\eta$. The nesting sandwich proves the claim while retaining the random trace fluctuations.
+\end{proof}
+
+The leading cumulant defect is especially transparent. For traceless $A,C$,
+\[
+\operatorname{cum}(T,T,sH_A^0,sH_C^0)
+=\frac{2\eta}{d}\E[T^2f(T)]\Tr(AC)
+=\frac{2\eta}{d}\Tr(AC).
+\]
+All third cumulants vanish. Pure traceless fourth-cumulant defects are only $O(d^{-2})$. Thus a coherent, vanishing mixed fourth cumulant is enough to move the center by order $d$.
+
+The model also retains Gaussian-scale quadratic-form concentration. For a deterministic symmetric feature-space matrix with blocks $M=\left(\begin{smallmatrix}a&b^\top\\ b&C\end{smallmatrix}\right)$ and $\delta=2\eta/d$, the exact centered quadratic form is
+\begin{align*}
+B^\top M B-\Tr M={}&a(T^2-1)+2Ts(T)\ip b{H^0}\\
+&+s(T)^2\{(H^0)^\top C H^0-\Tr C\}
++\delta(\Tr C)f(T).
+\end{align*}
+The first three terms have the usual Gaussian quadratic/product tails because $s$ is bounded. The last is deterministically bounded by $C_\eta d^{-1}|\Tr C|\le C_\eta\norm M_{\HS}$, since $\dim\mathcal H_d^0=O(d^2)$. A union bound therefore proves, for every $t\ge1$,
+\[
+\Pp\{|B^\top M B-\Tr M|>
+C_\eta(\sqrt t\norm M_{\HS}+t\norm M_{\op})\}
+\le C e^{-ct}.
+\]
+Here $B$ is understood in Frobenius coordinates and the constants are dimension independent. Thus neither moment matching, scalar Gaussian approximation, nor this concentration bound alone forces the critical center.
+
+The comparison is geometrically close as well. Couple $B_i$ to
+$G_i=T_i e+H_i^0$ using the same variables. Since $\sup|s-1|=O_\eta(d^{-1})$, their row matrices differ by $O_P(1)$ in operator norm. The Gaussian contrast matrix has smallest singular value of order $d$, so their contrast-span orthogonal projectors differ by $O_P(d^{-1})$ under this coupling. Yet their critical fitting probabilities have different order-one limits. A vanishing geometric error can still be exactly large enough to move this transition.
+
+\section{A solved baseline that retains the actual Gaussian radii}
+\label{sec:radial-proxy}
+
+For an actual Gaussian point, write $g=\sqrt R\,u$, where $R\sim\chi^2_d$ and $u$ is independent and uniform on the unit sphere. Define
+\[
+T=\frac{R-d}{\sqrt{2d}},\qquad
+s=\frac{R}{\sqrt{d(d+2)}},\qquad
+U=\sqrt{\frac{d(d+2)}2}\left(uu^\top-\frac Id\right).
+\]
+Then $U$ is isotropic on $\mathcal H_d^0$ and the exact decomposition is
+\begin{equation}\label{eq:radial-angular}
+Q=T e+sU.
+\end{equation}
+The trace and traceless parts are uncorrelated, but the latter's conditional covariance is $s^2\Id$, a function of the trace. In particular,
+\[
+\operatorname{cum}(T,Q_A,Q_C)=2\sqrt{2/d}\,\Tr(AC)
+\quad(A,C\text{ traceless}).
+\]
+
+Replace only $U$ by an independent traceless Gaussian $H^0$, keeping the actual radius:
+\begin{equation}\label{eq:radial-proxy}
+B=T e+sH^0.
+\end{equation}
+This again has exact mean zero and covariance identity. It preserves every joint moment with at most two traceless insertions, including all the trace-containing third moments.
+
+\subsection{The exact scalar reduction}
+
+More generally, take independent rows $B_i=T_i e+s_iH_i^0$, with scalar pairs $(T_i,s_i)$ iid within each dimension, $s_i>0$, and independent of the Gaussian traceless matrices. Write $X=X_0+t e$ and divide the common-level equation by $s_i$. Projecting onto $(s_i^{-1})^\perp$ leaves $k=m-1$ independent Gaussian traceless rows and a trace column of squared norm
+\[
+S=\sum_i T_i^2/s_i^2-
+\frac{(\sum_i T_i/s_i^2)^2}{\sum_i1/s_i^2}.
+\]
+Conditional left rotational invariance makes the Gaussian design independent of all scalar pairs, even after rotating the trace column onto a fixed axis.
+
+For a $k$-by-$(p-1)$ Gaussian map $H$, define its PSD capacity by
+\[
+r_*(H)=\max\{r\ge0:\exists Y\succeq0,\ \langle e,Y\rangle=1,\
+H(Y-e)=-r e_1\}.
+\]
+The unit trace-coordinate cross-section (with $\Tr Y=\sqrt d$) is compact, and its image contains a neighborhood of zero because $k<p-1$ and $H$ is onto almost surely. Thus $0<r_*<\infty$ almost surely. The exact identities are
+\begin{equation}\label{eq:capacity}
+\{\mathrm{fit}\}=\{S\le r_*^2\},\qquad
+\tau=1-\sqrt{S/r_*^2},
+\end{equation}
+on a representation with $S$ independent of $r_*$. For the margin identity, the event $\tau\ge s$, $s<1$, replaces the trace column by its multiple $1/(1-s)$.
+
+The capacity itself has a CLT determined by the Haar calculation:
+\begin{equation}\label{eq:capacity-clt}
+\frac d{2k}(r_*^2-k)\ \xto\
+\Normal\!\left(\frac{\alpha}{\kap},\frac{\sigma^2}{\kap^2}-2\right).
+\end{equation}
+To see this without assuming a new random-matrix theorem, let $S_G\sim\chi_k^2$ be independent of $H$. The tail of
+$C_d=d(r_*/\sqrt{S_G}-1)$ at $c$ is exactly the trace-deformed Haar event with multiplier $1+c/d$. Theorem \ref{thm:trace} gives
+$C_d\xto\Normal(\alpha/\kap,\sigma^2/\kap^2)$. If
+$W_d=d(r_*^2-k)/(2k)$ and $Z_d=d(S_G-k)/(2k)$, then
+\[
+W_d-Z_d=\frac{S_G}{k}\left(C_d+\frac{C_d^2}{2d}\right)
+\xto\Normal(\alpha/\kap,\sigma^2/\kap^2).
+\]
+But $Z_d\xto\Normal(0,2)$ and $W_d,Z_d$ are independent. Dividing their characteristic functions by the nonvanishing limit $e^{-t^2}$ proves \eqref{eq:capacity-clt}. Its variance is positive.
+
+There is a useful exact weighted-variance decomposition. Put
+\[
+w=s^{-2},\quad a=\E w,\quad r=\frac{\E(wT)}{\E w},\quad
+\nu=\E[w(T-r)^2],\quad \psi=w(T-r)^2-\nu.
+\]
+Then
+\begin{equation}\label{eq:weighted-variance}
+S=m\nu+\sum_i\psi_i-
+\frac{\{\sum_iw_i(T_i-r)\}^2}{\sum_iw_i}.
+\end{equation}
+If $a$ is bounded below and $(s^{-2},Ts^{-2},T^2s^{-2})$ have uniformly bounded $2+\epsilon$ moments, the last term is $O_P(1)$. If
+$\nu=1+q_\nu/d+o(d^{-1})$ and $\Var\psi\to v$, the triangular-array CLT gives
+\[
+\frac d{2k}(S-k)\xto\Normal(q_\nu/2,v).
+\]
+Combining this with the independent capacity CLT shows that the common-level event has profile
+\begin{equation}\label{eq:generic-proxy-profile}
+\Phi\!\left(
+\frac{\alpha-\kap q_\nu/2}{\sqrt{\sigma^2+\kap^2(v-2)}}
+\right).
+\end{equation}
+The denominator is positive even at $v=0$. This formula identifies exactly which scalar information a conditional Gaussian comparison must retain.
+
+\begin{theorem}[Radial-preserving Gaussian angular proxy]\label{thm:radial}
+For independent rows \eqref{eq:radial-proxy},
+\[
+q_B(d,\mu_d-\alpha d+o(d))
+\longrightarrow
+\Phi\!\left(\frac{\alpha-2\kap}{\sigma}\right),
+\qquad
+\kap d\tau_B\xto\Normal(\alpha-2\kap,\sigma^2).
+\]
+Its critical shift is $b_B=-2\kap=-32/(9\pi^2)$.
+\end{theorem}
+
+\begin{proof}
+For the chi-square radial law, the trace-column norm also simplifies to
+\begin{equation}\label{eq:radial-S}
+S_d=\frac{d+2}{2}\left[m-\frac{(\sum_iR_i^{-1})^2}{\sum_iR_i^{-2}}\right].
+\end{equation}
+The gamma integral gives $\E R^{-1}=1/(d-2)$ and
+$\E R^{-2}=1/[(d-2)(d-4)]$. Substituting these into the weighted moments gives the exact formulas
+\[
+a=\frac{d(d+2)}{(d-2)(d-4)},\qquad
+r=-2\sqrt{2/d},\qquad
+\nu=\frac{d+2}{d-2}=1+\frac4d+O(d^{-2}).
+\]
+Moreover,
+\[
+\psi+\nu=\frac{d+2}{2}\left(1-\frac{d-4}{R}\right)^2.
+\]
+Inverse moments through order four therefore give, for $d>8$,
+\[
+\Var\psi=
+\frac{2(d+2)^2(d^2-16)}{(d-2)^2(d-6)(d-8)}
+=2+\frac{44}{d}+O(d^{-2}).
+\]
+The required uniform higher moments follow from
+$\E(d/R)^j=d^j/\prod_{\ell=1}^j(d-2\ell)$ for sufficiently large $d$, together with the uniformly bounded fixed moments of the standardized chi-square variable $T$. For example, H\"older bounds the third moment of $T^j s^{-2}$, $j=0,1,2$, using $\E|T|^{6j}$ and $\E s^{-12}$. Thus \eqref{eq:generic-proxy-profile} applies with $(q_\nu,v)=(4,2)$.
+
+Finally the preceding CLTs give $S_d/k-1=O_P(d^{-1})$ and $r_*^2/k-1=O_P(d^{-1})$. Equation \eqref{eq:capacity} and a first-order expansion of the square root with this remainder control give
+$\kap d\tau_B-\kap d(r_*^2-S_d)/(2k)\to0$ in probability. The independent normal limits prove the margin CLT.
+\end{proof}
+
+\textbf{The trace-column fluctuations are essential.} $S_d$ itself fluctuates on the order-$d$ scale. Replacing it by its expectation would lose part of the Gaussian width. The exact decomposition retains those fluctuations and extracts only the deterministic excess. The finite-$d$ variance above can differ substantially from its limit; small-dimensional proxy data should not be forced to have the asymptotic width.
+
+The affine matrices $I+\sqrt2 B_i$ need not be PSD and are not rank-one point measurements. Their average is positive definite with probability tending to one, so their level-one affine fitting event has the same limit. To check this for both examples, condition on the scalar pairs. The Gaussian bulk of $m^{-1}\sum_i B_i$ has variance $m^{-2}\sum_i s_i^2$, while $\E s^2=\E T^2=1$. Consequently
+\[
+\left\|m^{-1}\sum_i B_i\right\|_{\op}
+=O_P(\sqrt{d/m})=O_P(d^{-1/2}),
+\]
+and $I+\sqrt2\,m^{-1}\sum_iB_i\succ0$ with probability tending to one. The theorem is a solved comparison model, not a disproof of \eqref{eq:old-target} for actual Gaussian points.
+
+\subsection{What the angular comparison would have to supply}
+
+If the actual feasibility profile has a Gaussian limit with the Haar width, write its additional angular displacement relative to this proxy as $\Delta_{\mathrm{ang}}$. Then
+\[
+b_R=-2\kap+\Delta_{\mathrm{ang}}.
+\]
+This is a useful \emph{conditional target}. The blog's $b_R=0$ requires
+\[
+\Delta_{\mathrm{ang}}=2\kap,
+\]
+as well as no limiting width correction. Here $\Delta_{\mathrm{ang}}$ is defined by the feasibility profile, not by a difference of finite-dimensional margin means. The remaining problem is now localized to angular features with the same radii, rather than a simultaneous replacement of every trace and angular dependence.
+
+\section{Whitening makes the missing precision visible}
+\label{sec:whitening}
+
+A common invertible congruence preserves PSD feasibility exactly. After whitening actual Gaussian points, let frame vectors $v_i$ satisfy $\sum_i v_i v_i^\top=(m/d)I$ and put $E_i=v_iv_i^\top-I/d$. Spherical moments give
+\[
+\Cov(\ip{E_i}{A},\ip{E_i}{C})
+=\frac{2}{d^2(m+2)}\{m\Tr(AC)-\Tr A\Tr C\}.
+\]
+Normalize the traceless covariance to one. The full covariance array is then
+\[
+\frac m{m-1}P_{\mathbf1^\perp}\otimes\Sigma_d,
+\qquad \Sigma_d=\Id-\frac dm P_I.
+\]
+A jointly Gaussian array matching this \emph{entire} covariance array has a contrast kernel corresponding to
+\[
+\Sigma_d^{1/2}=\Id+(-2/d+O(d^{-2}))P_I
+\]
+in the critical window. Theorem \ref{thm:trace} gives its center $b=+2\kap$.
+
+\begin{center}\small
+\begin{tabular}{p{0.65\linewidth}r}
+\toprule
+Precisely defined comparison & Critical shift $b$\\\midrule
+Gaussianize the original centered features & $0$\\
+Retain actual radii; Gaussianize only angular features & $-2\kap$\\
+Whiten actual features; Gaussianize their full covariance array & $+2\kap$\\
+Actual rank-one Gaussian feature event & Unknown\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three comparison calculations are internally consistent. Gaussian replacement at the critical scale depends on which higher-order information has been discarded. Exact whitening preserves the original event; matching covariance afterward need not preserve it. The positive frame-surrogate shift is not the true model's shift, and subtracting empirical proxy shifts does not by itself evaluate a diagram coefficient.
+
+There is a diagnostic entirely within an exactly solved Gaussian model. Start with Gaussian contrasts, condition the independent Gaussian mean on $\|\sqrt2\overline H\|_{\op}\le1/2$, and apply the common congruence $C^{-1/2}$ with $C=I+\sqrt2\overline H$. The conditioning discards an exponentially rare event and guarantees $C\succeq I/2$, so all inverse expansions have uniform remainders. It does not change the law of the independent contrasts. The actual event remains Haar feasibility, with $b=0$. Expanding the covariance after this congruence gives a trace/traceless variance ratio $1+d/m+O(d^{-2})$. Gaussianizing that covariance would predict $b=-2\kap$. Thus covariance replacement can manufacture an order-$d$ shift even after an exact change of variables in a Gaussian benchmark. The full derivation is included in the handoff notes.
+
+Congruence preserves the sign of feasibility, but it does not preserve the ordinary trace-normalized margin. Under $X=C^{-1/2}YC^{-1/2}$, the corresponding normalization is $\Tr(C^{-1}Y)=d$ and the objective is $\lambda_{\min}(C^{-1/2}YC^{-1/2})$. Comparing raw and whitened margin means without transforming this gauge would mix different observables.
+
+\section{What survives symmetrization: angular tensors and graph contractions}
+\label{sec:angular}
+
+The exact angular feature $U$ in \eqref{eq:radial-angular} lies on an $O(d)$ orbit inside $\mathcal H_d^0$ and has fixed squared Frobenius norm $p-1$. Here $\symtr(A_1\cdots A_r)$ means the normalized average of $\Tr(A_{\pi(1)}\cdots A_{\pi(r)})$ over all permutations $\pi$. For traceless test matrices,
+\begin{align*}
+\operatorname{cum}(U_A,U_C,U_D)
+&=\frac{2\sqrt2\sqrt{d(d+2)}}{d+4}\symtr(ACD),\\
+\operatorname{cum}_4(U_A)
+&=\frac{12d(d+2)}{(d+4)(d+6)}\Tr(A^4)
+-\frac{24(d+3)}{(d+4)(d+6)}(\Tr A^2)^2.
+\end{align*}
+The second term is a negative pair-trace correction. Treating angular non-Gaussianity as only a positive four-cycle misses it.
+
+More generally, for traceless $A_1,\ldots,A_r$,
+\begin{equation}\label{eq:angular-moment}
+\E\prod_{j=1}^r U_{A_j}
+=a_{d,r}\!\sum_{\substack{\pi\in S_r\\\text{no singleton cycles}}}
+2^{r/2-\#\mathrm{cycles}(\pi)}
+\prod_{C\in\mathrm{cycles}(\pi)}\Tr\!\left(\prod_{j\in C}A_j\right),
+\end{equation}
+where
+\[
+a_{d,r}=\frac{[d(d+2)]^{r/2}}{\prod_{j=0}^{r-1}(d+2j)}
+=1-\frac{r(r-2)}d+O_r(d^{-2}).
+\]
+The Gaussian angular model retains only pair cycles. The actual radial factor satisfies $\E s^r=1/a_{d,r}$, so it cancels the angular prefactor exactly in the true feature moments. Equation \eqref{eq:angular-moment} is a concrete starting point for graph-matrix expansions with the radii retained.
+
+\subsection{Changing the contrast basis cannot erase cubic information}
+
+Let $D\in\R^{(m-1)\times m}$ satisfy $DD^\top=I$ and $D\mathbf1=0$. With columns $d_i$, define $\mathcal T_r=\sum_i d_i^{\otimes r}$. Independence of the original rows implies
+\[
+\operatorname{cum}_r\bigl(\ip{\textstyle\sum_iD_{a_j i}Q_i}{A_j}:1\le j\le r\bigr)
+=2^{r/2-1}(r-1)!\, (\mathcal T_r)_{a_1\ldots a_r}\symtr(A_1\cdots A_r).
+\]
+The regular-simplex identity $d_i\cdot d_j=\delta_{ij}-1/m$ gives
+\[
+\norm{\mathcal T_3}_F^2=\frac{(m-1)(m-2)}m.
+\]
+In the trace direction $A_j=e$, the squared joint third-cumulant norm is
+\[
+\frac8d\frac{(m-1)(m-2)}m\sim2d.
+\]
+A balanced Walsh contrast basis can make every individual third cumulant zero while mixed cubic cumulants remain. Randomizing the basis makes the third tensor average zero, but its square survives. In fact $\mathcal T_3$ is harmonic and its rotationally averaged tensor square is $6/[m(m+3)]$ times the orthogonal projector onto harmonic cubics. This is the representation-theoretic source of a surviving two-triangle invariant.
+
+These identities do not determine $b_R$. They explain why marginal Gaussianity, row signing, and basis symmetrization cannot substitute for evaluating the actual signed response contractions.
+
+\section{An exact angular interpolation and the remaining analytic theorem}
+\label{sec:stein}
+
+Keep the actual radii, and interpolate only the independent angular features:
+\begin{equation}\label{eq:interpolation}
+B_i(\theta)=T_i e+s_i\{\sqrt\theta\,U_i+\sqrt{1-\theta}\,H_i^0\},
+\quad 0\le\theta\le1.
+\end{equation}
+At $\theta=0$ this is the solved radial proxy; at $\theta=1$ it is the actual model. Every row retains its trace coordinate and its full conditional covariance throughout.
+
+\subsection{An exact spherical Stein kernel}
+
+For traceless $A,C$, define
+\begin{equation}\label{eq:stein-kernel}
+\mathcal S_U(A,C)
+=(d+2)\{u^\top(A\circ C)u-(u^\top Au)(u^\top Cu)\},
+\qquad A\circ C=(AC+CA)/2.
+\end{equation}
+Spherical integration by parts, using $-\Delta_{S^{d-1}}U_A=2d\,U_A$, gives
+\[
+\E[U_A f(U)]=\E[\mathcal S_U(A,\nabla f(U))].
+\]
+For a smooth observable $F$ of the feature array, with sufficient integrability, Gaussian and spherical integration by parts therefore yield the exact identity
+\begin{equation}\label{eq:stein-interpolation}
+\frac d{d\theta}\E F(B(\theta))
+=\frac12\sum_i\E\left[s_i^2(\mathcal S_{U_i}-\Id):D^2_{i,0}F(B(\theta))\right].
+\end{equation}
+The derivative is in the traceless matrix coordinates of row $i$. This is an identity along full-strength constraints, without a Taylor expansion at a deleted row.
+
+\subsection{Only two curvature differences enter}
+
+The tangent space to the angular orbit at $u$ is
+\[
+\mathcal T_u=\{uv^\top+vu^\top:v\perp u\}.
+\]
+Its orthogonal projection is
+\[
+P_t A=u(P_{u^\perp}Au)^\top+(P_{u^\perp}Au)u^\top.
+\]
+One has the exact operator identity
+\[
+\mathcal S_U=\frac{d+2}{2}P_t.
+\]
+Decompose $\mathcal H_d^0$ into the radial line spanned by $U$, this $(d-1)$-dimensional tangent space, and the remaining $r=p-d-1$ dimensions. For a self-adjoint Hessian $K$, let $h_r,h_t,h_b$ be its average quadratic form on these three subspaces. Then, for $d\ge3$,
+\begin{equation}\label{eq:curvatures}
+(\mathcal S_U-\Id):K
+=\frac{d(d-1)}2(h_t-h_b)+(h_b-h_r).
+\end{equation}
+This does not require averaging. Conditioning on $U_i$ and scalar radii, and then averaging the other conjugation-invariant randomness, forces the conditional mean Hessian to have these three scalar blocks. Conditioning on an arbitrary adaptive cavity matrix need not preserve that symmetry.
+
+The Stein defect has trace zero but operator norm $d/2$. Taking its absolute operator norm discards the cancellation in \eqref{eq:curvatures}. The research task is to estimate the signed curvature differences of the adaptive SDP optimizer. Covariance matching alone supplies no such estimate.
+
+\subsection{Why a generic one-sided comparison is unavailable}
+
+Neither angular law dominates the other in convex order. Indeed, $\|U\|_F^2=N=p-1$ deterministically, whereas $\|H^0\|_F^2$ is chi-square with $N$ degrees of freedom. Thus
+\[
+\E\|U\|_F=\sqrt N>\E\|H^0\|_F,\qquad
+\E\|U\|_F^4=N^2<\E\|H^0\|_F^4.
+\]
+Both tested functions are convex. Also, $\mathcal S_U-\Id$ has positive eigenvalue $d/2$ on tangents and eigenvalue $-1$ on radial and remaining directions. Its contraction with a PSD Hessian can therefore have either sign. A proof that the true angular contribution has a particular sign must exploit the optimizer's specific curvature; Jensen's inequality or covariance matching cannot supply it.
+
+\subsection{A concrete smooth observable with a proved uniform bridge}
+
+Let
+\[
+\operatorname{smin}_\beta(X)=-\beta^{-1}\log\Tr(e^{-\beta X})
+\]
+and define the signed regularized margin
+\begin{equation}\label{eq:regularized-margin}
+V_{\lambda,\mu,\beta}(B)=
+\max_{\Tr X=d,\ z\in\R}
+\left\{\operatorname{smin}_\beta(X)-\frac\mu2\norm{X-I}_F^2
+-\frac1{2\lambda}\sum_i(\ip{B_i}{X}+z)^2\right\}.
+\end{equation}
+For positive parameters the optimizer is unique and the value is smooth in the rows. Set
+\[
+\lambda=1,\qquad \mu=d^{-5},\qquad \beta=d^2.
+\]
+Uniformly along \eqref{eq:interpolation},
+\begin{equation}\label{eq:bridge}
+d\,\sup_{0\le\theta\le1}|V_{1,d^{-5},d^2}(B(\theta))-\tau_\theta|
+\longrightarrow0\quad\text{in probability}.
+\end{equation}
+Here is the precise bridge. Let $\mathcal A X=(\ip{B_i}{X})_i$ and $T=P_{\mathbf1^\perp}\mathcal A|_{\mathcal H_d^0}:\mathcal H_d^0\to\mathbf1^\perp$. All least singular values below use this restricted codomain; equivalently, $\sigma_{\min}(T)=\inf_{z\perp\mathbf1,\,\|z\|=1}\|T^*z\|$. If $T$ is onto, deterministic residual repair and evaluation at an exact margin optimizer give
+\begin{equation}\label{eq:bridge-bound}
+\tau-\frac{\log d}{\beta}-\frac\mu2d(d-1)(1-\tau)^2
+\le V_{\lambda,\mu,\beta}
+\le\tau+\frac\lambda2\norm{T^\dagger}_{\op}^2.
+\end{equation}
+For the upper bound, correct the centered residual of any $X$ by subtracting $T^\dagger P_{\mathbf1^\perp}\mathcal A X$; this preserves trace. The smallest eigenvalue changes by at most $\|T^\dagger\|\|P_{\mathbf1^\perp}\mathcal A X\|$. Maximizing $a r-r^2/(2\lambda)$ gives the upper error. For the lower bound, evaluate at an exact margin optimizer. Its trace and minimum eigenvalue imply
+$\|X-I\|_F^2\le d(d-1)(1-\tau)^2$.
+
+The required uniform conditioning follows from the following spectral coupling.
+
+\begin{lemma}[Uniform conditioning of the interpolation]\label{lem:hybrid}
+For $m/d^2\to\rho\in(0,1/2)$, there are $c_\rho,a_\rho>0$ such that, for all sufficiently large $d$, with probability at least $1-e^{-a_\rho d}$,
+\[
+\inf_{0\le\theta\le1}\sigma_{\min}(T_\theta)\ge c_\rho d.
+\]
+The same event controls every row-deleted measurement map and its contrasts.
+\end{lemma}
+\begin{proof}
+The off-diagonal actual block is $A_{i,(a,b)}=g_{ia}g_{ib}$, $a<b$. Its Marchenko--Pastur bulk limit and both edges \cite{KNH,MW} are the same as those of an iid Gaussian $m$-by-$d(d-1)/2$ matrix $H$. The positive singular-value edges, after division by $d$, are $1/\sqrt2\pm\sqrt\rho$. Bulk convergence and both edge limits imply uniform convergence of ordered singular values to the same continuous quantile function. Hence their rectangular diagonal SVD matrices satisfy $\|D_A-D_H\|_{\op}=o_P(d)$.
+
+Rotate an independent Gaussian noise matrix $G$ by the SVD of $A$. The rotated $G'$ remains Gaussian and independent of $(A,H)$. The path
+$\cos(t)D_A+\sin(t)G'$ is uniformly $o_P(d)$ from
+$\cos(t)D_H+\sin(t)G'$. Rotating the second path by the SVD of $H$ gives $\cos(t)H+\sin(t)G''$, with $H,G''$ independent Gaussian matrices. Each fixed-$t$ marginal is Gaussian. A finite sufficiently fine mesh on $[0,\pi/2]$, the positive rectangular Gaussian edge, and the $O_P(d)$ Lipschitz bound from $\|H\|+\|G''\|$ give a uniform lower bound $cd$.
+
+The actual interpolation noise is $\operatorname{diag}(s_i)G$, but chi-square tails imply $\max_i|s_i-1|=o_P(1)$. Its uniform error is $o_P(d)$. Off-diagonal coordinates already belong to $\mathcal H_d^0$; restricting sample vectors to $\mathbf1^\perp$ preserves the lower bound. Principal-submatrix interlacing also preserves it under any row deletion.
+
+The qualitative limit can be upgraded using the Gaussian inputs. On the convex product of row balls $\|g_i\|\le K\sqrt d$ and $\|G_i\|\le Kd$, the off-diagonal path map is $C_K\sqrt d$-Lipschitz in the underlying Gaussian coordinates, uniformly in $\theta$. Indeed, the quadratic derivative is $O(\sqrt d)$, while $(D_gs_i)G_i=O(\sqrt d)$ and $s_iD_GG_i=O(1)$. The smallest singular value and the infimum over $\theta$ preserve this Lipschitz bound. Extend the resulting scalar function to the whole Gaussian space with the same constant. The domain fails with probability at most $Ce^{-cd}$, and the qualitative result makes the extension's median at least $2c_\rho d$ for a suitable $c_\rho>0$. Gaussian concentration gives a lower-tail bound $Ce^{-c'd}$ at $c_\rho d$. Adjusting constants proves the stated rate. This step does not assume a quantitative rate in the MP theorem.
+\end{proof}
+
+The trace column is fixed over $\theta$, and its norm is $O_P(d^{3/2})$. The minimum-norm trace-$d$ affine witness therefore has $\|X-I\|_F=O_P(\sqrt d)$ uniformly, which implies $\sup_\theta(1-\tau_\theta)^2=O_P(d)$. Substitute into \eqref{eq:bridge-bound} to prove \eqref{eq:bridge}.
+
+The SVD rotations above are arbitrary rotations of feature coordinates and do not preserve the PSD cone. This argument proves measurement conditioning and value approximation. It does not prove feasibility universality, optimizer flatness, or inverse KKT stability.
+The exponential failure rate will also permit removal of this particular exceptional event from the regularized response expectations below. It does not establish moments of a bare pseudoinverse or justify discarding other unquantified exceptional events.
+
+\subsection{A uniform norm bound and a stronger ridge choice}
+
+There is a second estimate that uses the small-ball method \cite{Mendelson}, rather than a singular-value theorem. Write $\|X\|_*=\Tr|X|$ for the nuclear norm. On the same coupled angular path, for universal constants $C_1,C_2,c>0$ and sufficiently large $m\ge d$, with probability at least $1-e^{-cm}$, simultaneously for all $\theta\in[0,1]$, symmetric $X$, and $q\in\R$,
+\begin{equation}\label{eq:robust-smallball}
+\sqrt{\|X\|_F^2+q^2}
+\le C_1\sqrt{\frac dm}\|X\|_*
++C_2\left[\frac1m\sum_i(\langle B_i(\theta),X\rangle-q)^2\right]^{1/2}.
+\end{equation}
+The event is uniform, so $X$ may be chosen using all the observations.
+
+Here are the main proof details; the handoff includes the complete cutoff argument. Every probe $F=\langle B(\theta),X\rangle-q$ has $\E F^2=\|X\|_F^2+q^2$. Writing $X=a e+A$ and using the exact Gaussian quadratic fourth moment and $\E s^4\le6$ gives
+\[
+\|F\|_4\le15^{1/4}\sqrt{a^2+\theta\|A\|_F^2}
++18^{1/4}\sqrt{1-\theta}\|A\|_F+|q|
+\le84^{1/4}\|F\|_2.
+\]
+Paley--Zygmund therefore supplies a uniform positive small-ball probability. Independent signs $\varepsilon_i$ satisfy
+\[
+\E\sup_\theta\left\|m^{-1}\sum_i\varepsilon_i B_i(\theta)\right\|_{\op}
+\le C\left(\sqrt{d/m}+d/m\right).
+\]
+Split the path into its trace, centered quadratic, and conditionally Gaussian parts to prove this bound. The quadratic term follows from a sphere net and the centered chi-square moment-generating function; the weighted Gaussian term has conditional scalar variance $\sum_i s_i^2$.
+
+Normalize $\|X\|_F^2+q^2=1$ and restrict $\|X\|_*\le\gamma\sqrt{m/d}$ for a sufficiently small universal $\gamma$. Symmetrization and Lipschitz contraction bound the cutoff complexity by $C\gamma+C/\sqrt m$. Bounded differences then make every empirical small-ball average positive, with failure probability $e^{-cm}$. Outside this nuclear-norm class, the first term of \eqref{eq:robust-smallball} already bounds the normalized left side. Homogeneity proves the claim. No union bound over $\theta$ is needed.
+
+For $m\asymp d^2$, any exact trace-$d$ feasible $X$ with $\lambda_{\min}(X)\ge-M$ consequently satisfies
+\[
+\|X\|_*\le d(1+2M),\qquad
+\|X\|_F\le C(1+2M)\sqrt d.
+\]
+Thus a bounded lower margin supplies Frobenius flatness. It does not supply operator-norm flatness, and the needed bounded lower margin is not proved by this argument.
+
+One unconditional improvement is available from Lemma \ref{lem:hybrid}. Its right-inverse witness gives $\inf_\theta\tau_\theta\ge-O_P(\sqrt d)$. A hard optimizer exists by compactness of its trace-$d$ upper level sets. Applying \eqref{eq:robust-smallball} shows that every hard optimizer has Frobenius norm $O_P(d)$ uniformly over $\theta$. Its ridge penalty is therefore $O_P(\mu d^2)$. Hence the stronger choice
+\[
+\lambda=1,\qquad\beta=d^2,\qquad\mu=d^{-4}
+\]
+also satisfies $\sup_\theta|V_\theta-\tau_\theta|=O_P(\log d/d^2)$. The original $\mu=d^{-5}$ remains valid. The selected smooth optimizers likewise have Frobenius norm $O_P(d)$, by the robust residual bound. The stronger ridge improves the deterministic KKT inverse bound to $J\preceq d^4 I$, but neither estimate closes the critical signed response.
+
+These coarse optimizer bounds admit moment versions. For every fixed finite $k$, either ridge choice gives
+\[
+\left\|\sup_\theta\|X_\theta\|_F\right\|_{L^k}=O(d),\qquad
+\left\|\sup_\theta\|r_\theta\|_2\right\|_{L^k}=O(d^{-1}).
+\]
+On the good Gram and small-ball events the preceding bounds are explicit polynomials in $R=\|P\mathcal A I\|_2$, whose fixed moments are $O(d^{3/2})$. The KKT equation gives $\|r\|\le C d^{-1}(1+\mu\|X-I\|_F)$. On the complement, the global polynomial moment bounds and exponential failure probabilities make the contribution negligible. This proves the displayed bounds for the regularized optimizers; it gives no unconditional hard-margin moment assertion.
+
+\subsection{Passing back to exact feasibility without first proving a CLT}
+
+At the actual endpoint there is a separate anti-concentration argument. It uses a different, explicitly related margin. Condition on the angular directions and put
+\[
+C_i=\frac{d-2}{R_i},\qquad
+f_u(c)=\max\{\lambda_{\min}(Z):u_i^\top Zu_i=c_i\ (1\le i\le m)\}.
+\]
+For $d\le m\le p$, the angular measurement map is onto almost surely, and the directions span $\R^d$. Its dual set
+\[
+\mathcal D_u=\{y:\textstyle\sum_i y_i u_i u_i^\top\succeq0,\ \sum_i y_i=1\}
+\]
+is nonempty and compact. Thus $f_u(c)=\min_{y\in\mathcal D_u}y\cdot c$ is finite and continuous for all $c$. Also $f_u(c+t\mathbf1)=f_u(c)+t$ exactly. No derivative of the optimizer is needed.
+
+Here is a general useful bound. Suppose a product density $p$ has absolutely continuous restrictions to lines parallel to $\mathbf1$, vanishes at both ends of those lines, and has an integrable directional derivative. If its independent coordinates have mean-zero location score and common Fisher information $I_1$, then any finite measurable $F$ with $F(c+t\mathbf1)=F(c)+t$ has a density satisfying
+\[
+\|p_{F(C)}\|_\infty\le\frac12\int|D_{\mathbf1}p(c)|\,dc
+\le\frac12\sqrt{mI_1}.
+\]
+Indeed, disintegrate along $c=z+t\mathbf1$, $z\perp\mathbf1$, with Jacobian $\sqrt m$. The supremum of an absolutely continuous line density vanishing at both ends is at most half its total variation. Integrate over $z$, then use independence and Cauchy--Schwarz on the sum of the coordinate scores.
+
+For $C=(d-2)/R$, the density is inverse gamma with shape $a=d/2$ and scale $a-1$. Its score is $(a-1)/C^2-(a+1)/C$, and gamma moments give exactly
+\[
+I_1=\frac{a(a+1)(a+3)}{(a-1)^2}=O(d).
+\]
+The density and derivative vanish appropriately at the positive-support boundary. Consequently, conditionally on the directions,
+\[
+\sup_z\Pp\{|f_u(C)-z|\le\varepsilon\mid(u_i)\}
+\le\varepsilon\sqrt{mI_1}.
+\]
+
+To return to the original trace-$d$ margin, let $S=m^{-1}\sum_i g_i g_i^\top$ and $E=\{\tfrac12 I\preceq S\preceq2I\}$. For $0<\varepsilon<1/12$,
+\[
+E\cap\{|\tau|\le\varepsilon\}\subseteq\{|f_u(C)|\le4\varepsilon\}.
+\]
+For the lower bound, a raw optimizer $X\succeq-\varepsilon I$ has common level
+$q=\langle S,X\rangle\ge d/2-3d\varepsilon/2\ge d/4$.
+Then $(d-2)X/q$ is polar feasible and has minimum eigenvalue at least $-4\varepsilon$.
+For the upper bound, a polar optimizer with $f_u(C)>0$ is PSD and obeys $\langle S,Z\rangle=d-2$, so $\Tr Z\le2(d-2)$. Normalizing its trace gives $\tau\ge f_u(C)/2$.
+Therefore
+\begin{equation}\label{eq:actual-anticoncentration}
+\Pp\{|\tau|\le\varepsilon\}
+\le4\varepsilon\sqrt{mI_1}+\Pp(E^c).
+\end{equation}
+The last probability tends to zero exponentially in the critical regime by Gaussian sample-covariance concentration.
+
+The preceding bridge actually gives $|V-\tau|=O_P(\log d/d^2)$ at this endpoint. Choose $\varepsilon_d=d^{-7/4}$ in \eqref{eq:actual-anticoncentration}. Both the bridge-error probability and the near-zero probability tend to zero, yielding the proved statement
+\[
+\Pp\bigl(\{V_{1,d^{-5},d^2}\ge0\}\mathbin\triangle\{\text{actual fit}\}\bigr)\longrightarrow0.
+\]
+This closes the endpoint approximation to exact feasibility without assuming its CLT. It does not compute the limiting probability or justify a comparison of the two ensembles. The difficult signed response remains.
+
+\subsection{The response is an explicit KKT calculation}
+
+Let $x=X-I$, $b_i=P_0B_i$, $\widetilde b_i=b_i-\overline b$, and
+$r_i=\langle B_i,X\rangle+z$ at the optimizer of \eqref{eq:regularized-margin}. Eliminating $z$ makes $\sum_i r_i=0$. On $\mathcal H_d^0$, put
+\[
+J=\left[-D^2\operatorname{smin}_\beta(X)+\mu\Id
++\lambda^{-1}\sum_i\widetilde b_i\otimes\widetilde b_i\right]^{-1},
+\quad
+M_i(A)=r_iA+\langle A,x\rangle\widetilde b_i.
+\]
+The Hessian is positive definite because $\mu>0$. The envelope theorem and implicit differentiation give the exact formulas
+\begin{align}
+D_{i,0}V&=-\frac{r_i}{\lambda}x,\label{eq:kkt-grad}\\
+D_{i,0}^2V&=-\frac{1-1/m}{\lambda}x\otimes x
++\lambda^{-2}M_i^*JM_i.\label{eq:kkt-hess}
+\end{align}
+The factor $1-1/m$ records the retained common level; dropping that coordinate changes the formula.
+
+There is no missing fixed-dimensional integrability assumption for this particular regularization. On $\Tr X=d$, Jensen's inequality gives $\operatorname{smin}_\beta(X)\le\operatorname{smin}_\beta(I)$. Evaluating the objective at $I$ therefore proves the deterministic bound
+\[
+\mu\|x\|_F^2+\lambda^{-1}\|r\|^2
+\le\lambda^{-1}\|P_{\mathbf1^\perp}\mathcal A I\|^2.
+\]
+Together with $J\preceq\mu^{-1}\Id$, this gives polynomial data bounds for every fixed-order derivative of $V$. The Gaussian/radial variables have the required moments. Cutoff approximation therefore justifies the integration-by-parts and characteristic-function identities at each dimension. These bounds are much too large to imply the desired asymptotic response estimates.
+
+Write $\Delta_i=\mathcal S_{U_i}-\Id$ and
+$\ell_i=\lambda^{-1}\langle\widetilde b_i,J\widetilde b_i\rangle$.
+The associated hat matrix is bounded above by $P_{\mathbf1^\perp}$, so
+$0\le\ell_i\le1-1/m$. Expanding \eqref{eq:kkt-hess} gives
+\begin{align*}
+\Delta_i:D_{i,0}^2V={}&
+-\frac{1-1/m-\ell_i}{\lambda}\langle x,\Delta_i x\rangle\\
+&+\frac{2r_i}{\lambda^2}\langle J\widetilde b_i,\Delta_i x\rangle
++\frac{r_i^2}{\lambda^2}\Tr(J\Delta_i).
+\end{align*}
+This formula exhibits a cancellation before any estimate is made. The quantities left to evaluate are signed, adaptive resolvent contractions. Fixed-order cumulant identities compute their graph coefficients, but do not determine their response weights.
+
+\subsection{An explicit conditional CLT criterion}
+
+Write $V_\theta=V_{1,d^{-5},d^2}(B(\theta))$ and $Z_\theta=\kap d V_\theta$. Define the random scalar fields
+\begin{align}
+\mathfrak b_{d,\theta}
+&=\frac{\kap d}{2}\sum_i s_i^2
+(\mathcal S_{U_i}-\Id):D^2_{i,0}V_\theta,\label{eq:bfield}\\
+\mathfrak c_{d,\theta}
+&=(\kap d)^2\sum_i s_i^2
+\ip{D_{i,0}V_\theta}{(\mathcal S_{U_i}-\Id)D_{i,0}V_\theta}.
+\label{eq:cfield}
+\end{align}
+Equation \eqref{eq:stein-interpolation} applied to $e^{itZ_\theta}$ is exactly
+\begin{equation}\label{eq:CF-exact}
+\partial_\theta\E e^{itZ_\theta}
+=it\E[e^{itZ_\theta}\mathfrak b_{d,\theta}]
+-\frac{t^2}{2}\E[e^{itZ_\theta}\mathfrak c_{d,\theta}].
+\end{equation}
+
+The exceptional Gram event can now be removed rigorously from these expectations. For either $\mu=d^{-5}$ or $d^{-4}$, the global energy bound and $J\preceq\mu^{-1}I$ give a deliberately loose estimate
+\[
+\E\sup_\theta(|\mathfrak b_{d,\theta}|+|\mathfrak c_{d,\theta}|)^2\le C d^{60}.
+\]
+The row arrays are fixed-degree Gaussian polynomials; the explicit first and second KKT derivatives therefore have polynomial moments uniformly over $\theta$. If $\mathcal G_d$ is the uniform conditioning event, Cauchy--Schwarz and Lemma \ref{lem:hybrid} give
+\[
+\E\left[\mathbf1_{\mathcal G_d^c}\sup_\theta
+(|\mathfrak b_{d,\theta}|+|\mathfrak c_{d,\theta}|)\right]
+\le C d^{30}e^{-c d}\longrightarrow0.
+\]
+Derive the global Stein identity first, then use this estimate; no sharp indicator is differentiated. This closes this specific exceptional-event issue. The signed response on $\mathcal G_d$, other localization events, and optimizer stability remain to be analyzed.
+
+\begin{theorem}[Signed response closure implies the actual CLT]\label{thm:closure}
+Suppose deterministic integrable functions $b_d(\theta),c_d(\theta)$ have uniformly bounded $L^1$ norms, their integrals tend to $B,C$, and for every fixed real $t$,
+\begin{align*}
+\int_0^1\left|\E[e^{itZ_\theta}(\mathfrak b_{d,\theta}-b_d(\theta))]\right|d\theta&\to0,\\
+\int_0^1\left|\E[e^{itZ_\theta}(\mathfrak c_{d,\theta}-c_d(\theta))]\right|d\theta&\to0.
+\end{align*}
+If $\sigma^2+C>0$, then the original rank-one fitting probability satisfies
+\[
+q_R(d,\mu_d-\alpha d+o(d))
+\longrightarrow\Phi\!\left(\frac{\alpha-2\kap+B}{\sqrt{\sigma^2+C}}\right).
+\]
+\end{theorem}
+\begin{proof}
+Theorem \ref{thm:radial} and \eqref{eq:bridge} give $Z_0\xto\Normal(\alpha-2\kap,\sigma^2)$. Equation \eqref{eq:CF-exact} becomes a scalar linear ODE for its characteristic function, with coefficient $it b_d-t^2c_d/2$ and integrated error tending to zero. Variation of constants gives a limiting characteristic function of $\Normal(\alpha-2\kap+B,\sigma^2+C)$. Apply Levy continuity, the endpoint bridge, and continuity at zero.
+\end{proof}
+
+\reviewstatus{\textbf{The remaining gap.} The signed response closure hypotheses in Theorem \ref{thm:closure} have not been proved for the actual model. The theorem provides a precise sufficient target, with a solved baseline and explicit observable. It does not establish that the fields concentrate, that their limits are independent of $\alpha$, or that the limit is Gaussian. A sufficient target for the blog's whole profile is $B=2\kap$, $C=0$. If $B,C$ are independent of $\alpha$, this target is also necessary. In general the required equality is $(\alpha-2\kap+B(\alpha))/\sqrt{\sigma^2+C(\alpha)}=\alpha/\sigma$.}
+
+This route directly addresses the obstruction identified by WP02: the interpolation retains full constraints, and the conclusion is obtained through characteristic functions of a calibrated signed margin. A limiting continuous law then gives the feasibility probability. The hard estimates are the signed KKT contractions above. Global inverse-Hessian norm bounds alone generally lose their cancellations.
+
+\subsection{A weaker target allows an affine drift in the margin}
+
+The deterministic drift criterion is stronger than the probability question requires. Suppose instead that the field closes as
+$\mathfrak b_{d,\theta}\approx a_d(\theta)Z_\theta+\ell_d(\theta)$ and
+$\mathfrak c_{d,\theta}\approx c_d(\theta)$.
+For deterministic coefficients with uniformly bounded total $L^1$ norms, put
+\[
+r_d(\theta)=\exp\!\left[-\int_0^\theta a_d(u)\,du\right],\qquad
+B_d=\int_0^1r_d\ell_d,\qquad C_d=\int_0^1r_d^2c_d.
+\]
+The precise closure requirement is that, for every fixed $t$, the integrals of
+\[
+\left|\E e^{it r_d(\theta)Z_\theta}
+(\mathfrak b_{d,\theta}-a_d(\theta)Z_\theta-\ell_d(\theta))\right|,
+\quad
+\left|\E e^{it r_d(\theta)Z_\theta}
+(\mathfrak c_{d,\theta}-c_d(\theta))\right|
+\]
+tend to zero. These are tests at the indicated moving Fourier frequency.
+
+If $B_d\to B_*$, $C_d\to C_*$, and $\sigma^2+C_*>0$, the integrating factor cancels the affine drift and proves
+\[
+r_d(1)Z_1\ \xto\
+\Normal(\alpha-2\kap+B_*,\,\sigma^2+C_*).
+\]
+Since $r_d(1)>0$ and is bounded above and away from zero, the bridge transfers the sign to the actual margin. Thus
+\[
+q_R\longrightarrow
+\Phi\!\left(\frac{\alpha-2\kap+B_*}{\sqrt{\sigma^2+C_*}}\right).
+\]
+No convergence of $r_d(1)$ is needed for this probability conclusion. If $r_d(1)\to r_*>0$, the raw scaled margin has the same mean divided by $r_*$ and variance divided by $r_*^2$.
+
+This distinction matters: a positive calibration of the margin cancels from its sign. The blog's probability profile could hold even if the raw margin has a different variance from the Haar reference. Its sufficient effective conditions are $B_*=2\kap$ and $C_*=0$, with the required dependence on $\alpha$. Establishing the affine closure remains an open problem.
+
+\subsection{A narrower target for the second-order response}
+
+There is a useful intermediate target that need not identify the drift: closing the explicit second-order response field. This alone does not establish the final width. When the moments exist, the exact identity is
+\[
+\partial_\theta\Var(Z_\theta)
+=2\Cov(Z_\theta,\mathfrak b_{d,\theta})+\E\mathfrak c_{d,\theta}.
+\]
+A state-dependent drift can change the variance or shape even if the second term vanishes. Determining the final probability width therefore also requires control of that drift, for example through the deterministic or affine closure above. An affine drift can rescale the raw margin without changing the feasibility-profile width.
+
+Set
+$y_i=r_i/\lambda$ and, for trace-$d$ matrices,
+\[
+D_i(X)=(d+2)\{u_i^\top X^2u_i-(u_i^\top Xu_i)^2\}
+-(\Tr X^2-d).
+\]
+Then
+\[
+\mathfrak c_{d,\theta}
+=\kap^2d^2\sum_i s_i^2y_i^2D_i(X_\theta)
+=\kap^2 A_\theta\sum_iw_i\,\frac{D_i(X_\theta)}d,
+\]
+where $A_\theta=d^3\sum_i s_i^2y_i^2$ and
+$w_i=s_i^2y_i^2/\sum_js_j^2y_j^2$ (take the weighted sum as zero if its denominator vanishes).
+
+For a fixed trace-$d$ $X$ independent of $u_i$, $\E D_i(X)=0$ exactly. If $\|X\|_{\op}\le L$, spherical concentration gives fluctuations of order $L^2\sqrt d$. Suppose there are trace-$d$ cavity matrices $X_\theta^{(i)}$ independent of $u_i$ conditional on the remaining variables, with the same operator bound. A union bound over $m=O(d^2)$ gives
+\[
+\E\max_i |D_i(X_\theta^{(i)})/d|^2
+\le C L^4\frac{\log d}{d}.
+\]
+For two trace-$d$ matrices with operator norm at most $L$,
+\[
+\frac{|D_i(X)-D_i(Y)|}{d}
+\le(6+8/d)L\|X-Y\|_{\op}.
+\]
+Consequently, bounded $\E\int_0^1 A_\theta^2\,d\theta$ and
+\[
+\E\int_0^1
+\left(\sum_iw_i\|X_\theta-X_\theta^{(i)}\|_{\op}\right)^2d\theta
+\longrightarrow0
+\]
+imply $\E\int_0^1|\mathfrak c_{d,\theta}|\,d\theta\to0$ by Cauchy--Schwarz. Suitable uniformly integrable truncations can replace deterministic operator bounds.
+
+An often weaker alternative uses $\Delta=X-Y$ and the exact estimate
+\[
+\frac{|D_i(X)-D_i(Y)|}{d}
+\le(4+8/d)L\|\Delta u_i\|+
+\frac{2L}{\sqrt d}\|\Delta\|_F.
+\]
+Weighted convergence of these two quantities can replace operator-norm convergence. The contractions $u_i^\top\Delta^2u_i$ and $\Tr(\Delta^2)/d$ are natural graph-matrix targets. They still require a stability argument; the measurement singular-value theorem does not control them.
+
+The dual KKT equation is
+$T_\theta^*y=P_0\rho_\beta(X)-\mu x$, with
+$\rho_\beta(X)=e^{-\beta X}/\Tr e^{-\beta X}$.
+Thus the uniform Gram bound and the additional flatness estimate
+$\|\rho_\beta(X)\|_F=O_P(d^{-1/2})$ would give the right scale
+$\sum_i y_i^2=O_P(d^{-3})$. The needed flatness, moments, and cavity stability are still open. They are explicit, separately testable hypotheses for closing the second-order response term.
+
+\subsection{Two exact calibrations for subsequent response calculations}
+
+First, trace-axis rescaling has a deterministic identity whenever the trace-$d$ common-level affine slice is nonempty:
+\[
+B_i^{(a)}=P_0B_i+a\langle B_i,e\rangle e,\quad a>0,
+\qquad
+\tau(B^{(a)})=1-a+a\tau(B).
+\]
+The feasible trace-$d$ slices correspond by $X\mapsto I+a(X-I)$. Thus, whenever $d\tau$ is tight, $a=1+c/d$ changes $\kap d\tau$ by $-\kap c+o_P(1)$. For the regularized value the exact companion, valid for every row array, is
+\[
+V_{\lambda,\mu,\beta}(B^{(a)})
+=1-a+aV_{\lambda/a,a\mu,a\beta}(B).
+\]
+These identities, together with common-row-translation invariance, provide checks on every proposed graph or KKT expansion.
+
+Second, bounded witnesses can be justified for the solved Gaussian-angular models. For fixed $L>3\pi/2$, define the closed convex cone
+\[
+K_{d,L}=\{X\succeq0:X\preceq (L/d)\Tr(X)I\}.
+\]
+For canonical Gaussian $H$, the ratio
+$d\lambda_{\max}(H_+)/\Tr H_+$ converges to $3\pi/2$. Gaussian concentration and the strict gap in $L$ imply that $H_+\in K_{d,L}$ with exponentially high probability. Consequently the projection energies for $K_{d,L}$ and $\PSD$ agree except on an exponentially rare event; their statistical dimensions differ by $o(d)$ and their scaled variances have the same limit. The same argument applies after a $c/d$ trace deformation, using \eqref{eq:projection-expansion} and its optimizer bound.
+
+The general cone CLT therefore gives the same critical profile for these capped cones. Monotonicity and the common continuous limiting law imply a margin gap $o_P(1/d)$. More precisely, choosing $3\pi/2<L_1<L_0$ gives a trace-$d$ witness with operator norm at most $L_0$ and margin within $o_P(1/d)$ of the unrestricted optimum in each solved conditional-Gaussian proxy. The use of $L_1<L_0$ handles negative margins correctly. Full details are in the handoff.
+
+This is an existence and near-optimality statement for the reference models. It does not bound the particular optimizer selected by a solver or by the ridge, and it does not establish saturation of a bounded-witness class for actual rank-one data. A comparison on a bounded domain would still have to close that last gap.
+
+\section{An alternative using only the actual Gaussian endpoint}
+\label{sec:endpoint}
+
+One can formulate a normal-approximation target without controlling optimizer response along the entire angular interpolation. The original point coordinates are Gaussian, so their Ornstein--Uhlenbeck generator acts directly on the regularized margin. This supplies another explicit target for graph-matrix or resolvent estimates.
+
+Use the generator $\mathcal L=(\Delta_g-g\cdot\nabla_g)/2$ on all point coordinates. For $Q_i=(g_ig_i^\top-I)/\sqrt2$, define the full-feature kernel
+\[
+\mathcal T_i(A,C)=g_i^\top(A\circ C)g_i.
+\]
+Then $\mathcal L\langle Q_i,A\rangle=-\langle Q_i,A\rangle$, and the generator acting on a feature observable is
+\[
+\mathcal L F=\sum_i\mathcal T_i:D_i^2F-\sum_i\langle Q_i,D_iF\rangle.
+\]
+Here $D_i$ differentiates in the \emph{full} symmetric row coordinates. In particular, $D_iV=-y_iX$, not the traceless gradient $-y_i x$.
+
+Global feature scaling gives $\sum_i\langle Q_i,D_iV\rangle=-\lambda\|y\|^2$. For $Z=\kap dV$, define
+\begin{align*}
+A_{\rm OU}&=\kap d\left[\sum_i\mathcal T_i:D_i^2V+\lambda\|y\|^2\right],\\
+C_{\rm OU}&=(\kap d)^2\sum_i y_i^2\,g_i^\top X^2g_i\ge0.
+\end{align*}
+Gaussian stationarity and the chain rule give the exact identity
+\begin{equation}\label{eq:endpoint-stein}
+\E\{h'(Z)A_{\rm OU}+h''(Z)C_{\rm OU}\}=0.
+\end{equation}
+There is no additional factor $1/2$ in this formula with the stated generator convention.
+
+The full-row Hessian is explicit as well. Replace $M_i$ in \eqref{eq:kkt-hess} by
+\[
+M_i^{\rm full}(A)=r_iP_0A+\langle A,X\rangle\widetilde b_i
+\]
+and replace $x\otimes x$ by $X\otimes X$. Put
+$z_i=g_i^\top X^2g_i$ and
+$v_i=P_0(g_ig_i^\top X+Xg_ig_i^\top)/2$.
+Then
+\[
+\mathcal T_i:D_i^2V
+=-\frac{1-1/m-\ell_i}{\lambda}z_i
++\frac{2r_i}{\lambda^2}\langle J\widetilde b_i,v_i\rangle
++\frac{r_i^2}{\lambda^2}\Tr[J(P_0\mathcal T_iP_0)].
+\]
+These are fixed-endpoint observables. The same intercept and inverse-Hessian cancellations remain essential.
+
+\begin{theorem}[A sufficient endpoint Stein criterion]\label{thm:endpoint}
+Suppose deterministic $a_d>0$, $m_d\to m_*$ and $v_d\to v_*>0$ satisfy
+\[
+\frac{\E|A_{\rm OU}+a_d(Z-m_d)|}{a_d}\longrightarrow0,\qquad
+\frac{\E|C_{\rm OU}-a_dv_d|}{a_d}\longrightarrow0.
+\]
+Then $Z$ converges to $\Normal(m_*,v_*)$ in Wasserstein distance of order one. The actual fitting probability converges to $\Phi(m_*/\sqrt{v_*})$.
+\end{theorem}
+\begin{proof}
+For a one-Lipschitz scalar test $h$, solve
+$v_df'(z)-(z-m_d)f(z)=h(z)-\E h(\Normal(m_d,v_d))$.
+The Gaussian Stein solution has $\|f\|_\infty\le1$ and
+$\|f'\|_\infty\le\sqrt{2/(\pi v_d)}$.
+Apply \eqref{eq:endpoint-stein} to an antiderivative of $f$ and subtract. The expectation error is bounded by the first assumed error plus $\sqrt{2/(\pi v_d)}$ times the second. Cutoff approximation is justified by the fixed-dimensional moment bounds. The value bridge and continuity at zero transfer the limit to feasibility.
+\end{proof}
+
+The theorem leaves the affine regression, covariance concentration, and their constants to be proved. In particular, it does not identify $m_*$ by naming it an unknown mean. As $\alpha$ varies, if $m_*=\ell(\alpha+b)$ and $v_*=\ell^2s^2$ for some $\ell>0$, the fitting profile is $\Phi((\alpha+b)/s)$. The raw-margin variance and the fitting-profile width must still be distinguished.
+
+The handoff also gives a weaker, combined Fourier-error criterion when separate $L^1$ concentration is too strong. This endpoint route is worth trying in parallel with angular interpolation: it removes uniform interpolation estimates from the hypotheses, while retaining explicit signed KKT contractions whose asymptotics can be falsified or proved.
+
+\subsection{An exact check on the endpoint regression scale}
+
+The fact that the input feature is quadratic does not set the scalar regression coefficient $a_d$ to one. The regularized value is even in each Gaussian point. Its Gaussian chaos expansion therefore has only even total degrees. Row signs, row permutations and common orthogonal invariance leave only the total-radius statistic in degree two. Gaussian integration by parts and global scaling give
+\[
+\operatorname{Proj}_2 V
+=-\frac{\lambda\E\|y\|^2}{md}
+\left(\sum_i\|g_i\|^2-md\right).
+\]
+The fixed-dimensional polynomial derivative bounds place $Z=\kap dV$ in the Gaussian Dirichlet domain. Since $\mathcal L$ has eigenvalue $-k/2$ on degree $k$,
+\begin{align*}
+\E C_{\rm OU}
+&=2\Var Z-\|\operatorname{Proj}_2Z\|_2^2
++\sum_{\substack{k\ge6\\ k\text{ even}}}(k/2-2)\|\operatorname{Proj}_kZ\|_2^2,\\
+\|\operatorname{Proj}_2Z\|_2^2
+&=\frac{2\kap^2d\lambda^2}{m}(\E\|y\|^2)^2.
+\end{align*}
+In particular $\E C_{\rm OU}\ge2\Var Z-\|\operatorname{Proj}_2Z\|_2^2$ exactly. The coarse residual moment bound proved above gives $\E\|y\|^2=O(d^{-2})$, hence $\|\operatorname{Proj}_2Z\|_2^2=O(d^{-5})$. Thus the degree-two mass does vanish for either stated regularization. If, in addition to covariance-field closure, $\Var Z\to v_*>0$, then $\liminf a_d\ge2$. This variance convergence remains unproved: Wasserstein-one convergence and the probability bridge do not imply it. The inequality calibrates a proposed endpoint proof without supplying a centering formula.
+
+\section{A research agenda with explicit falsification tests}
+
+The accompanying single JSON is intended to be given directly to Claude Code. It contains a claim ledger, complete analytic notes, reproducible code, data provenance, and question identifiers. The central tasks are:
+
+\begin{enumerate}
+\item \textbf{Audit the independent and original simulations.} Reconcile raw counts, deterministic seeds, exact sample counts and solver uncertainty. Use $\E N_H=\mu_d+1/2$ rather than a noisy simulated Haar mean. Separate sampling error from dimension extrapolation.
+\item \textbf{Determine the actual transition profile.} Measure several quantiles of the largest feasible prefix and probabilities on a dense $\alpha$ grid. Test $m=d^2/4$ directly. Estimate center, width and shape separately; neither a margin mean nor one probability fixes all three.
+\item \textbf{Independently audit the solved proxy theorems.} Verify trace-deformation signs, capacity independence and deconvolution, the exact weighted variance $\nu=(d+2)/(d-2)$, and its finite-dimensional variance. Check that no expectation has replaced an order-$d$ random fluctuation.
+\item \textbf{Evaluate the angular response.} Compute the two curvature differences in \eqref{eq:curvatures}, or the equivalent graph/resolvent contractions in \eqref{eq:bfield}--\eqref{eq:cfield}. Prove a signed closure; do not impose the desired cancellation in advance.
+\item \textbf{Try the actual-endpoint Stein criterion in parallel.} Compute the fields in Section \ref{sec:endpoint} and test affine drift regression and covariance concentration. This route can avoid uniform interpolation estimates. It must still calculate the mean, variance, and their dependence on $\alpha$.
+\item \textbf{Use a controlled angular-rank experiment.} With the same Gaussian radii, replace $U$ by normalized angular Wishart features of rank $k=1,2,4,\ldots$. Their leading angular cumulants scale as $1/\sqrt k$ and $1/k$, while the radial baseline stays fixed. This avoids conflating a changed angular law with changed radii.
+\item \textbf{Seek the weakest decisive theorem.} For example, $\limsup_d q_R(d,\operatorname{round}\mu_d)<1/2$ would refute the original center without first proving a full CLT. A finite-dimensional self-duality counterexample, a proxy shift, or an uncalibrated margin mean would not.
+\end{enumerate}
+
+The $1/\sqrt k$ sector can survive even after signing the entire augmented row, because a trace or intercept insertion multiplies an angular triangle. A pure $1/k$ fit needs an additional cancellation theorem. Independently signing only the angular feature, while retaining the radius, removes angular odd moments while preserving the pure angular fourth moment. With a biased sign of mean $\rho$, comparing $\rho=-1,0,1$ can separate odd and even parts of the full response. Even raw angular moments stay fixed, but even cumulants need not: the sixth cumulant includes a third-moment-square term. These diagnostics require a response remainder theorem before they identify individual graph coefficients.
+
+For every proposed argument, ask whether its error is small on the $d$ scale, whether it controls the actual adaptive optimizer, and whether it is invariant under the exact changes of variables used in the derivation. These checks distinguish a valid leading-threshold heuristic from the second-order theorem still needed here.
+
+\subsection{A possible qualification of the blog paragraph}
+
+\begin{quote}
+The Gaussian surrogate has a transition centered at $d(d+1)/4$ with width of order $d$ and the stated Gaussian profile. Transferring the profile to rank-one measurements requires a universality statement at this finer scale. Matching the first two feature moments motivates the leading-threshold prediction but does not determine the order-$d$ centering correction. A more cautious critical-window conjecture allows a model-dependent shift, with the limiting width and Gaussian shape also to be established.
+\end{quote}
+
+This qualification preserves the valid conic-geometric motivation. The evidence presently calls for testing its second-order prediction, not discarding the leading-threshold insight.
+
+\appendix
+\section{Exact small-dimensional and numerical checks}
+
+For Gaussian rank-one data in $d=2$,
+\[
+q_R(2,2)=1,\qquad
+q_R(2,3)=\frac{12}{\pi}\arcsin(1/\sqrt3)-2
+=0.350959312\ldots.
+\]
+Indeed, the null line of the $2$-by-$3$ Gaussian data matrix is uniform. If $a$ is a null vector, existence of a fit is equivalent to $|a_1|,|a_2|,|a_3|$ satisfying the triangle inequalities: unit Gram vectors must realize that linear relation \cite[Proposition 3.1 and Theorem 3.4]{SCPW}. The three disjoint failure cases can be integrated as spherical triangles, giving the formula. For the Haar reference,
+\[
+q_H(2,2)=1/\sqrt2,\qquad q_H(2,3)=1-1/\sqrt2.
+\]
+The independent implementation compares its per-instance decisions with these geometric criteria, not only the aggregate probabilities.
+
+For the full numerical study, a primal matrix is projected back to the affine slice and a dual matrix is reconstructed in the span of the original equalities. If $M x=b$ is the equality system, an exact-arithmetic residual repair has norm at most $\norm{Mx-b}/\sigma_{\min}(M)$. A dual matrix is shifted by a multiple of $I$ to make it PSD and then trace-normalized. Floating-point evaluations of these repairs are numerical checks, not interval certificates. Selected represented dyadic instances are separately checked with exact rational/integer arithmetic. Their certification does not turn a Monte Carlo experiment into an asymptotic theorem.
+
+\section{Reference list and provenance}
+
+The blog was fetched afresh during this audit and was byte-identical to the cached copy. The original WP01 JSON was read in full; its advertised external code/data archive was not available. Independent simulations were implemented from the explicit SDP, with separate SCS and Clarabel cone-coordinate conventions. The handoff records exact hashes, software versions, seeds, completed sample counts, unresolved cases and the distinction between float checks and exact represented-instance certificates.
+
+The cone and comparison-model theorems in Sections \ref{sec:deformation}--\ref{sec:whitening} are analytic deductions assembled and independently checked during this audit, using the cited conic results. They are not claimed to be new to the literature without a separate novelty search, and are not proof-assistant formalizations. The original rank-one CLT remains open in this report.
+
+\begin{thebibliography}{99}\small
+\bibitem{blog} S. de la Cerda. \emph{Polynomial-sparing threshold for ellipsoid fitting}. Blog post, fetched 8 December 2026. \url{https://sofia.lc/blog/ellipsoid_sharpened}.
+\bibitem{ALMT} D. Amelunxen, M. Lotz, M. B. McCoy, and J. A. Tropp. \emph{Living on the edge: Phase transitions in convex programs with random data}. 2014. Conic Crofton, interlacing, and statistical dimension. \url{https://tropp.caltech.edu/papers/ALMT14-Living-Edge-preprint.pdf}.
+\bibitem{MT} M. B. McCoy and J. A. Tropp. \emph{From Steiner formulas for cones to concentration of intrinsic volumes}. 2014. Master Steiner formula and the PSD variance calculation. \url{https://www.tropp.caltech.edu/papers/MT14-Steiner-Formulas-preprint.pdf}.
+\bibitem{GNP} L. Goldstein, I. Nourdin, and G. Peccati. \emph{Gaussian Phase Transitions and Conic Intrinsic Volumes: Steining the Steiner Formula}. Theorem 1.1 and Table 1. \url{https://arxiv.org/abs/1411.6265}.
+\bibitem{BM} A. S. Bandeira and A. Maillard. \emph{Exact threshold for approximate ellipsoid fitting of random points}. Electronic Journal of Probability 30, 1--46, 2025. \url{https://arxiv.org/abs/2310.05787}.
+\bibitem{KS} F. Koehler and Y. Sohn. \emph{Universality and sharp thresholds for ellipsoid fitting}. 2026. In particular Remark 1.8 and Appendix A.3. \url{https://arxiv.org/abs/2608.27372}.
+\bibitem{MW} T. Misiakiewicz and G. G. Wen. \emph{The sharp SAT/UNSAT phase transition in random ellipsoid fitting}. 2026. Section 2.3, especially Lemma 2.6. \url{https://arxiv.org/abs/2608.10184}.
+\bibitem{KNH} D. Kogan, S. Nandy, and J. Huang. \emph{Extremal Eigenvalues of Random Kernel Matrices with Polynomial Scaling}. 2024. \url{https://arxiv.org/abs/2410.17515}.
+\bibitem{SCPW} J. Saunderson, V. Chandrasekaran, P. A. Parrilo, and A. S. Willsky. \emph{Diagonal and Low-Rank Matrix Decompositions, Correlation Matrices, and Ellipsoid Fitting}. SIAM Journal on Matrix Analysis and Applications 33(4), 1395--1416, 2012. \url{https://willsky.lids.mit.edu/publ_pdfs/219_pub_SIAM.pdf}.
+\bibitem{Mendelson} S. Mendelson. \emph{Learning without concentration}. Proceedings of the 27th Conference on Learning Theory, PMLR 35, 25--39, 2014. Background on the small-ball method; the uniform path estimate used here is derived explicitly in the handoff. \url{https://proceedings.mlr.press/v35/mendelson14.pdf}.
+\end{thebibliography}
+\end{document}

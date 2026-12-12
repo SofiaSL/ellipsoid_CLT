@@ -1,0 +1,4 @@
+'EllipsoidFitting.TighterWindow.gap_final_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.gap_barrier_expectation_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+numpy>=1.24
+scipy>=1.11
+threadpoolctl>=3.1
+# Install torch separately from https://download.pytorch.org/whl/xpu for Intel GPU.
+# Optional independent verification: pip install cvxpy clarabel

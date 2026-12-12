@@ -1,0 +1,211 @@
+{
+  "schema_version": "ellipsoid-budgeted-one-goal/1.0",
+  "date": "2026-12-08",
+  "title": "One bounded task: uniform concentration of the quadratic regularized ellipsoid margin",
+  "instruction": "Complete ONE theorem using the proof route below. Work sequentially. This file replaces the earlier multi-package research agenda for this run.",
+  "why_this_goal": {
+    "value": "A quantitative actual-model concentration theorem is reusable for later mean-location arguments and for different smoothing choices in the new projection framework.",
+    "sharpness": "The target variance is O(d^(-1/2)), giving margin fluctuation scale d^(-1/4). This is the strongest rate currently supported by the coarse moment and Rayleigh argument without new selected-dual spread or optimizer alignment.",
+    "limit": "Concentration about a specified regularized mean does not locate that mean. This task does not prove a new zero-one count window, a CLT, or the center correction.",
+    "cost_tradeoff": "The larger d^(-1/8) count-window task still requires an uncontrolled signed adaptive drift and a growing-band reference estimate. The current task is a finite proof-completion problem with identifiable inputs. Allow a logarithmic loss rather than opening a difficult sharp-upper-edge project.",
+    "reuse_choice": "Make constants uniform over deterministic eta in [0,1] and m/d^2 in [1/5,3/10]. This reuses the same first-order proof at critical, intermediate and constant smoothing scales."
+  },
+  "budget_policy": {
+    "execution": "One working agent; no subagents or parallel LLM calls. One proof attempt followed by one focused self-audit. Do not auto-resume after a usage-limit interruption.",
+    "input_policy": "Start with this file. If the round response is available, extract only the named answer fields below. Do not print, ingest or reproduce its base64 artifacts, numerical arrays or historical bundles.",
+    "source_check_budget": "At most two targeted lookups for each of the lower Gram edge, restricted-geometry inequality and sharp upper angular-feature edge. If a sharp upper-edge source is not verified, switch to the elementary logarithmic fallback. If a lower-edge or restricted-geometry input is unsubstantiated after this budget, finish the conditional proof and stop with the exact missing statement.",
+    "proof_scope": "Actual Gaussian rank-one endpoint only, first derivatives and moments. Constants uniform for each deterministic parameter choice; no simultaneous event over every sample prefix or smoothing parameter.",
+    "output_budget": "Return one JSON response, preferably 3000-5000 words including the proof and dependency ledger. Keep mathematical completeness; omit repeated background and embedded source files. A shorter report is appropriate if the source gate blocks completion.",
+    "automatic_stop": "Stop as soon as a success tier below is reached and checked. Do not begin a threshold-center, drift, dual-spread, Hessian-refitting, simulation, Lean-build, or full angular-path project.",
+    "token_note": "These structural limits control scope; they are not a claim that an agent can accurately meter its own token usage. Respect any stricter external client budget."
+  },
+  "success_tiers": [
+    {
+      "tier": "A",
+      "result": "Actual-model theorem with L_d=1; every external input is verified with exact normalization and tail probability."
+    },
+    {
+      "tier": "B",
+      "result": "Actual-model theorem with L_d=log(e*d), using elementary upper-edge concentration. This is a successful completed task, not a reason to keep optimizing."
+    },
+    {
+      "tier": "C",
+      "result": "Complete deterministic and moment-to-concentration proof, with the smallest exact unverified lower-Gram or restricted-geometry hypothesis identified. Label conditional. Do not describe this as an unconditional concentration theorem."
+    }
+  ],
+  "model_and_definitions": {
+    "space": "Sym_d, Frobenius inner product <A,B>=Tr(AB); I=I_d; Sym_0={H:Tr H=0}. D=d(d+1)/2. Use d sufficiently large and m an integer with d^2/5<=m<=3*d^2/10.",
+    "data": "g_i iid N(0,I_d), Q_i=(g_i*g_i^T-I)/sqrt(2), Qbar=m^(-1)sum_i Q_i.",
+    "spectral_smoothing": "For eta>=0, m_eta(X)=min_{P PSD,Tr P=1} [<X,P>+(eta/2)||P||F^2]. For eta>0, grad m_eta=P_eta=Proj_density(-X/eta). For eta=0, m_0=lambda_min.",
+    "regularized_margin": "rho=d^(-4), equality penalty lambda=1. V_eta=max_{Tr X=d,z in R} [m_eta(X)-(rho/2)||X-I||F^2-(1/2)sum_i(<Q_i,X>+z)^2]. Let X_eta,z_eta be the unique optimizer. Use rho for the ridge, not mu_d.",
+    "mean": "a_eta,d(m)=E V_eta. Its location relative to zero is not assumed or proved.",
+    "hard_margin": "tau=max{lambda_min(X):Tr X=d, <Q_i,X> is constant over i}. Almost surely the affine slice is nonempty and the maximum is finite and attained in the stated sample range. Its nonnegative sign is equivalent to fitting a PSD ellipsoid.",
+    "centered_measurements": "For H in Sym_0, T H=P_{1-perp}(<Q_i,H>)_i; b=P_{1-perp}(Tr Q_i)_i. The affine equations are T H+b=0. Residual y=T(X-I)+b, so sum_i y_i=0. The optimal z=-<Qbar,X>.",
+    "gram": "s_*=inf{||T^*y||F: y in 1-perp, ||y||2=1}. Here T^*y=sum_i y_i Q_i^0 and Q_i^0=Q_i-(Tr Q_i/d)I. The required lower edge is s_*>=c0*d.",
+    "anchor": "Y is the minimum-Frobenius matrix in the trace-d common-level affine slice. In particular tau>=lambda_min(Y), hence 1-tau<=||Y-I||op.",
+    "energy_without_extra_normalization": "E_eta=sum_i y_i^2 ||X_eta*g_i||2^2. The envelope gradient satisfies ||grad_g V_eta||^2=2*E_eta. This E_eta is C_OU/(kappa*d)^2 in the previous reports; kappa=16/(9*pi^2)."
+  },
+  "target_theorem": {
+    "uniformity": "There are C,c,d0 independent of deterministic eta in [0,1], d>=d0 and m/d^2 in [1/5,3/10]. A supremum of the individual variances is intended. Do not claim Var(sup_eta V_eta) or a result for data-selected eta.",
+    "variance": "Var(V_eta)<=C*L_d/sqrt(d), with L_d=1 in Tier A or L_d=log(e*d) in Tier B.",
+    "deterministic_bridge_on_gram_event": "eta/(2d)-(1-1/d)*(1-tau)^2/(2d^2) <= V_eta-tau <= eta/2+1/(2*c0^2*d^2).",
+    "hard_margin_tail_corollary": "For every t>0, P(|tau-a_eta,d(m)|>eta/2+t) <= min(1, C*L_d/(sqrt(d)*t^2)+C*d^(-20)). The exact polynomial remainder can be changed if explicitly justified; it must tend to zero and cover all bad events.",
+    "interpretation": "At eta=0, or eta=o(d^(-1/4)*sqrt(L_d)), this yields tau-a_eta,d(m)=O_P(d^(-1/4)*sqrt(L_d)). At constant eta, retain the displayed eta/2 bias honestly.",
+    "conditional_future_use": "If a later theorem proves E V_eta(m_minus)>=c*epsilon_d and E V_eta(m_plus)<=-c*epsilon_d, with eta<=c*epsilon_d/2 and uniform moments, then the wrong-sign probabilities tend to zero whenever epsilon_d/(d^(-1/4)*sqrt(L_d))->infinity. This is a corollary conditional on future location estimates, not an extra goal now."
+  },
+  "proof_route": [
+    {
+      "step": 1,
+      "name": "Verify endpoint-only probability inputs",
+      "instructions": [
+        "Write the exact actual-model lower-Gram and restricted-geometry inequalities needed below, including normalization, aspect-ratio range and failure probability. Locate a proof or exact primary theorem for each; a previous claim ID alone is insufficient.",
+        "The existing scaffold uses localized anchor moments and a restricted small-ball inequality to obtain fixed optimizer moments. At the actual endpoint no interpolation mesh or path derivative is needed.",
+        "Check the sharp angular upper edge separately; it was explicitly left as a declared input in ZO2-Q00.2. Use the logarithmic fallback if needed."
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Uniform elementary optimizer bounds",
+      "facts_to_prove_or_reuse": [
+        "For Tr X=d, m_eta(X)<=1+eta/(2d)=m_eta(I), by testing P=I/d. Also lambda_min(X)+eta/(2d)<=m_eta(X)<=lambda_min(X)+eta/2.",
+        "Comparing the optimum with H=0 gives the sharper exact bound rho*||X-I||F^2+||y||2^2<=||b||2^2, uniformly in eta. There is no extra eta term.",
+        "The ridge gives all-data polynomial moments. On the geometric good event, the lower-eigenvalue and Frobenius moment proof changes by at most eta/2<=1/2. Thus it can be made uniform over eta in [0,1].",
+        "For eta>0 the unique optimizer and Danskin give grad_{g_i}V_eta=-sqrt(2)*y_i*X*g_i and KKT T^*y=P_eta^0-rho*(X-I), with P_eta PSD trace one. These first-order statements suffice."
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Establish the required moments",
+      "target": "For fixed p up to the orders actually used, || ||X_eta||F ||Lp<=C_p*sqrt(d*L_d), ||(-lambda_min X_eta)_+||Lp<=C_p*sqrt(L_d), and || ||Qbar||F ||Lp<=C_p. For Tier A take L_d=1.",
+      "details": [
+        "Use the repaired anchor denominator lower bound w^T M^(-1)w>=||w||2^2/lambda_max(M), not the withdrawn Hilbert-Hoeffding claim.",
+        "Integrate the tail/moment estimates and account for exceptional events with the all-data ridge bound. An O_P statement is not an expectation bound.",
+        "Only a fixed finite list of moments is required. Order six suffices for the principal Rayleigh product; check higher moments used for exceptional-event estimates explicitly."
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Bound the first-order energy",
+      "definitions": "On G={s_*>=c0*d, max_i||g_i||2^2<=2d}, set F=||X||F, a=(-lambda_min X)_+, B=||Qbar||F.",
+      "identities": [
+        "||y||2 <= (||P_eta^0||F+rho*||X-I||F)/(c0*d); ||P_eta^0||F<=1.",
+        "g_i^T X g_i=d+sqrt(2)*(y_i-z); |z|<=B*F.",
+        "For X+aI PSD, ||Xg||2^2 <= 2*(lambda_max X+a)*(g^T Xg+a*||g||2^2)+2*a^2*||g||2^2."
+      ],
+      "bound": "Consequently E_eta <= [2/(c0^2*d)]*[1+rho^2*||X-I||F^2]*Lambda, where Lambda=2*(F+a)*[1+2a+sqrt(2)*(||y||infty+B*F)/d]+4a^2. Constants can be sharpened, but do not spend budget on them.",
+      "closure": "Fixed moments give ||Lambda||L2=O(sqrt(d)*L_d), hence E[E_eta;G]<=C*L_d/sqrt(d). Bound the complement using a verified global polynomial L2 estimate and a sufficiently small failure probability. The previous normalized C_OU bound was ||C_OU||L2<=K*d^13; convert its units and check that it remains uniform in eta using Step 2."
+    },
+    {
+      "step": 5,
+      "name": "Apply Gaussian Poincare and include eta=0",
+      "instructions": [
+        "V_eta is even under g->-g, so its first Gaussian chaos vanishes. Therefore Var(V_eta)<=(1/2)E||grad V_eta||^2=E E_eta. Verify Sobolev integrability using the polynomial ridge bounds.",
+        "If desired, ordinary Poincare loses only a factor two and is sufficient. Do not let the improved constant consume time.",
+        "Prove the result for eta>0 and use the deterministic inequality 0<=V_eta-V_0<=eta/2 for L2 convergence as eta downarrow 0. This avoids a new nonsmooth regularity analysis."
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Prove the hard-margin bridge and finish",
+      "instructions": [
+        "For a hard optimum X_tau, ||X_tau-I||F^2<=d*(d-1)*(1-tau)^2. Evaluating the primal gives the lower bridge.",
+        "For a hard optimal dual density W, W^0=T^*y_W and ||y_W||2^2<=1/(c0^2*d^2) on G. Evaluate the regularized dual at (W,y_W), or complete the residual square, for the upper bridge. Use ||W||F^2<=1 only.",
+        "On the geometry event, |tau-V_eta|<=eta/2+C*(1+(1-tau)^2)/d^2. Localized anchor fourth moments and Chebyshev give bridge failure O(L_d^2/(d^4*t^2)) plus the bad-event probability.",
+        "Combine with Var(V_eta) using a t/2 split. The bridge term is dominated by L_d/(sqrt(d)*t^2) for sufficiently large d. No unconditional moment of the hard margin off the geometry event is required.",
+        "Check parameter uniformity, write the single theorem, audit it once, and stop."
+      ]
+    }
+  ],
+  "logarithmic_fallback": {
+    "trigger": "The sharp upper angular-feature edge cannot be substantiated within the lookup budget.",
+    "feature_normalization": "u_i=g_i/||g_i||, N=dim Sym_0=(d-1)(d+2)/2, U_i=sqrt(d(d+2)/2)*(u_i*u_i^T-I/d). Then E(U_i tensor U_i)=Id_Sym0 and ||U_i||F^2=N exactly. E_U maps H to (<U_i,H>)_i.",
+    "elementary_bound": "Matrix Bernstein/Chernoff for sum_i U_i tensor U_i gives ||E_U||<=C_K*d*sqrt(log(e*d)) with failure at most d^(-K), uniformly for m in the prescribed band. Take a fixed sufficiently large K, such as 100, after checking all off-event polynomial exponents.",
+    "expected_bookkeeping": [
+      "The repaired denominator is bounded below by c/log(e*d). The endpoint numerator has bounded fixed moments from the lower Gram edge and radial moments.",
+      "The anchor correction is O_Lp(sqrt(log(e*d))); the centered radial lift still uses the lower edge.",
+      "Thus negative-part moments are O(sqrt(log(e*d))) and Frobenius moments are O(sqrt(d*log(e*d))).",
+      "The Rayleigh factor has L2 scale O(sqrt(d)*log(e*d)), yielding the stated single logarithm in the variance."
+    ],
+    "status": "This is a proposed proof with detailed rate accounting to verify, not permission to promote the sketch to a theorem without checking its tails.",
+    "scope_limit": "This fallback repairs only the upper-edge requirement. It does not supply the lower Gram or restricted-geometry theorem. If either remains unsupported, return Tier C."
+  },
+  "sources_to_read_selectively": {
+    "round_response": {
+      "filename": "ellipsoid_zo2_round_response.json",
+      "sha256": "a0879b80a50fe8d5a3594c8f390dac153fd98a481fe04c76cdf8a9f304a4882b",
+      "answers": [
+        {
+          "question_id": "ZO2-Q00.2",
+          "source_agent": "ZO2-WP00-ledger",
+          "fields": [
+            "precise_statement",
+            "assumptions",
+            "proof",
+            "unproved_dependencies"
+          ],
+          "use": "Endpoint specialization of the repaired anchor/moment scaffold; sharp upper edge is declared, not discharged."
+        },
+        {
+          "question_id": "ZO2-Q01.4",
+          "source_agent": "ZO2-WP01b",
+          "parts": [
+            "Q4.1",
+            "Q4.2",
+            "Q4.3"
+          ],
+          "use": "First-order structure, energy and bridge only. Skip Q4.4-Q4.7."
+        },
+        {
+          "question_id": "ZO2-Q02.4",
+          "source_agent": "ZO2-WP02a",
+          "parts": [
+            "T1",
+            "T2"
+          ],
+          "use": "Hard-margin bridge and optional Gibbs/quadratic value comparison. Skip reference tails and interpolation."
+        }
+      ],
+      "caution": "Status tags are assertions to check. The prior report explicitly labels several probability inputs conditional. Do not inherit an unconditional status merely from a claim name."
+    },
+    "previous_note_if_available": "sharper_threshold_energy_note.md: Gibbs energy expectation upgrade and hard/soft bridge. The proof scaffold above supplies its relevant calculations if the note is unavailable.",
+    "primary_source_hint": "For the matrix-sum anchor estimate, the prior audit used Brailovskaya-van Handel, arXiv:2201.05142v3, Corollary 2.17. Verify the exact theorem and normalizations if citing it. For the lower feature edge or restricted geometry, use a precise existing proof/source rather than starting a new universality program."
+  },
+  "questions_to_answer_in_final_file": [
+    {
+      "id": "ONE-Q1",
+      "question": "Which tier was completed? State exactly the variance rate, hard-margin tail, and parameter range actually proved."
+    },
+    {
+      "id": "ONE-Q2",
+      "question": "Are the lower Gram, upper Gram and restricted-geometry inputs fully justified for the actual Gaussian rank-one model, with matching normalizations and failure rates? Give exact sources and proofs of any specialized deductions."
+    },
+    {
+      "id": "ONE-Q3",
+      "question": "What is the complete uniform moment and exceptional-event accounting, including the eta=0 limit? Identify the largest moment order and polynomial bad-event rate actually needed."
+    },
+    {
+      "id": "ONE-Q4",
+      "question": "What precise future mean-location estimate would combine with the theorem to yield a sharper count window? State it as a conditional corollary only; do not work on proving it in this run."
+    }
+  ],
+  "response_contract": {
+    "format": "One strict JSON file, no NaN or Infinity literals, no embedded prior bundles or base64 artifacts.",
+    "required_fields": [
+      "schema_version",
+      "responds_to_sha256",
+      "completed_tier",
+      "theorem",
+      "proof",
+      "verified_inputs",
+      "unverified_inputs",
+      "uniformity",
+      "moment_and_bad_event_table",
+      "hard_margin_bridge",
+      "conditional_future_use",
+      "answers",
+      "stopping_reason"
+    ],
+    "status_rule": "State proved_actual_model only when every probability input is substantiated. Otherwise state proved_conditional and give the smallest exact missing hypothesis.",
+    "no_extra_agenda": "A blocked result should end with one precise missing input, or the minimal list if genuinely unavoidable. Do not expand into new work packages."
+  }
+}

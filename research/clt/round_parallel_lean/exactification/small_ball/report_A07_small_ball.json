@@ -1,0 +1,76 @@
+{
+ "worker_id": "A07",
+ "task": "discharge KSRidgeSmallBall",
+ "summary": "tighter/small_ball.lean compiles (0 errors, 0 warnings). Formalized: L4 integrability of <W,R>; L1 lower bound from 2nd/4th moments; population small ball E|b-<W,R>| >= sqrt(frobRidge R+b^2)/(2 sqrt 240) (uses A06 actual_feature_moments, actual_feature_F1); finite Rademacher contraction principle; reduction ksRidgeSmallBall_of_deviation: SmallBallDeviation with a=1/(4 sqrt 240) implies KSRidgeSmallBall with c=1/3840 for any T, p. KSRidgeSmallBall is NOT yet unconditional: SmallBallDeviation remains open.",
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.memLp_frobPair_quadFeature",
+   "type": "@memLp_frobPair_quadFeature : ∀ {d : ℕ} (R : SqMat d), MeasureTheory.MemLp (fun g => (frobPair (quadFeature g)) R) 4 (stdGaussianPi d)",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.abs_moment_lower",
+   "type": "@abs_moment_lower : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {Y : Ω → ℝ}, MeasureTheory.MemLp Y 4 μ → ∀ {s K : ℝ}, 0 ≤ s → 0 < K → ∫ (ω : Ω), Y ω ^ 2 ∂μ = s ^ 2 → ∫ (ω : Ω), Y ω ^ 4 ∂μ ≤ K * s ^ 4 → s / (2 * √(2 * K)) ≤ ∫ (ω : Ω), |Y ω| ∂μ",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.population_smallBall",
+   "type": "@population_smallBall : ∀ {d : ℕ}, 0 < d → ∀ {R : SqMat d}, Matrix.IsHermitian R → ∀ (b : ℝ), √(frobRidge R + b ^ 2) / (2 * √(2 * 120)) ≤ ∫ (g : Fin d → ℝ), |b - (frobPair (quadFeature g)) R| ∂stdGaussianPi d",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.contraction_step",
+   "type": "@contraction_step : ∀ {T : Type u_1} [Nonempty T] (A x : T → ℝ) (φ : ℝ → ℝ), (∀ (u v : ℝ), |φ u - φ v| ≤ |u - v|) → ∀ {MA Mx : ℝ}, (∀ (τ : T), |A τ| ≤ MA) → (∀ (τ : T), |x τ| ≤ Mx) → (⨆ τ, A τ + φ (x τ)) + ⨆ τ, A τ - φ (x τ) ≤ (⨆ τ, A τ + x τ) + ⨆ τ, A τ - x τ",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.rademacher_contraction",
+   "type": "",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.sq_mean_abs_le",
+   "type": "@sq_mean_abs_le : ∀ {n : ℕ}, 0 < n → ∀ (y : Fin n → ℝ), (1 / ↑n * ∑ i, |y i|) ^ 2 ≤ 1 / ↑n * ∑ i, y i ^ 2",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_of_deviation",
+   "type": "@ksRidgeSmallBall_of_deviation : ∀ {d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ}, 0 < d → 0 < n → ∀ (g : Ω → Fin n → Fin d → ℝ) {T : ℝ} {p : ENNReal}, SmallBallDeviation μ (psdTraceSet d) g (1 / (4 * √240)) T p → KSRidgeSmallBall μ (psdTraceSet d) (fun ω i => quadFeature (g ω i)) (1 / 3840) T p",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_wArr_of_deviation",
+   "type": "@ksRidgeSmallBall_wArr_of_deviation : ∀ {d n : ℕ}, 0 < d → 0 < n → ∀ {T : ℝ} {p : ENNReal}, SmallBallDeviation (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => √↑d • v i) (1 / (4 * √240)) T p → KSRidgeSmallBall (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => quadFeature (√↑d • v i)) (1 / 3840) T p",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "build": {
+  "command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.small_ball",
+  "exit_code": 0
+ },
+ "open_gaps": [
+  "SmallBallDeviation mu (psdTraceSet d) g (1/(4 sqrt 240)) (A log d) p_d with p_d -> 0: needs symmetrization, the operator-norm bound for sum eps_i W_i (with trace duality <M,R> <= ||M||_op Tr R), and Markov. With Markov p_d decays only like C/sqrt(A) (with log-loss operator bound) or C/sqrt(A log d) (sharp covariance estimation), so the sharp bound is needed for p_d -> 0.",
+  "upper_fixed_integrated fixes p = 2exp(-q0^2 n/8); a general-p variant is needed if p_d comes from Markov."
+ ],
+ "interface_offers": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_wArr_of_deviation",
+   "type": "@ksRidgeSmallBall_wArr_of_deviation : ∀ {d n : ℕ}, 0 < d → 0 < n → ∀ {T : ℝ} {p : ENNReal}, SmallBallDeviation (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => √↑d • v i) (1 / (4 * √240)) T p → KSRidgeSmallBall (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => quadFeature (√↑d • v i)) (1 / 3840) T p"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_of_deviation",
+   "type": "@ksRidgeSmallBall_of_deviation : ∀ {d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ}, 0 < d → 0 < n → ∀ (g : Ω → Fin n → Fin d → ℝ) {T : ℝ} {p : ENNReal}, SmallBallDeviation μ (psdTraceSet d) g (1 / (4 * √240)) T p → KSRidgeSmallBall μ (psdTraceSet d) (fun ω i => quadFeature (g ω i)) (1 / 3840) T p"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.population_smallBall",
+   "type": "@population_smallBall : ∀ {d : ℕ}, 0 < d → ∀ {R : SqMat d}, Matrix.IsHermitian R → ∀ (b : ℝ), √(frobRidge R + b ^ 2) / (2 * √(2 * 120)) ≤ ∫ (g : Fin d → ℝ), |b - (frobPair (quadFeature g)) R| ∂stdGaussianPi d"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.rademacher_contraction",
+   "type": null
+  }
+ ],
+ "interface_requests": [
+  "A02/A06: provide a variant of upper_fixed_integrated with a general small-ball failure bound p (only an event bound is used)."
+ ]
+}

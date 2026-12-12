@@ -1,0 +1,240 @@
+{
+ "auditor": "A09",
+ "date": "2026-12-08",
+ "files_audited": [
+  "tighter/lower_conditional.lean (A03)",
+  "tighter/exactification_conditional.lean (A07, KSExactifierHyp)",
+  "tighter/upper_lemmas.lean (A02 definitions only: featW, frobGaussPoint, SmallBallGood)",
+  "tighter/upper_conditional.lean (A02)"
+ ],
+ "pending": "none for hypotheses; upper tendsto corollaries are missing (see upper section).",
+ "method": "Source reading of the definitions and of how each hypothesis is consumed. I did not compile; compilation/axiom checks belong to the final integration audit.",
+ "verdict": "accept for the 2026-12-09 final theorems (earlier gap in lower_conditional.lean fixed by lower_final.lean)",
+ "first_invalid_step": "KSBoxComparisonHyp and GaussianWitnessHyp quantify over a FREE reference law nu (any probability measure on Fin m -> Mat d, Mat d = all real d x d matrices). Take nu d = Dirac at G = 0. Then GaussianWitnessHyp holds trivially (R = I is in the box, <0,I> = 0, ||I||_F^2 = d <= 625 d). Also phiVal 0 beta box = 2 beta (the ridge minimum, attained at R = I, c = 0, since (2/d)||R||_F^2 >= 2 when Tr R = d). So KSBoxComparisonHyp with nu = delta_0 says exactly V: exists C', P_std(phiVal(features v, beta_L, box_K) > C' beta_L) -> 0. No nu makes it weaker, because phiVal of any array is >= 2 beta. The pair (hcmp, hwit) is therefore equivalent to the W-only value bound V. It encodes neither KS Thm 2.9 nor FIT_G, despite the names.",
+ "per_hypothesis": [
+  {
+   "name": "KSBoxComparisonHyp m beta box nu",
+   "true_in_intended_model": "yes, with nu = frobGaussSample law (KS Thm 2.9 (27) + Lemma 2.11 + anchor Markov on the moving box, prose Sec. 2-3 of lower_proof.md, audited)",
+   "vacuous_or_trivial": "Not vacuous. Because nu is free, its content collapses to V (see first_invalid_step); V is a true, nontrivial statement about the actual model (it is the conclusion of prose Sec. 3)",
+   "faithful": "no: the name and docstring claim KS comparison with Gaussian reference features, but nu is not fixed to the Gaussian law",
+   "smuggles_conclusion": "no: V is an intermediate value bound; HW and exactification are still required for fitProb -> 1"
+  },
+  {
+   "name": "GaussianWitnessHyp m box nu",
+   "true_in_intended_model": "yes for nu = iid frobGauss features (FIT_G, prose Sec. 1, audited)",
+   "vacuous_or_trivial": "trivially satisfiable by nu = delta_0 (R = I)",
+   "faithful": "no, for the same reason",
+   "smuggles_conclusion": "no"
+  },
+  {
+   "name": "LOOHansonWrightHyp m beta eps box",
+   "true_in_intended_model": "yes. It is stated for all eps-approximate LOO minimizers, which is stronger than the prose (exact minimizers), but still true. The LOO ridge makes F^(k) 2beta(2/d)-strongly convex in R on the convex box, so ||R - R^(k)||_F^2 <= eps d/(2 beta) = d/(8(m+1)). Hence |<W_k, R - R^(k)>| <= ||W_k||_F * sqrt(d/(8(m+1))) = O(1) on {max_k ||W_k||_F^2 <= 2d}. The exact-minimizer Laurent-Massart bound holds because ||R||_op <= 2450/f_K = o(sqrt(d/L)) on the box. 'For all A > 0 exists M' matches prose (L3).",
+   "vacuous_or_trivial": "no (requires a genuine Gaussian-chaos tail; Fin m indices, standard points)",
+   "faithful": "yes (eps-version of prose Sec. 4)",
+   "smuggles_conclusion": "no"
+  },
+  {
+   "name": "KSExactifierHyp m",
+   "true_in_intended_model": "yes at m = mMinus (alpha -> 1/4 < 1/2), with ||Delta||op encoded as QFBound (symmetric + |x^T Delta x| <= r|x|^2), L = log(e d) >= log d, and the 'for all B >= ||y||_inf' form equivalent to KS Thm 1.9 (checked against KS p.9 and the proof p.15)",
+   "vacuous_or_trivial": "no: it quantifies over all y in Range(A_W) for the actual features (gg^T - I)/sqrt d of standard points",
+   "faithful": "yes. Range over all of Mat d (nonsymmetric R) equals the symmetric range, since <W,R> = <W,sym R>.",
+   "smuggles_conclusion": "no: a fit additionally needs an R_hat >= aI with small residual radius, supplied by the other hypotheses plus lower_rate (proved)"
+  },
+  {
+   "name": "hpar/hrate in lower_tendsto_one_generic",
+   "status": "discharged in Lean by lower_endpoint_tendsto_one_conditional (lower_rate, eventually_fK_le etc.), not assumed in the final theorem"
+  },
+  {
+   "name": "K > 0 (instead of K >= K_*)",
+   "status": "legitimate. Condition (P) is asymptotic: sqrt(beta_L)/f_K = (K L^(2/7))^(-1) -> 0, so every K > 0 works eventually. The prose K_* is needed only for a non-asymptotic statement."
+  }
+ ],
+ "model_semantics": [
+  "features v = (sqrt d)^-1 (v v^T - 1) on stdGaussianSample (N(0,I_d) points). fitProb is transferred via tendsto_fitProb_one_of_std_subset (model_bridge noFitProb_eq_stdNoFitProb). Consistent with the KS normalization.",
+  "lowerBox requires LoewnerLB (includes IsSymm) for R and bI - R, plus Tr R = d. This is the closed box, matching prose Sec. 3.",
+  "Outer-measure use (measure_mono, measure_union_le, Measure.prod_prod for arbitrary sets) is sound for upper bounds and for Tendsto to 0. It does not make the hypotheses easier: for the measurable (usc) events of the intended model, outer measure equals measure."
+ ],
+ "upper_definitions_checked": [
+  "featW d v = (sqrt d)^-1((sqrt d v)(sqrt d v)^T - 1) on the project's N(0,I/d) points: correct bridge to g = sqrt d v.",
+  "frobGaussPoint = law of sqrt(2/d)(X+X^T)/2: diagonal variance 2/d, off-diagonal variance 1/d. Correct Sigma = (2/d) Id in Frobenius coordinates.",
+  "SmallBallGood A c Z: R PosSemidef with trace d, any b, A log d <= (2/d)||R||_F^2 + b^2 implies c(...) <= (1/n) sum (b - <Z_i,R>)^2. Faithful to KS (76) on the closed slice, as used in Lemma FR."
+ ],
+ "corrections": [
+  "Preferred fix: replace KSBoxComparisonHyp + GaussianWitnessHyp by a single honest W-only hypothesis, e.g. LowerValueBoundHyp m beta box := exists C, Tendsto (fun d => stdGaussianSample d (m d) {v | not phiVal (features v) (beta d) (box d) <= C * beta d}) atTop (nhds 0), documented as 'consequence of KS Thm 2.9 + Lemma 2.11 + FIT_G'.",
+  "Alternative fix, if the comparison structure is to be visible: remove nu as a free argument and fix nu d := frobGaussSample d (m d) (pushed to Fin m -> Mat d), so that GaussianWitnessHyp is genuinely FIT_G and KSBoxComparisonHyp genuinely KS Thm 2.9 on the box.",
+  "In either case, update docstrings and the ledger so that no hypothesis is described as 'KS Theorem 2.9' unless nu is the Gaussian feature law.",
+  "The conditional theorem is sound as stated (no false or hollow hypothesis); the issue is labeling and faithfulness, and the hypothesis set is effectively weaker than advertised (V instead of KS comparison + FIT_G)."
+ ],
+ "corrected_statement": "lower_tendsto_one_conditional (K > 0) holds conditional on: V (W-only value bound on the moving box at beta_L; this is what hcmp + hwit amount to for free nu), LOOHansonWrightHyp (eps-version) and KSExactifierHyp. All three are true in the intended model by the audited prose (KS Thm 2.9/Lemma 2.11 + FIT_G give V). None smuggles the conclusion.",
+ "upper_conditional": {
+  "verdict": "accept_with_corrections",
+  "per_hypothesis": [
+   {
+    "name": "HMean Cm n0",
+    "statement": "for all d,n>=1, 0<beta<=1, gamma>0 with n0<=n gamma: |E_gaussianSample PhiB(featArr v) - E_frobGaussSample PhiB G| <= Cm/beta^2 ((n gamma)^(-1/2) + d^(3/2)/n)",
+    "true": "yes. KS (25) is non-asymptotic in (N,n); Lambda_ref<=4/beta; sqrt(dim V)(tau/lambda+1)<=d(C_reg d^(1/2)/2+1)<=C d^(3/2) for all d>=1. PhiB is usc, hence Borel, and 0<=PhiB<=anchor in L^1, so the Bochner integrals are genuine (the 0-convention is not exploited)",
+    "faithful": "yes. Both laws are fixed (gaussianSample with featW = feature of g=sqrt(d) v; frobGaussSample with the correct (2/d)Id covariance); traceDomain = PosDef with trace d = R_d^o; barrier -log det",
+    "smuggles": "no"
+   },
+   {
+    "name": "HVar Cv n0",
+    "true": "yes (KS (26), W part, plus MemLp 2 from 0<=PhiB<=F_W(I,0;beta) in L^2)",
+    "faithful": "yes",
+    "smuggles": "no"
+   },
+   {
+    "name": "HIntG n0",
+    "true": "yes (measurability fact)",
+    "faithful": "yes",
+    "smuggles": "no"
+   },
+   {
+    "name": "HSb A c q0 dR",
+    "true": "yes for KS's absolute A,c_sb,q0,d_R (audited, incl. KM15 Thm 2.1)",
+    "degenerate_choices": "c<=0 would make it trivial, but the theorem requires 0<c. q0=0 makes HSb trivial (bound 2), but then the quantitative conclusion is also trivial (fitProb<=2+...), so no hollow result. Large A only enlarges K0 = sqrt(196(A+4+Cm(sqrt5+5))). Existential use of the constants is legitimate.",
+    "faithful": "yes (KS (76) on the closed PSD trace-d slice)",
+    "smuggles": "no"
+   },
+   {
+    "name": "HGap",
+    "true": "yes (GAP_G, audited; Phi0 is the inf over R_d^o, which is >= the inf over R_d)",
+    "faithful": "yes (center d = d(d+1)/4 = mu_d)",
+    "smuggles": "no"
+   }
+  ],
+  "issues": [
+   "The module docstring advertises upper_tendsto_zero_conditional and upper_tendsto_zero_sq_conditional, but the file contains only upper_quantitative_conditional. The sequence corollary is not yet formalized. When added, it must assume 0<q0 (and use HSb's q0>0) so that 2exp(-q0^2 m/8)->0.",
+   "No free law, so the nu-collapse problem of the lower file does not occur here."
+  ],
+  "notes": "The deterministic chain fit_subset_bad and the scalar lemmas match the audited prose (Theorem U). Compilation and axioms were not checked by me in this pass."
+ },
+ "addendum_2026-12-09": {
+  "build": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.stretch_conditional tighter.lower_final tighter.upper_integrated3 -> exit 0, 'Build completed successfully', no error/sorry lines in the raw log (linter warnings only). I did not rely on check_file.py.",
+  "axioms": "Scratch file with #print axioms, run with lake env lean (exit 0): stretch_window_conditional, lower_tendsto_one_final and upper_tendsto_zero_integrated4 each depend only on [propext, Classical.choice, Quot.sound].",
+  "stretch_conditional (A08), Stretch.stretch_window_conditional": {
+   "verdict": "accept",
+   "laws": "Fixed laws throughout: gaussianSample/featArr (actual), frobGaussSample (Gaussian reference, covariance (2/d)Id), hybridLaw = product of featLaw (pushforward of gaussianPoint under featW) and frobGaussPoint rows. No free measure.",
+   "conclusion": "RelativeWindow (K d^(-1/8)) = CenteredWindow center f: for every m, eventually m<=(1-f)mu_d gives fitProb->1, and eventually m>=(1+f)mu_d gives fitProb->0. This is the intended two-sided goal; K is existential, K>0.",
+   "per_hypothesis": [
+    {
+     "name": "KSMomentForm C n0",
+     "true": "yes: Theorem 2.9' (audited) with sqrt(dimV)(tau/lambda+1)<=C d sqrt d for all d>=1 (KS Prop 2.6) and n0 universal. No beta<=1 restriction is needed and none is imposed. The MemLp/integrability conjuncts are true (0<=Phi<=anchor).",
+     "non_vacuous": "The premise LOOScaleMoments is not vacuously true: for both AdmissiblePair cases the LOO objective (gamma>0 barrier blowing up at the relative boundary, bounded D, ridge coercive in b) attains a unique minimizer for EVERY array Z, so a selection exists, is unique, and is continuous hence measurable. The moments are therefore genuine, and S>=2 forces M1,M2>0, so the hypothesis cannot be used with fake moments.",
+     "faithful": "yes. The premise quantifies over all hybrid patterns, a superset of the Lindeberg and Efron-Stein arrays, so the hypothesis is (harmlessly) weaker than Thm 2.9'.",
+     "smuggles": "no"
+    },
+    {
+     "name": "MainLemmaHyp Mbar d1",
+     "true": "yes (Main Lemma; for beta>=1/d and n>=d^2/8, E S^2<=A'^2+C(1+beta^-2)/m<=const; it also covers beta>1; holds for every box 0<a<1<b since I is in it)",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "HybridSmallBallHyp A c q0 dR",
+     "true": "yes (Lemma B with q0=9/1600, c=q0/32, absolute A; uniform over patterns; n>=d^2/9 and d>=dR give m>=m0)",
+     "degenerate": "c>0 and q0>0 are required by the theorem, so no trivial instance",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "Upper.HGap",
+     "true": "yes (GAP_G, audited)",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "GaussMeanBoxHyp CG",
+     "true": "yes with CG=1251: FIT_G on the event (failure 2e^(-f^2 d^2/1024)+4e^(-d/2), uniform in n<=(1-f)mu_d), F_G(I,0;beta) off the event with E F^2<=16, then KS Lemma 2.11 with eps=1/n, B(I)=0, theta=2d. The witness spectrum [f/49,1225/f] lies in the open box.",
+     "faithful": "yes (Step S1)",
+     "smuggles": "no"
+    },
+    {
+     "name": "LOOHansonWrightUniform",
+     "true": "yes with M independent of K: M=4sqrt(12A)+117600+O(1). The operator term 117600 L/(f sqrt d)<=117600 L/d^(3/8)<=117600 sqrt L for K>=1, d>=3. The eps-minimizer slack is ||R-R^(k)||_F^2<=eps d/(2beta)=d/(8(m+1)), times ||W_k||_F<=sqrt(2d) w.h.p., i.e. O(1).",
+     "faithful": "yes (eps-version of L3, box only)",
+     "smuggles": "no"
+    },
+    {
+     "name": "ExactifierUniform CT",
+     "true": "yes: KS Thm 2.3/1.9 at n=floor(0.3 d^2) (alpha=0.3<1/2) implies it for every m<=0.3d^2 by restriction (lambda supported on the first m coordinates; Lemma 2.2 duality for the subsample; the first m points have the m-sample law), with L=log(ed)>=log d. m=0 is trivial (Delta=0). A03's p_T rate is not needed for the Tendsto form.",
+     "faithful": "yes",
+     "smuggles": "no"
+    }
+   ]
+  },
+  "lower_final (A03), lower_tendsto_one_final": {
+   "verdict": "accept",
+   "fix_confirmed": "refFeatureSample d n = pushforward of designMeasure (MatE d) n (iid stdGaussian on d x d with Frobenius inner product, i.e. iid N(0,1) entries) under featG = sqrt(2/d)(X+X^T)/2. Diagonal variance 2/d, off-diagonal 1/d: the intended Gaussian feature law. The free-nu collapse of the earlier audit is removed: GaussianWitnessHyp is now genuinely FIT_G, and KSBoxComparisonHyp is genuinely KS Thm 2.9 (27) + Lemma 2.11 under the independent coupling (valid, since (27) follows from marginal means and variances).",
+   "per_hypothesis": [
+    {
+     "name": "KSBoxComparisonHyp (refFeatureSample)",
+     "true": "yes",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "GaussianWitnessHyp (refFeatureSample)",
+     "true": "yes (FIT_G, prose Sec. 1)",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "KSDualityLemma",
+     "true": "yes. Deterministic finite-dimensional norm duality: min{||Delta||op : Delta symmetric, A_W Delta=y} = sup{<lambda,y> : lambda perp 1, ||L* lambda||_* <=1}; the min is attained (closed affine set, coercive norm). NucLe(M,1) is the dual-unit-ball form of ||M||_*<=1 for symmetric M=adjMap v x. Kernel directions of L* restricted to 1-perp are orthogonal to y in Range(A_W), so the premise is consistent.",
+     "faithful": "yes (KS Lemma 2.2)",
+     "smuggles": "no: it yields Delta only from a dual bound, which must come from the three probabilistic hypotheses"
+    },
+    {
+     "name": "KSUpperHyp",
+     "true": "yes (KS (45): ||L*z||_*<=C d||z||_2 w.p. ->1; audited (A3))",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "KSSparseHyp",
+     "true": "yes (KS Prop 3.3 (48): for all C0 exists c, with the quantifier order matching KS)",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "KSLightTailHyp",
+     "true": "yes (KS Prop 3.4: K, gamma depend only on alpha, K_x and the bound holds for every fixed C0; IsLight matches ||t||_inf^2<=||t||_2^2/(Kd); NucGe in approximate-certificate form)",
+     "faithful": "yes",
+     "smuggles": "no"
+    }
+   ],
+   "discharged": "LOO Hanson-Wright (looHansonWrightHyp_lowerK) and the exactifier assembly (ksExactifierHyp_of_subLemmas) are now Lean proofs (they compile, and the axioms are clean through the final theorem)."
+  },
+  "upper_integrated3 (A02), upper_tendsto_zero_integrated4": {
+   "verdict": "accept",
+   "conclusion": "0<K0 and, for every K>K0 and every m with eventually (1+f_K)mu_d<=m(d), fitProb->0. This closes the missing tendsto corollary flagged earlier.",
+   "per_hypothesis": [
+    {
+     "name": "GordonEscapeStatement (MatE d), for all d",
+     "true": "yes: for every k and compact nonempty T in the unit sphere, P(inf_{v in T}||Yv|| <= E||g_k|| - w(T) - t) <= e^(-t^2/2). This is Gordon's E inf >= E||g_k|| - w(T) plus Gaussian concentration of the 1-Lipschitz function inf_T||Yv||. gaussWidth is well defined (the sup over compact T is continuous and <=||g||).",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "KSMeanBound (hmean, all d,n,beta<=1,gamma, n gamma>=n0)",
+     "true": "yes (KS (25) with Lambda_ref<=4/beta; reference law fixed = designMeasure pushed by featG)",
+     "faithful": "yes",
+     "smuggles": "no"
+    },
+    {
+     "name": "SmallBallDeviation with a=1/(4 sqrt 240), T=A log d, failure pd->0",
+     "true": "yes for every fixed A>0. Symmetrization plus contraction (|.| is 1-Lipschitz) give E sup_{sigma^2>=A log d}(P-P_n)|f| <= 2(d/sqrt(A log d)) E||n^-1 sum eps W||_op + 2n^(-1/2), which is <= C/sqrt(A log d)+2n^(-1/2) -> 0 by the Gaussian covariance bound (Lemma C, C/d). Markov then gives pd->0. With KS's weaker (74) the expectation is only O(1/sqrt A); then one needs either the sharp Gaussian bound or a concentration argument (e.g. Talagrand/Bousquet) for pd->0. Record this dependency.",
+     "degenerate": "pd must tend to 0 and a is fixed; a large A only enlarges K0. No trivial instance.",
+     "faithful": "yes (KM15 empirical-process part, L1 form)",
+     "smuggles": "no"
+    }
+   ],
+   "discharged": "KS (26) variance (variance_barrierPhi_std_le, 2280/(beta^2 n)) and the small-ball reduction (ksRidgeSmallBall_wArr_of_deviation) are Lean proofs."
+  },
+  "overall": "All three final theorems compile, and their axioms are clean. Every remaining named hypothesis is true in the intended model, faithful to the audited prose, non-vacuous and does not smuggle the conclusion. The earlier free-nu defect is fixed in lower_final.lean.",
+  "notes": [
+   "SmallBallDeviation's pd->0 for fixed A uses the sharp Gaussian Rademacher bound (or a concentration step), not KS (74) alone; label it in the ledger.",
+   "lower_tendsto_one_conditional with free nu still exists in lower_conditional.lean; the integration should use lower_tendsto_one_final only."
+  ]
+ }
+}

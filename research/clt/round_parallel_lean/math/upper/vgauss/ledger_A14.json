@@ -1,0 +1,137 @@
+[
+ {
+  "name": "gB_mul_transpose",
+  "kind": "lean_decl",
+  "statement": "B B^T = I for B_{jk} = b_j(matIdx k), b orthonormal",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.gB_mul_transpose",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "coordZ_rowFeatG_embedMat",
+  "kind": "lean_decl",
+  "statement": "<rowFeatG(embedMat y), b_j> = sqrt(2/d) (B y)_j, i.e. coordZ b ∘ rowFeatG ∘ embedMat = gaussY sqrt(2/d) (gB b)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.coordZ_rowFeatG_embedMat",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "lawG_eq_map",
+  "kind": "lean_decl",
+  "statement": "KSMean.lawG d = (stdGaussianPi (d*d)).map (rowFeatG ∘ embedMat)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.lawG_eq_map",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "prop_2_16_lawG",
+  "kind": "lean_decl",
+  "statement": "∫ (ellZ b (blocks H⁻¹) - E_G)^2 dlawG ≤ 2 β⁻² N (√2+1)^2 (same hyps as prop_2_16_lawW; λ=σ²=2/d)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.prop_2_16_lawG",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "integrable_ellZ_sub_sq_lawG",
+  "kind": "lean_decl",
+  "statement": "Integrable ((ellZ b Q v c z - m)^2) (lawG d)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.integrable_ellZ_sub_sq_lawG",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "integrable_ellZ_sub_sq_lawW",
+  "kind": "lean_decl",
+  "statement": "Integrable ((ellZ b Q v c z - m)^2) (lawWg (stdGaussianPoint d) quadFeature)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.integrable_ellZ_sub_sq_lawW",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "integral_ellZ_lawW_eq_lawG",
+  "kind": "lean_decl",
+  "statement": "E_W ellZ = E_G ellZ for symmetric orthonormal b (covariance matching)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.integral_ellZ_lawW_eq_lawG",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "V_bound_both",
+  "kind": "lean_decl",
+  "statement": "let ℓ := ellZ b (blockQ H⁻¹) (blockV H⁻¹) (blockC H⁻¹); ℓbar := E_W ℓ: both integrabilities and ∫(ℓ-ℓbar)^2 ≤ 2β⁻²N(√(30000/d)/(2/d)+1)^2 under lawW and lawG",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.V_bound_both",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "V_input_rowG",
+  "kind": "lean_decl",
+  "statement": "∃ V>0, √V ≤ √2(√7500+1)/β·(d√d) (N ≤ d²) and the four V facts of V_bound_both with ≤ V",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_vgauss.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSMeanGen.V_input_rowG",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ }
+]

@@ -1,0 +1,76 @@
+{
+ "auditor": "A09",
+ "date": "2026-12-09",
+ "primary_source": "Adamczak-Litvak-Pajor-Tomczak-Jaegermann, arXiv:0904.4723 (opened): Def. 2.1/2.2 (psi_r norm; psi_r VECTOR requires X centered), (3.2)-(3.3), Thm 3.2, Thm 3.3, Sec. 5 (A_m, B_m, C_m = max|X_i|), Thm 5.1 (5.1),(5.2), Sec. 5.1 proof of Thm 3.2.",
+ "targets": [
+  "ALPTJ33 (tighter/exact_upper_conditional.lean:50)",
+  "ALPTJ51 (round_parallel_lean/geometry/ALPTJ_PLAN.md, 'L0 decision analysis'; not yet in tighter/alptj_defs.lean)",
+  "A04 derivations 1-3 in the same section"
+ ],
+ "verdict": "accept_with_corrections",
+ "Q1_ALPTJ33_false": {
+  "status": "verified (false)",
+  "argument": "The paper deduces Thm 3.3 from Thm 3.2, which requires m log^2(2N/(theta m)) <= theta^2 n; the RIP bound is linear in rho = sqrt(m/n) log(eN/(m sqrt(m/n))) only in that regime. The Lean ALPTJ33 asserts it for all m <= min(N,n). Explicit counterexample: X_i in R^n with iid symmetric Laplace(1) coordinates (centered, psi_1 vector with absolute psi by Bernstein), m = n, N = e^(n^(1/4)). Fix a row k, let J be the n columns with the largest |A_kj| (each about log(N/n)), and z_j = sign(A_kj)/sqrt n on J. Then (Az)_k ~ sqrt(n) log(N/n), so |Az|^2/n >= log^2(N/n). ALPTJ33 allows only delta <= C(psi K+K')^2 log(eN/n) + theta, linear in log(N/n) -> infinity. Meanwhile its right-hand side -> 0: the exponential term is exp(-c sqrt n log), and the norm events are at most N n exp(-c sqrt(theta n)) -> 0. So the hypothesis is false, and any theorem assuming it is vacuous. Consistent with A04's 'spiky' remark (delta ~ log^2) and with Thm 5.1's quadratic dependence."
+ },
+ "Q2_ALPTJ51_faithful_and_true": {
+  "status": "plausible_unverified as written; verified after adding centering",
+  "checks": [
+   "Constants: r=1 gives s=(1-r)_+=0 and q=1, so B = C0 psi K sqrt(m) log(2N/(theta m)), and the probability is (1+3 log m) exp(-2K sqrt(m) log(2N/(theta m))). Matches (5.1) exactly.",
+   "Quantifiers: exists absolute C0, for all n, N, 1<=m<=N, theta in (0,1/4), K>=1. Matches Thm 5.1; m<=n is not required, correctly.",
+   "Normalization: BmLe is |(|sum z_i X_i|^2 - sum z_i^2|X_i|^2)| <= b^2 over m-sparse unit z, which is (3.2) squared. Psi1Le is the Def. 2.1 Orlicz condition E exp(|Y|/psi) <= 2 for every unit linear form, i.e. the weak psi_1 norm of Def. 2.2.",
+   "Random C_m replaced by a deterministic c on {all |X_i| <= c}: on that event max{B^2, C_m B, 24 theta C_m^2} <= max{B^2, cB, 24 theta c^2}, and the Lean event uses strict exceedance. The Lean event is contained in the paper's event, so it is implied by (5.1).",
+   "Independence: Measure.pi of the row laws. Correct."
+  ],
+  "gap": "The paper's psi_r vectors are CENTERED (Def. 2.2), and the proof uses Bernstein for zero-mean sums (Lemma 2.3, inside Lemmas 5.2/5.3). The Lean ALPTJ51 quantifies over all nu with a psi_1 bound on linear forms but no centering hypothesis. The non-centered case is not covered by the paper. It is probably true with a larger C0 (the mean is at most psi log 2 and its contributions are O(m psi^2 log)), but it is unproved.",
+  "fix": "Add the hypothesis (for all i k, integral x k d(nu i) = 0) to ALPTJ51. All our applications (featVec rows = vec(g g^T - I), Gaussian points) are centered."
+ },
+ "Q3_derivations": [
+  {
+   "item": "(45)/KSFrobUpperHyp, theta=1/8, K=1, c=2 sqrt n",
+   "status": "verified",
+   "note": "m = N <= A0 n gives log(16N/m) = log 16. Then B^2, cB, 24 theta c^2 = 3c^2/... all O(n), so B_m^2 <= C n, A_m^2 <= B_m^2 + C_m^2 <= C n, and the operator norm of the n x N feature matrix is <= C sqrt(n) = C d, which is (45) after W = featVec/sqrt d. psi for featVec: <g g^T - I, Y> = g^T sym(Y) g - tr Y is centered with psi_1 <= C||Y||_F by Hanson-Wright, absolute. Norm event |featVec|^2 <= 4 d^2 w.h.p. Correction: in the UNIFORM version (all m(d) <= 0.3 d^2, including bounded m) the failure bound (1+3 log m) e^(-2 sqrt(m) log 16) does not tend to 0. Apply ALPTJ51 at N' = floor(0.3 d^2) and use subsample monotonicity of UpperGood instead; A04's 'm -> infinity uniformly' is not literally true for arbitrary m(d)."
+  },
+  {
+   "item": "(44) Gram RIP, theta_d = log d sqrt(log d/d), c = 2d, m = floor(C0 d log d)",
+   "status": "verified",
+   "note": "log(2N/(theta_d m)) ~ 1.5 log d, so B^2/n ~ C K^2 log^3 d/d = C K^2 theta_d^2, cB/n ~ C theta_d and 24 theta_d c^2/n = 96 theta_d. Hence sup over |I|<=m of the off-diagonal part of Q_I - I is <= B_m^2/n <= C theta_d, with Q_I = <X_i,X_j>/n since <W_i,W_j>/d = <featVec_i,featVec_j>/d^2. The diagonal part | |X_i|^2/n - 1 | <= C(log d/sqrt d + 1/d) <= theta_d w.h.p. (union over N). So GramRIP(C theta_d) holds, matching KS44GoodLog2's epsilon = C log d sqrt(log d/d). The failure (1+3 log m) exp(-2K sqrt(m) 1.5 log d) -> 0. The same uniform-in-m caveat applies: for N < m use monotonicity from the larger sample."
+  },
+  {
+   "item": "(44) column bound directly for Gaussians, ||X_I||^2 <= C d log^2 d",
+   "status": "verified",
+   "note": "Fixed I with |I| = s: P(||X_I|| >= sqrt s + sqrt d + t) <= e^(-t^2/2) (Gordon/Davidson-Szarek plus Gaussian concentration). Union over at most N^s sets of size s = floor(C0 d log d) (smaller sets are subsets) with t^2 = 4 s log N gives failure <= N^(-s) -> 0, and ||X_I|| <= C sqrt(s log N) = C sqrt(d) log d. This is exactly KS (44b). A04 is also right that Thm 5.1 (B^2 ~ m log^2(N/m) ~ d log^3 d) is too weak by one log for this part."
+  }
+ ],
+ "corrections": [
+  "Add centering (integral x k d(nu i) = 0) to ALPTJ51 before it is used as a hypothesis; otherwise it is not a statement of the paper.",
+  "Uniform-in-m consumers (KSUpperUniform, KS44Uniform with Log2) must derive small-m sequences by subsample monotonicity from the m = floor(0.3 d^2) instance, not by direct application of ALPTJ51.",
+  "Retire ALPTJ33 everywhere (it is false), and also ALPTJThm32's consumers only if they rely on the out-of-regime form. ALPTJThm32 as written includes its regime condition m log^2 <= theta^2 n and is consistent with the paper's Thm 3.2 (also needs centering)."
+ ],
+ "corrected_statement": "ALPTJ51 + centering is a faithful, true statement of ALPTJ Thm 5.1 (5.1), r = 1. From it: (45) (operator norm <= C d), uniformly via monotonicity; and the (44) Gram RIP at C log d sqrt(log d/d). The (44) column bound C^2 d log^2 d follows from a direct Gaussian union bound. ALPTJ33 is false.",
+ "addendum_frob_window_theorems": {
+  "theorems": [
+   "two_sided_window_of_frob",
+   "two_sided_window_one_fifteenth_of_frob",
+   "stretch_window_of_frob (tighter/exact_ks44fix_conditional.lean)"
+  ],
+  "build": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_ks44fix_conditional -> exit 0, 'Build completed successfully (20509 jobs)', no error/sorry lines in the raw log.",
+  "axioms": "lake env lean scratch (exit 0): all three theorems depend only on [propext, Classical.choice, Quot.sound].",
+  "import_closure_scan": "Recursive scan of the 1130 project-local modules imported by tighter.exact_ks44fix_conditional, comments stripped: no sorry, native_decide, top-level axiom, admit, implemented_by or extern.",
+  "KSFrobUpperHyp": {
+   "statement": "for all A0>0 there exist C>0 and phi->0 such that for all p, n with n <= A0 p^2: P_std(p-dim, n points)(not FrobUpperGood C) <= phi(p), where FrobUpperGood C z: sum_i (z_i^T A z_i - tr A)^2 <= C^2 p^2 ||A||_F^2 for every symmetric A.",
+   "true": "yes. This is KS Prop 3.1 (45) for unnormalized features z z^T - I: ||L_X R||_2 <= C sqrt(p)||R||_F for W = (zz^T-I)/sqrt p, i.e. an operator norm <= C p. It follows from ALPTJ51 (+centering) at m = N = floor(A0 p^2): rate log 16, B_m^2 <= C n, A_m^2 <= C p^2, psi_1 by Hanson-Wright, and norm event |featVec| <= 2p. Uniformity over all n <= A0 p^2 (including small n) holds by restriction monotonicity (frobUpperGood_restrict, proved): take phi(p) := P(not FrobUpperGood at n = floor(A0 p^2)), which -> 0. Also checked against the counterexample risk for the I direction: sum(|z|^2-p)^2 ~ 2np <= 2A0 p^3 <= C^2 p^3.",
+   "quantifiers": "A0 first, then C and phi. C may depend on A0, as in KS (C(C0,...)). Correct.",
+   "vacuous": "no (C>0 fixed, phi->0 required; a large C only weakens downstream constants)",
+   "smuggles": "no"
+  },
+  "KS44UniformLog2Hyp": {
+   "statement": "for all C0>0 there exists C>0 such that, for every m(d) with eventually m <= 0.3 d^2, P_std(not KS44GoodLog2 C C0) -> 0. KS44GoodLog2 C C0: for every I with |I| <= C0 d log d, GramRIP(C log d sqrt(log d/d)) and ColBound(C^2 d log^2 d).",
+   "true": "yes. The GramRIP part is ||Q_I - I||op <= C (log d)^(3/2)/sqrt d, which is KS (44a); it follows from ALPTJ51 at theta_d with the diagonal norm concentration (see Q3). The ColBound part is ||X_I|| <= C sqrt(d) log d, which is KS (44b); it follows from the direct Gaussian union bound. Uniform in m via restriction to the first m points (monotonicity proved in exact_upper44_uniform_conditional.lean), applied at m = floor(0.3 d^2). The log^2 column bound is the correct KS form, unlike the false KS44Good.",
+   "quantifiers": "for all C0, there exists C. Correct (C depends on C0). In stretch_window_of_frob, K and gamma come from ksLightTailUniform_of_frob (derived from KSFrobUpperHyp, not assumed), then C0 = 5K, then C44 = C(5K). No circularity.",
+   "vacuous": "no",
+   "smuggles": "no"
+  },
+  "status_of_upstream": "In Lean, KS44UniformLog2Hyp is currently obtained only from the FALSE ALPTJ33 (ks44UniformLog2Hyp_of_alptj). It must be re-derived from ALPTJ51 + centering (Gram part) and the Gaussian union bound (column part). Until then, the two hypotheses are true named assumptions, not Lean theorems.",
+  "verdict_for_window_theorems": "meaningful. Both hypotheses are true statements about the actual Gaussian model and faithful to KS (45)/(44) with the log^2 d column bound. The three theorems are sound conditional results with clean axioms."
+ }
+}

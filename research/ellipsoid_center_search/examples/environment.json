@@ -1,0 +1,35 @@
+{
+  "packages": {
+    "cvxpy": {
+      "available": true,
+      "version": "1.9.4"
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.3.5"
+    },
+    "scipy": {
+      "available": true,
+      "version": "1.17.0"
+    },
+    "threadpoolctl": {
+      "available": true,
+      "version": "3.6.0"
+    },
+    "torch": {
+      "available": false,
+      "error": {
+        "message": "No module named 'torch'",
+        "type": "ModuleNotFoundError"
+      }
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "projection_backend": "explicit CPU scipy.linalg.eigh",
+  "python": "3.12.16",
+  "xpu": {
+    "available": false,
+    "devices": [],
+    "reason": "PyTorch is not importable"
+  }
+}

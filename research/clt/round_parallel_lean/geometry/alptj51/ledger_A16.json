@@ -1,0 +1,166 @@
+{
+ "worker_id": "A16",
+ "items": [
+  {
+   "name": "ALPTJ51c",
+   "kind": "interface",
+   "statement": "ALPTJ (arXiv:0904.4723) Thm 5.1 (5.1), r=1, per-c form, for CENTERED rows: A04's ALPTJ51 plus the hypothesis (∀ i k, ∫ x, x k ∂(ν i) = 0)",
+   "prose_status": "conditional (paper theorem; Def 2.2 of the paper requires centering)",
+   "lean_status": "definition (Prop)",
+   "file": "tighter/alptj51_consumers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ALPTJ51c",
+   "axioms": "n/a",
+   "remaining_assumptions": [
+    "ALPTJ51c itself is the external hypothesis (W1-W3 are formalizing it)"
+   ]
+  },
+  {
+   "name": "alptj51c_of_alptj51",
+   "kind": "lean_decl",
+   "statement": "ALPTJ51 → ALPTJ51c",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj51_consumers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.alptj51c_of_alptj51",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ALPTJ33Boundedc",
+   "kind": "interface",
+   "statement": "A04's ALPTJ33Bounded R C c with the coordinatewise centering hypothesis added",
+   "prose_status": "n/a",
+   "lean_status": "definition",
+   "file": "tighter/alptj51_consumers_bounded_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ALPTJ33Boundedc",
+   "axioms": "n/a",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "alptj33Boundedc_of_51c (step 1)",
+   "kind": "lean_decl",
+   "statement": "ALPTJ51c → ∀ R ≥ 0, ∃ C c, 0 < C ∧ 0 < c ∧ ALPTJ33Boundedc R C c  (C = max 48 (9C₀²R+3C₀+24), c = 1/8, θ = min(ρ,1/8), cutoff K'√n)",
+   "prose_status": "proved",
+   "lean_status": "formalized (conditional on ALPTJ51c)",
+   "file": "tighter/alptj51_consumers_bounded_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.alptj33Boundedc_of_51c",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ51c"
+   ]
+  },
+  {
+   "name": "integral_featVec",
+   "kind": "lean_decl",
+   "statement": "∫ x, x k ∂((stdGaussianPoint d).map featVec) = 0 (feature rows are centered)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj51_consumers_frob_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_featVec",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ksFrobUpperHyp_of_alptj51c (step 2)",
+   "kind": "lean_decl",
+   "statement": "ALPTJ51c → KSFrobUpperHyp",
+   "prose_status": "proved",
+   "lean_status": "formalized (conditional on ALPTJ51c)",
+   "file": "tighter/alptj51_consumers_frob_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj51c",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ51c"
+   ]
+  },
+  {
+   "name": "prob_not_gram51 (step 3)",
+   "kind": "lean_decl",
+   "statement": "Gram half of KS (44) from ALPTJ33Boundedc 1 C c (rate ≤ 4√C₀θ_d ≤ 1)",
+   "prose_status": "proved",
+   "lean_status": "formalized (hypothesis ALPTJ33Boundedc 1 C c)",
+   "file": "tighter/alptj51_consumers_44_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.prob_not_gram51",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ33Boundedc 1 C c (from ALPTJ51c)"
+   ]
+  },
+  {
+   "name": "ColBoundGaussianHyp",
+   "kind": "interface",
+   "statement": "∀ C0 > 0, ∃ C > 0, ∃ φ → 0, ∀ d N, N ≤ d*d → P_{d,N}(∃ I, |I| ≤ C0 d log d ∧ ¬ColBound v I (C² d log² d)) ≤ φ d",
+   "prose_status": "proved (net + χ² / Gaussian bilinear tails + union bound)",
+   "lean_status": "definition; discharged unconditionally by colBoundGaussianHyp_holds (via W2's colBound_gaussian)",
+   "file": "tighter/alptj51_consumers_44_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ColBoundGaussianHyp",
+   "axioms": "n/a",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ks44UniformLog2Hyp_of_alptj51c_col (step 5)",
+   "kind": "lean_decl",
+   "statement": "ALPTJ51c → ColBoundGaussianHyp → KS44UniformLog2Hyp",
+   "prose_status": "proved",
+   "lean_status": "formalized (conditional)",
+   "file": "tighter/alptj51_consumers_44_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c_col",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ51c",
+    "ColBoundGaussianHyp"
+   ]
+  },
+  {
+   "name": "windows from ALPTJ51c",
+   "kind": "lean_decl",
+   "statement": "two_sided_window_of_alptj51c_col, two_sided_window_one_fifteenth_of_alptj51c_col, stretch_window_of_alptj51c_col : ALPTJ51c → ColBoundGaussianHyp → (window)",
+   "prose_status": "proved",
+   "lean_status": "formalized (conditional)",
+   "file": "tighter/alptj51_consumers_final_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj51c_col",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ51c",
+    "ColBoundGaussianHyp"
+   ]
+  },
+  {
+   "name": "colBoundGaussianHyp_holds (step 4)",
+   "kind": "lean_decl",
+   "statement": "ColBoundGaussianHyp (unconditional; proof = W2's colBound_gaussian, tighter/alptj_w2_colbound.lean, C = 2√(12C0+8), φ d = e^{-d})",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj51_consumers_windows_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.colBoundGaussianHyp_holds",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ks44UniformLog2Hyp_of_alptj51c (step 5)",
+   "kind": "lean_decl",
+   "statement": "ALPTJ51c → KS44UniformLog2Hyp",
+   "prose_status": "proved",
+   "lean_status": "formalized (conditional on ALPTJ51c)",
+   "file": "tighter/alptj51_consumers_windows_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ51c"
+   ]
+  },
+  {
+   "name": "final windows",
+   "kind": "lean_decl",
+   "statement": "two_sided_window_of_alptj51c : ALPTJ51c → ∃ K, 0 < K ∧ RelativeWindow (fK K); two_sided_window_one_fifteenth_of_alptj51c : ALPTJ51c → RelativeWindow (fun d => d^(-1/15)); stretch_window_of_alptj51c : ALPTJ51c → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * d^(-1/8))",
+   "prose_status": "proved (modulo ALPTJ51c)",
+   "lean_status": "formalized (conditional on ALPTJ51c only)",
+   "file": "tighter/alptj51_consumers_windows_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj51c, two_sided_window_one_fifteenth_of_alptj51c, stretch_window_of_alptj51c",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ALPTJ51c"
+   ]
+  }
+ ]
+}

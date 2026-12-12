@@ -1,0 +1,5 @@
+/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP04_artifacts/wp04_core.py:118: RuntimeWarning: divide by zero encountered in scalar divide
+  sig = (mua / mu) ** 3
+/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP04_artifacts/wp04_core.py:121: RuntimeWarning: invalid value encountered in scalar multiply
+  dX, dy, dS = direction(sig * mu, corr)
+done

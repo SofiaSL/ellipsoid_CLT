@@ -1,0 +1,278 @@
+{
+  "main": "EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT",
+  "chapters": [
+    {
+      "id": "theorem",
+      "title": "The central limit theorem",
+      "lead": "Draw d(d + 1)/2 independent vectors with law N(0, I/d) in ℝᵈ. Let M be the length of the longest initial segment for which one positive semidefinite matrix Λ satisfies vᵀΛv = 1 at every point. The order of the sample matters.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT",
+          "file": "roadmap/ellipsoid_clt.lean",
+          "title": "Gaussian limit for the longest fitting prefix",
+          "kind": "Main theorem",
+          "description": "As d tends to infinity, (M − c)/d converges in distribution to a centered normal law with variance 4/π² − 1/4. The centering is c = d(d + 1)/4 − 352d/(225π²).",
+          "proof": "First express the tails of M as fitting probabilities. Split the rows into a pilot sample and a final block. The pilot leaves a random amount of room for further constraints. A completion argument handles a surplus and a common linear test rules out a fit on a deficit. The resulting probability estimates determine the distribution of M at every real argument.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.thresholdFluctuation",
+            "EllipsoidFitting.CriticalCLT.tail_lastFit",
+            "EllipsoidFitting.CriticalCLT.shiftedFitProfile",
+            "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "The sample and the statistic",
+      "lead": "All prefix events live on the same probability space. Removing the last constraint preserves every feasible matrix. This nesting lets one integer encode the entire sequence of fitting events.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.gaussianSample",
+          "file": "definitions.lean",
+          "title": "An ordered Gaussian sample",
+          "kind": "Definition",
+          "description": "The m rows are independent. Each coordinate of each row is centered Gaussian with variance 1/d.",
+          "proof": "The outer product measure indexes the rows. The point law supplies the independent coordinates.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.IsFittingEllipsoid",
+          "file": "definitions.lean",
+          "title": "The fitting equations",
+          "kind": "Definition",
+          "description": "A single real positive semidefinite matrix Λ must satisfy vᵢᵀΛvᵢ = 1 for every selected row.",
+          "proof": "Positive semidefiniteness permits singular matrices. The same Λ appears in all equations.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.symDim",
+          "file": "roadmap/ellipsoid_clt_threshold.lean",
+          "title": "Length of the cloud",
+          "kind": "Definition",
+          "description": "A symmetric d × d matrix has d(d + 1)/2 independent entries. This number sets the sample length.",
+          "proof": "The finite cloud suffices because an additional independent Gaussian equation beyond this dimension makes the system infeasible almost surely.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.prefixFits",
+          "file": "roadmap/ellipsoid_clt_threshold.lean",
+          "title": "Feasibility of a prefix",
+          "kind": "Definition",
+          "description": "A prefix of length k fits if k is within the cloud and its first k rows admit a common fitting matrix.",
+          "proof": "Lean restricts the index set with Fin.castLE. The predicate HasEllipsoidFit quantifies over Λ.",
+          "needs": [
+            "EllipsoidFitting.IsFittingEllipsoid",
+            "EllipsoidFitting.CriticalCLT.symDim"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.lastFit",
+          "file": "roadmap/ellipsoid_clt_threshold.lean",
+          "title": "The longest fitting prefix",
+          "kind": "Definition",
+          "description": "M is the greatest feasible prefix length in the cloud.",
+          "proof": "The empty prefix is feasible. A bounded search over natural numbers selects the last feasible length.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.prefixFits"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.tail_lastFit",
+          "file": "roadmap/ellipsoid_clt_threshold.lean",
+          "title": "Exact upper tails",
+          "kind": "Proof step",
+          "description": "For every integer k, the probability of M ≥ k equals the probability that k independent Gaussian points admit a fit.",
+          "proof": "For k within the cloud, restriction to the first k rows preserves the Gaussian sample law. For larger k both probabilities vanish.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.lastFit",
+            "EllipsoidFitting.gaussianSample"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parameters",
+      "title": "Centering and scaling",
+      "lead": "The shift in the center has order d. Dividing by d therefore retains that shift in the limiting law.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.CriticalCLT.kappaT",
+          "file": "roadmap/ellipsoid_clt_sections.lean",
+          "title": "The displacement coefficient",
+          "kind": "Definition",
+          "description": "The coefficient of the linear displacement is 352/(225π²).",
+          "proof": "The angular correction at level four supplies this coefficient.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.sectionCenter",
+          "file": "roadmap/ellipsoid_clt_sections.lean",
+          "title": "Center of the fluctuation",
+          "kind": "Definition",
+          "description": "Subtract 352d/(225π²) from d(d + 1)/4.",
+          "proof": "The first term is half the dimension of the real symmetric matrix space. The expression is evaluated in the reals.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.kappaT"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.thresholdFluctuation",
+          "file": "roadmap/ellipsoid_clt.lean",
+          "title": "The random variable",
+          "kind": "Definition",
+          "description": "Subtract the center from M and divide the difference by d.",
+          "proof": "Only M is integer valued. Lean casts it to a real number before centering.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.lastFit",
+            "EllipsoidFitting.CriticalCLT.sectionCenter"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.sigmaSq",
+          "file": "roadmap/ellipsoid_clt_profile.lean",
+          "title": "Limiting variance",
+          "kind": "Definition",
+          "description": "The variance is 4/π² − 1/4.",
+          "proof": "The Gaussian law in the theorem uses a nonnegative variance parameter. The proof identifies this parameter with the square of the scale used in the distribution function.",
+          "needs": []
+        }
+      ]
+    },
+    {
+      "id": "pilot",
+      "title": "The pilot sample",
+      "lead": "Reserve a final block of rows. Intersect the capped positive semidefinite cone with the pilot constraints and measure its statistical dimension by the expected squared length of a Gaussian projection. A surplus means this dimension exceeds the remaining row count.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.CriticalCLT.initialEnergyCLT",
+          "file": "roadmap/ellipsoid_clt_goe_limit.lean",
+          "title": "Initial projection energy",
+          "kind": "Proof step",
+          "description": "The Gaussian projection energy supplies the initial characteristic function for the pilot calculation.",
+          "proof": "The proof evaluates the gradient overlap for correlated Gaussian matrices and transfers the fluctuation estimate to the capped cone.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.pilotStep",
+          "file": "roadmap/ellipsoid_clt_rank_one_lower.lean",
+          "title": "One new row",
+          "kind": "Proof step",
+          "description": "The row estimate controls how the projection energy changes as the pilot constraints arrive.",
+          "proof": "The argument bounds the cost of truncation and compares the local change with a Gaussian calculation using simultaneous angular estimates.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.pilotLaw",
+          "file": "roadmap/ellipsoid_clt_rank_one_lower.lean",
+          "title": "Distribution of the surplus",
+          "kind": "Proof step",
+          "description": "The normalized difference between pilot dimension and remaining row count has a Gaussian limit along the sample sizes used in the proof.",
+          "proof": "Iterate the characteristic function estimate from the initial projection energy through the pilot rows. The resulting tail law controls the probability that the surplus is close to zero.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.initialEnergyCLT",
+            "EllipsoidFitting.CriticalCLT.pilotStep",
+            "EllipsoidFitting.CriticalCLT.sigmaSq"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.pilotCompletion",
+          "file": "roadmap/ellipsoid_clt_rank_one_lower.lean",
+          "title": "Completion on a surplus",
+          "kind": "Proof step",
+          "description": "For each fixed positive margin in units of d, the probability of a pilot surplus of that size together with failure of capped completion tends to zero.",
+          "proof": "A separating direction would have to spread its mass across the final block. The support estimate rules out such a separator on a surplus.",
+          "needs": []
+        }
+      ]
+    },
+    {
+      "id": "deficit",
+      "title": "Ruling out a fit on a deficit",
+      "lead": "For the converse, the proof must exclude every fitting matrix, including those outside the operator norm cap. It compares several levels on the same sample and then tests them with a common vector of weights.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Level.Joint.transport_limit",
+          "file": "roadmap/ellipsoid_clt_rank_one_upper.lean",
+          "title": "Coupling the pilot levels",
+          "kind": "Proof step",
+          "description": "The coupled dimension difference follows its deterministic drift up to an error negligible on the scale d.",
+          "proof": "Use the same rows at both levels. A stopped second moment estimate controls the difference of the centered processes.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Level.Joint.uncap_limit",
+          "file": "roadmap/ellipsoid_clt_rank_one_upper.lean",
+          "title": "Removing the cap",
+          "kind": "Proof step",
+          "description": "The increase in statistical dimension after removing the operator constraint is negligible on the scale d, uniformly over pilot prefixes.",
+          "proof": "The gap is nonnegative, so the stopped process needs only a first moment bound.",
+          "needs": []
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Offset.freeEstimate",
+          "file": "roadmap/ellipsoid_clt_rank_one_upper.lean",
+          "title": "Unrestricted slice estimates",
+          "kind": "Proof step",
+          "description": "At each fixed level the proof controls the dimension and four shifted projection energies.",
+          "proof": "Combine the coupled drift and cap removal estimates with the dimension bounds along the pilot history.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Level.Joint.transport_limit",
+            "EllipsoidFitting.CriticalCLT.Level.Joint.uncap_limit"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Offset.scoreEstimate",
+          "file": "roadmap/ellipsoid_clt_rank_one_upper.lean",
+          "title": "A common score at three levels",
+          "kind": "Proof step",
+          "description": "The same vector of row weights tests three slices of the unrestricted cone.",
+          "proof": "The shifted energies control Gaussian supports. The support comparison and a conditional resampling argument transfer those bounds to the final rows. The pilot law bounds the probability of a large deficit.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Offset.freeEstimate",
+            "EllipsoidFitting.CriticalCLT.pilotLaw"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.pilotExclusion",
+          "file": "roadmap/ellipsoid_clt_rank_one_upper.lean",
+          "title": "Exclusion on a deficit",
+          "kind": "Proof step",
+          "description": "For any fixed positive margin in units of d, the probability of both a deficit of that size and an unrestricted fit tends to zero.",
+          "proof": "The score inequalities at the three levels obstruct a candidate fit. Localization controls the change of normalization between slices.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Offset.scoreEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "title": "From tails to weak convergence",
+      "lead": "For a real argument x, set k = ⌊c + dx⌋ + 1. For sufficiently large d the event (M − c)/d ≤ x is the complement of M ≥ k. The extra one accounts for equality at an integer.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.CriticalCLT.shiftedFitProfile",
+          "file": "roadmap/ellipsoid_clt_rank_one_upper.lean",
+          "title": "Matching the two probability bounds",
+          "kind": "Proof step",
+          "description": "The limiting fitting probability for the rounded sample count follows from the pilot law.",
+          "proof": "Completion and exclusion control the two sides away from zero surplus. Shrinking the margin removes the remaining interval by continuity of the Gaussian law.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.pilotCompletion",
+            "EllipsoidFitting.CriticalCLT.pilotExclusion"
+          ]
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf",
+          "file": "roadmap/ellipsoid_clt_threshold.lean",
+          "title": "Convergence of distribution functions",
+          "kind": "Proof step",
+          "description": "For real random variables, pointwise convergence of the distribution functions to the standard Gaussian distribution function gives weak convergence.",
+          "proof": "Pass to the image measures on the real line and use convergence on closed left half-lines. In this application the limiting variance is then restored by multiplication by its square root.",
+          "needs": []
+        }
+      ]
+    }
+  ]
+}

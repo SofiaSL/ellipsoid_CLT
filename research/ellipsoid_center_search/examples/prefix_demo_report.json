@@ -1,0 +1,127 @@
+{
+  "center_parameter": "beta_d = (c_d - d^2/4)/d",
+  "continuity_correction": 0.5,
+  "dimensions": [],
+  "finite_size_models": {
+    "beta": {
+      "linear_inverse_d": {
+        "available": 0,
+        "required": 3,
+        "status": "insufficient_dimensions"
+      },
+      "linear_inverse_d_drop_smallest": {
+        "available": 0,
+        "required": 3,
+        "status": "insufficient_dimensions"
+      },
+      "quadratic_inverse_d": {
+        "available": 0,
+        "required": 4,
+        "status": "insufficient_dimensions"
+      }
+    },
+    "width_over_d": {
+      "linear_inverse_d": {
+        "available": 0,
+        "required": 3,
+        "status": "insufficient_dimensions"
+      },
+      "linear_inverse_d_drop_smallest": {
+        "available": 0,
+        "required": 3,
+        "status": "insufficient_dimensions"
+      },
+      "quadratic_inverse_d": {
+        "available": 0,
+        "required": 4,
+        "status": "insufficient_dimensions"
+      }
+    }
+  },
+  "model": "p_d(n) = Phi((c_d - (n - continuity_correction))/s_d)",
+  "retry_records_not_counted_as_samples": 0,
+  "schema_version": 1,
+  "thresholds": [
+    {
+      "d": 8,
+      "empirical_quantile_beta_bounds": {
+        "0.1": [
+          -0.25,
+          -0.25
+        ],
+        "0.5": [
+          0.125,
+          0.125
+        ],
+        "0.9": [
+          0.125,
+          0.125
+        ]
+      },
+      "exact_thresholds": 5,
+      "inference_status": "too_few_replicates",
+      "interval_method": "Normal approximation for both endpoint means with Bonferroni one-sided 97.5% bounds; not a finite-sample guarantee.",
+      "max_bracket_width_over_d": 0.0,
+      "mean_beta_bounds": [
+        -0.025,
+        -0.025
+      ],
+      "mean_beta_interval_95_approx": [
+        -0.20503418786332409,
+        0.1550341878633241
+      ],
+      "mean_bracket_width_over_d": 0.0,
+      "mean_threshold_bounds": [
+        15.8,
+        15.8
+      ],
+      "replicates": 5,
+      "warning": "These are bounds from every replicate, including unresolved cases. A threshold mean and a probit center need not agree at finite d."
+    },
+    {
+      "d": 16,
+      "empirical_quantile_beta_bounds": {
+        "0.1": [
+          -0.3125,
+          -0.3125
+        ],
+        "0.5": [
+          0.1875,
+          0.1875
+        ],
+        "0.9": [
+          1.0625,
+          1.0625
+        ]
+      },
+      "exact_thresholds": 5,
+      "inference_status": "too_few_replicates",
+      "interval_method": "Normal approximation for both endpoint means with Bonferroni one-sided 97.5% bounds; not a finite-sample guarantee.",
+      "max_bracket_width_over_d": 0.0,
+      "mean_beta_bounds": [
+        0.35,
+        0.35
+      ],
+      "mean_beta_interval_95_approx": [
+        -0.1332066524224546,
+        0.8332066524224546
+      ],
+      "mean_bracket_width_over_d": 0.0,
+      "mean_threshold_bounds": [
+        69.6,
+        69.6
+      ],
+      "replicates": 5,
+      "warning": "These are bounds from every replicate, including unresolved cases. A threshold mean and a probit center need not agree at finite d."
+    }
+  ],
+  "trial_count": 0,
+  "warnings": [
+    "No Gaussian CLT, limiting center, or limiting width is assumed or proved by this analysis.",
+    "All sampling intervals are approximate and pointwise; they exclude solver error, model misspecification, and finite-size extrapolation bias.",
+    "Unknown outcomes are never counted as infeasible and never discarded for the primary dimension-level fit.",
+    "Distinct trial_ids must represent independent random point clouds. Shared-prefix probes require threshold-level analysis, not independent Bernoulli inference.",
+    "Fixed-sample confidence intervals are not valid for arbitrary precision-based optional stopping; use a predetermined production sample count or a confidence-sequence analysis."
+  ],
+  "width_parameter": "s_d/d"
+}

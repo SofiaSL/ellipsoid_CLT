@@ -1,0 +1,112 @@
+{
+ "schema_version": "ellipsoid-slack-audit/1.0",
+ "audited_file": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_A-literature.json",
+ "verdict": "accept_with_corrections",
+ "summary": "UNSAT side (f >= C d^(-1/18)(log d)^(7/18), explicit failure probability O(d^(-4/3)(log d)^(-2/3))) verified against the KS statements and re-derived. SAT side (f >= C (log d/d)^(1/18)) verified as a statement with probability -> 1, but its failure probability is NOT explicit: KS Theorem 1.9/2.3 only gives 1 - o(1), and every input of its proof (Prop 3.1, 3.3, 3.4, Lemma 3.12, Cor 3.13, Sec 3.5) is stated as 1 - o(1). One harmless arithmetic slip in NL1. The claimed two-sided window f = d^(-1/19) holds for d >= d0, where d0 is non-explicit and astronomically large.",
+ "first_invalid_step": "S1 / NL1: the width bound 'w(T) >= d/2 - s d - 3' drops the term -4 s sqrt(d) from the claim's own estimate in (iii). Correct bound: w(T) >= d/2 - s d - 4 s sqrt(d) - 2 for large d. This does not break the argument: with s = f/16, w(T) - E||g_n|| >= 3fd/16 - f sqrt(d)/4 - 2 >= fd/8 for large d, so the Gordon step with t = fd/16 still gives margin fd/16. No fatal step found.",
+ "per_step_checks": [
+  {
+   "step": "KS Thm 2.9 statement",
+   "source": "arXiv:2608.27372v1 Theorem 2.9, eqs. (24)-(27), p.19",
+   "read": "Full statement. Non-asymptotic: fixed N,n; C,n0 depend only on K_feat; any bounded convex relatively open D, any nonnegative theta-self-concordant barrier; requires n*gamma >= n0. (27) is Chebyshev: P(|Phi_W-Phi_G| > C Lambda_ref^2((n gamma)^(-1/2) + sqrt(dim V_D)(tau/lambda_Sigma+1)/n) + t) <= C Lambda_ref^2/(n t^2).",
+   "status": "verified",
+   "note": "The claim uses it as stated. With t = (1+1/beta)^2 q_d the probability is <= C beta^2/(n q_d^2) <= C d^(-4/3)(log d)^(-2/3). I did not re-check the proof (Sec. 2.2.3, 4.1)."
+  },
+  {
+   "step": "KS Thm 2.9 proof",
+   "source": "arXiv:2608.27372v1 Sec. 2.2.3, Lemmas 4.1-4.2, Props 2.14, 2.16",
+   "read": "Not re-checked in this audit",
+   "status": "plausible_unverified"
+  },
+  {
+   "step": "Normalization of features",
+   "source": "KS eqs. (3)-(5), (12); Def. 2.5, eq. (18); Prop 2.6",
+   "read": "W_i = (x x^T - I)/sqrt d; kappa = 3 gives G_jj ~ N(0,2/d), G_jl ~ N(0,1/d), so vec G ~ N(0,(2/d)I) in Frobenius-orthonormal coordinates, i.e. G = sqrt(2/d) Gamma; lambda_Sigma = 2/d. Prop 2.6: tau_d <= C_reg d^(-1/2), K_feat <= C_reg (Gaussian x satisfies tensorization with C = 1 and has bounded 8th moments).",
+   "status": "verified",
+   "note": "sqrt(dim V)(tau/lambda+1)/n ~ d * d^(1/2)/d^2 = d^(-1/2). This matches the claim and Cor 2.13's O(tau_d + 1/d)."
+  },
+  {
+   "step": "Barrier removal (Lemmas 2.8, 2.10, 2.11, eq. (29)); Cor 2.13(i) choices",
+   "source": "KS pp.18-22",
+   "read": "B_+ is a d-barrier and B_{m,M} a 2d-barrier, both >= 0 with B(I) = 0, valid for any 0<m<1<M (the proof is non-asymptotic). eq. (28) is deterministic. epsilon = 1/n, gamma = d^(-4/3)(log d)^(-2/3) give (n gamma)^(-1/2) ~ gamma theta log n ~ (log d/d)^(1/3). Lambda_ref <= 1 + (1/beta)(1 + lambda_d d) evaluated at I.",
+   "status": "verified",
+   "note": "NL4 (uniformity of Cor 2.13(i) in m,M) holds. The only domain-dependent inputs are B(I) = 0, theta = 2d, F_Z(I,0;beta) and Lambda_ref at I, none of which depends on m,M. The Markov step for eps*F_Z(I,0;beta) fails with probability C/(n q_d)."
+  },
+  {
+   "step": "KS Lemma 2.12 ridge removal (quantitative form)",
+   "source": "KS Lemma 2.12, Sec. 4.3, Lemma 4.3, eqs. (73)-(77)",
+   "read": "Full proof. The failure sources are Chebyshev for (1/n) sum <Z_i,I>^2 <= B_I (O(1/n)) and the Koltchinskii-Mendelson small ball (2 exp(-q0^2 n/8) per Z). Constant C depends on kappa, K_feat, A, C0, and only needs d large.",
+   "status": "verified",
+   "note": "The claimed probability 1 - C/n - 4exp(-q0^2 n/8) and the bound 0 <= Phi_Z(beta) - Phi_Z <= C beta log d for all beta are correct. Only the W-side lower bound is needed in U5."
+  },
+  {
+   "step": "U1 reduction",
+   "source": "KS eq. (16), Sec. 1.1 discussion of Gamma_X",
+   "read": "If S >= 0 fits, R = dS/Tr S is in R_d with A_X R = 0, so Phi_W(R_d^o) = Phi_W(R_d) = 0.",
+   "status": "verified"
+  },
+  {
+   "step": "U2 Gaussian escape NEW (NL3)",
+   "source": "MW arXiv:2608.10184v1 Lemma 2.4 (eq. 17, tail e^(-t^2/2)), eq. (18), Lemma 2.1 (eq. 11)",
+   "read": "Re-derived. Rotation: rows 2..n of OA with O orthogonal and O1 parallel to the all-ones vector are iid Gaussian, simultaneously for all r. ||R||_F >= sqrt d on R_d. w(S_+ cap S_F) <= sqrt(D_d/2) = sqrt(mu_d). E||g_(n-1)|| >= sqrt(n-2). sqrt(1+f)-1 >= f/3 for f <= 1/2. Margin >= fd/7; with t = fd/14, min ||A'v|| >= fd/14 with probability >= 1 - exp(-f^2 d^2/392); Gamma_G >= (2/(dn)) d (fd/14)^2 >= f^2/49 for n <= d^2/2.",
+   "status": "verified",
+   "note": "Direction is correct: escape through a mesh is a lower-tail bound on a min-max, it needs no convexity, and T is compact. The constant is not sharp (n ~ d^2/4 gives about f^2/24.5), but that is immaterial."
+  },
+  {
+   "step": "U3/U5 assembly and exponent",
+   "source": "claim U3-U5",
+   "read": "Phi_W(0) >= Phi_W(beta) - C beta log d >= Phi_G(beta) - C beta^(-2) q_d - C beta log d >= f^2/98 - C(...). Optimal beta = (q_d/log d)^(1/3) gives error q_d^(1/3)(log d)^(2/3) = d^(-1/9)(log d)^(7/9), so f >= C d^(-1/18)(log d)^(7/18).",
+   "status": "verified",
+   "note": "Failure: C d^(-4/3)(log d)^(-2/3) + C/n + 4e^(-cn) + exp(-f^2 d^2/392)."
+  },
+  {
+   "step": "S1 Gaussian well-conditioned fit NEW (NL1, NL2)",
+   "source": "MW Lemma 2.2 (structure), Lemma 2.3 (P <= 2e^(-t^2/4)), Lemma 3.2 (convex separation), K_kappa definition p.10",
+   "read": "Re-derived. Good event E has prob >= 1 - Ce^(-cd). P_s is in K_kappa with kappa = (3+s)/s. Trace floor: Tr Z_+ >= (||Z||_F^2/||Z||_op - d)/2 >= d^(3/2)/25 and ||Q_s||_F <= d. (iii) follows from (a^2-c)/(a+b) >= a-b-c/a. Every R in T has spectrum in [1/(kappa sqrt d), kappa/sqrt d]. Separation is applied to the compact convex box B' containing T. R_G has spectrum [1/kappa, 25 kappa] with kappa <= 49/f, and ||R_G||_F <= 25 sqrt d.",
+   "status": "gap",
+   "note": "Non-fatal arithmetic slip: the width bound omits -4 s sqrt d (see first_invalid_step). After correction the margin is still >= fd/8 for large d, and the probability is 1 - 2exp(-f^2 d^2/1024) - Ce^(-cd). The Gordon min-max direction (lower tail of inf_z sup_R) is correct, and MW proves it without convexity for compact T in the unit sphere."
+  },
+  {
+   "step": "S2 approximate actual fit",
+   "source": "KS Cor 2.13(i) proof, Thm 2.9 (27); claim S2",
+   "read": "Phi_W(R^(m,M);beta) <= Phi_G + C beta^(-2) q_d <= 1250 beta + C q_d^(1/3) with beta = q_d^(1/3). The minimizer over the closure gives ||rho_hat||_2 <= sqrt(2n Phi_W) <= C d q_d^(1/6). Leave-one-out: r_i(full)^2 <= r_i(LOO)^2 holds for any convex constrained ridge problem. Hanson-Wright with ||R^(i)||_F^2 <= Cd and ||R^(i)||_op <= M = 2450/f, plus |mean - b_hat| <= sqrt(2 Phi_W), gives ||rho_hat||_inf <= C sqrt(log d).",
+   "status": "verified",
+   "note": "Measurability fix: the bound ||R^(i)||_F^2 <= Cd is deduced from the full Phi_W, which depends on x_i. Apply Hanson-Wright on the F^(i)-measurable event {||R^(i)||_F^2 <= Cd} and add P(Phi_W > C beta). The union bound then goes through. Requires f >= C d^(-1/2) log d, which is implied."
+  },
+  {
+   "step": "S3 exactification via KS Thm 1.9/2.3",
+   "source": "KS Theorem 1.9 (p.9), Theorem 2.3 (p.14), proof of Thm 1.9 (p.15), Props 3.1, 3.3, 3.4, Lemma 3.12, Cor 3.13, Sec. 3.5 (probability lines)",
+   "read": "Theorem 1.9: n/d^2 -> alpha in (0,1/2); C depends only on alpha, K_x; 'with probability tending to one'; the bound ||Delta_y||_op <= C(||y||_2/d + (log d)^4 ||y||_inf/sqrt d) holds uniformly over y in Range(A_X). Here n = m_- gives n/d^2 -> 1/4, so the hypothesis holds with fixed alpha = 1/4 and C is absolute. Plugging in: ||Delta|| <= C((log d)^4.5/sqrt d + (log d/d)^(1/18)) < f/98 for f >= C(log d/d)^(1/18).",
+   "status": "verified",
+   "note": "Correct as an o(1)-probability statement. The failure probability p_T is NOT quantified in KS: Theorem 2.3, Prop 3.1 (eq. (47) gives 2n exp(-c log^2 d); the ALPT step (46) gives exp(-c sqrt(m) log) terms), Prop 3.3, Prop 3.4, Lemma 3.12, Cor 3.13 and the Sec. 3.5 final union bound (exp(o(d^2)) (C gamma)^((1-eps)D_L)) are all stated as 1 - o(1). The claim's 'traced to exp(-c log^2 d)' is plausible but not certified."
+  },
+  {
+   "step": "Threshold normalization and assembly",
+   "source": "MW Lemma 2.1 eq. (10); brief",
+   "read": "mu_d = d(d+1)/4 = delta(S_+) is used exactly in the Gordon margins. m_+/d^2 and m_-/d^2 both tend to 1/4, so KS alpha-asymptotic hypotheses hold with alpha = 1/4. g^T S g = 1 vs x^T R x = const is a rescaling. The SAT fit is positive definite: R >= (f/98 - ||Delta||) I > 0 with common value c > 0 since R > 0 and g_i != 0 a.s.",
+   "status": "verified",
+   "note": "d^(-1/19) dominates both thresholds only for d >= d0. Even with C_* = 1, d0 is of order exp(10^3), so the window is asymptotic only."
+  },
+  {
+   "step": "MW fallback SAT d^(-1/51)",
+   "source": "MW Thm 3.1, Lemmas 3.5, 3.8, 3.15",
+   "read": "Not audited (outside the main theorem)",
+   "status": "plausible_unverified"
+  }
+ ],
+ "corrections": [
+  "NL1/S1: replace 'w(T) >= (1/2 - s)d - 3' by 'w(T) >= (1/2 - s)d - 4 s sqrt(d) - 2 (d large)'. The downstream Gordon margin and the probability 2exp(-f^2 d^2/1024) are unchanged for large d.",
+  "SAT failure probability: state it as C d^(-4/3)(log d)^(-2/3) + C d^(-10) + 2exp(-f^2 d^2/1024) + Ce^(-cd) + p_T(d) with p_T(d) = o(1) unquantified. The SAT side does not meet the brief's 'explicit rate' requirement. Remove the parenthetical claim that p_T is exp(-c (log d)^2) or smaller unless KS Prop 3.1, Prop 3.4, Lemma 3.12 and Sec. 3.5 are re-derived with rates.",
+  "S2 leave-one-out: apply Hanson-Wright on the F^(i)-measurable event {||R^(i)||_F^2 <= C d} and add P(Phi_W > C beta) separately, because the Frobenius bound was derived from the full Phi_W, which depends on x_i.",
+  "The 'proved_two_sided' verdict should read: UNSAT proved with an explicit rate; SAT proved with probability -> 1 (rate inherited as o(1) from KS Thm 2.3). d0 is non-explicit and astronomically large for the d^(-1/19) form, so the useful statements are the forms C d^(-1/18)(log d)^(7/18) and C (log d/d)^(1/18).",
+  "Status label: KS (arXiv:2608.27372v1) is an unrefereed preprint. The proof of KS Thm 2.9 (Sec. 2.2.3/4.1) and the proof of Prop 2.6 were not re-checked in this audit."
+ ],
+ "corrected_statement": "Let g_i be iid N(0,I_d), mu_d = d(d+1)/4, f = f(d) in (0,1/2]. There are absolute constants C_*, C, c, d0. (UNSAT, explicit) If f >= C_* d^(-1/18)(log d)^(7/18) and m_+ = ceil((1+f)mu_d), then for d >= d0, P(exists S >= 0 with g_i^T S g_i = 1 for all i <= m_+) <= C d^(-4/3)(log d)^(-2/3) + C d^(-2) + exp(-f^2 d^2/392). (SAT, rate partly inherited) If f >= C_* (log d/d)^(1/18) and m_- = floor((1-f)mu_d), then P(no such S for i <= m_-) <= C d^(-4/3)(log d)^(-2/3) + C d^(-10) + 2exp(-f^2 d^2/1024) + C e^(-cd) + p_T(d), where p_T(d) -> 0 is the unquantified failure probability of KS Theorem 1.9/2.3 at alpha = 1/4. The fit can be taken with spectrum in [f/200, C/f] after trace-d normalization. Consequently f(d) = d^(-1/19) is a two-sided window for d >= d0 (d0 non-explicit and very large). Both sides are conditional on the correctness of the cited KS theorems (unrefereed). The UNSAT probability is explicit; the SAT probability only tends to 1.",
+ "unverifiable_items": [
+  "Explicit rate of the KS Theorem 2.3/1.9 failure probability (every ingredient is stated as 1 - o(1); not re-derived here).",
+  "Proof of KS Theorem 2.9 (Lindeberg plus barrier, Sec. 2.2.3 and 4.1): only the statement was checked.",
+  "Proof of KS Proposition 2.6 (tau_d <= C d^(-1/2)): only the statement was checked.",
+  "MW-only SAT fallback exponent d^(-1/51): not audited.",
+  "Numerical value of d0 and of the absolute constants."
+ ]
+}

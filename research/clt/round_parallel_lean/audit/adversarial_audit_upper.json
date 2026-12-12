@@ -1,0 +1,84 @@
+{
+ "auditor": "A09",
+ "target": "A02 round_parallel_lean/math/upper/upper_proof.md (+ledger_A02.json, report_A02.json)",
+ "primary_source": "KS arXiv:2608.27372v1 read directly: Thm 2.9 (24)-(27), Lemmas 2.10/2.11, Sec 2.2.3, Sec 4.1 (Props 2.14/2.16, Lemma 4.2), Sec 4.3 (Lemma 4.3, proof of Lemma 2.12 with KM15 Thm 2.1). MW arXiv:2608.10184 and KM15 not re-opened by me.",
+ "verdict": "accept_with_corrections",
+ "first_invalid_step": "None found. All algebra, the quadratic-gap contradiction and the probability budget check. Residual risk is only in cited inputs C1 (KS Thm 2.9), C3 (KS/KM15 small-ball with uniform constants over n in [d^2/5,3d^2/10]) and C4 (Gordon escape), which remain conditional.",
+ "per_step_checks": [
+  {
+   "locator": "Sec 1 normalization: Cov(vec W)=(2/d)Id, lambda=2/d, sigma^2_{R,b}=(2/d)||R||_F^2+b^2",
+   "status": "verified"
+  },
+  {
+   "locator": "Sec 0 remark on KS (37): theta_ref choice needs X beta<=1+beta",
+   "status": "verified",
+   "note": "Lambda/(1+1/beta)>=X iff 1+beta>=X beta; harmless here (beta<=1, X<=2)."
+  },
+  {
+   "locator": "C1 use of KS (25),(26) with separate probability spaces",
+   "status": "verified",
+   "note": "(25) is a statement about means, (26) a variance bound for W alone; decoupling is legitimate. KS hypotheses (bounded relatively open D, theta-s.c. barrier B_+>=0 with theta=d, n gamma>=n0, W regular via Prop 2.6) are met."
+  },
+  {
+   "locator": "C3 small-ball event, probability 1-2exp(-q0^2 n/8), threshold A log d",
+   "status": "plausible_unverified",
+   "note": "Matches KS p.53 exactly. Uniformity of A,c_sb,q0,d_R over n in [d^2/5,3d^2/10] follows from KS's proof since (74) is C sqrt(log d)/d for n>=d^2/5; KM15 Thm 2.1 statement taken from KS's usage, original not re-opened by A02 or me."
+  },
+  {
+   "locator": "Lemma GAP_G steps 1-7",
+   "status": "verified",
+   "note": "Phi_G=(1/(nd))inf||P_1perp A r||^2 (G=sqrt(2/d)Gamma); rotation O gives (n-1)xD standard A'; width bound E||Z_+||_F^2=D/2 by symmetry; E||g_s||>=s/sqrt(s+1)>=sqrt(s-1); sqrt(x-2)>=sqrt x-2/sqrt x; sqrt(1+f)-1>=f/3 on (0,1/2]; fd/6-4/d>=fd/7 iff f d^2>=168; t=fd/14 gives exp(-f^2 d^2/392); ||R||_F>=sqrt d; n<=d^2/2 gives f^2/98; m_+<=d^2/2 for d>=5 (12.25<=12.5 at d=5). Gordon escape conditional on C4 (standard)."
+  },
+  {
+   "locator": "Lemma BR (barrier removal, one competitor)",
+   "status": "verified",
+   "note": "R_eps>=eps I => -log det R_eps<=d log(1/eps); convexity and nonnegativity of F give F(R_eps,b_eps)<=F(R,b)+eps F(I,0). Valid for singular R in R_d."
+  },
+  {
+   "locator": "Lemma FR (fit implies s*<A log d on E_sb)",
+   "status": "verified",
+   "note": "R*=dS/Tr S in R_d (Tr S>0 since g_1^T S g_1=1), constant <W_i,R*>=b*, zero loss; E_sb contradiction for s*>=A log d. Removes the KS B_I Chebyshev event correctly."
+  },
+  {
+   "locator": "Parameters (a)-(g)",
+   "status": "verified",
+   "note": "beta^7 d L^2=1: beta^-2(n gamma)^-1/2<=sqrt5 beta^-5/2 d^-1/2 = sqrt5 h exactly; beta^-2 d^-1/2 = d^-1/14 L^-1/7 h; gamma d log n<=2h (n<d^2); Lambda<=1+3/beta<=4/beta; sqrt(dimV)(tau/lambda+1)/n<=5(C_reg/2+1)d^-1/2; E F_W(I,0;beta)=1+2beta."
+  },
+  {
+   "locator": "Events E_anc, E_var",
+   "status": "verified",
+   "note": "Markov 3/(nh)<=15 d^-13/7 L^-5/7; Chebyshev 16C_KS/(beta^2 n h^2)<=80 C_KS beta^-4 L^-2 d^-2 = 80 C_KS d^-10/7 L^-6/7."
+  },
+  {
+   "locator": "Theorem U Step 1-3 (quadratic gap vs errors)",
+   "status": "verified",
+   "note": "E Phi_G>=(f^2/98)(1-e^{-f^2d^2/392})>=f^2/196; on Fit\u2229E_sb\u2229E_anc\u2229E_var: Phi_W<=(A+3)h, so f^2/196<=(A+4+C_1)h; f_K^2=K^2 h gives K<=K0, contradiction for K>K0. Gap scales as f^2 and is compared with h, correctly; f_K^2/h=K^2 constant, so the window is tight for this chain (no slack lost or gained)."
+  },
+  {
+   "locator": "Corollary U-seq via fitProb antitone",
+   "status": "plausible_unverified",
+   "note": "Relies on project lemma model/monotone.lean fitProb_antitone and the sqrt(d) rescaling bridge; not re-checked in Lean here."
+  },
+  {
+   "locator": "Measurability (Sec 5)",
+   "status": "plausible_unverified",
+   "note": "Inf over parameters of continuous functions is upper semicontinuous hence Borel; 0<=Phi_W<=F_W(I,0;beta) in L^2. Correct in prose; Lean form must avoid sInf over an unbounded-below/empty-set convention issue (set nonempty, bounded below by 0)."
+  }
+ ],
+ "corrections": [
+  "Label C3 explicitly as 'KS proof of Lemma 2.12 + KM15 Thm 2.1, constants uniform over n in [d^2/5,3d^2/10] (re-read, not re-proved)'; the KM15 statement should be checked against the original before formalizing H_sb.",
+  "Optional improvement (from A08 audit, verified): for Gaussian points the threshold A log d can be replaced by an absolute A (E||n^-1 sum eps W||_op<=C/d via covariance estimation); this removes L from the ridge term A beta L and would allow rebalancing, but is not needed for the stated theorem.",
+  "In H_mean the factor d^(3/2)/n should be stated as sqrt(dim V)(tau/lambda+1)/n or with the explicit constant 5(C_reg/2+1) d^(-1/2) to avoid an unproved simplification; both are fine given C2."
+ ],
+ "corrected_statement": "Conditional on C1 (KS Thm 2.9 (25),(26)), C2 (KS Prop 2.6), C3 (small-ball event with uniform absolute constants) and C4/C5 (Gordon escape, PSD-cap width): there is an absolute K0 such that for every K>K0 and d>=d0(K), with f=K d^(-1/14) L^(5/14) and n=ceil((1+f)mu_d), P(fit)<=80 C_KS d^(-10/7) L^(-6/7)+15 d^(-13/7) L^(-5/7)+2 exp(-q0^2 d^2/40); by antitonicity fitProb d n(d)->0 for every n(d)>=(1+f_K)mu_d eventually. Prose-proved modulo those inputs; not formalized.",
+ "addendum_2026-12-08": {
+  "scope": "Close C3: Koltchinskii-Mendelson Thm 2.1 (arXiv:1312.3580, opened) and its use in KS Lemma 2.12/Lemma 4.3 as used by A02.",
+  "km15_statement_verified": "For a class F on an iid sample X_1..X_N with common law P, Q_F(u)=inf_f P(|f|>=u). If Q_F(2tau)>0 and R_N(F)=E sup_f |N^-1 sum eps_j f(X_j)| <= tau Q_F(2tau)/16, then P(inf_f ||f||^2_{L2(P_N)} >= tau^2 Q_F(2tau)/2) >= 1-2exp(-Q_F(2tau)^2 N/8). Matches KS's usage (tau=u0/2=1/4, 2tau=1/2, c_sb=tau^2 q0/2=q0/32) and A02's C3 probability 2exp(-q0^2 n/8).",
+  "km15_constant_caveat": "KM's proof applies Rademacher contraction to phi_u(|f|) with factor 1/u and no explicit factor 2; with an absolute-value sup the Ledoux-Talagrand contraction carries a factor 2, and KS's class (R in R_d, b in R) is not symmetric. Whether KM's '4' already absorbs it is unclear from the text. Harmless: the remedy is to require R_N <= tau Q/32 (enlarge A and d_R by absolute factors). The theorem's form and all A02 conclusions are unchanged; constants A, c_sb, q0 stay absolute.",
+  "iid_requirement": "KM Thm 2.1 needs a common distribution; A02 applies it only to the all-W array (iid), which is legitimate. (A08's hybrid use instead relies on its own non-iid proof, Lemma B, audited separately.)",
+  "application_to_rank_one_features": "Class f_{R,b}(z)=(<z,R>-b)/sigma_{R,b}, R in R_d, b in R, sigma^2>=A log d. For Gaussian points sigma^2=(2/d)||R||_F^2+b^2 exactly (kappa=3); E f^2=1; E f^4<=100 by degree-2 hypercontractivity, so q0>=9/1600 absolute. Rademacher bound: nuclear/operator duality with ||R||_*=Tr R=d and KS (74): E||n^-1 sum eps_i W_i||_op<=C sqrt(log d)/d, giving R_n<=C/sqrt(A)+n^-1/2. Checked KS Lemma 4.3's proof: Var(||W||_F^2)<=tau^2 D, truncation L_d=d/(log d)^(7/4), matrix Bernstein for symmetric bounded summands, tail E||W||_F 1{||W||_F>L_d}<=C Var(Y)/L_d^3; all constants uniform for n>=d^2/5. Uniformity over n in [d^2/5,3d^2/10] verified.",
+  "fit_point_use": "Lemma FR needs the event only at the zero-loss pair (R*,b*); R* in R_d (closed), allowed by the class. Verified.",
+  "C3_status": "verified (modulo the absolute-constant contraction caveat above)",
+  "updated_verdict": "accept_with_corrections (unchanged); C3 upgraded from plausible_unverified to verified."
+ }
+}

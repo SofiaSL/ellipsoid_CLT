@@ -1,0 +1,877 @@
+[
+ {
+  "d": 12,
+  "theta": 0.0,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 5684,
+  "q_cavity": 0.6585,
+  "Delta": -0.0200625,
+  "Delta_ci95": [
+   -0.023938281250000002,
+   -0.016375
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.0200625,
+   -0.0200625
+  ],
+  "p": 0.07878125,
+  "p_ci95": [
+   0.07374921875,
+   0.0841875
+  ],
+  "p_interval_over_unresolved": [
+   0.07878125,
+   0.07878125
+  ],
+  "ratio": -3.055930186433955,
+  "ratio_ci95": [
+   -3.7590388995004407,
+   -2.4240454887339475
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 12,
+  "theta": 0.015625,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 2,
+  "total_kills": 5575,
+  "q_cavity": 0.63875,
+  "Delta": -0.01965625,
+  "Delta_ci95": [
+   -0.02334375,
+   -0.01609375
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.01971875,
+   -0.01965625
+  ],
+  "p": 0.07758837890625,
+  "p_ci95": [
+   0.07210017089843751,
+   0.08309858398437499
+  ],
+  "p_interval_over_unresolved": [
+   0.07758837890625,
+   0.07758935546875
+  ],
+  "ratio": -3.0400815602167386,
+  "ratio_ci95": [
+   -3.743597155652048,
+   -2.4244532797808995
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 12,
+  "theta": 0.0625,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 5588,
+  "q_cavity": 0.62675,
+  "Delta": -0.0191875,
+  "Delta_ci95": [
+   -0.02281328125,
+   -0.015405468750000003
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.0191875,
+   -0.0191875
+  ],
+  "p": 0.07891796875,
+  "p_ci95": [
+   0.07366674804687501,
+   0.084226611328125
+  ],
+  "p_interval_over_unresolved": [
+   0.07891796875,
+   0.07891796875
+  ],
+  "ratio": -2.9175864970548933,
+  "ratio_ci95": [
+   -3.5540883328251827,
+   -2.2746947520673353
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 12,
+  "theta": 0.125,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 2,
+  "total_kills": 5181,
+  "q_cavity": 0.5715,
+  "Delta": -0.01390625,
+  "Delta_ci95": [
+   -0.017344531250000003,
+   -0.010561718750000004
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.01390625,
+   -0.01390625
+  ],
+  "p": 0.07573828125,
+  "p_ci95": [
+   0.07040576171875,
+   0.08093310546874997
+  ],
+  "p_interval_over_unresolved": [
+   0.07573828125,
+   0.07576953125
+  ],
+  "ratio": -2.2033111558099954,
+  "ratio_ci95": [
+   -2.8044778460071584,
+   -1.6175636789207386
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 12,
+  "theta": 0.25,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 5240,
+  "q_cavity": 0.539,
+  "Delta": -0.0119375,
+  "Delta_ci95": [
+   -0.0156875,
+   -0.008467968750000004
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.0119375,
+   -0.0119375
+  ],
+  "p": 0.078890625,
+  "p_ci95": [
+   0.07342089843749999,
+   0.084055078125
+  ],
+  "p_interval_over_unresolved": [
+   0.078890625,
+   0.078890625
+  ],
+  "ratio": -1.8158051099227568,
+  "ratio_ci95": [
+   -2.4206502579477696,
+   -1.271713335758384
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 12,
+  "theta": 0.5,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 4530,
+  "q_cavity": 0.4675,
+  "Delta": 0.0010625,
+  "Delta_ci95": [
+   -0.00240625,
+   0.004344531249999996
+  ],
+  "Delta_interval_over_unresolved": [
+   0.0010625,
+   0.0010625
+  ],
+  "p": 0.07078125,
+  "p_ci95": [
+   0.0658265625,
+   0.07559375
+  ],
+  "p_interval_over_unresolved": [
+   0.07078125,
+   0.07078125
+  ],
+  "ratio": 0.18013245033112582,
+  "ratio_ci95": [
+   -0.414628339998595,
+   0.7342574257425728
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 12,
+  "theta": 1.0,
+  "m": 39,
+  "K": 8,
+  "n_cavities": 4000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 4839,
+  "q_cavity": 0.5535,
+  "Delta": 0.00946875,
+  "Delta_ci95": [
+   0.00596875,
+   0.01284375
+  ],
+  "Delta_interval_over_unresolved": [
+   0.00946875,
+   0.00946875
+  ],
+  "p": 0.070875,
+  "p_ci95": [
+   0.06609296875000001,
+   0.07571953125
+  ],
+  "p_interval_over_unresolved": [
+   0.070875,
+   0.070875
+  ],
+  "ratio": 1.6031746031746035,
+  "ratio_ci95": [
+   0.9910219493832165,
+   2.229436422915696
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 0.0,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 3137,
+  "q_cavity": 0.6243333333333333,
+  "Delta": -0.015958333333333335,
+  "Delta_ci95": [
+   -0.019959375,
+   -0.012125
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.015958333333333335,
+   -0.015958333333333335
+  ],
+  "p": 0.057375,
+  "p_ci95": [
+   0.05208229166666667,
+   0.06254270833333332
+  ],
+  "p_interval_over_unresolved": [
+   0.057375,
+   0.057375
+  ],
+  "ratio": -4.450254175744372,
+  "ratio_ci95": [
+   -5.813805137782556,
+   -3.295373811844992
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 0.015625,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 3301,
+  "q_cavity": 0.608,
+  "Delta": -0.012041666666666668,
+  "Delta_ci95": [
+   -0.015791666666666666,
+   -0.008039583333333345
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.012041666666666668,
+   -0.012041666666666668
+  ],
+  "p": 0.06293815104166667,
+  "p_ci95": [
+   0.05778250325520833,
+   0.06874842122395833
+  ],
+  "p_interval_over_unresolved": [
+   0.06293815104166667,
+   0.06293815104166667
+  ],
+  "ratio": -3.061206334757378,
+  "ratio_ci95": [
+   -4.134746709809685,
+   -1.9849208133547176
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 0.0625,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 2900,
+  "q_cavity": 0.5563333333333333,
+  "Delta": -0.0069166666666666664,
+  "Delta_ci95": [
+   -0.010458333333333333,
+   -0.003625
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.0069166666666666664,
+   -0.0069166666666666664
+  ],
+  "p": 0.057390625,
+  "p_ci95": [
+   0.05209036458333333,
+   0.06262636718749999
+  ],
+  "p_interval_over_unresolved": [
+   0.057390625,
+   0.057390625
+  ],
+  "ratio": -1.9283056538705872,
+  "ratio_ci95": [
+   -3.034212499822933,
+   -0.981678880737714
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 0.125,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 1,
+  "total_kills": 3025,
+  "q_cavity": 0.5293333333333333,
+  "Delta": -0.009708333333333333,
+  "Delta_ci95": [
+   -0.01329375,
+   -0.006125
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.009708333333333333,
+   -0.009666666666666667
+  ],
+  "p": 0.05938020833333333,
+  "p_ci95": [
+   0.05390611979166667,
+   0.06447460937499999
+  ],
+  "p_interval_over_unresolved": [
+   0.05938020833333333,
+   0.059416666666666666
+  ],
+  "ratio": -2.615910885010087,
+  "ratio_ci95": [
+   -3.686518788714674,
+   -1.6132323976302483
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 0.25,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 2843,
+  "q_cavity": 0.472,
+  "Delta": -0.004541666666666667,
+  "Delta_ci95": [
+   -0.008209375,
+   -0.0011656250000000058
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.004541666666666667,
+   -0.004541666666666667
+  ],
+  "p": 0.05809375,
+  "p_ci95": [
+   0.05293697916666667,
+   0.06341692708333332
+  ],
+  "p_interval_over_unresolved": [
+   0.05809375,
+   0.05809375
+  ],
+  "ratio": -1.2508517123901741,
+  "ratio_ci95": [
+   -2.2823918575501465,
+   -0.31436797548165635
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 0.5,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 1,
+  "total_kills": 2496,
+  "q_cavity": 0.407,
+  "Delta": 0.0013333333333333333,
+  "Delta_ci95": [
+   -0.0019166666666666666,
+   0.004666666666666667
+  ],
+  "Delta_interval_over_unresolved": [
+   0.0013333333333333333,
+   0.001375
+  ],
+  "p": 0.052,
+  "p_ci95": [
+   0.0473109375,
+   0.057042708333333324
+  ],
+  "p_interval_over_unresolved": [
+   0.052,
+   0.052020833333333336
+  ],
+  "ratio": 0.41025641025641024,
+  "ratio_ci95": [
+   -0.6124003376254871,
+   1.4545600877995244
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 16,
+  "theta": 1.0,
+  "m": 68,
+  "K": 8,
+  "n_cavities": 3000,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 1,
+  "total_kills": 2483,
+  "q_cavity": 0.4693333333333333,
+  "Delta": 0.007291666666666667,
+  "Delta_ci95": [
+   0.004083333333333333,
+   0.010666666666666666
+  ],
+  "Delta_interval_over_unresolved": [
+   0.007291666666666667,
+   0.007333333333333333
+  ],
+  "p": 0.04808333333333333,
+  "p_ci95": [
+   0.04333229166666667,
+   0.05291666666666667
+  ],
+  "p_interval_over_unresolved": [
+   0.04808333333333333,
+   0.04808333333333333
+  ],
+  "ratio": 2.4263431542461005,
+  "ratio_ci95": [
+   1.325787110521624,
+   3.640977777777777
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 0.0,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 1,
+  "total_kills": 836,
+  "q_cavity": 0.5741666666666667,
+  "Delta": -0.007291666666666667,
+  "Delta_ci95": [
+   -0.012190104166666667,
+   -0.0025
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.007291666666666667,
+   -0.0071875
+  ],
+  "p": 0.03989583333333333,
+  "p_ci95": [
+   0.0328125,
+   0.04708333333333333
+  ],
+  "p_interval_over_unresolved": [
+   0.03989583333333333,
+   0.04
+  ],
+  "ratio": -4.386422976501305,
+  "ratio_ci95": [
+   -7.70465909090909,
+   -1.520347664131616
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 0.015625,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 951,
+  "q_cavity": 0.5933333333333334,
+  "Delta": -0.004479166666666667,
+  "Delta_ci95": [
+   -0.009585937499999999,
+   0.0007291666666666667
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.004479166666666667,
+   -0.004479166666666667
+  ],
+  "p": 0.047361653645833335,
+  "p_ci95": [
+   0.03974422200520833,
+   0.05499027506510417
+  ],
+  "p_interval_over_unresolved": [
+   0.047361653645833335,
+   0.047361653645833335
+  ],
+  "ratio": -2.2697687205745902,
+  "ratio_ci95": [
+   -5.193144824072039,
+   0.33777653965159193
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 0.0625,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 888,
+  "q_cavity": 0.5025,
+  "Delta": -0.007291666666666667,
+  "Delta_ci95": [
+   -0.013020833333333334,
+   -0.0020833333333333333
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.007291666666666667,
+   -0.007291666666666667
+  ],
+  "p": 0.043059895833333334,
+  "p_ci95": [
+   0.035930664062500006,
+   0.05103580729166666
+  ],
+  "p_interval_over_unresolved": [
+   0.043059895833333334,
+   0.043059895833333334
+  ],
+  "ratio": -4.064106440882975,
+  "ratio_ci95": [
+   -7.582141582908945,
+   -1.0832730592539344
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 0.125,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 775,
+  "q_cavity": 0.5158333333333334,
+  "Delta": -0.0021875,
+  "Delta_ci95": [
+   -0.0067708333333333336,
+   0.0021875
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.0021875,
+   -0.0021875
+  ],
+  "p": 0.03954427083333333,
+  "p_ci95": [
+   0.03259049479166667,
+   0.04669270833333333
+  ],
+  "p_interval_over_unresolved": [
+   0.03954427083333333,
+   0.03954427083333333
+  ],
+  "ratio": -1.3276259466578861,
+  "ratio_ci95": [
+   -4.278890277264631,
+   1.3136941075372066
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 0.25,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 812,
+  "q_cavity": 0.415,
+  "Delta": -0.000625,
+  "Delta_ci95": [
+   -0.004895833333333334,
+   0.003544270833333319
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.000625,
+   -0.000625
+  ],
+  "p": 0.04213541666666667,
+  "p_ci95": [
+   0.03518098958333333,
+   0.05015820312499999
+  ],
+  "p_interval_over_unresolved": [
+   0.04213541666666667,
+   0.04213541666666667
+  ],
+  "ratio": -0.3559950556242274,
+  "ratio_ci95": [
+   -2.8940302388903336,
+   1.9816848183530826
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 0.5,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 603,
+  "q_cavity": 0.365,
+  "Delta": 0.0026041666666666665,
+  "Delta_ci95": [
+   -0.0015625,
+   0.0069791666666666665
+  ],
+  "Delta_interval_over_unresolved": [
+   0.0026041666666666665,
+   0.0026041666666666665
+  ],
+  "p": 0.03140625,
+  "p_ci95": [
+   0.02546875,
+   0.0375
+  ],
+  "p_interval_over_unresolved": [
+   0.03140625,
+   0.03140625
+  ],
+  "ratio": 1.9900497512437814,
+  "ratio_ci95": [
+   -1.2226198249967353,
+   5.253850678084636
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 24,
+  "theta": 1.0,
+  "m": 150,
+  "K": 8,
+  "n_cavities": 1200,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 649,
+  "q_cavity": 0.4191666666666667,
+  "Delta": 0.0028125,
+  "Delta_ci95": [
+   -0.00125,
+   0.006981770833333319
+  ],
+  "Delta_interval_over_unresolved": [
+   0.0028125,
+   0.0028125
+  ],
+  "p": 0.03239583333333333,
+  "p_ci95": [
+   0.0259375,
+   0.0396875
+  ],
+  "p_interval_over_unresolved": [
+   0.03239583333333333,
+   0.03239583333333333
+  ],
+  "ratio": 2.0836012861736335,
+  "ratio_ci95": [
+   -0.8345908489089878,
+   5.67321678321678
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 32,
+  "theta": 0.0,
+  "m": 264,
+  "K": 8,
+  "n_cavities": 800,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 502,
+  "q_cavity": 0.57375,
+  "Delta": -0.005625,
+  "Delta_ci95": [
+   -0.01171875,
+   0.0
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.005625,
+   -0.005625
+  ],
+  "p": 0.03640625,
+  "p_ci95": [
+   0.028125,
+   0.045
+  ],
+  "p_interval_over_unresolved": [
+   0.03640625,
+   0.03640625
+  ],
+  "ratio": -4.9442060085836905,
+  "ratio_ci95": [
+   -11.637167252636866,
+   0.0
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 32,
+  "theta": 0.0625,
+  "m": 264,
+  "K": 8,
+  "n_cavities": 800,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 362,
+  "q_cavity": 0.52,
+  "Delta": -0.005625,
+  "Delta_ci95": [
+   -0.01,
+   -0.00140625
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.005625,
+   -0.005625
+  ],
+  "p": 0.0258203125,
+  "p_ci95": [
+   0.01888671875,
+   0.03312670898437499
+  ],
+  "p_interval_over_unresolved": [
+   0.0258203125,
+   0.0258203125
+  ],
+  "ratio": -6.97125567322239,
+  "ratio_ci95": [
+   -13.889712735802492,
+   -1.6863924732453532
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 32,
+  "theta": 0.125,
+  "m": 264,
+  "K": 8,
+  "n_cavities": 800,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 350,
+  "q_cavity": 0.4825,
+  "Delta": -0.0040625,
+  "Delta_ci95": [
+   -0.00859375,
+   0.0
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.0040625,
+   -0.0040625
+  ],
+  "p": 0.0258203125,
+  "p_ci95": [
+   0.01955029296875,
+   0.0325390625
+  ],
+  "p_interval_over_unresolved": [
+   0.0258203125,
+   0.0258203125
+  ],
+  "ratio": -5.034795763993949,
+  "ratio_ci95": [
+   -11.283256897847684,
+   0.0
+  ],
+  "ratio_status": "estimable"
+ },
+ {
+  "d": 32,
+  "theta": 0.25,
+  "m": 264,
+  "K": 8,
+  "n_cavities": 800,
+  "unresolved_cavities": 0,
+  "unresolved_fresh_solves": 0,
+  "total_kills": 325,
+  "q_cavity": 0.355,
+  "Delta": -0.00203125,
+  "Delta_ci95": [
+   -0.00609375,
+   0.00171875
+  ],
+  "Delta_interval_over_unresolved": [
+   -0.00203125,
+   -0.00203125
+  ],
+  "p": 0.0248828125,
+  "p_ci95": [
+   0.018631835937499997,
+   0.0320703125
+  ],
+  "p_interval_over_unresolved": [
+   0.0248828125,
+   0.0248828125
+  ],
+  "ratio": -2.612244897959184,
+  "ratio_ci95": [
+   -8.38312398566923,
+   2.2035717868357563
+  ],
+  "ratio_status": "estimable"
+ }
+]

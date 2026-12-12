@@ -1,0 +1,343 @@
+{
+ "schema_version": "ellipsoid-critical-center-response/1.0",
+ "agent_id": "CC-WP00_independent_auditor",
+ "work_package_ids": [
+  "CC-WP00"
+ ],
+ "answers": [
+  {
+   "question_id": "CC-Q00.1",
+   "status": "proved",
+   "result_summary": "No error found. The trace-deformation theorem CC-C005 holds as stated, sign included: t=c/d with c>0 shrinks the cone (C_{t2} in C_{t1} for t2>=t1), and the profile is Phi((alpha-kappa c)/sigma). Every step was re-derived independently: (i) the deterministic remainder |F_t-F_0-tD_d(H)|<=112 t^2||H||_F^2 for |t|<=1/2; (ii) D_d=-(2/d)TrH_+TrH_- with D_d/d^2 -> -kappa in L^2 (exact semicircle constant, by sympy); (iii) the variance conversion Var V_t = Var F_t - 2 delta(C_t) from the Master Steiner formula; (iv) the hypotheses of GNP Theorem 1.1 Part 2 (delta->inf, liminf Var V/delta = 4 sigma^2 > 0), checked against the verbatim theorem text. The only external input not re-proved line by line is the base PSD variance asymptotic Var V_PSD ~ (4/pi^2-1/4)d^2. GNP Table 1 lists it with the symbol \"approximately equal\" and attributes it to McCoy-Tropp Table 6.1. I reproduced the constant independently from the GOE linear-statistic variance formula (Chebyshev series, 399 terms): Var F_0/d^2 -> 0.6552847346 = 4/pi^2+1/4.",
+   "theorem": {
+    "model": "Haar subspace L of codimension m-1 in Sym(d); cone C_{d,t}=A_t PSD_d, A_t=Id+tP_I, t>-1.",
+    "quantifiers": "Fixed real c, alpha; t_d=c/d+o(1/d); m=mu_d-alpha d+o(d); d->infinity. Random t_d=c/d+o_P(1/d) is allowed through the monotone sandwich.",
+    "assumptions": [
+     "GNP Thm 1.1 Part 2 (cited verbatim)",
+     "Master Steiner formula (McCoy-Tropp Thm 3.1 / GNP Thm 3.2)",
+     "Crofton formula and interlacing (ALMT)",
+     "Var V_PSD/d^2 -> 4/pi^2-1/4 (cited input; independently checked)"
+    ],
+    "conclusion": "delta(C_{d,t_d})=mu_d-kappa c d+o(d); Var V_{d,t_d}/d^2 -> sigma^2; (V_{d,t_d}-mu_d)/d => N(-kappa c,sigma^2); P(L cap C_{d,t_d} != {0}) -> Phi((alpha-kappa c)/sigma). Margin calibration: kappa d tau_L => N(alpha,sigma^2) (weak convergence only; no claim about means).",
+    "normalization": "Handoff notation: canonical Frobenius Gaussian H (diag var 1, offdiag var 1/2); e=I/sqrt d; P_I; mu_d=d(d+1)/4; m=mu_d-alpha d+o(d); b>0 = more feasible. kappa = a_* of geometry_notes.; kappa=16/(9 pi^2)=0.1801265487; sigma^2=4/pi^2-1/4=0.1552847346"
+   },
+   "proof_steps": [
+    "F_t(H)=||Pi_{C_t}H||^2=max_{X>=0} f_t(X), with f_t(X)=2<H,A_tX>-||A_tX||^2=f_0(X)+t D_H(X)-t^2||P_IX||^2 and D_H(X)=2<H-X,P_IX>. This uses <X,P_IX>=||P_IX||^2, since P_I is an orthogonal projector.",
+    "At X_0=H_+: H-H_+=-H_-, so D_H(H_+)=-(2/d)TrH_+TrH_-.",
+    "Bounds for |t|<=1/2: ||A_tX_t||<=||H|| (projection onto a closed convex cone containing 0) and ||A_t^{-1}||<=2, so ||X_t||<=2||H||.",
+    "Variational inequalities at X_t (gradient 2A_tH-2A_t^2X) and at X_0, tested against each other and summed: <A_t^2 Delta,Delta> <= <tP_IH-(2t+t^2)P_IX_0, Delta>. Since lambda_min(A_t^2)>=1/4, ||Delta||<=4(|t|+|2t+t^2|)||H||<=14|t|||H||.",
+    "Lower bound: F_t>=f_t(X_0)>=F_0+tD-t^2||H||^2. Upper bound: F_t<=f_0(X_0)+tD_H(X_t), and |D_H(X_t)-D_H(X_0)|<=2(||H||+||X_t||+||X_0||)||Delta||<=112|t|||H||^2. Hence |F_t-F_0-tD|<=112t^2||H||^2.",
+    "H/sqrt d has semicircle limit on [-sqrt2,sqrt2], density (1/pi)sqrt(2-x^2). Its positive first moment is 2sqrt2/(3pi) (sympy exact), and -2(2sqrt2/(3pi))^2=-16/(9pi^2)=-kappa exactly.",
+    "Convergence in L^2: |TrH_pm|/d^{3/2} <= ||H||_F/d and ||H||_F^2 ~ chi^2_p, so all moments are bounded uniformly. The ESD second moment ||H||^2/d^2 -> 1/2 gives uniform integrability of x_+ under the ESD, hence convergence in probability, hence in L^2.",
+    "(F_{t_d}-F_0)/d = (c+o(1))D_d/d^2 + O(||H||^2/d^3) -> -kappa c in L^2. Therefore delta(C_t)=E F_t=mu_d-kappa c d+o(d), and Var F_t = Var F_0 + o(d^2), so Var F_t/d^2 -> 4/pi^2+1/4.",
+    "Master Steiner: F_t | V_t ~ chi^2_{V_t}, so Var F_t = Var V_t + 2E V_t and Var V_t/d^2 -> 4/pi^2+1/4-1/2 = sigma^2. Also delta -> inf and Var V_t/delta -> 4 sigma^2 = 0.621 > 0. These are exactly the hypotheses of GNP Thm 1.1 Part 2 (text checked: \"delta_{C_n} -> infinity\", \"lim inf tau^2/delta > 0\"). Conclusion (V-delta)/tau => N(0,1), hence (V_t-mu_d)/d => N(-kappa c,sigma^2).",
+    "Crofton: P(L cap C != 0)=2h_m. Interlacing: P(V>=m) <= 2h_m <= P(V>=m-1). With m=mu_d-alpha d, both bounds tend to P(N(-kappa c,sigma^2) >= -alpha) = Phi((alpha-kappa c)/sigma).",
+    "Monotonicity: A_{t1}^{-1}A_{t2} = I+((t2-t1)/(1+t1))P_I adds a nonnegative multiple of TrX times I, so it preserves PSD. Continuity of Phi then gives the random-t sandwich.",
+    "Margin: X with TrX=d and X>=sI (s<1) equals (1-s)Y+sI = (1-s)A_{s/(1-s)}Y with Y>=0 and TrY=d; the converse holds by normalizing a nonzero element (positive trace). Set s=z/(kappa d), so c=z/kappa+O(1/d).",
+    "Independent constant check: Var F_0 = (d^2/4) Var(sum_i g(w_i)), where w are the eigenvalues of W/sqrt d (W=sqrt2 H is GOE with diagonal variance 2) and g(x)=x_+^2. The beta=1 linear-statistic variance limit is (1/2) sum_k k a_k^2, where g(2cos th)=sum_k a_k cos(k th); a_1=16/(3pi), a_2=1, a_3=16/(15pi). The sum gives 0.6552847346, which equals 4/pi^2+1/4 to 1e-10. A rigorous version needs a variance-convergence theorem for C^{1,1} test functions (e.g. Sosoe-Wong H^{1+s} regularity, after an exponentially negligible cutoff). Its locator was not opened in this audit."
+   ],
+   "unproved_dependencies": [
+    "The rigor of the cited PSD variance asymptotic: GNP Table 1 writes \"approximately equal\" and cites McCoy-Tropp Table 6.1. The McCoy-Tropp derivation was not reopened here. The constant agrees with the independent GOE linear-statistic computation, but that route needs a variance-convergence theorem for x_+^2 whose locator was not checked."
+   ],
+   "error_bounds": "Deterministic: |F_t-F_0-tD|<=112t^2||H||^2 for |t|<=1/2, a dimension-free constant (observed max ratio 0.305 at d=6,12,20). At t=c/d this contributes O(c^2/d) to (F_t-F_0)/d in L^2. GNP Berry-Esseen gives a rate O(1/sqrt(log delta)) for V (Part 2).",
+   "source_references": [
+    "Goldstein-Nourdin-Peccati, arXiv:1411.6265v1, Theorem 1.1 Part 2 (text extracted from the PDF, sha256 4e071646a03387132dbeb4320fde46c112caa80b8d9bbe14d3c3c1fe54aeabd1) and Table 1 PSD row; Ann. Appl. Probab. 27(1) (2017).",
+    "McCoy-Tropp, From Steiner formulas for cones to concentration of intrinsic volumes, Thm 3.1 (Master Steiner) and Table 6.1 (cited via GNP; not reopened).",
+    "Amelunxen-Lotz-McCoy-Tropp, Living on the edge (2014): conic Crofton and interlacing.",
+    "Own derivation: steps 1-5 and 11 (re-derived independently of geometry_notes Sec. 5)."
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "code": "embedded artifacts verify_exact.py and verify_numeric.py",
+    "exact": {
+     "positive_first_moment": "2*sqrt(2)/(3*pi)",
+     "minus2_times_square": "-16/(9*pi**2)",
+     "equals_minus_kappa": true
+    },
+    "psd_variance": {
+     "chebyshev_partial_sum": 5.2422778764281555,
+     "VarF_over_d2": 0.6552847345535194,
+     "claimed": 0.6552847345693511,
+     "VarV_over_d2": 0.15528473455351943,
+     "claimed_V": 0.1552847345693511,
+     "a1_a2_a3": [
+      "16/(3*pi)",
+      "1",
+      "16/(15*pi)"
+     ]
+    },
+    "remainder_check": {
+     "max_abs_ratio": 0.30483594557772137,
+     "bound": 112,
+     "max_proj_inconsistency": 3.979039320256561e-13
+    },
+    "ED_over_d2": {
+     "values": {
+      "25": [
+       -0.1858516555786435,
+       0.0013119898740193041
+      ],
+      "50": [
+       -0.1842095875400367,
+       0.0008015360719317265
+      ],
+      "100": [
+       -0.18077338424136397,
+       0.0005042084900500351
+      ],
+      "200": [
+       -0.1801059688583966,
+       0.0003745009351785384
+      ]
+     },
+     "target": -0.18012654869748937
+    },
+    "status": "float64 numerical evidence; sympy exact for constants"
+   }
+  },
+  {
+   "question_id": "CC-Q00.2",
+   "status": "proved",
+   "result_summary": "Confirmed: CC-C007/C008 hold, with only explicit large-d thresholds and no hidden d-dependent constant. The audited properties are: exact standard-Gaussian trace coordinate; exact zero mean and identity covariance; exact central symmetry, so every third (all odd) moment tensor vanishes and matches GOE; smooth, strictly positive density on all of Sym(d); conjugation invariance; unit-probe W2 <= C_eta/d; and a Hanson-Wright bound with a d-free constant. The exact same-T coupling gives S_d=S_G-2 eta m/d+O_P(1), so the trace multiplier is 1-eta/d+O_P(d^-2), c=-eta, and the profile is Phi((alpha+kappa eta)/sigma). Exact values: E cosT=e^{-1/2}, E T^2 cosT=0, Ef=0, E T^2 f=1, E f^2=cosh(1)-1. The mixed fourth cumulant is (2eta/d)Tr(AB). The pure traceless fourth cumulant is beta_d^2 (cosh1-1) times the pairing sum. The pure trace fourth cumulant is 0.",
+   "theorem": {
+    "model": "iid rows B=Te+s_d(T)H0, T~N(0,1), H0 canonical Gaussian on traceless Sym(d), s_d^2=1+(2eta/d)(1-sqrt(e)cos T).",
+    "quantifiers": "Fixed eta; all d with d >= 10.6|eta| (so |beta_d f| <= 1/2 and s^2 lies in [1/2,3/2]); m=mu_d-alpha d+o(d); d->inf.",
+    "assumptions": [
+     "CC-C005 (verified in CC-Q00.1)"
+    ],
+    "conclusion": "q_eta(d,m) -> Phi((alpha+kappa eta)/sigma), with the regularity list of CC-C008.",
+    "normalization": "Handoff notation: canonical Frobenius Gaussian H (diag var 1, offdiag var 1/2); e=I/sqrt d; P_I; mu_d=d(d+1)/4; m=mu_d-alpha d+o(d); b>0 = more feasible. kappa = a_* of geometry_notes."
+   },
+   "proof_steps": [
+    "Moments: E cos(uT)=e^{-u^2/2}. Differentiating twice in u at u=1 gives E T^2 cosT=0 (sympy-verified). Hence Ef=0 and E T^2 f=1.",
+    "Mean and covariance: E s^2=1, E[T s H0]=0 and E[s^2 H0 x H0]=I_0, so Cov=I. Symmetry: s is even, so (T,H0)->(-T,-H0) maps B to -B, and every odd moment tensor is 0, as for GOE.",
+    "Density: T has a Gaussian density; given T, B0 is Gaussian with variance s(T)^2>0. Since s is smooth and positive, the joint density is smooth and positive everywhere. Conjugation invariance follows because H0 is O(d)-conjugation invariant and e is fixed.",
+    "Probe W2: for unit A=ae+A0 with b=||A0||, couple aT+b s Z with aT+bZ. Since |s-1| <= |beta f| <= 5.3|eta|/d, the L2 error is <= b C_eta/d. Subgaussian: s is bounded.",
+    "Hanson-Wright: x=(T,sH), x^TMx-TrM = a(T^2-1)+2Ts b^T H+s^2(H^TCH-TrC)+beta TrC f(T) (exact algebra). Term 1 is scalar Gaussian chaos with |a|<=||M||op. Term 2 is a product of independent Gaussians with sd <= sqrt(3/2)|b|, |b|<=||M||op, and P(|XY|>u)<=4e^{-u/2}. Term 3 is conditional Gaussian HW with s^2<=3/2. Term 4 is bounded by (2|eta|/d)sqrt(p-1)||C||_F||f||_inf <= 3.75|eta| ||M||_F, since sqrt(p-1)/d <= 1/sqrt2+o(1). A union bound and replacing t by (1+log 4)t give constant C_eta, uniform in d and M, for t>=1.",
+    "Reduction: divide row i by s_i, eliminate the level by projecting sample space onto z^perp with z=(1/s_i). The conditional design is k x (p-1) iid Gaussian, independent of the T_i. The trace column has squared norm S_d = sum T^2/s^2 - (sum T/s^2)^2/sum 1/s^2 (exact).",
+    "Expansion: 1/s^2 = 1-beta f+beta^2 f^2/(1+beta f), uniform O(d^-2). Hence sum T^2/s^2 = sum T^2 - 2eta m/d + O_P(sqrt m/d) + O_P(1). T/s^2 is odd with mean 0, so the subtracted term is O_P(1), and sum T^2 - S_G = m Tbar^2 = O_P(1).",
+    "With S_G/m -> 1: sqrt(S_d/S_G) = 1-eta/d+O_P(d^-2). This is the A_t trace multiplier 1+t with t=-eta/d, so c=-eta. A common independent uniform direction makes the reference column sqrt(S_G)u standard Gaussian, independent of the design. The monotone sandwich (no independence between multiplier and reference needed) and CC-C005 give Phi((alpha+kappa eta)/sigma).",
+    "Equivalent weighted-moment route (geometry_notes 18.4): b_d=0 by parity, nu_d = E T^2/(1+beta f) = 1-2eta/d+O(d^-2), Var psi -> 2. Then (kappa_nu,v)=(-2eta,2) gives the same shift."
+   ],
+   "unproved_dependencies": [],
+   "error_bounds": "S_d-S_G+2eta m/d = O_P(1) (numerics: mean 1.78/1.64/1.89, sd 2.6/2.9/2.9 at d=20/40/80, eta=1, versus shift 10.5/20.5/40.5). Explicit d-thresholds: d >= 10.6|eta| for s^2 in [1/2,3/2]. HW constant C_eta = O(1+|eta|), d-free.",
+   "source_references": [
+    "Own re-derivation of geometry_notes Sec. 17 and response_notes Sec. 13",
+    "Hanson-Wright: Rudelson-Vershynin, Electron. Commun. Probab. 18 (2013), for the Gaussian conditional term"
+   ],
+   "counterexample": "None found against the claims. Scope reminder (already a CC-C007 limitation): I+sqrt2 B is not PSD and not rank one, so this refutes only the moment/regularity inference, not the rank-one conjecture.",
+   "numerical_evidence": {
+    "exact": {
+     "E_cosT": "exp(-1/2)",
+     "E_T2cosT": "0",
+     "E_f": "0",
+     "E_T2f": "1",
+     "E_f2": "-1 + cosh(1)",
+     "f_range": [
+      -0.6487212707001282,
+      2.648721270700128
+     ]
+    },
+    "coupling": {
+     "20": {
+      "mean": 1.7761764682865822,
+      "sd": 2.590186426312449,
+      "shift_scale_2eta_m_over_d": 10.5
+     },
+     "40": {
+      "mean": 1.6424425411309886,
+      "sd": 2.8668822224014,
+      "shift_scale_2eta_m_over_d": 20.5
+     },
+     "80": {
+      "mean": 1.8913071469252714,
+      "sd": 2.854600516182234,
+      "shift_scale_2eta_m_over_d": 40.5
+     }
+    },
+    "seeds": "numpy default_rng(2), 400 replicates per d"
+   }
+  },
+  {
+   "question_id": "CC-Q00.3",
+   "status": "proved",
+   "result_summary": "Yes. The radial proxy theorem follows without any Taylor expansion of random denominators. The proof combines (a) the exact weighted-variance identity S=m nu+sum psi_i-(sum w_i(T_i-r))^2/sum w_i (verified exactly in rational arithmetic), (b) exact chi-square inverse moments, (c) triangular Lyapunov from uniformly bounded third moments of Y=(w,wT,wT^2) (finite for d>24), (d) capacity independence by conditional left orthogonal invariance, and (e) deconvolution of the capacity law from CC-C005 by characteristic-function division (the chi^2_k limit has char. fn. e^{-t^2}, never zero). Sympy confirms exactly: a,b,c; r=-2sqrt(2/d); nu=(d+2)/(d-2)=1+4/d+8/d^2+...; E(psi+nu)^2=(d+2)^2(3d-8)/((d-2)(d-6)(d-8)); Var psi=2(d+2)^2(d^2-16)/((d-2)^2(d-6)(d-8))=2+44/d+552/d^2+... (d>8). Hence (kappa_nu,v)=(4,2): center b=-2 kappa, width sigma, and kappa d tau_B => N(alpha-2kappa,sigma^2) via the exact margin formula tau=1-sqrt(S)/r_*. The CC-C026 expansion nu=1+[(gamma-1)a^2-g4]/d and the actual-radial parameters (a=2sqrt2, f4=4, lambda=2sqrt2, gamma=3, g4=12) were re-derived; they give b=(kappa/2)(12-16)=-2kappa, consistent with C010.",
+   "theorem": {
+    "model": "iid rows B=Te+sH0, T=(R-d)/sqrt(2d), s=R/sqrt(d(d+2)), R~chi^2_d, H0 independent canonical traceless Gaussian.",
+    "quantifiers": "Fixed alpha; m=mu_d-alpha d+o(d), k=m-1; d->inf (finite-d identities for d>8).",
+    "assumptions": [
+     "CC-C005",
+     "Section 13.1 capacity reduction (verified)"
+    ],
+    "conclusion": "q_B -> Phi((alpha-2kappa)/sigma); kappa d tau_B => N(alpha-2kappa, sigma^2) in distribution (no convergence of means claimed). General: Phi((alpha-kappa kappa_nu/2)/sqrt(sigma^2+kappa^2(v-2))).",
+    "normalization": "Handoff notation: canonical Frobenius Gaussian H (diag var 1, offdiag var 1/2); e=I/sqrt d; P_I; mu_d=d(d+1)/4; m=mu_d-alpha d+o(d); b>0 = more feasible. kappa = a_* of geometry_notes."
+   },
+   "proof_steps": [
+    "Capacity: for H: traceless -> R^k Gaussian with k<N=p-1, the trace-one PSD section maps onto a compact set containing a neighborhood of 0. So r_*(H) lies in (0,inf) a.s., and feasibility is equivalent to S<=r_*^2, where S is the squared trace-column length. Conditional on the radii, the design after projection onto z^perp is iid Gaussian, so r_* is independent of S (capacity independence).",
+    "Exact margin: tau>=s iff sqrt(S)/(1-s)<=r_* (trace column scaled by 1/(1-s); checked from <B_i,(1-s)Y+sI>). So tau=1-sqrt(S)/r_*.",
+    "Weighted identity: the weighted variance is shift invariant. Write T=(T-r)+r to get S=sum w(T-r)^2-(sum w(T-r))^2/sum w = m nu+sum psi-(...)^2/sum w, with E psi=c-2rb+r^2 a-nu=0. Exact rational check: true.",
+    "Last term: E[w(T-r)]=0 with bounded second moment gives O_P(sqrt m) in the numerator, and (1/m)sum w -> a_d >= a_0, so the term is O_P(1) and >=0. Times d/(2k) it is O_P(1/d).",
+    "Lyapunov: psi = wT^2-2r wT+r^2 w-nu with bounded r. The third moments of (w,wT,wT^2) are bounded via Hoelder: (E|T|^{6j})^{1/2}(E s^{-12})^{1/2}, and E s^{-12}=(d(d+2))^6 E R^{-12} is finite and bounded for d>24. Hence m^{-1/2} sum psi => N(0,v).",
+    "Scaling: (d/2k)sqrt m -> 1 and (d/2k)(m nu-k) -> kappa_nu/2 = 2. So (d/2k)(S-k) => N(2,2).",
+    "Capacity law: with C_d=d(r_*/sqrt(S_G)-1), {C_d>=c} is the CC-C005 event with t=c/d, so C_d => N(alpha/kappa,sigma^2/kappa^2). W-Z = (S_G/k)(C+C^2/(2d)) exactly. W and Z are independent and Z => N(0,2), whose char. fn. e^{-t^2} is nonzero; division plus Levy continuity gives W => N(alpha/kappa, sigma^2/kappa^2-2), with variance 2.786 > 0.",
+    "Event: P((d/2k)(S-k) <= W) -> Phi((alpha/kappa-2)/sqrt(sigma^2/kappa^2-2+2)) = Phi((alpha-2kappa)/sigma). Zero is a continuity point.",
+    "Margin: d tau = d(r_*^2-S)/(r_*(r_*+sqrt S)) = (d/2k)(r_*^2-S)(1+o_P(1)), because r_*^2/k and S/k tend to 1 in probability. Hence kappa d tau => N(alpha-2kappa, sigma^2+kappa^2(v-2)) = N(alpha-2kappa, sigma^2).",
+    "Inverse moments: E R^{-j} = Gamma(d/2-j)/(2^j Gamma(d/2)) = prod_{l=1}^j (d-2l)^{-1}. All displayed formulas follow (sympy output embedded)."
+   ],
+   "unproved_dependencies": [],
+   "error_bounds": "Finite-d corrections are large: Var psi=2+44/d+O(d^-2), nu-1=4/d+8/d^2. Numerics of (d/2k)(S-k): mean 2.07/2.03/2.06, var 4.22/2.74/2.48 at d=30/60/120, against the exact finite-d predictions (mean 2.22/2.10/2.05 before the O_P(1/d) subtracted term; var 4.28/2.88/2.39) and the limit (2,2). The limiting width should not be used in small-d proxy simulations.",
+   "source_references": [
+    "Own derivation and independent re-check of geometry_notes Sec. 13, 14, 18; analytic_core.linear_scale_invariant_formula",
+    "Levy continuity / Cramer-type deconvolution (standard)"
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "exact": {
+     "ER_inv": [
+      "1/(d - 2)",
+      "1/((d - 4)*(d - 2))",
+      "1/((d - 6)*(d - 4)*(d - 2))",
+      "1/((d - 8)*(d - 6)*(d - 4)*(d - 2))"
+     ],
+     "a": "d*(d + 2)/((d - 4)*(d - 2))",
+     "b": "-2*sqrt(2)*sqrt(d)*(d + 2)/((d - 4)*(d - 2))",
+     "c": "(d + 2)*(d + 4)/((d - 4)*(d - 2))",
+     "r": "-2*sqrt(2)/sqrt(d)",
+     "nu": "(d + 2)/(d - 2)",
+     "mean_psi_plus_nu_equals_nu": true,
+     "second_moment": "(d + 2)**2*(3*d - 8)/((d - 8)*(d - 6)*(d - 2))",
+     "second_moment_matches_claim": true,
+     "var_psi": "2*(d - 4)*(d + 2)**2*(d + 4)/((d - 8)*(d - 6)*(d - 2)**2)",
+     "var_psi_matches_claim": true,
+     "var_psi_series": "2 + 44*t + 552*t**2 + O(t**3)",
+     "nu_series": "1 + 4*t + 8*t**2 + O(t**3)"
+    },
+    "weighted_identity_exact": true,
+    "trace_length": {
+     "30": {
+      "mean": 2.06658559077466,
+      "mean_se": 0.03247612920518946,
+      "var": 4.218795872608639,
+      "pred_mean_finite": 2.217068645640072,
+      "pred_var_finite": 4.278374285361731,
+      "limit": [
+       2.0,
+       2.0
+      ]
+     },
+     "60": {
+      "mean": 2.0282540795981334,
+      "mean_se": 0.026190082110712803,
+      "var": 2.7436816038635152,
+      "pred_mean_finite": 2.104051912774463,
+      "pred_var_finite": 2.875408135068994,
+      "limit": [
+       2.0,
+       2.0
+      ]
+     },
+     "120": {
+      "mean": 2.055070961295985,
+      "mean_se": 0.02490345308689251,
+      "var": 2.4807279026042237,
+      "pred_mean_finite": 2.050992242341584,
+      "pred_var_finite": 2.3898884599894803,
+      "limit": [
+       2.0,
+       2.0
+      ]
+     }
+    },
+    "seeds": "default_rng(3), 4000 reps"
+   }
+  },
+  {
+   "question_id": "CC-Q00.4",
+   "status": "empirical",
+   "result_summary": "Theorem-to-source mapping, from a limited primary-source search by topic and title. Known in the literature: (1) the conic Crofton formula, interlacing and statistical-dimension phase transitions (ALMT 2014); (2) the Master Steiner formula and Var F = Var V + 2 delta (McCoy-Tropp); (3) the intrinsic-volume CLT and its hypotheses (GNP Thm 1.1); (4) the PSD-cone mean d(d+1)/4 and the variance asymptotic (4/pi^2-1/4)d^2 (GNP Table 1, citing McCoy-Tropp Table 6.1); (5) universality of first-order statistical-dimension thresholds for non-Gaussian random maps (Oymak-Tropp 2018; error terms far coarser than the O(d)=O(sqrt p) window); (6) ellipsoid fitting thresholds at first order: the d^2/4 conjecture (Saunderson-Chandrasekaran-Parrilo-Willsky), constant-factor and polylog results, the replica prediction (arXiv:2310.01169), the approximate-fitting exact threshold (arXiv:2310.05787), and a 2026 preprint \"Sharp Phase Transition for Ellipsoid Fitting\" (arXiv:2608.12415) giving d^2/4 up to a factor 1+o(1), with no window or order-d term in its abstract. Not found in the literature searched: the trace-deformation profile theorem (CC-C005), the order-d center shifts of moment-matched or radial proxies (CC-C007/C010/C012/C026), the exact weighted-variance/capacity deconvolution, and any critical-window (order-d) result for ellipsoid fitting. The strongest justified statement is that these are original derivations in the audit notes, assembled from standard tools. Publication novelty is NOT established: the search was a limited web search, not a systematic review. The trace-deformation derivative in particular is an elementary consequence of the Steiner/projection machinery and may be folklore.",
+   "theorem": {
+    "model": "n/a",
+    "quantifiers": "n/a",
+    "assumptions": [],
+    "conclusion": "Mapping only; no theorem claimed.",
+    "normalization": "n/a"
+   },
+   "proof_steps": [
+    "Searches by topic/title only (no personal names): ellipsoid fitting threshold/critical window; conic intrinsic volume universality; Oymak-Tropp universality; replica ellipsoid fitting. GNP PDF retrieved and the Thm 1.1/Table 1 text extracted. Other sources were checked at abstract level only."
+   ],
+   "unproved_dependencies": [
+    "Systematic search (MathSciNet/zbMATH, citations of GNP and Oymak-Tropp) not performed",
+    "Full text of arXiv:2608.12415 not read"
+   ],
+   "error_bounds": "n/a",
+   "source_references": [
+    "https://arxiv.org/abs/1411.6265 (GNP)",
+    "https://tropp.caltech.edu/papers/ALMT14-Living-Edge-preprint.pdf",
+    "https://www.tropp.caltech.edu/papers/MT14-Steiner-Formulas-preprint.pdf",
+    "https://arxiv.org/abs/1511.09433 (Oymak-Tropp)",
+    "https://arxiv.org/abs/2310.01169",
+    "https://arxiv.org/abs/2310.05787",
+    "https://arxiv.org/abs/2307.01181",
+    "https://arxiv.org/abs/2208.09493",
+    "https://arxiv.org/abs/2608.12415"
+   ],
+   "counterexample": null,
+   "numerical_evidence": null
+  }
+ ],
+ "claim_updates": [
+  {
+   "claim_id": "CC-C005",
+   "update": "independently verified; status kept. Qualification: the base PSD variance asymptotic is a cited input (GNP Table 1 writes \"approximately equal\"); its constant was reproduced independently."
+  },
+  {
+   "claim_id": "CC-C007",
+   "update": "independently verified; status kept. Make explicit d >= 10.6|eta| for s^2 in [1/2,3/2]."
+  },
+  {
+   "claim_id": "CC-C008",
+   "update": "independently verified; status kept. The HW constant is O(1+|eta|) and d-free; E f^2 = cosh(1)-1."
+  },
+  {
+   "claim_id": "CC-C010",
+   "update": "independently verified (weak convergence; no claim about means)."
+  },
+  {
+   "claim_id": "CC-C012",
+   "update": "all exact formulas verified by sympy; Var psi = 2(d-4)(d+2)^2(d+4)/((d-2)^2(d-6)(d-8))."
+  },
+  {
+   "claim_id": "CC-C026",
+   "update": "nu expansion and the actual-radial parameters re-derived; consistent with C010 (b=-2kappa)."
+  }
+ ],
+ "new_lemmas": [
+  {
+   "id": "WP00-CC-L1",
+   "status": "proved (constant check; rigor via cited variance theorem)",
+   "statement": "Var(||H_+||_F^2)/d^2 -> (1/8) sum_k k a_k^2 = 4/pi^2+1/4, where 4cos^2(th) 1[th<pi/2] = sum a_k cos(k th). This is an independent route to the PSD intrinsic-volume variance constant."
+  }
+ ],
+ "artifacts": {
+  "embedded_files": {
+   "verify_exact.py": "\"\"\"CC-WP00 exact (sympy) and float checks. Deterministic; no seeds except where stated.\"\"\"\nimport sympy as sp, numpy as np, json\nout = {}\nd, t = sp.symbols('d t', positive=True)\n# Gaussian identities for C007\nT = sp.symbols('T', real=True)\nphi = sp.exp(-T**2/2)/sp.sqrt(2*sp.pi)\nEcosT = sp.simplify(sp.integrate(sp.cos(T)*phi, (T, -sp.oo, sp.oo)))\nET2cos = sp.simplify(sp.integrate(T**2*sp.cos(T)*phi, (T, -sp.oo, sp.oo)))\nEf = sp.simplify(1 - sp.sqrt(sp.E)*EcosT); ET2f = sp.simplify(1 - sp.sqrt(sp.E)*ET2cos)\nEf2 = sp.simplify(sp.integrate((1 - sp.sqrt(sp.E)*sp.cos(T))**2*phi, (T, -sp.oo, sp.oo)))\nout['C007'] = dict(E_cosT=str(EcosT), E_T2cosT=str(ET2cos), E_f=str(Ef), E_T2f=str(ET2f), E_f2=str(sp.simplify(Ef2)),\n                   f_range=[float(1 - np.sqrt(np.e)), float(1 + np.sqrt(np.e))])\n# chi-square inverse moments: E R^{-j} = Gamma(d/2-j)/(2^j Gamma(d/2))\ndef ERinv(j): return sp.gammasimp(sp.gamma(d/2 - j)/(2**j*sp.gamma(d/2)))\nE1, E2, E3, E4 = [sp.factor(ERinv(j)) for j in (1, 2, 3, 4)]\na = sp.factor(d*(d+2)*E2)\nb = sp.factor(d*(d+2)/sp.sqrt(2*d)*(E1 - d*E2))\nc = sp.factor((d+2)/2*(1 - 2*d*E1 + d**2*E2))\nr = sp.simplify(b/a); nu = sp.factor(sp.simplify(c - b**2/a))\n# psi+nu = (d+2)/2 (1-(d-4)/R)^2 ; second moment\nq = d - 4\nm2 = sp.factor(sp.simplify(((d+2)/2)**2*(1 - 4*q*E1 + 6*q**2*E2 - 4*q**3*E3 + q**4*E4)))\nm1 = sp.factor(sp.simplify((d+2)/2*(1 - 2*q*E1 + q**2*E2)))\nvarpsi = sp.factor(sp.simplify(m2 - m1**2))\nclaimed = 2*(d+2)**2*(d**2-16)/((d-2)**2*(d-6)*(d-8))\nout['C012'] = dict(ER_inv=[str(E1), str(E2), str(E3), str(E4)], a=str(a), b=str(b), c=str(c), r=str(sp.simplify(r)), nu=str(nu),\n                   mean_psi_plus_nu_equals_nu=bool(sp.simplify(m1 - nu) == 0), second_moment=str(m2),\n                   second_moment_matches_claim=bool(sp.simplify(m2 - (d+2)**2*(3*d-8)/((d-2)*(d-6)*(d-8))) == 0),\n                   var_psi=str(varpsi), var_psi_matches_claim=bool(sp.simplify(varpsi - claimed) == 0),\n                   var_psi_series=str(sp.series(claimed.subs(d, 1/t), t, 0, 3)), nu_series=str(sp.series(nu.subs(d, 1/t), t, 0, 3)))\n# weighted-variance exact identity (symbolic, m=4 random rationals)\nrng = np.random.default_rng(7)\nTs = [sp.Rational(int(x), 7) for x in rng.integers(-20, 20, 5)]; ws = [sp.Rational(int(x), 5) for x in rng.integers(1, 20, 5)]\nrr, nn = sp.Rational(-3, 11), sp.Rational(13, 10)\nS = sum(w*x**2 for w, x in zip(ws, Ts)) - sum(w*x for w, x in zip(ws, Ts))**2/sum(ws)\nrhs = len(Ts)*nn + sum(w*(x-rr)**2 - nn for w, x in zip(ws, Ts)) - sum(w*(x-rr) for w, x in zip(ws, Ts))**2/sum(ws)\nout['weighted_identity_exact'] = bool(sp.simplify(S - rhs) == 0)\n# constants\nkappa = sp.Rational(16, 9)/sp.pi**2\nxs = sp.symbols('x', positive=True)\npos1 = sp.integrate(xs/sp.pi*sp.sqrt(2 - xs**2), (xs, 0, sp.sqrt(2)))\nout['semicircle'] = dict(positive_first_moment=str(sp.simplify(pos1)), minus2_times_square=str(sp.simplify(-2*pos1**2)), equals_minus_kappa=bool(sp.simplify(-2*pos1**2 + kappa) == 0))\nsig2 = 4/sp.pi**2 - sp.Rational(1, 4)\nout['width_positivity'] = dict(sigma2_over_kappa2_minus_2=float(sig2/kappa**2 - 2), sigma2_minus_2kappa2=float(sig2 - 2*kappa**2))\n# GOE linear statistic variance of g(x)=x_+^2 (W/sqrt d -> semicircle on [-2,2], beta=1: Var -> (1/2) sum k a_k^2)\nth = sp.symbols('theta')\ng = 4*sp.cos(th)**2\nak = lambda k: sp.simplify(2/sp.pi*sp.integrate(g*sp.cos(k*th), (th, 0, sp.pi/2)))\nterms = [sp.simplify(k*ak(k)**2) for k in range(1, 400)]\ntot = float(sum(sp.N(x, 30) for x in terms))\n# tail estimate: a_k ~ O(k^-3) so k a_k^2 ~ k^-5; tail beyond 400 negligible\nvarF_over_d2 = tot/2/4\nout['PSD_energy_variance'] = dict(chebyshev_partial_sum=tot, VarF_over_d2=varF_over_d2, claimed=float(4/np.pi**2 + 0.25),\n                                  VarV_over_d2=varF_over_d2 - 0.5, claimed_V=float(4/np.pi**2 - 0.25),\n                                  a1_a2_a3=[str(ak(1)), str(ak(2)), str(ak(3))])\njson.dump(out, open('verify_exact.json', 'w'), indent=1)\nprint(json.dumps(out, indent=1))\n",
+   "verify_numeric.py": "\"\"\"CC-WP00 float64 checks (numerical evidence only). Seeds fixed below.\"\"\"\nimport numpy as np, json\nout = {}\ndef canon_H(d, rng):\n    A = rng.standard_normal((d, d)); return (A + A.T) / 2     # diag var 1, offdiag var 1/2\nkappa = 16 / (9 * np.pi ** 2)\n# N1: deterministic remainder |F_t-F_0-tD| <= 112 t^2 ||H||^2, projection onto A_t PSD by FISTA\ndef proj_At(H, t, iters=3000):\n    d = H.shape[0]; I = np.eye(d)\n    A = lambda X: X + t * np.trace(X) / d * I\n    L = max(1.0, (1 + t) ** 2); X = np.zeros_like(H); Y = X.copy(); th = 1\n    for _ in range(iters):\n        G = A(A(Y) - H)                      # A self-adjoint\n        Z = Y - G / L; w, V = np.linalg.eigh(Z); Xn = (V * np.maximum(w, 0)) @ V.T\n        thn = (1 + np.sqrt(1 + 4 * th * th)) / 2; Y = Xn + (th - 1) / thn * (Xn - X); X, th = Xn, thn\n    P = A(X); return np.sum(P * P), np.sum(H * H) - np.sum((H - P) ** 2), X\nrng = np.random.default_rng(20261208); rows = []\nfor d in (6, 12, 20):\n    for rep in range(3):\n        H = canon_H(d, rng); w, V = np.linalg.eigh(H)\n        F0 = np.sum(np.maximum(w, 0) ** 2); D = -2 / d * np.maximum(w, 0).sum() * np.maximum(-w, 0).sum()\n        for t in (0.5, 0.1, 0.02, -0.1, -0.4):\n            Ft, Ft_alt, _ = proj_At(H, t)\n            rows.append(dict(d=d, rep=rep, t=t, ratio=float((Ft - F0 - t * D) / (t * t * np.sum(H * H))),\n                             proj_consistency=float(abs(Ft - Ft_alt))))\nout['N1_remainder'] = dict(max_abs_ratio=max(abs(r['ratio']) for r in rows), bound=112, max_proj_inconsistency=max(r['proj_consistency'] for r in rows), rows=rows)\n# N2: E D/d^2 -> -kappa\nrng = np.random.default_rng(1); n2 = {}\nfor d in (25, 50, 100, 200):\n    v = []\n    for _ in range(max(20, 4000 // d)):\n        w = np.linalg.eigvalsh(canon_H(d, rng)); v.append(-2 / d * np.maximum(w, 0).sum() * np.maximum(-w, 0).sum() / d ** 2)\n    n2[d] = [float(np.mean(v)), float(np.std(v) / np.sqrt(len(v)))]\nout['N2_ED_over_d2'] = dict(values=n2, target=-kappa)\n# N3: C007 coupling S_d - S_G + 2 eta m/d = O_P(1)\nrng = np.random.default_rng(2); n3 = {}\nfor d in (20, 40, 80):\n    m = int(round(d * (d + 1) / 4)); eta = 1.0; beta = 2 * eta / d; res = []\n    for _ in range(400):\n        T = rng.standard_normal(m); s2 = 1 + beta * (1 - np.sqrt(np.e) * np.cos(T)); w = 1 / s2\n        Sd = np.sum(w * T * T) - np.sum(w * T) ** 2 / np.sum(w); SG = np.sum((T - T.mean()) ** 2)\n        res.append(Sd - SG + 2 * eta * m / d)\n    n3[d] = dict(mean=float(np.mean(res)), sd=float(np.std(res)), shift_scale_2eta_m_over_d=2 * eta * m / d)\nout['N3_C007_coupling'] = n3\n# N4: radial proxy (d/2k)(S-k) mean/var vs (kappa_nu/2=2, v=2) with exact finite-d nu\nrng = np.random.default_rng(3); n4 = {}\nfor d in (30, 60, 120):\n    m = int(round(d * (d + 1) / 4)); k = m - 1; vals = []\n    for _ in range(4000):\n        R = rng.chisquare(d, m); T = (R - d) / np.sqrt(2 * d); w = d * (d + 2) / R ** 2\n        S = np.sum(w * T * T) - np.sum(w * T) ** 2 / np.sum(w); vals.append(d / (2 * k) * (S - k))\n    nu = (d + 2) / (d - 2); vp = 2 * (d + 2) ** 2 * (d * d - 16) / ((d - 2) ** 2 * (d - 6) * (d - 8))\n    n4[d] = dict(mean=float(np.mean(vals)), mean_se=float(np.std(vals) / np.sqrt(len(vals))), var=float(np.var(vals)),\n                 pred_mean_finite=float(d / (2 * k) * (m * nu - k)), pred_var_finite=float((d / (2 * k)) ** 2 * m * vp), limit=[2.0, 2.0])\nout['N4_radial_trace_length'] = n4\njson.dump(out, open('verify_numeric.json', 'w'), indent=1)\nprint(json.dumps({k: (v if k != 'N1_remainder' else {kk: vv for kk, vv in v.items() if kk != 'rows'}) for k, v in out.items()}, indent=1))\n",
+   "verify_exact.json": "{\n \"C007\": {\n  \"E_cosT\": \"exp(-1/2)\",\n  \"E_T2cosT\": \"0\",\n  \"E_f\": \"0\",\n  \"E_T2f\": \"1\",\n  \"E_f2\": \"-1 + cosh(1)\",\n  \"f_range\": [\n   -0.6487212707001282,\n   2.648721270700128\n  ]\n },\n \"C012\": {\n  \"ER_inv\": [\n   \"1/(d - 2)\",\n   \"1/((d - 4)*(d - 2))\",\n   \"1/((d - 6)*(d - 4)*(d - 2))\",\n   \"1/((d - 8)*(d - 6)*(d - 4)*(d - 2))\"\n  ],\n  \"a\": \"d*(d + 2)/((d - 4)*(d - 2))\",\n  \"b\": \"-2*sqrt(2)*sqrt(d)*(d + 2)/((d - 4)*(d - 2))\",\n  \"c\": \"(d + 2)*(d + 4)/((d - 4)*(d - 2))\",\n  \"r\": \"-2*sqrt(2)/sqrt(d)\",\n  \"nu\": \"(d + 2)/(d - 2)\",\n  \"mean_psi_plus_nu_equals_nu\": true,\n  \"second_moment\": \"(d + 2)**2*(3*d - 8)/((d - 8)*(d - 6)*(d - 2))\",\n  \"second_moment_matches_claim\": true,\n  \"var_psi\": \"2*(d - 4)*(d + 2)**2*(d + 4)/((d - 8)*(d - 6)*(d - 2)**2)\",\n  \"var_psi_matches_claim\": true,\n  \"var_psi_series\": \"2 + 44*t + 552*t**2 + O(t**3)\",\n  \"nu_series\": \"1 + 4*t + 8*t**2 + O(t**3)\"\n },\n \"weighted_identity_exact\": true,\n \"semicircle\": {\n  \"positive_first_moment\": \"2*sqrt(2)/(3*pi)\",\n  \"minus2_times_square\": \"-16/(9*pi**2)\",\n  \"equals_minus_kappa\": true\n },\n \"width_positivity\": {\n  \"sigma2_over_kappa2_minus_2\": 2.7860067676343863,\n  \"sigma2_minus_2kappa2\": 0.09039358747801307\n },\n \"PSD_energy_variance\": {\n  \"chebyshev_partial_sum\": 5.2422778764281555,\n  \"VarF_over_d2\": 0.6552847345535194,\n  \"claimed\": 0.6552847345693511,\n  \"VarV_over_d2\": 0.15528473455351943,\n  \"claimed_V\": 0.1552847345693511,\n  \"a1_a2_a3\": [\n   \"16/(3*pi)\",\n   \"1\",\n   \"16/(15*pi)\"\n  ]\n }\n}",
+   "verify_numeric.json": "{\n \"N1_remainder\": {\n  \"max_abs_ratio\": 0.30483594557772137,\n  \"bound\": 112,\n  \"max_proj_inconsistency\": 3.979039320256561e-13,\n  \"rows\": [\n   {\n    \"d\": 6,\n    \"rep\": 0,\n    \"t\": 0.5,\n    \"ratio\": 0.22663981267411593,\n    \"proj_consistency\": 4.440892098500626e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 0,\n    \"t\": 0.1,\n    \"ratio\": 0.26828845218247244,\n    \"proj_consistency\": 4.440892098500626e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 0,\n    \"t\": 0.02,\n    \"ratio\": 0.2765071049550355,\n    \"proj_consistency\": 3.1086244689504383e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 0,\n    \"t\": -0.1,\n    \"ratio\": 0.28789310684506947,\n    \"proj_consistency\": 2.6645352591003757e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 0,\n    \"t\": -0.4,\n    \"ratio\": 0.30483594557772137,\n    \"proj_consistency\": 4.440892098500626e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 1,\n    \"t\": 0.5,\n    \"ratio\": 0.08218157662143892,\n    \"proj_consistency\": 1.9539925233402755e-14\n   },\n   {\n    \"d\": 6,\n    \"rep\": 1,\n    \"t\": 0.1,\n    \"ratio\": 0.07563894897550744,\n    \"proj_consistency\": 0.0\n   },\n   {\n    \"d\": 6,\n    \"rep\": 1,\n    \"t\": 0.02,\n    \"ratio\": 0.07155545979139843,\n    \"proj_consistency\": 1.0658141036401503e-14\n   },\n   {\n    \"d\": 6,\n    \"rep\": 1,\n    \"t\": -0.1,\n    \"ratio\": 0.1442707883639391,\n    \"proj_consistency\": 1.9539925233402755e-14\n   },\n   {\n    \"d\": 6,\n    \"rep\": 1,\n    \"t\": -0.4,\n    \"ratio\": 0.20208135408548675,\n    \"proj_consistency\": 5.329070518200751e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 2,\n    \"t\": 0.5,\n    \"ratio\": 0.12555543875550382,\n    \"proj_consistency\": 3.1086244689504383e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 2,\n    \"t\": 0.1,\n    \"ratio\": 0.1487710889417611,\n    \"proj_consistency\": 8.881784197001252e-16\n   },\n   {\n    \"d\": 6,\n    \"rep\": 2,\n    \"t\": 0.02,\n    \"ratio\": 0.14803269695072518,\n    \"proj_consistency\": 5.773159728050814e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 2,\n    \"t\": -0.1,\n    \"ratio\": 0.17081764252387888,\n    \"proj_consistency\": 7.993605777301127e-15\n   },\n   {\n    \"d\": 6,\n    \"rep\": 2,\n    \"t\": -0.4,\n    \"ratio\": 0.25585886831500176,\n    \"proj_consistency\": 4.440892098500626e-15\n   },\n   {\n    \"d\": 12,\n    \"rep\": 0,\n    \"t\": 0.5,\n    \"ratio\": 0.1413339713378872,\n    \"proj_consistency\": 4.973799150320701e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 0,\n    \"t\": 0.1,\n    \"ratio\": 0.1556305702389145,\n    \"proj_consistency\": 3.552713678800501e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 0,\n    \"t\": 0.02,\n    \"ratio\": 0.15597497396487758,\n    \"proj_consistency\": 3.552713678800501e-15\n   },\n   {\n    \"d\": 12,\n    \"rep\": 0,\n    \"t\": -0.1,\n    \"ratio\": 0.20721900727190845,\n    \"proj_consistency\": 2.842170943040401e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 0,\n    \"t\": -0.4,\n    \"ratio\": 0.2298780782790055,\n    \"proj_consistency\": 2.1316282072803006e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 1,\n    \"t\": 0.5,\n    \"ratio\": 0.13868862436281396,\n    \"proj_consistency\": 5.684341886080802e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 1,\n    \"t\": 0.1,\n    \"ratio\": 0.1807764897218509,\n    \"proj_consistency\": 2.842170943040401e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 1,\n    \"t\": 0.02,\n    \"ratio\": 0.18230874579046408,\n    \"proj_consistency\": 2.1316282072803006e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 1,\n    \"t\": -0.1,\n    \"ratio\": 0.18269770654277312,\n    \"proj_consistency\": 1.4210854715202004e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 1,\n    \"t\": -0.4,\n    \"ratio\": 0.20333938382003208,\n    \"proj_consistency\": 1.3500311979441904e-13\n   },\n   {\n    \"d\": 12,\n    \"rep\": 2,\n    \"t\": 0.5,\n    \"ratio\": 0.1733187670771024,\n    \"proj_consistency\": 4.263256414560601e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 2,\n    \"t\": 0.1,\n    \"ratio\": 0.21102132454844458,\n    \"proj_consistency\": 2.1316282072803006e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 2,\n    \"t\": 0.02,\n    \"ratio\": 0.24303029240686683,\n    \"proj_consistency\": 7.105427357601002e-15\n   },\n   {\n    \"d\": 12,\n    \"rep\": 2,\n    \"t\": -0.1,\n    \"ratio\": 0.2513568453762513,\n    \"proj_consistency\": 1.0658141036401503e-14\n   },\n   {\n    \"d\": 12,\n    \"rep\": 2,\n    \"t\": -0.4,\n    \"ratio\": 0.2741495677542316,\n    \"proj_consistency\": 1.4210854715202004e-14\n   },\n   {\n    \"d\": 20,\n    \"rep\": 0,\n    \"t\": 0.5,\n    \"ratio\": 0.1709160914722976,\n    \"proj_consistency\": 9.947598300641403e-14\n   },\n   {\n    \"d\": 20,\n    \"rep\": 0,\n    \"t\": 0.1,\n    \"ratio\": 0.18856341682258937,\n    \"proj_consistency\": 2.842170943040401e-14\n   },\n   {\n    \"d\": 20,\n    \"rep\": 0,\n    \"t\": 0.02,\n    \"ratio\": 0.18925521375157875,\n    \"proj_consistency\": 2.842170943040401e-14\n   },\n   {\n    \"d\": 20,\n    \"rep\": 0,\n    \"t\": -0.1,\n    \"ratio\": 0.18775815109127098,\n    \"proj_consistency\": 2.2737367544323206e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 0,\n    \"t\": -0.4,\n    \"ratio\": 0.1679447787283785,\n    \"proj_consistency\": 5.684341886080802e-14\n   },\n   {\n    \"d\": 20,\n    \"rep\": 1,\n    \"t\": 0.5,\n    \"ratio\": 0.1365061873911828,\n    \"proj_consistency\": 1.1368683772161603e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 1,\n    \"t\": 0.1,\n    \"ratio\": 0.1497917198801355,\n    \"proj_consistency\": 1.8474111129762605e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 1,\n    \"t\": 0.02,\n    \"ratio\": 0.14883741632131248,\n    \"proj_consistency\": 2.1316282072803006e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 1,\n    \"t\": -0.1,\n    \"ratio\": 0.147430106614348,\n    \"proj_consistency\": 3.979039320256561e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 1,\n    \"t\": -0.4,\n    \"ratio\": 0.15842635632096919,\n    \"proj_consistency\": 2.842170943040401e-14\n   },\n   {\n    \"d\": 20,\n    \"rep\": 2,\n    \"t\": 0.5,\n    \"ratio\": 0.13248340343259393,\n    \"proj_consistency\": 2.2737367544323206e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 2,\n    \"t\": 0.1,\n    \"ratio\": 0.1481427960895103,\n    \"proj_consistency\": 0.0\n   },\n   {\n    \"d\": 20,\n    \"rep\": 2,\n    \"t\": 0.02,\n    \"ratio\": 0.1469676390958589,\n    \"proj_consistency\": 1.1368683772161603e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 2,\n    \"t\": -0.1,\n    \"ratio\": 0.1440309085032855,\n    \"proj_consistency\": 1.9895196601282805e-13\n   },\n   {\n    \"d\": 20,\n    \"rep\": 2,\n    \"t\": -0.4,\n    \"ratio\": 0.16408876512443718,\n    \"proj_consistency\": 2.8421709430404007e-13\n   }\n  ]\n },\n \"N2_ED_over_d2\": {\n  \"values\": {\n   \"25\": [\n    -0.1858516555786435,\n    0.0013119898740193041\n   ],\n   \"50\": [\n    -0.1842095875400367,\n    0.0008015360719317265\n   ],\n   \"100\": [\n    -0.18077338424136397,\n    0.0005042084900500351\n   ],\n   \"200\": [\n    -0.1801059688583966,\n    0.0003745009351785384\n   ]\n  },\n  \"target\": -0.18012654869748937\n },\n \"N3_C007_coupling\": {\n  \"20\": {\n   \"mean\": 1.7761764682865822,\n   \"sd\": 2.590186426312449,\n   \"shift_scale_2eta_m_over_d\": 10.5\n  },\n  \"40\": {\n   \"mean\": 1.6424425411309886,\n   \"sd\": 2.8668822224014,\n   \"shift_scale_2eta_m_over_d\": 20.5\n  },\n  \"80\": {\n   \"mean\": 1.8913071469252714,\n   \"sd\": 2.854600516182234,\n   \"shift_scale_2eta_m_over_d\": 40.5\n  }\n },\n \"N4_radial_trace_length\": {\n  \"30\": {\n   \"mean\": 2.06658559077466,\n   \"mean_se\": 0.03247612920518946,\n   \"var\": 4.218795872608639,\n   \"pred_mean_finite\": 2.217068645640072,\n   \"pred_var_finite\": 4.278374285361731,\n   \"limit\": [\n    2.0,\n    2.0\n   ]\n  },\n  \"60\": {\n   \"mean\": 2.0282540795981334,\n   \"mean_se\": 0.026190082110712803,\n   \"var\": 2.7436816038635152,\n   \"pred_mean_finite\": 2.104051912774463,\n   \"pred_var_finite\": 2.875408135068994,\n   \"limit\": [\n    2.0,\n    2.0\n   ]\n  },\n  \"120\": {\n   \"mean\": 2.055070961295985,\n   \"mean_se\": 0.02490345308689251,\n   \"var\": 2.4807279026042237,\n   \"pred_mean_finite\": 2.050992242341584,\n   \"pred_var_finite\": 2.3898884599894803,\n   \"limit\": [\n    2.0,\n    2.0\n   ]\n  }\n }\n}"
+  },
+  "sha256_of_embedded_utf8": {
+   "verify_exact.py": "55a4068eab81aa66699e5f72301ce9f1e6bdb80c7b9fcd40487aee7589c0f11c",
+   "verify_numeric.py": "cccda81bde6ad59c3b87a880cfb4055c5ab0dcb13ee409f7acce74cdeaa34412",
+   "verify_exact.json": "90d9b637d0c0e2e935ad37d5c71f57334e2f89508dde3fbe08c9de99aa90ed9f",
+   "verify_numeric.json": "b8ccde4ad6db2c03953fe3cbabe0583af9c419bf5e728beefa4e8a66e6a6e191"
+  },
+  "work_dir": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/cc/CC-WP00_work",
+  "reproduce": "python3 verify_exact.py; OMP_NUM_THREADS=4 python3 verify_numeric.py",
+  "certification": "sympy exact for symbolic identities; float64 numerical evidence otherwise"
+ },
+ "remaining_obstruction": "No error was found in the baseline lemmas. The open problem is unchanged: the actual rank-one angular feature U is not conditionally Gaussian, so the weighted-capacity proof does not apply to the actual model, and the actual center b_R remains unknown.",
+ "recommended_next_questions": [
+  "Open McCoy-Tropp Sec. 6.2/Table 6.1 (or a Wigner linear-statistic variance theorem for C^{1,1} functions) to make the PSD variance input fully rigorous.",
+  "Systematic literature check of citations of GNP and Oymak-Tropp for second-order (window) universality."
+ ]
+}

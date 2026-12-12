@@ -1,0 +1,127 @@
+{
+ "radius": {
+  "rhoY": 0.0,
+  "R0": 2.23606797749979,
+  "d_times_rhoY": 0.0,
+  "violates": true
+ },
+ "nonnormal": {
+  "rho": 0.04233333333333333,
+  "rho_exact": 0.042333333333333334,
+  "ratio_report_bound": [
+   1.5369465587356799,
+   1.5369465587356799,
+   1.5369465587356805,
+   1.5369465587356805,
+   1.536946558735681,
+   1.5369465587356805,
+   1.5369465587356814
+  ],
+  "ratio_exact": 1.53694655873568,
+  "ratio_corrected_bound": [
+   0.25852100354898566,
+   0.25852100354898566,
+   0.2585210035489858,
+   0.2585210035489858,
+   0.25852100354898583,
+   0.2585210035489858,
+   0.25852100354898594
+  ]
+ },
+ "embedding": {
+  "TrY": 4.0,
+  "QI": 0.0,
+  "QN": 0.0,
+  "QY": 0.0,
+  "fixed_point_err": 0.0,
+  "NU": 0.0,
+  "QdB": 9.992007221626409e-16,
+  "ratio_report_bound": [
+   1.5369465587356794,
+   1.5369465587356803,
+   1.5369465587356803
+  ]
+ },
+ "L7_budget": [
+  {
+   "kappa": 0.0001,
+   "R": 10.0,
+   "k_log": 184218,
+   "ok_log": true,
+   "k_4overkappa": 368415,
+   "ok_4": true,
+   "k_old_2overkappa": 184208,
+   "ok_old": false
+  },
+  {
+   "kappa": 0.0001,
+   "R": 1000.0,
+   "k_log": 276326,
+   "ok_log": true,
+   "k_4overkappa": 552622,
+   "ok_4": true,
+   "k_old_2overkappa": 276312,
+   "ok_old": false
+  },
+  {
+   "kappa": 0.01,
+   "R": 10.0,
+   "k_log": 1853,
+   "ok_log": true,
+   "k_4overkappa": 3686,
+   "ok_4": true,
+   "k_old_2overkappa": 1844,
+   "ok_old": false
+  },
+  {
+   "kappa": 0.01,
+   "R": 1000.0,
+   "k_log": 2778,
+   "ok_log": true,
+   "k_4overkappa": 5528,
+   "ok_4": true,
+   "k_old_2overkappa": 2765,
+   "ok_old": false
+  },
+  {
+   "kappa": 0.5,
+   "R": 10.0,
+   "k_log": 47,
+   "ok_log": true,
+   "k_4overkappa": 75,
+   "ok_4": true,
+   "k_old_2overkappa": 38,
+   "ok_old": false
+  },
+  {
+   "kappa": 0.5,
+   "R": 1000.0,
+   "k_log": 70,
+   "ok_log": true,
+   "k_4overkappa": 112,
+   "ok_4": true,
+   "k_old_2overkappa": 57,
+   "ok_old": false
+  },
+  {
+   "kappa": 1.0,
+   "R": 10.0,
+   "k_log": 28,
+   "ok_log": true,
+   "k_4overkappa": 38,
+   "ok_4": true,
+   "k_old_2overkappa": 20,
+   "ok_old": false
+  },
+  {
+   "kappa": 1.0,
+   "R": 1000.0,
+   "k_log": 41,
+   "ok_log": true,
+   "k_4overkappa": 57,
+   "ok_4": true,
+   "k_old_2overkappa": 29,
+   "ok_old": false
+  }
+ ]
+}

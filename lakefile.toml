@@ -1,0 +1,62 @@
+name = "EllipsoidFitting"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["EllipsoidFitting", "EllipsoidFittingProof", "EllipsoidFittingComparator"]
+# Mathlib is written for the module system; this project is not, which Lake would otherwise flag on
+# every Mathlib import.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "EllipsoidFitting"
+roots = ["main"]
+globs = ["main", "definitions", "graph.+", "linalg.+", "model.+", "quantitative.+", "random_matrix.+"]
+
+# The certificate estimates and their assembly.
+# `lake build EllipsoidFittingProof` builds this library on its own through its entry point.
+[[lean_lib]]
+name = "EllipsoidFittingProof"
+roots = ["proof.all"]
+globs = ["proof.+"]
+
+# The CLT entry point imports its proof dependencies individually.
+# Other research modules in this library can also be built separately.
+[[lean_lib]]
+name = "EllipsoidFittingRoadmap"
+roots = [
+  "roadmap.critical_window_tasks",
+  "roadmap.ellipsoid_clt",
+  "roadmap.critical_chain_orthogonality",
+  "roadmap.critical_remainder_first_centering",
+  "roadmap.near_optimal_window",
+  "roadmap.gaussian_rotation",
+  "roadmap.schatten_minkowski",
+  "roadmap.projection_gap_reduction",
+  "roadmap.identity_levels_low",
+  "roadmap.level_two_backtracking",
+  "roadmap.finite_forcing_energy",
+  "roadmap.angular_projection_gap",
+  "roadmap.critical_backtrack_low",
+  "roadmap.restored_column_rate",
+]
+globs = ["roadmap.+"]
+
+# Two independently compiled modules for the same CLT statement.
+[[lean_lib]]
+name = "EllipsoidFittingComparator"
+roots = ["challenge", "solution"]
+
+# Auxiliary estimates used by the CLT.
+[[lean_lib]]
+name = "TighterWindow"
+globs = ["tighter.+"]

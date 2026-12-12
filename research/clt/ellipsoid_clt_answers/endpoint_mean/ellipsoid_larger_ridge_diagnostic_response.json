@@ -1,0 +1,67 @@
+{
+ "schema_version": "ellipsoid-larger-ridge-diagnostic-response/1.0",
+ "responds_to_filename": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json",
+ "responds_to_sha256": "b299cc22fac5fffb8f89f1acc8aef76e07768aa0dd7666d15695bd86ee91d96a",
+ "verdict": "quantified_missing_estimate",
+ "accepted_lemmas": {
+  "R1": "accepted (inherited from A2; arithmetic ||X0-I||^2=||X0||^2-d and the G^c Cauchy-Schwarz estimate d^(4+3-25/2) rechecked)",
+  "R2": "accepted (proved, deterministic monotonicity plus evaluation at the rho0 optimizer)",
+  "R3": "accepted (proved; trace bounds exp(-lambda/theta)<=Tr exp(-X/theta)<=d*exp(-lambda/theta))",
+  "R4": "accepted as an implication (proved); premise Delta_W<=f/32 open",
+  "R5": "accepted (proved pointwise; strong concavity H>=rho1*Id)",
+  "G1": "accepted (inherited; not used below)",
+  "single_row_formulas": "accepted (proved, rechecked): F_lambda=-r_i*q, F_xlambda=h=-(r_i*a+q*w), F_lambdalambda=-c*q^2, F_lambdalambdax=-2*c*q*a (uses d r_i/d lambda explicit = c*q and dw/dlambda=c*a), F_lambdaxx=-(a(x)w+w(x)a); envelope W'''=F_lll+3F_llx[u]+3F_lxx[u,u]+F_xxx[u,u,u] verified by differentiating F_x+... =0 once more. D^3 s_theta bound 6*theta^(-2)*||u||_op^3 rechecked."
+ },
+ "corrections": [
+  {
+   "status": "proved",
+   "type": "non-substantive simplification",
+   "statement": "W'''(lambda)=-6*q'(lambda)*r_i'(lambda)+D^3 s_theta(I+x)[u,u,u], since q'=<a,u> and r_i'=<p,p*q+T_lambda*u>=c*q+<w,u>. Equivalent to the supplied formula."
+  },
+  {
+   "status": "proved",
+   "type": "note",
+   "statement": "No substantive correction to R1-R5 or the derivative formulas."
+  }
+ ],
+ "exact_remainder_estimate": {
+  "contraction_used": "Row-direction contraction through the frozen operator. Since w=T_lambda^* p=T_0^* p+lambda*c*a, one has a=(w-T_0^*p)/(lambda*c) and <w,x>=<p,T_lambda x>=r_i-b_i. With K0=||T_0^* p||_F=||sum_{j!=i} a_j||_F/m (row i frozen at zero, other hybrid rows fixed):",
+  "deterministic_bounds": [
+   "proved: ||H^(-1/2)a|| <= min(A/sqrt(rho), (1+K0/sqrt(rho))/(lambda*c)), using ||H^(-1/2)w||<=1 and H>=rho*Id.",
+   "proved: |q| <= min(A*B/sqrt(rho), (2*B+K0*B/sqrt(rho))/(lambda*c)), using q=(r_i-b_i-<T_0^*p,x>)/(lambda*c), |r_i|,|b_i|<=B, ||x||<=B/sqrt(rho).",
+   "proved: hence every baseline estimate holds with A replaced by Abar(lambda)=min(A, Ktil/lambda), Ktil=(2*sqrt(rho)+K0)/c; in particular |W'''(lambda)| <= 36*Abar^3*B^2*rho^(-3/2)+48*Abar^3*B^3*theta^(-2)*rho^(-3) (A enters the baseline only through ||H^(-1/2)a|| and |q|, cubically).",
+   "proved: integral_0^1 (1-lambda)^2*Abar(lambda)^3 d lambda <= (3/2)*Ktil*A^2, so |Rem_i(v)| <= C*Ktil*A^2*(B^2*rho^(-3/2)+B^3*theta^(-2)*rho^(-3))."
+  ],
+  "moment_bounds": "proved (standard): rows of every hybrid are independent, mean zero, identity covariance on Sym_0, with all fixed moments; hence ||K0||_{Lp}<=C_p*sqrt(N/m)=O(1) uniformly over hybrids and i. With ||A||_{Lp}<=C_p*d, ||B||_{Lp}<=C_p*d^(3/2) (inherited from the handoff) and Holder.",
+  "total_bound": "proved: sum_i E[|Rem_i(U_i)|+|Rem_i(H_i)|] <= C*(d^7*rho1^(-3/2)+d^(17/2)*theta^(-2)*rho1^(-3)) = C*(d^(139/16)*L^3+d^(97/8)*L^10).",
+  "improvement_over_baseline": "one full power of d in both terms (155/16 -> 139/16 and 105/8 -> 97/8); the factor A~d is replaced by K0=O(1) at the cost of a 1/lambda singularity, which is integrable against one power only."
+ },
+ "model_and_conditioning": "Hybrid B^(i-1) with angular row i replaced by lambda*v, v in {U_i,H_i}, lambda in [0,1]; conditional on all radii and all other angular rows; m=m_plus; rho=rho1=f/(d*L^2), theta=f/L^2; a=s_i*v, A=||a||_F, B=||b||_2. No actual good event, A1, A4 or G1 is used; the bound is uniform over hybrids.",
+ "integrability_justification": "inherited from the handoff (energy bound rho*||x||^2+||r||^2<=||b||^2, polynomial majorant uniform in lambda, all fixed moments); the new bound is itself a polynomial majorant with finite moments, so Fubini and the Taylor identity are unchanged.",
+ "dimension_power_after_m_rows": "proved total C*(d^(139/16)*L^3 + d^(97/8)*L^10); dominant d^(97/8)*L^10 from the entropic term theta^(-2)*||u||^3.",
+ "logarithmic_factors": "L^3 (ridge term, rho1^(-3/2)) and L^10 (entropic term, theta^(-2)*rho1^(-3)=d^(1/4+27/8)*L^(4+6)).",
+ "comparison_to_f_over_32": "Fails: bound/f ~ d^(49/4)*L^10 (dominant term); the ridge-only term alone exceeds f by d^(141/16)*L^3. Not o(f). This is an ineffective upper bound, not a lower bound or impossibility.",
+ "new_probabilistic_dependencies": {
+  "used": "only the uniform hybrid moment bound ||K0||_{Lp}=O(1) (proved, standard second-moment/independence calculation); no good-event propagation.",
+  "first_missing_estimate": {
+   "status": "open",
+   "random_variable": "sup_{lambda in [0,1]} ||u(lambda)||_op where u=x'(lambda)=H^(-1)h is the optimizer sensitivity of W along the single-row path in hybrid B^(i-1).",
+   "conditioning": "conditional on radii and frozen rows; must hold uniformly over i and both v=U_i, v=H_i, including lambda near 0.",
+   "norm_and_target": "(E sup_lambda ||u||_op^3)^(1/3) <= d^(-19/24-delta) (so that m*theta^(-2)*E||u||_op^3 = o(f)); together with E sup_lambda |q'*r_i'| <= d^(-17/8-delta) for the ridge term.",
+   "current_proved": "||u||_F <= 2*Ktil*B/rho1 ~ d^(21/8)*L^2 at lambda of order 1; gap in ||u||_op about d^(41/12) (times log factors).",
+   "failure_probability": "a bad event of probability <= d^(-27) suffices, since the polynomial majorant has L2 norm of order d^(105/8)*L^10 per summed total.",
+   "why_hard": "heuristic: on range directions H ~ T^*T gives ||u||_F ~ d^(-1/2), consistent with the target; but ker(T_lambda) has dimension about N-m ~ d^2/4 and there H has only rho1 plus the entropic curvature -D^2 s_theta, which is small outside the Gibbs-state support. Controlling the kernel component of u requires a hybrid/path version of the restricted geometry A4 plus a lower bound on entropic curvature, i.e. a substantial new hybrid theorem."
+  }
+ },
+ "answers_RQ1_to_RQ5": {
+  "RQ1": "Accepted R1-R5 and the derivative formulas (proved, rechecked); only a cosmetic rewriting W'''=-6q'r_i'+D^3 s[u,u,u].",
+  "RQ2": "Yes, by one power of d: the frozen-operator contraction a=(w-T_0^*p)/(lambda*c) gives total C*(d^(139/16)L^3+d^(97/8)L^10) (proved), versus the baseline d^(155/16)L^3+d^(105/8)L^10.",
+  "RQ3": "Deterministic: all derivative identities, ||H^(-1/2)a|| and |q| bounds, the lambda-integral. Actual endpoint inputs: none. Hybrid probability: only moments of A, B (inherited) and K0 (proved). The needed new bound is the hybrid-path sensitivity estimate in first_missing_estimate (open).",
+  "RQ4": "No; not o(f). First failing estimate: ||u||_op<=||u||_F<=rho1^(-1/2)*||H^(-1/2)h|| with |r_i|<=B, i.e. kernel-direction inverse-Hessian control; the entropic term misses f by d^(49/4)*L^10. Ineffective bound, not proved impossibility.",
+  "RQ5": "Stop this route. Closing a d^(49/4) gap requires a uniform hybrid/scaled-row inverse-Hessian (kernel sensitivity) theorem, essentially hybrid geometry plus universality; not a bounded follow-up. Reusable: the frozen-operator contraction and the W''' identity."
+ },
+ "actual_upper_threshold_proved": false,
+ "actual_relative_slack_if_proved": null,
+ "actual_failure_probability_if_proved": null,
+ "stopping_reason": "Stop rule 2 and 3: rigorous total remainder bound C*(d^(139/16)L^3+d^(97/8)L^10) obtained, misses f/32; the next step needs a substantial new hybrid-path sensitivity theorem (open)."
+}

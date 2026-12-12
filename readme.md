@@ -1,0 +1,72 @@
+# A central limit theorem for Gaussian ellipsoid fitting
+
+How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
+This repository proves the limiting distribution of that number in Lean 4.
+
+[Challenge](challenge.lean) · [Solution](solution.lean) · [Proof outline (PDF)](docs/proof-outline.pdf) · [Interactive proof map](blueprint/index.html)
+
+## The theorem
+
+Draw $d(d+1)/2$ independent points $v_i\sim\mathcal N(0,I_d/d)$ in their sampled order.
+Let $N_d$ be the largest $k$ for which one real symmetric matrix $\Lambda\succeq0$
+satisfies $v_i^\top\Lambda v_i=1$ for every $i\le k$.
+The empty prefix fits, and $\Lambda$ may be singular.
+
+As $d\to\infty$,
+
+$$
+\boxed{\displaystyle
+\frac{N_d-\left(\frac{d(d+1)}4-\frac{352}{225\pi^2}\,d\right)}{d}
+\xrightarrow{\mathrm{law}}
+\mathcal N\!\left(0,\frac4{\pi^2}-\frac14\right).}
+$$
+
+The [comparator](comparator.json) checks one theorem,
+`EllipsoidFittingChallenge.ellipsoid_threshold_CLT`. It has no hypotheses.
+The challenge spells out the sample law, the fitting predicate, the largest
+prefix, the center and the variance. The solution applies the
+[Lean proof](roadmap/ellipsoid_clt.lean) through [`main.lean`](main.lean).
+
+## Reading off fitting probabilities
+
+Write $c_d$ for the center in the formula and $\sigma^2=4/\pi^2-1/4$.
+The probability that $m$ points fit is exactly $\Pr(N_d\ge m)$.
+So if $(m-c_d)/d\to x$, this probability tends to $\Phi(-x/\sigma)$,
+where $\Phi$ is the standard normal CDF. In particular, rounding $c_d$
+to the nearest integer gives limiting probability $1/2$. If the normalized
+offset tends to $-\infty$ or $+\infty$, the probability tends to $1$ or $0$,
+respectively. [Derivation](docs/critical-window.md)
+
+## Verify the proof
+
+With [elan](https://github.com/leanprover/elan) and Python installed, run
+
+```bash
+python3 scripts/build.py
+lake comparator
+```
+
+Lean and Mathlib are pinned to `v4.36.0`. The build checks the statement
+and audits the proof for dependencies beyond `propext`, `Classical.choice`
+and `Quot.sound`. See the [build instructions](docs/building.md) for
+requirements, the standalone comparator and the proof map.
+
+## Follow the argument
+
+The proof reserves a final block of points. The constraints from the earlier
+points define a cone of possible fits. Its statistical dimension predicts
+whether a fit survives the final block. Tracking that dimension gives the
+centering correction and the Gaussian fluctuations.
+
+- [Proof guide](docs/critical-clt.md) explains how the estimates fit together.
+- [Proof outline](docs/proof-outline.pdf) gives a three-page account with [LaTeX source](docs/proof-outline.tex).
+- [Module index](docs/module-index.md) links the Lean files used by the proof.
+
+## Credit
+
+The project draws on the Gaussian fitting model and semidefinite methods of
+S. de la Cerda, A. Potechin, M. Tulsiani and J. Xu,
+[*Sharp Phase Transition for Ellipsoid Fitting*](https://arxiv.org/abs/2608.12415)
+([November 2026 text](https://github.com/sigact-stoc/stoc2027/releases/download/papers-1/193.pdf)).
+It also uses comparison methods of Koehler and Sohn developed in
+[ellipsoid](https://github.com/SofiaSL/ellipsoid).

@@ -1,0 +1,74 @@
+{
+ "auditor": "A09",
+ "date": "2026-12-09",
+ "targets": [
+  "tighter/ks_mean_generic.lean",
+  "ks_mean_constants.lean",
+  "ks_mean_instances.lean",
+  "ks_mean_discharge.lean",
+  "ks_mean_v_adapter.lean (A02)",
+  "tighter/ks_prop_2_14*.lean, ks_logdet_line.lean, ks_prop_2_14_actual.lean (A05)"
+ ],
+ "build": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.ks_mean_v_adapter tighter.ks_prop_2_14_actual tighter.ks_logdet_line tighter.ks_mean_generic tighter.ks_mean_constants tighter.ks_mean_instances tighter.ks_mean_discharge -> exit 0, 'Build completed successfully', no error or sorry lines in the raw log.",
+ "axioms": "lake env lean scratch #print axioms (exit 0). Each of ksMeanBound_of_rowInput, upperKSMeanInput_of_rowInput, lowerKSMeanInput_of_rowInput, upper_tendsto_zero_integrated7, prop_2_16_lawW, sqrt_V_le, KS214.ks_row_local_actual and integral_anchor_hyb_sq_le depends only on [propext, Classical.choice, Quot.sound].",
+ "verdict": "accept_with_corrections",
+ "first_invalid_step": "None. The S := fRef/beta device is legitimate. The remaining open hypothesis KSRowInput is true and non-vacuous, but it is only partly discharged (see open_items).",
+ "per_step_checks": [
+  {
+   "locator": "ks_mean_generic: telescoping (ksMeanBound_of_rowStepG) and conditioning (rowStepG_of_conditional')",
+   "status": "verified",
+   "note": "The hybrid convention is rows j<i actual and j>=i Gaussian; the step i -> i+1 swaps row i from G to W, matching KS (35). The joint product law is decoupled via integral_fun_fst/snd. Conditioning freezes x (all rows), and psiRowG replaces row i by z, so the conditional integrals are over z ~ lawW or lawG only, i.e. E_i of KS (32). Integrability: 0 <= Phi <= F(I,0;beta) of the hybrid, uses B(I)=0."
+  },
+  {
+   "locator": "RowLocalG (abstract Props 2.14 (38),(39) + 2.16)",
+   "status": "verified",
+   "note": "The fields are exactly KS's ingredients: the sandwich (36); the pointwise (39)-type bound |Delta - r^2/(2(n+l))| <= 2|r|^3/(sqrt(gamma) n sqrt n) on r^4 <= n gamma (equivalent to |r| <= (n gamma)^(1/4)); matching E r^2; E r^4 <= M4 for both laws; and E(l-lbar)^2 <= V for both laws with a common lbar. The off-event part of (39) is handled inside row_step_of_loc (proved). Since r, l, m are existential, any witnesses satisfying these fields give the KS one-step bound; nothing is smuggled."
+  },
+  {
+   "locator": "ks_mean_discharge: S := fRef/beta, M4 = C8((fRef/beta)^2+1)",
+   "status": "verified",
+   "note": "fRef(i,x) = F(I,0;beta) of the FULL hybrid array hybRowsG x i, including row i's Gaussian component, which psiRowG overwrites. The intended witness is r(z) = b* - <z,theta*> at the leave-one-out minimizer (theta*,b*) of F^(i) (row i removed; A05's ks_row_local_actual uses looF Z i, so this is the correct minimizer, with no dependence on z or on x_i). Sign/direction: beta S^(i) <= F^(i)(theta*,b*)+gamma B(theta*) <= F^(i)(I,0)+gamma B(I) = (1/2n) sum_{j!=i}<Z_j,I>^2 + 2 beta <= fRef, using B>=0 on D, B(I)=0 and the extra nonnegative row-i term. So S^(i) <= fRef/beta for every frozen x, whatever x_i is. Then (38) for the inserted row: (E_z r^4)^(1/4) <= |b*| + 3 sqrt(2/d)||theta*||_F <= sqrt(10) S^(i)^(1/2), so E_z r^4 <= 100 S^2 <= 100 (fRef/beta)^2 for z ~ lawW (degree-2 hypercontractivity), and also for z ~ lawG (Gaussian, constant 3). C8 = 100 suffices; the +1 only ensures M4>0. Conditioning is on all rows other than i, which fRef may depend on harmlessly (an upper bound measurable in x)."
+  },
+  {
+   "locator": "KS (37) discharge: integral_anchor_hyb_sq_le",
+   "status": "verified",
+   "note": "E fRef^2 <= (MW+12)/2 + 8 beta^2 with MW = 480 >= E<W,I>^4 (Lean-proved) and E<G,I>^4 = 12; Cauchy-Schwarz on the average. Hence E(fRef/beta)^2 <= ((MW+12)/2+8)/beta^2 for beta<=1. This is KS (65)/(37) with theta_ref = I (Lambda_ref ~ 1/beta), correctly in squared form."
+  },
+  {
+   "locator": "ks_mean_constants: cmOf and final_error_le",
+   "status": "verified",
+   "note": "Per-row error 4(1+2 M4bar)/(sqrt(gamma) n^(3/2)) + sqrt(V) Sbar/n^2, with M4bar <= C8((MW+12)/2+9)/beta^2 and Sbar <= sqrt(C8)(sqrt((MW+12)/2+8)/beta + 1). Summed over n rows: cmOf/beta^2 ((n gamma)^(-1/2) + d sqrt d/n), with sqrt V <= cV beta^(-1) d^(3/2). Matches KS (25) with Lambda_ref^2 ~ beta^(-2)."
+  },
+  {
+   "locator": "ks_mean_v_adapter: Prop 2.16 V and sqrt_V_le",
+   "status": "verified",
+   "note": "prop_2_16_lawW: Var_W l <= 2 beta^(-2) N (sqrt(30000/d)/(2/d)+1)^2 (tau^2 = 30000/d), from H >= 2beta diag(lambda,...,1) (Lemma 4.1). sqrt V <= sqrt2(sqrt7500+1) beta^(-1) d sqrt d for N <= d^2. Proved."
+  },
+  {
+   "locator": "A05 ks_row_local_actual (R_d\u00b0, B_+)",
+   "status": "verified",
+   "note": "Lean-proved: minimizer existence, value identity, H symmetric with H >= ridge form, l>=0, sandwich (36), and the quadratic approximation with constant 2 when n gamma >= 64 and r^4 <= n gamma. The constant 2 agrees with my hand check via Lemma 2.15 (C = 2/3, ||u||_B^2 <= 3r^2/(2 n gamma) for the exact minimizer, <= r^2/(4 n gamma) for uhat)."
+  }
+ ],
+ "KSRowInput_open_hypothesis": {
+  "statement": "RowLocalG D B stdGaussianPoint quadFeature n beta gamma (fun i x => C8((fRef/beta)^2+1)) V, for every d, n>=1, 0<beta<=1, gamma>0, n0<=n gamma (upper: (R_d\u00b0, B_+); lower: the boxes (f/98, 2450/f), 0<f<1), with sqrt V <= cV beta^(-1) d^(3/2).",
+  "true": "yes, with n0 >= 64, C8 = 100 (any larger value also works) and cV = sqrt2(sqrt7500+1): every field is a KS fact verified above. A minimizer exists for EVERY frozen array (A05's exists_minimizer), so the 'for all x' quantifier is satisfiable.",
+  "non_vacuous": "Not vacuous or trivializable. M4 is pinned to C8((fRef/beta)^2+1), and the fields constrain r and l through the exact insertion cost psiRowG - m. A large C8 only inflates cmOf.",
+  "not_smuggling": "The fields concern a single row insertion with all other rows frozen and do not mention fits or the window.",
+  "already_proved_components": "Sandwich, the (39)-type pointwise bound, l>=0, the Hessian lower bound (A05, R_d\u00b0 only); the W-law Prop 2.16 variance (prop_2_16_lawW).",
+  "open_components": [
+   "Assembly of KSRowInput itself, i.e. instantiating r, l, m from ks_row_local_actual inside RowLocalG.",
+   "Integrability fields.",
+   "Covariance matching of E r^2 between lawW (quadFeature of N(0,I_d)) and lawG (rowFeatG); the common lbar.",
+   "Fourth-moment bounds E r^4 <= C8 (S^2+1) for both laws, combined with S <= fRef/beta.",
+   "The G-law version of the Prop 2.16 variance bound.",
+   "The whole box (lower) instance: an analog of ks_row_local_actual for boxBarrier."
+  ]
+ },
+ "corrections": [
+  "Docstring of ks_mean_discharge: say explicitly that S^(i) is the scale of the leave-one-out minimizer of F^(i) (row i removed) and that fRef includes row i's (overwritten) Gaussian component. This is harmless because that term is nonnegative.",
+  "When KSRowInput is assembled, fix n0 >= 64 (A05's threshold) and C8 >= 100, and prove the G-law fourth-moment and variance bounds; they are easy (Gaussian) but must be done.",
+  "This chain realizes KS (25) with the Lambda_ref^2 ~ beta^(-2) factor (the T1 route). It does not provide the A08 moment form (Theorem 2.9') needed for d^(-1/8); keep the two separate in the ledger."
+ ],
+ "corrected_statement": "Lean-proved (axioms clean): KSRowInput for (D,B) with I in D, B>=0, B(I)=0, B continuous, plus sqrt V <= cV beta^(-1) d^(3/2), implies KSMeanBound with constant cmOf C8 480 cV / beta^2 ((n gamma)^(-1/2) + d^(3/2)/n). KS (37) is discharged through S = fRef/beta. KSRowInput is true in the intended model and partly proved (A05, R_d\u00b0); the box instance and the moment/matching fields remain open."
+}

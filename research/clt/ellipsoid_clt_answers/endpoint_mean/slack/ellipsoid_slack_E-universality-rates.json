@@ -1,0 +1,138 @@
+{
+ "schema_version": "ellipsoid-slack-attempt/1.0",
+ "agent_tag": "E-universality-rates",
+ "route": "Rank-one-to-reference comparison of the smoothed value W at m_plus by methods other than single-row Lindeberg with global bounds: (i) audit of the hypotheses of quantitative/asymptotic convex and ERM universality theorems; (ii) the exact dual of W; (iii) a second-order Stein-kernel (degree-2 spherical harmonic / second-chaos) comparison with a smooth value cap. All notation is that of ellipsoid_upper_transfer_audit_and_ridge_handoff.json: L=log(e d), f=d^(-1/8), rho=rho1=d^(-9/8)/L^2, theta=f/L^2, N=dim Sym_0=(d+2)(d-1)/2, m in [d^2/5,3d^2/10], A_i=t_i e+s_i F_i.",
+ "verdict": "quantified_obstruction",
+ "proved_slack": null,
+ "failure_probability": null,
+ "theorem": {
+  "E-T1 (proved; models: hybrid actual/Gaussian-angular rows; deterministic plus Stein identities)": "Fix phi in C^infinity(R), nondecreasing, phi(w)=w on [-1,infinity), phi=-3/2 on (-infinity,-2], with phi(w)>=w and phi(w)<=max(w,-1) everywhere (e.g. phi'(w)=psi(w+2) on [-2,-1] for a smooth transition psi with psi(s)+psi(1-s)=1). For every d>=2 and every deterministic m in the band, |E phi(W(Q)) - E phi(W(A_ref))| <= C_phi * m * d(d-1)/rho1 <= C * d^(41/8) * L^2, with C_phi=(1/2)*(30+36*||phi''||_inf) an absolute constant. The bound is uniform over all hybrids; it uses no good event, no A4/G1, and no entropic third derivative (theta does not enter).",
+  "E-T2 (proved; same models)": "The third-order single-row Lindeberg remainder for phi(W), with the frozen-operator contraction of the ridge diagnostic, obeys sum_i E[|Rem_i^phi(U_i)|+|Rem_i^phi(H_i)|] <= C*(d^(91/16)*L^3 + d^(61/8)*L^10). This improves the diagnostic's C*(d^(139/16)L^3+d^(97/8)L^10) by d^3 and d^(9/2), but E-T1 is better still.",
+  "E-T3 (proved implication; premises open)": "If |E phi(W(Q))-E phi(W(A_ref))| <= f/32 and the reference lower-tail estimate E(-1-W(A_ref))_+ <= f/64 hold at m_plus for all large d, then a0 <= -f/16 and P(Fit at m_plus) <= C*L*d^(-1/4)+C*d^(-25) (upper side only).",
+  "status_of_main_target": "Not proved. E-T1 misses f/32 by a factor d^(21/4)*L^2 (proved bound C d^(41/8) L^2 versus needed d^(-1/8)/32)."
+ },
+ "proof": {
+  "step1_value_cap_residual_bound (deterministic, proved)": "For traceless x, s_theta(I+x)<=lambda_min(I+x)<=Tr(I+x)/d=1 (R3). Hence at the W-optimizer, (1/2)||r||^2+(rho/2)||x||^2 = s_theta(I+x)-W <= 1-W. On {W>=-2}: ||r||^2<=6, |r_i|<=sqrt 6, ||x||_F^2<=6/rho.",
+  "step2_cap_reduction (proved)": "phi(w)>=w gives E W_act<=E phi(W_act). phi(w)<=max(w,-1) gives E phi(W_ref)<=E W_ref+E(-1-W_ref)_+<=-f/8+E(-1-W_ref)_+ by R3/A3. With R3 (a0<=E W_act+C'f/L) this proves E-T3: a0<=-f/8+f/32+f/64+C'f/L<=-f/16 for large d (since -5/64+C'/L<=-4/64), then R4/A1 with t=f/32.",
+  "step3_row_Hessian (deterministic, proved from the accepted single-row calculus)": "For row i with value F (any element of Sym_0; other rows and radii frozen), a=s_i v, the accepted identity W''=-c q^2+<h,H^(-1)h>, h=-(r_i a+q w), q=<a,x>, holds at every F, so by polarization the F-Hessian is Hess_i W = s_i^2*(-c x(x)x + M^T H^(-1) M), M v = r_i v + w<x,v>, and grad_F W = -s_i r_i x. Using H>=rho Id and H>=T^*T (so ||H^(-1/2)w||<=||p||<=1, ||H^(-1/2)v||<=rho^(-1/2)||v||): ||Hess_i W||_op <= s_i^2(||x||^2+(|r_i| rho^(-1/2)+||x||)^2). On {W>=-2}, step1 gives ||Hess_i W||_op<=30 s_i^2/rho and ||grad_F W||^2<=36 s_i^2/rho. Since Hess(phi o W)=phi' Hess W+phi'' grad W (x) grad W and phi is locally constant on {W<-2}, ||Hess_F(phi o W)||_op <= (30+36||phi''||_inf) s_i^2/rho everywhere (W is C^infinity in F by R5).",
+  "step4_Stein_kernel_of_U (proved)": "Let u be uniform on S^(d-1), kappa=sqrt(d(d+2)/2), U=kappa(uu^T-I/d). For traceless x, F_x(u)=<U,x>=kappa u^T x u is a degree-2 spherical harmonic, Delta_S F_x=-2d F_x. Spherical integration by parts gives E[F_x Psi(u)]=(1/(2d))E<grad_S F_x, grad_S Psi>. With grad_S F_x=2 kappa (I-uu^T) x u this yields, for smooth Phi on Sym_0, E[<U,x> Phi(U)] = E[sum_y tau_u(x,y) d_y Phi(U)] with tau_u(x,y)=(d+2)[u^T x y u-(u^T x u)(u^T y u)]=(d+2)<(I-uu^T)xu,(I-uu^T)yu>. Spectrum: tau_u=((d+2)/2)*Pi_{V_u}, V_u={(u w^T+w u^T)/sqrt 2: w perp u} (dim d-1); x perp V_u iff xu is parallel to u iff tau_u x=0. Tr tau_u=(d+2)(d-1)/2=N. By O(d)-invariance and irreducibility of Sym_0, E tau_u=Id. Consequently ||tau_u-Id||_op=d/2, ||tau_u-Id||_S1=(d-1)d/2+(N-d+1)=d(d-1), and E||tau_u-Id||_HS^2=N d/2 (versus N for a near-Gaussian vector).",
+  "step5_smart_path_per_row (proved)": "Condition on radii and frozen rows; Phi(F)=phi(W(...,F,...)). Let H' be an independent Gaussian copy and Z_t=sqrt(t)U+sqrt(1-t)H'. Then d/dt E Phi(Z_t)=(1/2)E<Hess Phi(Z_t), tau_u-Id>_HS (Stein identity of step 4 for U conditional on H', Gaussian integration by parts for H'; Hess Phi is bounded by step 3, grad Phi is bounded by sqrt(36) s_i^2/sqrt(rho)*||phi'||, so all exchanges are justified and the 1/sqrt(t), 1/sqrt(1-t) factors cancel). Hence |E Phi(U_i)-E Phi(H_i)| <= (1/2) sup_t E[||Hess Phi(Z_t)||_op ||tau_u-Id||_S1] <= C_phi s_i^2 d(d-1)/rho.",
+  "step6_telescoping (proved)": "Hybrids B^(k) as in the handoff; E phi(W(Q))-E phi(W(A_ref))=sum_i E[Phi_i(U_i)-Phi_i(H_i)]. With E s_i^2=E R^2/(d(d+2))=1: |Delta_phi|<=C_phi m d(d-1)/rho1 <= C_phi*(3/10)*d^4*d^(9/8)*L^2 = C d^(41/8) L^2. This proves E-T1.",
+  "step7_third_order_variant (proved; E-T2)": "Repeat the diagnostic's frozen-operator contraction for (phi o w_i)'''=phi' W'''+3phi'' W'W''+phi''' W'^3, which vanishes off {W>=-2}. There |r_i|<=beta=sqrt6 and ||x||<=beta/sqrt(rho) replace |r_i|,||x||<=B, B/sqrt(rho). Since |b_i| is not capped, use q=(r_i-b_i-<T_0^*p,x>)/(lambda c) to get |q|<=(beta/sqrt rho)*Abar, Abar=min(A,Ktil/lambda), Ktil=(sqrt(rho)+|b_i|sqrt(rho)/beta+K0)/c, and ||H^(-1/2)a||<=Abar/sqrt(rho). Then |W'|<=beta^2 Abar/sqrt rho, |W''|<=5beta^2Abar^2/rho, |W'''|<=36 Abar^3beta^2rho^(-3/2)+48Abar^3beta^3theta^(-2)rho^(-3), so |(phi o w)'''|<=C Abar^3(rho^(-3/2)+theta^(-2)rho^(-3)). integral (1-lambda)^2 Abar^3<=(3/2)Ktil A^2, ||Ktil||_Lp=O(1) (K0 moments inherited; |b_i|sqrt(rho)=O_Lp(d^(-1/16))), E A^4<=C N^2 (||U||_F^2=N exactly). Sum over m rows: C m N(rho^(-3/2)+theta^(-2)rho^(-3)) = C(d^(91/16)L^3+d^(61/8)L^10).",
+  "step8_dual_route (proved identity; quantified non-improvement)": "See new lemma E-L1. The dual value function is the same W, so its row derivatives are the same W',W'',W'''. Dual moduli are good (1 in y, theta in P), but the coupling (1/(2 rho))||Pi_0 P-T^*y||^2 gives d_lambda grad G of size |y_i|*||a||/rho, so the dual-optimizer sensitivity bound is O(|r_i| A/(rho theta)), not better than the primal ||u||<=2 Abar beta/rho; and the entropy's third derivative sum_a k_a^3/p_a^2 is unbounded on the Gibbs state, whose eigenvalues off the edge are exp(-Theta(gap/theta)) with 1/theta=d^(1/8)L^2. No dual estimate beyond E-T1 was obtained.",
+  "step9_literature_route (proved normalization checks; see dependencies)": "Han-Shen Thm 2.3/2.5 require independent entries of the design; rows here are vec(s_i F_i) with dependent coordinates, and their Prop. 3.13 shows risk universality can fail for row-independent isotropic designs. Montanari-Saeed Thm 1 needs Assumption 4 (restricted subgaussianity of <x,theta> with fixed K on the constraint set) and C_p inside a domain of Gaussianity, and is asymptotic (no rate). Lemma E-L5 shows Assumption 4 fails on any constraint set containing the admissible near-PSD spike competitor, so the theorem applies only after an operator-norm cap on the competitors (spike exclusion), which is open; even then its o(1) conclusion in (1/m)-normalized units is weaker than the needed precision f/(32m)."
+ },
+ "dependencies": [
+  {
+   "id": "R3,R4,R5, single-row W' and W'' identities, frozen-operator contraction, K0 moment bound",
+   "source": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json (completed_lemmas, exact_single_row_calculus); ellipsoid_larger_ridge_diagnostic_response.json (exact_remainder_estimate)",
+   "status": "inherited/accepted",
+   "normalization_check": "Same rho1, theta, P_c, b, A_i=t_i e+s_i F_i; the W'' identity holds at any row value F, and was rechecked in the polarized Hessian form."
+  },
+  {
+   "id": "A1, A3",
+   "source": "handoff accepted_inputs",
+   "status": "inherited",
+   "use": "Only in the implication E-T3."
+  },
+  {
+   "id": "HS",
+   "source": "Q. Han, Y. Shen, Universality of regularized regression estimators in high dimensions, arXiv:2206.07936v2",
+   "locators": "Assumption III and Theorem 2.3 (printed pp. 9-10); Theorem 2.5 (p. 12); Proposition 3.13, Sec. 3.5 (pp. 22-23)",
+   "checked": "Full text read at those locations. Theorem 2.3: independent components of A0, B0 with matched first two moments, structure set in [-L_n,L_n]^n, rate r_f(L_n) containing a factor n^(-1/6). Theorem 2.5: independent entries, error ~ (m+n)^(2/3) M_3^(1/3) L^2 log^(2/3)(L/delta). Prop. 3.13: row-independent isotropic counterexample to risk universality.",
+   "applies": "No: entrywise independence fails for rows s_i F_i."
+  },
+  {
+   "id": "MS",
+   "source": "A. Montanari, B. Saeed, Universality of empirical risk minimization, arXiv:2202.08832v3",
+   "locators": "Definition 1 (domain of Gaussianity), Assumptions 1-5, Theorem 1 (printed pp. 2-4); Example 2 (p. 2)",
+   "checked": "Read. Assumption 4: sup over theta in C_p with ||theta||<=1 of ||x^T theta||_psi2<=K, K independent of n,p; Theorem 1 conclusion is a limit, with no rate; Example 2 shows failure when minimizers align with non-Gaussian directions.",
+   "applies": "Only with a constraint set excluding spikes (E-L5); no rate."
+  },
+  {
+   "id": "HL / Dandi et al. / polynomial-regime kernel equivalence",
+   "source": "Hu-Lu arXiv:2009.07669; Dandi et al. arXiv:2302.08933; Lu-Yau arXiv:2205.06308, Misiakiewicz arXiv:2204.10425",
+   "status": "not checked at theorem level in this run (cited from memory as context only)",
+   "note": "Hu-Lu and Montanari-Saeed report that Hu-Lu control a swap step by bounding minimizer changes under strong convexity; here strong convexity is rho1, versus range curvature >=c_star^2 d^2 (ratio d^(-25/8)/L^2). The polynomial-regime kernel results concern global Gram spectra (degree-2 block close to Marchenko-Pastur), not the lambda_min objective. Do not treat these as checked claims."
+  },
+  {
+   "id": "Stein/carre-du-champ integration by parts on the sphere; Gaussian integration by parts; smart path",
+   "source": "standard (e.g. Ledoux-Nourdin-Peccati, Stein's method, logarithmic Sobolev and transport inequalities, GAFA 2015, Stein-kernel definition)",
+   "status": "standard; the explicit kernel tau_u is derived in proof step 4 and checked numerically (diagnostic)."
+  }
+ ],
+ "new_lemmas": [
+  {
+   "id": "E-L1",
+   "model": "deterministic",
+   "status": "proved",
+   "statement": "Dual of W: W = min over density matrices P (P>=0, Tr P=1) and y perpendicular to 1 of G(P,y)=1+theta Tr(P log P)+(1/2)||y||^2-<y,b>+(1/(2 rho))||Pi_0 P - sum_i y_i s_i F_i||_F^2. The minimizer is P*=exp(-(I+x*)/theta)/Tr(.), y*=r*, and rho x*=Pi_0 P*-T^*y*. G is theta-strongly convex.",
+   "proof": "Gibbs variational principle s_theta(X)=min_P[<P,X>+theta Tr P log P] and -(1/2)||r||^2=min_y[(1/2)||y||^2-<y,r>]. The point (x*,P*,y*) is a saddle point: P*,y* minimize for fixed x*, and the primal stationarity Pi_0 P*-rho x*-T^*r*=0 makes x* maximize the concave function for fixed (P*,y*). Maximizing over x gives Tr P+||Pi_0P-T^*y||^2/(2 rho). Strong convexity: the Hessian of Tr P log P is sum_ab |K_ab|^2 (log p_a-log p_b)/(p_a-p_b) >= ||K||_F^2 since p<=1."
+  },
+  {
+   "id": "E-L2",
+   "model": "deterministic",
+   "status": "proved",
+   "statement": "(1/2)||r*||^2+(rho/2)||x*||^2<=1-W for every row configuration (value-cap residual bound)."
+  },
+  {
+   "id": "E-L3",
+   "model": "spherical angular row",
+   "status": "proved",
+   "statement": "Stein kernel of U: tau_u=((d+2)/2)Pi_{V_u}, E tau_u=Id on Sym_0, ||tau_u-Id||_op=d/2, ||tau_u-Id||_S1=d(d-1), E||tau_u-Id||_HS^2=Nd/2. Third moment: E<U,x><U,y><U,z>=2sqrt2 sqrt(d(d+2))/(d+4) Tr(sym(xyz)) (inherited C5 for x=y=z; polarized form checked numerically).",
+   "diagnostic": "d=6, 2e5 samples: eigenvalues of tau_u exactly {0,(d+2)/2}, S1 norm 30=d(d-1), max|E tau-I|=3.7e-3, Stein identity E<U,x><U,y><U,z> vs E[tau(x,y)<U,z>+tau(x,z)<U,y>]: -3.72 vs -3.91 (Monte Carlo), third-moment formula -3.73."
+  },
+  {
+   "id": "E-L4",
+   "model": "hybrid rows",
+   "status": "proved",
+   "statement": "Per-row second-order comparison: |E Phi_i(U_i)-E Phi_i(H_i)| <= C_phi s_i^2 d(d-1)/rho1, with the bound ||Hess_F(phi o W)||_op <= (30+36||phi''||) s_i^2/rho1 valid at every row value."
+  },
+  {
+   "id": "E-L5",
+   "model": "actual angular law; deterministic geometry",
+   "status": "proved",
+   "statement": "Let X_s=sqrt(d) v v^T+((d-sqrt d)/(d-1))(I-vv^T), so X_s>=0, Tr X_s=d, ||X_s||_F^2<=2d (inside the G1 norm range), and let x_s=X_s-I and theta_s=x_s/||x_s||_F. Then <U,theta_s> converges in law to (Z^2-1)/sqrt2. By Fatou, the psi2 norms tend to infinity. Hence Montanari-Saeed Assumption 4 fails for every constraint set containing these competitors. A sufficient condition for a bounded psi2 constant (via Hanson-Wright on the sphere plus |<U,theta>|<=sqrt2 d||theta||_op) is ||theta||_op<=K' d^(-1/2) for unit theta, that is ||x||_op=O(1) when ||x||_F~sqrt d; this matches the fixed operator cap of Bandeira-Maillard Prop. 2.1. The sufficiency direction is sketched, not fully written."
+  }
+ ],
+ "remaining_gaps": [
+  {
+   "id": "GAP-1 (first exact gap, comparison)",
+   "model": "hybrid rows",
+   "needed": "sum_i |E<Hess_F(phi o W)(Z_t^(i)), tau_{u_i}-Id>| <= f/16, i.e. on average per row <= d^(-1/8)/(16m) ~ d^(-17/8)",
+   "proved": "per row <= C d(d-1)/rho1 ~ d^(25/8) L^2; total C d^(41/8) L^2",
+   "gap": "d^(21/4) L^2",
+   "structure": "Expanding the pairing: s^2[-eps_T(tau(x,x)-||x||^2) + r_i^2<H^(-1),tau-Id> + 2r_i(tau(x,H^(-1)w)-<x,H^(-1)w>)] + phi'' term, with eps_T=<p,(I-T H^(-1)T^*)p> in [0,1]. Every term has conditional mean zero over u_i if (x,r,H) are frozen independently of u_i, so the missing estimate is a signed decoupling, that is, leave-one-out dependence of x, r_i, H on row i. Heuristic: even with a hybrid G1 (||x||^2<=Cd), hybrid A4 (eps_T<~d^(1/8)L^2/d^2) and residual delocalization (sum_i E r_i^(i)2<=C), the absolute pairing stays >= ~d^(17/8). Absolute-value Stein bounds therefore cannot close; decoupling is necessary, and it brings back the hybrid kernel-sensitivity estimate from the ridge diagnostic."
+  },
+  {
+   "id": "GAP-2",
+   "model": "Gaussian-angular reference",
+   "needed": "E(-1-W(A_ref))_+ <= f/64 at m_plus",
+   "proved": "none in this run; reference concentration is not assumed in the accepted files",
+   "note": "Needed only because of the cap. CGMT plausibly gives it; it is open here."
+  },
+  {
+   "id": "GAP-3 (literature route)",
+   "needed": "spike exclusion: all competitors along the interpolation have ||x||_op <= K (Montanari-Saeed Assumption 4) or ||x||_op<=c f ||x||_F (third-cumulant 1D CLT error <=f), plus an extractable rate <= f/(32m) in normalized units",
+   "proved": "G1 gives only ||x||_op<=C sqrt d on the actual model",
+   "gap": "from sqrt d to O(1) (or d^(3/8)) in operator norm, uniformly over hybrids, plus a rate theorem that does not exist in the cited literature"
+  },
+  {
+   "id": "GAP-4 (third-order Lindeberg with cap)",
+   "proved": "C(d^(91/16)L^3+d^(61/8)L^10)",
+   "needed": "d^(-1/8)/32",
+   "gap": "d^(31/4) L^10"
+  }
+ ],
+ "audit": [
+  "phi o W is C^infinity, and its Hessian is globally bounded by C s_i^2/rho1 because phi is constant on (-inf,-2]. The smart path and integration by parts therefore need no polynomial-majorant argument. Checked.",
+  "The W'' identity is accepted for a row of the form lambda*v. Its use at an arbitrary row value F is legitimate: shift the base row, since the identity is derived for T_lambda=T_0+lambda(p tensor a) with any frozen T_0. The rank-one perturbation then gives the Hessian in direction v at F. Checked.",
+  "E s_i^2=1 exactly. The radii are frozen inside each row comparison, and U_i is independent of R_i. Checked.",
+  "||tau-Id||_S1=d(d-1) is exact (eigenvalue d/2 on d-1 dimensions, -1 on N-d+1 dimensions). Checked numerically at d=6.",
+  "E-T3 uses phi(w)<=max(w,-1) and phi(w)>=w. Both hold for the stated construction, because phi'<=1 on [-2,-1] and phi(-1)=-1.",
+  "The dual lemma E-L1 is a saddle-point verification, not a Sion argument, so no compactness issue arises. The dual is not claimed to give better bounds.",
+  "E-L5 shows only that a hypothesis of Montanari-Saeed fails on the a-priori set. It does not prove that universality fails for W.",
+  "No claim of an actual threshold. Verdict quantified_obstruction is consistent with the proved d^(41/8) L^2 bound."
+ ],
+ "recommended_next": "Do not invest further in absolute-value perturbative universality (Lindeberg, Stein-kernel, or literature ERM theorems): every variant reduces to a signed leave-one-out decoupling of (x, r_i, H) from row i, which is the hybrid kernel-sensitivity theorem already flagged. If a comparison is pursued, the cheapest concrete target is GAP-1 restricted to its dominant piece sum_i E[s_i^2 r_i^2 <H^(-1), tau_{u_i}-Id>], via a leave-one-out H^(-1) (row i removed), since E_u(tau_u-Id)=0 exactly for a u-independent kernel. Otherwise prefer a direct actual-model certificate (D1/D2 dual certificate with margin >> d^(-1/4) sqrt L), which avoids comparison entirely."
+}

@@ -1,0 +1,8 @@
+/ellipsoid_center_search/.venv/
+/ellipsoid_center_search/.install-tmp/
+# The split archives are sufficient for Git. Keep the assembled bundle locally.
+/clt/ellipsoid_clt_answers/review1/WP07_corrections_and_reproducible_conditioning_bundle.tar.gz
+/ellipsoid_center_search/*.egg-info/
+# Retain the logs included with the archived trials.
+!/clt/ellipsoid_clt_answers/**/*.log
+!/ellipsoid_center_search/paired_large/**/*.log

@@ -1,0 +1,386 @@
+{
+ "worker_id": "A15",
+ "items": [
+  {
+   "name": "ks44HypLog2_of_alptj'",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → (∀ᶠ d, m d ≤ 3d²/10) → KS44HypLog2 m",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ks44HypLog2_of_alptj'",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "ksSparseHyp_of_alptj",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → (∀ᶠ d, m d ≤ 3d²/10) → KSSparseHyp m",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksSparseHyp_of_alptj",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "lower_tendsto_one_sparse",
+   "kind": "lean_decl",
+   "statement": "lower_tendsto_one_final4 with KS44Hyp replaced by KSSparseHyp",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_sparse",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "LowerKSMeanInput",
+    "KSUpperHyp",
+    "KSSparseHyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_sparse",
+   "kind": "lean_decl",
+   "statement": "two_sided_window_conditional with KSSparseHyp in place of KS44Hyp",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_sparse",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "UpperKSMeanInput",
+    "LowerKSMeanInput",
+    "KSUpperHyp",
+    "KSSparseHyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_rowInput_sparse",
+   "kind": "lean_decl",
+   "statement": "two_sided_window_rowInput with KSSparseHyp",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_rowInput_sparse",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "row inputs",
+    "KSUpperHyp",
+    "KSSparseHyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_of_hyps_sparse",
+   "kind": "lean_decl",
+   "statement": "KSRowInputA10.two_sided_window_of_hyps with KSSparseHyp",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_of_hyps_sparse",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSUpperHyp",
+    "KSSparseHyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_of_alptj_cov",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → NucCoveringHyp → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj_cov",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "NucCoveringHyp",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "two_sided_window_one_fifteenth_of_alptj_cov",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → NucCoveringHyp → RelativeWindow (fun d => d^(-(1/15)))",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj_cov",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "NucCoveringHyp",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "Stretch.KS44UniformLog2",
+   "kind": "interface",
+   "statement": "def: uniform-in-m KS44GoodLog2 failure → 0",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.KS44UniformLog2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Stretch.exactifierUniform_of_KSLog2",
+   "kind": "lean_decl",
+   "statement": "KSUpperUniform C → KS44UniformLog2 (5K) C44 → KSLightTailUniform K γ (5K) → ExactifierUniform (exConst C K γ C44)",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.exactifierUniform_of_KSLog2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSUpperUniform",
+    "KS44UniformLog2",
+    "KSLightTailUniform"
+   ]
+  },
+  {
+   "name": "Stretch.stretch_window_of_KS3Log2",
+   "kind": "lean_decl",
+   "statement": "stretch_window_of_KS3 with KS44UniformLog2",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_KS3Log2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSUpperUniform",
+    "KS44UniformLog2",
+    "KSLightTailUniform"
+   ]
+  },
+  {
+   "name": "Stretch.stretch_window_of_alptj_cov",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → NucCoveringHyp → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * d^(-(1/8)))",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_alptj_cov",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "NucCoveringHyp",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "SparseGood constant under log² column bound",
+   "kind": "prose_lemma",
+   "statement": "KS44GoodLog2 C C0 v ⇒ SparseGood (1/(C²+2C³√C0+2C0)) C0 v for large d: numerator (1+2ε√|I|)C²dL²+2|I| ≤ d(C²L²+2C³√C0 L⁴+2C0 L) ≤ dKL⁴; same constant and same √d/log⁴d scale; KSSparseHyp unchanged",
+   "prose_status": "proved",
+   "lean_status": "formalized by A06 (tighter/exact_sparse_log2.lean, sparseGood_of_ks44GoodLog2); A15 independently compiled an identical proof, then removed it to avoid a name clash",
+   "file": "tighter/exact_sparse_log2.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sparseGood_of_ks44GoodLog2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "two_sided_window_of_alptj",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "prose_status": "proved (given ALPTJ33)",
+   "lean_status": "formalized, conditional on ALPTJ33 only (NucCoveringHyp discharged by nucCoveringHyp_holds)",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "two_sided_window_one_fifteenth_of_alptj",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → RelativeWindow (fun d => (d:ℝ) ^ (-(1/15:ℝ)))",
+   "prose_status": "proved (given ALPTJ33)",
+   "lean_status": "formalized, conditional on ALPTJ33 only (NucCoveringHyp discharged by nucCoveringHyp_holds)",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "stretch_window_of_alptj",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * (d:ℝ) ^ (-(1/8:ℝ)))",
+   "prose_status": "proved (given ALPTJ33)",
+   "lean_status": "formalized, conditional on ALPTJ33 only (NucCoveringHyp discharged by nucCoveringHyp_holds)",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stretch_window_of_alptj",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "ALPTJ33",
+    "WARNING: ALPTJ33 probably false (A04); superseded by *_of_frob"
+   ]
+  },
+  {
+   "name": "KS44UniformLog2Hyp",
+   "kind": "interface",
+   "statement": "def: ∀ C0 > 0, ∃ C > 0, Stretch.KS44UniformLog2 C0 C (= conclusion type of ks44UniformLog2_of_alptj)",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS44UniformLog2Hyp",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ksLightTailUniform_of_frob",
+   "kind": "lean_decl",
+   "statement": "KSFrobUpperHyp → ∃ Cu K γ, 0<Cu ∧ 0<K ∧ 0<γ ∧ KSUpperUniform Cu ∧ ∀ C0>0, KSLightTailUniform K γ C0",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksLightTailUniform_of_frob",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSFrobUpperHyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_of_frob",
+   "kind": "lean_decl",
+   "statement": "KSFrobUpperHyp → KS44UniformLog2Hyp → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_of_frob",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSFrobUpperHyp",
+    "KS44UniformLog2Hyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_one_fifteenth_of_frob",
+   "kind": "lean_decl",
+   "statement": "KSFrobUpperHyp → KS44UniformLog2Hyp → RelativeWindow (fun d => d^(-(1/15)))",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_frob",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSFrobUpperHyp",
+    "KS44UniformLog2Hyp"
+   ]
+  },
+  {
+   "name": "stretch_window_of_frob",
+   "kind": "lean_decl",
+   "statement": "KSFrobUpperHyp → KS44UniformLog2Hyp → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * d^(-(1/8)))",
+   "prose_status": "proved (given hypotheses)",
+   "lean_status": "formalized, conditional",
+   "file": "tighter/exact_ks44fix_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stretch_window_of_frob",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSFrobUpperHyp",
+    "KS44UniformLog2Hyp"
+   ]
+  }
+ ]
+}

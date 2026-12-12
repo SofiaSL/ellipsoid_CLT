@@ -1,0 +1,128 @@
+{
+ "worker_id": "W1",
+ "summary": "ALPTJ plan L2 (nets N(F,eps,alpha), card <= (3/eps)^|F|, mesh eps*alpha, net inside the set) and L3 (psi1 tail 2exp(-t/psi), scaling, fixed-direction law from H1, product-measure marginal, Fubini conditioning lemma pi_le_of_frozen, and the conditional tail of <X_j, w(X_E)> used in ALPTJ Lemma 5.2) are formalized, no sorry, axiom-clean. L2 reuses A11 exists_l2_net in dimension |F| via extension by zero. Round 2: Bernstein for weighted sums of independent CENTERED psi1 variables (ALPTJ Lemma 2.3, r=1) with explicit c=1/64, two-sided, all t, under Measure.pi; plus a conditional version for sum_i a_i(X_E) <X_i, w(X_E)> via pi_le_of_frozen (tighter/alptj_w1_bernstein.lean). Round 3: L9 alptj51c_of_alptj52 : ALPTJ52 → ALPTJ51c (C₀=41472) and alptjNetExists : ALPTJNetExists (W3 interfaces), plus adapters exists_isNetFor and hcent_of_coord.",
+ "proved": [
+  "L2 and L3 as stated in the Lean declarations below"
+ ],
+ "formalized": {
+  "files": [
+   "tighter/alptj_w1_net.lean",
+   "tighter/alptj_w1_psi1.lean",
+   "tighter/alptj_w1_bernstein.lean",
+   "tighter/alptj_w1_netadapter.lean",
+   "tighter/alptj_w1_center.lean",
+   "tighter/alptj_w1_netexists.lean",
+   "tighter/alptj_w1_l9.lean"
+  ],
+  "declarations": [
+   {
+    "name": "EllipsoidFitting.TighterWindow.alptj_exists_net",
+    "type": "theorem alptj_exists_net (F : Finset (Fin N)) {ε α : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 ≤ α) : ∃ T : Finset (Fin N → ℝ), (∀ y ∈ T, (∀ i, i ∉ F → y i = 0) ∧ ∑ i, y i ^ 2 ≤ α ^ 2) ∧ (T.card : ℝ) ≤ (3 / ε) ^ F.card ∧ ∀ z : Fin N → ℝ, (∀ i, i ∉ F → z i = 0) → ∑ i, z i ^ 2 ≤ α ^ 2 → ∃ y ∈ T, Real.sqrt (∑ i, (z i - y i) ^ 2) ≤ ε * α"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.alptj_exists_net_abs",
+    "type": "theorem alptj_exists_net_abs (F : Finset (Fin N)) {δ α : ℝ} (hδ : 0 < δ) (hα : 0 ≤ α) : ∃ T : Finset (Fin N → ℝ), (∀ y ∈ T, (∀ i, i ∉ F → y i = 0) ∧ ∑ i, y i ^ 2 ≤ α ^ 2) ∧ (T.card : ℝ) ≤ (1 + 2 * α / δ) ^ F.card ∧ ∀ z : Fin N → ℝ, (∀ i, i ∉ F → z i = 0) → ∑ i, z i ^ 2 ≤ α ^ 2 → ∃ y ∈ T, Real.sqrt (∑ i, (z i - y i) ^ 2) ≤ δ"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_tail",
+    "type": "theorem psi1_tail {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) (t : ℝ) : μ {x | t ≤ |Y x|} ≤ ENNReal.ofReal (2 * exp (-t / ψ))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_tail_real",
+    "type": "theorem psi1_tail_real {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) (t : ℝ) : μ.real {x | t ≤ |Y x|} ≤ 2 * exp (-t / ψ)"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_smul",
+    "type": "theorem psi1_smul {α : Type*} [MeasurableSpace α] {μ : Measure α} {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) {c : ℝ} (hc : c ≠ 0) : Psi1Le μ (fun x => c * Y x) (|c| * ψ)"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_linear",
+    "type": "theorem psi1_linear {n : ℕ} {ν : Measure (Fin n → ℝ)} {ψ : ℝ} (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) (hw : w ≠ 0) : Psi1Le ν (fun x => ∑ k, x k * w k) (ψ * Real.sqrt (∑ k, w k ^ 2))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_linear_tail",
+    "type": "theorem psi1_linear_tail {n : ℕ} {ν : Measure (Fin n → ℝ)} [IsProbabilityMeasure ν] {ψ : ℝ} (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) (t : ℝ) : ν {x | t ≤ |∑ k, x k * w k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * Real.sqrt (∑ k, w k ^ 2))))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.pi_psi1_linear_tail",
+    "type": "theorem pi_psi1_linear_tail {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (j : Fin N) (w : Fin n → ℝ) (t : ℝ) : Measure.pi ν {X : Fin N → Fin n → ℝ | t ≤ |∑ k, X j k * w k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * Real.sqrt (∑ k, w k ^ 2))))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.pi_le_of_frozen",
+    "type": "theorem pi_le_of_frozen {ι : Type*} [Fintype ι] [DecidableEq ι] {β : Type*} [MeasurableSpace β] (ν : ι → Measure β) [∀ i, IsProbabilityMeasure (ν i)] (E : Finset ι) {S : Set (ι → β)} (hS : MeasurableSet S) {p : ℝ≥0∞} (h : ∀ X₀ : ι → β, Measure.pi ν {X | (fun i => if i ∈ E then X₀ i else X i) ∈ S} ≤ p) : Measure.pi ν S ≤ p"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.pi_cond_linear_tail",
+    "type": "theorem pi_cond_linear_tail {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (E : Finset (Fin N)) (j : Fin N) (hj : j ∉ E) (w : (Fin N → Fin n → ℝ) → Fin n → ℝ) (hw : Measurable w) (hwE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → w X = w X') {a : ℝ} (ha : 0 < a) (hψ : 0 < ψ) (t : ℝ) : Measure.pi ν {X | Real.sqrt (∑ k, w X k ^ 2) ≤ a ∧ t ≤ |∑ k, X j k * w X k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * a)))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.exp_le_one_add_add_sq_exp",
+    "type": "theorem exp_le_one_add_add_sq_exp (u : ℝ) : exp u ≤ 1 + u + u ^ 2 * exp |u|"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_mono",
+    "type": "theorem psi1_mono {α : Type*} [MeasurableSpace α] {μ : Measure α} {Y : α → ℝ} {ψ ψ' : ℝ} (hY : Measurable Y) (h : Psi1Le μ Y ψ) (hle : ψ ≤ ψ') : Psi1Le μ Y ψ'"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.mgf_psi1_le",
+    "type": "theorem mgf_psi1_le {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] {Y : α → ℝ} {ψ : ℝ} (hY : Measurable Y) (h0 : ∫ x, Y x ∂μ = 0) (h : Psi1Le μ Y ψ) {l : ℝ} (hl : |l| * ψ ≤ 1 / 2) : Integrable (fun x => exp (l * Y x)) μ ∧ ∫ x, exp (l * Y x) ∂μ ≤ exp (16 * l ^ 2 * ψ ^ 2)"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.chernoff_scalar",
+    "type": "theorem chernoff_scalar {t P Q : ℝ} (ht : 0 < t) (hP : 0 < P) (hQ : 0 < Q) : -(min (t / (32 * P)) (1 / (2 * Q)) * t) + 16 * min (t / (32 * P)) (1 / (2 * Q)) ^ 2 * P ≤ -(min (t ^ 2 / P) (t / Q) / 64)"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.bernstein_psi1_upper",
+    "type": "theorem bernstein_psi1_upper {ι : Type*} [Fintype ι] {α : Type*} [MeasurableSpace α] (μ : ι → Measure α) [∀ i, IsProbabilityMeasure (μ i)] (Y : ι → α → ℝ) (hY : ∀ i, Measurable (Y i)) (h0 : ∀ i, ∫ x, Y i x ∂μ i = 0) {ψ : ℝ} (hψp : 0 < ψ) (hψ : ∀ i, Psi1Le (μ i) (Y i) ψ) (a : ι → ℝ) {s2 sinf : ℝ} (hs2 : ∑ i, a i ^ 2 ≤ s2) (hinf : ∀ i, |a i| ≤ sinf) (hs2p : 0 < s2) (hinfp : 0 < sinf) {t : ℝ} (ht : 0 < t) : (Measure.pi μ).real {x | t ≤ ∑ i, a i * Y i (x i)} ≤ exp (-(min (t ^ 2 / (ψ ^ 2 * s2)) (t / (ψ * sinf)) / 64))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.bernstein_psi1",
+    "type": "theorem bernstein_psi1 {ι : Type*} [Fintype ι] {α : Type*} [MeasurableSpace α] (μ : ι → Measure α) [∀ i, IsProbabilityMeasure (μ i)] (Y : ι → α → ℝ) (hY : ∀ i, Measurable (Y i)) (h0 : ∀ i, ∫ x, Y i x ∂μ i = 0) {ψ : ℝ} (hψp : 0 < ψ) (hψ : ∀ i, Psi1Le (μ i) (Y i) ψ) (a : ι → ℝ) {s2 sinf : ℝ} (hs2 : ∑ i, a i ^ 2 ≤ s2) (hinf : ∀ i, |a i| ≤ sinf) (hs2p : 0 < s2) (hinfp : 0 < sinf) (t : ℝ) : Measure.pi μ {x | t ≤ |∑ i, a i * Y i (x i)|} ≤ ENNReal.ofReal (2 * exp (-(min (t ^ 2 / (ψ ^ 2 * s2)) (t / (ψ * sinf)) / 64)))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.psi1_linear_le",
+    "type": "theorem psi1_linear_le {n : ℕ} {ν : Measure (Fin n → ℝ)} [IsProbabilityMeasure ν] {ψ : ℝ} (hψ : 0 < ψ) (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) {A : ℝ} (hA : 0 < A) (hwA : Real.sqrt (∑ k, w k ^ 2) ≤ A) : Psi1Le ν (fun x => ∑ k, x k * w k) (ψ * A)"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.pi_cond_bernstein_linear",
+    "type": "theorem pi_cond_bernstein_linear {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hψ : 0 < ψ) (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (hcent : ∀ i (y : Fin n → ℝ), ∫ x, ∑ k, x k * y k ∂ν i = 0) (E : Finset (Fin N)) (w : (Fin N → Fin n → ℝ) → Fin n → ℝ) (hw : Measurable w) (a : (Fin N → Fin n → ℝ) → Fin N → ℝ) (ha : Measurable a) (hwE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → w X = w X') (haE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → a X = a X') (ha0 : ∀ X, ∀ i ∈ E, a X i = 0) {A s2 sinf : ℝ} (hA : 0 < A) (hs2 : 0 < s2) (hsinf : 0 < sinf) (t : ℝ) : Measure.pi ν {X | Real.sqrt (∑ k, w X k ^ 2) ≤ A ∧ ∑ i, a X i ^ 2 ≤ s2 ∧ (∀ i, |a X i| ≤ sinf) ∧ t ≤ |∑ i, a X i * ∑ k, X i k * w X k|} ≤ ENNReal.ofReal (2 * exp (-(min (t ^ 2 / ((ψ * A) ^ 2 * s2)) (t / ((ψ * A) * sinf)) / 64)))"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.alptj51c_of_alptj52",
+    "type": "ALPTJ52 → ALPTJ51c"
+   },
+   {
+    "name": "EllipsoidFitting.TighterWindow.alptjNetExists",
+    "type": "ALPTJNetExists"
+   }
+  ],
+  "axiom_output": "all declarations: [propext, Classical.choice, Quot.sound]; see round_parallel_lean/geometry/axioms_W1.txt",
+  "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.alptj_w1_net tighter.alptj_w1_psi1 ; flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.alptj_w1_bernstein (exit 0) ; lake build tighter.alptj_w1_netadapter tighter.alptj_w1_center tighter.alptj_w1_netexists tighter.alptj_w1_l9 (each exit 0)",
+  "exit_code": 0
+ },
+ "conditional": [
+  "alptj51c_of_alptj52 is an implication; ALPTJ52 itself is W3's target (ALPTJNetExists → ALPTJ52 plus W2 lemmas)."
+ ],
+ "open_gaps": [
+  "None for W1 targets. Interface point: ALPTJThm32 H1 has no centering hypothesis; pi_cond_bernstein_linear needs hcent : forall i y, integral of <x,y> d nu_i = 0 (A04). W2 does not need Bernstein (its L4/L5 use a cruder Markov bound); W3 may use it for L8."
+ ],
+ "interface_offers": [
+  "theorem alptj_exists_net (F : Finset (Fin N)) {ε α : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 ≤ α) : ∃ T : Finset (Fin N → ℝ), (∀ y ∈ T, (∀ i, i ∉ F → y i = 0) ∧ ∑ i, y i ^ 2 ≤ α ^ 2) ∧ (T.card : ℝ) ≤ (3 / ε) ^ F.card ∧ ∀ z : Fin N → ℝ, (∀ i, i ∉ F → z i = 0) → ∑ i, z i ^ 2 ≤ α ^ 2 → ∃ y ∈ T, Real.sqrt (∑ i, (z i - y i) ^ 2) ≤ ε * α",
+  "theorem alptj_exists_net_abs (F : Finset (Fin N)) {δ α : ℝ} (hδ : 0 < δ) (hα : 0 ≤ α) : ∃ T : Finset (Fin N → ℝ), (∀ y ∈ T, (∀ i, i ∉ F → y i = 0) ∧ ∑ i, y i ^ 2 ≤ α ^ 2) ∧ (T.card : ℝ) ≤ (1 + 2 * α / δ) ^ F.card ∧ ∀ z : Fin N → ℝ, (∀ i, i ∉ F → z i = 0) → ∑ i, z i ^ 2 ≤ α ^ 2 → ∃ y ∈ T, Real.sqrt (∑ i, (z i - y i) ^ 2) ≤ δ",
+  "theorem psi1_tail {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) (t : ℝ) : μ {x | t ≤ |Y x|} ≤ ENNReal.ofReal (2 * exp (-t / ψ))",
+  "theorem psi1_tail_real {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) (t : ℝ) : μ.real {x | t ≤ |Y x|} ≤ 2 * exp (-t / ψ)",
+  "theorem psi1_smul {α : Type*} [MeasurableSpace α] {μ : Measure α} {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) {c : ℝ} (hc : c ≠ 0) : Psi1Le μ (fun x => c * Y x) (|c| * ψ)",
+  "theorem psi1_linear {n : ℕ} {ν : Measure (Fin n → ℝ)} {ψ : ℝ} (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) (hw : w ≠ 0) : Psi1Le ν (fun x => ∑ k, x k * w k) (ψ * Real.sqrt (∑ k, w k ^ 2))",
+  "theorem psi1_linear_tail {n : ℕ} {ν : Measure (Fin n → ℝ)} [IsProbabilityMeasure ν] {ψ : ℝ} (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) (t : ℝ) : ν {x | t ≤ |∑ k, x k * w k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * Real.sqrt (∑ k, w k ^ 2))))",
+  "theorem pi_psi1_linear_tail {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (j : Fin N) (w : Fin n → ℝ) (t : ℝ) : Measure.pi ν {X : Fin N → Fin n → ℝ | t ≤ |∑ k, X j k * w k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * Real.sqrt (∑ k, w k ^ 2))))",
+  "theorem pi_le_of_frozen {ι : Type*} [Fintype ι] [DecidableEq ι] {β : Type*} [MeasurableSpace β] (ν : ι → Measure β) [∀ i, IsProbabilityMeasure (ν i)] (E : Finset ι) {S : Set (ι → β)} (hS : MeasurableSet S) {p : ℝ≥0∞} (h : ∀ X₀ : ι → β, Measure.pi ν {X | (fun i => if i ∈ E then X₀ i else X i) ∈ S} ≤ p) : Measure.pi ν S ≤ p",
+  "theorem pi_cond_linear_tail {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (E : Finset (Fin N)) (j : Fin N) (hj : j ∉ E) (w : (Fin N → Fin n → ℝ) → Fin n → ℝ) (hw : Measurable w) (hwE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → w X = w X') {a : ℝ} (ha : 0 < a) (hψ : 0 < ψ) (t : ℝ) : Measure.pi ν {X | Real.sqrt (∑ k, w X k ^ 2) ≤ a ∧ t ≤ |∑ k, X j k * w X k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * a)))",
+  "theorem mgf_psi1_le {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] {Y : α → ℝ} {ψ : ℝ} (hY : Measurable Y) (h0 : ∫ x, Y x ∂μ = 0) (h : Psi1Le μ Y ψ) {l : ℝ} (hl : |l| * ψ ≤ 1 / 2) : Integrable (fun x => exp (l * Y x)) μ ∧ ∫ x, exp (l * Y x) ∂μ ≤ exp (16 * l ^ 2 * ψ ^ 2)",
+  "theorem bernstein_psi1 {ι : Type*} [Fintype ι] {α : Type*} [MeasurableSpace α] (μ : ι → Measure α) [∀ i, IsProbabilityMeasure (μ i)] (Y : ι → α → ℝ) (hY : ∀ i, Measurable (Y i)) (h0 : ∀ i, ∫ x, Y i x ∂μ i = 0) {ψ : ℝ} (hψp : 0 < ψ) (hψ : ∀ i, Psi1Le (μ i) (Y i) ψ) (a : ι → ℝ) {s2 sinf : ℝ} (hs2 : ∑ i, a i ^ 2 ≤ s2) (hinf : ∀ i, |a i| ≤ sinf) (hs2p : 0 < s2) (hinfp : 0 < sinf) (t : ℝ) : Measure.pi μ {x | t ≤ |∑ i, a i * Y i (x i)|} ≤ ENNReal.ofReal (2 * exp (-(min (t ^ 2 / (ψ ^ 2 * s2)) (t / (ψ * sinf)) / 64)))",
+  "theorem pi_cond_bernstein_linear {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hψ : 0 < ψ) (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (hcent : ∀ i (y : Fin n → ℝ), ∫ x, ∑ k, x k * y k ∂ν i = 0) (E : Finset (Fin N)) (w : (Fin N → Fin n → ℝ) → Fin n → ℝ) (hw : Measurable w) (a : (Fin N → Fin n → ℝ) → Fin N → ℝ) (ha : Measurable a) (hwE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → w X = w X') (haE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → a X = a X') (ha0 : ∀ X, ∀ i ∈ E, a X i = 0) {A s2 sinf : ℝ} (hA : 0 < A) (hs2 : 0 < s2) (hsinf : 0 < sinf) (t : ℝ) : Measure.pi ν {X | Real.sqrt (∑ k, w X k ^ 2) ≤ A ∧ ∑ i, a X i ^ 2 ≤ s2 ∧ (∀ i, |a X i| ≤ sinf) ∧ t ≤ |∑ i, a X i * ∑ k, X i k * w X k|} ≤ ENNReal.ofReal (2 * exp (-(min (t ^ 2 / ((ψ * A) ^ 2 * s2)) (t / ((ψ * A) * sinf)) / 64)))",
+  "exists_isNetFor (W1 net -> W3 IsNetFor)",
+  "hcent_of_coord (A16 ALPTJ51c coordinatewise centering -> W1 hcent)"
+ ],
+ "interface_requests": [],
+ "notes": "pi_cond_linear_tail takes an explicit hpsi : 0 < psi (needed when n = 0). Plan statement of L2 is a sketch; chosen form: support via (forall i, i notin F -> z i = 0), norm via sum z_i^2 <= alpha^2, distance Real.sqrt (sum (z i - y i)^2) <= eps*alpha."
+}

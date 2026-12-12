@@ -1,0 +1,93 @@
+[
+ {
+  "d": 8,
+  "p": 36,
+  "m": 18,
+  "build_QR_s": 0.0005077067762613297,
+  "apply_Q_s": 1.2004747986793518e-06,
+  "flops_apply_Q_approx": 2592,
+  "eigh_s": 4.945322871208191e-06,
+  "svec_smat_s": 2.200016751885414e-06,
+  "fap_step_s": 1.1553056538105011e-05,
+  "dr_step_s": 1.2554693967103958e-05,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ },
+ {
+  "d": 16,
+  "p": 136,
+  "m": 68,
+  "build_QR_s": 0.006914294324815273,
+  "apply_Q_s": 4.515983164310455e-06,
+  "flops_apply_Q_approx": 36992,
+  "eigh_s": 1.272512599825859e-05,
+  "svec_smat_s": 2.998393028974533e-06,
+  "fap_step_s": 2.4701934307813644e-05,
+  "dr_step_s": 2.540089190006256e-05,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ },
+ {
+  "d": 24,
+  "p": 300,
+  "m": 150,
+  "build_QR_s": 0.020035977009683847,
+  "apply_Q_s": 2.051563933491707e-05,
+  "flops_apply_Q_approx": 180000,
+  "eigh_s": 2.759695053100586e-05,
+  "svec_smat_s": 3.950204700231552e-06,
+  "fap_step_s": 5.969777703285217e-05,
+  "dr_step_s": 6.050989031791687e-05,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ },
+ {
+  "d": 32,
+  "p": 528,
+  "m": 264,
+  "build_QR_s": 0.07031450793147087,
+  "apply_Q_s": 6.525637581944466e-05,
+  "flops_apply_Q_approx": 557568,
+  "eigh_s": 4.162243567407131e-05,
+  "svec_smat_s": 5.35743311047554e-06,
+  "fap_step_s": 0.00013001193292438984,
+  "dr_step_s": 0.0001333407126367092,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ },
+ {
+  "d": 48,
+  "p": 1176,
+  "m": 588,
+  "build_QR_s": 0.8457939988002181,
+  "apply_Q_s": 0.003231917042285204,
+  "flops_apply_Q_approx": 2765952,
+  "eigh_s": 0.00013982504606246948,
+  "svec_smat_s": 1.3481825590133667e-05,
+  "fap_step_s": 0.00349172530695796,
+  "dr_step_s": 0.0037444052286446095,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ },
+ {
+  "d": 64,
+  "p": 2080,
+  "m": 1040,
+  "build_QR_s": 16.707596358843148,
+  "apply_Q_s": 0.010816795285791159,
+  "flops_apply_Q_approx": 8652800,
+  "eigh_s": 0.0002772500738501549,
+  "svec_smat_s": 2.1787825971841812e-05,
+  "fap_step_s": 0.011385232210159302,
+  "dr_step_s": 0.011052146088331938,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ },
+ {
+  "d": 96,
+  "p": 4656,
+  "m": 2328,
+  "build_QR_s": 166.61587936710566,
+  "apply_Q_s": 0.03932251804508269,
+  "flops_apply_Q_approx": 43356672,
+  "eigh_s": 0.0005984550807625055,
+  "svec_smat_s": 4.1188206523656845e-05,
+  "fap_step_s": 0.08031889260746539,
+  "dr_step_s": 0.0777072161436081,
+  "note": "FAP certificate checks (every 10 steps) add one extra Q application and two eigvalsh"
+ }
+]

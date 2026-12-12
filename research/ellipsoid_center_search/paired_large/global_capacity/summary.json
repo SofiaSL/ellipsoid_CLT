@@ -1,0 +1,221 @@
+{
+  "config": {
+    "dimensions": [
+      16,
+      24,
+      32
+    ],
+    "offsets": [
+      -0.4,
+      0.0,
+      0.4
+    ],
+    "pairs": 192,
+    "seed": 547231,
+    "tolerance": 0.001,
+    "steps": 1600,
+    "workers": 14
+  },
+  "cells": [
+    {
+      "d": 16,
+      "m": 72,
+      "offset": -0.4,
+      "pairs": 192,
+      "estimate": 0.07667529122483588,
+      "numerical_bracket": [
+        0.07618391062661044,
+        0.0771666718230613
+      ],
+      "approx_pointwise_95": [
+        0.016294329502724123,
+        0.1370552029143506
+      ],
+      "raw_gap_bracket": [
+        0.06770833333333333,
+        0.06770833333333333
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.0009994482666484394,
+      "missing_bounds": 0
+    },
+    {
+      "d": 16,
+      "m": 65,
+      "offset": 0.0,
+      "pairs": 192,
+      "estimate": 0.05125482574403134,
+      "numerical_bracket": [
+        0.050737640427134134,
+        0.05177201106092854
+      ],
+      "approx_pointwise_95": [
+        -0.018052922180788994,
+        0.12055769273766509
+      ],
+      "raw_gap_bracket": [
+        0.03125,
+        0.036458333333333336
+      ],
+      "ambiguous_raw_pairs": 1,
+      "max_capacity_bracket": 0.0009992300061885118,
+      "missing_bounds": 0
+    },
+    {
+      "d": 16,
+      "m": 59,
+      "offset": 0.4,
+      "pairs": 192,
+      "estimate": 0.0035031120088039195,
+      "numerical_bracket": [
+        0.003212175281106721,
+        0.0037940487365011183
+      ],
+      "approx_pointwise_95": [
+        -0.04619389788792261,
+        0.05320304784353221
+      ],
+      "raw_gap_bracket": [
+        0.005208333333333333,
+        0.005208333333333333
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.000994425527835574,
+      "missing_bounds": 0
+    },
+    {
+      "d": 24,
+      "m": 155,
+      "offset": -0.4,
+      "pairs": 192,
+      "estimate": 0.026272788524086668,
+      "numerical_bracket": [
+        0.025622554935188422,
+        0.026923022112984918
+      ],
+      "approx_pointwise_95": [
+        -0.02599137967434043,
+        0.07853991538372093
+      ],
+      "raw_gap_bracket": [
+        0.046875,
+        0.052083333333333336
+      ],
+      "ambiguous_raw_pairs": 1,
+      "max_capacity_bracket": 0.0009990886702500035,
+      "missing_bounds": 0
+    },
+    {
+      "d": 24,
+      "m": 146,
+      "offset": 0.0,
+      "pairs": 192,
+      "estimate": -0.008247564307610726,
+      "numerical_bracket": [
+        -0.009122940826482453,
+        -0.007372187788738997
+      ],
+      "approx_pointwise_95": [
+        -0.07665145489122137,
+        0.06015071638240244
+      ],
+      "raw_gap_bracket": [
+        -0.020833333333333332,
+        -0.020833333333333332
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.000998358408808464,
+      "missing_bounds": 0
+    },
+    {
+      "d": 24,
+      "m": 136,
+      "offset": 0.4,
+      "pairs": 192,
+      "estimate": -0.02792791439877086,
+      "numerical_bracket": [
+        -0.0284133900520378,
+        -0.027442438745503926
+      ],
+      "approx_pointwise_95": [
+        -0.07847521615681229,
+        0.022618356701654196
+      ],
+      "raw_gap_bracket": [
+        -0.041666666666666664,
+        -0.041666666666666664
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.000996285316780643,
+      "missing_bounds": 0
+    },
+    {
+      "d": 32,
+      "m": 271,
+      "offset": -0.4,
+      "pairs": 192,
+      "estimate": 0.03239122638463289,
+      "numerical_bracket": [
+        0.031642045772787036,
+        0.03314040699647875
+      ],
+      "approx_pointwise_95": [
+        -0.02388234931675521,
+        0.08866000214697345
+      ],
+      "raw_gap_bracket": [
+        0.015625,
+        0.015625
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.000994548866082745,
+      "missing_bounds": 0
+    },
+    {
+      "d": 32,
+      "m": 258,
+      "offset": 0.0,
+      "pairs": 192,
+      "estimate": 0.017155486140313432,
+      "numerical_bracket": [
+        0.016141446021932706,
+        0.018169526258694155
+      ],
+      "approx_pointwise_95": [
+        -0.051188958884323885,
+        0.08549487195452453
+      ],
+      "raw_gap_bracket": [
+        -0.005208333333333333,
+        -0.005208333333333333
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.0009989694933629778,
+      "missing_bounds": 0
+    },
+    {
+      "d": 32,
+      "m": 245,
+      "offset": 0.4,
+      "pairs": 192,
+      "estimate": 0.003960223763038618,
+      "numerical_bracket": [
+        0.0034720588671741325,
+        0.004448388658903103
+      ],
+      "approx_pointwise_95": [
+        -0.048847959192455805,
+        0.05677942633766043
+      ],
+      "raw_gap_bracket": [
+        -0.010416666666666666,
+        -0.010416666666666666
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.0009991031368343783,
+      "missing_bounds": 0
+    }
+  ],
+  "radial_pit_ks": 0.026291234241795747,
+  "radial_pit_p": 0.18013302302306133
+}

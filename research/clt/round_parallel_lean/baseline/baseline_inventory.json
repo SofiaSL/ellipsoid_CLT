@@ -1,0 +1,170 @@
+{
+ "build": {
+  "command": "flock /tmp/claude-1000/-home-sofia/04da219f-bd7b-462d-8e78-7237ffecd9d9/scratchpad/lean_build.lock env LEAN_NUM_THREADS=12 lake build",
+  "cwd": "/home/sofia/projects/ellipsoid_sharpened",
+  "exit_code": 0,
+  "result": "Build completed successfully (20426 jobs); wall 3.3 s; every job Replayed, zero Built/Compiling lines: no-op, main build current after the lakefile edit (TighterWindow lib is non-default, tighter/ is empty).",
+  "axiom_audit_command": "lake env lean scripts/check_axioms.lean",
+  "axiom_audit_exit_code": 0,
+  "axiom_audit_output": "The main theorems and 39436 project declarations: only propext, Classical.choice, Quot.sound."
+ },
+ "toolchain": "leanprover/lean4:v4.36.0, Mathlib rev v4.36.0",
+ "baseline_theorems": {
+  "EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths": {
+   "file": "window/critical_thirty_one_sixteenths.lean",
+   "type": "∀ {ε : ℝ}, 13 / 30 < ε → Window.CriticalWindow ε",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "EllipsoidFitting.Window.CriticalWindow": {
+   "file": "window/critical_window_tasks.lean",
+   "definition": "fun ε => ∀ (m : ℕ → ℕ), ((∀ᶠ d in atTop, ↑(m d) ≤ ↑d ^ 2 / 4 - ↑d ^ (3 / 2 + ε)) → Tendsto (fun d => fitProb d (m d)) atTop (nhds 1)) ∧ ((∀ᶠ d in atTop, ↑d ^ 2 / 4 + ↑d ^ (3 / 2 + ε) ≤ ↑(m d)) → Tendsto (fun d => fitProb d (m d)) atTop (nhds 0))",
+   "note": "d^2 is Monoid npow on ℝ, d^(3/2+ε) is Real.rpow; fitProb is ENNReal-valued."
+  },
+  "EllipsoidFittingChallenge.threshold_positive": {
+   "file": "solution.lean",
+   "type": "∀ (m : ℕ → ℕ), (∀ᶠ d in atTop, ↑(m d) ≤ ↑d ^ 2 / 4 - ↑d ^ (31 / 16)) → Tendsto (fun d => fitProb d (m d)) atTop (nhds 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "EllipsoidFittingChallenge.threshold_negative": {
+   "file": "solution.lean",
+   "type": "∀ (m : ℕ → ℕ), (∀ᶠ d in atTop, ↑d ^ 2 / 4 + ↑d ^ (31 / 16) ≤ ↑(m d)) → Tendsto (fun d => fitProb d (m d)) atTop (nhds 0)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ },
+ "relative_interpretation": {
+  "status": "proved (prose, elementary)",
+  "statement": "3/2+ε > 3/2+13/30 = 29/15 = 2-1/15. With μ=d^2/4, d^(2-c) = 4 d^(-c) μ. So the baseline gives, for every fixed c<1/15 (c real; c≤0 trivial), the window μ(1 ± 4 d^(-c)); and since 4 d^(-c') ≤ d^(-c) eventually for c<c', RelativeWindow(d^(-c)) holds for every fixed c<1/15. The endpoint c=1/15 (ε=13/30) and any log-refined slack are NOT covered (strict hypothesis 13/30<ε).",
+  "consequence": "A new result is sharper only if it reaches c ≥ 1/15 (e.g. RelativeWindow(d^(-1/15)) or c<1/14). relativeWindow_of_exponent_lt_one_fourteenth for c<1/15 is an existing_result_corollary."
+ },
+ "model_normalization": {
+  "lean": "gaussianPoint d = Measure.pi (fun _ => gaussianReal 0 (↑d)⁻¹) on Fin d → ℝ: iid coordinates of variance 1/d, covariance I_d/d. gaussianSample d m = Measure.pi (fun _ => gaussianPoint d). fitProb d m = gaussianSample d m {v | HasEllipsoidFit v} : ENNReal. HasEllipsoidFit v = ∃ Λ, Λ.PosSemidef ∧ ∀ i, v i ⬝ᵥ Λ.mulVec (v i) = 1 (singular PSD allowed).",
+  "handoff_math_model": "g_i iid N(0, I_d); μ_d = D/2 = d(d+1)/4.",
+  "bridges": [
+   "Scale: the fit event is invariant under v ↦ t•v for t≠0 (Λ ↦ t^-2 Λ). NO lemma for this exists in the repo (grep for hasEllipsoidFit_smul etc. empty); gaussianPoint_eq_map_smul gives gaussianPoint d = map ((√d)⁻¹ • ·) (pi gaussianReal 0 1). A04-A07 or integrator must prove hasEllipsoidFit_smul_iff and fitProb = standard-model probability (short).",
+   "Center: Lean uses d^2/4, handoff uses d(d+1)/4; difference d/4 = relative O(1/d), negligible against d^(-1/15) but must be absorbed explicitly (e.g. enlarge K)."
+  ]
+ },
+ "worker_id": "A01",
+ "reusable_repo_modules": {
+  "model_and_events (model/invariance.lean, model/monotone.lean; namespace EllipsoidFitting)": {
+   "measurableSet_hasEllipsoidFit": "∀ d m, MeasurableSet {v | HasEllipsoidFit v}",
+   "noFitProb_eq / fitProb_le_one / tendsto_fitProb_one_iff": "noFitProb d m = 1 - fitProb d m; fitProb ≤ 1; Tendsto fitProb →1 ↔ Tendsto noFitProb →0",
+   "gaussianPoint_eq_map_smul": "gaussianPoint d = map ((√d)⁻¹ • ·) (Measure.pi fun _ => gaussianReal 0 1)",
+   "GaussianSampleGood (+ .and, .mono)": "{m : ℕ→ℕ} → ((d:ℕ) → (Fin (m d) → Fin d → ℝ) → Prop) → Prop (eventual-probability-one predicate)",
+   "HasEllipsoidFit.comp": "HasEllipsoidFit v → ∀ e : Fin n → Fin m, HasEllipsoidFit (v ∘ e)",
+   "gaussianSample_map_comp_injective / measurePreserving_comp_castLE": "subsample marginals of gaussianSample are gaussianSample",
+   "fitProb_antitone": "∀ d, Antitone (fitProb d)  (monotonicity in m)",
+   "tendsto_one_of_antitone_single": "positive side reduces to ONE sequence m₀ with (1-ε d)d^2/4 ≤ m₀ d: then every m ≤ (1-ε d)d^2/4 eventually has fitProb→1 (relative slack ε : ℕ→ℝ arbitrary). Negative side follows directly from fitProb_antitone.",
+   "tendsto_zero_of_subset_iUnion": "finite union bound of bad events with probability →0"
+  },
+  "rotation_invariance (graph/gaussian/centered_quadratic_moment.lean, namespace EllipsoidFitting.Graph.ProjectedIdentityRotation; Rotation d := Matrix.orthogonalGroup (Fin d) ℝ in graph/projected/identity.lean)": {
+   "gaussianPoint_measurePreserving_rotate": "∀ U : Rotation d, MeasurePreserving (rotatePoint U) (gaussianPoint d) (gaussianPoint d)",
+   "gaussianSample_measurePreserving_rotate": "same for rotateSample U on gaussianSample d m",
+   "EllipsoidFitting.Graph.RemainingScaffold.gaussianSample_le_twice_of_finite_rotations (proof/seed/window_rotations.lean)": "rotation-averaging bound gaussianSample B ≤ 2·gaussianSample G"
+  },
+  "gaussian_moments (random_matrix/gaussian.lean)": [
+   "gaussian_moment_two/three/four",
+   "gaussian_mgf_deriv*",
+   "integrable_pow_gaussianReal",
+   "integral_gaussian_pow_eq_moment",
+   "gaussianMonomialMoment",
+   "integral_sample_monomial",
+   "gaussianSample_eq_map_curry (namespaces EllipsoidFitting.Graph / EllipsoidFitting; check before use)"
+  ],
+  "matrix_psd (linalg/operators.lean, linalg/psd.lean; namespace EllipsoidFitting; Mat d = Matrix (Fin d) (Fin d) ℝ)": {
+   "QFBound E r": "IsSymm E ∧ ∀ x, |x ⬝ᵥ E.mulVec x| ≤ r * x ⬝ᵥ x",
+   "LoewnerLB A a": "IsSymm A ∧ ∀ x, a * x ⬝ᵥ x ≤ x ⬝ᵥ A.mulVec x",
+   "LoewnerLB.posSemidef": "LoewnerLB A a → 0 ≤ a → A.PosSemidef",
+   "LoewnerLB.sub_QFBound": "LoewnerLB A a → QFBound E e → LoewnerLB (A - E) (a - e)",
+   "QFBound.{zero,add,neg,sub,smul,sum,mono}, spectrum_subset_Icc_of_QFBound, loewnerLB_cfc, QFBound_cfc": "algebra and spectral bounds",
+   "posSemidef_iff_real": "PosSemidef A ↔ IsSymm A ∧ ∀ x, 0 ≤ x ⬝ᵥ A.mulVec x",
+   "constraintMap, liftMap, gramMatrix, frobInner (+ ~25 frobInner_* lemmas), rankOneSpan, projS/projPerp/calR, aspect, dualRatio": "constraint operator v ↦ (v_i^T X v_i)_i and its adjoint",
+   "trace_mul_nonneg_of_posSemidef, frobInner_nonneg_of_posSemidef, realMatrix_l2_opNorm_transpose_mul_self": "misc",
+   "dotProduct_mulVec_self_le_of_l2_opNorm_le (proof/common.lean)": "x^T M x ≤ C x^T x from l2 op-norm bound"
+  },
+  "convex_duality_certificates (linalg/duality.lean)": {
+   "not_hasEllipsoidFit_of_certificate": "(v) (y : Fin m → ℝ), (liftMap v y).PosSemidef → ∑ i, y i < 0 → ¬HasEllipsoidFit v",
+   "not_hasEllipsoidFit_of_dual": "Λ ∈ rankOneSpan v → Λ.PosSemidef → constraintMap v X₀ = 1 → frobInner Λ X₀ < 0 → ¬HasEllipsoidFit v",
+   "constraintMap_eq_one_of_isFittingEllipsoid": "IsFittingEllipsoid Λ v → constraintMap v Λ = 1"
+  },
+  "rounding_asymptotics (quantitative/rounding_asymptotics.lean, quantitative/scalars.lean; namespace EllipsoidFitting.Quantitative)": {
+   "dualCalibratedSampleSize : ℝ → ℕ → ℕ": "",
+   "dualCalibratedSampleSize_bounds": "0 ≤ ε → 8 ≤ ε d^2 → (1+ε/2)d^2/4 ≤ n ≤ (1+ε)d^2/4",
+   "dualCalibratedSampleSize_aspect / _gap, dual_ratio_gap, cR_relative_margin": "aspect ratio bounds",
+   "tendsto_log_dimension, tendsto_loglog_dimension": "log d, log log d → ∞ along ℕ",
+   "window/critical_window_tasks.lean neg_power_small, window/near_optimal_window.lean cube_rpow, degree_tendsto": "rpow helpers (exponent-specific)",
+   "proof/family_events.lean EllipsoidFitting.Graph.markov_bound_le_rpow; window/seed_tracefree.lean radial_markov_budget": "Markov-type bounds"
+  },
+  "window_reduction": {
+   "EllipsoidFitting.Window.criticalWindow_of_fixed_certificates": "(hτ:0<τ) (hu:τ<1/2), τ<ε → Nonempty (ConstructionControl ...) → Tendsto fitProb (witness.samplePlus) → 0 → CriticalWindow ε. Absolute-exponent, tied to degree τ caps (exponent(τ)≤1/45, 2a<s, a>1/2-ε): cannot be re-parameterized past c=1/15 by substitution (handoff existing_parameter_limits)."
+  }
+ },
+ "mathlib_v4_36_inventory (compile-checked names marked *)": {
+  "gaussian": [
+   "ProbabilityTheory.gaussianReal, gaussianPDFReal, gaussianPDF",
+   "gaussianReal_map_const_mul* /_map_add_const/_map_linearMap",
+   "mgf_gaussianReal*, charFun_gaussianReal, variance_id_gaussianReal, integral_id_gaussianReal",
+   "gaussianReal_conv_gaussianReal, gaussianReal_add_gaussianReal_of_indepFun",
+   "IsGaussian class (Probability/Distributions/Gaussian/Basic.lean), isGaussian_map",
+   "stdGaussian E, stdGaussian_map* (f : E ≃ₗᵢ[ℝ] F) rotation invariance, stdGaussian_eq_map_pi_orthonormalBasis, map_pi_eq_stdGaussian",
+   "multivariateGaussian* (μ : EuclideanSpace ℝ ι) (S : Matrix)",
+   "Fernique: IsGaussian.exists_integrable_exp_sq*",
+   "HasGaussianLaw API, iIndepFun.hasGaussianLaw_sum, indepFun_of_covariance_eq_zero",
+   "CLT: tendstoInDistribution_inv_sqrt_mul_sum"
+  ],
+  "concentration_present": [
+   "measure_ge_le_exp_mul_mgf* / measure_le_le_exp_mul_mgf (Chernoff)",
+   "HasSubgaussianMGF structure, HasSubgaussianMGF.measure_ge_le*, measure_sum_ge_le_of_iIndepFun* (Hoeffding), hasSubgaussianMGF_of_mem_Icc (Hoeffding lemma), measure_sum_ge_le_of_hasCondSubgaussianMGF (Azuma)"
+  ],
+  "concentration_ABSENT_in_repo_and_Mathlib": [
+   "Gordon inequality / Gordon min-max (CGMT)",
+   "Slepian",
+   "Sudakov-Fernique, Sudakov minoration",
+   "Lindeberg replacement / Lindeberg CLT",
+   "Stein lemma / Gaussian IBP (Mathlib; the repo has polynomial IBP in graph/product_gaussian_polynomial_ibp.lean)",
+   "Gaussian Poincare, log-Sobolev",
+   "Gaussian Lipschitz concentration (TIS), Borell-TIS, Gaussian isoperimetry",
+   "McDiarmid, Efron-Stein, Bernstein",
+   "Dudley/Talagrand chaining (only Topology/EMetricSpace/PairReduction.lean)",
+   "Courant-Fischer min-max, Weyl eigenvalue inequality, interlacing"
+  ],
+  "matrix": [
+   "Matrix.PosSemidef, PosDef, IsHermitian.eigenvalues, eigenvalues_eq*, spectral_theorem, trace_eq_sum_eigenvalues, posSemidef_iff_eigenvalues_nonneg",
+   "Loewner: Matrix.le_iff* (A ≤ B ↔ (B-A).PosSemidef) under open scoped MatrixOrder",
+   "L2 op norm: open scoped Matrix.Norms.L2Operator; l2_opNorm_mulVec, l2_opNorm_mul, l2_opNorm_conjTranspose_mul_self",
+   "Rayleigh: LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional / _iInf_ (extreme eigenvalues only)"
+  ],
+  "convex_separation": [
+   "geometric_hahn_banach_point_closed* and _open/_compact_closed family",
+   "ProperCone.innerDual, innerDual_innerDual, hyperplane_separation_of_notMem* (Farkas)",
+   "ProperCone.hyperplane_separation (Analysis/Convex/Cone/Dual.lean)"
+  ],
+  "asymptotics (root namespace)": [
+   "tendsto_rpow_atTop*",
+   "tendsto_rpow_neg_atTop*",
+   "isLittleO_log_rpow_atTop*",
+   "isLittleO_log_rpow_rpow_atTop* : (log x)^r = o(x^s)",
+   "isLittleO_rpow_exp_pos_mul_atTop",
+   "Real.tendsto_log_atTop, Real.isLittleO_pow_log_id_atTop"
+  ]
+ },
+ "recommendations": [
+  "A Gordon/CGMT or Lipschitz-concentration step must be proved from scratch in Lean (nothing exists); budget accordingly or keep it in a _conditional.lean file with explicit Prop hypotheses.",
+  "Monotonicity: use fitProb_antitone + tendsto_one_of_antitone_single so each side needs only one sample-count sequence.",
+  "Scaling bridge to N(0,I_d): prove hasEllipsoidFit_smul_iff (t ≠ 0) and combine with gaussianPoint_eq_map_smul; also absorb d(d+1)/4 vs d^2/4.",
+  "Rotation invariance on the repo model is available (gaussianSample_measurePreserving_rotate); Mathlib stdGaussian lives on EuclideanSpace, a WithLp bridge to Fin d → ℝ would be needed to use stdGaussian_map.",
+  "No existing parameterized lemma shortens the proof past c=1/15: criticalWindow_of_fixed_certificates is exponent-capped."
+ ]
+}

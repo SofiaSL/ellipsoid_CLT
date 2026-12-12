@@ -1,0 +1,680 @@
+{
+ "worker_id": "A03",
+ "items": [
+  {
+   "name": "FIT_G",
+   "kind": "prose_lemma",
+   "statement": "n<=(1-f)mu_d, 0<f<=1, d>=360000, sqrt d>=8, fd>=72: w.p. >=1-2exp(-f^2d^2/1024)-4e^(-d/2) exists R_G, Tr=d, <G_i,R_G>=0, spec in [f/49,1225/f], ||R_G||_F<=25 sqrt d; width w(T)>=(1/2-s)d-4s sqrt d-2.",
+   "prose_status": "proved (prose)",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "MW Lemma 2.3 (Gordon min-max lower tail, proof read)",
+    "convex separation",
+    "Davidson-Szarek, Laurent-Massart, Gaussian Lipschitz concentration"
+   ]
+  },
+  {
+   "name": "SAT_BOX",
+   "kind": "prose_lemma",
+   "statement": "KS Thm 2.9 + Lemma 2.11 apply to the d-dependent box (f/98,2450/f) with Lambda_ref<=4/beta, theta=2d, B(I)=0, E F_Z(I,0;beta)<=3; constants independent of f.",
+   "prose_status": "proved (prose)",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "KS Theorem 2.9 (cited, proof not re-read)",
+    "KS Lemma 2.8, 2.11",
+    "KS Prop 2.6"
+   ]
+  },
+  {
+   "name": "APPROX_VALUE",
+   "kind": "prose_lemma",
+   "statement": "beta^7 d=L, gamma=beta/(dL), eps=1/n, d^2/8<=n<=(1-f)mu_d: Phi_W(box;beta)<=C1 beta except prob 128 C_KS d^(-10/7)L^(-4/7)+24 d^(-13/7)L^(-1/7)+P(FIT_G fails).",
+   "prose_status": "proved (prose)",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "KS Theorem 2.9"
+   ]
+  },
+  {
+   "name": "LOO_RESIDUAL",
+   "kind": "prose_lemma",
+   "statement": "On E_obj={Phi_W<=C1 beta}: all LOO optimizers have ||R^(i)||_F^2<=C1 d/2, |c^(i)|<=sqrt C1; Hanson-Wright (Laurent-Massart, t=12L) on F^(i)-measurable N_i; P(E_obj^c or Bad_HW)<=P(E_obj^c)+4d^(-10); ||r||_inf<=C_r sqrt L, ||y||_2<=d sqrt(C1 beta), ||y||_inf<=2C_r sqrt L.",
+   "prose_status": "proved (prose)",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "Laurent-Massart chi-square tails",
+    "Borel measurability of unique minimizers (Berge)"
+   ]
+  },
+  {
+   "name": "EXACT_RESCALE",
+   "kind": "prose_lemma",
+   "statement": "If ||Delta||_op<=f/196, Rhat>=(f/98)I, A_W Delta=-A_W Rhat, x_i!=0: R=Rhat+Delta>=(f/196)I, common level c_d>0, S=R/c_d fits. No trace claim; optional trace-normalized spectrum [f/197,2463/f] via |Tr Delta|<=d||Delta||.",
+   "prose_status": "proved (prose)",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "P_T_RATE",
+   "kind": "prose_lemma",
+   "statement": "KS Thm 1.9 event at Gaussian x, any n<=0.3d^2, d>=d_T: failure p_T<=4d^2 exp(-(log d-1)^2/2)+C exp(-c sqrt d); C_T absolute.",
+   "prose_status": "proved (prose), rate inherits cited tools",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "ALPTJ11 Thm 3.2 as transcribed in KS (46), not opened",
+    "Kolmogorov-Rogozin/Esseen (52)",
+    "Brascamp-Lieb",
+    "Urysohn inequality",
+    "KS unrefereed preprint"
+   ]
+  },
+  {
+   "name": "LOWER_THEOREM",
+   "kind": "prose_lemma",
+   "statement": "Exists absolute K_*>=1: for K>=K_*, d>=d0(K), f=K d^(-1/14)L^(5/14), d^2/8<=n<=(1-f)mu_d: P(no fit)<=C'' d^(-10/7)L^(-4/7). Hence fitProb->1 at floor((1-f)mu_d) and below (monotonicity).",
+   "prose_status": "proved (prose), conditional on cited inputs",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "KS Theorem 2.9",
+    "KS Theorem 2.3 chain with P_T_RATE caveats",
+    "MW Lemma 2.3"
+   ]
+  },
+  {
+   "name": "lean_interface_lower",
+   "kind": "interface",
+   "statement": "ExactifierBound, loo_term_le, hasEllipsoidFit_of_residual_bounds, lower_tendsto_one_conditional; A05 scalar items S1-S10 (see lower_proof.md Section 8).",
+   "prose_status": "specification",
+   "lean_status": "not_formalized",
+   "file": "round_parallel_lean/math/lower/lower_proof.md",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "to be implemented by A05/A07 in *_conditional.lean with named Prop hypotheses"
+   ]
+  },
+  {
+   "name": "one_mem_lowerBox",
+   "kind": "lean_decl",
+   "statement": "a<=1<=b -> 1 in lowerBox d a b",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.one_mem_lowerBox",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "phiObj_eq_LOO_add",
+   "kind": "lean_decl",
+   "statement": "phiObj = phiObjLOO + (1/(2n))(c-<Z_k,R>)^2",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.phiObj_eq_LOO_add",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "loo_sq_le",
+   "kind": "lean_decl",
+   "statement": "eps-minimizers of F and F^(k) over same domain: (c-<Z_k,R>)^2 <= (c'-<Z_k,R'>)^2 + 4 n eps",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.loo_sq_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "sum_sq_le_two_mul_phiObj",
+   "kind": "lean_decl",
+   "statement": "sum (<Z_i,R>-c)^2 <= 2n phiObj",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sum_sq_le_two_mul_phiObj",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "phiVal_le_of_witness",
+   "kind": "lean_decl",
+   "statement": "witness R in D, <G_i,R>=0, ||R||_F^2<=625d -> phiVal G beta D <= 1250 beta",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.phiVal_le_of_witness",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "value_failure_le",
+   "kind": "lean_decl",
+   "statement": "P_std(phiVal W > (1250+|C|)beta) <= (P_std x nu)(cmp fails) + nu(witness fails); arbitrary sets via Measure.prod_prod",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.value_failure_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lower_witness",
+   "kind": "lean_decl",
+   "statement": "deterministic SAT assembly: value + LOO chaos good -> R>=aI, ||A_W R||_2 <= sqrt(2m(C1+1)beta), ||A_W R||_inf <= 2(M+sqrt(C1+1)+1)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_witness",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lower_rate",
+   "kind": "lean_decl",
+   "statement": "any K>0, constants C,A,M>=0: eventually C(sqrt(2 m- A betaL)/d + logL^4 2(M sqrt L + A)/sqrt d) < fK K d/98",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_rate",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lower_tendsto_one_generic",
+   "kind": "lean_decl",
+   "statement": "generic conditional SAT limit",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_generic",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSBoxComparisonHyp (KS Thm 2.9 + Lemma 2.11 + anchor Markov on moving box)",
+    "GaussianWitnessHyp (FIT_G)",
+    "LOOHansonWrightHyp (conditional Hanson-Wright for eps-approximate LOO minimizers)",
+    "KSExactifierHyp (A07; KS Thm 1.9 with p_T -> 0)"
+   ]
+  },
+  {
+   "name": "lower_endpoint_tendsto_one_conditional",
+   "kind": "lean_decl",
+   "statement": "fitProb d (mMinus (fK K) d) -> 1, any K>0",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_endpoint_tendsto_one_conditional",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSBoxComparisonHyp (KS Thm 2.9 + Lemma 2.11 + anchor Markov on moving box)",
+    "GaussianWitnessHyp (FIT_G)",
+    "LOOHansonWrightHyp (conditional Hanson-Wright for eps-approximate LOO minimizers)",
+    "KSExactifierHyp (A07; KS Thm 1.9 with p_T -> 0)"
+   ]
+  },
+  {
+   "name": "lower_tendsto_one_conditional",
+   "kind": "lean_decl",
+   "statement": "for every K>0 and n with eventually n d <= (1 - fK K d) * center d: fitProb d (n d) -> 1",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_conditional",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSBoxComparisonHyp (KS Thm 2.9 + Lemma 2.11 + anchor Markov on moving box)",
+    "GaussianWitnessHyp (FIT_G)",
+    "LOOHansonWrightHyp (conditional Hanson-Wright for eps-approximate LOO minimizers)",
+    "KSExactifierHyp (A07; KS Thm 1.9 with p_T -> 0)"
+   ]
+  },
+  {
+   "name": "gaussFeatureSample",
+   "kind": "lean_decl",
+   "statement": "n iid (sqrt(2/d)/2)(H+H^T), H iid N(0,1); probability measure (superseded as canonical by A04 designMeasure+featG)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_features.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gaussFeatureSample",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "greedy_shelling",
+   "kind": "lean_decl",
+   "statement": "for every k some |I|<=k has K-light tail or ||t||^2 <= (1-1/(Kd))^k ||x||^2",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_exactifier.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.greedy_shelling",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "exact_core",
+   "kind": "lean_decl",
+   "statement": "deterministic KS Thm 2.3 case analysis + Thm 1.9 deduction",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_exactifier.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exact_core",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "eventually_exact_conditions",
+   "kind": "lean_decl",
+   "statement": "scalar eventual conditions (k=ceil(4Kd log d), a=sqrt d/(log d)^4)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_exactifier.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_exact_conditions",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ksExactifierHyp_of_subLemmas",
+   "kind": "lean_decl",
+   "statement": "KSExactifierHyp m from KSDualityLemma, KSUpperHyp, KSSparseHyp, KSLightTailHyp (m>0 eventually)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_exactifier.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksExactifierHyp_of_subLemmas",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSDualityLemma (KS Lemma 2.2)",
+    "KSUpperHyp (KS Prop 3.1 (45); ALPTJ Thm 3.3)",
+    "KSSparseHyp (KS Prop 3.3 (48))",
+    "KSLightTailHyp (KS Prop 3.4)"
+   ]
+  },
+  {
+   "name": "looChaos_failure_le",
+   "kind": "lean_decl",
+   "statement": "P(not LOOChaosGood) <= m(2e^{-x1}+2e^{-d/8}) under explicit threshold inequality; countable dense set + Fubini (piFinSuccAbove) + strong convexity diameter + A05 quadForm tail",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_hw.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.looChaos_failure_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "looHansonWrightHyp_lowerK",
+   "kind": "lean_decl",
+   "statement": "LOOHansonWrightHyp (mMinus (fK K)) betaL (lowerEpsK K) (lowerBoxK K) for every K>0 -- hypothesis DISCHARGED",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_hw.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.looHansonWrightHyp_lowerK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lower_tendsto_one_final",
+   "kind": "lean_decl",
+   "statement": "lower window limit with nu fixed to refFeatureSample (A04 designMeasure pushed by featG)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_final.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSBoxComparisonHyp",
+    "GaussianWitnessHyp",
+    "KSDualityLemma",
+    "KSUpperHyp",
+    "KSSparseHyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "ksDualityLemma",
+   "kind": "lean_decl",
+   "statement": "KSDualityLemma (KS Lemma 2.2) proved via compact convex K_T and A04's exists_common_zero_of_forall_exists_nonneg",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_duality.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksDualityLemma",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lower_value_failure",
+   "kind": "lean_decl",
+   "statement": "fixed-d: P(phiVal_W(box closure;beta) > T) <= V/h^2 from KSMeanBound+KSVarianceW on the box, MemLp/Integrable, FIT_G tail; Gaussian anchor moments E F=1+2beta, E F^2<=6+8beta^2 proved",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_value.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_value_failure",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMeanBound (box)",
+    "KSVarianceW (box)",
+    "MemLp/Integrable box values"
+   ]
+  },
+  {
+   "name": "lower_value_tendsto",
+   "kind": "lean_decl",
+   "statement": "value hypothesis for f_K from LowerKSMeanInput, LowerKSVarianceInput, LowerBoxIntegrability, GordonMinMaxStatement (via fit_final_gordon_only)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_final2.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_value_tendsto",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "GordonMinMaxStatement",
+    "LowerKSMeanInput",
+    "LowerKSVarianceInput",
+    "LowerBoxIntegrability"
+   ]
+  },
+  {
+   "name": "lower_tendsto_one_final2",
+   "kind": "lean_decl",
+   "statement": "lower window limit for every K>0",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_final2.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "\u2200 d, GordonMinMaxStatement (MatE d)",
+    "LowerKSMeanInput Cm n0",
+    "LowerKSVarianceInput Cv n0",
+    "LowerBoxIntegrability",
+    "KSUpperHyp",
+    "KSSparseHyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "variance_phiGen_le",
+   "kind": "lean_decl",
+   "statement": "KS (26) Var \u03a6_W(D,B) \u2264 60(30+8\u03b2\u00b2)/(n\u03b2\u00b2) for any D \u220b I of symmetric matrices, B continuous on D, B\u22650, B(I)=0",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_generic_domain.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.variance_phiGen_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lowerKSVarianceInput_holds",
+   "kind": "lean_decl",
+   "statement": "LowerKSVarianceInput 2280 n0",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_generic_domain.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerKSVarianceInput_holds",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lowerBoxIntegrability_holds",
+   "kind": "lean_decl",
+   "statement": "LowerBoxIntegrability",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/lower_generic_domain.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerBoxIntegrability_holds",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lower_tendsto_one_final3",
+   "kind": "lean_decl",
+   "statement": "lower window, every K>0",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_final3.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final3",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "GordonMinMaxStatement",
+    "LowerKSMeanInput",
+    "KSUpperHyp",
+    "KS44Hyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "lower_tendsto_one_final4",
+   "kind": "lean_decl",
+   "statement": "as final3 with Gordon discharged by A04 gordonMinMax_holds",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/lower_final4.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "LowerKSMeanInput",
+    "KSUpperHyp",
+    "KS44Hyp",
+    "KSLightTailHyp"
+   ]
+  },
+  {
+   "name": "two_sided_window_conditional",
+   "kind": "lean_decl",
+   "statement": "\u2203 K > 0, RelativeWindow (fK K); plus rpow (c<1/14) and 1/15 corollaries",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/two_sided_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_conditional",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "UpperKSMeanInput (A02)",
+    "LowerKSMeanInput (A02)",
+    "KSUpperHyp (A04)",
+    "KS44Hyp (A04)",
+    "KSLightTailHyp (A11)"
+   ]
+  },
+  {
+   "name": "lt_smallBall",
+   "kind": "lean_decl",
+   "statement": "Gaussian small ball: M M\u1d40 \u2ab0 \u03bcI \u21d2 P(\u2016Mg\u2212z\u2016\u00b2 \u2264 r\u00b2) \u2264 (\u221a(e r\u00b2/(\u03bc m)))^m (replaces KS Prop 2.4 for Gaussian data)",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/exact_lighttail_smallball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lt_smallBall",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "lt_block_bound",
+   "kind": "lean_decl",
+   "statement": "per-block bound P(\u2016WG+B\u2016_* \u2264 R) \u2264 Ncov\u00b7((\u221a(e\u03b3\u00b2/(s m)))^m)^q (KS Lemma 3.14 + (60))",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/exact_lighttail_block.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lt_block_bound",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "LtNuclearCovering (KS Lemma 3.10; Urysohn volume bound, not in Mathlib)"
+   ]
+  },
+  {
+   "name": "two_sided_window_rowInput",
+   "kind": "lean_decl",
+   "statement": "\u2203K>0, RelativeWindow (fK K) with both KS mean inputs reduced to A02's per-row KSRowInput",
+   "prose_status": "proved (prose)",
+   "lean_status": "formalized conditional (compiled, axioms checked)",
+   "file": "tighter/two_sided_rowinput.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_sided_window_rowInput",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSRowInput on R_d\u00b0 and on the box (A05)",
+    "KSUpperHyp, KS44Hyp (A04)",
+    "KSLightTailHyp (A11/A12/A03)"
+   ]
+  },
+  {
+   "name": "LtNuclearCovering_route",
+   "kind": "prose_lemma",
+   "statement": "KS Lemma 3.10 via Sudakov minoration (t=\u03b3\u221a\u03c1) + column-profile covering: log N = O(d\u00b2); one-step dual Sudakov gives O(d\u00b3) (fails by factor d)",
+   "prose_status": "proved (prose), constants not explicit",
+   "lean_status": "open",
+   "file": "round_parallel_lean/math/lower/lower_proof.md \u00a712",
+   "declaration_name": null,
+   "axioms": [],
+   "remaining_assumptions": [
+    "Sudakov minoration",
+    "rectangular E\u2016G\u2016op \u2264 C(\u221ap+\u221aq)",
+    "column-profile covering"
+   ]
+  }
+ ]
+}

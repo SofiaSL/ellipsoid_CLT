@@ -1,0 +1,76 @@
+{
+ "worker_id": "W2",
+ "summary": "L4 (ALPTJ Lemma 5.2) and L5 (Lemma 5.3) for r=1 are formalized and axiom-clean in tighter/alptj_w2_cross.lean, with no sorry and no conditional hypotheses. The proof needs no Bernstein inequality and no centering. Condition on X_E (Fubini via piEquivPiSubtypeProd). Then w=Σ_E z_iX_i is fixed with ‖w‖ ≤ A_m. Bound |z_j| ≤ α and run Markov on exp(Σ|⟨u,X_j⟩|/ψ), whose expectation is ≤ 2^{|F|} by independence. A union bound over F, E (or x∈B) and the net then gives exactly the paper's rates, (12eN/(mε))^m e^{-L} ≤ e^{-L/2} and |B|(6eN/(kε))^k e^{-L}. Second task (plan step 4, for A16): colBound_gaussian, the unconditional (44) column bound for Gaussian points, is formalized in tighter/alptj_w2_colbound.lean. It uses the product MGF of the bilinear form Σ w_i⟨v_i,z⟩, 1/4-nets of both balls, a max-on-compact argument and a union bound.",
+ "proved": [
+  "L4, L5 at r=1, by the elementary Markov/product argument above (prose = Lean proof)."
+ ],
+ "formalized": {
+  "file": "tighter/alptj_w2_cross.lean",
+  "declarations": [
+   "EllipsoidFitting.TighterWindow.alptj_lemma52",
+   "EllipsoidFitting.TighterWindow.alptj_lemma52_count",
+   "EllipsoidFitting.TighterWindow.alptj_lemma53",
+   "EllipsoidFitting.TighterWindow.alptj_lemma53_strong",
+   "EllipsoidFitting.TighterWindow.alptj_w2_markov",
+   "EllipsoidFitting.TighterWindow.alptj_w2_cond",
+   "EllipsoidFitting.TighterWindow.alptj_w2_count",
+   "EllipsoidFitting.TighterWindow.alptj_w2_norm_le",
+   "EllipsoidFitting.TighterWindow.alptj_w2_block52",
+   "EllipsoidFitting.TighterWindow.alptj_w2_block53",
+   "EllipsoidFitting.TighterWindow.alptj_w2_pow_exp"
+  ],
+  "types": {
+   "EllipsoidFitting.TighterWindow.alptj_lemma52": "L4 = ALPTJ Lemma 5.2 (r=1): for 1≤m≤N, 0<ε≤1, 0<α, 0<ψ, H1, net hypotheses, m*2*log(12eN/(mε)) ≤ L: P{X | ∃ a, AmLe X m a ∧ ∃ F, |F|≤m, ∃ E⊆F, ∃ z∈net F, ψαLa < Σ_k (Σ_{i∈E} z_i X_ik)(Σ_{j∈F\\E} z_j X_jk)} ≤ ofReal(exp(-(L/2)))",
+   "EllipsoidFitting.TighterWindow.alptj_lemma52_count": "L4 with explicit count: same event ≤ ofReal((12eN/(mε))^m · exp(-L)), needs only 0 ≤ L",
+   "EllipsoidFitting.TighterWindow.alptj_lemma53": "L5 = ALPTJ Lemma 5.3 (r=1): for 1≤k≤N, 1≤m≤N, 0<ε≤1, α,β,L,ψ>0, B finite set of m-sparse x with Σx²≤β²: P{X | ∃ a, AmLe X m a ∧ ∃ F, |F|≤k, ∃ x∈B, ∃ z∈net F, ψαβLa < Σ_l (Σ_{i∈F} z_i X_il)(Σ_{j∈Fᶜ} x_j X_jl)} ≤ ofReal(|B| (6eN/(kε))^k exp(-(L/2)))",
+   "EllipsoidFitting.TighterWindow.alptj_lemma53_strong": "L5 with exp(-L) in place of exp(-L/2)",
+   "EllipsoidFitting.TighterWindow.alptj_w2_markov": "for fixed w, product law of independent b_j with H1, |c_j|≤1: P(ψL‖w‖ < ⟨w, Σ c_j b_j⟩) ≤ 2^{#{c_j≠0}} e^{-L}",
+   "EllipsoidFitting.TighterWindow.alptj_w2_cond": "conditioning: W measurable, depending only on X_E, c=0 on E, |c|≤1: Measure.pi ν {ψL‖W X‖ < ⟨W X, Σ c_j X_j⟩} ≤ ofReal(2^{#{c≠0}} e^{-L})",
+   "EllipsoidFitting.TighterWindow.alptj_w2_count": "Σ_{F ⊆ Fin N, |F|≤m} x^{|F|} ≤ (e N x/m)^m for x ≥ 1, 1 ≤ m ≤ N",
+   "EllipsoidFitting.TighterWindow.alptj_w2_norm_le": "AmLe X m a, z m-sparse with Σz² ≤ β², β ≥ 0, 1≤m≤N ⇒ ‖Σ z_i X_i‖ ≤ β a",
+   "EllipsoidFitting.TighterWindow.alptj_w2_block52": "single (F,E,z) event of L4 ≤ 2^{|F|} e^{-L}",
+   "EllipsoidFitting.TighterWindow.alptj_w2_block53": "single (F,x,z) event of L5 ≤ 2^{|F|} e^{-L}",
+   "EllipsoidFitting.TighterWindow.alptj_w2_pow_exp": "Q>0, m*2*log Q ≤ L ⇒ Q^m e^{-L} ≤ e^{-L/2}"
+  },
+  "axiom_output": "all: [propext, Classical.choice, Quot.sound]; see round_parallel_lean/geometry/alptj/axioms_W2.txt",
+  "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.alptj_w2_cross",
+  "exit_code": 0
+ },
+ "conditional": [],
+ "open_gaps": [],
+ "deviations_from_plan": [
+  "The plan's table writes the L4 bound as exp(-L m/2). The paper with r=1 has exp(-(1/2)L^r m^{-(r-1)_+}) = exp(-L/2), and that is what is proved. exp(-Lm/2) does not follow.",
+  "Random A_m encoding: the bad event is {∃ a, AmLe X m a ∧ ∃ F E z, ψαLa < ⟨…⟩}. On its complement, ⟨…⟩ ≤ ψαLa for every valid a, including a = A_m.",
+  "Strict inequality is used. The paper's non-strict event has probability 1 for X ≡ 0 (e.g. ν = δ₀, which satisfies H1), so the non-strict version is false.",
+  "The net is an abstract argument with hypotheses card ≤ (3/ε)^|F|, supp ⊆ F, Σz² ≤ 1, |z_i| ≤ α. W1's alptj_exists_net ({Σy² ≤ α²}) satisfies these when α ≤ 1, using |y_i| ≤ ‖y‖. The paper's B₂∩αB∞ net also satisfies them.",
+  "Extra explicit hypotheses: 0 < ψ, which is needed when n = 0, where H1 is vacuous; 1 ≤ m in L5, used for a ≥ 0."
+ ],
+ "interface_offers": [
+  "theorem alptj_lemma52 {n N m : ℕ} (ν : Fin N → Measure (Fin n → ℝ)) [∀ i, IsProbabilityMeasure (ν i)] {ψ ε α L : ℝ} (hm : 1 ≤ m) (hmN : m ≤ N) (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 < α) (hψ0 : 0 < ψ) (hψ : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (net : Finset (Fin N) → Finset (Fin N → ℝ)) (hnet_card : ∀ F, ((net F).card : ℝ) ≤ (3 / ε) ^ F.card) (hnet : ∀ F, ∀ z ∈ net F, (∀ i, i ∉ F → z i = 0) ∧ ∑ i, z i ^ 2 ≤ 1 ∧ ∀ i, |z i| ≤ α) (hL : (m : ℝ) * 2 * Real.log (12 * Real.exp 1 * N / (m * ε)) ≤ L) : Measure.pi ν {X | ∃ a, AmLe X m a ∧ ∃ F : Finset (Fin N), F.card ≤ m ∧ ∃ E ⊆ F, ∃ z ∈ net F, ψ * α * L * a < ∑ k, (∑ i ∈ E, z i * X i k) * (∑ j ∈ F \\ E, z j * X j k)} ≤ ENNReal.ofReal (Real.exp (-(L / 2)))",
+  "theorem alptj_lemma53 {n N m k : ℕ} (ν) [..] {ψ ε α β L : ℝ} (hk : 1 ≤ k) (hkN : k ≤ N) (hm : 1 ≤ m) (hmN : m ≤ N) (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 < α) (hβ : 0 < β) (hL : 0 < L) (hψ0 : 0 < ψ) (hψ) (net) (hnet_card) (hnet) (B : Finset (Fin N → ℝ)) (hB : ∀ x ∈ B, (univ.filter fun i => x i ≠ 0).card ≤ m ∧ ∑ i, x i ^ 2 ≤ β ^ 2) : Measure.pi ν {X | ∃ a, AmLe X m a ∧ ∃ F : Finset (Fin N), F.card ≤ k ∧ ∃ x ∈ B, ∃ z ∈ net F, ψ * α * β * L * a < ∑ l, (∑ i ∈ F, z i * X i l) * (∑ j ∈ Fᶜ, x j * X j l)} ≤ ENNReal.ofReal (B.card * (6 * Real.exp 1 * N / (k * ε)) ^ k * Real.exp (-(L / 2)))",
+  "alptj_lemma52_count / alptj_lemma53_strong (exp(-L) forms), alptj_w2_cond (generic conditioning + Markov), alptj_w2_count (binomial count), alptj_w2_norm_le"
+ ],
+ "interface_requests": [],
+ "formalized_colbound": {
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declarations": [
+   "EllipsoidFitting.TighterWindow.colBound_gaussian",
+   "EllipsoidFitting.TighterWindow.colBound_fin",
+   "EllipsoidFitting.TighterWindow.colBound_of_net",
+   "EllipsoidFitting.TighterWindow.bilin_tail",
+   "EllipsoidFitting.TighterWindow.colBound_rate",
+   "EllipsoidFitting.TighterWindow.count_nine_le"
+  ],
+  "types": {
+   "EllipsoidFitting.TighterWindow.colBound_gaussian": "∀ C0>0, ∃ C>0, ∃ φ : ℕ → ℝ≥0∞, Tendsto φ atTop (𝓝 0) ∧ ∀ d N, N ≤ d*d → stdGaussianSample d N {v | ∃ I, (I.card:ℝ) ≤ C0 d log d ∧ ¬ColBound v I (C² d log²d)} ≤ φ d  (C = 2√(12C0+8), φ d = exp(-d) for d ≥ 3)",
+   "EllipsoidFitting.TighterWindow.colBound_fin": "t ≥ 0: stdGaussianSample d N {∃ I, |I| ≤ s ∧ ¬ColBound v I (4t²)} ≤ ofReal((27(N+1))^s 9^d e^{-t²/2})",
+   "EllipsoidFitting.TighterWindow.colBound_of_net": "deterministic: colBilin v w z ≤ c on 1/4-nets of both unit balls ⇒ ColBound v I (4c²)",
+   "EllipsoidFitting.TighterWindow.bilin_tail": "‖w‖,‖z‖ ≤ 1, t ≥ 0: P(t ≤ Σ_i w_i⟨v_i,z⟩) ≤ e^{-t²/2}",
+   "EllipsoidFitting.TighterWindow.colBound_rate": "scalar exponent bookkeeping for d ≥ 3",
+   "EllipsoidFitting.TighterWindow.count_nine_le": "Σ_{|I|≤s} 9^{|I|} ≤ (27(N+1))^s"
+  },
+  "axiom_output": "all [propext, Classical.choice, Quot.sound]; round_parallel_lean/geometry/alptj/axioms_W2_colbound.txt",
+  "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.alptj_w2_colbound",
+  "exit_code": 0
+ }
+}

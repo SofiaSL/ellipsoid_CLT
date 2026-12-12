@@ -1,0 +1,410 @@
+{
+ "worker_id": "A06",
+ "summary": "Formalized (compiled, axioms checked) every deterministic and elementary-probability layer of the KS Theorem 2.9 comparison specialized to the ellipsoid features: log-det and box barriers (nonnegativity, B(I)=0, contraction log cost with theta=d and theta=2d uniformly in m,M, proved spectrally without self-concordance theory), KS Lemma 2.11 (28)/(29), the closure/U1 UNSAT reduction (fit => Phi_W(R_d^o;0)=0), Lambda_ref<=4/beta, the Lindeberg telescoping identity and leave-one-out decomposition with (36), the quadratic minimization (42), covariance matching for quadratic polynomials, the resolvent comparison, the Chebyshev step (27) with constant 4, the anchor Markov step, the deterministic core of ridge removal (KS Lemma 2.12/(77), K=1 for kappa=3) and its probability form. The analytic inputs (KS (25) per-row Lindeberg bound = Props 2.14+2.16, KS (26) variance, small-ball event, anchor mean, integrability/measurability, Prop 2.6) are explicit named Props in tighter/comparison_conditional.lean; two conditional UNSAT assemblies are proved from them, including the decoupled interface requested by A02. KS Theorem 2.9 itself is NOT formalized; the comparison is conditional.",
+ "proved": [
+  "All items in ledger_A06.json with prose_status 'proved' are proved in prose and in Lean (same content)."
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.det_smul_one_add_smul_eq_prod",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.factor_pos_of_posDef",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.logDetBarrier_one",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.boxBarrier_one",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.logDetBarrier_nonneg",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.boxBarrier_nonneg",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.contract_mem_traceDomain",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.contract_mem_boxDomain",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.contract_psd_mem_traceDomain",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.logDetBarrier_contract_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.logDetBarrier_contract_le_of_psd",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.boxBarrier_contract_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.objF_contract_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridgePhi_le_barrierPhi",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.barrierPhi_le_ridgePhi_add",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.abs_ridgePhi_sub_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridgePhi_le_objF_of_contract",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lambdaRef_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lambdaRef_le_four_div",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.telescope",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.integral_telescope",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.abs_integral_sub_le_mul",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.objF_update",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.barrierPhi_hybrid_sub",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.insertionCost_nonneg",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.insertionCost_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.quad_scalar_lower",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.quad_lower",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.quad_attained",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.integral_quadratic_eq_of_moments",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.abs_resolvent_sub_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.prob_abs_sub_ge_le_of_mean_var",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.prob_ge_le_of_integral_le",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.prob_raw_comparison",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.frobRidge_one",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.frobPair_quadFeature",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.exists_zero_loss_of_hasEllipsoidFit",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.barrierPhi_le_of_psd",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridgePhi_eq_zero_of_hasEllipsoidFit",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.not_hasEllipsoidFit_of_ridgePhi_pos",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridgePhi_mono",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridgePhi_le_ridgePhi_zero_add",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridge_removal_two_sided",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.prob_ridge_removal",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.mul_ksStepError",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksMean_of_step",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.raw_comparison_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.raw_comparison_traceDomain_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.raw_comparison_boxDomain_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.fit_prob_le_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  }
+ ],
+ "formalized_files": [
+  "tighter/barriers.lean",
+  "tighter/comparison.lean",
+  "tighter/comparison_lindeberg.lean",
+  "tighter/comparison_probability.lean",
+  "tighter/features.lean",
+  "tighter/ridge_removal.lean",
+  "tighter/comparison_conditional.lean (conditional theorems; hypotheses are explicit Prop arguments)"
+ ],
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.barriers tighter.comparison tighter.comparison_lindeberg tighter.comparison_probability tighter.features tighter.ridge_removal tighter.comparison_conditional",
+ "build_exit_code": 0,
+ "build_warnings": 0,
+ "axiom_check": {
+  "command": "lake env lean <scratchpad>/a06/axA06.lean (#print axioms for 51 declarations)",
+  "exit_code": 0,
+  "result": "every declaration: [propext, Classical.choice, Quot.sound]; no sorryAx"
+ },
+ "key_signatures": [
+  "EllipsoidFitting.TighterWindow.logDetBarrier_contract_le : ∀ {d : ℕ} {R : SqMat d}, R ∈ traceDomain d → ∀ {ε : ℝ}, 0 < ε → ε < 1 → logDetBarrier ((1 - ε) • R + ε • 1) ≤ logDetBarrier 1 + ↑d * Real.log (1 / ε)",
+  "EllipsoidFitting.TighterWindow.boxBarrier_contract_le : ∀ {d : ℕ} {m M : ℝ}, m < 1 → 1 < M → ∀ {R : SqMat d}, R ∈ boxDomain d m M → ∀ {ε : ℝ}, 0 < ε → ε < 1 → boxBarrier m M ((1 - ε) • R + ε • 1) ≤ boxBarrier m M 1 + 2 * ↑d * Real.log (1 / ε)",
+  "EllipsoidFitting.TighterWindow.abs_ridgePhi_sub_le : ∀ {X : Type u_1} {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {n : ℕ} {pair : X → E →ₗ[ℝ] ℝ} {ρ : E → ℝ} {D : Set E}, D.Nonempty → ∀ {B : E → ℝ} {β γ ε ϑ : ℝ}, 0 ≤ β → 0 ≤ γ → (∀ (θ : E), 0 ≤ ρ θ) → (∀ θ ∈ D, 0 ≤ B θ) → 0 < ε → ε < 1 → ∀ {θr : E} (br : ℝ), (∀ θ ∈ D, (1 - ε) • θ + ε • θr ∈ D) → (∀ θ ∈ D, ρ ((1 - ε) • θ + ε • θr) ≤ (1 - ε) * ρ θ + ε * ρ θr) → (∀ θ ∈ D, B ((1 - ε) • θ + ε • θr) ≤ B θr + ϑ * Real.log (1 / ε)) → ∀ (W G : Fin n → X), |ridgePhi D pair ρ W β - ridgePhi D pair ρ G β| ≤ |barrierPhi D pair ρ B W β γ - barrierPhi D pair ρ B G β γ| + ε * (objF pair ρ W β θr br + objF pair ρ G β θr br) + 2 * γ * B θr + 2 * γ * ϑ * Real.log (1 / ε)",
+  "EllipsoidFitting.TighterWindow.barrierPhi_le_of_psd : ∀ {d n : ℕ} (Z : Fin n → SqMat d) {β γ ε : ℝ}, 0 ≤ β → 0 ≤ γ → 0 < ε → ε < 1 → ∀ {R : SqMat d}, R ∈ psdTraceSet d → ∀ (b : ℝ), barrierPhi (traceDomain d) frobPair frobRidge logDetBarrier Z β γ ≤ objF frobPair frobRidge Z β R b + ε * objF frobPair frobRidge Z β 1 0 + γ * (↑d * Real.log (1 / ε))",
+  "EllipsoidFitting.TighterWindow.not_hasEllipsoidFit_of_ridgePhi_pos : ∀ {d n : ℕ}, 0 < d → ∀ {g : Fin n → Fin d → ℝ}, 0 < actualRidgePhi (traceDomain d) g 0 → ¬EllipsoidFitting.HasEllipsoidFit g",
+  "EllipsoidFitting.TighterWindow.ridgePhi_le_ridgePhi_zero_add : ∀ {X : Type u_1} {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {n : ℕ} {pair : X → E →ₗ[ℝ] ℝ} {ρ : E → ℝ} {Z : Fin n → X} {D : Set E} {β : ℝ}, 0 ≤ β → (∀ (θ : E), 0 ≤ ρ θ) → ∀ (σ : E → ℝ → ℝ) {c T K B₀ : ℝ}, 0 ≤ c → 0 ≤ K → (∀ θ ∈ D, ∀ (b : ℝ), T ≤ σ θ b → c * σ θ b ≤ 1 / ↑n * ∑ i, (b - (pair (Z i)) θ) ^ 2) → ∀ {θ₀ : E}, θ₀ ∈ D → ∀ (b₀ : ℝ), 1 / ↑n * ∑ i, (b₀ - (pair (Z i)) θ₀) ^ 2 ≤ B₀ → B₀ < c * T → (∀ (θ : E) (b : ℝ), ρ θ + b ^ 2 ≤ K * σ θ b) → ridgePhi D pair ρ Z β ≤ ridgePhi D pair ρ Z 0 + β * K * T",
+  "EllipsoidFitting.TighterWindow.raw_comparison_traceDomain_conditional : ∀ {d n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ], 2 ≤ n → ∀ {β γ e V M t h : ℝ}, 0 ≤ β → 0 ≤ γ → 0 < t → 0 < h → ∀ {W G : Ω → Fin n → SqMat d}, ComparisonIntegrability μ (traceDomain d) logDetBarrier β γ W G → KSLindebergStep μ (traceDomain d) logDetBarrier β γ W G e → KSVariance μ (traceDomain d) logDetBarrier β γ W G V → KSAnchorMean μ W G β M → μ {ω | ↑n * e + t + h + 2 * γ * ↑d * Real.log ↑n ≤ |ridgePhi (traceDomain d) frobPair frobRidge (W ω) β - ridgePhi (traceDomain d) frobPair frobRidge (G ω) β|} ≤ ENNReal.ofReal (4 * V / t ^ 2) + ENNReal.ofReal (M / (↑n * h))",
+  "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_conditional : ∀ {d n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {Ω' : Type u_2} [inst_2 : MeasurableSpace Ω'] (ν : MeasureTheory.Measure Ω'), 0 < n → ∀ {β γ ε h h' c T A V M : ℝ} {p_sb : ENNReal}, 0 ≤ β → 0 ≤ γ → 0 < ε → ε < 1 → 0 < h → 0 < h' → 0 < c → 0 < T → ∀ (g : Ω → Fin n → Fin d → ℝ) (G : Ω' → Fin n → SqMat d), KSMeanBound μ ν (traceDomain d) logDetBarrier β γ (fun ω i ↦ quadFeature (g ω i)) G A → KSVarianceW μ (traceDomain d) logDetBarrier β γ (fun ω i ↦ quadFeature (g ω i)) V → MeasureTheory.MemLp (fun ω ↦ barrierPhi (traceDomain d) frobPair frobRidge logDetBarrier (fun i ↦ quadFeature (g ω i)) β γ) 2 μ → MeasureTheory.Integrable (fun ω ↦ objF frobPair frobRidge (fun i ↦ quadFeature (g ω i)) β 1 0) μ → ∫ (ω : Ω), objF frobPair frobRidge (fun i ↦ quadFeature (g ω i)) β 1 0 ∂μ ≤ M → KSRidgeSmallBall μ (psdTraceSet d) (fun ω i ↦ quadFeature (g ω i)) c T p_sb → A + β * T + h' + γ * (↑d * Real.log (1 / ε)) + h < ∫ (ω : Ω'), barrierPhi (traceDomain d) frobPair frobRidge logDetBarrier (G ω) β γ ∂ν → μ {ω | EllipsoidFitting.HasEllipsoidFit (g ω)} ≤ p_sb + ENNReal.ofReal (ε * M / h') + ENNReal.ofReal (V / h ^ 2)"
+ ],
+ "conditional": [
+  {
+   "theorem": "EllipsoidFitting.TighterWindow.raw_comparison_traceDomain_conditional",
+   "hypotheses": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean"
+   ]
+  },
+  {
+   "theorem": "EllipsoidFitting.TighterWindow.raw_comparison_boxDomain_conditional",
+   "hypotheses": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean"
+   ]
+  },
+  {
+   "theorem": "EllipsoidFitting.TighterWindow.fit_prob_le_conditional",
+   "hypotheses": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean",
+    "KSRidgeSmallBall",
+    "KSRidgeAnchor"
+   ]
+  },
+  {
+   "theorem": "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_conditional",
+   "hypotheses": [
+    "KSMeanBound",
+    "KSVarianceW",
+    "KSRidgeSmallBall on psdTraceSet",
+    "MemLp/integrable/anchor-mean side hypotheses"
+   ]
+  }
+ ],
+ "open_gaps": [
+  {
+   "hypothesis": "KSLindebergStep (joint) / KSMeanBound (decoupled) = KS (25)",
+   "missing": "Lean proof of KS Prop 2.14 (37)-(39) and Prop 2.16 for D=R_d^o, B=-log det: existence/uniqueness of the barrier-ridge minimizer, Hessian of the leave-one-out objective and Lemma 4.1 block inverse, self-concordance (SC) of -log det on the trace slice (third derivative), Lemma 2.15 (omega/omega* bounds), Lemma 4.2 Dikin feasibility for n gamma>=n0, conditional expectations given F^(i) with independence, moment bounds via (F1). Already formalized pieces: (35),(36),(42), covariance matching, resolvent comparison, Lambda_ref.",
+   "estimate": "largest gap: roughly 4000-8000 Lean lines; Mathlib has no self-concordance or matrix log-det third-derivative API; multi-week expert effort"
+  },
+  {
+   "hypothesis": "KSVariance / KSVarianceW = KS (26)",
+   "missing": "Efron-Stein inequality for functions of independent rows (not in Mathlib as far as checked) + leave-one-out stability |Phi - Phi^(i)| <= r_i^2/2n (have (36)) + E r^4 <= C S^2 (Prop 2.14 (38)) + E S^2 <= C Lambda^2 (37)",
+   "estimate": "1500-3000 lines"
+  },
+  {
+   "hypothesis": "KSRidgeSmallBall",
+   "missing": "KS Lemma 4.3 (matrix Bernstein + truncation), Rademacher symmetrization, Koltchinskii-Mendelson small-ball theorem (bounded differences concentration), Paley-Zygmund with (F1) fourth moments; uniform over R in R_d",
+   "estimate": "3000-6000 lines; matrix Bernstein and KM15 absent from Mathlib"
+  },
+  {
+   "hypothesis": "KSFeatureRegularity (KS Prop 2.6)",
+   "missing": "Gaussian moments to order 8 and variance of degree-4 Gaussian polynomials (Wick/Isserlis), or hypercontractivity",
+   "estimate": "1000-2000 lines; only needed inside the (25)/(26)/small-ball proofs"
+  },
+  {
+   "hypothesis": "KSAnchorMean",
+   "missing": "E<W,I>^2 = Var(chi^2_d)/d = 2 and E<G,I>^2 = 2; Gaussian 4th moment",
+   "estimate": "100-300 lines; may reuse tighter/chi_square.lean (mgf available)"
+  },
+  {
+   "hypothesis": "ComparisonIntegrability",
+   "missing": "measurability of Phi^B as an infimum (upper semicontinuity in Z, or restriction to a countable dense subset of D x R), bounds 0 <= Phi^B <= F(I,0) giving integrability and L2 from Gaussian 4th moments; product-measure bridge from joint KSLindebergStep to decoupled KSMeanBound",
+   "estimate": "300-800 lines"
+  },
+  {
+   "hypothesis": "KSRidgeAnchor",
+   "missing": "Chebyshev for (1/n) sum <Z_i,I>^2 (needs E<Z,I>^4 bound); unnecessary on the decoupled A02 route",
+   "estimate": "200-400 lines"
+  }
+ ],
+ "interface_offers": [
+  "barrierPhi_le_of_psd (Z) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) (hε0 : 0 < ε) (hε1 : ε < 1) (hR : R ∈ psdTraceSet d) (b) : barrierPhi (traceDomain d) frobPair frobRidge logDetBarrier Z β γ ≤ objF frobPair frobRidge Z β R b + ε * objF frobPair frobRidge Z β 1 0 + γ * (d * Real.log (1/ε))  [A02 Lemma BR]",
+  "exists_zero_loss_of_hasEllipsoidFit (hn : 0 < n) (hfit : HasEllipsoidFit g) : ∃ R b, R ∈ psdTraceSet d ∧ ∀ i, frobPair (quadFeature (g i)) R = b  [A02 Lemma FR, deterministic half]",
+  "not_hasEllipsoidFit_of_ridgePhi_pos (hd : 0 < d) (hpos : 0 < actualRidgePhi (traceDomain d) g 0) : ¬ HasEllipsoidFit g",
+  "fit_prob_le_decoupled_conditional: see key_signatures (A02 decoupled H_mean+H_var+H_sb route)",
+  "raw_comparison_boxDomain_conditional (for A03 lower side, theta=2d uniformly in 0<m<1<M)",
+  "boxBarrier_contract_le / logDetBarrier_contract_le / boxBarrier_nonneg / boxBarrier_one",
+  "lambdaRef_le_four_div, mul_ksStepError (parameter algebra inputs for A05)",
+  "Note: features use standard points g (N(0,I_d)); bridge to the repository model via tighter/model_bridge.lean (stdGaussianSample)."
+ ],
+ "interface_requests": [
+  "A02: my KSMeanBound/KSVarianceW use features quadFeature (g ω i) of standard points on an arbitrary probability space; instantiate with μ = stdGaussianSample d n and the A01 bridge. The small-ball hypothesis is stated on psdTraceSet d with sigma^2 = frobRidge R + b^2.",
+  "A04: state the Gaussian gap as a lower bound on ∫ barrierPhi (traceDomain d) frobPair frobRidge logDetBarrier (G ω) β γ ∂ν (decoupled route) or on P(ridgePhi (traceDomain d) ... (G ω) 0 ≤ err) (joint route).",
+  "Coordinator: a frobGaussSample (Frobenius-standard Gaussian on Sym_d scaled by sqrt(2/d)) is not defined by me; whoever owns the Gaussian reference should define it so the hypotheses can be instantiated."
+ ],
+ "files": [
+  "tighter/barriers.lean",
+  "tighter/comparison.lean",
+  "tighter/comparison_lindeberg.lean",
+  "tighter/comparison_probability.lean",
+  "tighter/features.lean",
+  "tighter/ridge_removal.lean",
+  "tighter/comparison_conditional.lean",
+  "round_parallel_lean/comparison/ledger_A06.json",
+  "round_parallel_lean/comparison/report_A06.json"
+ ],
+ "round2": {
+  "discharged": [
+   "KSAnchorMean (actual W side; G side awaits A03's gaussFeatureSample moments)",
+   "ComparisonIntegrability for the decoupled route on the actual model: measurability, L2 of Phi^B_W, integrability of F_W(I,0)"
+  ],
+  "new_file": "tighter/comparison_anchor.lean",
+  "build": "lake build tighter.comparison_anchor (under lock, 12 threads): exit 0, 0 warnings",
+  "axioms": "7 new declarations: propext, Classical.choice, Quot.sound",
+  "corollary": "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_std (type in ledger/check output)",
+  "remaining_hypotheses": [
+   "KSMeanBound (KS (25))",
+   "KSVarianceW (KS (26), Efron-Stein)",
+   "KSRidgeSmallBall",
+   "Gaussian mean gap on E Phi^B_G (A04 has a ridgePhi P-bound; a barrierPhi expectation form is still needed)",
+   "KSFeatureRegularity (not started: needs Gaussian moments to order 8 via rotation invariance, and Var of degree-4 polynomials; A07's Poincare requires bounded gradient, so it does not apply directly; estimate 1-2k lines)",
+   "joint-route ComparisonIntegrability for hybrids and the G side (needs measurability on gaussFeatureSample; same dense-infimum lemma applies)"
+  ]
+ },
+ "round3": {
+  "discharged": [
+   "KSVarianceW (actual W): variance_barrierPhi_std_le, V = 60(30+8β²)/(nβ²)",
+   "KSFeatureRegularity part (F1) for actual W: actual_feature_F1 (K_feat^4=15); covariance identity actual_feature_moments"
+  ],
+  "files": [
+   "tighter/features_moments.lean",
+   "tighter/features_indep.lean",
+   "tighter/features_regularity.lean",
+   "tighter/comparison_variance.lean"
+  ],
+  "build": "lake build tighter.features_moments tighter.features_indep tighter.features_regularity tighter.comparison_variance: exit 0",
+  "axioms": "15 checked: propext, Classical.choice, Quot.sound",
+  "corollary": "fit_prob_le_decoupled_std' (remaining: KSMeanBound, KSRidgeSmallBall [A07], Gaussian-mean gap [A04])",
+  "still_open": [
+   "(F2) for actual W and (F1)/(F2) for Gaussian G: not started (F2 needs variance of degree-4 Gaussian polynomials; estimate 800-1500 lines with Efron-Stein+1D moments)",
+   "KSMeanBound (KS (25)): A05 doing Prop 2.14, A02 Prop 2.16"
+  ]
+ },
+ "round4": {
+  "formalized": [
+   "actual_feature_F2 / actual_feature_F2_for_prop_2_16 (tau^2 = 30000/d), discharging hF2W of A02 KS216.prop_2_16_actual",
+   "gaussian_feature_F1 (K^4=3)",
+   "integrable_barrierPhi_featG (discharges A04 hint)"
+  ],
+  "files": [
+   "tighter/features_F2.lean",
+   "tighter/features_gaussian.lean"
+  ],
+  "build": "lake build tighter.features_F2 tighter.features_gaussian: exit 0",
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "KSFeatureRegularity_status": "(F1),(F2) for actual W and (F1) for G proved; (F2) for G is A02's",
+  "remaining": [
+   "KSMeanBound (KS (25)) via A05 Prop 2.14 + A02 Prop 2.16",
+   "KSRidgeSmallBall (A07)",
+   "Gordon escape (A04)"
+  ]
+ },
+ "round5": {
+  "KSSparseHyp": "reduced to KS44Hyp (exact (44) statement) by compiled deterministic proof; ksSparseHyp_of_ks44 : KS44Hyp m → KSSparseHyp m",
+  "KSLightTailHyp": "not started in Lean; needs KS Prop 2.4 (Kolmogorov-Rogozin/Esseen, Brascamp-Lieb small ball), Lemmas 3.10/3.12/3.14, Cor 3.13, net union bound exp(-d^2/2); estimate 4-8k lines; remaining statement = KSLightTailHyp (mMinus (fK K)) exactly as in tighter/lower_exactifier.lean",
+  "KS44Hyp_remaining": "ALPTJ restricted isometry (KS (46)) + Gaussian norm concentration + X_I operator norm union bound; KSUpperHyp shares the ALPTJ input",
+  "files": [
+   "tighter/exact_sparse.lean",
+   "tighter/exact_lower_corollary.lean"
+  ],
+  "build": "exit 0",
+  "axioms": "propext, Classical.choice, Quot.sound"
+ }
+}

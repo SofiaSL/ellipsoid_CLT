@@ -1,0 +1,20 @@
+d= 6 th=0.00 ncav= 4000 Pfeas=0.721 E[1hG]=0.1462 E[1hQ]=0.1815 gamma=-0.242 se=0.014 sej=0.009
+d= 6 th=0.25 ncav= 4000 Pfeas=0.662 E[1hG]=0.1467 E[1hQ]=0.1622 gamma=-0.103 se=0.012 sej=0.015
+d= 6 th=0.50 ncav= 4000 Pfeas=0.649 E[1hG]=0.1521 E[1hQ]=0.1468 gamma=+0.035 se=0.012 sej=0.011
+d= 6 th=0.75 ncav= 4000 Pfeas=0.685 E[1hG]=0.1572 E[1hQ]=0.1409 gamma=+0.113 se=0.012 sej=0.010
+d= 6 th=1.00 ncav= 4000 Pfeas=0.744 E[1hG]=0.1807 E[1hQ]=0.1474 gamma=+0.226 se=0.013 sej=0.015
+d= 8 th=0.00 ncav= 3200 Pfeas=0.733 E[1hG]=0.1138 E[1hQ]=0.1455 gamma=-0.279 se=0.019 sej=0.016
+d= 8 th=0.25 ncav= 3200 Pfeas=0.634 E[1hG]=0.1096 E[1hQ]=0.1212 gamma=-0.104 se=0.015 sej=0.013
+d= 8 th=0.50 ncav= 3200 Pfeas=0.592 E[1hG]=0.1085 E[1hQ]=0.1094 gamma=-0.008 se=0.014 sej=0.016
+d= 8 th=0.75 ncav= 3200 Pfeas=0.627 E[1hG]=0.1177 E[1hQ]=0.1086 gamma=+0.082 se=0.014 sej=0.011
+d= 8 th=1.00 ncav= 3200 Pfeas=0.667 E[1hG]=0.1239 E[1hQ]=0.1066 gamma=+0.162 se=0.016 sej=0.011
+d=10 th=0.00 ncav=  250 Pfeas=0.688 E[1hG]=0.0962 E[1hQ]=0.1136 gamma=-0.181 se=0.073 sej=nan
+d=10 th=0.25 ncav=  250 Pfeas=0.512 E[1hG]=0.0712 E[1hQ]=0.0764 gamma=-0.072 se=0.071 sej=nan
+d=10 th=0.50 ncav=  250 Pfeas=0.452 E[1hG]=0.0870 E[1hQ]=0.0878 gamma=-0.009 se=0.061 sej=nan
+d=10 th=0.75 ncav=  226 Pfeas=0.522 E[1hG]=0.1029 E[1hQ]=0.0927 gamma=+0.107 se=0.061 sej=nan
+d=10 th=1.00 ncav=  112 Pfeas=0.536 E[1hG]=0.1415 E[1hQ]=0.1246 gamma=+0.136 se=0.069 sej=nan
+d=12 th=0.00 ncav=  200 Pfeas=0.655 E[1hG]=0.0683 E[1hQ]=0.0905 gamma=-0.326 se=0.084 sej=nan
+d=12 th=0.25 ncav=  171 Pfeas=0.561 E[1hG]=0.0746 E[1hQ]=0.0848 gamma=-0.133 se=0.069 sej=nan
+d=12 th=0.50 ncav=  141 Pfeas=0.525 E[1hG]=0.0819 E[1hQ]=0.0901 gamma=-0.095 se=0.072 sej=nan
+d=12 th=0.75 ncav=  117 Pfeas=0.462 E[1hG]=0.0662 E[1hQ]=0.0603 gamma=+0.097 se=0.113 sej=nan
+d=12 th=1.00 ncav=   54 Pfeas=0.574 E[1hG]=0.0630 E[1hQ]=0.0722 gamma=-0.128 se=0.138 sej=nan

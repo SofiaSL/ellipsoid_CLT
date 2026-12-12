@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\title{A Gaussian angular model with one independent radial factor}
+\author{}\date{}\maketitle
+\vspace{-3em}
+\paragraph{Construction.}
+Let $e=I/\sqrt d$, let $R,R'$ be independent $\chi_d^2$ variables, and let $H^0$ be an independent standard Gaussian in the space of traceless real symmetric matrices with the Frobenius inner product. Draw independent rows
+\[
+ B=Te+sH^0,\qquad T=(R-d)/\sqrt{2d},\quad s=\sqrt{RR'}/d .
+\]
+We ask whether some nonzero $X\succeq0$ gives a common value of $\langle B_i,X\rangle$ across all rows. The center $c_d$ is the 50\% crossing in the number of rows, with linear interpolation between integers. Any bounded continuity correction gives the same order-$d$ coefficient. The trace observation $T$ has exactly the true trace law and $\E s^2=1$, so the feature covariance is the identity.
+
+\paragraph{Evaluation of the center.}
+Set $\kappa=16/(9\pi^2)$, $\mu_d=d(d+1)/4$, and $\sigma^2=4/\pi^2-1/4$. We use the Gaussian angular comparison calculation in the project's critical-center audit (section on the baseline retaining Gaussian radii, equation labeled \texttt{generic-proxy-profile}). For clarity, its input statistic and consequence are as follows. Let $w=s^{-2}$, $r=\E(wT)/\E w$, $\nu=\E[w(T-r)^2]$, and $\psi=w(T-r)^2-\nu$. When $\nu=1+q/d+o(d^{-1})$ and $\Var\psi\to v$, the limiting common-level feasibility probability at $m=\mu_d-\alpha d+o(d)$ is
+\[
+ \Phi\!\left(\frac{\alpha-\kappa q/2}{\sqrt{\sigma^2+\kappa^2(v-2)}}\right).
+\]
+The weighted variance enters because dividing each equation by $s_i$ makes the angular rows standard Gaussian. Eliminating the unknown common level projects the trace column $(T_i/s_i)$ off $(1/s_i)$, leaving squared length $\min_b\sum_i w_i(T_i-b)^2$.
+
+For this model $w=d^2/(RR')$. Tilting probability by $w/\E w$ turns each squared radius into an independent $\chi_{d-2}^2$. For $d>2$,
+\[
+ \E w=\frac{d^2}{(d-2)^2},\qquad
+ r=-\sqrt{2/d},\qquad
+ \nu=(\E w)\Var_w(T)=\frac{d^2}{(d-2)^2}\frac{d-2}{d}
+ =\frac{d}{d-2}.
+\]
+For $d>4$, integration of inverse gamma moments yields
+\[
+ w(T-r)^2=\frac{d}{2R'}\frac{(R-d+2)^2}{R},
+ \qquad
+ \Var\psi=\frac{2d^2(d^2-4d+2)}{(d-2)^2(d-4)^2}\longrightarrow2.
+\]
+The uniform moment requirements follow from the fixed moments of standardized chi-squares and their inverse moments at sufficiently large $d$. Thus $q=2$, giving
+\[
+ \boxed{c_d=\frac{d^2}{4}+\left(\frac14-\frac{16}{9\pi^2}\right)d+o(d)}
+\]
+and limiting width $\sigma d$ in the sense of the probit profile. The full radial proxy has $s=R/\sqrt{d(d+2)}$ and $\nu_{\rm full}=(d+2)/(d-2)$. The exact finite-dimensional identity is $\nu-1=(\nu_{\rm full}-1)/2$. Halving the \emph{center shift} follows at order $d$.
+
+\paragraph{Geometric motivation and limitation.}
+For an independent Gaussian perturbation $h$, the derivative of $gg^\top$ in direction $h$ is $gh^\top+hg^\top$. Its two length factors are independent. For a traceless probe $A$ of Frobenius norm one, the first variation divided by two gives $g^\top A h$, with conditional variance $RR'/d^2$ given $R=\|g\|^2$, $R'=\|h\|^2$. Gaussianizing this traceless variation while keeping the original trace observation gives exactly the proposed row. The hypothesis for the true fitting problem is that its optimized center responds like this variation. The true law still has $\E[T\langle B_{\rm true},A\rangle^2]=2\sqrt{2/d}$, whereas the proposed row has $\sqrt{2/d}$. Substituting the mean conditional variance $R/d$ in place of the random $RR'/d^2$ also changes the result: tilting by $d/R$ gives $\nu=1$. Thus the independent length fluctuation plays a measurable role.
+
+\paragraph{An interpolation with an additional prediction.}
+Let $g,z$ be independent standard Gaussian vectors, $R=\|g\|^2$, $R'=\|\rho g+\sqrt{1-\rho^2}\,z\|^2$, and $s^2=RR'/[d(d+2\rho^2)]$. Keep $H^0$ independent. This family connects the new model ($\rho=0$) to the full radial proxy ($\rho=1$). For fixed $\rho$, put $a=\rho^2$, $x=(R-d)/d$, $y=(R'-d)/d$. Then $w=(1+2a/d)/[(1+x)(1+y)]$. Expanding and taking moments gives
+\begin{align*}
+ \E(wT^2)&=1+(4+4a+4a^2)/d+o(d^{-1}),\\
+ (\E wT)^2/\E w&=2(1+a)^2/d+o(d^{-1}),\\
+ \nu&=1+2(1+\rho^4)/d+o(d^{-1}).
+\end{align*}
+For the first line, $\E x^3=8/d^2$ and $\E x^2y=8a/d^2$. The fourth moments $\E x^4,\E x^3y,\E x^2y^2$ have leading numerators $12,12a,4+8a^2$ over $d^2$, respectively, by pairing independent-coordinate sums. Taylor remainders are $o(1/d)$ after restricting to $|x|,|y|\le 1/2$; chi-square tails and bounded inverse moments control the complement. Since $w\to1$ in probability with uniformly bounded fixed moments for large $d$, $\Var\psi\to2$. The resulting prediction is
+\[
+ c_d(\rho)=\mu_d-\kappa(1+\rho^4)d+o(d).
+\]
+This interpolation describes the artificial Gaussian angular family. Transferring its endpoint $\rho=0$ to the original rank-one center remains an open comparison.
+\end{document}

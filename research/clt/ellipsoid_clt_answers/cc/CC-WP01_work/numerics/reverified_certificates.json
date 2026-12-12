@@ -1,0 +1,338 @@
+[
+  {
+    "verified": true,
+    "type": "dual_infeasibility",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        194,
+        386,
+        577,
+        768,
+        959,
+        1149,
+        1338,
+        1519,
+        1709,
+        1893,
+        2072,
+        2251,
+        2430,
+        2611,
+        2790,
+        2969
+      ]
+    },
+    "negative_trace_coefficient_exact": {
+      "numerator": "-1654335194533783",
+      "denominator_power_of_two": 68
+    },
+    "dual_inner_product_on_trace_slice_approx": -8.968169059663786e-05,
+    "witness_file": "exact_witness_d16_negative.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "primal_existence",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        64,
+        128,
+        189,
+        253,
+        315,
+        378,
+        438,
+        495,
+        550,
+        608,
+        665,
+        720,
+        774,
+        828,
+        881,
+        935
+      ]
+    },
+    "right_inverse_residual_less_than_half": true,
+    "correction_less_than_lambda": true,
+    "right_inverse_residual_squared_exact": {
+      "numerator": "22554811067878582161369534214697185837432482129929140560514783141537274440833338464681984",
+      "denominator_power_of_two": 384
+    },
+    "correction_bound_squared_exact": {
+      "numerator": "1355355279492119654238469230435703991256362849464139185411206914414471188629700391895582193601062737075317669962147575651532800",
+      "denominator_power_of_two": 504
+    },
+    "lambda_squared_exact": {
+      "numerator": "33227550759008472438770236710841",
+      "denominator_power_of_two": 128
+    },
+    "right_inverse_residual_frobenius_approx": 2.3925467318721093e-14,
+    "correction_frobenius_bound_approx": 1.6086726144522164e-13,
+    "lambda_approx": 0.00031248519248468107,
+    "witness_file": "exact_witness_d16_positive.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "dual_infeasibility",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        197,
+        392,
+        588,
+        783,
+        979,
+        1175,
+        1371,
+        1567,
+        1763,
+        1956,
+        2151,
+        2345,
+        2538,
+        2723,
+        2908,
+        3092,
+        3278,
+        3465,
+        3649,
+        3834,
+        4020,
+        4204,
+        4388,
+        4572
+      ]
+    },
+    "negative_trace_coefficient_exact": {
+      "numerator": "-2426280477520728",
+      "denominator_power_of_two": 69
+    },
+    "dual_inner_product_on_trace_slice_approx": -9.864669617951777e-05,
+    "witness_file": "exact_witness_d24_negative.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "primal_existence",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        67,
+        135,
+        201,
+        268,
+        335,
+        401,
+        466,
+        531,
+        597,
+        662,
+        728,
+        791,
+        846,
+        901,
+        956,
+        1010,
+        1064,
+        1118,
+        1172,
+        1227,
+        1282,
+        1336,
+        1390,
+        1444
+      ]
+    },
+    "right_inverse_residual_less_than_half": true,
+    "correction_less_than_lambda": true,
+    "right_inverse_residual_squared_exact": {
+      "numerator": "8499254920085780044479833092313860762604579091220050569838995296396456519419574474748282040549376",
+      "denominator_power_of_two": 410
+    },
+    "correction_bound_squared_exact": {
+      "numerator": "1930539276676561716626347088974193516496238987388927604382815981246590213779737785903100506649839476197877890721998481624756197957566464",
+      "denominator_power_of_two": 534
+    },
+    "lambda_squared_exact": {
+      "numerator": "61516411029361828411954975573849",
+      "denominator_power_of_two": 134
+    },
+    "right_inverse_residual_frobenius_approx": 5.669455052434035e-14,
+    "correction_frobenius_bound_approx": 1.8528082617383635e-13,
+    "lambda_approx": 5.314786039315396e-05,
+    "witness_file": "exact_witness_d24_positive.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "dual_infeasibility",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        204,
+        408,
+        611,
+        814,
+        1017,
+        1220,
+        1424,
+        1627,
+        1829,
+        2032,
+        2235,
+        2437,
+        2639,
+        2841,
+        3044,
+        3246,
+        3446,
+        3640,
+        3835,
+        4029,
+        4223,
+        4418,
+        4613,
+        4806,
+        5000,
+        5192,
+        5386,
+        5578,
+        5771,
+        5963,
+        6155,
+        6348
+      ]
+    },
+    "negative_trace_coefficient_exact": {
+      "numerator": "-3242277026473365",
+      "denominator_power_of_two": 69
+    },
+    "dual_inner_product_on_trace_slice_approx": -0.00017576418979511319,
+    "witness_file": "exact_witness_d32_negative.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "primal_existence",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        72,
+        143,
+        214,
+        285,
+        356,
+        425,
+        495,
+        566,
+        635,
+        704,
+        772,
+        843,
+        911,
+        979,
+        1045,
+        1108,
+        1168,
+        1226,
+        1281,
+        1335,
+        1392,
+        1447,
+        1502,
+        1556,
+        1611,
+        1665,
+        1718,
+        1773,
+        1827,
+        1880,
+        1934,
+        1987
+      ]
+    },
+    "right_inverse_residual_less_than_half": true,
+    "correction_less_than_lambda": true,
+    "right_inverse_residual_squared_exact": {
+      "numerator": "60918882643160665622136680714350045399367478765435536543944530927746866919503230765923801729814528",
+      "denominator_power_of_two": 412
+    },
+    "correction_bound_squared_exact": {
+      "numerator": "24475392641062543076063231799176541342366502429043799384641590087376616059549336685918600983960467387706578144063346628219969901990772736",
+      "denominator_power_of_two": 536
+    },
+    "lambda_squared_exact": {
+      "numerator": "49612444270252266535738661871841",
+      "denominator_power_of_two": 142
+    },
+    "right_inverse_residual_frobenius_approx": 7.589215022941634e-14,
+    "correction_frobenius_bound_approx": 3.298572210517891e-13,
+    "lambda_approx": 2.9830849421052444e-06,
+    "witness_file": "exact_witness_d32_positive.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "dual_infeasibility",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        182,
+        356,
+        533,
+        713,
+        894,
+        1067,
+        1238,
+        1409
+      ]
+    },
+    "negative_trace_coefficient_exact": {
+      "numerator": "-3279525982443935",
+      "denominator_power_of_two": 67
+    },
+    "dual_inner_product_on_trace_slice_approx": -0.00017778345974441863,
+    "witness_file": "exact_witness_d8_negative.json.gz"
+  },
+  {
+    "verified": true,
+    "type": "primal_existence",
+    "point_coordinates_interpreted_as_exact_dyadics": true,
+    "positive_definiteness": {
+      "all_leading_principal_minors_positive": true,
+      "leading_minor_bit_lengths": [
+        67,
+        128,
+        190,
+        245,
+        299,
+        351,
+        404,
+        456
+      ]
+    },
+    "right_inverse_residual_less_than_half": true,
+    "correction_less_than_lambda": true,
+    "right_inverse_residual_squared_exact": {
+      "numerator": "1520087540733196778969375789103716741288238037956951010781945219497244486239715076341760",
+      "denominator_power_of_two": 382
+    },
+    "correction_bound_squared_exact": {
+      "numerator": "170769415768371097455991515196799777850784743810204018221858698678711937279652693702649707960568102827353426083265253513134080",
+      "denominator_power_of_two": 502
+    },
+    "lambda_squared_exact": {
+      "numerator": "30820423541978181657727652188041",
+      "denominator_power_of_two": 128
+    },
+    "right_inverse_residual_frobenius_approx": 1.2422389087464675e-14,
+    "correction_frobenius_bound_approx": 1.1420263766704117e-13,
+    "lambda_approx": 0.00030095362501366215,
+    "witness_file": "exact_witness_d8_positive.json.gz"
+  }
+]

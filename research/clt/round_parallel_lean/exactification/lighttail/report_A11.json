@@ -1,0 +1,186 @@
+{
+ "worker_id": "A11",
+ "summary": "KSLightTailHyp (KS Prop 3.4) is reduced in Lean to KSUpperHyp (already in the chain) plus one named hypothesis KSFixedPairHyp = KS (61), the fixed-pair small-ball bound on the good event. The net and union-bound half of KS Section 3.5 is formalized: the volumetric l2 tail net, the grid l1 head net, the support count, the max ||x_i||^2 <= 2d event, the perturbation argument, and the count exp(O(d log^2 d)) -> 0. The off-diagonal block lemma (58) is also formalized, which bridges to A03's block small-ball work. Corollary lower_tendsto_one_final4_lighttail. Round 2: uniform-in-m versions (lightTailUniform_of_fixedPair, ksLightTailUniform_of_fixedPair giving A08's Stretch.KSLightTailUniform from Stretch.KSUpperUniform + KSFixedPairUniform); KS Lemma 3.12/Cor 3.13 deterministic in row form (cor313_rows) matching A03's lt_block_bound. Tower (61) and probabilistic Cor 3.13 handed to A12; Lemma 3.10 to A13 (my unfinished covering draft was deleted, nothing with sorry remains). Round 3: FrobUpperGood now imported from A04; with A12's ksFixedPairUniform_of_hyps (KS (61)) KS Prop 3.4 rests only on ALPTJ33 (A04) and NucCoveringHyp (KS Lemma 3.10, A13); corollaries in tighter/exact_lighttail_final_conditional.lean.",
+ "proved": [
+  "Gaussian route avoiding Brascamp-Lieb/Kolmogorov-Rogozin (prose): conditionally on the revealed block, each fresh column Y_j is exactly N(0, Sigma_t/d), so KS Prop 2.4 can be replaced by the Gaussian density bound det(Sigma)^{-1/2}(2pi)^{-m/2} times the ball volume on V (Sigma >= mu on V); lightness is still needed for Lemma 3.12. Lemma 3.10 (Urysohn) is not avoided: a chi^2/op-norm shortcut halves the exponent and fails at alpha=1/4 (agreed with A03)."
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksLightTailHyp_of_fixedPair",
+   "type": "{m : ℕ → ℕ} (hm : ∀ᶠ d in atTop, (m d : ℝ) ≤ d^2) (hup : KSUpperHyp m) (hfp : KSFixedPairHyp m) : KSLightTailHyp m",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_lighttail",
+   "type": "{K Cm n0 : ℝ} (hK : 0 < K) (hCm : 0 ≤ Cm) (hmean : LowerKSMeanInput Cm n0) (hup : KSUpperHyp (mMinus (fK K))) (h44 : KS44Hyp (mMinus (fK K))) (hfp : KSFixedPairHyp (mMinus (fK K))) (n : ℕ → ℕ) (hn : ∀ᶠ d in atTop, (n d : ℝ) ≤ (1 - fK K d) * center d) : Tendsto (fun d => fitProb d (n d)) atTop (𝓝 1)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_lightTail_count",
+   "type": "union-bound count (k+1)(m+1)^k(2·headN+1)^k e^{-τd²} → 0, k = ⌊C0 d log d⌋₊, given m d ≤ d² eventually",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_normBad_rate",
+   "type": "P(¬NormGood) → 0 when m d ≤ d² eventually",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lightTailBad_le",
+   "type": "per-d union bound: P(¬LightTailGood K γ C0) ≤ P(¬UpperGood Cu) + P(¬NormGood) + P(Gᶜ) + ((k+1)(m+1)^k(2 headN+1)^k ⌊(1+2/(γ/(2Cu)))^m⌋₊) · p, for any G, p bounding the fixed-pair events",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lightTail_net_cover",
+   "type": "deterministic net reduction: UpperGood Cu ∧ NormGood ∧ ¬LightTailGood ⇒ ∃ I, net points h₀,t₀ with NucLe (adjMap v (h₀+t₀)) (2γd)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.exists_l2_net",
+   "type": "S ⊆ unit ball (sqSum ≤ 1), δ>0 ⇒ ∃ F ⊆ S finite, |F| ≤ (1+2/δ)^n, δ-net in l2",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.exists_l1_grid_net",
+   "type": "heads supported on I, |I| ≤ k, l1 ≤ R: l1-net of radius r, size ≤ (2⌈R(k+1)/r⌉₊+1)^k, supported on I",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.card_filter_card_le",
+   "type": "#{I ⊆ Fin n : |I| ≤ k} ≤ (k+1)(n+1)^k",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.nucLe_adjMap_l1",
+   "type": "NormGood v ⇒ NucLe (adjMap v x) (3√d · l1 x)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.normBad_le",
+   "type": "stdGaussianSample d m {¬NormGood} ≤ m · ofReal(2 e^{-d/8})",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.rectNucLe_offBlock",
+   "type": "M symmetric, injective disjoint eU eJ, NucLe M s ⇒ RectNucLe (offBlock eU eJ M) (s/2)  (KS (54)/(58))",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_offdiag.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.rectNucLe_offBlock_adjMap",
+   "type": "NucLe (adjMap v x) (2γd) ⇒ RectNucLe (offBlock eU eJ (adjMap v x)) (γd)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_offdiag.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lightTail_tendsto_of_fixedPair",
+   "type": "per-sequence, explicit constants: m ≤ d² eventually, Tendsto P(¬UpperGood Cu) → 0, G with P(Gᶜ)→0, FixedPairBound m Cu K γ τ C0 G ⇒ Tendsto P(¬LightTailGood K γ C0) → 0",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lightTailUniform_of_fixedPair",
+   "type": "uniform in m: (∀ m ≤ 3d²/10, P(¬UpperGood Cu)→0) → KSFixedPairUniform Cu K γ τ → ∀ C0>0, ∀ m ≤ 3d²/10, P(¬LightTailGood K γ C0) → 0",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksLightTailUniform_of_fixedPair",
+   "type": "(hCu : 0 < Cu) (hγ : 0 < γ) (hτ : 0 < τ) (hup : Stretch.KSUpperUniform Cu) (hfp : KSFixedPairUniform Cu K γ τ) (hC0 : 0 < C0) : Stretch.KSLightTailUniform K γ C0",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_uniform.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lemma312_trace_ge",
+   "type": "KS Lemma 3.12 deterministic: FrobUpperGood C z, 8C² ≤ εK, p ≤ d, sqSum t = 1, tᵢ² ≤ 1/(Kd), orthonormal e : Fin k → ℝ^p with εp ≤ k ⇒ k/4 ≤ ∑ⱼ eⱼᵀ covT z t eⱼ",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_rank.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.exists_rows_loewner",
+   "type": "spectral step: trace bound on all orthonormal k-families ⇒ ∃ m > p − k, E with E Eᵀ = 1 and LoewnerLB (E A Eᵀ) μ",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_rank.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.cor313_rows",
+   "type": "KS Lemma 3.12/Cor 3.13 deterministic row form: ∃ m ≥ (1−ε)p, E E ᵀ = 1, LoewnerLB (E covT z t Eᵀ) (1/4) (input form of A03's lt_block_bound)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_rank.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksLightTailUniform_of_alptj_cov",
+   "type": "ALPTJ33 → NucCoveringHyp → ∃ Cu K γ > 0, Stretch.KSUpperUniform Cu ∧ ∀ C0 > 0, Stretch.KSLightTailUniform K γ C0",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_final_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksLightTailHyp_of_alptj_cov",
+   "type": "ALPTJ33 → NucCoveringHyp → (m ≤ 3d²/10 eventually) → KSLightTailHyp m",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_final_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_frob_cov",
+   "type": "final4 with hlt replaced by KSFrobUpperHyp + NucCoveringHyp",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_final_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_alptj_cov",
+   "type": "final4 with hup, hlt replaced by ALPTJ33 + NucCoveringHyp",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exact_lighttail_final_conditional.lean"
+  }
+ ],
+ "build": {
+  "command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_lighttail tighter.exact_lighttail_offdiag tighter.exact_lighttail_conditional tighter.exact_lighttail_rank tighter.exact_lighttail_uniform",
+  "exit_code": 0,
+  "axiom_check": "scratch file #print axioms: all [propext, Classical.choice, Quot.sound]; no sorry"
+ },
+ "conditional": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksLightTailHyp_of_fixedPair",
+   "hypotheses": [
+    "KSUpperHyp m",
+    "KSFixedPairHyp m",
+    "m d <= d^2 eventually"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_lighttail",
+   "hypotheses": [
+    "LowerKSMeanInput Cm n0",
+    "KSUpperHyp",
+    "KS44Hyp",
+    "KSFixedPairHyp (mMinus (fK K))"
+   ]
+  }
+ ],
+ "open_gaps": [
+  "NucCoveringHyp (A12's form of KS Lemma 3.10; Urysohn-type, A13)",
+  "ALPTJ33 (A04, ALPTJ Theorem 3.3)"
+ ],
+ "interface_offers": [
+  "def KSFixedPairHyp (see open_gaps[0])",
+  "theorem ksLightTailHyp_of_fixedPair {m : ℕ → ℕ} (hm : ∀ᶠ d : ℕ in atTop, (m d : ℝ) ≤ (d : ℝ) ^ 2) (hup : KSUpperHyp m) (hfp : KSFixedPairHyp m) : KSLightTailHyp m",
+  "def RectOpLe (Δ : Matrix (Fin q) (Fin p) ℝ) : Prop := ∀ x, (Δ *ᵥ x) ⬝ᵥ (Δ *ᵥ x) ≤ x ⬝ᵥ x; def RectNucLe (B : Matrix (Fin p) (Fin q) ℝ) (s : ℝ) : Prop := ∀ Δ, RectOpLe Δ → (Δ * B).trace ≤ s; def offBlock eU eJ M := fun a b => M (eU a) (eJ b)",
+  "theorem rectNucLe_offBlock_adjMap (hU : Function.Injective eU) (hJ : Function.Injective eJ) (hUJ : ∀ a b, eU a ≠ eJ b) (v : Fin m → Fin d → ℝ) (x : Fin m → ℝ) {γ : ℝ} (h : NucLe (adjMap v x) (2 * γ * d)) : RectNucLe (offBlock eU eJ (adjMap v x)) (γ * d)",
+  "theorem exists_l2_net {n : ℕ} (S : Set (Fin n → ℝ)) (hS : ∀ x ∈ S, sqSum x ≤ 1) {δ : ℝ} (hδ : 0 < δ) : ∃ F : Finset (Fin n → ℝ), (↑F ⊆ S) ∧ (F.card : ℝ) ≤ (1 + 2 / δ) ^ n ∧ ∀ x ∈ S, ∃ y ∈ F, l2 (x - y) ≤ δ",
+  "theorem normBad_le : stdGaussianSample d m {v | ¬ NormGood v} ≤ m * ENNReal.ofReal (2 * Real.exp (-(d / 8 : ℝ)))"
+ ],
+ "interface_requests": [
+  "A03: deliver the per-block small-ball bound and tower so that KSFixedPairHyp (mMinus (fK K)) follows; the block events can be obtained from KSFixedPairHyp's event via rectNucLe_offBlock_adjMap."
+ ]
+}

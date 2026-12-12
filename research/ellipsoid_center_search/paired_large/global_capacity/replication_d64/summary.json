@@ -1,0 +1,41 @@
+{
+  "config": {
+    "dimensions": [
+      64
+    ],
+    "offsets": [
+      0.0
+    ],
+    "pairs": 256,
+    "seed": 63827194,
+    "tolerance": 0.001,
+    "steps": 1600,
+    "workers": 10
+  },
+  "cells": [
+    {
+      "d": 64,
+      "m": 1028,
+      "offset": 0.0,
+      "pairs": 256,
+      "estimate": 0.052293764809294284,
+      "numerical_bracket": [
+        0.050713173582261725,
+        0.05387435603632684
+      ],
+      "approx_pointwise_95": [
+        -0.010651488983797454,
+        0.11523409221836103
+      ],
+      "raw_gap_bracket": [
+        0.02734375,
+        0.02734375
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.0009999743989022036,
+      "missing_bounds": 0
+    }
+  ],
+  "radial_pit_ks": 0.03681880673222049,
+  "radial_pit_p": 0.8654609975268815
+}

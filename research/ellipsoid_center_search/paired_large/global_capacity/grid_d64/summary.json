@@ -1,0 +1,87 @@
+{
+  "config": {
+    "dimensions": [
+      64
+    ],
+    "offsets": [
+      -0.4,
+      0.0,
+      0.4
+    ],
+    "pairs": 256,
+    "seed": 184106729,
+    "tolerance": 0.001,
+    "steps": 1600,
+    "workers": 10
+  },
+  "cells": [
+    {
+      "d": 64,
+      "m": 1054,
+      "offset": -0.4,
+      "pairs": 256,
+      "estimate": 0.04636454768477884,
+      "numerical_bracket": [
+        0.04526481741148992,
+        0.047464277958067756
+      ],
+      "approx_pointwise_95": [
+        0.005130490535568515,
+        0.08761081355200599
+      ],
+      "raw_gap_bracket": [
+        0.05078125,
+        0.05078125
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.000999977381888506,
+      "missing_bounds": 0
+    },
+    {
+      "d": 64,
+      "m": 1028,
+      "offset": 0.0,
+      "pairs": 256,
+      "estimate": 0.019303537340919462,
+      "numerical_bracket": [
+        0.017565101867324934,
+        0.021041972814513987
+      ],
+      "approx_pointwise_95": [
+        -0.0396781079557536,
+        0.07828681714202748
+      ],
+      "raw_gap_bracket": [
+        0.01953125,
+        0.01953125
+      ],
+      "ambiguous_raw_pairs": 0,
+      "max_capacity_bracket": 0.0009995754412628344,
+      "missing_bounds": 0
+    },
+    {
+      "d": 64,
+      "m": 1003,
+      "offset": 0.4,
+      "pairs": 256,
+      "estimate": 0.009594176032061582,
+      "numerical_bracket": [
+        0.0086267793209236,
+        0.010561572743199563
+      ],
+      "approx_pointwise_95": [
+        -0.031649315955160705,
+        0.050845954354896465
+      ],
+      "raw_gap_bracket": [
+        -0.0234375,
+        -0.015625
+      ],
+      "ambiguous_raw_pairs": 2,
+      "max_capacity_bracket": 0.000999780024836916,
+      "missing_bounds": 0
+    }
+  ],
+  "radial_pit_ks": 0.023608668459167093,
+  "radial_pit_p": 0.7761143440693197
+}

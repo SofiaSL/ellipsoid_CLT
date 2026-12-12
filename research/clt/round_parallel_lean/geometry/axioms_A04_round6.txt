@@ -1,0 +1,11 @@
+'EllipsoidFitting.TighterWindow.ks44UniformLog2_of_alptj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.ksUpperUniform_of_alptj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ks44UniformLog2_of_alptj : ALPTJ33 →
+  ∀ (C0 : ℝ),
+    0 < C0 →
+      ∃ C,
+        0 < C ∧
+          ∀ (m : ℕ → ℕ),
+            (∀ᶠ (d : ℕ) in Filter.atTop, ↑(m d) ≤ 3 * ↑d ^ 2 / 10) →
+              Filter.Tendsto (fun d => (stdGaussianSample d (m d)) {v | ¬KS44GoodLog2 C C0 v}) Filter.atTop (nhds 0)

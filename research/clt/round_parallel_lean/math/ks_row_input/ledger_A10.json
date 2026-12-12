@@ -1,0 +1,79 @@
+[
+ {
+  "name": "ksRowInput_upper_of_lev",
+  "kind": "lean_decl",
+  "statement": "0<d → 0<n → 0<β → 0<γ → 64 ≤ n*γ → LevHyp d β V → KSRowInput (traceDomain d) logDetBarrier n β γ 120 V",
+  "prose_status": "proved",
+  "lean_status": "conditional",
+  "file": "tighter/ks_row_input_wiring_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInput_upper_of_lev",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "LevHyp d β V (KS Prop. 2.16 under both row laws, for every symmetric H ⪰ 2β diag(λ,…,λ,1))"
+ },
+ {
+  "name": "scale_le_fRef",
+  "kind": "lean_decl",
+  "statement": "looValue attained at (θ⋆,b⋆) ∈ D ⇒ frobRidge θ⋆ + b⋆² ≤ fRef β x i / β (generic D, B with I ∈ D, B ≥ 0, B I = 0)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_input_scale.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.scale_le_fRef",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "r4_le_M4_lawW / r4_le_M4_lawG",
+  "kind": "lean_decl",
+  "statement": "∫ (b⋆−⟨z,θ⋆⟩)⁴ ≤ 120((fRef/β)²+1) under lawW and lawG",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_input_scale.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.r4_le_M4_lawW",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "r2_lawW / r2_lawG / r2_match",
+  "kind": "lean_decl",
+  "statement": "r² integrable and ∫ r² = frobRidge θ + b² under both laws (θ Hermitian)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_input_integrability.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.r2_lawW",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "integrable_r2_div",
+  "kind": "lean_decl",
+  "statement": "r²/(2(n+ℓ)) integrable for measurable ℓ ≥ 0",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_input_integrability.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.integrable_r2_div",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "integrable_psiRowG_lawW / integrable_psiRowG_lawG",
+  "kind": "lean_decl",
+  "statement": "psiRowG integrable under both laws (GenData)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/ks_row_input_integrability.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.integrable_psiRowG_lawW",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "LevHyp",
+  "kind": "interface",
+  "statement": "def LevHyp (d : ℕ) (β V : ℝ) : Prop := ∀ H, H.IsSymm → (∀ y, ridgeForm β (2/d) y ≤ y ⬝ᵥ (H *ᵥ y)) → let ℓbar := ∫ levH H ∂lawW; Integrable (levH H − ℓbar)² (lawW) ∧ Integrable (…) (lawG) ∧ ∫(…)² ∂lawW ≤ V ∧ ∫(…)² ∂lawG ≤ V, with levH H z = alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)",
+  "prose_status": "proved (KS Prop. 2.16)",
+  "lean_status": "formalized (levHyp_holds)",
+  "file": "tighter/ks_row_input_wiring_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.KSRowInputA10.LevHyp",
+  "axioms": "",
+  "remaining_assumptions": "none"
+ }
+]

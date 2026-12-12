@@ -1,0 +1,92 @@
+{
+ "Var(eta_i)": {
+  "1": "-2*(d - m)/(d*(m + 2))"
+ },
+ "Cov(eta_i,eta_j)": {
+  "1": "2*(d - m)/(d*(m - 1)*(m + 2))"
+ },
+ "k3(eta,eta,eta) same": {
+  "1": "8*(d - m)*(2*d - m)/(d**2*(m + 2)*(m + 4))"
+ },
+ "k3(eta,B,C) same": {
+  "Tr(BC)": "-8*m*(d - m)/(d**3*(m + 2)*(m + 4))"
+ },
+ "k3(B,C,D) same [L-normalized]": {
+  "Tr(BCD)": "8*m**2/(d**3*(m + 2)*(m + 4))"
+ },
+ "k21(eta,eta|eta)": {
+  "1": "-8*(d - m)*(2*d - m)/(d**2*(m - 1)*(m + 2)*(m + 4))"
+ },
+ "k21(B,C|eta)": {
+  "Tr(BC)": "8*m*(d - m)/(d**3*(m - 1)*(m + 2)*(m + 4))"
+ },
+ "k21(eta,B|C)": {
+  "Tr(BC)": "8*m*(d - m)/(d**3*(m - 1)*(m + 2)*(m + 4))"
+ },
+ "k4(eta^4) same": {
+  "1": "-48*(d - m)*(5*d**2*m + 12*d**2 - 5*d*m**2 - 12*d*m + m**3 + 2*m**2)/(d**3*(m + 2)**2*(m + 4)*(m + 6))"
+ },
+ "k4(eta,eta,B,C) same": {
+  "Tr(BC)": "16*m*(d - m)*(5*d*m + 12*d - 3*m**2 - 6*m)/(d**4*(m + 2)**2*(m + 4)*(m + 6))"
+ },
+ "k4(eta,B,C,D) same": {
+  "Tr(BCD)": "-48*m**2*(d - m)/(d**4*(m + 2)*(m + 4)*(m + 6))"
+ },
+ "k22(eta,eta|eta,eta)": {
+  "1": "16*(d - m)*(9*d**2*m**3 + 19*d**2*m**2 - 27*d**2*m - 36*d**2 - 9*d*m**4 - 19*d*m**3 + 27*d*m**2 + 36*d*m + 2*m**5 + 5*m**4 - m**3 - 6*m**2)/(d**3*(m - 1)**2*(m + 1)*(m + 2)**2*(m + 4)*(m + 6))"
+ },
+ "k22(eta,eta|B,C)": {
+  "Tr(BC)": "-16*m*(d - m)*(4*d*m**2 + 17*d*m + 12*d - 2*m**3 - 7*m**2 - 6*m)/(d**4*(m - 1)*(m + 1)*(m + 2)**2*(m + 4)*(m + 6))"
+ },
+ "k22(eta,B|eta,C)": {
+  "Tr(BC)": "-8*m*(d - m)*(5*d*m**3 + 6*d*m**2 - 22*d*m - 24*d - 4*m**4 - 10*m**3 + 2*m**2 + 12*m)/(d**4*(m - 1)**2*(m + 1)*(m + 2)**2*(m + 4)*(m + 6))"
+ },
+ "k22(eta,B|C,D)": {
+  "Tr(BCD)": "16*m**2*(d - m)*(2*m + 3)/(d**4*(m - 1)*(m + 1)*(m + 2)*(m + 4)*(m + 6))"
+ },
+ "Var(eta_i) [leading, m=d^2/4]": {
+  "1": "2/d"
+ },
+ "Cov(eta_i,eta_j) [leading, m=d^2/4]": {
+  "1": "-8/d**3"
+ },
+ "k3(eta,eta,eta) same [leading, m=d^2/4]": {
+  "1": "8/d**2"
+ },
+ "k3(eta,B,C) same [leading, m=d^2/4]": {
+  "Tr(BC)": "8/d**3"
+ },
+ "k3(B,C,D) same [L-normalized] [leading, m=d^2/4]": {
+  "Tr(BCD)": "8/d**3"
+ },
+ "k21(eta,eta|eta) [leading, m=d^2/4]": {
+  "1": "-32/d**4"
+ },
+ "k21(B,C|eta) [leading, m=d^2/4]": {
+  "Tr(BC)": "-32/d**5"
+ },
+ "k21(eta,B|C) [leading, m=d^2/4]": {
+  "Tr(BC)": "-32/d**5"
+ },
+ "k4(eta^4) same [leading, m=d^2/4]": {
+  "1": "48/d**3"
+ },
+ "k4(eta,eta,B,C) same [leading, m=d^2/4]": {
+  "Tr(BC)": "48/d**4"
+ },
+ "k4(eta,B,C,D) same [leading, m=d^2/4]": {
+  "Tr(BCD)": "48/d**4"
+ },
+ "k22(eta,eta|eta,eta) [leading, m=d^2/4]": {
+  "1": "-128/d**5"
+ },
+ "k22(eta,eta|B,C) [leading, m=d^2/4]": {
+  "Tr(BC)": "-128/d**6"
+ },
+ "k22(eta,B|eta,C) [leading, m=d^2/4]": {
+  "Tr(BC)": "-128/d**6"
+ },
+ "k22(eta,B|C,D) [leading, m=d^2/4]": {
+  "Tr(BCD)": "-128/d**6"
+ }
+}

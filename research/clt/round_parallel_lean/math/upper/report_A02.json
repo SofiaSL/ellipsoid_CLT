@@ -1,0 +1,598 @@
+{
+ "worker_id": "A02",
+ "summary": "Upper side (UNSAT) proved in prose for f_K=K d^(-1/14) L^(5/14), every K>K0 (absolute), modulo cited KS Thm 2.9 (25)/(26), KS Prop 2.6, the KS Lemma 2.12-proof small-ball event (Lemma 4.3+KM15), and Gordon escape. Parameters beta=d^(-1/7)L^(-2/7), gamma=beta/d, h=beta L verified. The proof is uniform along the moving sequence: domain R_d^o, barrier -log det, theta=d, anchor I are f-free, and Cor. 2.13/Lemma 2.12 are not used as black boxes. Explicit failure: 80 C_KS d^(-10/7)L^(-6/7)+15 d^(-13/7)L^(-5/7)+2exp(-q0^2 d^2/40). Simplifications: decoupled (25)+(26) route (no W-G coupling; Gaussian escape enters only through E Phi_G); ridge removal only at the fit point (no d^-2 term); elementary barrier removal R_eps>=eps I. Lean: upper-side assembly formalized conditionally in tighter/upper_conditional.lean (+ unconditional helpers tighter/upper_lemmas.lean), namespace EllipsoidFitting.TighterWindow.Upper; no sorry; axioms propext/Classical.choice/Quot.sound. Integration: tighter/upper_integrated.lean derives HGap from A04's gap_ridgePhi_conditional and restates HMean/HVar/HSb in A06's KSMeanBound/KSVarianceW/KSRidgeSmallBall; Gaussian reference is A04's designMeasure/featG. Round 2: tighter/upper_integrated2.lean discharges MemLp Φ_W, integrability Φ_G, and the PSD width (A04 gaussWidth_psdSphere_le); current main corollary upper_tendsto_zero_integrated3. KS Prop 2.16 (variance part) formalized unconditionally in tighter/ks_prop_2_16.lean; mean/covariance-matching part is A06's integral_quadratic_eq_of_moments. Round 3: upper_tendsto_zero_integrated4 (variance and small-ball deviation wired, general p_d→0); KS Prop 2.16 final forms prop_2_16_gauss (unconditional) and prop_2_16_actual (only (F2) for W). KSMeanBound assembly: Step 9 (row_step_bound) and the telescoping/marginal reduction (ksMeanBound_of_rowStep) formalized; upper_tendsto_zero_integrated5 uses KSRowStep.",
+ "proved": [
+  "GAP_G",
+  "BR_barrier_removal_competitor",
+  "FR_fit_ridge_small",
+  "PARAM_upper",
+  "PROB_terms_upper",
+  "THM_U_upper (modulo C1-C4)",
+  "COR_U_seq"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_quantitative_conditional",
+   "file": "tighter/upper_conditional.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_tendsto_zero_conditional",
+   "file": "tighter/upper_conditional.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_tendsto_zero_sq_conditional",
+   "file": "tighter/upper_conditional.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.fit_subset_bad",
+   "file": "tighter/upper_conditional.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.integral_anchorF",
+   "file": "tighter/upper_lemmas.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.phiB_le_of_psd",
+   "file": "tighter/upper_lemmas.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.exists_zero_loss_of_fit",
+   "file": "tighter/upper_lemmas.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_quantitative_integrated",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_tendsto_zero_integrated",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.PhiB_eq",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.Phi0_eq",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.smallBallGood_of_A06",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.mean_ge_of_bad_le",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.memLp_barrierPhi_wArr",
+   "file": "tighter/upper_integrated2.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.integrable_barrierPhi_featG",
+   "file": "tighter/upper_integrated2.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.measurable_barrierPhi_comp",
+   "file": "tighter/upper_integrated2.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_tendsto_zero_integrated3",
+   "file": "tighter/upper_integrated2.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.variance_ell_le",
+   "file": "tighter/ks_prop_2_16.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.variance_ell_le_beta",
+   "file": "tighter/ks_prop_2_16.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.variance_ell_le_ks",
+   "file": "tighter/ks_prop_2_16.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_tendsto_zero_integrated4",
+   "file": "tighter/upper_integrated3.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.ksVarianceW_wArr",
+   "file": "tighter/upper_integrated3.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_fixed_integrated_p",
+   "file": "tighter/upper_integrated.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.gaussF2",
+   "file": "tighter/ks_prop_2_16_inputs.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.gauss_cov",
+   "file": "tighter/ks_prop_2_16_inputs.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.actual_cov",
+   "file": "tighter/ks_prop_2_16_inputs.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.prop_2_16_gauss",
+   "file": "tighter/ks_prop_2_16_inputs.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.prop_2_16_actual",
+   "file": "tighter/ks_prop_2_16_inputs.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.prop_2_16_actual_hessian",
+   "file": "tighter/ks_prop_2_16_hessian.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.prop_2_16_gauss_hessian",
+   "file": "tighter/ks_prop_2_16_hessian.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.row_step_bound",
+   "file": "tighter/ks_mean_bound.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.row_step_bound_sqrt",
+   "file": "tighter/ks_mean_bound.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.integrable_hybrid",
+   "file": "tighter/ks_mean_bound.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.ksMeanBound_of_rowStep",
+   "file": "tighter/ks_mean_bound.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.upper_tendsto_zero_integrated5",
+   "file": "tighter/ks_mean_bound.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.row_step_of_loc",
+   "file": "tighter/ks_mean_row.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.ksRowStep_of_conditional'",
+   "file": "tighter/ks_mean_fubini.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMean.ksRowStep_of_local",
+   "file": "tighter/ks_mean_fubini.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS216.prop_2_16_actual_final",
+   "file": "tighter/ks_prop_2_16_final.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Upper.upper_tendsto_zero_integrated6",
+   "file": "tighter/upper_integrated6.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.ksMeanBound_of_rowStepG",
+   "file": "tighter/ks_mean_generic.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.rowStepG_of_local",
+   "file": "tighter/ks_mean_generic.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.integral_trace_featG_four",
+   "file": "tighter/ks_mean_constants.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.integral_anchor_hyb_sq_le",
+   "file": "tighter/ks_mean_constants.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.final_error_le",
+   "file": "tighter/ks_mean_constants.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.ksMeanBoundG_of_scale",
+   "file": "tighter/ks_mean_constants.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.ksMeanBound_std_of_scale",
+   "file": "tighter/ks_mean_instances.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.upper_tendsto_zero_integrated7",
+   "file": "tighter/ks_mean_instances.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.upperKSMeanInput_of_rowInput",
+   "file": "tighter/ks_mean_discharge.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.lowerKSMeanInput_of_rowInput",
+   "file": "tighter/ks_mean_discharge.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.prop_2_16_lawW",
+   "file": "tighter/ks_mean_v_adapter.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.sqrt_V_le",
+   "file": "tighter/ks_mean_v_adapter.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.r4_lawW_le",
+   "file": "tighter/ks_row_moments.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.r4_lawG_le",
+   "file": "tighter/ks_row_moments.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.r4_integrable_lawW",
+   "file": "tighter/ks_row_moments.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.r4_integrable_lawG",
+   "file": "tighter/ks_row_moments.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "conditional": [
+  {
+   "name": "upper_tendsto_zero_conditional",
+   "hypotheses": [
+    "0≤Cm",
+    "0≤Cv",
+    "0<A",
+    "0<c",
+    "0<q0",
+    "HMean Cm n0",
+    "HVar Cv n0",
+    "HIntG n0",
+    "HSb A c q0 dR",
+    "HGap"
+   ]
+  },
+  {
+   "name": "upper_tendsto_zero_integrated",
+   "hypotheses": [
+    "∀ d, GordonEscapeStatement (MatE d) [A04, foundational]",
+    "∀ d ≥ 5, gaussWidth (psdSphere d) ≤ √(muD d) [A04, PSD width, in progress]",
+    "∀ d n β γ (conds), KSMeanBound (gaussianSample d n) (designMeasure (MatE d) n) traceDomain logDetBarrier β γ wArr featG (Cm/β²((√(nγ))⁻¹ + d√d/n)) [A06]",
+    "∀ ..., KSVarianceW (gaussianSample d n) traceDomain logDetBarrier β γ wArr (Cv/(β² n)) [A06]",
+    "∀ ..., MemLp (barrierPhi ... (wArr v) β γ) 2 (gaussianSample d n) [measurability]",
+    "∀ ..., Integrable (barrierPhi ... (featG X) β γ) (designMeasure (MatE d) n) [measurability]",
+    "∀ d n in window, KSRidgeSmallBall (gaussianSample d n) (psdTraceSet d) wArr c (A log d) (ofReal(2 exp(-q0² n/8))) [A06]",
+    "scalars 0≤Cm, 0≤Cv, 0<A, 0<c, 0<q0"
+   ]
+  },
+  {
+   "name": "upper_tendsto_zero_integrated3",
+   "hypotheses": [
+    "0≤Cm, 0≤Cv, 0<A, 0<c, 0<q0",
+    "∀ d, GordonEscapeStatement (MatE d)",
+    "∀ d n β γ (conds), KSMeanBound (gaussianSample d n) (designMeasure (MatE d) n) traceDomain logDetBarrier β γ wArr featG (Cm/β²((√(nγ))⁻¹+d√d/n))",
+    "∀ ..., KSVarianceW (gaussianSample d n) traceDomain logDetBarrier β γ wArr (Cv/(β²n))",
+    "∀ d≥dR, d²/5≤n≤3d²/10: KSRidgeSmallBall (gaussianSample d n) (psdTraceSet d) wArr c (A log d) (ofReal(2exp(-q0²n/8)))"
+   ]
+  },
+  {
+   "name": "upper_tendsto_zero_integrated4",
+   "hypotheses": [
+    "0≤Cm, 0<A",
+    "∀ d, GordonEscapeStatement (MatE d)",
+    "∀ d n β γ (conds), KSMeanBound (gaussianSample d n) (designMeasure (MatE d) n) traceDomain logDetBarrier β γ wArr featG (Cm/β²((√(nγ))⁻¹+d√d/n))",
+    "pd → 0 and ∀ d≥dR, d²/5≤n≤3d²/10: SmallBallDeviation (gaussianSample d n) (psdTraceSet d) (√d•v) (1/(4√240)) (A log d) (ofReal (pd d))"
+   ]
+  }
+ ],
+ "open_gaps": [
+  "KSRowInput wiring (handed to A10): per (i,x) with Z=hybRowsG quadFeature x i, from A05 ks_row_local_actual: m=looValue, r=bs−⟨z,θs⟩, ℓ=alphaZ·H⁻¹alphaZ; remaining (a) β(frobRidge θs+bs²) ≤ fRef, (b) ∫r² matching, (c) integrabilities of psiRowG, r², r²/(2(n+ℓ)), (ℓ−ℓbar)² under lawWg/lawG, (d) W-side V via prop_2_16_lawW with b=dirE, N=dirDim ≤ d², sqrt_V_le, (e) G-side V via lawG↔gaussY coordinates + prop_2_16_gauss_hessian, (f) ℓbar common mean via integral_quadratic_eq_of_moments; box barrier version (A05)"
+ ],
+ "interface_offers": [
+  "H_mean (d n : ℕ) (β γ : ℝ) : 0<β → β≤1 → 0<γ → n0 ≤ n*γ → |∫ v, PhiB (W v) β γ ∂gaussianSample d n - ∫ G, PhiB G β γ ∂frobGaussSample d n| ≤ C_cmp/β^2 * ((n*γ)^(-1/2:ℝ) + d^(3/2:ℝ)/n)",
+  "H_var: variance (fun v => PhiB (W v) β γ) (gaussianSample d n) ≤ C_var/(β^2*n), with MemLp 2",
+  "H_sb: ∀ d ≥ d_R, d^2/5 ≤ n → n ≤ 3d^2/10 → gaussianSample d n {v | ¬ SmallBallGood A c_sb (W v)} ≤ ENNReal.ofReal (2*exp(-q0^2*n/8))",
+  "H_gap: 5≤d → 0<f → f≤1/2 → 168≤f*d^2 → (1+f)*μ d ≤ n → n ≤ d^2/2 → frobGaussSample d n {G | f^2/98 ≤ Phi0closed G} ≥ 1 - ENNReal.ofReal (exp(-f^2*d^2/392))",
+  "barrier_removal_competitor: R ∈ traceSimplex d → 0<ε → ε<1 → 0≤γ → PhiB Z β γ ≤ lossF Z β R b + ε*lossF Z β 1 0 + γ*d*log(1/ε)",
+  "upper_tendsto_zero_conditional: ∃ K₀>0, ∀ K>K₀, ∀ n:ℕ→ℕ, (∀ᶠ d in atTop, (1+fK K d)*μ d ≤ n d) → Tendsto (fun d => fitProb d (n d)) atTop (𝓝 0)"
+ ],
+ "interface_requests": [
+  "Names frobPair/featW etc. live in namespace ...Upper to avoid clashing with A06's tighter/features.lean (frobPair there is entrywise, equal mathematically); unify at integration.",
+  "No model bridge needed: features built from g = √d v on gaussianSample directly."
+ ],
+ "files": [
+  "round_parallel_lean/math/upper/upper_proof.md",
+  "round_parallel_lean/math/upper/ledger_A02.json",
+  "round_parallel_lean/math/upper/report_A02.json"
+ ],
+ "build": {
+  "commands": [
+   "python3 scripts/check_file.py -j 1 tighter/upper_lemmas.lean (ok)",
+   "python3 scripts/check_file.py -j 1 tighter/upper_conditional.lean (ok, 0 errors 0 warnings)",
+   "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.upper_conditional (exit 0)",
+   "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.upper_integrated (exit 0); check_file ok 0 errors 0 warnings",
+   "lake build tighter.upper_integrated2 under lock (success); check_file ok 0/0"
+  ],
+  "axiom_check": "scratch #print axioms: [propext, Classical.choice, Quot.sound] for all listed"
+ }
+}

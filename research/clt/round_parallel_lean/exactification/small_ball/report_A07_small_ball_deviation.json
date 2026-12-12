@@ -1,0 +1,138 @@
+{
+ "worker_id": "A07",
+ "task": "SmallBallDeviation / KSRidgeSmallBall",
+ "summary": "KSRidgeSmallBall discharged unconditionally for the repository sample: ksRidgeSmallBall_wArr (0<d, 0<n, 0<T) gives c=1/3840 and failure ofReal(devRate n d (d/sqrt T) * 4 sqrt 240); devRate_le: for n >= d^2/5, devRate <= 2/sqrt n + 400(sqrt5+5)/sqrt T. With T = A log d the failure -> 0; with constant T it is O(1/sqrt A), not -> 0.",
+ "signatures": "@ksRidgeSmallBall_wArr : ∀ {d n : ℕ},\n  0 < d →\n    0 < n →\n      ∀ {T : ℝ},\n        0 < T →\n          KSRidgeSmallBall (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => quadFeature (√↑d • v i))\n            (1 / 3840) T (ENNReal.ofReal (devRate n d (↑d / √T) / (1 / (4 * √240))))\n@smallBallDeviation_wArr : ∀ {d n : ℕ},\n  0 < d →\n    0 < n →\n      ∀ {a T : ℝ},\n        0 < a →\n          0 < T →\n            SmallBallDeviation (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => √↑d • v i) a T\n              (ENNReal.ofReal (devRate n d (↑d / √T) / a))\n@smallBallDeviation_std : ∀ {d n : ℕ},\n  0 < d →\n    0 < n →\n      ∀ {a T : ℝ},\n        0 < a →\n          0 < T →\n            SmallBallDeviation (MeasureTheory.Measure.pi fun x => stdGaussianPi d) (psdTraceSet d) (fun G => G) a T\n              (ENNReal.ofReal (devRate n d (↑d / √T) / a))\n@devRate_le : ∀ {d n : ℕ},\n  0 < d → ↑d ^ 2 / 5 ≤ ↑n → ∀ {T : ℝ}, 0 < T → devRate n d (↑d / √T) ≤ 2 / √↑n + 400 * (√5 + 5) / √T\n",
+ "formalized": [
+  {
+   "name": "exists_qfBound_signedCov",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_qfBound_signedCov",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "symmetrization",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_symmetrization.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.symmetrization",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "measurePreserving_swapSel",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_symmetrization.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.measurePreserving_swapSel",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "contraction_abs_linear",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_deviation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.contraction_abs_linear",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "abs_frobPair_le_of_QFBound",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_deviation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.abs_frobPair_le_of_QFBound",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sum_abs_sum_sgn_le",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_deviation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sum_abs_sum_sgn_le",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integral_symL_le",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_symL_le",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "continuousOn_popL1",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.continuousOn_popL1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "smallBallDeviation_std",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.smallBallDeviation_std",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "smallBallDeviation_wArr",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.smallBallDeviation_wArr",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "ksRidgeSmallBall_wArr",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_wArr",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "devRate_le",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.devRate_le",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  }
+ ],
+ "build": {
+  "command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.small_ball_assembly",
+  "exit_code": 0,
+  "axioms": "11 checked names: [propext, Classical.choice, Quot.sound]"
+ },
+ "open_gaps": [
+  "Constant-threshold version (A08 HybridSmallBallHyp): failure bound only O(1/sqrt A), does not tend to 0; would need McDiarmid/concentration instead of Markov.",
+  "A02: general-p variant of upper_fixed_integrated to consume p_d = ofReal(4 sqrt240 devRate)."
+ ],
+ "notes": "Operator-norm bound tighter/small_ball_opnorm.lean was produced by a helper agent (volumetric 1/4-net, 9^d points, MGF log-sum-exp), C0=200."
+}

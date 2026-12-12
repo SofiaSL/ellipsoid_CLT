@@ -1,0 +1,773 @@
+{
+ "worker_id": "A06",
+ "items": [
+  {
+   "name": "spectral det",
+   "kind": "lean_decl",
+   "statement": "det(c I + a R) = prod_i (c + a lambda_i(R)) for symmetric real R",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.det_smul_one_add_smul_eq_prod",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "factor positivity",
+   "kind": "lean_decl",
+   "statement": "(c I + a R) PosDef -> 0 < c + a lambda_i(R)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.factor_pos_of_posDef",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "B+(I)=0",
+   "kind": "lean_decl",
+   "statement": "logDetBarrier 1 = 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logDetBarrier_one",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "B_{m,M}(I)=0",
+   "kind": "lean_decl",
+   "statement": "m<1<M -> boxBarrier m M 1 = 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.boxBarrier_one",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "B+ >= 0",
+   "kind": "lean_decl",
+   "statement": "R in traceDomain d (R PosDef, Tr R = d) -> 0 <= -log det R",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logDetBarrier_nonneg",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "B_{m,M} >= 0",
+   "kind": "lean_decl",
+   "statement": "m<1<M, R in boxDomain d m M -> 0 <= boxBarrier m M R",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.boxBarrier_nonneg",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "contraction stays in R_d^o / box / from R_d",
+   "kind": "lean_decl",
+   "statement": "(1-eps)R + eps I in the domain for 0<eps<1 (traceDomain, boxDomain, and from PSD trace-d R)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.contract_mem_traceDomain; contract_mem_boxDomain; contract_psd_mem_traceDomain",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "barrier log cost theta=d",
+   "kind": "lean_decl",
+   "statement": "B+((1-eps)R+eps I) <= B+(I) + d log(1/eps) on R_d^o (and <= d log(1/eps) from any PSD trace-d R)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logDetBarrier_contract_le; logDetBarrier_contract_le_of_psd",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "barrier log cost theta=2d, uniform in m,M",
+   "kind": "lean_decl",
+   "statement": "m<1<M -> B_{m,M}((1-eps)R+eps I) <= B_{m,M}(I) + 2d log(1/eps)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/barriers.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.boxBarrier_contract_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "self-concordance (SC)/(BP) of the barriers",
+   "kind": "lean_decl",
+   "statement": "KS Def 2.7 (SC) and (BP_theta) for -log det and B_{m,M}",
+   "prose_status": "cited (NN94 Prop 5.4.5)",
+   "lean_status": "open",
+   "file": "tighter/barriers.lean",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "Only the consequence used in Lemma 2.11 (log cost) is formalized; (SC) is needed only inside the Lindeberg step and is subsumed by the named hypothesis KSLindebergStep/KSMeanBound."
+   ]
+  },
+  {
+   "name": "F convex along contraction",
+   "kind": "lean_decl",
+   "statement": "F(theta_eps,b_eps) <= F(theta,b) + eps F(ref)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.objF_contract_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS Lemma 2.11 (28)",
+   "kind": "lean_decl",
+   "statement": "0 <= Phi(D,B;beta,gamma) - Phi(D;beta) <= eps F(ref) + gamma B(ref) + gamma theta log(1/eps), with the barrier input as an explicit contraction bound",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ridgePhi_le_barrierPhi; barrierPhi_le_ridgePhi_add",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS (29)",
+   "kind": "lean_decl",
+   "statement": "|Phi_W(D;beta)-Phi_G(D;beta)| <= |Phi^B_W - Phi^B_G| + eps(F_W+F_G)(ref) + 2 gamma B(ref) + 2 gamma theta log(1/eps)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.abs_ridgePhi_sub_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "closure/density step",
+   "kind": "lean_decl",
+   "statement": "if all contractions of theta toward theta_ref lie in D then Phi(D;beta) <= F(theta,b)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ridgePhi_le_objF_of_contract",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Lambda_ref at I",
+   "kind": "lean_decl",
+   "statement": "Lambda_ref <= 1+(1/beta)(1+rho(I)+gamma B(I)); with rho(I)=2, B(I)=0, beta<=1: Lambda_ref <= 4/beta",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lambdaRef_le; lambdaRef_le_four_div",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Lindeberg telescoping (35)",
+   "kind": "lean_decl",
+   "statement": "Psi(W)-Psi(G) = sum_i (Psi(Z^[i+1])-Psi(Z^[i])), pointwise and in expectation; per-row bounds sum to n e",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_lindeberg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.telescope; integral_telescope; abs_integral_sub_le_sum; abs_integral_sub_le_mul",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "leave-one-out decomposition and (36)",
+   "kind": "lean_decl",
+   "statement": "Phi_{i}-Phi_{i-1} = Delta_i(W_i)-Delta_i(G_i); 0 <= Delta_i(z) <= (F^(i)(p)+gamma B(p)-m^(i)) + r_p(z)^2/2n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_lindeberg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.objF_update; barrierPhi_hybrid_sub; insertionCost_nonneg; insertionCost_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "quadratic minimization (42)",
+   "kind": "lean_decl",
+   "statement": "inf_u |u|^2/2 + (r+<w,u>)^2/2N = r^2/(2(N+|w|^2)) (lower bound for all u, attained)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_lindeberg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quad_scalar_lower; quad_lower; quad_attained",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "covariance matching",
+   "kind": "lean_decl",
+   "statement": "expectations of quadratic polynomials agree when first and second moments agree",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_lindeberg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_quadratic_eq_of_moments",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "resolvent comparison",
+   "kind": "lean_decl",
+   "statement": "|r^2/(2(N+l)) - r^2/(2(N+l'))| <= r^2 |l-l'|/(2N^2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_lindeberg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.abs_resolvent_sub_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Chebyshev step (27)",
+   "kind": "lean_decl",
+   "statement": "|EX-EY|<=A, X,Y in L2, t>0 -> P(A+t <= |X-Y|) <= 4(VarX+VarY)/t^2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_probability.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.prob_abs_sub_ge_le_of_mean_var",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "anchor Markov",
+   "kind": "lean_decl",
+   "statement": "Y>=0 integrable, EY<=M, h>0 -> P(h<=Y) <= M/h",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_probability.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.prob_ge_le_of_integral_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "raw comparison probability assembly",
+   "kind": "lean_decl",
+   "statement": "pointwise (29) + mean + variance + anchor -> P(A+t+h+c0 <= |Phi_W-Phi_G|) <= 4V/t^2 + M/h",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_probability.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.prob_raw_comparison",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Frobenius instance",
+   "kind": "lean_decl",
+   "statement": "frobPair, frobRidge = (2/d)||R||_F^2, frobRidge 1 = 2, convexity, <W(g),R> = (g^T R g - Tr R)/sqrt d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.frobRidge_one; frobRidge_segment_le; frobPair_quadFeature",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "fit point (A02 FR first half)",
+   "kind": "lean_decl",
+   "statement": "n>0, HasEllipsoidFit g -> exists R in R_d, b with <W_i,R> = b for all i",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_zero_loss_of_hasEllipsoidFit",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "barrier competitor (A02 BR)",
+   "kind": "lean_decl",
+   "statement": "R in R_d -> Phi(R_d^o,B+;beta,gamma) <= F(R,b) + eps F(I,0) + gamma d log(1/eps)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.barrierPhi_le_of_psd",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "UNSAT reduction KS (16)",
+   "kind": "lean_decl",
+   "statement": "HasEllipsoidFit g -> Phi_W(R_d^o;0)=0; hence Phi_W(R_d^o;0)>0 -> no fit",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ridgePhi_eq_zero_of_hasEllipsoidFit; not_hasEllipsoidFit_of_ridgePhi_pos",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ridge removal, deterministic core (KS Lemma 2.12 / (77))",
+   "kind": "lean_decl",
+   "statement": "small-ball property above T, anchor loss <= B0 < cT, rho+b^2 <= K sigma -> Phi(D;beta) <= Phi(D;0) + beta K T for all beta>=0 (and >= by monotonicity)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ridge_removal.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ridgePhi_mono; ridgePhi_le_ridgePhi_zero_add; ridge_removal_two_sided",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ridge removal, probability form",
+   "kind": "lean_decl",
+   "statement": "P(ridge bound fails) <= p_sb + p_anc",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ridge_removal.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.prob_ridge_removal",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "n * ksStepError identity",
+   "kind": "lean_decl",
+   "statement": "n * C L^2 (gamma^-1/2 n^-3/2 + n^-2 sqrt(dimV)(tau/lam+1)) = C L^2((n gamma)^-1/2 + sqrt(dimV)(tau/lam+1)/n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mul_ksStepError",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS (25) from per-row hypothesis",
+   "kind": "lean_decl",
+   "statement": "KSLindebergStep e -> |E Phi^B_W - E Phi^B_G| <= n e",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksMean_of_step",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ComparisonIntegrability",
+    "KSLindebergStep"
+   ]
+  },
+  {
+   "name": "raw comparison (generic domain)",
+   "kind": "lean_decl",
+   "statement": "P(n e + t + h + 2gamma B(I) + 2 gamma theta log(1/eps) <= |Phi_W(D;beta)-Phi_G(D;beta)|) <= 4V/t^2 + eps M/h",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.raw_comparison_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean"
+   ]
+  },
+  {
+   "name": "raw comparison R_d^o (theta=d, eps=1/n)",
+   "kind": "lean_decl",
+   "statement": "P(n e + t + h + 2 gamma d log n <= |...|) <= 4V/t^2 + M/(n h)",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.raw_comparison_traceDomain_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean"
+   ]
+  },
+  {
+   "name": "raw comparison box (theta=2d, uniform in m,M)",
+   "kind": "lean_decl",
+   "statement": "P(n e + t + h + 4 gamma d log n <= |...|) <= 4V/t^2 + M/(n h)",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.raw_comparison_boxDomain_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean"
+   ]
+  },
+  {
+   "name": "UNSAT assembly (joint space)",
+   "kind": "lean_decl",
+   "statement": "P(fit) <= 4V/t^2 + M/(n h) + p_sb + p_anc + P(Phi_G(R_d^o;0) <= n e + t + h + 2 gamma d log n + beta T)",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_prob_le_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "ComparisonIntegrability",
+    "KSLindebergStep",
+    "KSVariance",
+    "KSAnchorMean",
+    "KSRidgeSmallBall",
+    "KSRidgeAnchor"
+   ]
+  },
+  {
+   "name": "UNSAT assembly (decoupled, A02 interface)",
+   "kind": "lean_decl",
+   "statement": "E Phi^B_G > A + beta T + h' + gamma d log(1/eps) + h -> P(fit) <= p_sb + eps M/h' + V/h^2",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_conditional",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "KSMeanBound",
+    "KSVarianceW",
+    "KSRidgeSmallBall (on R_d)",
+    "MemLp/integrability and anchor mean as explicit hypotheses"
+   ]
+  },
+  {
+   "name": "KSLindebergStep / KSMeanBound",
+   "kind": "interface",
+   "statement": "KS Thm 2.9 (25): per-row |E Phi(Z^[i+1]) - E Phi(Z^[i])| <= C Lambda^2(gamma^-1/2 n^-3/2 + n^-2 sqrt(dimV)(tau/lambda+1)) (or the decoupled mean bound)",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSLindebergStep",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "KSVariance / KSVarianceW",
+   "kind": "interface",
+   "statement": "KS (26): Var Phi^B <= C Lambda^2/n",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSVariance",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "ComparisonIntegrability",
+   "kind": "interface",
+   "statement": "integrability of hybrid values, L2 of barrier values, integrability of F(I,0)",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ComparisonIntegrability",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "KSAnchorMean",
+   "kind": "interface",
+   "statement": "E[F_W(I,0;beta)+F_G(I,0;beta)] <= M (true value 2(1+2 beta))",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSAnchorMean",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "KSRidgeSmallBall",
+   "kind": "interface",
+   "statement": "KS (76) small-ball event failure probability <= p_sb (Lemma 4.3 + KM15)",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSRidgeSmallBall",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "KSRidgeAnchor",
+   "kind": "interface",
+   "statement": "Chebyshev event (1/n) sum <Z_i,I>^2 <= B0 failure probability <= p_anc",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSRidgeAnchor",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "RegularFeature / KSFeatureRegularity",
+   "kind": "interface",
+   "statement": "KS Def 2.5 / Prop 2.6 (recorded only)",
+   "prose_status": "cited (KS arXiv:2608.27372)",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/comparison_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RegularFeature",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "KSAnchorMean (actual side) discharged",
+   "kind": "lean_decl",
+   "statement": "E F_W(I,0;beta) = 1+2beta under stdGaussianSample d n (d,n>=1); E(chi^2_d - d)^2 = 2d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_anchor.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_objF_anchor; integral_chiSq_sub_sq",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "anchor in L2",
+   "kind": "lean_decl",
+   "statement": "F_W(I,0;beta) in L2(stdGaussianSample d n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_anchor.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.memLp_objF_anchor",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "measurability of the barrier objective",
+   "kind": "lean_decl",
+   "statement": "g -> Phi_W(R_d^o,B+;beta,gamma) measurable (countable dense infimum of continuous functions)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_anchor.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.iInf_eq_iInf_dense; measurable_barrierPhi_std",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "L2 of the barrier objective",
+   "kind": "lean_decl",
+   "statement": "Phi_W(R_d^o,B+;beta,gamma) in L2 (0 <= Phi <= F_W(I,0))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_anchor.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.memLp_barrierPhi_std",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "decoupled UNSAT, actual model, side conditions removed",
+   "kind": "lean_decl",
+   "statement": "P(fit) <= p_sb + eps(1+2beta)/h' + V/h^2 given KSMeanBound, KSVarianceW, KSRidgeSmallBall and the Gaussian-mean gap",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_anchor.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_std",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "KSMeanBound",
+    "KSVarianceW",
+    "KSRidgeSmallBall"
+   ]
+  },
+  {
+   "name": "Gaussian even moments",
+   "kind": "lean_decl",
+   "statement": "E(h^2)^m = prod_{j<m}(1+2j); E(h^2-1)=0, E(h^2-1)^2=2, E(h^2-1)^4=60",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_moments.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_sq_pow_gaussian; integral_sqsub_four",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "independent-sum fourth moment",
+   "kind": "lean_decl",
+   "statement": "iIndep centered X_i with E X^4 <= K (E X^2)^2, K>=3 -> E(sum X)^4 <= K (sum E X^2)^2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_indep.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.iIndep_sum_fourth_moment",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "rotation invariance of N(0,I_d)",
+   "kind": "lean_decl",
+   "statement": "stdGaussian ℝ = N(0,1); (stdGaussianPi d).map (O *ᵥ ·) = stdGaussianPi d for OᵀO=1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_regularity.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stdGaussian_real; stdGaussianPi_map_mulVec",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "(F1) for actual W (KS Prop 2.6, F1 half)",
+   "kind": "lean_decl",
+   "statement": "E<W,θ>^4 <= 15((2/d)||θ||_F^2)^2 for all θ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_regularity.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.actual_feature_F1",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "covariance of actual W",
+   "kind": "lean_decl",
+   "statement": "symmetric R: E<W,R>=0, E<W,R>^2 = frobRidge R",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_regularity.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.actual_feature_moments",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "residual fourth moment (KS (38) for W)",
+   "kind": "lean_decl",
+   "statement": "E(b-<W,θ>)^4 <= 120 (frobRidge θ + b^2)^2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_regularity.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_resid_fourth_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS (26) for W (KSVarianceW discharged)",
+   "kind": "lean_decl",
+   "statement": "Var Phi_W(R_d^o,B+;β,γ) <= 60(30+8β^2)/(nβ^2) for β>0, γ>=0, via A05 efronStein_pi",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/comparison_variance.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.variance_barrierPhi_std_le",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "decoupled UNSAT with variance discharged",
+   "kind": "lean_decl",
+   "statement": "P(fit) <= p_sb + ε(1+2β)/h' + 60(30+8β^2)/(nβ^2 h^2), given KSMeanBound, KSRidgeSmallBall, Gaussian-mean gap",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/comparison_variance.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_prob_le_decoupled_std'",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "KSMeanBound",
+    "KSRidgeSmallBall"
+   ]
+  },
+  {
+   "name": "(F2) for actual W (KS Prop 2.6, F2 half)",
+   "kind": "lean_decl",
+   "statement": "orthonormal symmetric b, symmetric T: Var(sum T_jk Y_j Y_k) <= (30000/d) sum T^2, Y_j=<W,b_j>, g~N(0,I_d); via A05 efronStein_pi",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_F2.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.actual_feature_F2; actual_feature_F2_for_prop_2_16",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "(F1) for Gaussian G (KS (18))",
+   "kind": "lean_decl",
+   "statement": "E<G,θ>^4 <= 3((2/d)||θ||^2)^2 under stdGaussian (MatE d), G = featG row",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_gaussian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gaussian_feature_F1; gaussian_feature_moments",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "integrability of Phi_G (A04 gap hint)",
+   "kind": "lean_decl",
+   "statement": "barrierPhi (traceDomain d) ... (featG X) β γ integrable and measurable under designMeasure",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/features_gaussian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_barrierPhi_featG; measurable_barrierPhi_featG",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS Prop 3.3 deterministic (certificate)",
+   "kind": "lean_decl",
+   "statement": "GramRIP v I ε (ε<=1/2), ColBound v I B (B>0), x supported on I => NucGe (adjMap v x) (l1 x / (d^{-3/2}((1+2ε√|I|)B+2|I|)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_sparse.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sparse_nucGe",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS (44) => (48) at sample level",
+   "kind": "lean_decl",
+   "statement": "d large: KS44Good C C0 v => SparseGood (1/(C²+2C³√C0+2C0)) C0 v",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_sparse.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sparseGood_of_ks44Good",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KSSparseHyp from KS44Hyp",
+   "kind": "lean_decl",
+   "statement": "KS44Hyp m -> KSSparseHyp m, every m",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_sparse.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksSparseHyp_of_ks44",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "KS44Hyp (KS Prop 3.1 (44): ALPTJ RIP for Q_I + ||X_I||_op)"
+   ]
+  },
+  {
+   "name": "lower side with KS44Hyp",
+   "kind": "lean_decl",
+   "statement": "A03 lower_tendsto_one_final with hsp replaced by h44 : KS44Hyp (mMinus (fK K))",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lower_corollary.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final_ks44",
+   "axioms": "propext, Classical.choice, Quot.sound",
+   "remaining_assumptions": [
+    "KS44Hyp",
+    "KSLightTailHyp",
+    "KSUpperHyp",
+    "KSDualityLemma",
+    "hcmp",
+    "hwit"
+   ]
+  },
+  {
+   "name": "KS44Hyp",
+   "kind": "interface",
+   "statement": "∀ C0>0, ∃ C>0, P(¬KS44Good C C0 v) → 0 under stdGaussianSample d (m d)",
+   "prose_status": "cited (KS Prop 3.1 via ALPTJ Thm 3.3/(46)-(47))",
+   "lean_status": "named hypothesis (open)",
+   "file": "tighter/exact_sparse.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS44Hyp",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved"
+   ]
+  }
+ ]
+}

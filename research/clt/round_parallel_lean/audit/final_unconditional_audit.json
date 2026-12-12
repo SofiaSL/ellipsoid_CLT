@@ -1,0 +1,39 @@
+{
+ "auditor": "A09",
+ "date": "2026-12-09",
+ "target": "tighter/main.lean: relativeWindow_one_fourteenth_log, relativeWindow_one_fifteenth, relativeWindow_one_eighth (no hypotheses), via alptj51c (tighter/alptj_w3_final.lean)",
+ "verdict": "accept",
+ "build": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.main -> exit 0, 'Build completed successfully (20553 jobs)', no error/sorry lines in the raw log.",
+ "axioms": "lake env lean scratch (exit 0): relativeWindow_one_fourteenth_log, relativeWindow_one_fifteenth, relativeWindow_one_eighth and alptj51c each depend only on [propext, Classical.choice, Quot.sound].",
+ "import_closure_scan": "Recursive scan of all 1152 project-local modules imported by tighter.main (comments stripped): no sorry, native_decide, top-level axiom, admit, implemented_by or extern.",
+ "statements_checked_via_#check/#print": {
+  "relativeWindow_one_fourteenth_log": "exists K, 0 < K and RelativeWindow (fK K)",
+  "relativeWindow_one_fifteenth": "RelativeWindow (fun d => d^(-1/15))",
+  "relativeWindow_one_eighth": "exists K', 0 < K' and RelativeWindow (fun d => K' * d^(-1/8))",
+  "RelativeWindow f": "CenteredWindow center f",
+  "CenteredWindow c f": "for all m : N -> N, (eventually m d <= (1 - f d) c d implies fitProb d (m d) -> 1) and (eventually (1 + f d) c d <= m d implies fitProb d (m d) -> 0)",
+  "center": "d(d+1)/4",
+  "fK K d": "K * d^(-1/14) * logScale(d)^(5/14), with logScale d = log(e * max 1 d) = log(e d) for d >= 1",
+  "fitProb": "EllipsoidFitting.fitProb (model/basic.lean, the only definition in the project): gaussianSample d m {v | HasEllipsoidFit v}",
+  "gaussianSample/gaussianPoint": "Measure.pi of d iid gaussianReal 0 (1/d), i.e. N(0, I_d/d) points, m iid",
+  "HasEllipsoidFit": "exists Lambda PosSemidef with v_i^T Lambda v_i = 1 for all i (singular allowed)"
+ },
+ "Q1_statements": "verified. They use the repository's fitProb, Gaussian points with covariance I_d/d, the PSD fit event, center d(d+1)/4, and fK as specified. There is no shadowing definition of fitProb or center.",
+ "Q2_axioms_and_closure": "verified independently (above).",
+ "Q3_ALPTJ_definitions": {
+  "ALPTJ51c": "Faithful to ALPTJ Thm 5.1 (5.1), r=1. Exists C0>0, for all n, N, 1<=m<=N, theta in (0,1/4), K>=1, centered rows with weak psi_1 <= psi, and every c>=0. The event is {all |X_i| <= c} together with B_m^2 > max(B^2, cB, 24 theta c^2), where B = C0 psi K sqrt(m) log(2N/(theta m)). Its probability is <= (1+3 log m) exp(-2K sqrt(m) log(2N/(theta m))). Not vacuous: the event is generally nonempty and the bound is < 1 (for m=1, K=1 it is about e^(-4.16)). The constant C0 = 41472 is existential, so the gap between 36 gamma^2 and 6 gamma^2 is immaterial. The centering hypothesis is present (it matches the paper's Def. 2.2); being unused only makes the proved result stronger.",
+  "BmLe": "(3.2): |(|sum z_i X_i|^2 - sum z_i^2 |X_i|^2)| <= b^2 for every m-sparse unit z. Correct.",
+  "Psi1Le": "Def. 2.1 Orlicz psi_1: psi>0, exp(|Y|/psi) integrable with integral <= 2. Correct, applied to every unit linear form (Def. 2.2 weak norm).",
+  "AmLe": "(Sec. 5) |sum z_i X_i| <= a for every m-sparse unit z. Correct.",
+  "ALPTJ52": "Same event, with B replaced by 6 gamma(m,N,psi,theta,K,l) and probability (1+2l) exp(-2K R(m,N,theta,l)) for 2^l <= m: the (5.2) form. It is now a proved theorem (alptj52), not a hypothesis. Its departures from the paper (alpha_k, constants, sign-flipped nets) are kernel-checked and irrelevant to the meaning of the final theorems.",
+  "ALPTJNetExists": "An eps-net of B_2 \u2229 alpha B_inf \u2229 R^E of size <= (3/eps)^|E|. It is true (standard volumetric bound; the net may be taken inside the set) and is used only inside the proved chain."
+ },
+ "Q4_vacuity": "No hypothesis remains, so the only question is whether the final predicate is meaningful, and it is. Because f(d) -> 0, both premises of CenteredWindow are satisfiable (e.g. m = floor((1-f)mu_d) and m = ceil((1+f)mu_d)). The conclusions are genuine limits of the actual fit probability. The predicate is not trivially true: the lower clause would force a fit at n ~ (1-f)d^2/4, and the upper clause would force no fit at (1+f)d^2/4. Intermediate definitions (KSFrobUpperHyp, KS44UniformLog2Hyp, RowLocalG, LOOScaleMoments, ...) are now discharged by kernel-checked proofs. Even a vacuously satisfiable intermediate definition could not empty a hypothesis-free conclusion about fitProb.",
+ "comparison": "Relative to the prior unconditional source (any fixed relative exponent c < 1/15), the new results are: exponent exactly 1/15; K d^(-1/14) L^(5/14); and K' d^(-1/8). d^(-1/8) is the strongest, an absolute half-width of order d^(15/8). The d^(-1/8) value is consistent with the program's fluctuation scale (gap f^2 ~ d^(-1/4), far above the O(1/d) fluctuation of Phi_G).",
+ "remaining_limitations": [
+  "Only the asymptotic Tendsto form is proved; no explicit failure rates or d0 are formalized.",
+  "Constants K, K' are existential, not explicit.",
+  "False or stale definitions (ALPTJ33, KS44Good, KS44Hyp/KS44Uniform) and the free-nu lower_tendsto_one_conditional remain in tighter/ as unused Props and theorems. Mark them deprecated so nobody cites them.",
+  "Not re-verified by me in this pass: the coordinator's hash check of challenge.lean, solution.lean and model/basic.lean, and the main-build/scripts/check_axioms.lean run (reported passing). model/basic.lean content was inspected and matches the intended model."
+ ]
+}

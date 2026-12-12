@@ -1,0 +1,280 @@
+{
+ "worker_id": "A11",
+ "items": [
+  {
+   "name": "ksLightTailHyp_of_fixedPair",
+   "kind": "lean_decl",
+   "statement": "{m : ℕ → ℕ} (hm : ∀ᶠ d in atTop, (m d : ℝ) ≤ d^2) (hup : KSUpperHyp m) (hfp : KSFixedPairHyp m) : KSLightTailHyp m",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksLightTailHyp_of_fixedPair",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "KSUpperHyp m, KSFixedPairHyp m"
+  },
+  {
+   "name": "lower_tendsto_one_final4_lighttail",
+   "kind": "lean_decl",
+   "statement": "{K Cm n0 : ℝ} (hK : 0 < K) (hCm : 0 ≤ Cm) (hmean : LowerKSMeanInput Cm n0) (hup : KSUpperHyp (mMinus (fK K))) (h44 : KS44Hyp (mMinus (fK K))) (hfp : KSFixedPairHyp (mMinus (fK K))) (n : ℕ → ℕ) (hn : ∀ᶠ d in atTop, (n d : ℝ) ≤ (1 - fK K d) * center d) : Tendsto (fun d => fitProb d (n d)) atTop (𝓝 1)",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_lighttail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "LowerKSMeanInput, KSUpperHyp, KS44Hyp, KSFixedPairHyp"
+  },
+  {
+   "name": "tendsto_lightTail_count",
+   "kind": "lean_decl",
+   "statement": "union-bound count (k+1)(m+1)^k(2·headN+1)^k e^{-τd²} → 0, k = ⌊C0 d log d⌋₊, given m d ≤ d² eventually",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_lightTail_count",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "tendsto_normBad_rate",
+   "kind": "lean_decl",
+   "statement": "P(¬NormGood) → 0 when m d ≤ d² eventually",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_normBad_rate",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lightTailBad_le",
+   "kind": "lean_decl",
+   "statement": "per-d union bound: P(¬LightTailGood K γ C0) ≤ P(¬UpperGood Cu) + P(¬NormGood) + P(Gᶜ) + ((k+1)(m+1)^k(2 headN+1)^k ⌊(1+2/(γ/(2Cu)))^m⌋₊) · p, for any G, p bounding the fixed-pair events",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lightTailBad_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lightTail_net_cover",
+   "kind": "lean_decl",
+   "statement": "deterministic net reduction: UpperGood Cu ∧ NormGood ∧ ¬LightTailGood ⇒ ∃ I, net points h₀,t₀ with NucLe (adjMap v (h₀+t₀)) (2γd)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lightTail_net_cover",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "exists_l2_net",
+   "kind": "lean_decl",
+   "statement": "S ⊆ unit ball (sqSum ≤ 1), δ>0 ⇒ ∃ F ⊆ S finite, |F| ≤ (1+2/δ)^n, δ-net in l2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_l2_net",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "exists_l1_grid_net",
+   "kind": "lean_decl",
+   "statement": "heads supported on I, |I| ≤ k, l1 ≤ R: l1-net of radius r, size ≤ (2⌈R(k+1)/r⌉₊+1)^k, supported on I",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_l1_grid_net",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "card_filter_card_le",
+   "kind": "lean_decl",
+   "statement": "#{I ⊆ Fin n : |I| ≤ k} ≤ (k+1)(n+1)^k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.card_filter_card_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "nucLe_adjMap_l1",
+   "kind": "lean_decl",
+   "statement": "NormGood v ⇒ NucLe (adjMap v x) (3√d · l1 x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.nucLe_adjMap_l1",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "normBad_le",
+   "kind": "lean_decl",
+   "statement": "stdGaussianSample d m {¬NormGood} ≤ m · ofReal(2 e^{-d/8})",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.normBad_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "rectNucLe_offBlock",
+   "kind": "lean_decl",
+   "statement": "M symmetric, injective disjoint eU eJ, NucLe M s ⇒ RectNucLe (offBlock eU eJ M) (s/2)  (KS (54)/(58))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail_offdiag.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.rectNucLe_offBlock",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "rectNucLe_offBlock_adjMap",
+   "kind": "lean_decl",
+   "statement": "NucLe (adjMap v x) (2γd) ⇒ RectNucLe (offBlock eU eJ (adjMap v x)) (γd)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail_offdiag.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.rectNucLe_offBlock_adjMap",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "KSFixedPairHyp",
+   "kind": "interface",
+   "statement": "def KSFixedPairHyp (m : ℕ → ℕ) : Prop := ∀ Cu : ℝ, 0 < Cu → ∃ K γ τ : ℝ, 0 < K ∧ 0 < γ ∧ 0 < τ ∧ ∀ C0 : ℝ, 0 < C0 → ∃ G : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ), Tendsto (fun d => stdGaussianSample d (m d) (G d)ᶜ) atTop (𝓝 0) ∧ ∀ᶠ d : ℕ in atTop, ∀ I : Finset (Fin (m d)), (I.card : ℝ) ≤ C0 * d * Real.log d → ∀ h t : Fin (m d) → ℝ, (∀ i, i ∉ I → h i = 0) → (∀ i, i ∈ I → t i = 0) → IsLight K d t → sqSum t = 1 → stdGaussianSample d (m d) (G d ∩ {v | NucLe (adjMap v (h + t)) (2 * γ * d)}) ≤ ENNReal.ofReal (Real.exp (-(τ * d ^ 2)) / (1 + 4 * Cu / γ) ^ (m d))",
+   "prose_status": "proved (prose) in KS 2608.27372 Section 3.5 (eq. (61)) modulo KS Prop 3.1 in dimension p (Lemma 3.12), Lemma 3.10 (Urysohn), Prop 2.4 (replaceable by Gaussian density bound for Gaussian x)",
+   "lean_status": "open (named hypothesis)",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSFixedPairHyp",
+   "axioms": "n/a",
+   "remaining_assumptions": "itself"
+  },
+  {
+   "name": "lightTail_tendsto_of_fixedPair",
+   "kind": "lean_decl",
+   "statement": "per-sequence, explicit constants: m ≤ d² eventually, Tendsto P(¬UpperGood Cu) → 0, G with P(Gᶜ)→0, FixedPairBound m Cu K γ τ C0 G ⇒ Tendsto P(¬LightTailGood K γ C0) → 0",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lightTail_tendsto_of_fixedPair",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "named inputs as stated"
+  },
+  {
+   "name": "lightTailUniform_of_fixedPair",
+   "kind": "lean_decl",
+   "statement": "uniform in m: (∀ m ≤ 3d²/10, P(¬UpperGood Cu)→0) → KSFixedPairUniform Cu K γ τ → ∀ C0>0, ∀ m ≤ 3d²/10, P(¬LightTailGood K γ C0) → 0",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lightTailUniform_of_fixedPair",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "KSUpperUniform-type input, KSFixedPairUniform"
+  },
+  {
+   "name": "ksLightTailUniform_of_fixedPair",
+   "kind": "lean_decl",
+   "statement": "(hCu : 0 < Cu) (hγ : 0 < γ) (hτ : 0 < τ) (hup : Stretch.KSUpperUniform Cu) (hfp : KSFixedPairUniform Cu K γ τ) (hC0 : 0 < C0) : Stretch.KSLightTailUniform K γ C0",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_uniform.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksLightTailUniform_of_fixedPair",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "Stretch.KSUpperUniform Cu, KSFixedPairUniform Cu K γ τ"
+  },
+  {
+   "name": "lemma312_trace_ge",
+   "kind": "lean_decl",
+   "statement": "KS Lemma 3.12 deterministic: FrobUpperGood C z, 8C² ≤ εK, p ≤ d, sqSum t = 1, tᵢ² ≤ 1/(Kd), orthonormal e : Fin k → ℝ^p with εp ≤ k ⇒ k/4 ≤ ∑ⱼ eⱼᵀ covT z t eⱼ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail_rank.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lemma312_trace_ge",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "exists_rows_loewner",
+   "kind": "lean_decl",
+   "statement": "spectral step: trace bound on all orthonormal k-families ⇒ ∃ m > p − k, E with E Eᵀ = 1 and LoewnerLB (E A Eᵀ) μ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_lighttail_rank.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_rows_loewner",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "cor313_rows",
+   "kind": "lean_decl",
+   "statement": "KS Lemma 3.12/Cor 3.13 deterministic row form: ∃ m ≥ (1−ε)p, E E ᵀ = 1, LoewnerLB (E covT z t Eᵀ) (1/4) (input form of A03's lt_block_bound)",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_rank.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.cor313_rows",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "FrobUpperGood (A04's def, tighter/exact_upper_uniform_conditional.lean) as deterministic premise"
+  },
+  {
+   "name": "KSFixedPairUniform",
+   "kind": "interface",
+   "statement": "def KSFixedPairUniform (Cu K γ τ : ℝ) : Prop := ∀ C0 > 0, ∀ m : ℕ → ℕ, (∀ᶠ d, (m d:ℝ) ≤ 3d²/10) → ∃ G, Tendsto (P (G d)ᶜ) atTop (𝓝 0) ∧ FixedPairBound m Cu K γ τ C0 G",
+   "prose_status": "KS (61), uniform in m",
+   "lean_status": "open (named hypothesis; tower with A12, Lemma 3.10 with A13)",
+   "file": "tighter/exact_lighttail_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KSFixedPairUniform",
+   "axioms": "n/a",
+   "remaining_assumptions": "itself"
+  },
+  {
+   "name": "ksLightTailUniform_of_alptj_cov",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → NucCoveringHyp → ∃ Cu K γ > 0, Stretch.KSUpperUniform Cu ∧ ∀ C0 > 0, Stretch.KSLightTailUniform K γ C0",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_final_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksLightTailUniform_of_alptj_cov",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "ALPTJ33, NucCoveringHyp"
+  },
+  {
+   "name": "ksLightTailHyp_of_alptj_cov",
+   "kind": "lean_decl",
+   "statement": "ALPTJ33 → NucCoveringHyp → (m ≤ 3d²/10 eventually) → KSLightTailHyp m",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_final_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksLightTailHyp_of_alptj_cov",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "ALPTJ33, NucCoveringHyp"
+  },
+  {
+   "name": "lower_tendsto_one_final4_frob_cov",
+   "kind": "lean_decl",
+   "statement": "final4 with hlt replaced by KSFrobUpperHyp + NucCoveringHyp",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_final_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_frob_cov",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "LowerKSMeanInput, KSUpperHyp, KS44Hyp, KSFrobUpperHyp, NucCoveringHyp"
+  },
+  {
+   "name": "lower_tendsto_one_final4_alptj_cov",
+   "kind": "lean_decl",
+   "statement": "final4 with hup, hlt replaced by ALPTJ33 + NucCoveringHyp",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/exact_lighttail_final_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_tendsto_one_final4_alptj_cov",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "LowerKSMeanInput, ALPTJ33, KS44Hyp, NucCoveringHyp"
+  }
+ ]
+}

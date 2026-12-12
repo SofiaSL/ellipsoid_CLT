@@ -1,0 +1,331 @@
+{
+ "worker_id": "A07",
+ "task": "gaussian_concentration",
+ "items": [
+  {
+   "name": "map_sumRot",
+   "kind": "lean_decl",
+   "statement": "@map_sumRot : ∀ {n : ℕ} (θ : ℝ), MeasureTheory.Measure.map (sumRot θ) (MeasureTheory.Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1) = MeasureTheory.Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_rotation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.map_sumRot",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "measurePreserving_pairRot",
+   "kind": "lean_decl",
+   "statement": "@measurePreserving_pairRot : ∀ {n : ℕ} (θ : ℝ), MeasureTheory.MeasurePreserving (pairRot θ) ((EllipsoidFitting.TighterWindow.stdGaussianPi n).prod (EllipsoidFitting.TighterWindow.stdGaussianPi n)) ((EllipsoidFitting.TighterWindow.stdGaussianPi n).prod (EllipsoidFitting.TighterWindow.stdGaussianPi n))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_rotation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.measurePreserving_pairRot",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_exp_mul_gaussianReal",
+   "kind": "lean_decl",
+   "statement": "lintegral_exp_mul_gaussianReal : ∀ (a : ℝ), ∫⁻ (w : ℝ), ENNReal.ofReal (Real.exp (a * w)) ∂ProbabilityTheory.gaussianReal 0 1 = ENNReal.ofReal (Real.exp (a ^ 2 / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_rotation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_exp_mul_gaussianReal",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_exp_sum_mul",
+   "kind": "lean_decl",
+   "statement": "@lintegral_exp_sum_mul : ∀ {n : ℕ} (a : Fin n → ℝ), ∫⁻ (w : Fin n → ℝ), ENNReal.ofReal (Real.exp (∑ i, a i * w i)) ∂EllipsoidFitting.TighterWindow.stdGaussianPi n = ENNReal.ofReal (Real.exp (∑ i, a i ^ 2 / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_rotation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_exp_sum_mul",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "fderiv_apply_eq_sum",
+   "kind": "lean_decl",
+   "statement": "@fderiv_apply_eq_sum : ∀ {n : ℕ} (f : (Fin n → ℝ) → ℝ) (x v : Fin n → ℝ), (fderiv ℝ f x) v = ∑ i, v i * gradVec f x i",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.fderiv_apply_eq_sum",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sum_sq_gradVec_le",
+   "kind": "lean_decl",
+   "statement": "@sum_sq_gradVec_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, GradBound f L → ∀ (x : Fin n → ℝ), ∑ i, gradVec f x i ^ 2 ≤ L ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.sum_sq_gradVec_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_exp_fderiv_le",
+   "kind": "lean_decl",
+   "statement": "@lintegral_exp_fderiv_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, GradBound f L → ∀ (u : Fin n → ℝ) (c : ℝ), ∫⁻ (w : Fin n → ℝ), ENNReal.ofReal (Real.exp (c * (fderiv ℝ f u) w)) ∂EllipsoidFitting.TighterWindow.stdGaussianPi n ≤ ENNReal.ofReal (Real.exp (c ^ 2 * L ^ 2 / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_exp_fderiv_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sub_eq_integral_pairRot",
+   "kind": "lean_decl",
+   "statement": "@sub_eq_integral_pairRot : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ (p : (Fin n → ℝ) × (Fin n → ℝ)), f p.1 - f p.2 = ∫ (θ : ℝ) in 0..Real.pi / 2, dirDeriv f (pairRot θ p)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.sub_eq_integral_pairRot",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "exp_mul_integral_le",
+   "kind": "lean_decl",
+   "statement": "@exp_mul_integral_le : ∀ {D : ℝ → ℝ}, Continuous D → ∀ (c : ℝ), Real.exp (c * ∫ (θ : ℝ) in 0..Real.pi / 2, D θ) ≤ 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.exp (c * (Real.pi / 2) * D θ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.exp_mul_integral_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_exp_sub_le",
+   "kind": "lean_decl",
+   "statement": "@lintegral_exp_sub_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, GradBound f L → ∀ (l : ℝ), ∫⁻ (p : (Fin n → ℝ) × (Fin n → ℝ)), ENNReal.ofReal (Real.exp (l * (f p.1 - f p.2))) ∂(EllipsoidFitting.TighterWindow.stdGaussianPi n).prod (EllipsoidFitting.TighterWindow.stdGaussianPi n) ≤ ENNReal.ofReal (Real.exp (l ^ 2 * Real.pi ^ 2 * L ^ 2 / 8))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_exp_sub_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "norm_fderiv_le",
+   "kind": "lean_decl",
+   "statement": "@norm_fderiv_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 ≤ L → GradBound f L → ∀ (x : Fin n → ℝ), ‖fderiv ℝ f x‖ ≤ L * √↑n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.norm_fderiv_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integrable_of_gradBound",
+   "kind": "lean_decl",
+   "statement": "@integrable_of_gradBound : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, 0 ≤ L → GradBound f L → MeasureTheory.Integrable f (EllipsoidFitting.TighterWindow.stdGaussianPi n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.integrable_of_gradBound",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "ofReal_exp_neg_mean_le",
+   "kind": "lean_decl",
+   "statement": "@ofReal_exp_neg_mean_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, MeasureTheory.Integrable f (EllipsoidFitting.TighterWindow.stdGaussianPi n) → Continuous f → ∀ (l : ℝ), ENNReal.ofReal (Real.exp (-(l * ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n))) ≤ ∫⁻ (y : Fin n → ℝ), ENNReal.ofReal (Real.exp (-(l * f y))) ∂EllipsoidFitting.TighterWindow.stdGaussianPi n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.ofReal_exp_neg_mean_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_exp_centered_le",
+   "kind": "lean_decl",
+   "statement": "@lintegral_exp_centered_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, 0 ≤ L → GradBound f L → ∀ (l : ℝ), ∫⁻ (x : Fin n → ℝ), ENNReal.ofReal (Real.exp (l * (f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n))) ∂EllipsoidFitting.TighterWindow.stdGaussianPi n ≤ ENNReal.ofReal (Real.exp (l ^ 2 * Real.pi ^ 2 * L ^ 2 / 8))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_exp_centered_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "gaussian_concentration_upper",
+   "kind": "lean_decl",
+   "statement": "@gaussian_concentration_upper : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, 0 < L → GradBound f L → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n} ≤ ENNReal.ofReal (Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_upper",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "gradBound_neg",
+   "kind": "lean_decl",
+   "statement": "@gradBound_neg : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, GradBound f L → GradBound (fun x => -f x) L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.gradBound_neg",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "gaussian_concentration",
+   "kind": "lean_decl",
+   "statement": "@gaussian_concentration : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, 0 < L → GradBound f L → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integral_sq_gaussianReal_std",
+   "kind": "lean_decl",
+   "statement": "integral_sq_gaussianReal_std : ∫ (x : ℝ), x ^ 2 ∂ProbabilityTheory.gaussianReal 0 1 = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.integral_sq_gaussianReal_std",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integral_coord_mul",
+   "kind": "lean_decl",
+   "statement": "@integral_coord_mul : ∀ {n : ℕ} (i j : Fin n), ∫ (w : Fin n → ℝ), w i * w j ∂EllipsoidFitting.TighterWindow.stdGaussianPi n = if i = j then 1 else 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.integral_coord_mul",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integral_sq_linear",
+   "kind": "lean_decl",
+   "statement": "@integral_sq_linear : ∀ {n : ℕ} (a : Fin n → ℝ), ∫ (w : Fin n → ℝ), (∑ i, a i * w i) ^ 2 ∂EllipsoidFitting.TighterWindow.stdGaussianPi n = ∑ i, a i ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.integral_sq_linear",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_sq_fderiv",
+   "kind": "lean_decl",
+   "statement": "@lintegral_sq_fderiv : ∀ {n : ℕ} (f : (Fin n → ℝ) → ℝ) (u : Fin n → ℝ), ∫⁻ (w : Fin n → ℝ), ENNReal.ofReal ((fderiv ℝ f u) w ^ 2) ∂EllipsoidFitting.TighterWindow.stdGaussianPi n = ENNReal.ofReal (∑ i, gradVec f u i ^ 2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_sq_fderiv",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sq_integral_le",
+   "kind": "lean_decl",
+   "statement": "@sq_integral_le : ∀ {D : ℝ → ℝ}, Continuous D → (∫ (θ : ℝ) in 0..Real.pi / 2, D θ) ^ 2 ≤ Real.pi / 2 * ∫ (θ : ℝ) in 0..Real.pi / 2, D θ ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.sq_integral_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sq_sub_le_integral",
+   "kind": "lean_decl",
+   "statement": "@sq_sub_le_integral : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ (p : (Fin n → ℝ) × (Fin n → ℝ)), (f p.1 - f p.2) ^ 2 ≤ Real.pi / 2 * ∫ (θ : ℝ) in 0..Real.pi / 2, dirDeriv f (pairRot θ p) ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.sq_sub_le_integral",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "lintegral_sq_sub_le",
+   "kind": "lean_decl",
+   "statement": "@lintegral_sq_sub_le : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∫⁻ (p : (Fin n → ℝ) × (Fin n → ℝ)), ENNReal.ofReal ((f p.1 - f p.2) ^ 2) ∂(EllipsoidFitting.TighterWindow.stdGaussianPi n).prod (EllipsoidFitting.TighterWindow.stdGaussianPi n) ≤ ENNReal.ofReal (Real.pi ^ 2 / 4) * ∫⁻ (u : Fin n → ℝ), ENNReal.ofReal (∑ i, gradVec f u i ^ 2) ∂EllipsoidFitting.TighterWindow.stdGaussianPi n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.lintegral_sq_sub_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "memLp_two_of_gradBound",
+   "kind": "lean_decl",
+   "statement": "@memLp_two_of_gradBound : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, 0 ≤ L → GradBound f L → MeasureTheory.MemLp f 2 (EllipsoidFitting.TighterWindow.stdGaussianPi n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.memLp_two_of_gradBound",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integral_sq_sub_eq",
+   "kind": "lean_decl",
+   "statement": "@integral_sq_sub_eq : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, MeasureTheory.MemLp f 2 (EllipsoidFitting.TighterWindow.stdGaussianPi n) → ∫ (p : (Fin n → ℝ) × (Fin n → ℝ)), (f p.1 - f p.2) ^ 2 ∂(EllipsoidFitting.TighterWindow.stdGaussianPi n).prod (EllipsoidFitting.TighterWindow.stdGaussianPi n) = 2 * ∫ (x : Fin n → ℝ), (f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n) ^ 2 ∂EllipsoidFitting.TighterWindow.stdGaussianPi n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.integral_sq_sub_eq",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "gaussian_poincare_pi_sq_div_eight",
+   "kind": "lean_decl",
+   "statement": "@gaussian_poincare_pi_sq_div_eight : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 f → ∀ {L : ℝ}, 0 ≤ L → GradBound f L → ∫ (x : Fin n → ℝ), (f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n) ^ 2 ∂EllipsoidFitting.TighterWindow.stdGaussianPi n ≤ Real.pi ^ 2 / 8 * ∫ (u : Fin n → ℝ), ∑ i, gradVec f u i ^ 2 ∂EllipsoidFitting.TighterWindow.stdGaussianPi n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_concentration_poincare.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_poincare_pi_sq_div_eight",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "Sharp Gaussian Poincare (constant 1)",
+   "kind": "prose_lemma",
+   "statement": "Var f <= E|grad f|^2",
+   "prose_status": "proved in literature (OU semigroup / Gaussian interpolation)",
+   "lean_status": "open",
+   "file": "",
+   "declaration_name": "",
+   "axioms": "n/a",
+   "remaining_assumptions": "needs Gaussian interpolation/IBP (A01 gordon_* files) or OU semigroup; formalized substitute has constant pi^2/8"
+  },
+  {
+   "name": "Concentration for merely Lipschitz f",
+   "kind": "prose_lemma",
+   "statement": "same tail for L-Lipschitz (Euclidean) f, not C^1",
+   "prose_status": "proved in literature by mollification",
+   "lean_status": "open",
+   "file": "",
+   "declaration_name": "",
+   "axioms": "n/a",
+   "remaining_assumptions": "smoothing argument (convolution with a Gaussian) not formalized; e.g. the Euclidean norm needs it"
+  }
+ ],
+ "definitions": {
+  "GradBound": "def EllipsoidFitting.TighterWindow.Concentration.GradBound : {n : ℕ} → ((Fin n → ℝ) → ℝ) → ℝ → Prop :=",
+  "gradVec": "def EllipsoidFitting.TighterWindow.Concentration.gradVec : {n : ℕ} → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → Fin n → ℝ :=",
+  "pairRot": "def EllipsoidFitting.TighterWindow.Concentration.pairRot : {n : ℕ} → ℝ → (Fin n → ℝ) × (Fin n → ℝ) → (Fin n → ℝ) × (Fin n → ℝ) :="
+ },
+ "missing_signatures": []
+}

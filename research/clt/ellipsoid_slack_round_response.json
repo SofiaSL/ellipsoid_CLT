@@ -1,0 +1,944 @@
+{
+ "schema_version": "ellipsoid-slack-round-coordinator-bundle/1.0",
+ "created": "2026-12-08T21:29:15",
+ "responds_to": {
+  "filename": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json",
+  "sha256": "b299cc22fac5fffb8f89f1acc8aef76e07768aa0dd7666d15695bd86ee91d96a"
+ },
+ "earlier_responses_by_hash": [
+  {
+   "filename": "ellipsoid_endpoint_mean_response.json",
+   "sha256": "4106b4615f1c1e5e76f37f70d4be33db5dbc5516ec3d670c5adf1f33227c07b3"
+  },
+  {
+   "filename": "ellipsoid_upper_transfer_response.json",
+   "sha256": "d3a0179b5cfc6dad8a59afa6349d714b32900f879c2e8932ecf4a7ed9ff010c5"
+  }
+ ],
+ "how_to_read": [
+  "coordinator_summary is an index; the embedded responses are authoritative and unmodified.",
+  "The slack-round brief given to agents A-E is embedded as slack_brief.",
+  "Every claim in the responses carries its own status label (proved / inherited / conditional / heuristic / open) and model."
+ ],
+ "coordinator_summary": {
+  "bottom_line": "A two-sided sharp-threshold window for ACTUAL Gaussian ellipsoid fitting with relative slack f(d)=d^(-1/19) is claimed and survived one independent adversarial audit (accept_with_corrections). It rests on cited theorems of the Koehler-Sohn preprint arXiv:2608.27372 plus two new short arguments. The d^(-1/8) target is NOT reached. Our own d^(-1/8) program (reference calibration + actual-to-reference transfer) remains blocked at the transfer.",
+  "headline_theorem_as_audited": {
+   "statement": "For iid g_i ~ N(0,I_d): if m <= (1-f)d^2/4 then P(exists PSD S with g_i^T S g_i = 1 for all i) -> 1, and if m >= (1+f)d^2/4 then this probability -> 0, for f = f(d) as below.",
+   "UNSAT_side": "f >= C d^(-1/18)(log d)^(7/18); failure probability O(d^(-4/3)(log d)^(-2/3)), explicit.",
+   "SAT_side": "f >= C (log d / d)^(1/18); failure probability only o(1), because KS Theorems 1.9/2.3 are stated with 1-o(1).",
+   "combined": "f(d) = d^(-1/19) for d >= d0; d0 is astronomically large (about exp(10^3)), so the explicit-threshold forms above are the meaningful statements.",
+   "limiting_step": "UNSAT: KS Lindeberg universality error (about d^(-1/9)) against a Gordon gap that is only quadratic in f (Gamma_G >= f^2/49).",
+   "audit_correction": "In the new well-conditioned Gaussian fit, the width bound must read (1/2-s)d - 4s sqrt(d) - 2 (a -4s sqrt(d) term was dropped). Downstream margins are unaffected.",
+   "not_independently_verified": [
+    "Proofs (not statements) of KS Theorem 2.9 and Proposition 2.6.",
+    "KS Theorem 2.3 / Section 3.5 / Proposition 2.4 were skimmed by the author and statement-checked by the auditor.",
+    "The Misiakiewicz-Wen-only SAT fallback f = d^(-1/50+o(1))."
+   ],
+   "status": "Two AI agents (author and adversarial referee). Not human-refereed, not Lean-verified. The main input is a recent preprint."
+  },
+  "other_routes_this_round": {
+   "B_upper_certificate": "Blocked. Proved strong duality for the D1 certificate (Sion): when tau<0 the optimal kappa satisfies kappa/(1-kappa) = -tau, so the certificate route is exactly as hard as the threshold. Numerics (diagnostic): linear certificates fail near d^2/4 (projection certificate needs m > (2/5)d^2; radial needs m > 2d^2); alternating projection works, so a working certificate must be nonlinear.",
+   "C_lower_certificate": "Blocked. Proved L1 (Hahn-Banach): tau >= s iff every balanced w has lambda_min(M_w) <= -(s/(1-s)) Tr(M_w)/d; and L2: a fit S >= delta I exists iff g_i/sqrt(1-delta R_i) can be fitted. Least-norm anchor fails at about 0.10 d^2 (numerics, d=40,80).",
+   "D_spike_exclusion": "Blocked. Spike exclusion as posed is equivalent to the upper endpoint. Proved a deterministic spike-construction lemma P1 and conditional C1: spike exclusion plus a kernel estimate N(beta_d), beta_d ~ d^(-1/4)/32, give a0 <= -f/64 directly. N(beta) proved at beta = C d^(-1/2) for a Haar kernel, only beta = 2+o(1) in the actual model.",
+   "E_universality_rates": "Blocked. Capping W at -2 gives, for every hybrid, |E phi W_act - E phi W_ref| <= C d^(41/8) L^2 via an exact second-order Stein kernel tau_u = ((d+2)/2) Pi_{V_u} (previous best d^(97/8) L^10). Misses f/32 by d^(21/4) L^2; first gap is a signed leave-one-out (kernel-sensitivity) estimate, plus a reference side condition E(-1-W_ref)_+ <= f/64. Han-Shen and Montanari-Saeed hypotheses fail for these features.",
+   "larger_ridge_diagnostic": "Response to ellipsoid_upper_transfer_audit_and_ridge_handoff.json: R1-R5 accepted; baseline improved by one power of d to C(d^(139/16)L^3 + d^(97/8)L^10), still far above f/32; recommended stopping that route."
+  },
+  "literature_findings": [
+   "Koehler-Sohn arXiv:2608.27372: the input for the headline theorem; their universality theorem 2.9 is non-asymptotic with constants depending only on the feature constant.",
+   "Misiakiewicz-Wen arXiv:2608.10184: SAT side alone gives about d^(-1/50); UNSAT side is limited by Proposition 4.3 (Bandeira-Maillard free-entropy universality, no rate).",
+   "de la Cerda-Potechin-Tulsiani-Xu arXiv:2608.12415: both sides with slack (log log d)^(-a/2); the method cannot reach d^(-c) without new cancellation-aware norm bounds."
+  ],
+  "suggested_next": [
+   "Audit the proofs of KS Theorem 2.9 / Proposition 2.6 and KS Theorem 2.3 (the remaining unverified inputs), and make the SAT failure probability explicit.",
+   "Improve the UNSAT exponent: either a universality error better than d^(-1/9) or a Gordon gap linear in f would move 1/18 toward 1/8.",
+   "For our own route: the signed leave-one-out / kernel-sensitivity estimate is the common blocker of B, D, E and the ridge diagnostic."
+  ],
+  "process_notes": [
+   "At the user's request this round used five parallel agents plus one referee, beyond the previous handoff's one-agent budget.",
+   "No agent used pkill -f or killall; no existing files were modified."
+  ]
+ },
+ "slack_brief": "# Round SLACK: prove an explicit slack for actual ellipsoid fitting — agent brief\n\nGoal (the \"main theorem\" with enhanced slack). For iid g_i ~ N(0, I_d), mu_d = d(d+1)/4, prove for an\nexplicit f(d) -> 0:\n  P(fit with m_- = floor((1 - f(d)) mu_d) points) -> 1   and   P(fit with m_+ = ceil((1 + f(d)) mu_d)) -> 0,\nwhere \"fit\" = there is a PSD S with g_i^T S g_i = 1 for all i. Target f(d) = d^(-1/8). ANY explicit\nf(d) = d^(-c) (or even (log d)^(-c)) with a complete proof is valuable; one-sided results are valuable\n(state which side). Probabilities must tend to 1/0 with explicit rates.\n\nSelf-contained inputs (read with `python3 -I`; do not cat large files):\n- /home/sofia/projects/graph_matrices/ellipsoid_upper_transfer_audit_and_ridge_handoff.json\n  (latest definitions, accepted inputs A1–A4, lemmas R1–R5, single-row calculus, crude baselines)\n- /home/sofia/projects/graph_matrices/ellipsoid_reference_closure_and_transfer.json\n  (accepted Gaussian-angular reference theorem REF-MEAN-CLOSED via CGMT; comparison identity)\n- /home/sofia/projects/graph_matrices/ellipsoid_concentration_closure.json\n  (accepted actual-model concentration: Var V <= C log(ed)/sqrt d, hard-margin tail, lower Gram edge)\n- Prior attempts and their obstructions, all in /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/endpoint_mean/:\n  ellipsoid_endpoint_mean_response.json, ellipsoid_upper_transfer_response.json (D1 dual certificate:\n  sum y_i = 0, M = sum y_i g_i g_i^T, Tr M = d, M >= kappa I  =>  tau <= -kappa/(1-kappa)),\n  ellipsoid_larger_ridge_diagnostic_response.json (single-row Lindeberg route: misses by ~d^(49/4)).\nDo NOT load the multi-megabyte older bundles.\n\nAccepted reductions you may use: concentration (A1) means a mean gap s_d >> d^(-1/4) sqrt(log d), OR a\nconstant-probability certificate with margin s_d >> d^(-1/4) sqrt(log d), at an endpoint gives that side.\nPRIMAL-CERTIFICATE / DUAL-CERTIFICATE sufficient conditions are in ellipsoid_endpoint_mean_handoff.json.\n\nRules:\n- No git. Never use `pkill -f` or `killall`; kill only your own processes by PID. Do not modify any\n  existing file; write only your own output file and your own work dir.\n- Literature lookups allowed (mathematical terms and arXiv/URLs only; never include user or project\n  details). Read actual theorem statements and track quantitative parameter dependence.\n- Status discipline: label every claim proved / inherited / conditional / heuristic / open, and its model\n  (actual rank-one / Gaussian-angular reference / deterministic). Numerics are diagnostics only. Never\n  relabel a hypothesis as proved. If blocked, give the strongest bound actually proved with explicit powers\n  of d and the first exact missing estimate.\n- At most 2 CPU threads (set OMP/OPENBLAS/MKL_NUM_THREADS=2). Small numerics allowed only as diagnostics.\n- American English.\n\nOutput: one strict JSON file\n  /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_<TAG>.json\nwith fields: schema_version \"ellipsoid-slack-attempt/1.0\", agent_tag, route, verdict (one of\nproved_two_sided | proved_upper_side | proved_lower_side | conditional_result | quantified_obstruction |\nno_new_estimate), proved_slack (exact f(d) and side(s), or null), failure_probability (or null),\ntheorem (precise statement with quantifiers), proof (complete, self-contained, step by step),\ndependencies (cited theorems with exact locators and normalization checks), new_lemmas, remaining_gaps\n(exact estimates with proved vs needed exponents), audit (your own one-pass adversarial self-check),\nrecommended_next. Validate it with python. Final message to the coordinator: at most 200 words.\n",
+ "responses": [
+  {
+   "id": "larger_ridge_diagnostic",
+   "note": "Response to ellipsoid_upper_transfer_audit_and_ridge_handoff.json",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/ellipsoid_larger_ridge_diagnostic_response.json",
+   "sha256": "fc8e2261350a9d79b8507f3fe52b2468b518cfcee25ecbaf7a237aeff2bd3c96",
+   "content": {
+    "schema_version": "ellipsoid-larger-ridge-diagnostic-response/1.0",
+    "responds_to_filename": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json",
+    "responds_to_sha256": "b299cc22fac5fffb8f89f1acc8aef76e07768aa0dd7666d15695bd86ee91d96a",
+    "verdict": "quantified_missing_estimate",
+    "accepted_lemmas": {
+     "R1": "accepted (inherited from A2; arithmetic ||X0-I||^2=||X0||^2-d and the G^c Cauchy-Schwarz estimate d^(4+3-25/2) rechecked)",
+     "R2": "accepted (proved, deterministic monotonicity plus evaluation at the rho0 optimizer)",
+     "R3": "accepted (proved; trace bounds exp(-lambda/theta)<=Tr exp(-X/theta)<=d*exp(-lambda/theta))",
+     "R4": "accepted as an implication (proved); premise Delta_W<=f/32 open",
+     "R5": "accepted (proved pointwise; strong concavity H>=rho1*Id)",
+     "G1": "accepted (inherited; not used below)",
+     "single_row_formulas": "accepted (proved, rechecked): F_lambda=-r_i*q, F_xlambda=h=-(r_i*a+q*w), F_lambdalambda=-c*q^2, F_lambdalambdax=-2*c*q*a (uses d r_i/d lambda explicit = c*q and dw/dlambda=c*a), F_lambdaxx=-(a(x)w+w(x)a); envelope W'''=F_lll+3F_llx[u]+3F_lxx[u,u]+F_xxx[u,u,u] verified by differentiating F_x+... =0 once more. D^3 s_theta bound 6*theta^(-2)*||u||_op^3 rechecked."
+    },
+    "corrections": [
+     {
+      "status": "proved",
+      "type": "non-substantive simplification",
+      "statement": "W'''(lambda)=-6*q'(lambda)*r_i'(lambda)+D^3 s_theta(I+x)[u,u,u], since q'=<a,u> and r_i'=<p,p*q+T_lambda*u>=c*q+<w,u>. Equivalent to the supplied formula."
+     },
+     {
+      "status": "proved",
+      "type": "note",
+      "statement": "No substantive correction to R1-R5 or the derivative formulas."
+     }
+    ],
+    "exact_remainder_estimate": {
+     "contraction_used": "Row-direction contraction through the frozen operator. Since w=T_lambda^* p=T_0^* p+lambda*c*a, one has a=(w-T_0^*p)/(lambda*c) and <w,x>=<p,T_lambda x>=r_i-b_i. With K0=||T_0^* p||_F=||sum_{j!=i} a_j||_F/m (row i frozen at zero, other hybrid rows fixed):",
+     "deterministic_bounds": [
+      "proved: ||H^(-1/2)a|| <= min(A/sqrt(rho), (1+K0/sqrt(rho))/(lambda*c)), using ||H^(-1/2)w||<=1 and H>=rho*Id.",
+      "proved: |q| <= min(A*B/sqrt(rho), (2*B+K0*B/sqrt(rho))/(lambda*c)), using q=(r_i-b_i-<T_0^*p,x>)/(lambda*c), |r_i|,|b_i|<=B, ||x||<=B/sqrt(rho).",
+      "proved: hence every baseline estimate holds with A replaced by Abar(lambda)=min(A, Ktil/lambda), Ktil=(2*sqrt(rho)+K0)/c; in particular |W'''(lambda)| <= 36*Abar^3*B^2*rho^(-3/2)+48*Abar^3*B^3*theta^(-2)*rho^(-3) (A enters the baseline only through ||H^(-1/2)a|| and |q|, cubically).",
+      "proved: integral_0^1 (1-lambda)^2*Abar(lambda)^3 d lambda <= (3/2)*Ktil*A^2, so |Rem_i(v)| <= C*Ktil*A^2*(B^2*rho^(-3/2)+B^3*theta^(-2)*rho^(-3))."
+     ],
+     "moment_bounds": "proved (standard): rows of every hybrid are independent, mean zero, identity covariance on Sym_0, with all fixed moments; hence ||K0||_{Lp}<=C_p*sqrt(N/m)=O(1) uniformly over hybrids and i. With ||A||_{Lp}<=C_p*d, ||B||_{Lp}<=C_p*d^(3/2) (inherited from the handoff) and Holder.",
+     "total_bound": "proved: sum_i E[|Rem_i(U_i)|+|Rem_i(H_i)|] <= C*(d^7*rho1^(-3/2)+d^(17/2)*theta^(-2)*rho1^(-3)) = C*(d^(139/16)*L^3+d^(97/8)*L^10).",
+     "improvement_over_baseline": "one full power of d in both terms (155/16 -> 139/16 and 105/8 -> 97/8); the factor A~d is replaced by K0=O(1) at the cost of a 1/lambda singularity, which is integrable against one power only."
+    },
+    "model_and_conditioning": "Hybrid B^(i-1) with angular row i replaced by lambda*v, v in {U_i,H_i}, lambda in [0,1]; conditional on all radii and all other angular rows; m=m_plus; rho=rho1=f/(d*L^2), theta=f/L^2; a=s_i*v, A=||a||_F, B=||b||_2. No actual good event, A1, A4 or G1 is used; the bound is uniform over hybrids.",
+    "integrability_justification": "inherited from the handoff (energy bound rho*||x||^2+||r||^2<=||b||^2, polynomial majorant uniform in lambda, all fixed moments); the new bound is itself a polynomial majorant with finite moments, so Fubini and the Taylor identity are unchanged.",
+    "dimension_power_after_m_rows": "proved total C*(d^(139/16)*L^3 + d^(97/8)*L^10); dominant d^(97/8)*L^10 from the entropic term theta^(-2)*||u||^3.",
+    "logarithmic_factors": "L^3 (ridge term, rho1^(-3/2)) and L^10 (entropic term, theta^(-2)*rho1^(-3)=d^(1/4+27/8)*L^(4+6)).",
+    "comparison_to_f_over_32": "Fails: bound/f ~ d^(49/4)*L^10 (dominant term); the ridge-only term alone exceeds f by d^(141/16)*L^3. Not o(f). This is an ineffective upper bound, not a lower bound or impossibility.",
+    "new_probabilistic_dependencies": {
+     "used": "only the uniform hybrid moment bound ||K0||_{Lp}=O(1) (proved, standard second-moment/independence calculation); no good-event propagation.",
+     "first_missing_estimate": {
+      "status": "open",
+      "random_variable": "sup_{lambda in [0,1]} ||u(lambda)||_op where u=x'(lambda)=H^(-1)h is the optimizer sensitivity of W along the single-row path in hybrid B^(i-1).",
+      "conditioning": "conditional on radii and frozen rows; must hold uniformly over i and both v=U_i, v=H_i, including lambda near 0.",
+      "norm_and_target": "(E sup_lambda ||u||_op^3)^(1/3) <= d^(-19/24-delta) (so that m*theta^(-2)*E||u||_op^3 = o(f)); together with E sup_lambda |q'*r_i'| <= d^(-17/8-delta) for the ridge term.",
+      "current_proved": "||u||_F <= 2*Ktil*B/rho1 ~ d^(21/8)*L^2 at lambda of order 1; gap in ||u||_op about d^(41/12) (times log factors).",
+      "failure_probability": "a bad event of probability <= d^(-27) suffices, since the polynomial majorant has L2 norm of order d^(105/8)*L^10 per summed total.",
+      "why_hard": "heuristic: on range directions H ~ T^*T gives ||u||_F ~ d^(-1/2), consistent with the target; but ker(T_lambda) has dimension about N-m ~ d^2/4 and there H has only rho1 plus the entropic curvature -D^2 s_theta, which is small outside the Gibbs-state support. Controlling the kernel component of u requires a hybrid/path version of the restricted geometry A4 plus a lower bound on entropic curvature, i.e. a substantial new hybrid theorem."
+     }
+    },
+    "answers_RQ1_to_RQ5": {
+     "RQ1": "Accepted R1-R5 and the derivative formulas (proved, rechecked); only a cosmetic rewriting W'''=-6q'r_i'+D^3 s[u,u,u].",
+     "RQ2": "Yes, by one power of d: the frozen-operator contraction a=(w-T_0^*p)/(lambda*c) gives total C*(d^(139/16)L^3+d^(97/8)L^10) (proved), versus the baseline d^(155/16)L^3+d^(105/8)L^10.",
+     "RQ3": "Deterministic: all derivative identities, ||H^(-1/2)a|| and |q| bounds, the lambda-integral. Actual endpoint inputs: none. Hybrid probability: only moments of A, B (inherited) and K0 (proved). The needed new bound is the hybrid-path sensitivity estimate in first_missing_estimate (open).",
+     "RQ4": "No; not o(f). First failing estimate: ||u||_op<=||u||_F<=rho1^(-1/2)*||H^(-1/2)h|| with |r_i|<=B, i.e. kernel-direction inverse-Hessian control; the entropic term misses f by d^(49/4)*L^10. Ineffective bound, not proved impossibility.",
+     "RQ5": "Stop this route. Closing a d^(49/4) gap requires a uniform hybrid/scaled-row inverse-Hessian (kernel sensitivity) theorem, essentially hybrid geometry plus universality; not a bounded follow-up. Reusable: the frozen-operator contraction and the W''' identity."
+    },
+    "actual_upper_threshold_proved": false,
+    "actual_relative_slack_if_proved": null,
+    "actual_failure_probability_if_proved": null,
+    "stopping_reason": "Stop rule 2 and 3: rigorous total remainder bound C*(d^(139/16)L^3+d^(97/8)L^10) obtained, misses f/32; the next step needs a substantial new hybrid-path sensitivity theorem (open)."
+   }
+  },
+  {
+   "id": "slack_A_literature",
+   "note": "Headline claim, f = d^(-1/19)",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_A-literature.json",
+   "sha256": "905eb4670e3a668f2bb1e416c98f04ee1597ebd1aa7f4fcbc085d1f0a0849b87",
+   "content": {
+    "schema_version": "ellipsoid-slack-attempt/1.0",
+    "agent_tag": "A-literature",
+    "route": "Extract explicit slack from the 2026 sharp-threshold literature. Sources audited: Misiakiewicz-Wen arXiv:2608.10184v1 (MW), Koehler-Sohn arXiv:2608.27372v1 (KS), Bandeira-Maillard arXiv:2310.05787 (BM25), de la Cerda-Potechin-Tulsiani-Xu arXiv:2608.12415v1 (dCPTX). Final theorem combines the KS Lindeberg universality for constrained least squares (Theorem 2.9, Corollary 2.13, Lemma 2.12), KS exactification (Theorem 1.9/2.3), and short new quantitative Gaussian-side Gordon arguments that replace the qualitative CGMT/semicircle steps (KS Proposition 1.4, MW Lemma 2.2).",
+    "verdict": "proved_two_sided",
+    "proved_slack": {
+     "upper_side_UNSAT": "f_+(d) = C_* d^(-1/18) (log d)^(7/18); in particular f = d^(-1/19) for d >= d0.",
+     "lower_side_SAT": "f_-(d) = C_* (log d / d)^(1/18); in particular f = d^(-1/19) for d >= d0 (KS route). Fallback using only MW (every step read): f = d^(-1/50+o(1)), e.g. d^(-1/51).",
+     "two_sided": "f(d) = d^(-1/19) for all d >= d0; d0 exists but is not numerically explicit (inherited 'for all large d' constants).",
+     "target_d^(-1/8)": "NOT reached. Exponent 1/18 on both sides."
+    },
+    "failure_probability": {
+     "UNSAT": "P(fit at m_+) <= C d^(-4/3) (log d)^(-2/3) + C d^(-2) + exp(-f^2 d^2/392). Dominant term: Chebyshev step of KS Theorem 2.9, eq. (27).",
+     "SAT": "P(no fit at m_-) <= C d^(-4/3) (log d)^(-2/3) + C d^(-10) + 2 exp(-f^2 d^2/1024) + p_T(d), where p_T is the failure probability of KS Theorem 2.3 (stated as o(1); every o(1) source I traced is exp(-c (log d)^2) or smaller via KS Prop 3.1 / [ALPT RIP theorem] and exp(-c d^2) net bounds, but I did not re-derive all of KS Section 3.5, so p_T is 'inherited, rate traced not re-proved').",
+     "MW_fallback_SAT": "O(d^(-A)) for any fixed A plus the KS Prop 3.1 / LG-CLOSED edge tails (exp(-c d))."
+    },
+    "theorem": {
+     "statement": "Let g_1,g_2,... be iid N(0,I_d), mu_d = d(d+1)/4, f(d) = d^(-1/19). There are absolute C and d0 such that for d >= d0: (UNSAT) with m_+ = ceil((1+f)mu_d), P(exists S >= 0 with g_i^T S g_i = 1 for all i <= m_+) <= C d^(-4/3); (SAT) with m_- = floor((1-f)mu_d), P(no such S for i <= m_-) <= C d^(-4/3) + p_T(d), with p_T -> 0 (inherited from KS Theorem 2.3). More precisely the UNSAT side holds for any f >= C_* d^(-1/18)(log d)^(7/18) and the SAT side for any f >= C_* (log d/d)^(1/18), f <= 1/2. The SAT fit can be taken positive definite with condition number <= C/f^2 (eigenvalues of trace-d normalization in [f/200, C/f]).",
+     "model": "actual rank-one Gaussian model (no reference model needed).",
+     "status": "proved modulo cited theorems of KS (inherited, proofs read for Thm 2.9, Prop 2.14, Prop 2.16, Lemma 2.15, Lemma 2.12, Prop 2.6, Prop 3.1, Prop 3.3; Theorem 2.3 Sections 3.4-3.5 and Prop 2.4 only skimmed) and the classical Gordon theorems as stated in MW Lemmas 2.3-2.4."
+    },
+    "proof": {
+     "notation": "W_i = (g_i g_i^T - I)/sqrt(d); Gamma_i iid standard Gaussian in S^d (Frobenius-orthonormal coordinates N(0,1)); G_i = sqrt(2/d) Gamma_i, whose covariance equals Cov(vec W_i) = Sigma_3 (KS eq. (4)-(5) with kappa=3; MW eq. (4)); lambda_d = ||Sigma_3||_op = 2/d. A_X R = P_1perp(<W_i,R>)_i. For a domain D and ridge beta: Phi_Z(D;beta) = inf_{R in D, b} (1/2n) sum_i (b - <Z_i,R>)^2 + beta(lambda_d ||R||_F^2 + b^2), Phi_Z(D) = Phi_Z(D;0) (KS eq. (15)). R_d = {R >= 0, Tr R = d}, R_d^o its interior, R^(m,M) = {m I < R < M I, Tr R = d}. q_d := tau_d + (log d/d)^(1/3) <= C (log d/d)^(1/3) since tau_d <= C d^(-1/2) (KS Prop 2.6). n/d^2 -> 1/4 in both cases.",
+     "U1_reduction": "If a fit S exists then R = d S/Tr S lies in R_d and A_X R = 0, so Phi_W(R_d^o) = Phi_W(R_d) = 0 (KS eq. (16), density). Hence Phi_W(R_d^o) > 0 excludes fits.",
+     "U2_gaussian_escape_NEW": "With n = m_+: Phi_G(R_d^o) = (1/2)Gamma_G and Gamma_G = (2/(dn)) inf_{R in R_d} ||P_1perp A vec(R)||^2, A the n x D_d matrix with rows vec(Gamma_i). By rotation invariance of the columns of A, ||P_1perp A r|| = ||A' r|| simultaneously for all r, A' an (n-1) x D_d standard Gaussian. R in R_d gives ||R||_F >= Tr R/sqrt(d) = sqrt(d). Gordon escape (MW Lemma 2.4, [Gor88]) with T = S_+ cap S_F, w(T) <= sqrt(D_d/2) = sqrt(mu_d) (MW Lemma 2.1), E||g_{n-1}|| >= sqrt(n-2): sqrt(n-2) - sqrt(mu_d) >= sqrt(mu_d)(sqrt(1+f)-1) - 2/sqrt(mu_d) >= (d/2)(f/3) - 4/d >= f d/7 for f d large. Take t = f d/14: inf_T ||A'v|| >= f d/14 with probability >= 1 - exp(-f^2 d^2/392). Therefore Gamma_G >= (2/(dn)) d (f d/14)^2 >= f^2/49 using n <= d^2/2. This replaces the qualitative KS Proposition 1.4(ii) at kappa=3 and is uniform in f.",
+     "U3_universality_with_ridge": "KS Corollary 2.13(i) with (D,B) = (R_d^o, -log det), barrier parameter d (KS Lemma 2.8), reference point (I,0), epsilon = 1/n, gamma = d^(-4/3)(log d)^(-2/3). Unpacked: (a) KS Lemma 2.11/eq. (29) deterministic barrier removal cost eps*(F_W(I,0;beta)+F_G(I,0;beta)) + 2 gamma theta log n <= q_d + C q_d, the first by Markov since E F_Z(I,0;beta) = O(1), failure prob <= C/(n q_d). (b) KS Theorem 2.9 (25)+(27) with Lambda_ref <= C(1+1/beta): |Phi_W(D,B;beta,gamma) - Phi_G(D,B;beta,gamma)| <= C(1+1/beta)^2 q_d except with probability <= C/(n q_d^2) <= C d^(-4/3)(log d)^(-2/3). Here (n gamma)^(-1/2) ~ d^(-1/3)(log d)^(1/3), and sqrt(dim V)(tau_d/lambda_d+1)/n <= C d^(-1/2). Constants depend only on K_feat (absolute for Gaussian data). Result: |Phi_W(R_d^o;beta) - Phi_G(R_d^o;beta)| <= C beta^(-2) q_d for beta <= 1.",
+     "U4_ridge_removal": "KS Lemma 2.12: on an event of probability >= 1 - C/n - 4 exp(-q0^2 n/8) (Chebyshev for (1/n)sum <Z_i,I>^2 and Koltchinskii-Mendelson small ball), 0 <= Phi_Z(R_d^o;beta) - Phi_Z(R_d^o) <= C beta log d for all beta>0, Z in {W,G}.",
+     "U5_conclusion": "Combine: Phi_W(R_d^o) >= Phi_G(R_d^o) - C(beta^(-2) q_d + beta log d) >= f^2/98 - C(beta^(-2) q_d + beta log d). With beta = (q_d/log d)^(1/3) the error is C q_d^(1/3)(log d)^(2/3) <= C d^(-1/9)(log d)^(7/9). If f^2 >= 196 C d^(-1/9)(log d)^(7/9), i.e. f >= C_* d^(-1/18)(log d)^(7/18), then Phi_W(R_d^o) > 0 and no fit exists. Failure probability as stated.",
+     "S1_gaussian_well_conditioned_fit_NEW": "Quantitative replacement for MW Lemma 2.2 / KS Prop 1.4(i). Z standard Gaussian in S^d, s in (0,0.2], kappa = (3+s)/s, Q_s = Z_+ + s sqrt(d) I, P_s = Q_s/||Q_s||_F. Good event E: ||Z||_op <= 3 sqrt(d) (Z = (G+G^T)/2, Davidson-Szarek, prob >= 1-2e^(-d/2)); |Tr Z| <= d (Tr Z ~ N(0,d)); ||Z_+||_F >= d/4 (1-Lipschitz, mean >= sqrt(D_d/2 - 1)); d^2/4 <= ||Z||_F^2 <= 0.64 d^2 (chi-square with D_d dof). P(E^c) <= C e^(-c d). On E: (i) P_s in K_kappa (eigenvalues of Q_s in [s sqrt d,(3+s) sqrt d]); (ii) Tr P_s >= sqrt(d)/25, because Tr Z_+ = (Tr Z + ||Z||_*)/2 >= (||Z||_F^2/||Z||_op - d)/2 >= d^(3/2)/25 and ||Q_s||_F <= ||Z||_F + s d <= d; (iii) since Tr Z_+ <= sqrt(d)||Z_+||_F the denominator ||Q_s||_F <= ||Z_+||_F + s d, so <Z,P_s> >= (||Z_+||_F^2 - s sqrt(d)|Tr Z|)/(||Z_+||_F + s d) >= ||Z_+||_F - s d - 4 s sqrt(d). Let T = K_kappa cap S_F cap {Tr R >= sqrt(d)/25}; I/sqrt(d) in T. Then w(T) >= E||Z_+||_F - s d - 4 s sqrt d - E|Tr Z|/sqrt d - d sqrt(P(E^c)) >= d/2 - s d - 3 for large d. With n = m_-: E||g_n|| <= sqrt(n) <= d/2 - f d/4 + 1/2. Take s = f/16 and t = f d/16 in MW Lemma 2.3 (Gordon min-max lower tail, applied to Gamma_i and T): inf_{||z||=1} sup_{R in T} sum z_i <Gamma_i,R> >= f d/16 > 0 with prob >= 1 - 2exp(-f^2 d^2/1024). Every R in T obeys (1/(kappa sqrt d)) I <= R <= (kappa/sqrt d) I (MW eq. (72)), so T is contained in the compact convex set B' = {that spectral box, Tr R >= sqrt(d)/25, ||R||_F <= 1}; MW Lemma 3.2 (convex separation) gives R in B' with <Gamma_i,R> = 0 for all i. R_G = d R/Tr R satisfies Tr R_G = d, <G_i,R_G> = 0, eigenvalues in [1/kappa, 25 kappa] subset [f/49, 1225/f], and ||R_G||_F <= 25 sqrt(d), hence lambda_d ||R_G||_F^2 <= 1250.",
+     "S2_approximate_actual_fit": "Let m = f/98, M = 2450/f (so R_G lies in the open domain R^(m,M)), barrier B_{m,M} of KS eq. (22) (parameter 2d, B(I)=0, independent of m,M). KS Corollary 2.13(i) holds with constants independent of (m,M): the only domain-dependent inputs are Lambda_ref (evaluated at I, equals lambda_d d + 0), F_Z(I,0;beta) and theta = 2d. Hence with beta = q_d^(1/3): Phi_W(R^(m,M);beta) <= Phi_G(R^(m,M);beta) + C beta^(-2) q_d <= F_G(R_G,0;beta) + C q_d^(1/3) <= 1250 beta + C q_d^(1/3) <= C q_d^(1/3). Let (R_hat,b_hat) minimize over the closure; m I <= R_hat <= M I and (1/2n)||A_X R_hat||^2 <= Phi_W, so ||rho_hat||_2 <= C d q_d^(1/6). Leave-one-out (KS proof of Prop 2.1): beta (b^(i))^2 <= Phi_W gives |b^(i)| <= C; beta lambda_d ||R^(i)||_F^2 <= Phi_W gives ||R^(i)||_F^2 <= C d; ||R^(i)||_op <= M <= C/f. Hanson-Wright conditional on F^(i): P(|<W_i,R^(i)>| > s) <= 2 exp(-c min(s^2/C, s f sqrt(d)/C)); with s = C sqrt(log d) and f >= d^(-1/2) log d, a union bound over n rows gives max_i |<W_i,R^(i)> - b^(i)| <= C sqrt(log d) w.p. >= 1 - d^(-10). The squared-loss leave-one-out comparison |<W_i,R_hat> - b_hat| <= |<W_i,R^(i)> - b^(i)| then gives ||rho_hat||_inf <= C sqrt(log d).",
+     "S3_exactification": "KS Theorem 1.9 (from KS Theorem 2.3, constants depending only on alpha = 1/4 and K_x, hence independent of f): there is Delta with A_X Delta = rho_hat and ||Delta||_op <= C((log d)^4 ||rho_hat||_inf/sqrt(d) + ||rho_hat||_2/d) <= C((log d)^(4.5)/sqrt(d) + q_d^(1/6)) <= C (log d/d)^(1/18). If f >= 196 C (log d/d)^(1/18) then R = R_hat + Delta_{rho_hat} (rho_hat = -A_X R_hat) satisfies A_X R = 0 and R >= (f/196) I > 0; x_i^T R x_i is a common positive constant c, and S = R/c is a fit. This is KS's own exactification proof with the f-dependence tracked.",
+     "MW_fallback_SAT": "Running MW Theorem 3.1 with alpha = (1-f)/4 and the quantitative S1 width bound: eta ~ f, kappa0, kappa1 ~ 1/f, a0 ~ f, net radius rho ~ f, C_rho ~ log(1/f), L ~ log(1/f)/f, Lindeberg error C kappa1^3 L^2 theta d (MW eqs. (93),(105),(121),(122)) forces theta ~ f^6/log^2(1/f), head size K_d = C_theta d log d with C_theta ~ theta^(-2) ~ f^(-12) log^4(1/f) (MW Lemma 3.5). Constraints: (i) head correction MW Lemma 3.8: delta_d = kappa0 sqrt(d) sup_J ||E_J||_op <= C kappa0 C_0^2 (log d)^(9/2)/sqrt(d) must be <= 1/3, giving f^25 >= polylog/sqrt(d), i.e. f >= d^(-1/50+o(1)) [BINDING]; (ii) union over heads vs clipped concentration MW Lemma 3.15: exp(C f^(-12) d log^2 d) * exp(-c f^4 d^2) -> 0 needs f >= d^(-1/16+o(1)); (iii) width loss MW (77)/(58): sqrt(C_0 d) log d << f d needs f >= d^(-1/14+o(1)); (iv) Gordon prob exp(-c f^2 d^2): harmless. Spectral-edge inputs (MW Cor. 2.9) are qualitative in MW; the lower edge is supplied with exp(-c d) tail by accepted LG-CLOSED (steps LG1-LG6 apply verbatim to B(g)=V, and WW^* >= VV^T/d), the upper edge by KS Prop 3.1 eq. (45)."
+    },
+    "dependencies": [
+     {
+      "id": "KS-Thm2.9",
+      "source": "Koehler-Sohn, Universality and sharp thresholds for ellipsoid fitting, arXiv:2608.27372v1, Theorem 2.9 eqs. (25)-(27), proof Sec. 2.2.3 and 4.1 (Lemma 4.1, Lemma 4.2, Prop. 2.14, Prop. 2.16, Lemma 2.15)",
+      "status": "inherited; proof read in full",
+      "normalization": "W_i=(x x^T-I)/sqrt d, G_i covariance Sigma_kappa (eq. (4)-(5)); kappa=3 gives GOE with diagonal var 2/d, matches MW eq. (4) and G_i = sqrt(2/d) Gamma_i. lambda_Sigma=2/d."
+     },
+     {
+      "id": "KS-Cor2.13",
+      "source": "arXiv:2608.27372v1 Corollary 2.13(i)-(ii), Lemma 2.8, Lemma 2.10, Lemma 2.11",
+      "status": "inherited; read; uniformity in (m,M) checked from the proof (only Lambda_ref at I, F_Z(I,0;beta), theta=2d enter)"
+     },
+     {
+      "id": "KS-Lem2.12",
+      "source": "arXiv:2608.27372v1 Lemma 2.12, proof Sec. 4.3 (Lemma 4.3, Koltchinskii-Mendelson small ball)",
+      "status": "inherited; read"
+     },
+     {
+      "id": "KS-Prop2.6",
+      "source": "arXiv:2608.27372v1 Proposition 2.6 (tau_d <= C d^(-1/2), K_feat = O(1))",
+      "status": "inherited; read"
+     },
+     {
+      "id": "KS-Thm1.9/2.3",
+      "source": "arXiv:2608.27372v1 Theorem 1.9, Theorem 2.3, Prop. 3.1, 3.3, 3.4, Lemma 3.12, 3.14, Prop. 2.4",
+      "status": "inherited; Prop 3.1 and 3.3 read; Sec. 3.5 and Prop 2.4 skimmed; constants depend on alpha in compact subset of (0,1/2) only, so f-independent; failure probability stated as o(1)",
+      "risk": "least-verified dependency of the SAT side"
+     },
+     {
+      "id": "MW-Gordon",
+      "source": "Misiakiewicz-Wen arXiv:2608.10184v1 Lemma 2.3 (Gordon min-max lower tail, with proof), Lemma 2.4 (escape through a mesh [Gor88]), Lemma 2.1 (width of S_+), Lemma 3.2 (convex separation), eq. (72)",
+      "status": "inherited; read"
+     },
+     {
+      "id": "MW-SAT-chain",
+      "source": "arXiv:2608.10184v1 Theorem 3.1, Lemmas 3.5, 3.8, 3.9-3.15, Props 3.3-3.4",
+      "status": "inherited; read in full; used only for the d^(-1/50) fallback"
+     },
+     {
+      "id": "LG-CLOSED",
+      "source": "accepted input /home/sofia/projects/graph_matrices/ellipsoid_concentration_closure.json, lower_gram_upgrade",
+      "status": "accepted; used only in MW fallback"
+     },
+     {
+      "id": "standard",
+      "source": "Hanson-Wright (Rudelson-Vershynin), Davidson-Szarek, Laurent-Massart, Gaussian Lipschitz concentration, Chebyshev, Markov",
+      "status": "standard"
+     }
+    ],
+    "new_lemmas": [
+     {
+      "id": "NL1",
+      "statement": "(Quantitative bounded-condition width with trace floor.) For d large and s in (0,0.2], w(K_{(3+s)/s} cap S_F cap {Tr R >= sqrt(d)/25}) >= (1/2 - s) d - 3.",
+      "status": "proved (S1); model deterministic/Gaussian",
+      "note": "Removes MW Lemma 2.2's semicircle limits; gives kappa = O(1/f) and, crucially, ||R_G||_F = O(sqrt d) independent of kappa."
+     },
+     {
+      "id": "NL2",
+      "statement": "(Gaussian well-conditioned exact fit.) With n <= (1-f) mu_d, w.p. >= 1 - 2exp(-f^2 d^2/1024) - C e^(-cd) there is R_G, Tr R_G = d, <G_i,R_G> = 0 for all i, spec in [f/49, 1225/f], ||R_G||_F <= 25 sqrt d.",
+      "status": "proved (S1)"
+     },
+     {
+      "id": "NL3",
+      "statement": "(Gaussian squared-loss gap.) With n >= (1+f) mu_d, f <= 1/2, Gamma_G >= f^2/49 w.p. >= 1 - exp(-f^2 d^2/392).",
+      "status": "proved (U2)"
+     },
+     {
+      "id": "NL4",
+      "statement": "KS Corollary 2.13(i) holds uniformly over m < 1 < M for the barrier B_{m,M}.",
+      "status": "proved by inspection of the KS proof"
+     }
+    ],
+    "literature_side_by_side": {
+     "MW_2608.10184": {
+      "SAT": "Theorem 3.1/1.2(a), fixed alpha<1/4. Fully quantifiable; best rate f = d^(-1/50+o(1)); binding step Lemma 3.8 operator-norm head correction (||E_J||_op ~ C_0^2 log^(9/2) d/d against lambda_min(P) ~ 1/(kappa0 sqrt d), with C_0 ~ f^(-12) from theta ~ f^6 forced by the kappa1^3 L^2 Lindeberg constant). Qualitative spectral edges (Cor 2.9 via KNH25) supplied by LG-CLOSED/KS Prop 3.1.",
+      "UNSAT": "Theorem 4.1. Quantified constants: Delta ~ f, delta ~ f^2/log(1/f), e_gamma ~ f^2/log(1/f), McDiarmid exp(-e_gamma^2 n/8) vs head-net entropy O(d^(3/2) log(1/tau)) => f >= d^(-1/8) polylog would suffice for every step EXCEPT Prop. 4.3/4.8 (bulk universality), which is purely qualitative: it invokes BM25 Thm 4.5 (v1 numbering; MW cite 'Thm 4.6'), proved by dominated convergence plus a polynomial approximation of 1/x on [e^(-beta),1] (BM25 Lemma D.4/D.6, degree ~ e^beta log(1/eta)) and a multi-point CLT (Lemma D.5/D.7) with no rate. A rate is not short: the polynomial step costs exp(O(e^beta)) and the ground-state transfer (MW Lemma 4.9) needs beta >> log(1/f)/f^2, giving at best f ~ (log log d)^(-1/2) even if every CLT step were quantified; the per-row Berry-Esseen error on the Schatten-3 domain is itself only d^(-1/12) (BM25 Lemma 4.8 with Tr|sqrt(m)B|^3 <= 4 m^(3/2) d^(-1/4)). Status: open as a rate; route dominated by KS."
+     },
+     "KS_2608.27372": {
+      "SAT": "Theorem 1.2(i). Approximate fit (Prop 2.1) + exactification (Thm 1.9). Only f-dependent inputs are the Gaussian fit (qualitative CGMT Prop 1.4(i), replaced by NL2) and the floor m of R_hat vs ||Delta||_op. Result f = C(log d/d)^(1/18). Limiting step: ridge/barrier universality rate q_d ~ (log d/d)^(1/3) amplified by beta^(-2), giving ||rho_hat||_2/d ~ q_d^(1/6).",
+      "UNSAT": "Theorem 1.2(ii)/1.7. Gaussian limit e_*(alpha) via CGMT is qualitative, replaced by NL3 (f^2/49). Result f = C d^(-1/18)(log d)^(7/18). Limiting step: same q_d^(1/3) universality error (after optimizing the ridge removal beta log d of Lemma 2.12) compared with the quadratic gap f^2 (KS Remark 1.6 shows e_* ~ (alpha-1/4)^2, so the gap is genuinely quadratic in f)."
+     },
+     "BM25_2310.05787": "Approximate fitting with operator cap; universality (Prop 2.1, Thm 4.5) qualitative as above; Thm 1.4 assumes a fixed limiting ratio. Provides no rate.",
+     "dCPTX_2608.12415": {
+      "claim_verified": "Remark 1.3: Theorems 1.1 (SAT) and 1.2 (UNSAT) hold with eps = 1/poly(log log d). Section 6.4: D = t* = ceil((log log d)^a) for a sufficiently small unspecified absolute a>0, q = ceil((log d)^4), delta = D^(-1/2); conclusion m = (1 - Theta(delta)) d^2/4 feasible and, for the dual, gamma_+ = 1/2 + Theta(delta). So both sides, slack (log log d)^(-a/2) with unspecified a; success probability stated only as 1 - o_d(1). I read Sec. 6.4 and the statements, not the graph-matrix norm analysis (Secs. 4-5, App. A-B).",
+      "where_rate_is_lost": "(1) Claim 6.10/Cor 6.12/Remark 6.13: shapes have D^(t*+O(1)) vertices and the coefficient mass is bounded by triangle inequality as C^(D^D), which must be <= d^(o(1)); this forces D <= c log log d/log log log d. (2) Truncation errors are polynomial in 1/D: eps_{D,t*} = O(D^-2) (Lemma 6.3), early-termination correction ||D_E|| = O(D^-1) (Lemma 6.9), and the floor delta must dominate them, so delta = D^(-1/2). (3) The spectral error eps_sp = O(log^-2 d) + d^(-1/2+o(1)) (Thm 5.18, Cor B.9) with D sqrt(eps_sp) = o(1).",
+      "improvement": "Within the same argument the best is delta ~ (log log d/log log log d)^(-1/2) (take a -> 1 with the Remark 6.13 constraint). Reaching d^(-c) would need degree D = d^(Omega(1)), which requires replacing the C^(D_V) shape-count bound by cancellation-aware coefficient control and improving eps_sp from 1/polylog to d^(-Omega(1)); I see no short fix. Not competitive with the KS-based d^(-1/18)."
+     },
+     "HKPX23_TW25_BMMP24": "Feasibility only for n <= c d^2 with a small fixed c; no information near 1/4."
+    },
+    "remaining_gaps": [
+     {
+      "gap": "Reach f = d^(-1/8) on the UNSAT side",
+      "proved": "d^(-1/18) (error q_d^(1/3) ~ d^(-1/9) vs gap f^2)",
+      "needed": "universality error <= o(d^(-1/4)) for Phi_W(R_d^o) - Phi_G(R_d^o)",
+      "location": "KS Thm 2.9 rate (n gamma)^(-1/2) + gamma theta log n with Lambda_ref ~ 1/beta, and ridge removal beta log d (Lemma 2.12)."
+     },
+     {
+      "gap": "Reach d^(-1/8) on the SAT side",
+      "proved": "(log d/d)^(1/18)",
+      "needed": "||rho_hat||_2/d <= o(f) with f = d^(-1/8), i.e. Phi_W(R^(m,M);beta) = o(d^(-1/4))",
+      "location": "same KS Thm 2.9 rate."
+     },
+     {
+      "gap": "Explicit failure probability of KS Theorem 2.3",
+      "proved": "traced to exp(-c log^2 d) and exp(-c d^2) events, not re-derived",
+      "needed": "line-by-line check of KS Sec. 3.5 and Prop 2.4",
+      "location": "SAT side only; the MW fallback d^(-1/50) avoids it."
+     },
+     {
+      "gap": "MW UNSAT universality rate",
+      "proved": "none",
+      "needed": "quantitative BM25 Thm 4.5 / MW Prop 4.3 with error o(f^2); if supplied with error <= d^(-1/4-c) the rest of MW Section 4 gives f ~ d^(-1/8) polylog (binding: McDiarmid vs d^(3/2) head-net entropy)",
+      "location": "MW Prop 4.3, Lemma 4.9; BM25 App. D.2"
+     }
+    ],
+    "audit": [
+     "Normalization: brief uses g^T S g = 1 vs MW/KS = d or 1; scaling-invariant. mu_d = d(d+1)/4 = D_d/2 equals delta(S_+) exactly (MW Lemma 2.1), so the f-gaps in U2 and S1 are computed against the exact statistical dimension.",
+     "U2: rotation trick requires the same A' for all r simultaneously: OA with O orthogonal fixed is again iid Gaussian, and P_1perp corresponds to deleting the first row of OA. Correct.",
+     "S1: Gordon Lemma 2.3 does not need convexity of T; convexity is needed only for separation, applied to B' which contains T; h(z) on B' >= h on T > 0. Trace floor ensures R_G Frobenius norm O(sqrt d), otherwise the ridge test value would be O(beta/f) and the rate would degrade.",
+     "S2: R_G must lie in the open R^(m,M): spec [f/49,1225/f] strictly inside (f/98, 2450/f). Corollary 2.13(i) needs I in the domain: m<1<M holds for f<1.",
+     "S2: KS Prop 2.1 states m,M depend on alpha; I re-derived the f-dependence rather than citing it. The Hanson-Wright step uses ||R^(i)||_F^2 <= C d from the ridge, not M d.",
+     "U3/S2: (1+1/beta)^2 <= 4 beta^(-2) for beta <= 1; beta = q_d^(1/3) <= 1. Chebyshev probability C/(n q_d^2) uses Lambda_ref^2/(n t^2) with t = (1+1/beta)^2 q_d.",
+     "Possible weak point: KS is an unrefereed preprint posted Aug 2026; Theorem 2.9's proof is short and I found no error, but Theorem 2.3 (SAT) was not fully checked. MW fallback gives an independent SAT exponent 1/50.",
+     "MW 'Theorem 4.6' of BM25 corresponds to Theorem 4.5 in the arXiv v1 HTML that I read; content matches (free entropy universality, qualitative).",
+     "No numerics were run; nothing here relies on diagnostics."
+    ],
+    "recommended_next": [
+     "Accept the two-sided f = d^(-1/19) result conditional on KS Thms 2.3/2.9; if Thm 2.3 is in doubt, use SAT f = d^(-1/51) via MW (all steps read) and UNSAT f = d^(-1/19) via KS Thm 2.9 (read in full).",
+     "To push toward d^(-1/8): sharpen KS Thm 2.9 for squared loss on R_d. The beta^(-2) loss comes from inverse-Hessian bounds ||H^(i)^-1|| <= 1/(beta lambda); with the accepted lower-Gram edge (A4/LG-CLOSED) the empirical Hessian itself is coercive on most directions, which may allow beta -> 0 without the Lambda_ref^2 ~ beta^(-2) factor. Also replace the generic barrier trade-off (n gamma)^(-1/2) vs gamma d log n.",
+     "Alternatively quantify MW Prop 4.3 via a direct third-order Lindeberg (MW Lemma 3.9 style) on the Schatten-3 bulk; MW's remaining UNSAT steps already tolerate f ~ d^(-1/8) polylog.",
+     "Do not invest in dCPTX for rates."
+    ]
+   }
+  },
+  {
+   "id": "slack_A_literature_AUDIT",
+   "note": "Independent adversarial audit of A",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_A-literature_AUDIT.json",
+   "sha256": "9ef4d53b31d87412f28696dc8348c625b91617c7b22a40922c4db183a73cf005",
+   "content": {
+    "schema_version": "ellipsoid-slack-audit/1.0",
+    "audited_file": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_A-literature.json",
+    "verdict": "accept_with_corrections",
+    "summary": "UNSAT side (f >= C d^(-1/18)(log d)^(7/18), explicit failure probability O(d^(-4/3)(log d)^(-2/3))) verified against the KS statements and re-derived. SAT side (f >= C (log d/d)^(1/18)) verified as a statement with probability -> 1, but its failure probability is NOT explicit: KS Theorem 1.9/2.3 only gives 1 - o(1), and every input of its proof (Prop 3.1, 3.3, 3.4, Lemma 3.12, Cor 3.13, Sec 3.5) is stated as 1 - o(1). One harmless arithmetic slip in NL1. The claimed two-sided window f = d^(-1/19) holds for d >= d0, where d0 is non-explicit and astronomically large.",
+    "first_invalid_step": "S1 / NL1: the width bound 'w(T) >= d/2 - s d - 3' drops the term -4 s sqrt(d) from the claim's own estimate in (iii). Correct bound: w(T) >= d/2 - s d - 4 s sqrt(d) - 2 for large d. This does not break the argument: with s = f/16, w(T) - E||g_n|| >= 3fd/16 - f sqrt(d)/4 - 2 >= fd/8 for large d, so the Gordon step with t = fd/16 still gives margin fd/16. No fatal step found.",
+    "per_step_checks": [
+     {
+      "step": "KS Thm 2.9 statement",
+      "source": "arXiv:2608.27372v1 Theorem 2.9, eqs. (24)-(27), p.19",
+      "read": "Full statement. Non-asymptotic: fixed N,n; C,n0 depend only on K_feat; any bounded convex relatively open D, any nonnegative theta-self-concordant barrier; requires n*gamma >= n0. (27) is Chebyshev: P(|Phi_W-Phi_G| > C Lambda_ref^2((n gamma)^(-1/2) + sqrt(dim V_D)(tau/lambda_Sigma+1)/n) + t) <= C Lambda_ref^2/(n t^2).",
+      "status": "verified",
+      "note": "The claim uses it as stated. With t = (1+1/beta)^2 q_d the probability is <= C beta^2/(n q_d^2) <= C d^(-4/3)(log d)^(-2/3). I did not re-check the proof (Sec. 2.2.3, 4.1)."
+     },
+     {
+      "step": "KS Thm 2.9 proof",
+      "source": "arXiv:2608.27372v1 Sec. 2.2.3, Lemmas 4.1-4.2, Props 2.14, 2.16",
+      "read": "Not re-checked in this audit",
+      "status": "plausible_unverified"
+     },
+     {
+      "step": "Normalization of features",
+      "source": "KS eqs. (3)-(5), (12); Def. 2.5, eq. (18); Prop 2.6",
+      "read": "W_i = (x x^T - I)/sqrt d; kappa = 3 gives G_jj ~ N(0,2/d), G_jl ~ N(0,1/d), so vec G ~ N(0,(2/d)I) in Frobenius-orthonormal coordinates, i.e. G = sqrt(2/d) Gamma; lambda_Sigma = 2/d. Prop 2.6: tau_d <= C_reg d^(-1/2), K_feat <= C_reg (Gaussian x satisfies tensorization with C = 1 and has bounded 8th moments).",
+      "status": "verified",
+      "note": "sqrt(dim V)(tau/lambda+1)/n ~ d * d^(1/2)/d^2 = d^(-1/2). This matches the claim and Cor 2.13's O(tau_d + 1/d)."
+     },
+     {
+      "step": "Barrier removal (Lemmas 2.8, 2.10, 2.11, eq. (29)); Cor 2.13(i) choices",
+      "source": "KS pp.18-22",
+      "read": "B_+ is a d-barrier and B_{m,M} a 2d-barrier, both >= 0 with B(I) = 0, valid for any 0<m<1<M (the proof is non-asymptotic). eq. (28) is deterministic. epsilon = 1/n, gamma = d^(-4/3)(log d)^(-2/3) give (n gamma)^(-1/2) ~ gamma theta log n ~ (log d/d)^(1/3). Lambda_ref <= 1 + (1/beta)(1 + lambda_d d) evaluated at I.",
+      "status": "verified",
+      "note": "NL4 (uniformity of Cor 2.13(i) in m,M) holds. The only domain-dependent inputs are B(I) = 0, theta = 2d, F_Z(I,0;beta) and Lambda_ref at I, none of which depends on m,M. The Markov step for eps*F_Z(I,0;beta) fails with probability C/(n q_d)."
+     },
+     {
+      "step": "KS Lemma 2.12 ridge removal (quantitative form)",
+      "source": "KS Lemma 2.12, Sec. 4.3, Lemma 4.3, eqs. (73)-(77)",
+      "read": "Full proof. The failure sources are Chebyshev for (1/n) sum <Z_i,I>^2 <= B_I (O(1/n)) and the Koltchinskii-Mendelson small ball (2 exp(-q0^2 n/8) per Z). Constant C depends on kappa, K_feat, A, C0, and only needs d large.",
+      "status": "verified",
+      "note": "The claimed probability 1 - C/n - 4exp(-q0^2 n/8) and the bound 0 <= Phi_Z(beta) - Phi_Z <= C beta log d for all beta are correct. Only the W-side lower bound is needed in U5."
+     },
+     {
+      "step": "U1 reduction",
+      "source": "KS eq. (16), Sec. 1.1 discussion of Gamma_X",
+      "read": "If S >= 0 fits, R = dS/Tr S is in R_d with A_X R = 0, so Phi_W(R_d^o) = Phi_W(R_d) = 0.",
+      "status": "verified"
+     },
+     {
+      "step": "U2 Gaussian escape NEW (NL3)",
+      "source": "MW arXiv:2608.10184v1 Lemma 2.4 (eq. 17, tail e^(-t^2/2)), eq. (18), Lemma 2.1 (eq. 11)",
+      "read": "Re-derived. Rotation: rows 2..n of OA with O orthogonal and O1 parallel to the all-ones vector are iid Gaussian, simultaneously for all r. ||R||_F >= sqrt d on R_d. w(S_+ cap S_F) <= sqrt(D_d/2) = sqrt(mu_d). E||g_(n-1)|| >= sqrt(n-2). sqrt(1+f)-1 >= f/3 for f <= 1/2. Margin >= fd/7; with t = fd/14, min ||A'v|| >= fd/14 with probability >= 1 - exp(-f^2 d^2/392); Gamma_G >= (2/(dn)) d (fd/14)^2 >= f^2/49 for n <= d^2/2.",
+      "status": "verified",
+      "note": "Direction is correct: escape through a mesh is a lower-tail bound on a min-max, it needs no convexity, and T is compact. The constant is not sharp (n ~ d^2/4 gives about f^2/24.5), but that is immaterial."
+     },
+     {
+      "step": "U3/U5 assembly and exponent",
+      "source": "claim U3-U5",
+      "read": "Phi_W(0) >= Phi_W(beta) - C beta log d >= Phi_G(beta) - C beta^(-2) q_d - C beta log d >= f^2/98 - C(...). Optimal beta = (q_d/log d)^(1/3) gives error q_d^(1/3)(log d)^(2/3) = d^(-1/9)(log d)^(7/9), so f >= C d^(-1/18)(log d)^(7/18).",
+      "status": "verified",
+      "note": "Failure: C d^(-4/3)(log d)^(-2/3) + C/n + 4e^(-cn) + exp(-f^2 d^2/392)."
+     },
+     {
+      "step": "S1 Gaussian well-conditioned fit NEW (NL1, NL2)",
+      "source": "MW Lemma 2.2 (structure), Lemma 2.3 (P <= 2e^(-t^2/4)), Lemma 3.2 (convex separation), K_kappa definition p.10",
+      "read": "Re-derived. Good event E has prob >= 1 - Ce^(-cd). P_s is in K_kappa with kappa = (3+s)/s. Trace floor: Tr Z_+ >= (||Z||_F^2/||Z||_op - d)/2 >= d^(3/2)/25 and ||Q_s||_F <= d. (iii) follows from (a^2-c)/(a+b) >= a-b-c/a. Every R in T has spectrum in [1/(kappa sqrt d), kappa/sqrt d]. Separation is applied to the compact convex box B' containing T. R_G has spectrum [1/kappa, 25 kappa] with kappa <= 49/f, and ||R_G||_F <= 25 sqrt d.",
+      "status": "gap",
+      "note": "Non-fatal arithmetic slip: the width bound omits -4 s sqrt d (see first_invalid_step). After correction the margin is still >= fd/8 for large d, and the probability is 1 - 2exp(-f^2 d^2/1024) - Ce^(-cd). The Gordon min-max direction (lower tail of inf_z sup_R) is correct, and MW proves it without convexity for compact T in the unit sphere."
+     },
+     {
+      "step": "S2 approximate actual fit",
+      "source": "KS Cor 2.13(i) proof, Thm 2.9 (27); claim S2",
+      "read": "Phi_W(R^(m,M);beta) <= Phi_G + C beta^(-2) q_d <= 1250 beta + C q_d^(1/3) with beta = q_d^(1/3). The minimizer over the closure gives ||rho_hat||_2 <= sqrt(2n Phi_W) <= C d q_d^(1/6). Leave-one-out: r_i(full)^2 <= r_i(LOO)^2 holds for any convex constrained ridge problem. Hanson-Wright with ||R^(i)||_F^2 <= Cd and ||R^(i)||_op <= M = 2450/f, plus |mean - b_hat| <= sqrt(2 Phi_W), gives ||rho_hat||_inf <= C sqrt(log d).",
+      "status": "verified",
+      "note": "Measurability fix: the bound ||R^(i)||_F^2 <= Cd is deduced from the full Phi_W, which depends on x_i. Apply Hanson-Wright on the F^(i)-measurable event {||R^(i)||_F^2 <= Cd} and add P(Phi_W > C beta). The union bound then goes through. Requires f >= C d^(-1/2) log d, which is implied."
+     },
+     {
+      "step": "S3 exactification via KS Thm 1.9/2.3",
+      "source": "KS Theorem 1.9 (p.9), Theorem 2.3 (p.14), proof of Thm 1.9 (p.15), Props 3.1, 3.3, 3.4, Lemma 3.12, Cor 3.13, Sec. 3.5 (probability lines)",
+      "read": "Theorem 1.9: n/d^2 -> alpha in (0,1/2); C depends only on alpha, K_x; 'with probability tending to one'; the bound ||Delta_y||_op <= C(||y||_2/d + (log d)^4 ||y||_inf/sqrt d) holds uniformly over y in Range(A_X). Here n = m_- gives n/d^2 -> 1/4, so the hypothesis holds with fixed alpha = 1/4 and C is absolute. Plugging in: ||Delta|| <= C((log d)^4.5/sqrt d + (log d/d)^(1/18)) < f/98 for f >= C(log d/d)^(1/18).",
+      "status": "verified",
+      "note": "Correct as an o(1)-probability statement. The failure probability p_T is NOT quantified in KS: Theorem 2.3, Prop 3.1 (eq. (47) gives 2n exp(-c log^2 d); the ALPT step (46) gives exp(-c sqrt(m) log) terms), Prop 3.3, Prop 3.4, Lemma 3.12, Cor 3.13 and the Sec. 3.5 final union bound (exp(o(d^2)) (C gamma)^((1-eps)D_L)) are all stated as 1 - o(1). The claim's 'traced to exp(-c log^2 d)' is plausible but not certified."
+     },
+     {
+      "step": "Threshold normalization and assembly",
+      "source": "MW Lemma 2.1 eq. (10); brief",
+      "read": "mu_d = d(d+1)/4 = delta(S_+) is used exactly in the Gordon margins. m_+/d^2 and m_-/d^2 both tend to 1/4, so KS alpha-asymptotic hypotheses hold with alpha = 1/4. g^T S g = 1 vs x^T R x = const is a rescaling. The SAT fit is positive definite: R >= (f/98 - ||Delta||) I > 0 with common value c > 0 since R > 0 and g_i != 0 a.s.",
+      "status": "verified",
+      "note": "d^(-1/19) dominates both thresholds only for d >= d0. Even with C_* = 1, d0 is of order exp(10^3), so the window is asymptotic only."
+     },
+     {
+      "step": "MW fallback SAT d^(-1/51)",
+      "source": "MW Thm 3.1, Lemmas 3.5, 3.8, 3.15",
+      "read": "Not audited (outside the main theorem)",
+      "status": "plausible_unverified"
+     }
+    ],
+    "corrections": [
+     "NL1/S1: replace 'w(T) >= (1/2 - s)d - 3' by 'w(T) >= (1/2 - s)d - 4 s sqrt(d) - 2 (d large)'. The downstream Gordon margin and the probability 2exp(-f^2 d^2/1024) are unchanged for large d.",
+     "SAT failure probability: state it as C d^(-4/3)(log d)^(-2/3) + C d^(-10) + 2exp(-f^2 d^2/1024) + Ce^(-cd) + p_T(d) with p_T(d) = o(1) unquantified. The SAT side does not meet the brief's 'explicit rate' requirement. Remove the parenthetical claim that p_T is exp(-c (log d)^2) or smaller unless KS Prop 3.1, Prop 3.4, Lemma 3.12 and Sec. 3.5 are re-derived with rates.",
+     "S2 leave-one-out: apply Hanson-Wright on the F^(i)-measurable event {||R^(i)||_F^2 <= C d} and add P(Phi_W > C beta) separately, because the Frobenius bound was derived from the full Phi_W, which depends on x_i.",
+     "The 'proved_two_sided' verdict should read: UNSAT proved with an explicit rate; SAT proved with probability -> 1 (rate inherited as o(1) from KS Thm 2.3). d0 is non-explicit and astronomically large for the d^(-1/19) form, so the useful statements are the forms C d^(-1/18)(log d)^(7/18) and C (log d/d)^(1/18).",
+     "Status label: KS (arXiv:2608.27372v1) is an unrefereed preprint. The proof of KS Thm 2.9 (Sec. 2.2.3/4.1) and the proof of Prop 2.6 were not re-checked in this audit."
+    ],
+    "corrected_statement": "Let g_i be iid N(0,I_d), mu_d = d(d+1)/4, f = f(d) in (0,1/2]. There are absolute constants C_*, C, c, d0. (UNSAT, explicit) If f >= C_* d^(-1/18)(log d)^(7/18) and m_+ = ceil((1+f)mu_d), then for d >= d0, P(exists S >= 0 with g_i^T S g_i = 1 for all i <= m_+) <= C d^(-4/3)(log d)^(-2/3) + C d^(-2) + exp(-f^2 d^2/392). (SAT, rate partly inherited) If f >= C_* (log d/d)^(1/18) and m_- = floor((1-f)mu_d), then P(no such S for i <= m_-) <= C d^(-4/3)(log d)^(-2/3) + C d^(-10) + 2exp(-f^2 d^2/1024) + C e^(-cd) + p_T(d), where p_T(d) -> 0 is the unquantified failure probability of KS Theorem 1.9/2.3 at alpha = 1/4. The fit can be taken with spectrum in [f/200, C/f] after trace-d normalization. Consequently f(d) = d^(-1/19) is a two-sided window for d >= d0 (d0 non-explicit and very large). Both sides are conditional on the correctness of the cited KS theorems (unrefereed). The UNSAT probability is explicit; the SAT probability only tends to 1.",
+    "unverifiable_items": [
+     "Explicit rate of the KS Theorem 2.3/1.9 failure probability (every ingredient is stated as 1 - o(1); not re-derived here).",
+     "Proof of KS Theorem 2.9 (Lindeberg plus barrier, Sec. 2.2.3 and 4.1): only the statement was checked.",
+     "Proof of KS Proposition 2.6 (tau_d <= C d^(-1/2)): only the statement was checked.",
+     "MW-only SAT fallback exponent d^(-1/51): not audited.",
+     "Numerical value of d0 and of the absolute constants."
+    ]
+   }
+  },
+  {
+   "id": "slack_B_upper_certificate",
+   "note": "",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_B-upper-certificate.json",
+   "sha256": "8644767bd9375498495b401a16bdc9e0ee5aed37a0cf8e10b9192b189ac4fbad",
+   "content": {
+    "schema_version": "ellipsoid-slack-attempt/1.0",
+    "agent_tag": "B-upper-certificate",
+    "route": "UPPER side via an explicit dual certificate y (sum y_i=0, M=sum y_i g_i g_i^T, lambda_min(M)>=kappa_d*Tr(M)/d) in the actual rank-one model, combined with D1/D2 and the accepted concentration A1.",
+    "verdict": "quantified_obstruction",
+    "proved_slack": null,
+    "failure_probability": null,
+    "theorem": {
+     "N1_exact_certificate_duality": {
+      "model": "deterministic (any g_1..g_m in R^d with I not in W)",
+      "status": "proved",
+      "statement": "Let W={sum_i y_i g_i g_i^T : sum_i y_i=0} and L={X in Sym_d : X perpendicular to W, Tr X=d}, which is exactly the set of common-level X with Tr X=d. Assume I is not in W (true almost surely for m-1<D=d(d+1)/2), so L is nonempty, and let tau=sup_{X in L} lambda_min(X). Then tau=min{c*d : M in W, c in R, M+c*I PSD, Tr M+c*d=1}, and the minimum is attained. Consequently, if tau<0 there is y with sum y_i=0 and kappa(y):=d*lambda_min(M(y))/Tr M(y) satisfying kappa/(1-kappa)=-tau exactly; together with D1, sup_y kappa(y)/(1-kappa(y)) = -tau whenever tau<0, and no certificate with kappa>0 exists when tau>=0.",
+      "corollary": "For every kappa in (0,1): {exists y with kappa(y)>=kappa} = {tau_act <= -kappa/(1-kappa)} up to the null event {I in W}. Thus the certificate route is lossless but is exactly as hard as the upper threshold: an explicit y succeeds at m_plus with kappa_d >> d^(-1/4)*sqrt(log d) only if it is within a constant factor of the optimal certificate, whose reference-model value is of order f (REF8: tau_ref(m_plus)<-f/4)."
+     },
+     "upper_side_actual_model": "No new actual-model statement is proved. The actual upper endpoint (no fit at m_plus for f=d^(-1/8), or for any explicit f=d^(-c) or (log d)^(-c)) remains unproved in this package."
+    },
+    "proof": {
+     "N1": [
+      "Step 1 (common level = orthogonality). X has g_i^T X g_i=c for all i iff <g_i g_i^T-g_j g_j^T,X>=0 for all i,j iff X is orthogonal to W, since W is spanned by the differences g_i g_i^T-g_j g_j^T. So L is the set of common-level X with Tr X=d. L is nonempty iff I is not in W: if I=sum y_i g_i g_i^T with sum y_i=0 then Tr X=<I,X>=0 on W-perp; conversely if I is not in W, the orthogonal projection of I onto W-perp is nonzero and a rescaling lies in L. Also tau<=1 since lambda_min(X)<=Tr X/d.",
+      "Step 2 (variational form). lambda_min(X)=min_{P in Pcal}<P,X>, Pcal={P PSD, Tr P=1}, a compact convex set. The map (P,X)->Tr(PX) is bilinear and continuous; L is convex. Sion's minimax theorem (one compact convex set suffices) gives tau=sup_{X in L} min_{P in Pcal}<P,X> = inf_{P in Pcal} h(P), h(P)=sup_{X in L}<P,X>.",
+      "Step 3 (inner sup). Write L=X0+E with E=W-perp intersected with I-perp, X0 in L. Then h(P)=+infinity unless P is orthogonal to E, i.e. P in E-perp=W+R*I, in which case h(P)=<P,X0>. If P=M+c*I with M in W then <P,X0>=<M,X0>+c*Tr X0=c*d. Hence tau=inf{c*d : M in W, M+c*I in Pcal}, and the constraint Tr P=1 reads Tr M+c*d=1. The decomposition P=M+cI is unique because I is not in W.",
+      "Step 4 (attainment). h is a supremum of continuous functions, hence lower semicontinuous on the compact set Pcal, and h(P)>=<P,X1>>=lambda_min(X1)>-infinity for any fixed X1 in L, while h(P)<infinity for P=I/d (h(I/d)=1). A lower semicontinuous function on a compact set attains its infimum, so a minimizer (M*,c*) exists with c*d=tau.",
+      "Step 5 (converse certificate). Suppose tau<0. Then c*=tau/d<0 and M*+c*I PSD gives mu:=lambda_min(M*)>=-c*=|tau|/d>0, and Tr M*=1-c*d=1+|tau|. Write M*=sum y_i g_i g_i^T with sum y_i=0. Then kappa=d*mu/Tr M*>=|tau|/(1+|tau|), i.e. kappa/(1-kappa)>=|tau|. D1 gives the reverse, tau<=-kappa/(1-kappa) for every certificate, so the supremum of kappa/(1-kappa) over certificates equals -tau and is attained. If tau>=0, D1 shows no certificate with lambda_min(M)>0 exists. The corollary follows because kappa->kappa/(1-kappa) is increasing."
+     ],
+     "why_explicit_certificates_were_not_closed": "Steps H1-H2 below (heuristic plus diagnostics) show the two natural explicit families, radial y and linear projection certificates P_W(B), fail at m near d^2/4 by constant factors, and nonlinear certificates (alternating projection, AMP or iterative polynomial constructions) are needed. I could not carry the spectral analysis of a nonlinear certificate in the rank-one model to any explicit rate in this run."
+    },
+    "dependencies": [
+     {
+      "id": "D1",
+      "locator": "ellipsoid_clt_answers/endpoint_mean/ellipsoid_upper_transfer_response.json, new_estimates[D1]",
+      "status": "inherited, deterministic, re-checked",
+      "normalization": "Tr M=sum y_i R_i, kappa=d*lambda_min(M)/Tr M; same normalization as N1."
+     },
+     {
+      "id": "D2",
+      "locator": "same file, new_estimates[D2]",
+      "status": "inherited implication, actual model",
+      "normalization": "needs kappa_d with C*L/(sqrt(d)*kappa_d^2)<p, i.e. kappa_d >> d^(-1/4)*sqrt(L)."
+     },
+     {
+      "id": "A1",
+      "locator": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json accepted_inputs[A1]",
+      "status": "inherited (accepted), actual model"
+     },
+     {
+      "id": "REF8",
+      "locator": "ellipsoid_reference_closure_and_transfer.json complete_reference_proof[REF8] and corrected_reference_theorem",
+      "status": "inherited, Gaussian-angular reference only",
+      "use": "Via N1 applied to the reference rows, the optimal reference certificate at m_plus has kappa/(1-kappa)>f/4 w.h.p.; this calibrates the target kappa_d~f/4 but transfers nothing to the actual model."
+     },
+     {
+      "id": "Sion",
+      "locator": "M. Sion, On general minimax theorems, Pacific J. Math. 8 (1958), Thm 3.4 / Cor 3.3",
+      "status": "standard",
+      "check": "requires one compact convex set (Pcal) and a function continuous and quasi-convex/quasi-concave in each argument; a bilinear function qualifies."
+     },
+     {
+      "id": "LIT1",
+      "locator": "arXiv:2608.12415 (Aug 2026), Thm 1.2 and Remark 1.3; Def 3.3, Prop 3.4-3.5 (dual iterative construction), Lemma 4.3, Lemma 4.10, Appendices A.1 and B.4",
+      "status": "external, NOT audited here; I read the HTML excerpt only",
+      "content": "Claims no fit for m>=(1+eps)d^2/4 with probability 1-o(1), eps=1/poly(log log d) explicitly unoptimized. The refutation is a dual witness Lambda=(I-Pi_perp I)+c_R*Rcal+Z, built by an iterative graph-matrix construction W_{i+1}=W_i+Delta_{i+1}, Delta_{i+1}=(1/gamma)Pi_S H_i-H_i, with output (1/C_F)F(W)-Pi_S_perp I and c_R^2=rho*(1-rho(1-C_F^2))/C_F^2, rho=(1-gamma)/gamma, gamma=2m/d^2. Graph-matrix errors are poly(t)/sqrt(d) for degree t<=d^delta (Lemma 4.3). This is exactly an explicit nonlinear certificate of the type the brief requests, but its slack is far weaker than d^(-1/8) and I could not see in the excerpt which step loses (the truncation and slack section was not in the text I read)."
+     },
+     {
+      "id": "LIT2",
+      "locator": "arXiv:2608.10184 (Aug 2026), abstract",
+      "status": "external, not audited",
+      "content": "Claims UNSAT for liminf m/d^2>1/4 without a spectral restriction. Method: low-rank spectral head plus a Schatten-3 diffuse bulk, Gaussianized conditionally on the head, then projected Gordon escape. No explicit rate is stated in the abstract."
+     },
+     {
+      "id": "LIT3",
+      "locator": "arXiv:2608.27372 (Aug 2026), abstract",
+      "status": "external, not audited",
+      "content": "Claims a fourth-moment universal sharp threshold, equal to 1/4 for Gaussian data, together with the optimal squared fitting error in the UNSAT regime. No explicit rate is stated in the abstract."
+     },
+     {
+      "id": "LIT4",
+      "locator": "arXiv:2310.05787 (Bandeira-Maillard)",
+      "status": "external",
+      "content": "Approximate fitting threshold 1/4 with bounded axes, no rate (already noted in the prior response)."
+     }
+    ],
+    "new_lemmas": [
+     {
+      "id": "N1",
+      "model": "deterministic",
+      "status": "proved",
+      "summary": "Exact strong duality between the hard margin and the best certificate: sup kappa/(1-kappa)=-tau, attained. The certificate route is lossless but no easier."
+     },
+     {
+      "id": "H1",
+      "model": "Haar-subspace heuristic, with actual-model numerics as diagnostics",
+      "status": "heuristic",
+      "summary": "Linear projection certificate M=P_W(I), the element of W nearest to I. If W behaves like a Haar subspace of dimension alpha*D, alpha=(m-1)/D, then P_W(I)-alpha*I has Frobenius norm^2 about alpha(1-alpha)d and is approximately GOE-like. So lambda_min(P_W(I)) is about alpha-2*sqrt(alpha(1-alpha)), positive iff alpha>4/5, i.e. m>(2/5)d^2 instead of d^2/4. At m_plus, alpha is about 1/2 and lambda_min is about -1/2 with Tr/d about 1/2, so kappa is about -1. Any certificate that is a fixed linear image of a data-independent target therefore fails at the sharp threshold by a constant factor in m.",
+      "diagnostic": "Actual model, 3 samples each. d=50: m=0.25d^2 (alpha=.489) gives kappa_proj in {-0.74,-0.89,-0.98} and lambda_min in {-0.37,-0.46,-0.50}, against a Haar prediction of -0.51. m=0.40d^2 (alpha=.784) gives kappa_proj in {0.065,-0.003,-0.011}, against a Haar lambda_min prediction of -0.04 that crosses zero at alpha=0.8. m=0.45d^2 gives kappa_proj about 0.31. d=30 is similar."
+     },
+     {
+      "id": "H2",
+      "model": "actual rank-one; Cauchy-Schwarz step rigorous, semicircle edge heuristic",
+      "status": "heuristic",
+      "summary": "Every radial certificate y_i=phi(R_i) with sum y_i=0 fails. Write a_i=y_i R_i. The scalar part is Sum a_i/d=Sum y_i(R_i-d)/d<=||y||*sqrt(2dm)(1+o(1))/d, which is rigorous by Cauchy-Schwarz and S=md(1+o(1)). The angular part Z=sum a_i(u_i u_i^T-I/d) has E[Z^2|radii]=((d-1)/d^2)*Sum a_i^2*I, so its semicircle edge is about 2*sqrt(Sum a_i^2/d), about 2*sqrt(d)*||y||. Positivity would need 2dm>4d^3, i.e. m>2d^2>D. Radial certificates fail by a factor of about 8 in m, consistent with the handoff's ||Z||_op~d^2."
+     },
+     {
+      "id": "H3",
+      "model": "actual rank-one, numerics only",
+      "status": "diagnostic",
+      "summary": "A nonlinear certificate succeeds where linear ones fail. Alternating projection between the affine set {M in W, Tr M=d} and {lambda_min>=0.05} at d=30 reaches lambda_min=0.05 (the cap) for m=0.30d^2 and 0.35d^2 in 2/2 runs, and for m=0.25d^2 in 1/2 runs (the other run reached -0.146). At m=0.20d^2 the best values are -0.45 and -0.32. The projection certificate has kappa about -0.5 at m=0.30d^2. This is consistent with a threshold near d^2/4 and shows that the certificate must be a nonlinear function of the data."
+     }
+    ],
+    "remaining_gaps": [
+     {
+      "gap": "G1 (first exact missing estimate)",
+      "needed": "At m=m_plus, f=d^(-1/8): an explicit data-measurable y with sum y_i=0 and P(lambda_min(M(y))>=kappa_d*Tr M(y)/d)>=p, where kappa_d>=C_p*d^(-1/4)*sqrt(log d) (D2). Equivalently, by N1, P(tau_act(m_plus)<=-2*kappa_d)>=p.",
+      "proved": "In the actual model at m=(1+f)d^2/4 for any f->0, nothing in this package. Even a fixed f=epsilon is open here: no explicit certificate has been analyzed below m=D=d(d+1)/2, where no fit holds trivially by dimension counting.",
+      "exponent_gap": "Needed kappa_d >> d^(-1/4+o(1)), with target about d^(-1/8)/4. Proved: no positive kappa at any m<D. The external claim LIT1 would give eps=1/poly(log log d) if accepted, which is still not d^(-c) or (log d)^(-c)."
+     },
+     {
+      "gap": "G2 (route-specific)",
+      "needed": "For a nonlinear certificate M=F(W)-correction of LIT1 type, or an alternating-projection/AMP certificate, the total operator-norm error from polynomial truncation of the PSD-making function, the image-constraint corrections and the graph-matrix norm terms must be o(f)=o(d^(-1/8)) on the scale where lambda_min is about f. LIT1 Lemma 4.3 gives poly(t)/sqrt(d) for degree t<=d^delta. That would suffice if degree t=poly(1/f)=d^(O(1/8)) and polynomially many iterations gave accuracy f with constants polynomial in t. I could not verify where LIT1 loses to 1/poly(log log d).",
+      "status": "open"
+     },
+     {
+      "gap": "G3",
+      "needed": "A rigorous version of H1 (spectral edge of P_W(I) in the rank-one model). It is not needed for the upper side, but would turn the linear-certificate obstruction from heuristic into proved.",
+      "status": "open"
+     }
+    ],
+    "audit": [
+     "N1 Step 2: Sion needs compactness of only one set. Pcal is compact. L is unbounded, which is allowed. Checked.",
+     "N1 Step 3: E-perp=(W-perp intersected with I-perp)-perp=W+R*I holds in finite dimensions (closure is automatic). Checked. Uniqueness of c uses I not in W, an almost-sure event for m-1<D; m_plus is about d^2/4<D.",
+     "N1 Step 4: finiteness of tau from below holds because L is nonempty. Attainment uses lower semicontinuity on a compact set. Checked.",
+     "Possible objection: N1 makes D2 trivially an 'iff', so the certificate route contributes nothing beyond the hard margin. That is the point of N1, and it is the reason for the verdict. A certificate helps only if it is analyzable, which H1-H2 show fails for linear and radial constructions.",
+     "H1-H3 are heuristics and diagnostics only (small d, few samples). They are not used in any proved claim.",
+     "LIT1-LIT3 are external preprints read only at abstract or excerpt level. They are not relabeled as proved and are not used in N1. If the coordinator accepts LIT1 after audit, it gives an upper side with f=1/poly(log log d) and failure o(1), with no explicit rate, which is weaker than the brief's target.",
+     "Privacy: no user or project details were sent in literature lookups."
+    ],
+    "recommended_next": [
+     "Audit LIT1 (arXiv:2608.12415) Section 6, Appendix A.1 and Appendix B.4 for the step producing eps=1/poly(log log d). Determine whether the polynomial degree t and the iteration count can be taken as d^(c) with poly(t)/sqrt(d) errors. That is the most direct path to an explicit certificate with f=d^(-c). Target: total certificate error o(d^(-1/8)) at kappa about f/4.",
+     "Alternatively audit LIT2 (arXiv:2608.10184), whose projected Gordon escape on the Schatten-3 bulk is structurally close to the accepted reference CGMT argument (REF2-REF8). Its head/bulk split is a candidate replacement for the missing spike exclusion (O3 in the prior response). Extract explicit rates.",
+     "Do not pursue radial or linear-projection certificates further; H1-H2 indicate constant-factor failure at d^2/4."
+    ],
+    "numerics_scripts": "/tmp/claude-1000/-home-sofia/04da219f-bd7b-462d-8e78-7237ffecd9d9/scratchpad/Bcert/proj.py and alt.py (2 threads)"
+   }
+  },
+  {
+   "id": "slack_C_lower_certificate",
+   "note": "",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_C-lower-certificate.json",
+   "sha256": "f8ed26c02b2732f7317029432fdee0f1088b74d7032c155f68bd4c63b99f38e7",
+   "content": {
+    "schema_version": "ellipsoid-slack-attempt/1.0",
+    "agent_tag": "C-lower-certificate",
+    "route": "Lower side via an explicit primal certificate (common-level X with lambda_min(X)>=3 s_d) at m_-=floor((1-f)mu_d). Steps: (i) exact convex-duality characterization of tau>=s in the actual model (new, deterministic); (ii) exact margin-to-radial-distortion equivalence (new, deterministic); (iii) quantitative test of the least-norm anchor (diagnostic); (iv) audit of the two 2026 preprints that claim the fixed-slack / loglog-slack lower side, to see whether either supplies a usable certificate at f=d^(-c).",
+    "verdict": "quantified_obstruction",
+    "proved_slack": null,
+    "failure_probability": null,
+    "theorem": {
+     "status": "No count-window theorem proved. Two new deterministic lemmas (L1, L2) proved; they restate the needed certificate exactly but do not produce it.",
+     "strongest_lower_side_known_to_me": "Inherited, NOT audited, NOT polynomial: arXiv:2608.12415 (Sharp Phase Transition for Ellipsoid Fitting), Theorem 1.1 with Remark 1.3: for v_i ~ N(0,I_d/d) iid and m<=(1-eps_d)d^2/4 with eps_d=1/poly(log log d), a fit exists with probability 1-o_d(1) (no explicit failure rate stated in the parts read). arXiv:2608.10184 (Misiakiewicz-Wen) abstract: for limsup m/d^2=alpha*<1/4 fixed, a fit with all eigenvalues in a fixed interval [lambda_-(alpha*),lambda_+(alpha*)] subset (0,inf) exists with probability ->1; no dependence of lambda_- on 1/4-alpha* stated in the abstract. Neither reaches f=d^(-c) or (log d)^(-c).",
+     "conditional_read_off": "CONDITIONAL (on an unverified preprint plus an unverified margin claim): if the 2608.12415 witness at m=(1-eps_d)mu_d has lambda_min(normalized X)>=3 s_d with s_d>>d^(-1/4) sqrt(log d) with probability >=p0 (the paper says truncation gives 'a positive definite matrix' at vanishing slack, Section 5 intro / Section 6, not audited), then the accepted tail gives P(no fit at m=(1-eps_d)mu_d) <= C log(ed)/(sqrt(d) s_d^2)+C d^(-25), an explicit rate for the loglog window. This is a rate upgrade only, not a polynomial window."
+    },
+    "proof": {
+     "L1_proof": "Setup: on the full-rank event, A={X in Sym_d: Tr X=d, g_i^T X g_i = g_j^T X g_j for all i,j} is a nonempty affine set; tau=max_{X in A} lambda_min(X) is attained. For 0<=s<1 put K_s={X: Tr X=d, X>=sI}, compact convex. tau>=s iff A meets K_s. Direction space of A is D={x: Tr x=0, <g_ig_i^T-g_jg_j^T,x>=0}; D^perp=span{I} + W, W={M_w=sum_i w_i g_i g_i^T: sum_i w_i=0}. (=>) If X in A cap K_s and w in 1-perp, then <M_w,X>=c*sum w_i=0 where c is the common level, while X=sI+(1-s)d*P with P a density, so 0=<M_w,X> >= s Tr M_w+(1-s)d lambda_min(M_w). (<=) If A cap K_s is empty, strict separation of a closed affine set from a disjoint compact convex set gives H with sup_A<H,.> < min_{K_s}<H,.>; H must be constant on A, so H in D^perp, H=aI+M_w; the aI part is constant on both sets (trace d), so WLOG H=M_w (replace w by -w if needed) and min_{K_s}<M_w,X> > 0 = value on A, i.e. s Tr M_w+(1-s)d lambda_min(M_w) > 0. Hence: tau>=s iff for every w in 1-perp, lambda_min(M_w) <= -(s/(1-s)) Tr(M_w)/d. Sanity: s=-kappa/(1-kappa) recovers D1 (M_w>=kappa I, Tr M_w=d => tau<=-kappa/(1-kappa)).",
+     "L2_proof": "For delta>0 with delta*max_i R_i<1: if S~>=delta I and g_i^T S~ g_i=1 for all i, then S0=S~-delta I>=0 and g_i^T S0 g_i=1-delta R_i, so with h_i=g_i/sqrt(1-delta R_i) one has h_i^T S0 h_i=1. Conversely any PSD fit S0 of the h_i gives S~=S0+delta I >= delta I fitting the g_i. Normalizing X=d S~/Tr S~ gives lambda_min(X)>=d delta/Tr S~. With R_i=d+sqrt(2d) xi_i and delta=beta/d, the new squared radii R'_i=R_i/(1-beta R_i/d) have relative fluctuation (1/(1-beta)) sqrt(2/d) xi_i+O(1/d): a margin beta is exactly a fit for the same directions u_i with radial spread inflated by 1/(1-beta).",
+     "anchor_obstruction": "Y=I-T^dagger b. A proved certificate from Y needs ||T^dagger b||_op<=1-3s_d. The only proved bound in the band d^2/5<=m<=3d^2/10 is || ||Y-I||_op 1_G ||_L4 <= C sqrt(L_d) (accepted), which does not give <1. Diagnostic (numerics only, d=40,80, 3 reps): lambda_min(Y)=0.28 at m=0.05d^2, 0.13 at 0.08d^2, ~0.01 at 0.10d^2, -0.05 at 0.12d^2, -0.24 at 0.15d^2, -0.52 at 0.20d^2, stable in d; ||Y-I||_F/sqrt(d) is about 0.52 at 0.10d^2, consistent with ||Y-I||_op ~ 2||Y-I||_F/sqrt(d) (semicircle edge). So the anchor itself dies at about d^2/10; any certificate at (1-f)d^2/4 needs a correction Delta in ker T with ||Delta||_op of order 1, i.e. a genuinely nonlinear construction.",
+     "why_corrections_stall": "By L1 the margin certificate is equivalent to a uniform statement over the (m-2)-dimensional set {w in 1-perp: Tr M_w=d}: sup lambda_min(M_w) <= -kappa_d. This is an escape-through-the-mesh statement for the subspace W spanned by rank-one differences. Gordon/CGMT controls it for Gaussian-spanned subspaces, and for those the kinematic threshold has only O(d) additive error, i.e. f~d^(-1). For W the rows are not Gaussian, and no comparison with rates is available. The two known routes that reach the threshold for the actual rows (Gaussian-equivalence universality in 2608.10184, graph-matrix analysis of the iteration Q_{i+1}=Q_0+(1/(1-gamma))Pi_S^perp(F(Q_i)-Q_i-C_F I)-(F(Q_i)-Q_i-C_F I), F(x)=max(2x,0), in 2608.12415, Remark 2.2) lose the rate. In the 2608.12415 route the parts read use truncation degree q=polylog(d) (Lemma 4.10, Section 4.2; q=Theta(log^4 d) in Lemma 4.3, needs q<<d^delta), and slack is handled in Section 6 (not read). HEURISTIC accounting: F has a kink, so its Chebyshev tail in L2(semicircle) after degree J is about J^(-3/2); shape-norm bounds for degree-J graph matrices carry J^(O(J)) combinatorial factors against d^(-1/2) gains, forcing J<=c log d/log log d and slack at best a power of J. This explains a (log d)^(-c) or (log log d)^(-c) slack and shows d^(-c) needs a different mechanism."
+    },
+    "dependencies": [
+     {
+      "id": "PRIMAL-CERTIFICATE, MEAN-AMPLIFICATION, hard-margin tail",
+      "source": "ellipsoid_endpoint_mean_handoff.json (accepted)",
+      "use": "reductions only; not new"
+     },
+     {
+      "id": "arXiv:2608.12415 Thm 1.1, Thm 1.2, Remark 1.3, Remark 2.2, Lemmas 4.3/4.10",
+      "status": "inherited, unaudited preprint",
+      "normalization": "v_i~N(0,I_d/d); fit for scaled points equals fit for g_i with S rescaled by d, same threshold d^2/4; o_d(1)=1/poly(log log d) per Remark 1.3"
+     },
+     {
+      "id": "arXiv:2608.10184 abstract (Misiakiewicz-Wen)",
+      "status": "inherited, unaudited; fixed alpha*<1/4",
+      "normalization": "x_i~N(0,I_d), fit x^T S x=d, same as ours"
+     },
+     {
+      "id": "Hahn-Banach strict separation (closed convex vs compact convex, disjoint)",
+      "status": "standard"
+     }
+    ],
+    "new_lemmas": [
+     {
+      "id": "L1 (polar characterization of the hard margin)",
+      "status": "proved, deterministic, actual model, on full-rank event",
+      "statement": "For 0<=s<1: tau>=s iff for every w in R^m with sum w_i=0, lambda_min(sum_i w_i g_i g_i^T) <= -(s/(1-s)) * Tr(sum_i w_i g_i g_i^T)/d. In particular P(tau(m_-)>=3 s_d)>=p0 is equivalent to P(sup{lambda_min(M): M in W, Tr M=d} <= -3s_d/(1-3s_d))>=p0, W the (m-1)-dim span of differences g_ig_i^T-g_jg_j^T."
+     },
+     {
+      "id": "L2 (margin equals radial distortion)",
+      "status": "proved, deterministic",
+      "statement": "For 0<delta<1/max_i R_i: the g_i admit a fit S~>=delta I iff the points g_i/sqrt(1-delta R_i) admit a PSD fit. Normalized margin lambda_min(dS~/Tr S~)>=d delta/Tr S~. With delta=beta/d the relative radial fluctuations are multiplied by 1/(1-beta)+O(d^(-1/2)) with the directions unchanged."
+     },
+     {
+      "id": "D-anchor (diagnostic only)",
+      "status": "heuristic/numerical",
+      "statement": "lambda_min(Y) crosses 0 near m=0.10 d^2 (d=40,80); the least-norm anchor cannot be the certificate above about d^2/10."
+     }
+    ],
+    "remaining_gaps": [
+     {
+      "gap": "Constant-probability certificate at m_-",
+      "needed": "P(sup_{w in 1-perp, Tr M_w=d} lambda_min(M_w) <= -kappa_d)>=p0 with kappa_d>>d^(-1/4) sqrt(log d) (e.g. kappa_d=d^(-3/16)) at m=floor((1-d^(-1/8))mu_d)",
+      "proved": "only for m<=d^2/C (literature: Kane-Diakonikolas, Hsieh-Kothari-Potechin-Xu, Bandeira-Maillard-Mendelson-Paquette, Tulsiani-Wu; C~1000 safe per 2608.12415 intro); fixed slack (2608.10184, unaudited); slack 1/poly(log log d) (2608.12415, unaudited, margin size not checked)",
+      "shortfall": "from slack 1/poly(loglog d) to d^(-1/8): super-polylogarithmic"
+     },
+     {
+      "gap": "Anchor operator norm",
+      "needed": "||T^dagger b||_op<=1-3s_d",
+      "proved": "<=C sqrt(L_d) in L4 on G",
+      "shortfall": "fails for m above about d^2/10 even numerically"
+     },
+     {
+      "gap": "Gaussian comparison for the escape statement in L1",
+      "needed": "a rate-explicit comparison of sup_{M in W, Tr M=d} lambda_min(M) between rank-one-spanned W and a Gaussian-spanned reference, with error o(d^(-1/8))",
+      "proved": "none; covariance matching alone does not suffice (handoff guard)"
+     }
+    ],
+    "audit": "Signs: L1 at s=0 gives fit iff no nonzero PSD-ish M_w with positive trace, which is the Gordan alternative; at s<0 it recovers D1. Strict versus nonstrict: tau is attained, so tau>=s iff A meets K_s. Separation needs A nonempty (full-rank event, probability 1 for large d) and K_s compact (s<1). L2: requires delta R_i<1 for all i; with delta=beta/d and max R_i<=3d/2 on G, any beta<2/3 is fine. Literature: only abstracts and partial HTML were read; no theorem in 2608.12415 or 2608.10184 was audited, so all uses are labeled inherited or unaudited, and no window is claimed. Numerics: small d, few reps, diagnostic only. Nothing labeled proved depends on numerics or preprints.",
+    "recommended_next": "Cheapest next estimate: read Section 6 of arXiv:2608.12415 and extract the explicit d-dependence of its truncation error. Concretely, does its witness at slack eps have lambda_min>=c*eps with failure probability <=d^(-c) for truncation degree J and iteration depth k, with errors of the form J^(-a)+k*J^(O(J)) polylog(d) d^(-1/2)? If yes, optimizing J~log d/log log d gives an explicit (log d)^(-c) lower-side window with explicit rate via PRIMAL-CERTIFICATE plus the accepted tail. A polynomial window d^(-c) needs a mechanism without J^(O(J)) losses, e.g. a rate-explicit Gaussian-equivalence for the escape statement L1. Alternatively, L2 reduces the margin question to the fit threshold for inflated radial spread; a monotone coupling in radial spread would turn any exact-fit window into a margin window."
+   }
+  },
+  {
+   "id": "slack_D_spike_exclusion",
+   "note": "",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_D-spike-exclusion.json",
+   "sha256": "1c7e56c8ce831fd4d08eacdd9f9efbef785e747e887af5c343fa674253d133c8",
+   "content": {
+    "schema_version": "ellipsoid-slack-attempt/1.0",
+    "agent_tag": "D-spike-exclusion",
+    "route": "Operator-norm (spike) exclusion on the near-PSD common-level feasible set at m_plus, as an input for a capped universality comparison (Bandeira-Maillard Prop. 2.1 style or Lindeberg).",
+    "verdict": "quantified_obstruction",
+    "proved_slack": null,
+    "failure_probability": null,
+    "summary": "The proposed spike-exclusion event is not an easier intermediate input. It is equivalent to the upper endpoint itself, modulo one kernel-delocalization estimate N(beta). Deterministic fact (P1): if tau_act>-sigma/2 and ker T_Q contains a matrix xi with lambda_max(xi)>=1 and lambda_min(xi)>=-beta, where beta<=sigma/(2(K+1)), then some common-level X with Tr X=d and lambda_min X>=-sigma has ||X||_op>=K. So spike exclusion at (sigma,K)=(f/16,d^(1/8)) holding with probability >=3/4, together with N(beta_d), beta_d=f/(32(d^(1/8)+1)) ~ d^(-1/4)/32, already gives a0<=-f/64 and P(Fit at m_plus)<=C L d^(-1/4) through A1 alone. In that case no universality comparison is needed. Conversely, the upper endpoint makes the spike event trivially rare, for every K. N(beta) is proved in the Gaussian-angular reference model with beta=C d^(-1/2). In the actual model we prove only beta=2+o(1). A4 forces beta>=c_RG/(2 sqrt d). Numerics (d<=48) show the actual kernel behaves like the Haar one, with -lambda_min*sqrt(d) stable near 0.75. So spike exclusion should be posed for an optimizer, not for the near-optimal feasible set.",
+    "theorem": {
+     "P1_deterministic_spike_transfer": "Model: deterministic (any g_1..g_m in R^d). Let T x=P_c(g_i^T x g_i)_i on Sym_0. Let sigma in (0,2] and K>=0. Suppose that (a) there is a common-level X0 with Tr X0=d and lambda_min(X0)>-sigma/2, and (b) there is xi in ker T (traceless, g_i^T xi g_i independent of i) with lambda_max(xi)>=1 and lambda_min(xi)>=-beta, beta<=sigma/(2(K+1)). Then X=X0+(K+1)xi is common-level, Tr X=d, lambda_min(X)>=-sigma and ||X||_op>=lambda_max(X)>=K. Equivalently {tau_act>-sigma/2} intersected with N(beta) is contained in E_spike(sigma,K), where E_spike(sigma,K)={exists common-level X, Tr X=d, lambda_min X>=-sigma, ||X||_op>=K}.",
+     "P2_kernel_spike_averaging": "Model: deterministic. For every realization with m-1<=N=d(d+1)/2-1, and v uniform on S^(d-1), w_v=vv^T-I/d: E_v||P_ker w_v||_F^2=2*dim(ker T)/(d(d+2))>=2(N-m+1)/(d(d+2)). Hence some unit v has lambda_max(P_ker w_v)>=<P_ker w_v,vv^T>=||P_ker w_v||_F^2>=2(N-m+1)/(d(d+2)). At m=m_plus this is >=(1-f)/2-1/d for large d. Consequently N(beta) holds deterministically with beta=1/((1-f)/2-1/d)=2+o(1) (the only actual-model bound proved).",
+     "P3_reference_N": "Model: Gaussian-angular reference (rows t_i e+s_i H_i with H_i iid Frobenius-standard Gaussian on Sym_0, independent of radii). At m=m_plus there are absolute C,c with P(N(C d^(-1/2)) fails)<=C exp(-c d).",
+     "P4_lower_barrier": "Model: actual, on the event G of A4. N(beta) fails for every beta<c_RG/(2 sqrt d).",
+     "C1_conditional_upper_endpoint": "Model: actual (uses A1 at m=m_plus). Let f=d^(-1/8), sigma=f/16, K=d^(1/8), beta_d=f/(32(d^(1/8)+1)). Suppose that for all large d, P(E_spike(sigma,K))<=1-epsilon for a fixed epsilon>0 (the brief asked for 3/4), and P(N(beta_d))>=1-eta_d with eta_d->0. Then for all large d, a0<=-f/64, and P(Fit with m_plus points)<=C L d^(-1/4)+C d^(-25), L=log(ed). CONDITIONAL: both hypotheses are open in the actual model.",
+     "C2_converse": "Model: actual (A1). If a0<=-f/8, then P(E_spike(f/16,K))<=P(tau_act>=-f/16)<=C L d^(-1/4)+C d^(-25) for every K>=0. So spike exclusion at margin f/16 is equivalent to the upper endpoint, up to N(beta_d)."
+    },
+    "proof": {
+     "P1": [
+      "Since Tr xi=0 and g_i^T xi g_i=c' for all i, X0+s xi is common-level with trace d for every s.",
+      "Weyl: lambda_min(X0+s xi)>=lambda_min(X0)+s*lambda_min(xi)>-sigma/2-s*beta. With s=K+1 and beta<=sigma/(2(K+1)) this is >=-sigma.",
+      "Weyl: lambda_max(X0+s xi)>=s*lambda_max(xi)+lambda_min(X0)>=K+1-sigma/2>=K, since sigma<=2.",
+      "If tau_act>-sigma/2, the definition of the supremum gives X0 as in (a), and a.s. the slice is nonempty (definitions). No geometry input is used."
+     ],
+     "P2": [
+      "For uniform v on S^(d-1) and symmetric A: E(v^T A v)^2=(2Tr A^2+(Tr A)^2)/(d(d+2)). For A in Sym_0, <w_v,A>=v^T A v, so E_v[w_v (x) w_v]=(2/(d(d+2)))*Id on Sym_0. Check: trace over Sym_0 gives 2N/(d(d+2))=(d-1)/d=||w_v||_F^2.",
+      "So E_v||P_ker w_v||^2=(2/(d(d+2)))*dim ker, and dim ker>=N-(m-1) since T maps into 1-perp in R^m, which has dimension m-1.",
+      "Since P_ker w_v is traceless, <P_ker w_v,vv^T>=<P_ker w_v,w_v>=||P_ker w_v||^2, and lambda_max>=v^T(P_ker w_v)v.",
+      "At m_plus=ceil((1+f)d(d+1)/4): N-m_plus+1>=(1-f)d(d+1)/4-1, so the ratio is >=(1-f)(d+1)/(2(d+2))-2/(d(d+2))>=(1-f)/2-1/d.",
+      "Take xi=P_ker w_v/lambda_max(P_ker w_v). Then lambda_min(xi)>=-||P_ker w_v||_F/lambda_max>=-1/((1-f)/2-1/d)."
+     ],
+     "P3": [
+      "Reference kernel E={x in Sym_0: s_i<H_i,x> independent of i}. For orthogonal O of Sym_0, E(OH)=O E(H), and (O H_i) has the same joint law as (H_i), independent of radii. So E is Haar-distributed on subspaces of Sym_0 of dimension k=N-m+1 (a.s.).",
+      "Fix v and w=w_v, with ||w||^2=(d-1)/d. Write P_E w=a w+zeta, a=||P_E w||^2/||w||^2 and zeta perpendicular to w. The stabilizer of w in O(Sym_0) preserves the law of E. Hence, conditionally on a, zeta is uniform on the sphere of radius ||w||sqrt(a(1-a))<=1/2 in w-perp intersected with Sym_0.",
+      "a~Beta(k/2,(N-k)/2) has mean k/N>=(1-f)/2-O(1/d^2). Beta concentration gives P(|a-k/N|>1/20)<=2exp(-cN).",
+      "zeta has the law r*Gt/||Gt||_F, with Gt the projection of a Frobenius-standard Gaussian G on Sym_0 onto w-perp. G-(Tr G/d)I has the GOE-type law: diagonal N(0,1) up to the trace correction, off-diagonal N(0,1/2). ||G||_op<=3 sqrt d with probability >=1-2exp(-d/2) (inherited: Gaussian symmetric-matrix operator bound, e.g. Vershynin HDP Cor. 4.4.8 / Davidson-Szarek). The correction <G,w/||w||>*w/||w|| has op norm <=|N(0,1)|<=sqrt d with probability >=1-2exp(-d/2). ||Gt||_F>=sqrt(N)/2 with probability >=1-exp(-cN). Hence ||zeta||_op<=(1/2)*4 sqrt d*2/sqrt N<=C0/sqrt d.",
+      "Then lambda_max(P_E w)>=a(1-1/d)-C0/sqrt d>=1/5 for large d (a>=(1-f)/2-1/20>=2/5 eventually), and lambda_min(P_E w)>=-a/d-C0/sqrt d. With xi=P_E w/lambda_max, lambda_min(xi)>=-5(1/d+C0/sqrt d)>=-C d^(-1/2). A union of exponentially small failure events gives the claim."
+     ],
+     "P4": [
+      "If xi in ker T_Q, lambda_max xi>=1 and lambda_min xi>=-beta, then k=xi/beta satisfies k>=-I. Tr k=0 gives ||k||_*=2Tr(k_-)<=2d, and ||k||_F>=lambda_max(k)>=1/beta.",
+      "A4 on G: ||k||_F<=||k||_*/(c_RG sqrt d)<=2 sqrt d/c_RG. Hence beta>=c_RG/(2 sqrt d)."
+     ],
+     "C1": [
+      "m_plus lies in the A1 band for large d. By P1 with sigma=f/16, K=d^(1/8), beta_d=sigma/(2(K+1)): {tau_act>-f/32} is contained in E_spike union N(beta_d)^c. So P(tau_act>-f/32)<=1-epsilon+eta_d.",
+      "Suppose a0>-f/64. Then tau_act<=-f/32 implies |tau_act-a0|>f/64. By A1, P(tau_act<=-f/32)<=C L 64^2/(sqrt d f^2)+C d^(-25)=C' L d^(-1/4)+C d^(-25)->0. That contradicts P(tau_act<=-f/32)>=epsilon-eta_d for large d. So a0<=-f/64 eventually.",
+      "Fit iff tau_act>=0 (a.s.). On Fit, tau_act-a0>=f/64. A1 then gives P(Fit)<=C' L d^(-1/4)+C d^(-25)."
+     ],
+     "C2": [
+      "E_spike(f/16,K) is contained in {tau_act>=-f/16}. If a0<=-f/8, this forces tau_act-a0>=f/16. Apply A1."
+     ]
+    },
+    "dependencies": [
+     {
+      "id": "A1",
+      "locator": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json accepted_inputs A1 (actual concentration, centered at a0=E V_rho0(Q), fixed m in [d^2/5,3d^2/10])",
+      "normalization_check": "Used only at m=m_plus. Centering is a0, not E tau_act. The Chebyshev form CL/(sqrt d t^2) is used with t=f/64."
+     },
+     {
+      "id": "A4",
+      "locator": "same file, accepted_inputs A4 (restricted geometry ||k||_F<=||k||_*/(c_RG sqrt d) on ker T_Q, event G)",
+      "normalization_check": "Used only in P4 (lower barrier). P1-P3 and C1 do not use A4."
+     },
+     {
+      "id": "definitions",
+      "locator": "same file, definitions.hard_margin and centering",
+      "normalization_check": "For traceless x, <Q_i,x>=g_i^T x g_i/sqrt2, so ker T_Q on Sym_0 equals the traceless common-level directions."
+     },
+     {
+      "id": "spherical_moment",
+      "locator": "standard: E(v^T A v)^2=(2Tr A^2+(Tr A)^2)/(d(d+2)) for v uniform on S^(d-1)",
+      "normalization_check": "Verified by the trace identity 2N/(d(d+2))=(d-1)/d."
+     },
+     {
+      "id": "GOE_norm",
+      "locator": "Vershynin, High-Dimensional Probability, Cor. 4.4.8 (or Davidson-Szarek for the Gaussian symmetric case)",
+      "normalization_check": "Only an absolute constant is used. A Frobenius-standard Gaussian on Sym has off-diagonal variance 1/2, so op norm ~ sqrt(2d)."
+     },
+     {
+      "id": "BM_Prop2.1",
+      "locator": "Bandeira-Maillard arXiv:2310.05787v2, Prop. 2.1 p.9 (inherited from audit external_source_check/C9; not re-read here)",
+      "normalization_check": "Fixed d-independent operator cap, asymptotic conclusion, no rate."
+     }
+    ],
+    "new_lemmas": [
+     "P1 (deterministic spike transfer from any near-optimal point along a delocalized kernel direction)",
+     "P2 (exact averaging identity E_v||P_ker w_v||^2=2 dim ker/(d(d+2)))",
+     "P3 (reference kernel is Haar; N(C d^(-1/2)) holds with probability 1-Ce^(-cd))",
+     "P4 (A4 implies beta>=c_RG/(2 sqrt d))",
+     "C1/C2 (spike exclusion at margin f/16 is equivalent to the upper endpoint, up to N(beta_d))"
+    ],
+    "remaining_gaps": [
+     {
+      "id": "N-actual",
+      "statement": "Actual model at m_plus: with probability 1-o(1), there is xi in ker T_Q with lambda_max(xi)>=1 and lambda_min(xi)>=-beta_d, beta_d=d^(-1/4)/(32(1+d^(-1/8))).",
+      "proved_exponent": "beta=O(1) (2+o(1)), i.e. d^0",
+      "needed_exponent": "d^(-1/4)",
+      "reference_value": "d^(-1/2) (proved in reference)",
+      "barrier": "d^(-1/2) (A4)",
+      "role": "Needed only to show that the spike event cannot be cheaper than the endpoint. It is not needed for the endpoint itself.",
+      "diagnostic": "Actual vs Haar kernel, random v, mean over 5 v. d=16,24,32,40,48 at m_plus: -lambda_min(P_ker w_v)*sqrt(d) = 0.70,0.63,0.74,0.75,0.75 (actual) vs 0.61,0.69,0.70,0.74,0.78 (Haar). Consistent with beta ~ C d^(-1/2) in the actual model. Diagnostic only."
+     },
+     {
+      "id": "Spike-exclusion-as-posed",
+      "statement": "P(E_spike(f/16,d^(1/8)))<=3/4",
+      "status": "open; by C1/C2 it is equivalent to the upper endpoint given N-actual. It is not a usable intermediate input."
+     },
+     {
+      "id": "Optimizer-level cap (non-circular reformulation)",
+      "statement": "With probability >=1-o(1), some o(f)-maximizer of the hard-margin (or rho-regularized) program at m_plus has ||X||_op<=K_d with K_d=d^(o(1)), in both actual and hybrid models.",
+      "status": "open. The ridge first-order condition with rho0=d^(-4) or rho1=d^(-9/8)/L^2 gives only K<=C rho^(-1), worse than G1's C sqrt d."
+     },
+     {
+      "id": "Capped comparison with rate",
+      "statement": "Even with an optimizer cap K, the comparison needs |E V^K_act-E V^K_ref|<=f/32=d^(-1/8)/32. BM Prop. 2.1 has a fixed cap and no rate, and the single-row Lindeberg baseline misses by about d^(49/4). Capping alone (V^K<=V) gives an upper bound on the capped value, not on tau_act, unless the optimizer cap holds.",
+      "status": "open, not quantified beyond the inherited baseline"
+     }
+    ],
+    "audit": [
+     "P1 uses Weyl only. The trace and common level are preserved because xi is traceless and in ker T. I checked sigma<=2 for the lambda_max step. No hidden use of A4.",
+     "Is the brief's estimate maybe easier because it asks only probability <=1/4? No: C1 needs only probability <=1-epsilon, so even weak spike exclusion yields the endpoint (given N-actual). The equivalence is robust.",
+     "C1 relies on A1 being valid at the fixed m=m_plus with the centering a0. A1 is accepted only for the original rho0 actual model, which is exactly what is used.",
+     "P3 kernel Haar claim: H_i are Frobenius-standard Gaussians on Sym_0, so their law is O(Sym_0)-invariant. The kernel is defined via s_i<H_i,x>=const with the radii independent, so the invariance holds conditionally on the radii. The dimension is N-m+1 a.s.",
+     "P2 is exact and deterministic, but it gives only an O(1) lambda_min bound, so it does not prove N-actual. I do not claim the actual delocalization.",
+     "Numerics: d<=48 with f=d^(-1/8)~0.6, so the kernel fraction is ~0.19, not 1/2. They are diagnostics only.",
+     "Not claimed: no slack theorem, no actual spike bound beyond G1's C sqrt d, no rate from BM."
+    ],
+    "recommended_next": "Drop feasible-set spike exclusion as an input: C1/C2 show it is the endpoint in disguise. If a cap is wanted, prove an optimizer-level cap (an o(f)-maximizer with ||X||_op<=d^(o(1))) or work directly with the dual certificate D1, since the actual kernel looks Haar on rank-one tests (numerics). A cheap, standalone actual-model target is N-actual with beta=d^(-1/4) (op-norm delocalization of P_ker(vv^T) for one v). That would at least make the C1/C2 equivalence unconditional.",
+    "model_labels": {
+     "P1": "deterministic",
+     "P2": "deterministic",
+     "P3": "Gaussian-angular reference",
+     "P4": "actual (on G)",
+     "C1": "actual, conditional",
+     "C2": "actual, proved from A1 (trivial)"
+    }
+   }
+  },
+  {
+   "id": "slack_E_universality_rates",
+   "note": "",
+   "source_file": "ellipsoid_clt_answers/endpoint_mean/slack/ellipsoid_slack_E-universality-rates.json",
+   "sha256": "08b2a9598a414e57190d7f078b24656a6d1c0330f0bdc4ef3b2caa1ee8f8102c",
+   "content": {
+    "schema_version": "ellipsoid-slack-attempt/1.0",
+    "agent_tag": "E-universality-rates",
+    "route": "Rank-one-to-reference comparison of the smoothed value W at m_plus by methods other than single-row Lindeberg with global bounds: (i) audit of the hypotheses of quantitative/asymptotic convex and ERM universality theorems; (ii) the exact dual of W; (iii) a second-order Stein-kernel (degree-2 spherical harmonic / second-chaos) comparison with a smooth value cap. All notation is that of ellipsoid_upper_transfer_audit_and_ridge_handoff.json: L=log(e d), f=d^(-1/8), rho=rho1=d^(-9/8)/L^2, theta=f/L^2, N=dim Sym_0=(d+2)(d-1)/2, m in [d^2/5,3d^2/10], A_i=t_i e+s_i F_i.",
+    "verdict": "quantified_obstruction",
+    "proved_slack": null,
+    "failure_probability": null,
+    "theorem": {
+     "E-T1 (proved; models: hybrid actual/Gaussian-angular rows; deterministic plus Stein identities)": "Fix phi in C^infinity(R), nondecreasing, phi(w)=w on [-1,infinity), phi=-3/2 on (-infinity,-2], with phi(w)>=w and phi(w)<=max(w,-1) everywhere (e.g. phi'(w)=psi(w+2) on [-2,-1] for a smooth transition psi with psi(s)+psi(1-s)=1). For every d>=2 and every deterministic m in the band, |E phi(W(Q)) - E phi(W(A_ref))| <= C_phi * m * d(d-1)/rho1 <= C * d^(41/8) * L^2, with C_phi=(1/2)*(30+36*||phi''||_inf) an absolute constant. The bound is uniform over all hybrids; it uses no good event, no A4/G1, and no entropic third derivative (theta does not enter).",
+     "E-T2 (proved; same models)": "The third-order single-row Lindeberg remainder for phi(W), with the frozen-operator contraction of the ridge diagnostic, obeys sum_i E[|Rem_i^phi(U_i)|+|Rem_i^phi(H_i)|] <= C*(d^(91/16)*L^3 + d^(61/8)*L^10). This improves the diagnostic's C*(d^(139/16)L^3+d^(97/8)L^10) by d^3 and d^(9/2), but E-T1 is better still.",
+     "E-T3 (proved implication; premises open)": "If |E phi(W(Q))-E phi(W(A_ref))| <= f/32 and the reference lower-tail estimate E(-1-W(A_ref))_+ <= f/64 hold at m_plus for all large d, then a0 <= -f/16 and P(Fit at m_plus) <= C*L*d^(-1/4)+C*d^(-25) (upper side only).",
+     "status_of_main_target": "Not proved. E-T1 misses f/32 by a factor d^(21/4)*L^2 (proved bound C d^(41/8) L^2 versus needed d^(-1/8)/32)."
+    },
+    "proof": {
+     "step1_value_cap_residual_bound (deterministic, proved)": "For traceless x, s_theta(I+x)<=lambda_min(I+x)<=Tr(I+x)/d=1 (R3). Hence at the W-optimizer, (1/2)||r||^2+(rho/2)||x||^2 = s_theta(I+x)-W <= 1-W. On {W>=-2}: ||r||^2<=6, |r_i|<=sqrt 6, ||x||_F^2<=6/rho.",
+     "step2_cap_reduction (proved)": "phi(w)>=w gives E W_act<=E phi(W_act). phi(w)<=max(w,-1) gives E phi(W_ref)<=E W_ref+E(-1-W_ref)_+<=-f/8+E(-1-W_ref)_+ by R3/A3. With R3 (a0<=E W_act+C'f/L) this proves E-T3: a0<=-f/8+f/32+f/64+C'f/L<=-f/16 for large d (since -5/64+C'/L<=-4/64), then R4/A1 with t=f/32.",
+     "step3_row_Hessian (deterministic, proved from the accepted single-row calculus)": "For row i with value F (any element of Sym_0; other rows and radii frozen), a=s_i v, the accepted identity W''=-c q^2+<h,H^(-1)h>, h=-(r_i a+q w), q=<a,x>, holds at every F, so by polarization the F-Hessian is Hess_i W = s_i^2*(-c x(x)x + M^T H^(-1) M), M v = r_i v + w<x,v>, and grad_F W = -s_i r_i x. Using H>=rho Id and H>=T^*T (so ||H^(-1/2)w||<=||p||<=1, ||H^(-1/2)v||<=rho^(-1/2)||v||): ||Hess_i W||_op <= s_i^2(||x||^2+(|r_i| rho^(-1/2)+||x||)^2). On {W>=-2}, step1 gives ||Hess_i W||_op<=30 s_i^2/rho and ||grad_F W||^2<=36 s_i^2/rho. Since Hess(phi o W)=phi' Hess W+phi'' grad W (x) grad W and phi is locally constant on {W<-2}, ||Hess_F(phi o W)||_op <= (30+36||phi''||_inf) s_i^2/rho everywhere (W is C^infinity in F by R5).",
+     "step4_Stein_kernel_of_U (proved)": "Let u be uniform on S^(d-1), kappa=sqrt(d(d+2)/2), U=kappa(uu^T-I/d). For traceless x, F_x(u)=<U,x>=kappa u^T x u is a degree-2 spherical harmonic, Delta_S F_x=-2d F_x. Spherical integration by parts gives E[F_x Psi(u)]=(1/(2d))E<grad_S F_x, grad_S Psi>. With grad_S F_x=2 kappa (I-uu^T) x u this yields, for smooth Phi on Sym_0, E[<U,x> Phi(U)] = E[sum_y tau_u(x,y) d_y Phi(U)] with tau_u(x,y)=(d+2)[u^T x y u-(u^T x u)(u^T y u)]=(d+2)<(I-uu^T)xu,(I-uu^T)yu>. Spectrum: tau_u=((d+2)/2)*Pi_{V_u}, V_u={(u w^T+w u^T)/sqrt 2: w perp u} (dim d-1); x perp V_u iff xu is parallel to u iff tau_u x=0. Tr tau_u=(d+2)(d-1)/2=N. By O(d)-invariance and irreducibility of Sym_0, E tau_u=Id. Consequently ||tau_u-Id||_op=d/2, ||tau_u-Id||_S1=(d-1)d/2+(N-d+1)=d(d-1), and E||tau_u-Id||_HS^2=N d/2 (versus N for a near-Gaussian vector).",
+     "step5_smart_path_per_row (proved)": "Condition on radii and frozen rows; Phi(F)=phi(W(...,F,...)). Let H' be an independent Gaussian copy and Z_t=sqrt(t)U+sqrt(1-t)H'. Then d/dt E Phi(Z_t)=(1/2)E<Hess Phi(Z_t), tau_u-Id>_HS (Stein identity of step 4 for U conditional on H', Gaussian integration by parts for H'; Hess Phi is bounded by step 3, grad Phi is bounded by sqrt(36) s_i^2/sqrt(rho)*||phi'||, so all exchanges are justified and the 1/sqrt(t), 1/sqrt(1-t) factors cancel). Hence |E Phi(U_i)-E Phi(H_i)| <= (1/2) sup_t E[||Hess Phi(Z_t)||_op ||tau_u-Id||_S1] <= C_phi s_i^2 d(d-1)/rho.",
+     "step6_telescoping (proved)": "Hybrids B^(k) as in the handoff; E phi(W(Q))-E phi(W(A_ref))=sum_i E[Phi_i(U_i)-Phi_i(H_i)]. With E s_i^2=E R^2/(d(d+2))=1: |Delta_phi|<=C_phi m d(d-1)/rho1 <= C_phi*(3/10)*d^4*d^(9/8)*L^2 = C d^(41/8) L^2. This proves E-T1.",
+     "step7_third_order_variant (proved; E-T2)": "Repeat the diagnostic's frozen-operator contraction for (phi o w_i)'''=phi' W'''+3phi'' W'W''+phi''' W'^3, which vanishes off {W>=-2}. There |r_i|<=beta=sqrt6 and ||x||<=beta/sqrt(rho) replace |r_i|,||x||<=B, B/sqrt(rho). Since |b_i| is not capped, use q=(r_i-b_i-<T_0^*p,x>)/(lambda c) to get |q|<=(beta/sqrt rho)*Abar, Abar=min(A,Ktil/lambda), Ktil=(sqrt(rho)+|b_i|sqrt(rho)/beta+K0)/c, and ||H^(-1/2)a||<=Abar/sqrt(rho). Then |W'|<=beta^2 Abar/sqrt rho, |W''|<=5beta^2Abar^2/rho, |W'''|<=36 Abar^3beta^2rho^(-3/2)+48Abar^3beta^3theta^(-2)rho^(-3), so |(phi o w)'''|<=C Abar^3(rho^(-3/2)+theta^(-2)rho^(-3)). integral (1-lambda)^2 Abar^3<=(3/2)Ktil A^2, ||Ktil||_Lp=O(1) (K0 moments inherited; |b_i|sqrt(rho)=O_Lp(d^(-1/16))), E A^4<=C N^2 (||U||_F^2=N exactly). Sum over m rows: C m N(rho^(-3/2)+theta^(-2)rho^(-3)) = C(d^(91/16)L^3+d^(61/8)L^10).",
+     "step8_dual_route (proved identity; quantified non-improvement)": "See new lemma E-L1. The dual value function is the same W, so its row derivatives are the same W',W'',W'''. Dual moduli are good (1 in y, theta in P), but the coupling (1/(2 rho))||Pi_0 P-T^*y||^2 gives d_lambda grad G of size |y_i|*||a||/rho, so the dual-optimizer sensitivity bound is O(|r_i| A/(rho theta)), not better than the primal ||u||<=2 Abar beta/rho; and the entropy's third derivative sum_a k_a^3/p_a^2 is unbounded on the Gibbs state, whose eigenvalues off the edge are exp(-Theta(gap/theta)) with 1/theta=d^(1/8)L^2. No dual estimate beyond E-T1 was obtained.",
+     "step9_literature_route (proved normalization checks; see dependencies)": "Han-Shen Thm 2.3/2.5 require independent entries of the design; rows here are vec(s_i F_i) with dependent coordinates, and their Prop. 3.13 shows risk universality can fail for row-independent isotropic designs. Montanari-Saeed Thm 1 needs Assumption 4 (restricted subgaussianity of <x,theta> with fixed K on the constraint set) and C_p inside a domain of Gaussianity, and is asymptotic (no rate). Lemma E-L5 shows Assumption 4 fails on any constraint set containing the admissible near-PSD spike competitor, so the theorem applies only after an operator-norm cap on the competitors (spike exclusion), which is open; even then its o(1) conclusion in (1/m)-normalized units is weaker than the needed precision f/(32m)."
+    },
+    "dependencies": [
+     {
+      "id": "R3,R4,R5, single-row W' and W'' identities, frozen-operator contraction, K0 moment bound",
+      "source": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json (completed_lemmas, exact_single_row_calculus); ellipsoid_larger_ridge_diagnostic_response.json (exact_remainder_estimate)",
+      "status": "inherited/accepted",
+      "normalization_check": "Same rho1, theta, P_c, b, A_i=t_i e+s_i F_i; the W'' identity holds at any row value F, and was rechecked in the polarized Hessian form."
+     },
+     {
+      "id": "A1, A3",
+      "source": "handoff accepted_inputs",
+      "status": "inherited",
+      "use": "Only in the implication E-T3."
+     },
+     {
+      "id": "HS",
+      "source": "Q. Han, Y. Shen, Universality of regularized regression estimators in high dimensions, arXiv:2206.07936v2",
+      "locators": "Assumption III and Theorem 2.3 (printed pp. 9-10); Theorem 2.5 (p. 12); Proposition 3.13, Sec. 3.5 (pp. 22-23)",
+      "checked": "Full text read at those locations. Theorem 2.3: independent components of A0, B0 with matched first two moments, structure set in [-L_n,L_n]^n, rate r_f(L_n) containing a factor n^(-1/6). Theorem 2.5: independent entries, error ~ (m+n)^(2/3) M_3^(1/3) L^2 log^(2/3)(L/delta). Prop. 3.13: row-independent isotropic counterexample to risk universality.",
+      "applies": "No: entrywise independence fails for rows s_i F_i."
+     },
+     {
+      "id": "MS",
+      "source": "A. Montanari, B. Saeed, Universality of empirical risk minimization, arXiv:2202.08832v3",
+      "locators": "Definition 1 (domain of Gaussianity), Assumptions 1-5, Theorem 1 (printed pp. 2-4); Example 2 (p. 2)",
+      "checked": "Read. Assumption 4: sup over theta in C_p with ||theta||<=1 of ||x^T theta||_psi2<=K, K independent of n,p; Theorem 1 conclusion is a limit, with no rate; Example 2 shows failure when minimizers align with non-Gaussian directions.",
+      "applies": "Only with a constraint set excluding spikes (E-L5); no rate."
+     },
+     {
+      "id": "HL / Dandi et al. / polynomial-regime kernel equivalence",
+      "source": "Hu-Lu arXiv:2009.07669; Dandi et al. arXiv:2302.08933; Lu-Yau arXiv:2205.06308, Misiakiewicz arXiv:2204.10425",
+      "status": "not checked at theorem level in this run (cited from memory as context only)",
+      "note": "Hu-Lu and Montanari-Saeed report that Hu-Lu control a swap step by bounding minimizer changes under strong convexity; here strong convexity is rho1, versus range curvature >=c_star^2 d^2 (ratio d^(-25/8)/L^2). The polynomial-regime kernel results concern global Gram spectra (degree-2 block close to Marchenko-Pastur), not the lambda_min objective. Do not treat these as checked claims."
+     },
+     {
+      "id": "Stein/carre-du-champ integration by parts on the sphere; Gaussian integration by parts; smart path",
+      "source": "standard (e.g. Ledoux-Nourdin-Peccati, Stein's method, logarithmic Sobolev and transport inequalities, GAFA 2015, Stein-kernel definition)",
+      "status": "standard; the explicit kernel tau_u is derived in proof step 4 and checked numerically (diagnostic)."
+     }
+    ],
+    "new_lemmas": [
+     {
+      "id": "E-L1",
+      "model": "deterministic",
+      "status": "proved",
+      "statement": "Dual of W: W = min over density matrices P (P>=0, Tr P=1) and y perpendicular to 1 of G(P,y)=1+theta Tr(P log P)+(1/2)||y||^2-<y,b>+(1/(2 rho))||Pi_0 P - sum_i y_i s_i F_i||_F^2. The minimizer is P*=exp(-(I+x*)/theta)/Tr(.), y*=r*, and rho x*=Pi_0 P*-T^*y*. G is theta-strongly convex.",
+      "proof": "Gibbs variational principle s_theta(X)=min_P[<P,X>+theta Tr P log P] and -(1/2)||r||^2=min_y[(1/2)||y||^2-<y,r>]. The point (x*,P*,y*) is a saddle point: P*,y* minimize for fixed x*, and the primal stationarity Pi_0 P*-rho x*-T^*r*=0 makes x* maximize the concave function for fixed (P*,y*). Maximizing over x gives Tr P+||Pi_0P-T^*y||^2/(2 rho). Strong convexity: the Hessian of Tr P log P is sum_ab |K_ab|^2 (log p_a-log p_b)/(p_a-p_b) >= ||K||_F^2 since p<=1."
+     },
+     {
+      "id": "E-L2",
+      "model": "deterministic",
+      "status": "proved",
+      "statement": "(1/2)||r*||^2+(rho/2)||x*||^2<=1-W for every row configuration (value-cap residual bound)."
+     },
+     {
+      "id": "E-L3",
+      "model": "spherical angular row",
+      "status": "proved",
+      "statement": "Stein kernel of U: tau_u=((d+2)/2)Pi_{V_u}, E tau_u=Id on Sym_0, ||tau_u-Id||_op=d/2, ||tau_u-Id||_S1=d(d-1), E||tau_u-Id||_HS^2=Nd/2. Third moment: E<U,x><U,y><U,z>=2sqrt2 sqrt(d(d+2))/(d+4) Tr(sym(xyz)) (inherited C5 for x=y=z; polarized form checked numerically).",
+      "diagnostic": "d=6, 2e5 samples: eigenvalues of tau_u exactly {0,(d+2)/2}, S1 norm 30=d(d-1), max|E tau-I|=3.7e-3, Stein identity E<U,x><U,y><U,z> vs E[tau(x,y)<U,z>+tau(x,z)<U,y>]: -3.72 vs -3.91 (Monte Carlo), third-moment formula -3.73."
+     },
+     {
+      "id": "E-L4",
+      "model": "hybrid rows",
+      "status": "proved",
+      "statement": "Per-row second-order comparison: |E Phi_i(U_i)-E Phi_i(H_i)| <= C_phi s_i^2 d(d-1)/rho1, with the bound ||Hess_F(phi o W)||_op <= (30+36||phi''||) s_i^2/rho1 valid at every row value."
+     },
+     {
+      "id": "E-L5",
+      "model": "actual angular law; deterministic geometry",
+      "status": "proved",
+      "statement": "Let X_s=sqrt(d) v v^T+((d-sqrt d)/(d-1))(I-vv^T), so X_s>=0, Tr X_s=d, ||X_s||_F^2<=2d (inside the G1 norm range), and let x_s=X_s-I and theta_s=x_s/||x_s||_F. Then <U,theta_s> converges in law to (Z^2-1)/sqrt2. By Fatou, the psi2 norms tend to infinity. Hence Montanari-Saeed Assumption 4 fails for every constraint set containing these competitors. A sufficient condition for a bounded psi2 constant (via Hanson-Wright on the sphere plus |<U,theta>|<=sqrt2 d||theta||_op) is ||theta||_op<=K' d^(-1/2) for unit theta, that is ||x||_op=O(1) when ||x||_F~sqrt d; this matches the fixed operator cap of Bandeira-Maillard Prop. 2.1. The sufficiency direction is sketched, not fully written."
+     }
+    ],
+    "remaining_gaps": [
+     {
+      "id": "GAP-1 (first exact gap, comparison)",
+      "model": "hybrid rows",
+      "needed": "sum_i |E<Hess_F(phi o W)(Z_t^(i)), tau_{u_i}-Id>| <= f/16, i.e. on average per row <= d^(-1/8)/(16m) ~ d^(-17/8)",
+      "proved": "per row <= C d(d-1)/rho1 ~ d^(25/8) L^2; total C d^(41/8) L^2",
+      "gap": "d^(21/4) L^2",
+      "structure": "Expanding the pairing: s^2[-eps_T(tau(x,x)-||x||^2) + r_i^2<H^(-1),tau-Id> + 2r_i(tau(x,H^(-1)w)-<x,H^(-1)w>)] + phi'' term, with eps_T=<p,(I-T H^(-1)T^*)p> in [0,1]. Every term has conditional mean zero over u_i if (x,r,H) are frozen independently of u_i, so the missing estimate is a signed decoupling, that is, leave-one-out dependence of x, r_i, H on row i. Heuristic: even with a hybrid G1 (||x||^2<=Cd), hybrid A4 (eps_T<~d^(1/8)L^2/d^2) and residual delocalization (sum_i E r_i^(i)2<=C), the absolute pairing stays >= ~d^(17/8). Absolute-value Stein bounds therefore cannot close; decoupling is necessary, and it brings back the hybrid kernel-sensitivity estimate from the ridge diagnostic."
+     },
+     {
+      "id": "GAP-2",
+      "model": "Gaussian-angular reference",
+      "needed": "E(-1-W(A_ref))_+ <= f/64 at m_plus",
+      "proved": "none in this run; reference concentration is not assumed in the accepted files",
+      "note": "Needed only because of the cap. CGMT plausibly gives it; it is open here."
+     },
+     {
+      "id": "GAP-3 (literature route)",
+      "needed": "spike exclusion: all competitors along the interpolation have ||x||_op <= K (Montanari-Saeed Assumption 4) or ||x||_op<=c f ||x||_F (third-cumulant 1D CLT error <=f), plus an extractable rate <= f/(32m) in normalized units",
+      "proved": "G1 gives only ||x||_op<=C sqrt d on the actual model",
+      "gap": "from sqrt d to O(1) (or d^(3/8)) in operator norm, uniformly over hybrids, plus a rate theorem that does not exist in the cited literature"
+     },
+     {
+      "id": "GAP-4 (third-order Lindeberg with cap)",
+      "proved": "C(d^(91/16)L^3+d^(61/8)L^10)",
+      "needed": "d^(-1/8)/32",
+      "gap": "d^(31/4) L^10"
+     }
+    ],
+    "audit": [
+     "phi o W is C^infinity, and its Hessian is globally bounded by C s_i^2/rho1 because phi is constant on (-inf,-2]. The smart path and integration by parts therefore need no polynomial-majorant argument. Checked.",
+     "The W'' identity is accepted for a row of the form lambda*v. Its use at an arbitrary row value F is legitimate: shift the base row, since the identity is derived for T_lambda=T_0+lambda(p tensor a) with any frozen T_0. The rank-one perturbation then gives the Hessian in direction v at F. Checked.",
+     "E s_i^2=1 exactly. The radii are frozen inside each row comparison, and U_i is independent of R_i. Checked.",
+     "||tau-Id||_S1=d(d-1) is exact (eigenvalue d/2 on d-1 dimensions, -1 on N-d+1 dimensions). Checked numerically at d=6.",
+     "E-T3 uses phi(w)<=max(w,-1) and phi(w)>=w. Both hold for the stated construction, because phi'<=1 on [-2,-1] and phi(-1)=-1.",
+     "The dual lemma E-L1 is a saddle-point verification, not a Sion argument, so no compactness issue arises. The dual is not claimed to give better bounds.",
+     "E-L5 shows only that a hypothesis of Montanari-Saeed fails on the a-priori set. It does not prove that universality fails for W.",
+     "No claim of an actual threshold. Verdict quantified_obstruction is consistent with the proved d^(41/8) L^2 bound."
+    ],
+    "recommended_next": "Do not invest further in absolute-value perturbative universality (Lindeberg, Stein-kernel, or literature ERM theorems): every variant reduces to a signed leave-one-out decoupling of (x, r_i, H) from row i, which is the hybrid kernel-sensitivity theorem already flagged. If a comparison is pursued, the cheapest concrete target is GAP-1 restricted to its dominant piece sum_i E[s_i^2 r_i^2 <H^(-1), tau_{u_i}-Id>], via a leave-one-out H^(-1) (row i removed), since E_u(tau_u-Id)=0 exactly for a u-independent kernel. Otherwise prefer a direct actual-model certificate (D1/D2 dual certificate with margin >> d^(-1/4) sqrt L), which avoids comparison entirely."
+   }
+  }
+ ]
+}

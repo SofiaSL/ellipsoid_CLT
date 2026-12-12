@@ -1,0 +1,8 @@
+{
+  "event": "baseline_finish",
+  "finished_at_utc": "2026-12-08T16:14:08.387590+00:00",
+  "replicate_jobs": 15400,
+  "elapsed_seconds": 4084.900860001999,
+  "initial_plan_sha256": "1a1c95a07a5f496de10afce574a81b4b7730fdec0aaa05c2dd83b6bf3e0dce72",
+  "method": "original full-QR/full-SVD SCS oracle; all original baseline counts completed"
+}

@@ -1,0 +1,158 @@
+{
+ "worker_id": "A15",
+ "summary": "Rebuilt both window chains on the correct KS (44) (KS44GoodLog2). No rate changes (SparseGood constant 1/(C²+2C³√C0+2C0) at √d/log⁴d; KSSparseHyp unchanged; A06's ksSparseHyp_of_ks44Log2). NucCoveringHyp discharged (nucCoveringHyp_holds). Since ALPTJ33 is probably false, the primary results take only KSFrobUpperHyp and KS44UniformLog2Hyp; the ALPTJ51 version is the one-liner `two_sided_window_of_frob (ksFrobUpperHyp_of_alptj51 hA) (ks44UniformLog2_of_alptj51 hA)` (and same for stretch_window_of_frob) once A04 compiles those. The *_of_alptj (ALPTJ33) versions are kept but superseded.",
+ "proved": [
+  "KS44GoodLog2 ⇒ SparseGood with the same constant (arithmetic: C²L² ≤ C²L⁴ replaces C²L ≤ C²L⁴)."
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.KS44UniformLog2Hyp",
+   "type": "def: ∀ C0 > 0, ∃ C > 0, Stretch.KS44UniformLog2 C0 C (= conclusion type of ks44UniformLog2_of_alptj)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksLightTailUniform_of_frob",
+   "type": "KSFrobUpperHyp → ∃ Cu K γ, 0<Cu ∧ 0<K ∧ 0<γ ∧ KSUpperUniform Cu ∧ ∀ C0>0, KSLightTailUniform K γ C0",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_of_frob",
+   "type": "KSFrobUpperHyp → KS44UniformLog2Hyp → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_frob",
+   "type": "KSFrobUpperHyp → KS44UniformLog2Hyp → RelativeWindow (fun d => d^(-(1/15)))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.stretch_window_of_frob",
+   "type": "KSFrobUpperHyp → KS44UniformLog2Hyp → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * d^(-(1/8)))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj",
+   "type": "ALPTJ33 → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj",
+   "type": "ALPTJ33 → RelativeWindow (fun d => (d:ℝ) ^ (-(1/15:ℝ)))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.stretch_window_of_alptj",
+   "type": "ALPTJ33 → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * (d:ℝ) ^ (-(1/8:ℝ)))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj_cov",
+   "type": "ALPTJ33 → NucCoveringHyp → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj_cov",
+   "type": "ALPTJ33 → NucCoveringHyp → RelativeWindow (fun d => (d:ℝ) ^ (-(1/15:ℝ)))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_alptj_cov",
+   "type": "ALPTJ33 → NucCoveringHyp → ∃ K', 0 < K' ∧ RelativeWindow (fun d => K' * (d:ℝ) ^ (-(1/8:ℝ)))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "(intermediate)",
+   "list": [
+    "ks44HypLog2_of_alptj'",
+    "ksSparseHyp_of_alptj",
+    "lower_tendsto_one_sparse",
+    "two_sided_window_sparse",
+    "two_sided_window_rowInput_sparse",
+    "two_sided_window_of_hyps_sparse",
+    "two_sided_window_of_alptj_cov",
+    "two_sided_window_one_fifteenth_of_alptj_cov",
+    "Stretch.KS44UniformLog2",
+    "Stretch.exactifierUniform_of_KSLog2",
+    "Stretch.stretch_window_of_KS3Log2",
+    "Stretch.stretch_window_of_alptj_cov"
+   ]
+  }
+ ],
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.exact_ks44fix_conditional",
+ "exit_code": 0,
+ "conditional": [
+  "KSFrobUpperHyp (A04; from ALPTJ51 pending)",
+  "KS44UniformLog2Hyp (A04; from ALPTJ51 / colBound_gaussian pending)"
+ ],
+ "open_gaps": [
+  "KSFrobUpperHyp from ALPTJ51",
+  "KS44UniformLog2Hyp (∀ C0>0, ∃ C>0, ∀ m ≤ 3d²/10 eventually, P(¬KS44GoodLog2 C C0) → 0) from ALPTJ51"
+ ],
+ "vacuous_superseded": [
+  "KSRowInputA10.two_sided_window_of_hyps",
+  "two_sided_window_rowInput",
+  "two_sided_window_conditional(+rpow/1_15)",
+  "lower_tendsto_one_final3/4",
+  "lower_tendsto_one_final4_lighttail/_frob_cov/_alptj_cov",
+  "Stretch.stretch_window_of_KS3/_of_rowInput/_of_KS/_of_KS_final",
+  "Stretch.exactifierUniform_of_KS — all take KS44Hyp/KS44Uniform, which are false"
+ ],
+ "interface_offers": [
+  "two_sided_window_of_alptj",
+  "two_sided_window_one_fifteenth_of_alptj",
+  "stretch_window_of_alptj",
+  "two_sided_window_of_alptj_cov",
+  "Stretch.stretch_window_of_alptj_cov",
+  "ksSparseHyp_of_alptj (hA : ALPTJ33) {m} (hm : ∀ᶠ d in atTop, (m d:ℝ) ≤ 3*d^2/10) : KSSparseHyp m",
+  "Stretch.exactifierUniform_of_KSLog2"
+ ],
+ "interface_requests": [
+  "A04: provide ksFrobUpperHyp_of_alptj51 : ALPTJ51 → KSFrobUpperHyp and a theorem of type ALPTJ51 → KS44UniformLog2Hyp (or its unfolded form); then two_sided_window_of_frob / stretch_window_of_frob give one-hypothesis windows.",
+  "Coordinator: wire tighter.exact_ks44fix_conditional into tighter/main.lean."
+ ],
+ "file": "tighter/exact_ks44fix_conditional.lean"
+}

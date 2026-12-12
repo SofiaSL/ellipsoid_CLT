@@ -1,0 +1,487 @@
+{
+ "worker_id": "A05",
+ "task": "chi_square",
+ "items": [
+  {
+   "name": "stdPDF_mul_exp_sq",
+   "kind": "lean_decl",
+   "signature": "stdPDF_mul_exp_sq (t x : ℝ) : gaussianPDFReal 0 1 x * exp (t * x ^ 2) = (√(2 * π))⁻¹ * exp (-(1 / 2 - t) * x ^ 2)",
+   "statement": "stdPDF_mul_exp_sq (t x : ℝ) : gaussianPDFReal 0 1 x * exp (t * x ^ 2) = (√(2 * π))⁻¹ * exp (-(1 / 2 - t) * x ^ 2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stdPDF_mul_exp_sq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integrable_exp_mul_sq_std",
+   "kind": "lean_decl",
+   "signature": "integrable_exp_mul_sq_std {t : ℝ} (ht : t < 1 / 2) : Integrable (fun x => exp (t * x ^ 2)) (gaussianReal 0 1)",
+   "statement": "integrable_exp_mul_sq_std {t : ℝ} (ht : t < 1 / 2) : Integrable (fun x => exp (t * x ^ 2)) (gaussianReal 0 1)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_exp_mul_sq_std",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integral_exp_mul_sq_std",
+   "kind": "lean_decl",
+   "signature": "integral_exp_mul_sq_std {t : ℝ} (ht : t < 1 / 2) : ∫ x, exp (t * x ^ 2) ∂gaussianReal 0 1 = (√(1 - 2 * t))⁻¹",
+   "statement": "integral_exp_mul_sq_std {t : ℝ} (ht : t < 1 / 2) : ∫ x, exp (t * x ^ 2) ∂gaussianReal 0 1 = (√(1 - 2 * t))⁻¹",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_exp_mul_sq_std",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "chiSq",
+   "kind": "lean_decl",
+   "signature": "chiSq (k : ℕ) (g : Fin k → ℝ) : ℝ",
+   "statement": "`X(g) = ∑ᵢ gᵢ²`. | chiSq (k : ℕ) (g : Fin k → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "chiSq_nonneg",
+   "kind": "lean_decl",
+   "signature": "chiSq_nonneg {k : ℕ} (g : Fin k → ℝ) : 0 ≤ chiSq k g",
+   "statement": "chiSq_nonneg {k : ℕ} (g : Fin k → ℝ) : 0 ≤ chiSq k g",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.chiSq_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "measurable_chiSq",
+   "kind": "lean_decl",
+   "signature": "measurable_chiSq (k : ℕ) : Measurable (chiSq k)",
+   "statement": "measurable_chiSq (k : ℕ) : Measurable (chiSq k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.measurable_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "exp_mul_chiSq",
+   "kind": "lean_decl",
+   "signature": "exp_mul_chiSq (k : ℕ) (t : ℝ) (g : Fin k → ℝ) : exp (t * chiSq k g) = ∏ i, exp (t * g i ^ 2)",
+   "statement": "exp_mul_chiSq (k : ℕ) (t : ℝ) (g : Fin k → ℝ) : exp (t * chiSq k g) = ∏ i, exp (t * g i ^ 2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exp_mul_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integrable_exp_mul_chiSq",
+   "kind": "lean_decl",
+   "signature": "integrable_exp_mul_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : Integrable (fun g => exp (t * chiSq k g)) (stdGaussianPi k)",
+   "statement": "integrable_exp_mul_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : Integrable (fun g => exp (t * chiSq k g)) (stdGaussianPi k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_exp_mul_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mgf_chiSq_eq_pow",
+   "kind": "lean_decl",
+   "signature": "mgf_chiSq_eq_pow (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : mgf (chiSq k) (stdGaussianPi k) t = ((√(1 - 2 * t))⁻¹) ^ k",
+   "statement": "mgf_chiSq_eq_pow (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : mgf (chiSq k) (stdGaussianPi k) t = ((√(1 - 2 * t))⁻¹) ^ k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mgf_chiSq_eq_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mgf_chiSq",
+   "kind": "lean_decl",
+   "signature": "mgf_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : mgf (chiSq k) (stdGaussianPi k) t = (1 - 2 * t) ^ (-((k : ℝ) / 2))",
+   "statement": "`E exp (t X) = (1 - 2t)^(-k/2)` for `t < 1/2`. | mgf_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : mgf (chiSq k) (stdGaussianPi k) t = (1 - 2 * t) ^ (-((k : ℝ) / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mgf_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "log_mgf_chiSq",
+   "kind": "lean_decl",
+   "signature": "log_mgf_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : Real.log (mgf (chiSq k) (stdGaussianPi k) t) = -((k : ℝ) / 2) * Real.log (1 - 2 * t)",
+   "statement": "log_mgf_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : Real.log (mgf (chiSq k) (stdGaussianPi k) t) = -((k : ℝ) / 2) * Real.log (1 - 2 * t)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.log_mgf_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "neg_log_le_half_inv_sub",
+   "kind": "lean_decl",
+   "signature": "neg_log_le_half_inv_sub {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1) : -Real.log w ≤ (w⁻¹ - w) / 2",
+   "statement": "`-log w ≤ (1/w - w)/2` for `0 < w ≤ 1` (equivalently `y ≤ sinh y` for `y = -log w ≥ 0`). | neg_log_le_half_inv_sub {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1) : -Real.log w ≤ (w⁻¹ - w) / 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.neg_log_le_half_inv_sub",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sub_sq_div_two_le_log_one_add",
+   "kind": "lean_decl",
+   "signature": "sub_sq_div_two_le_log_one_add {y : ℝ} (hy : 0 ≤ y) : y - y ^ 2 / 2 ≤ Real.log (1 + y)",
+   "statement": "`y - y²/2 ≤ log (1 + y)` for `y ≥ 0`. | sub_sq_div_two_le_log_one_add {y : ℝ} (hy : 0 ≤ y) : y - y ^ 2 / 2 ≤ Real.log (1 + y)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sub_sq_div_two_le_log_one_add",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "chiSq_upper_tail",
+   "kind": "lean_decl",
+   "signature": "chiSq_upper_tail (k : ℕ) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | (k : ℝ) + 2 * √(k * x) + 2 * x ≤ chiSq k g} ≤ exp (-x)",
+   "statement": "**Laurent–Massart, upper tail.** `P(X - k ≥ 2√(k x) + 2x) ≤ exp (-x)` for `x ≥ 0`. | chiSq_upper_tail (k : ℕ) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | (k : ℝ) + 2 * √(k * x) + 2 * x ≤ chiSq k g} ≤ exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.chiSq_upper_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "chiSq_lower_tail",
+   "kind": "lean_decl",
+   "signature": "chiSq_lower_tail {k : ℕ} (hk : 0 < k) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | chiSq k g ≤ (k : ℝ) - 2 * √(k * x)} ≤ exp (-x)",
+   "statement": "**Laurent–Massart, lower tail.** `P(k - X ≥ 2√(k x)) ≤ exp (-x)` for `x ≥ 0`, `k ≥ 1`. | chiSq_lower_tail {k : ℕ} (hk : 0 < k) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | chiSq k g ≤ (k : ℝ) - 2 * √(k * x)} ≤ exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.chiSq_lower_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "zero_mem_interior_integrableExpSet_chiSq",
+   "kind": "lean_decl",
+   "signature": "zero_mem_interior_integrableExpSet_chiSq (k : ℕ) : (0 : ℝ) ∈ interior (integrableExpSet (chiSq k) (stdGaussianPi k))",
+   "statement": "zero_mem_interior_integrableExpSet_chiSq (k : ℕ) : (0 : ℝ) ∈ interior (integrableExpSet (chiSq k) (stdGaussianPi k))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.zero_mem_interior_integrableExpSet_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integrable_chiSq_pow",
+   "kind": "lean_decl",
+   "signature": "integrable_chiSq_pow (k n : ℕ) : Integrable (fun g => chiSq k g ^ n) (stdGaussianPi k)",
+   "statement": "integrable_chiSq_pow (k n : ℕ) : Integrable (fun g => chiSq k g ^ n) (stdGaussianPi k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_chiSq_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mgf_chiSq_eventuallyEq",
+   "kind": "lean_decl",
+   "signature": "mgf_chiSq_eventuallyEq (k : ℕ) : mgf (chiSq k) (stdGaussianPi k) =ᶠ[𝓝 0] fun t => (1 - 2 * t) ^ (-((k : ℝ) / 2))",
+   "statement": "mgf_chiSq_eventuallyEq (k : ℕ) : mgf (chiSq k) (stdGaussianPi k) =ᶠ[𝓝 0] fun t => (1 - 2 * t) ^ (-((k : ℝ) / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mgf_chiSq_eventuallyEq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hasDerivAt_one_sub_two_mul_rpow",
+   "kind": "lean_decl",
+   "signature": "hasDerivAt_one_sub_two_mul_rpow (a : ℝ) {t : ℝ} (ht : t < 1 / 2) : HasDerivAt (fun t : ℝ => (1 - 2 * t) ^ a) (-2 * a * (1 - 2 * t) ^ (a - 1)) t",
+   "statement": "hasDerivAt_one_sub_two_mul_rpow (a : ℝ) {t : ℝ} (ht : t < 1 / 2) : HasDerivAt (fun t : ℝ => (1 - 2 * t) ^ a) (-2 * a * (1 - 2 * t) ^ (a - 1)) t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.hasDerivAt_one_sub_two_mul_rpow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "deriv_one_sub_two_mul_rpow_eventuallyEq",
+   "kind": "lean_decl",
+   "signature": "deriv_one_sub_two_mul_rpow_eventuallyEq (a : ℝ) : deriv (fun t : ℝ => (1 - 2 * t) ^ a) =ᶠ[𝓝 0] fun t => -2 * a * (1 - 2 * t) ^ (a - 1)",
+   "statement": "deriv_one_sub_two_mul_rpow_eventuallyEq (a : ℝ) : deriv (fun t : ℝ => (1 - 2 * t) ^ a) =ᶠ[𝓝 0] fun t => -2 * a * (1 - 2 * t) ^ (a - 1)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.deriv_one_sub_two_mul_rpow_eventuallyEq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integral_chiSq",
+   "kind": "lean_decl",
+   "signature": "integral_chiSq (k : ℕ) : ∫ g, chiSq k g ∂stdGaussianPi k = k",
+   "statement": "`E X = k`. | integral_chiSq (k : ℕ) : ∫ g, chiSq k g ∂stdGaussianPi k = k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_chiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integral_chiSq_sq",
+   "kind": "lean_decl",
+   "signature": "integral_chiSq_sq (k : ℕ) : ∫ g, chiSq k g ^ 2 ∂stdGaussianPi k = (k : ℝ) * (k + 2)",
+   "statement": "`E X² = k (k + 2)`. | integral_chiSq_sq (k : ℕ) : ∫ g, chiSq k g ^ 2 ∂stdGaussianPi k = (k : ℝ) * (k + 2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_chiSq_sq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "gNorm",
+   "kind": "lean_decl",
+   "signature": "gNorm (k : ℕ) (g : Fin k → ℝ) : ℝ",
+   "statement": "The Euclidean norm `‖g‖ = √(∑ᵢ gᵢ²)` (on `Fin k → ℝ`, whose `Norm` is the sup norm). | gNorm (k : ℕ) (g : Fin k → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gNorm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integrable_gNorm",
+   "kind": "lean_decl",
+   "signature": "integrable_gNorm (k : ℕ) : Integrable (gNorm k) (stdGaussianPi k)",
+   "statement": "integrable_gNorm (k : ℕ) : Integrable (gNorm k) (stdGaussianPi k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_gNorm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sqrt_ge_poly",
+   "kind": "lean_decl",
+   "signature": "sqrt_ge_poly {x b : ℝ} (hx : 0 ≤ x) (hb : 0 < b) : 3 / (2 * b) * x - 1 / (2 * b ^ 3) * x ^ 2 ≤ √x",
+   "statement": "Pointwise: `√x ≥ 3x/(2b) - x²/(2b³)` for `x ≥ 0`, `b > 0`. | sqrt_ge_poly {x b : ℝ} (hx : 0 ≤ x) (hb : 0 < b) : 3 / (2 * b) * x - 1 / (2 * b ^ 3) * x ^ 2 ≤ √x",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sqrt_ge_poly",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integral_gNorm_ge",
+   "kind": "lean_decl",
+   "signature": "integral_gNorm_ge (k : ℕ) : (k : ℝ) / √((k : ℝ) + 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+   "statement": "`E ‖g‖ ≥ k / √(k+2)`. | integral_gNorm_ge (k : ℕ) : (k : ℝ) / √((k : ℝ) + 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_gNorm_ge",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integral_gNorm_ge_sqrt",
+   "kind": "lean_decl",
+   "signature": "integral_gNorm_ge_sqrt (k : ℕ) : √((k : ℝ) - 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+   "statement": "`E ‖g‖ ≥ √(k-2)`. | integral_gNorm_ge_sqrt (k : ℕ) : √((k : ℝ) - 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_gNorm_ge_sqrt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integral_gNorm_pred_ge",
+   "kind": "lean_decl",
+   "signature": "integral_gNorm_pred_ge {n : ℕ} (hn : 1 ≤ n) : √((n : ℝ) - 3) ≤ ∫ g, gNorm (n - 1) g ∂stdGaussianPi (n - 1)",
+   "statement": "The GAP_G form: `E ‖g_{n-1}‖ ≥ √(n-3)` for `n ≥ 1`. | integral_gNorm_pred_ge {n : ℕ} (hn : 1 ≤ n) : √((n : ℝ) - 3) ≤ ∫ g, gNorm (n - 1) g ∂stdGaussianPi (n - 1)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_gNorm_pred_ge",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "gNorm_upper_tail",
+   "kind": "lean_decl",
+   "signature": "gNorm_upper_tail (k : ℕ) {t : ℝ} (ht : 0 ≤ t) : (stdGaussianPi k).real {g | √(k : ℝ) + t ≤ gNorm k g} ≤ exp (-(t ^ 2 / 2))",
+   "statement": "`P(‖g‖ ≥ √k + t) ≤ exp (-t²/2)` for `t ≥ 0`. | gNorm_upper_tail (k : ℕ) {t : ℝ} (ht : 0 ≤ t) : (stdGaussianPi k).real {g | √(k : ℝ) + t ≤ gNorm k g} ≤ exp (-(t ^ 2 / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gNorm_upper_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "gNorm_lower_tail",
+   "kind": "lean_decl",
+   "signature": "gNorm_lower_tail {k : ℕ} (hk : 0 < k) {t : ℝ} (ht : 0 ≤ t) (htk : t ≤ √(k : ℝ)) : (stdGaussianPi k).real {g | gNorm k g ≤ √(k : ℝ) - t} ≤ exp (-(t ^ 2 / 4))",
+   "statement": "`P(‖g‖ ≤ √k - t) ≤ exp (-t²/4)` for `0 ≤ t ≤ √k`, `k ≥ 1`. | gNorm_lower_tail {k : ℕ} (hk : 0 < k) {t : ℝ} (ht : 0 ≤ t) (htk : t ≤ √(k : ℝ)) : (stdGaussianPi k).real {g | gNorm k g ≤ √(k : ℝ) - t} ≤ exp (-(t ^ 2 / 4))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/chi_square_norm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gNorm_lower_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  }
+ ],
+ "conditional_files": []
+}

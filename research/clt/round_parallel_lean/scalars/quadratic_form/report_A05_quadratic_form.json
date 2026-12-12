@@ -1,0 +1,50 @@
+{
+ "worker_id": "A05",
+ "task": "quadratic_form",
+ "summary": "Laurent-Massart weighted chi-square tails (signed-weight upper tail with constants 2F sqrt x + 2M x; nonnegative-weight lower tail -2F sqrt x; two-sided 2 exp(-x)), and the Gaussian quadratic-form (Hanson-Wright/Laurent-Massart) tails for symmetric A via the Mathlib eigenvector basis and basis-independence of stdGaussian (map_pi_eq_stdGaussian, stdGaussian_eq_map_pi_orthonormalBasis). Includes the exact A03 interface stdGaussianPoint_quadForm_two_sided (with the extra, necessary hypothesis 0 <= r: for d = 0, QFBound A r holds for r < 0 and the unrestricted statement is false). 29 declarations, axioms only propext/Classical.choice/Quot.sound.",
+ "files": [
+  "tighter/quadratic_form.lean",
+  "tighter/quadratic_form_matrix.lean"
+ ],
+ "formalized": {
+  "EllipsoidFitting.TighterWindow.weightedChiSq": "weightedChiSq {k : ℕ} (a : Fin k → ℝ) (g : Fin k → ℝ) : ℝ",
+  "EllipsoidFitting.TighterWindow.weightedChiSq_upper_tail": "weightedChiSq_upper_tail {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ weightedChiSq a g} ≤ exp (-x)",
+  "EllipsoidFitting.TighterWindow.weightedChiSq_lower_tail": "weightedChiSq_lower_tail {k : ℕ} (a : Fin k → ℝ) {F x : ℝ} (hF : 0 < F) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (ha0 : ∀ i, 0 ≤ a i) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | weightedChiSq a g ≤ -(2 * F * √x)} ≤ exp (-x)",
+  "EllipsoidFitting.TighterWindow.weightedChiSq_two_sided": "weightedChiSq_two_sided {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |weightedChiSq a g|} ≤ 2 * exp (-x)",
+  "EllipsoidFitting.TighterWindow.mgf_weightedChiSq": "mgf_weightedChiSq {k : ℕ} (a : Fin k → ℝ) {t : ℝ} (ht : ∀ i, t * a i < 1 / 2) : mgf (weightedChiSq a) (stdGaussianPi k) t = ∏ i, (exp (-(t * a i)) * (√(1 - 2 * (t * a i)))⁻¹)",
+  "EllipsoidFitting.TighterWindow.coord_mgf_bound": "coord_mgf_bound {z m : ℝ} (hm : 0 ≤ m) (hm2 : 2 * m < 1) (hz : z ≤ m) : exp (-z) * (√(1 - 2 * z))⁻¹ ≤ exp (z ^ 2 / (1 - 2 * m))",
+  "EllipsoidFitting.TighterWindow.quadForm_sub_trace_law": "quadForm_sub_trace_law {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {S : Set ℝ} (hS : MeasurableSet S) : stdGaussianPi k {g | g ⬝ᵥ (A *ᵥ g) - A.trace ∈ S} = stdGaussianPi k {y | weightedChiSq hA.eigenvalues y ∈ S}",
+  "EllipsoidFitting.TighterWindow.quadForm_upper_tail": "quadForm_upper_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ g ⬝ᵥ (A *ᵥ g) - A.trace} ≤ exp (-x)",
+  "EllipsoidFitting.TighterWindow.quadForm_lower_tail": "quadForm_lower_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F x : ℝ} (hF : 0 < F) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hpsd : ∀ j, 0 ≤ hA.eigenvalues j) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | g ⬝ᵥ (A *ᵥ g) - A.trace ≤ -(2 * F * √x)} ≤ exp (-x)",
+  "EllipsoidFitting.TighterWindow.quadForm_two_sided": "quadForm_two_sided {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ 2 * exp (-x)",
+  "EllipsoidFitting.TighterWindow.frobInner_self_eq_sum_eigenvalues_sq": "frobInner_self_eq_sum_eigenvalues_sq {A : Mat k} (hA : A.IsHermitian) : frobInner A A = ∑ j, hA.eigenvalues j ^ 2",
+  "EllipsoidFitting.TighterWindow.abs_eigenvalues_le_of_QFBound": "abs_eigenvalues_le_of_QFBound {A : Mat k} {r : ℝ} (hQ : QFBound A r) (hA : A.IsHermitian) (j : Fin k) : |hA.eigenvalues j| ≤ r",
+  "EllipsoidFitting.TighterWindow.measurableSet_quadForm_gt": "measurableSet_quadForm_gt (A : Mat k) (t : ℝ) : MeasurableSet {g : Fin k → ℝ | t < |g ⬝ᵥ (A *ᵥ g) - A.trace|}",
+  "EllipsoidFitting.TighterWindow.stdGaussianPoint_quadForm_two_sided": "stdGaussianPoint_quadForm_two_sided {d : ℕ} (A : Mat d) {r x : ℝ} (hA : QFBound A r) (hr : 0 ≤ r) (hx : 0 ≤ x) : stdGaussianPoint d {g | 2 * Real.sqrt (frobInner A A) * Real.sqrt x + 2 * r * x < |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ ENNReal.ofReal (2 * Real.exp (-x))",
+  "EllipsoidFitting.TighterWindow.isHermitian_of_isSymm'": "isHermitian_of_isSymm' {A : Matrix (Fin k) (Fin k) ℝ} (h : A.IsSymm) : A.IsHermitian"
+ },
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.quadratic_form tighter.quadratic_form_matrix (exit 0); check_file each: 0 errors 0 warnings",
+ "axiom_command": "lake env lean <scratchpad>/a05/Axioms3.lean (exit 0): all 29 declarations depend on a subset of [propext, Classical.choice, Quot.sound]",
+ "conditional": [],
+ "open_gaps": [
+  "None for the stated items. Note F, M > 0 are required in the weighted tails (for a = 0, M = 0 the upper tail fails at x > 0); the matrix A03 form handles the degenerate case internally."
+ ],
+ "interface_offers": [
+  "weightedChiSq {k : ℕ} (a : Fin k → ℝ) (g : Fin k → ℝ) : ℝ",
+  "weightedChiSq_upper_tail {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ weightedChiSq a g} ≤ exp (-x)",
+  "weightedChiSq_lower_tail {k : ℕ} (a : Fin k → ℝ) {F x : ℝ} (hF : 0 < F) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (ha0 : ∀ i, 0 ≤ a i) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | weightedChiSq a g ≤ -(2 * F * √x)} ≤ exp (-x)",
+  "weightedChiSq_two_sided {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |weightedChiSq a g|} ≤ 2 * exp (-x)",
+  "mgf_weightedChiSq {k : ℕ} (a : Fin k → ℝ) {t : ℝ} (ht : ∀ i, t * a i < 1 / 2) : mgf (weightedChiSq a) (stdGaussianPi k) t = ∏ i, (exp (-(t * a i)) * (√(1 - 2 * (t * a i)))⁻¹)",
+  "coord_mgf_bound {z m : ℝ} (hm : 0 ≤ m) (hm2 : 2 * m < 1) (hz : z ≤ m) : exp (-z) * (√(1 - 2 * z))⁻¹ ≤ exp (z ^ 2 / (1 - 2 * m))",
+  "quadForm_sub_trace_law {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {S : Set ℝ} (hS : MeasurableSet S) : stdGaussianPi k {g | g ⬝ᵥ (A *ᵥ g) - A.trace ∈ S} = stdGaussianPi k {y | weightedChiSq hA.eigenvalues y ∈ S}",
+  "quadForm_upper_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ g ⬝ᵥ (A *ᵥ g) - A.trace} ≤ exp (-x)",
+  "quadForm_lower_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F x : ℝ} (hF : 0 < F) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hpsd : ∀ j, 0 ≤ hA.eigenvalues j) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | g ⬝ᵥ (A *ᵥ g) - A.trace ≤ -(2 * F * √x)} ≤ exp (-x)",
+  "quadForm_two_sided {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ 2 * exp (-x)",
+  "frobInner_self_eq_sum_eigenvalues_sq {A : Mat k} (hA : A.IsHermitian) : frobInner A A = ∑ j, hA.eigenvalues j ^ 2",
+  "abs_eigenvalues_le_of_QFBound {A : Mat k} {r : ℝ} (hQ : QFBound A r) (hA : A.IsHermitian) (j : Fin k) : |hA.eigenvalues j| ≤ r",
+  "measurableSet_quadForm_gt (A : Mat k) (t : ℝ) : MeasurableSet {g : Fin k → ℝ | t < |g ⬝ᵥ (A *ᵥ g) - A.trace|}",
+  "stdGaussianPoint_quadForm_two_sided {d : ℕ} (A : Mat d) {r x : ℝ} (hA : QFBound A r) (hr : 0 ≤ r) (hx : 0 ≤ x) : stdGaussianPoint d {g | 2 * Real.sqrt (frobInner A A) * Real.sqrt x + 2 * r * x < |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ ENNReal.ofReal (2 * Real.exp (-x))",
+  "isHermitian_of_isSymm' {A : Matrix (Fin k) (Fin k) ℝ} (h : A.IsSymm) : A.IsHermitian"
+ ],
+ "note_for_A03": "Module tighter.quadratic_form_matrix; stdGaussianPoint d is definitionally stdGaussianPi d (both Measure.pi fun _ => gaussianReal 0 1). The signed-weight upper tail gives the two-sided bound with constants 2,2 and 2 exp(-x), better than the 4,4 / 4 exp(-t) of lower_proof.md L3."
+}

@@ -1,0 +1,144 @@
+[
+ {
+  "name": "alptjM / IsNetFor / alptjCard / alptjEps / alptjAlpha",
+  "kind": "interface",
+  "statement": "The set M(θ) of ALPTJ (proof of Thm 5.1): sums of net points on disjoint dyadic blocks E_k with |E_k| ≤ a_k, ε_0=θ/4, ε_k=θ2^-k, α_0=1, α_k=√(2^{k+1}/m), ‖x‖≤2",
+  "prose_status": "proved",
+  "lean_status": "compiled definition",
+  "file": "tighter/alptj_w3_approx.lean",
+  "declaration_name": "alptjM",
+  "axioms": [],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L7 dyadic approximation",
+  "kind": "lean_decl",
+  "statement": "2^ℓ ≤ m, 0<θ≤1: every m-sparse unit z has x ∈ M(θ), supp x ⊆ supp z, ‖z−x‖² ≤ (2/5)θ²",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_approx.lean",
+  "declaration_name": "exists_dyadic_approx",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L7 perturbation",
+  "kind": "lean_decl",
+  "statement": "|D_z| ≤ |D_x| + 2θ(a²+c²) when AmLe X m a, ‖X_i‖² ≤ c², ‖z−x‖² ≤ (2/5)θ²",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_approx.lean",
+  "declaration_name": "absD_le_of_close",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L7 sup over U_m vs M(θ)",
+  "kind": "lean_decl",
+  "statement": "(∀x∈M(θ), |D_x| ≤ S) → ∀ z ∈ U_m, |D_z| ≤ S + 2θ(a²+c²); BmLe form bm_le_of_net",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_approx.lean",
+  "declaration_name": "absD_le_of_net, bm_le_of_net",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L8 bootstrap",
+  "kind": "lean_decl",
+  "statement": "(∀ a, AmLe X m a → ∀ x∈M(θ), |D_x| ≤ γa), ‖X_i‖ ≤ c, θ ≤ 1/4 → BmLe X m √max((6γ)², c·6γ, 24θc²). The paper's constant 6γ² is corrected to 36γ²",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_boot.lean",
+  "declaration_name": "bm_of_net_event",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L8 D'+D'' splitting",
+  "kind": "lean_decl",
+  "statement": "|D_{Σy_k}| ≤ 4Σ t4_k + 2Σ_{k≥1} t5_k from the two-sided block bounds (Lemma 5.4 via decouple_sum; partner sets G_k={0}∪{t>k})",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_decomp.lean",
+  "declaration_name": "absD_le_split",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L8 scalar estimates",
+  "kind": "lean_decl",
+  "statement": "w3_count (Σ_{|E|≤s} x^|E| ≤ (eNx/s)^s); R_k antitone, R_{k+1} ≤ (3/4)R_k, tail ≤ 3R_k; per-level bounds w3_l4_level(0), w3_l5_level, w3_pool_level(0)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_numerics.lean, tighter/alptj_w3_levels.lean",
+  "declaration_name": "w3_count, alptjR_tail, w3_l4_level, ...",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "ALPTJ52 statement",
+  "kind": "interface",
+  "statement": "(5.2), r=1, W3 form: P(∀i ‖X_i‖≤c ∧ ¬BmLe X m √max((6γ)²,c·6γ,24θc²)) ≤ (1+2ℓ)exp(−2K R_ℓ), γ = alptjGamma",
+  "prose_status": "proved",
+  "lean_status": "compiled definition",
+  "file": "tighter/alptj_w3_defs.lean",
+  "declaration_name": "ALPTJ52, ALPTJNetExists, alptjR, alptjGamma",
+  "axioms": [],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "L8 (5.2) assembly",
+  "kind": "lean_decl",
+  "statement": "ALPTJNetExists → ALPTJ52 (sign-closed nets + W2's alptj_lemma52/53 + union bound)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_52.lean",
+  "declaration_name": "alptj52_of_netExists",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "(5.2) and (5.1) unconditional",
+  "kind": "lean_decl",
+  "statement": "alptj52 : ALPTJ52; alptj51c : ALPTJ51c (uses W1's alptjNetExists and alptj51c_of_alptj52)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w3_final.lean",
+  "declaration_name": "alptj52, alptj51c",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ }
+]

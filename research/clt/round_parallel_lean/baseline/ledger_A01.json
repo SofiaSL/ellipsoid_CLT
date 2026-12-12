@@ -1,0 +1,84 @@
+[
+ {
+  "name": "baseline_build_noop",
+  "kind": "interface",
+  "statement": "lake build (default target) exit 0, no-op after lakefile edit; check_axioms exit 0 (39436 decls)",
+  "prose_status": "n/a",
+  "lean_status": "verified",
+  "file": "lakefile.toml",
+  "declaration_name": null,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "criticalWindow_above_twenty_nine_fifteenths",
+  "kind": "lean_decl",
+  "statement": "∀ {ε : ℝ}, 13/30 < ε → CriticalWindow ε",
+  "prose_status": "proved",
+  "lean_status": "formalized (existing)",
+  "file": "window/critical_thirty_one_sixteenths.lean",
+  "declaration_name": "EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "threshold_positive",
+  "kind": "lean_decl",
+  "statement": "m ≤ d^2/4 - d^(31/16) eventually → fitProb → 1",
+  "prose_status": "proved",
+  "lean_status": "formalized (existing)",
+  "file": "solution.lean",
+  "declaration_name": "EllipsoidFittingChallenge.threshold_positive",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "threshold_negative",
+  "kind": "lean_decl",
+  "statement": "d^2/4 + d^(31/16) ≤ m eventually → fitProb → 0",
+  "prose_status": "proved",
+  "lean_status": "formalized (existing)",
+  "file": "solution.lean",
+  "declaration_name": "EllipsoidFittingChallenge.threshold_negative",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "relative_interpretation_c_lt_1_15",
+  "kind": "prose_lemma",
+  "statement": "criticalWindow_above_twenty_nine_fifteenths ⇒ RelativeWindow(d^(-c)) for every fixed c<1/15 (μ=d^2/4); c=1/15 not covered",
+  "prose_status": "proved (elementary)",
+  "lean_status": "open (not formalized; existing_result_corollary if done)",
+  "file": null,
+  "declaration_name": null,
+  "axioms": [],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "hasEllipsoidFit_smul_iff",
+  "kind": "interface",
+  "statement": "t ≠ 0 → (HasEllipsoidFit (fun i => t • v i) ↔ HasEllipsoidFit v)",
+  "prose_status": "proved (Λ ↦ t^-2 Λ)",
+  "lean_status": "open: not in repo",
+  "file": null,
+  "declaration_name": null,
+  "axioms": [],
+  "remaining_assumptions": []
+ }
+]

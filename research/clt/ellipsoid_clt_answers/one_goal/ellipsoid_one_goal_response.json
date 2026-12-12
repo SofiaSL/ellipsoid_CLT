@@ -1,0 +1,186 @@
+{
+ "schema_version": "ellipsoid-budgeted-one-goal-response/1.0",
+ "responds_to_sha256": "8c5d655f9e86be1836d4b92fbedbe47c04f15629c74251b8e578b08d01b4f014",
+ "date": "2026-12-08",
+ "completed_tier": "C",
+ "status": "proved_conditional",
+ "theorem": {
+  "status": "proved_conditional",
+  "conditional_on": "(LG) Angular lower Gram edge. Let u_i=g_i/||g_i||, U_i=sqrt(d(d+2)/2)(u_i u_i^T-I/d) in Sym_0, N=(d-1)(d+2)/2, and M=(<U_i,U_j>)_{i,j<=m}=(d(d+2)/2)((u_i.u_j)^2-1/d), i.e. M=E_U E_U^*. Hypothesis: there are c0>0, C_lo<infinity, d1 such that for all d>=d1 and all integers m with d^2/5<=m<=3d^2/10, P(lambda_min(M)<c0^2 d^2)<=C_lo d^(-25). Equivalently sigma_min(E_U^*)>=c0 d on R^m. (Heuristic Marchenko-Pastur value: lambda_min(M)/N -> (1-sqrt(m/N))^2 >= (1-sqrt(0.61))^2 ~ 0.048, so c0^2 ~ 0.024 is expected; this is NOT proved here.) Any failure rate o(d^(-25)) suffices; the exponent 25 is the one used in the off-event accounting below; exp(-c d), as asserted in the prior ledger CC-C028/C045, would be much more than enough.",
+  "statement": "THEOREM (conditional uniform concentration of the quadratic regularized margin). Assume (LG). Put L_d=log(e d), rho=d^(-4), lambda=1, c_*=c0/3. There are constants C, d0 depending only on (c0, C_lo) such that for every deterministic eta in [0,1], every d>=d0 and every integer m with d^2/5<=m<=3d^2/10 the following hold. (i) Variance: Var(V_eta)<=C L_d/sqrt(d). This includes eta=0 (V_0 with m_0=lambda_min). (ii) Good event: there is an event G=G_lo cap G_up cap G_I cap G_RG (defined in proof) with P(G^c)<=C d^(-25), on which s_*>=c_* d, max_i||g_i||^2<=3d/2, and eta/(2d)-(1-1/d)(1-tau)^2/(2d^2) <= V_eta-tau <= eta/2+1/(2 c_*^2 d^2). (iii) Localized moments: ||(||X_eta||_F 1_G)||_L4<=C sqrt(d L_d), ||((-lambda_min X_eta)_+ 1_G)||_L4<=C sqrt(L_d), ||((1-tau)_+ 1_G)||_L4<=C sqrt(L_d), and || ||Qbar||_F ||_Lp<=1.7(p-1) for p>=2. (iv) Hard-margin tail: with a_eta,d(m)=E V_eta, for every t>0, P(|tau-a_eta,d(m)|>eta/2+t) <= min(1, C L_d/(sqrt(d) t^2)+C d^(-25)). Consequently tau-a_eta,d(m)=O_P(d^(-1/4) sqrt(log d)) when eta=O(d^(-1/4) sqrt(log d)); at constant eta the eta/2 bias is retained. No statement is made about Var(sup_eta V_eta), data-selected eta, simultaneous control over sample prefixes, or the location of a_eta,d(m).",
+  "L_d": "log(e*d) (Tier B accounting, elementary upper edge); L_d=1 is NOT claimed.",
+  "parameter_range": "eta in [0,1] deterministic; m integer, d^2/5<=m<=3d^2/10; d>=d0(c0,C_lo) (d0 is large, e.g. >=1e5 from the explicit restricted-geometry constants)."
+ },
+ "proof": [
+  {
+   "step": "0. Notation and polar decomposition",
+   "text": "R_i=||g_i||^2 ~ chi^2_d, u_i=g_i/sqrt(R_i); radii and angles are independent. T_i=(R_i-d)/sqrt(2d), s_i=R_i/sqrt(d(d+2)), e=I/sqrt(d). Exact identity: Q_i=T_i e+s_i U_i, so Q_i^0=s_i U_i and Tr Q_i=sqrt(d) T_i=(R_i-d)/sqrt2. T^*y=sum_i y_i s_i U_i for y in 1-perp. E(U tensor U)=Id_Sym0 (since E(u^T H u)^2=2||H||^2/(d(d+2)) for Tr H=0) and ||U_i||_F^2=N exactly (sympy check). M, Phi:=E_U^* M^(-1), W_i:=Phi e_i, a_ang:=M^(-1)1 depend only on angles; xi_i, w_i below depend only on radii."
+  },
+  {
+   "step": "1. Good events (all per fixed m; no union over m or eta)",
+   "text": "G_lo={lambda_min(M)>=c0^2 d^2}: hypothesis (LG), P(G_lo^c)<=C_lo d^(-25). G_I={R_i in I for all i<=m}, I={r:|r-d|<=2sqrt(d x)+2x}, x=28 log d. Laurent-Massart (Ann. Statist. 2000, Lemma 1) gives P(G_I^c)<=2m d^(-28)<=d^(-25). For d large I subset [d/2,3d/2]. G_up={lambda_max(M)<=16 d^2 L_d}: matrix Chernoff (Tropp, FoCM 2012, Thm 1.1) for the N-dimensional PSD sum sum_i U_i tensor U_i with R=N, mu_max=m, m/N<=0.61: P(lambda_max>=sN)<=N(e m/(sN))^s; s=30 L_d gives <=d^(-28) for d>=1e3 (numerically checked). Here lambda_max(M)=||E_U||^2. G_RG: the restricted-geometry event of Step 4, P(G_RG^c)<=exp(-8e-8 d^2)<=d^(-30) for d>=1e5. Hence P(G^c)<=(C_lo+3) d^(-25). On G_lo cap G_I: s_i>=(d/2)/(d+1)>=1/3, so s_*=inf_{y in 1-perp,|y|=1}||E_U^*(s.y)||>=c0 d min_i s_i>=c_* d, c_*=c0/3. Also max R_i<=3d/2<=2d."
+  },
+  {
+   "step": "2. Elementary optimizer facts (uniform in eta in [0,1])",
+   "text": "(a) For Tr X=d: lambda_min(X)+eta/(2d)<=m_eta(X)<=lambda_min(X)+eta/2 (||P||_F^2 in [1/d,1] for a density) and m_eta(X)<=<X,I/d>+eta/(2d)=1+eta/(2d)=m_eta(I). (b) Eliminating z (optimal z=-<Qbar,X>), V_eta=max_{x in Sym_0} Phi(x), Phi(x)=m_eta(I+x)-(rho/2)||x||^2-||Tx+b||^2/2; Phi is rho-strongly concave and upper semicontinuous, so the maximizer x is unique (also at eta=0). y:=Tx+b. (c) Ridge comparison: Phi(x)>=Phi(0)=m_eta(I)-||b||^2/2 and Phi(x)<=m_eta(I)-(rho/2)||x||^2-||y||^2/2 give rho||x||_F^2+||y||^2<=||b||^2 with no eta term. Since P_1perp contracts, ||b||^2<=S:=sum_i(R_i-d)^2/2. (d) For eta>0, Phi is C^{1,1} jointly in (x,data); with a unique maximizer Danskin gives D_{Q_i}V_eta=-y_i X, hence grad_{g_i}V_eta=-sqrt2 y_i X g_i and ||grad_g V_eta||^2=2E_eta. KKT on Sym_0: P_eta^0-rho x-T^*y=0, P_eta=Proj_density(-X/eta); and g_i^T X g_i=d+sqrt2(y_i-z) because <Q_i,X>+z=y_i. (e) 0<=eta/(2d)<=V_eta-V_0<=eta/2 pointwise, since the objectives differ pointwise by m_eta-m_0 in [eta/(2d),eta/2]. (f) |V_eta|<=2+S, |lambda_min X|<=1+||x||_F<=1+d^2 sqrt(S), ||X||_F^2<=d+d^4 S: all polynomial in the data."
+  },
+  {
+   "step": "3. Anchor operator bound (the only place the angular Gram matters beyond s_*)",
+   "text": "On G_lo the trace-d common-level slice is {I+Z: E_U Z=q w-nu, q in R}, where w_i=1/s_i=sqrt(d(d+2))/R_i and nu_i=sqrt(d)T_i/s_i=sqrt(d(d+2)/2)(1-d/R_i). Put xi_i=nu_i+sqrt2 w_i=sqrt(d(d+2)/2)(1-(d-2)/R_i). Then E xi_i=0 and Var xi_i=d(d+2)/(d-4) (sympy, using E R^-1=1/(d-2), E R^-2=1/((d-2)(d-4))). Minimizing ||Z||_F over (q,Z) gives Y-I=-Phi(xi-c w), c=N_/D_, N_=xi^T M^(-1) w, D_=w^T M^(-1) w, because nu-xi is proportional to w. Hence ||Y-I||_op<=||Phi xi||_op+|N_|/sqrt(D_) (using ||c Phi w||_op<=||c Phi w||_F=|N_|/sqrt(D_)). Deterministic facts on G_lo: ||Phi a||_F<=||a||/(c0 d); ||W_i||_op<=||W_i||_F=(M^-1)_ii^(1/2)<=1/(c0 d); and sum_i W_i^2 <= I/(c0^2 d) (for a unit vector v, sum_i||W_i v||^2 is the squared Hilbert-Schmidt norm of a->(Phi a)v, which has rank<=d and operator norm<=1/(c0 d)). Truncation: xi~_i=xi_i 1_I(R_i), xi^_i=xi~_i-E xi~_i. On I, |xi_i|<=2(|R_i-d|+2)<=x_d:=5 sqrt(d x). |E xi~|=|E xi 1_{I^c}|<=sqrt(2d) P(R notin I)^(1/2)<=2d^(-13). On G_I, xi=xi^+(E xi~)1. (3a) Main term: conditional on the angles, Phi xi^=sum_i xi^_i W_i is a sum of independent centered symmetric d x d matrices with ||xi^_i W_i||<=R_B:=2x_d/(c0 d)=O(sqrt(log d/d)) and sigma^2=||sum E xi^_i^2 W_i^2||<=E xi^2/(c0^2 d)<=2/c0^2. Matrix Bernstein (Tropp, FoCM 2012, Thm 1.4): P(||Phi xi^||>=t | angles)<=2d exp(-t^2/(2sigma^2+2R_B t/3)). Integrating (the exponential regime starts at t~sqrt(d/log d) and is negligible; ||Phi xi^||<=2 m x_d/(c0 d) deterministically): E[||Phi xi^||^4 1_{G_lo}]<=C c0^(-4) L_d^2. Also ||(E xi~)Phi 1||_op<=2d^(-13) sqrt(m)/(c0 d). (3b) Denominator (repaired form, no Hilbert-Hoeffding): on G_I, w_i>=2/3, so D_>=||w||^2/lambda_max(M)>=(4m/9)/(16 d^2 L_d)>=1/(180 L_d) on G_up cap G_I. (3c) Numerator: write w=Ew 1+w_c, Ew=sqrt(d(d+2))/(d-2)<=2. On G_I, |w_c,i|<=3(|R_i-d|+2)/d=:w^_i. N_=Ew[xi^T a_ang+(E xi~)1^T a_ang]+xi^T M^(-1) w_c with ||a_ang||<=sqrt(m)/(c0^2 d^2). Conditionally on angles, E(xi^^T a_ang)^4<=3||a_ang||^4 E xi^^4<=C d^2 ||a_ang||^4, so ||xi^^T a_ang||_L4<=C/(c0^2 sqrt(d)). |xi^T M^(-1) w_c|<=||xi~|| ||w^||/(c0^2 d^2) with ||(||xi~||)||_L8<=C sqrt(m d) and ||(||w^||)||_L8<=C sqrt(m/d), so this is O_L4(m/(c0^2 d^2))=O_L4(1). Conclusion: A_Y:=||Y-I||_op satisfies ||A_Y 1_G||_L4<=C(c0) sqrt(L_d). Since tau>=lambda_min(Y)>=1-A_Y, (1-tau)_+<=A_Y on G. The sqrt(L_d) comes from both the matrix Bernstein dimension factor and the elementary upper edge in (3b). Brailovskaya-van Handel is not used."
+  },
+  {
+   "step": "4. Restricted geometry (proved here, not assumed)",
+   "text": "Claim: on G_RG, every nonzero k in ker T satisfies ||k||_F<=||k||_*/(c_RG sqrt(d)), c_RG=2^(-14). Proof: apply Tropp, arXiv:1405.1102v3, Proposition 5.1 (Mendelson small-ball; iid rows, no centering needed; verified verbatim): for any E, xi>0, t>0, inf_{u in E}(sum_i <phi_i,u>^2)^(1/2) >= xi sqrt(m) Q_{2xi}(E)-2W_m(E)-xi t with probability >=1-exp(-t^2/2), Q_xi(E)=inf_u P(|<phi,u>|>=xi), W_m(E)=E sup_u <h,u>, h=m^(-1/2)sum eps_i phi_i. Take phi_i=(Q_i^0,1) in Sym_0 x R and E={(k,z): ||k||_F^2+z^2=1, ||k||_*<=c_RG sqrt(d)}. Small ball: f=<Q^0,k>+z has E f^2=||k||^2+z^2=1 and is a Gaussian polynomial of degree 2, so E f^4<=81 (hypercontractivity); Paley-Zygmund gives Q_{1/2}(E)>=(3/4)^2/81=1/144. Width: sup_E<h,u> <= c_RG sqrt(d)||H||_op+|h_z|, H=m^(-1/2)sum eps_i Q_i^0. Conditional on the signs, sum eps_i(g_i g_i^T-I) is a difference of two centered Wisharts G G^T-nI with n<=m; by Gaussian concentration of extreme singular values (Davidson-Szarek; Vershynin 2012, Cor. 5.35) E||G G^T-nI||<=2sqrt(n)(sqrt d+2.6)+2d+8. Thus E||H||_op<=4 sqrt(d) and W_m(E)<=4c_RG d+1. With xi=1/4, t=4e-4 d and sqrt(m)>=d/sqrt5: lower bound >= sqrt(m)/576-8c_RG d-2-t/4>=1.88e-4 d-2>0 for d>=1e5, failure <=exp(-8e-8 d^2). If k in ker T, then <Q_i^0,k>=-z for all i, so (k,z)/norm lies outside E, i.e. ||k||_*>c_RG sqrt(d)(||k||^2+z^2)^(1/2)>=c_RG sqrt(d)||k||_F."
+  },
+  {
+   "step": "5. Optimizer moments on G",
+   "text": "Lower eigenvalue: lambda_min(X_eta)>=m_eta(X_eta)-eta/2>=V_eta-eta/2>=Phi(Y-I)-eta/2>=lambda_min(Y)-eta/2-(rho/2)||Y-I||_F^2 (Y has zero residual). So a:=(-lambda_min X_eta)_+<=A_Y+rho||Y-I||_F^2/2, uniformly in eta in [0,1]. Frobenius: ||Y-I||_F=||T^dagger b||<=sqrt(S)/(c_* d) and ||(sqrt(S))||_L8<=C sqrt(m d), so Psi_1:=||Y-I||_F/sqrt(d)=O_L8(1); rho||Y-I||_F^2=O(d^-4). On G_I, S<=m x_d^2/4, hence rho||x||_F<=d^(-2)sqrt(S)=O(sqrt(log d/d))<=1 deterministically, and ||y||<=(||P^0||_F+rho||x||_F)/s_*<=2/(c_* d), ||T^dagger y||_F<=2/(c_*^2 d^2). Decompose x=(Y-I)+T^dagger y+k with k in ker T. Since x>=-(1+a)I and Tr x=0, ||x||_*<=2d(1+a), so ||k||_*<=2d(1+a)+sqrt(d)(||Y-I||_F+||T^dagger y||_F). Step 4 gives F:=||X_eta||_F<=sqrt(d)+||x||_F<=(3/c_RG) sqrt(d)(1+a+Psi), Psi=(||Y-I||_F+||T^dagger y||_F)/sqrt(d). Therefore ||F 1_G||_L4<=C sqrt(d L_d) and ||a 1_G||_L4<=C sqrt(L_d). Mean matrix: Qbar is a Sym_d-valued homogeneous second chaos with E||Qbar||_F^2=E||Q||_F^2/m=D/m<=2.6; Hilbert-valued hypercontractivity gives || ||Qbar||_F ||_Lp<=(p-1)sqrt(2.6)<=1.7(p-1)."
+  },
+  {
+   "step": "6. First-order energy",
+   "text": "For X+aI PSD: ||Xg||^2<=2(lambda_max X+a)(g^T X g+a||g||^2)+2a^2||g||^2. With g_i^T X g_i=d+sqrt2(y_i-z), |z|=|<Qbar,X>|<=B F (B=||Qbar||_F), lambda_max X<=F and ||g_i||^2<=2d on G: ||X g_i||^2<=d Lambda, Lambda=2(F+a)[1+2a+sqrt2(||y||_inf+BF)/d]+4a^2. Hence on G, E_eta<=||y||^2 d Lambda<=[2(1+rho^2||x||^2)/(c_*^2 d)] Lambda<=4Lambda/(c_*^2 d). Using F<=C sqrt(d)(1+a+Psi): 2(F+a)(1+2a)<=C sqrt(d)(1+a+Psi)^2; 2sqrt2(F+a)BF/d<=C B(1+a+Psi)^2; the ||y||_inf term is O(d^-1/2); 4a^2<=4(1+a)^2. So Lambda 1_G<=C sqrt(d)(1+B)(1+A_Y+Psi)^2 1_G and E[E_eta 1_G]<=C d^(-1/2) ||1+B||_L2 ||(1+A_Y+Psi)1_G||_L4^2<=C L_d/sqrt(d). Off G: E_eta<=||y||^2||X||_op^2 max_i R_i<=S(d+d^4 S)max_i R_i, so ||E_eta||_L2<=C d^4||S||_L8^2||max R||_L4<=C d^(11.5) (||S||_L8<=C m d, ||max R||_L4<=(m E R^4)^(1/4)). Cauchy-Schwarz: E[E_eta 1_{G^c}]<=C d^(11.5)(C d^(-25))^(1/2)<=C d^(-1). Thus E E_eta<=C L_d/sqrt(d), uniformly in eta in (0,1]. (Unit check: the prior C_OU=(kappa d)^2 E_eta; ||C_OU||_L2<=K d^13 corresponds to ||E_eta||_L2<=K' d^11, consistent with d^11.5 up to the crude Hoelder split.)"
+  },
+  {
+   "step": "7. Gaussian Poincare and eta=0",
+   "text": "For eta>0, V_eta is C^1 in g with ||grad||^2=2E_eta polynomially bounded and |V_eta|<=2+S, so V_eta is in W^{1,2}(gamma). V_eta depends on g only through Q_i, so it is invariant under g->-g; all odd Wiener chaoses vanish, and Var f=sum_{k>=2}||f_k||^2<=(1/2)sum_k k||f_k||^2=(1/2)E||grad f||^2. Hence Var(V_eta)<=E E_eta<=C L_d/sqrt(d). For eta=0: |V_eta-V_0|<=eta/2 pointwise, V_0 in L2, so V_eta->V_0 in L2 as eta->0 and Var(V_0)=lim Var(V_eta)<=C L_d/sqrt(d). No nonsmooth analysis is used."
+  },
+  {
+   "step": "8. Hard-margin bridge and tail",
+   "text": "Lower bridge: on G the slice is nonempty and compactness of superlevel sets gives X_tau attaining tau<=1. X_tau-tau I is PSD with trace d(1-tau), so ||X_tau-I||_F^2=||X_tau-tau I||_F^2-d(1-tau)^2<=d(d-1)(1-tau)^2. Evaluating Phi at X_tau-I (zero residual): V_eta>=tau+eta/(2d)-(rho/2)d(d-1)(1-tau)^2=tau+eta/(2d)-(1-1/d)(1-tau)^2/(2d^2). Upper bridge: by Sion's minimax theorem (compact density set) tau=min{<Y,P>: P density, P in L^perp}, L=ker T, attained at some W; L^perp=R I+range T^*, so W^0=T^*y_W with y_W in 1-perp and ||y_W||^2<=(||W||^2-1/d)/s_*^2<=1/(c_*^2 d^2). Weak duality: with -||r||^2/2=min_y[-y.r+||y||^2/2] and max_x[<x,P^0-T^*y>-rho||x||^2/2]=||P^0-T^*y||^2/(2rho), for every density P and y in 1-perp, V_eta<=1+eta||P||^2/2-b.y+||y||^2/2+||P^0-T^*y||^2/(2rho). At (W,y_W) the rho-term vanishes and 1-b.y_W=<Y,W>=tau, so V_eta<=tau+eta/2+1/(2c_*^2 d^2). Only ||W||_F^2<=1 is used. Tail: on G, |tau-V_eta|<=eta/2+delta, delta=(1/c_*^2+(1-tau)^2)/(2d^2), and (1-tau)<=A_Y. Then P(|tau-a|>eta/2+t)<=P(G^c)+P(|V_eta-a|>t/2)+P(delta 1_G>t/2) <=C d^(-25)+4Var(V_eta)/t^2+4E[delta^2 1_G]/t^2<=C d^(-25)+C L_d/(sqrt(d)t^2)+C L_d^2/(d^4 t^2). The last term is dominated by the second for d>=d0. No moment of tau off G is used."
+  },
+  {
+   "step": "9. Self-audit (one pass)",
+   "text": "Checked: (1) Q_i^0=s_i U_i and T^*y=sum y_i s_i U_i, so (LG) on R^m implies s_*>=c_* d on G_I. (2) xi is centered and the identity nu-xi=-sqrt2 w holds exactly, so P_w^perp nu=P_w^perp xi. (3) Angles and radii are independent, and M, Phi, W_i, a_ang and G_lo, G_up are angle-measurable, while xi, w and G_I are radial; the conditional Bernstein and 4th-moment steps are therefore legitimate. (4) No step uses eta>0 except differentiability, which is removed by Step 7. The bounds in Steps 3-6 are uniform in eta in [0,1] because a<=A_Y+o(1), the ridge bound has no eta term, and ||P^0||_F<=1. (5) All events are for a fixed m and a fixed eta. (6) Tropp Prop. 5.1 was verified verbatim. Matrix Chernoff/Bernstein, Laurent-Massart, Davidson-Szarek and hypercontractivity are standard and cited with their normalizations, not re-fetched. (7) Gap found and recorded: the unconditional (non-localized) L4 moment of (-lambda_min X_eta)_+ does NOT follow from P(G^c)<=d^(-25) and the ridge bound (it gives d^(1.5)). Only p<=3 for a and p<=4 for F follow unconditionally. The theorem therefore states localized moments, which are all that is used. (8) The ZO2-Q02.4 status 'proved_actual_model' applies only to the deterministic bridge; its probabilistic use requires s_*>=c0 d, i.e. (LG). The ZO2-Q00.2 T1 'audited' G_lo is a claim ID without a reproduced proof, so it is not inherited."
+  }
+ ],
+ "verified_inputs": [
+  {
+   "input": "Mendelson small-ball lower bound",
+   "source": "J. A. Tropp, Convex recovery of a structured signal from independent random linear measurements, arXiv:1405.1102v3, Proposition 5.1 (from Mendelson 2014, Thm 5.4)",
+   "verification": "statement read verbatim from the arXiv PDF: iid copies, arbitrary E, probability 1-exp(-t^2/2), h=m^(-1/2)sum eps_i phi_i",
+   "use": "restricted-geometry inequality, Step 4"
+  },
+  {
+   "input": "Restricted geometry ||k||_F<=||k||_*/(c_RG sqrt d) on ker T",
+   "source": "proved in Step 4 from Tropp Prop. 5.1, hypercontractivity, Paley-Zygmund, and Gaussian extreme singular values",
+   "failure": "exp(-8e-8 d^2) for d>=1e5"
+  },
+  {
+   "input": "Elementary upper edge lambda_max(M)=||E_U||^2<=16 d^2 log(ed)",
+   "source": "matrix Chernoff, Tropp, User-friendly tail bounds for sums of random matrices, FoCM 12 (2012), Thm 1.1; R=N, mu_max=m",
+   "failure": "<=d^(-28) (numerically checked for d>=1e3)",
+   "note": "standard theorem, cited with its normalization, not re-fetched"
+  },
+  {
+   "input": "Matrix Bernstein (conditional on the angles)",
+   "source": "Tropp 2012, Thm 1.4",
+   "note": "standard"
+  },
+  {
+   "input": "Radial chi-square tails",
+   "source": "Laurent-Massart, Ann. Statist. 28 (2000), Lemma 1",
+   "failure": "2m d^(-28)"
+  },
+  {
+   "input": "Wishart extreme singular values",
+   "source": "Davidson-Szarek; Vershynin 2012, Cor. 5.35",
+   "note": "standard"
+  },
+  {
+   "input": "Deterministic bridge, KKT, envelope gradient, ridge bound",
+   "source": "re-proved in Steps 2 and 8; agrees with ZO2-Q02.4 T1/T2 and ZO2-Q01.4 Q4.1-Q4.3 (with mu_ridge=rho, lambda=1)"
+  },
+  {
+   "input": "Anchor representation and repaired denominator",
+   "source": "re-derived at the endpoint (Step 3) from ZO2-Q00.2 T1 without mesh or path derivatives; sympy confirmed E xi=0 and Var xi=d(d+2)/(d-4)"
+  }
+ ],
+ "unverified_inputs": [
+  {
+   "input": "(LG) angular lower Gram edge",
+   "exact_statement": "(LG) Angular lower Gram edge. Let u_i=g_i/||g_i||, U_i=sqrt(d(d+2)/2)(u_i u_i^T-I/d) in Sym_0, N=(d-1)(d+2)/2, and M=(<U_i,U_j>)_{i,j<=m}=(d(d+2)/2)((u_i.u_j)^2-1/d), i.e. M=E_U E_U^*. Hypothesis: there are c0>0, C_lo<infinity, d1 such that for all d>=d1 and all integers m with d^2/5<=m<=3d^2/10, P(lambda_min(M)<c0^2 d^2)<=C_lo d^(-25). Equivalently sigma_min(E_U^*)>=c0 d on R^m. (Heuristic Marchenko-Pastur value: lambda_min(M)/N -> (1-sqrt(m/N))^2 >= (1-sqrt(0.61))^2 ~ 0.048, so c0^2 ~ 0.024 is expected; this is NOT proved here.) Any failure rate o(d^(-25)) suffices; the exponent 25 is the one used in the off-event accounting below; exp(-c d), as asserted in the prior ledger CC-C028/C045, would be much more than enough.",
+   "lookups_spent": 2,
+   "what_was_found": "Lookup 1 (squared-inner-product kernel Gram smallest eigenvalue, n ~ d^2): the ellipsoid-fitting literature (Potechin-Turner-Venkat-Wein; Bandeira-Maillard-Mendelson-Paquette; Hsieh et al.; Tulsiani-Wu) controls this Gram only for m<=d^2/C with large C or d^2/polylog, not for m/d^2 up to 3/10. Lookup 2: arXiv:2608.27372 ('Universality and sharp thresholds for ellipsoid fitting') claims the sharp 1/4 threshold in the proportional regime. Only its abstract was available, and no lower-edge theorem, normalization or failure rate could be verified. It is the most promising primary source for discharging (LG).",
+   "role": "Used for s_*>=c_* d (energy, y-bound, bridge) and for the anchor representation (invertibility of M, Phi bounds)."
+  },
+  {
+   "input": "Sharp upper edge ||E_U||<=C d (L_d=1)",
+   "lookups_spent": 0,
+   "status": "not needed; replaced by the elementary log fallback. Tier A is therefore not claimed even under (LG)."
+  },
+  {
+   "input": "Brailovskaya-van Handel arXiv:2201.05142v3 Cor. 2.17",
+   "status": "not used. Matrix Bernstein suffices at the log(ed) cost, so its normalization was not checked."
+  }
+ ],
+ "uniformity": "All constants depend only on (c0, C_lo) and the band [1/5,3/10]. They are uniform over deterministic eta in [0,1] (a supremum of individual variances, not Var(sup_eta V_eta)) and over each fixed integer m in the band, for d>=d0. All events are per (m, eta); no simultaneous control over sample prefixes or smoothing levels is claimed. eta enters only through the bridges (+-eta/2) and through a<=A_Y+eta/2-type bounds, which are absorbed since eta<=1.",
+ "moment_and_bad_event_table": [
+  {
+   "quantity": "A_Y=||Y-I||_op",
+   "order": "L4 on G",
+   "bound": "C sqrt(L_d)",
+   "inputs": "(LG), G_up, G_I, matrix Bernstein; 8th moments of ||xi~||, ||w^||"
+  },
+  {
+   "quantity": "(-lambda_min X_eta)_+",
+   "order": "L4 on G (unconditional only up to p=3)",
+   "bound": "C sqrt(L_d)"
+  },
+  {
+   "quantity": "||X_eta||_F",
+   "order": "L4 on G (unconditional up to p=4)",
+   "bound": "C sqrt(d L_d)"
+  },
+  {
+   "quantity": "||Qbar||_F",
+   "order": "all p",
+   "bound": "1.7(p-1)"
+  },
+  {
+   "quantity": "S=sum(R_i-d)^2/2 (controls b, ridge, off-event)",
+   "order": "L8",
+   "bound": "C m d; this needs E|R-d|^16<=C d^8, the largest moment order used"
+  },
+  {
+   "quantity": "E_eta on G",
+   "order": "L1",
+   "bound": "C L_d/sqrt(d)"
+  },
+  {
+   "quantity": "E_eta global",
+   "order": "L2",
+   "bound": "C d^11.5"
+  },
+  {
+   "quantity": "bad events",
+   "order": "-",
+   "bound": "P(G_lo^c)<=C_lo d^-25 (hypothesis); P(G_I^c)<=2m d^-28; P(G_up^c)<=d^-28; P(G_RG^c)<=exp(-8e-8 d^2); total <=C d^-25. The rate needed is o(d^-23) for the energy (sqrt(P)*d^11.5=o(d^-1/2)); d^-25 is used for margin."
+  },
+  {
+   "quantity": "eta=0",
+   "order": "L2 limit",
+   "bound": "|V_eta-V_0|<=eta/2 pointwise"
+  }
+ ],
+ "hard_margin_bridge": {
+  "statement": "On G (s_*>=c_* d, c_*=c0/3): eta/(2d)-(1-1/d)(1-tau)^2/(2d^2) <= V_eta-tau <= eta/2+1/(2c_*^2 d^2).",
+  "lower_proof": "Evaluate the primal at a hard optimizer X_tau; ||X_tau-I||_F^2<=d(d-1)(1-tau)^2; m_eta>=lambda_min+eta/(2d). Valid whenever the slice is nonempty.",
+  "upper_proof": "Weak duality at (W,y_W), with W the hard dual density, W^0=T^*y_W, ||y_W||<=1/(c_* d), ||W||_F<=1.",
+  "tail_use": "(1-tau)_+<=A_Y on G gives bridge failure O(L_d^2/(d^4 t^2)), dominated by the variance term."
+ },
+ "conditional_future_use": "Conditional corollary, not worked on: suppose that for m_-<m_+ in the band and a deterministic eta, E V_eta(m_-)>=c eps_d, E V_eta(m_+)<=-c eps_d and eta<=c eps_d/2. Under (LG), apply (iv) with t=c eps_d-eta/2>=3c eps_d/4. This gives P(tau(m_-)<0)+P(tau(m_+)>=0)<=C log(ed)/(sqrt(d) c^2 eps_d^2)+C d^-25, which tends to 0 whenever eps_d/(d^(-1/4) sqrt(log d))->infinity. Monotonicity of Fit along nested sample prefixes then places the fitting threshold in [m_-,m_+] with probability ->1. The needed future input is exactly a two-sided mean-location estimate of size eps_d>>d^(-1/4)sqrt(log d) for E V_eta at m_+-.",
+ "answers": {
+  "ONE-Q1": "Tier C (proved_conditional). Under the single hypothesis (LG), with constants uniform over deterministic eta in [0,1], m/d^2 in [1/5,3/10] and d>=d0: Var(V_eta)<=C log(ed)/sqrt(d), and P(|tau-a_eta,d(m)|>eta/2+t)<=min(1, C log(ed)/(sqrt(d)t^2)+C d^-25). The deterministic bridge eta/(2d)-(1-1/d)(1-tau)^2/(2d^2)<=V_eta-tau<=eta/2+9/(2c0^2 d^2) holds on G. With (LG) discharged, the same proof would be Tier B (L_d=log(ed)), since every other input is verified or proved here. Tier A is not reached because the sharp upper edge was not sourced.",
+  "ONE-Q2": "Lower Gram: NOT justified. After two lookups no verified theorem gives lambda_min(M)>=c0^2 d^2 (or s_*>=c0 d) for m/d^2 up to 3/10. The previous ledger IDs CC-C028/C045 are claim IDs without a reproduced proof. arXiv:2608.27372 is the candidate source, but it is unverified. Upper Gram: justified in the logarithmic form lambda_max(M)<=16 d^2 log(ed) with failure <=d^-28 by matrix Chernoff (R=||U_i||_F^2=N exactly, mu_max=m, isotropy E U tensor U=Id_Sym0 checked). The sharp C d^2 edge is not justified. Restricted geometry: fully justified and proved in Step 4 via Tropp arXiv:1405.1102v3 Prop. 5.1 (verified verbatim): ker T contains no nonzero k with ||k||_*<=2^-14 sqrt(d)||k||_F, failure exp(-8e-8 d^2). This replaces the earlier CC-C043 small-ball input.",
+  "ONE-Q3": "See moment_and_bad_event_table. The largest moment order is L8 for the radial sum S (16th central chi-square moments) and L4 for A_Y, Psi, a and F on G. B is used in L2. The bad-event rate used is C d^-25, and o(d^-23) suffices for the variance. Exceptional events are handled only through the exact ridge bound rho||x||^2+||y||^2<=||b||^2 and ||E_eta||_L2<=C d^11.5. eta=0 follows from |V_eta-V_0|<=eta/2 and L2 convergence. Unconditional moments: F up to p=4 and a up to p=3 follow; higher unconditional moments of a would need a smaller failure rate in (LG), such as exp(-cd).",
+  "ONE-Q4": "Conditional corollary, not worked on: suppose that for m_-<m_+ in the band and a deterministic eta, E V_eta(m_-)>=c eps_d, E V_eta(m_+)<=-c eps_d and eta<=c eps_d/2. Under (LG), apply (iv) with t=c eps_d-eta/2>=3c eps_d/4. This gives P(tau(m_-)<0)+P(tau(m_+)>=0)<=C log(ed)/(sqrt(d) c^2 eps_d^2)+C d^-25, which tends to 0 whenever eps_d/(d^(-1/4) sqrt(log d))->infinity. Monotonicity of Fit along nested sample prefixes then places the fitting threshold in [m_-,m_+] with probability ->1. The needed future input is exactly a two-sided mean-location estimate of size eps_d>>d^(-1/4)sqrt(log d) for E V_eta at m_+-."
+ },
+ "stopping_reason": "Tier C reached and checked by one self-audit. The lower-Gram source budget (2 lookups) was exhausted without a verified theorem, so the proof is finished conditionally on the single missing statement (LG), and the run stops as instructed. No threshold-center, drift, dual-spread, Hessian, simulation, Lean or angular-path work was started.",
+ "missing_hypothesis": "(LG) Angular lower Gram edge. Let u_i=g_i/||g_i||, U_i=sqrt(d(d+2)/2)(u_i u_i^T-I/d) in Sym_0, N=(d-1)(d+2)/2, and M=(<U_i,U_j>)_{i,j<=m}=(d(d+2)/2)((u_i.u_j)^2-1/d), i.e. M=E_U E_U^*. Hypothesis: there are c0>0, C_lo<infinity, d1 such that for all d>=d1 and all integers m with d^2/5<=m<=3d^2/10, P(lambda_min(M)<c0^2 d^2)<=C_lo d^(-25). Equivalently sigma_min(E_U^*)>=c0 d on R^m. (Heuristic Marchenko-Pastur value: lambda_min(M)/N -> (1-sqrt(m/N))^2 >= (1-sqrt(0.61))^2 ~ 0.048, so c0^2 ~ 0.024 is expected; this is NOT proved here.) Any failure rate o(d^(-25)) suffices; the exponent 25 is the one used in the off-event accounting below; exp(-c d), as asserted in the prior ledger CC-C028/C045, would be much more than enough.",
+ "sources_consulted": [
+  "https://arxiv.org/pdf/1405.1102 (Tropp, Prop. 5.1, verified)",
+  "https://arxiv.org/abs/2608.27372 (abstract only, unverified)",
+  "web search on the squared-inner-product kernel Gram lower edge (ellipsoid-fitting literature)"
+ ],
+ "inputs_extracted": "ZO2-Q00.2 (precise_statement, assumptions, proof, unproved_dependencies); ZO2-Q01.4 Q4.1-Q4.3; ZO2-Q02.4 T1-T2. Status tags were treated as assertions; see proof step 9 (8)."
+}

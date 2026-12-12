@@ -1,0 +1,3210 @@
+{
+ "worker_id": "A05",
+ "task": "ks_prop_2_14",
+ "items": [
+  {
+   "name": "le_of_hasDerivAt_nonneg",
+   "kind": "lean_decl",
+   "signature": "le_of_hasDerivAt_nonneg {f f' : ℝ → ℝ} {a : ℝ} (hf : ∀ t ∈ Icc 0 a, HasDerivAt f (f' t) t) (h0 : ∀ t ∈ Icc 0 a, 0 ≤ f' t) {t : ℝ} (ht : t ∈ Icc 0 a) : f 0 ≤ f t",
+   "statement": "A function with nonnegative derivative on `[0, a]` is monotone there. | le_of_hasDerivAt_nonneg {f f' : ℝ → ℝ} {a : ℝ} (hf : ∀ t ∈ Icc 0 a, HasDerivAt f (f' t) t) (h0 : ∀ t ∈ Icc 0 a, 0 ≤ f' t) {t : ℝ} (ht : t ∈ Icc 0 a) : f 0 ≤ f t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.le_of_hasDerivAt_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "nonneg_of_second_deriv_nonneg",
+   "kind": "lean_decl",
+   "signature": "nonneg_of_second_deriv_nonneg {ψ ψ1 ψ2 : ℝ → ℝ} {a : ℝ} (h1 : ∀ t ∈ Icc 0 a, HasDerivAt ψ (ψ1 t) t) (h2 : ∀ t ∈ Icc 0 a, HasDerivAt ψ1 (ψ2 t) t) (hψ0 : ψ 0 = 0) (hψ10 : ψ1 0 = 0) (hpos : ∀ t ∈ Icc 0 a, 0 ≤ ψ2 t) {t : ℝ} (ht : t ∈ Icc 0 a) : 0 ≤ ψ t",
+   "statement": "Convexity comparison: `ψ 0 = 0`, `ψ' 0 = 0`, `ψ'' ≥ 0` on `[0, a]` give `ψ ≥ 0` on `[0, a]`. | nonneg_of_second_deriv_nonneg {ψ ψ1 ψ2 : ℝ → ℝ} {a : ℝ} (h1 : ∀ t ∈ Icc 0 a, HasDerivAt ψ (ψ1 t) t) (h2 : ∀ t ∈ Icc 0 a, HasDerivAt ψ1 (ψ2 t) t) (hψ0 : ψ 0 = 0) (hψ10 : ψ1 0 = 0) (hpos : ∀ t ∈ Icc 0 a, 0 ≤ ψ2 t) {t : ℝ} (ht : t ∈ Icc 0 a) : 0 ≤ ψ t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.nonneg_of_second_deriv_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "log_one_add_le_cubic",
+   "kind": "lean_decl",
+   "signature": "log_one_add_le_cubic {r : ℝ} (hr : 0 ≤ r) : Real.log (1 + r) ≤ r - r ^ 2 / 2 + r ^ 3 / 3",
+   "statement": "`log (1 + r) ≤ r - r²/2 + r³/3` for `r ≥ 0`. | log_one_add_le_cubic {r : ℝ} (hr : 0 ≤ r) : Real.log (1 + r) ≤ r - r ^ 2 / 2 + r ^ 3 / 3",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.log_one_add_le_cubic",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "neg_log_one_sub_le",
+   "kind": "lean_decl",
+   "signature": "neg_log_one_sub_le {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) : -Real.log (1 - ρ) - ρ - ρ ^ 2 / 2 ≤ ρ ^ 3 / (3 * (1 - ρ))",
+   "statement": "`-log (1 - ρ) - ρ - ρ²/2 ≤ ρ³/(3(1-ρ))` for `0 ≤ ρ < 1`. | neg_log_one_sub_le {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) : -Real.log (1 - ρ) - ρ - ρ ^ 2 / 2 ≤ ρ ^ 3 / (3 * (1 - ρ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.neg_log_one_sub_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "omega",
+   "kind": "lean_decl",
+   "signature": "omega (r : ℝ) : ℝ",
+   "statement": "`ω(r) = r - log (1 + r)`. | omega (r : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.omega",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "omegaStar",
+   "kind": "lean_decl",
+   "signature": "omegaStar (r : ℝ) : ℝ",
+   "statement": "`ω*(r) = -r - log (1 - r)`. | omegaStar (r : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.omegaStar",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "omega_mono",
+   "kind": "lean_decl",
+   "signature": "omega_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : omega a ≤ omega b",
+   "statement": "omega_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : omega a ≤ omega b",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.omega_mono",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "omega_strict",
+   "kind": "lean_decl",
+   "signature": "omega_strict {a b : ℝ} (ha : 0 < a) (hab : a < b) : omega a < omega b",
+   "statement": "omega_strict {a b : ℝ} (ha : 0 < a) (hab : a < b) : omega a < omega b",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.omega_strict",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "omega_ge_sq_div_three",
+   "kind": "lean_decl",
+   "signature": "omega_ge_sq_div_three {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1 / 2) : r ^ 2 / 3 ≤ omega r",
+   "statement": "omega_ge_sq_div_three {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1 / 2) : r ^ 2 / 3 ≤ omega r",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.omega_ge_sq_div_three",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sc_inv_sqrt_lipschitz",
+   "kind": "lean_decl",
+   "signature": "sc_inv_sqrt_lipschitz (hd3 : ∀ t ∈ Icc 0 a, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc 0 a, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc 0 a, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : t ∈ Icc 0 a) : |(√(φ2 t + ε))⁻¹ - (√(φ2 0 + ε))⁻¹| ≤ t",
+   "statement": "sc_inv_sqrt_lipschitz (hd3 : ∀ t ∈ Icc 0 a, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc 0 a, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc 0 a, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : t ∈ Icc 0 a) : |(√(φ2 t + ε))⁻¹ - (√(φ2 0 + ε))⁻¹| ≤ t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sc_inv_sqrt_lipschitz",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sc_lower_pointwise",
+   "kind": "lean_decl",
+   "signature": "sc_lower_pointwise (hd3 : ∀ t ∈ Icc 0 a, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc 0 a, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc 0 a, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : t ∈ Icc 0 a) : (√(φ2 0 + ε)) ^ 2 / (1 + t * √(φ2 0 + ε)) ^ 2 ≤ φ2 t + ε",
+   "statement": "sc_lower_pointwise (hd3 : ∀ t ∈ Icc 0 a, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc 0 a, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc 0 a, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : t ∈ Icc 0 a) : (√(φ2 0 + ε)) ^ 2 / (1 + t * √(φ2 0 + ε)) ^ 2 ≤ φ2 t + ε",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sc_lower_pointwise",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sc_upper_pointwise",
+   "kind": "lean_decl",
+   "signature": "sc_upper_pointwise (hd3 : ∀ t ∈ Icc 0 a, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc 0 a, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc 0 a, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : t ∈ Icc 0 a) (htρ : t * √(φ2 0 + ε) < 1) : φ2 t + ε ≤ (√(φ2 0 + ε)) ^ 2 / (1 - t * √(φ2 0 + ε)) ^ 2",
+   "statement": "sc_upper_pointwise (hd3 : ∀ t ∈ Icc 0 a, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc 0 a, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc 0 a, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : t ∈ Icc 0 a) (htρ : t * √(φ2 0 + ε) < 1) : φ2 t + ε ≤ (√(φ2 0 + ε)) ^ 2 / (1 - t * √(φ2 0 + ε)) ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sc_upper_pointwise",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "bregman_ge_omega_eps",
+   "kind": "lean_decl",
+   "signature": "bregman_ge_omega_eps {ε : ℝ} (hε : 0 < ε) : omega (√(φ2 0 + ε)) - ε / 2 ≤ φ 1 - φ 0 - φ1 0",
+   "statement": "Lower Bregman bound at level `ε`: `ω(ρ) - ε/2 ≤ D`, `ρ = √(φ2 0 + ε)`. | bregman_ge_omega_eps {ε : ℝ} (hε : 0 < ε) : omega (√(φ2 0 + ε)) - ε / 2 ≤ φ 1 - φ 0 - φ1 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.bregman_ge_omega_eps",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "bregman_le_omegaStar_eps",
+   "kind": "lean_decl",
+   "signature": "bregman_le_omegaStar_eps {ε : ℝ} (hε : 0 < ε) (hρ1 : √(φ2 0 + ε) < 1) : φ 1 - φ 0 - φ1 0 ≤ omegaStar (√(φ2 0 + ε)) - ε / 2",
+   "statement": "Upper Bregman bound at level `ε` (for `ρ = √(φ2 0 + ε) < 1`): `D ≤ ω*(ρ) - ε/2`. | bregman_le_omegaStar_eps {ε : ℝ} (hε : 0 < ε) (hρ1 : √(φ2 0 + ε) < 1) : φ 1 - φ 0 - φ1 0 ≤ omegaStar (√(φ2 0 + ε)) - ε / 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.bregman_le_omegaStar_eps",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "bregman_ge_omega",
+   "kind": "lean_decl",
+   "signature": "bregman_ge_omega : omega (√(φ2 0)) ≤ φ 1 - φ 0 - φ1 0",
+   "statement": "`ω(r) ≤ D` with `r = √(φ2 0) = ‖u‖_{B,θ}`. | bregman_ge_omega : omega (√(φ2 0)) ≤ φ 1 - φ 0 - φ1 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.bregman_ge_omega",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lemma_2_15_i",
+   "kind": "lean_decl",
+   "signature": "lemma_2_15_i (hD : φ 1 - φ 0 - φ1 0 ≤ omega (1 / 2)) : √(φ2 0) ≤ 1 / 2 ∧ (√(φ2 0)) ^ 2 / 3 ≤ φ 1 - φ 0 - φ1 0",
+   "statement": "**KS Lemma 2.15 (i)** with `ρ₀ = 1/2`, `c₀ = ω(1/2)`, `c = 1/3`. | lemma_2_15_i (hD : φ 1 - φ 0 - φ1 0 ≤ omega (1 / 2)) : √(φ2 0) ≤ 1 / 2 ∧ (√(φ2 0)) ^ 2 / 3 ≤ φ 1 - φ 0 - φ1 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lemma_2_15_i",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lemma_2_15_ii",
+   "kind": "lean_decl",
+   "signature": "lemma_2_15_ii (hr : √(φ2 0) ≤ 1 / 2) : |φ 1 - φ 0 - φ1 0 - φ2 0 / 2| ≤ 2 / 3 * (√(φ2 0)) ^ 3",
+   "statement": "**KS Lemma 2.15 (ii)** (Taylor part) with `C = 2/3`: for `r ≤ 1/2`, `|D - r²/2| ≤ (2/3) r³`, i.e. `|B(θ+u) - B(θ) - DB[u] - D²B[u,u]/2| ≤ (2/3)‖u‖³`. | lemma_2_15_ii (hr : √(φ2 0) ≤ 1 / 2) : |φ 1 - φ 0 - φ1 0 - φ2 0 / 2| ≤ 2 / 3 * (√(φ2 0)) ^ 3",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_selfconcordant.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lemma_2_15_ii",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ridgeForm",
+   "kind": "lean_decl",
+   "signature": "ridgeForm (β lam : ℝ) (x : (Ix m) → ℝ) : ℝ",
+   "statement": "`V`-part squared norm plus intercept: the weight form `2β(λ‖x_V‖² + x_b²)`. | ridgeForm (β lam : ℝ) (x : (Ix m) → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ridgeForm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "weight",
+   "kind": "lean_decl",
+   "signature": "weight (β lam : ℝ) : (Ix m) → ℝ | Sum.inl _ => 2 * β * lam | Sum.inr _ => 2 * β theorem ridgeForm_eq_sum (β lam : ℝ) (x : (Ix m) → ℝ) : ridgeForm β lam x = ∑ k, weight β lam k * x k ^ 2",
+   "statement": "The diagonal weights `w = 2β(λ, …, λ, 1)`. | weight (β lam : ℝ) : (Ix m) → ℝ | Sum.inl _ => 2 * β * lam | Sum.inr _ => 2 * β theorem ridgeForm_eq_sum (β lam : ℝ) (x : (Ix m) → ℝ) : ridgeForm β lam x = ∑ k, weight β lam k * x k ^ 2",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.weight",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "weight_pos",
+   "kind": "lean_decl",
+   "signature": "weight_pos {β lam : ℝ} (hβ : 0 < β) (hl : 0 < lam) (k : Ix m) : 0 < weight β lam k",
+   "statement": "weight_pos {β lam : ℝ} (hβ : 0 < β) (hl : 0 < lam) (k : Ix m) : 0 < weight β lam k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.weight_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessian_lower_of_decomp",
+   "kind": "lean_decl",
+   "signature": "hessian_lower_of_decomp {H Hls K : Matrix (Ix m) (Ix m) ℝ} {β lam γ : ℝ} (_hγ : 0 ≤ γ) (hdec : H = Hls + Matrix.diagonal (weight β lam) + γ • K) (hls : ∀ x, 0 ≤ x ⬝ᵥ (Hls *ᵥ x)) (_hK : ∀ x, 0 ≤ x ⬝ᵥ (K *ᵥ x)) (x : (Ix m) → ℝ) : ridgeForm β lam x + γ * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (H *ᵥ x)",
+   "statement": "**(63)** from the decomposition of the Hessian. | hessian_lower_of_decomp {H Hls K : Matrix (Ix m) (Ix m) ℝ} {β lam γ : ℝ} (_hγ : 0 ≤ γ) (hdec : H = Hls + Matrix.diagonal (weight β lam) + γ • K) (hls : ∀ x, 0 ≤ x ⬝ᵥ (Hls *ᵥ x)) (_hK : ∀ x, 0 ≤ x ⬝ᵥ (K *ᵥ x)) (x : (Ix m) → ℝ) : ridgeForm β lam x + γ * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (H *ᵥ x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessian_lower_of_decomp",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "det_ne_zero_of_lower",
+   "kind": "lean_decl",
+   "signature": "det_ne_zero_of_lower (hβ : 0 < β) (hl : 0 < lam) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : H.det ≠ 0",
+   "statement": "det_ne_zero_of_lower (hβ : 0 < β) (hl : 0 < lam) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : H.det ≠ 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.det_ne_zero_of_lower",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mul_inv_eq_one",
+   "kind": "lean_decl",
+   "signature": "mul_inv_eq_one (hβ : 0 < β) (hl : 0 < lam) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : H * H⁻¹ = 1",
+   "statement": "mul_inv_eq_one (hβ : 0 < β) (hl : 0 < lam) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : H * H⁻¹ = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.mul_inv_eq_one",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inv_isSymm",
+   "kind": "lean_decl",
+   "signature": "inv_isSymm (hHs : H.IsSymm) : (H⁻¹).IsSymm",
+   "statement": "inv_isSymm (hHs : H.IsSymm) : (H⁻¹).IsSymm",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.inv_isSymm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inv_quad_eq",
+   "kind": "lean_decl",
+   "signature": "inv_quad_eq (hβ : 0 < β) (hl : 0 < lam) (_hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : x ⬝ᵥ (H⁻¹ *ᵥ x) = (H⁻¹ *ᵥ x) ⬝ᵥ (H *ᵥ (H⁻¹ *ᵥ x))",
+   "statement": "`x ⬝ H⁻¹ x = y ⬝ H y` with `y = H⁻¹ x`. | inv_quad_eq (hβ : 0 < β) (hl : 0 < lam) (_hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : x ⬝ᵥ (H⁻¹ *ᵥ x) = (H⁻¹ *ᵥ x) ⬝ᵥ (H *ᵥ (H⁻¹ *ᵥ x))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.inv_quad_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inv_quad_nonneg",
+   "kind": "lean_decl",
+   "signature": "inv_quad_nonneg (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : 0 ≤ x ⬝ᵥ (H⁻¹ *ᵥ x)",
+   "statement": "inv_quad_nonneg (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : 0 ≤ x ⬝ᵥ (H⁻¹ *ᵥ x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.inv_quad_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inv_quad_le_weighted",
+   "kind": "lean_decl",
+   "signature": "inv_quad_le_weighted (hβ : 0 < β) (hl : 0 < lam) (_hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : x ⬝ᵥ (H⁻¹ *ᵥ x) ≤ ∑ k, x k ^ 2 / weight β lam k",
+   "statement": "`H⁻¹ ⪯ diag(w)⁻¹`: `x ⬝ H⁻¹ x ≤ ∑ x_k²/w_k`. | inv_quad_le_weighted (hβ : 0 < β) (hl : 0 < lam) (_hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : x ⬝ᵥ (H⁻¹ *ᵥ x) ≤ ∑ k, x k ^ 2 / weight β lam k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.inv_quad_le_weighted",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inv_quad_le",
+   "kind": "lean_decl",
+   "signature": "inv_quad_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : x ⬝ᵥ (H⁻¹ *ᵥ x) ≤ (∑ j, x (Sum.inl j) ^ 2 / lam + x (Sum.inr ()) ^ 2) / (2 * β)",
+   "statement": "`x ⬝ H⁻¹ x ≤ (∑ x_j²/λ + x_b²)/(2β)`. | inv_quad_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (x : (Ix m) → ℝ) : x ⬝ᵥ (H⁻¹ *ᵥ x) ≤ (∑ j, x (Sum.inl j) ^ 2 / lam + x (Sum.inr ()) ^ 2) / (2 * β)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.inv_quad_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockQ",
+   "kind": "lean_decl",
+   "signature": "blockQ (P : Matrix (Ix m) (Ix m) ℝ) : Matrix (Fin m) (Fin m) ℝ",
+   "statement": "The `V ⊕ V` block `Q` of a matrix on `V ⊕ ℝ`. | blockQ (P : Matrix (Ix m) (Ix m) ℝ) : Matrix (Fin m) (Fin m) ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockQ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockV",
+   "kind": "lean_decl",
+   "signature": "blockV (P : Matrix (Ix m) (Ix m) ℝ) : Fin m → ℝ",
+   "statement": "The `V ⊕ ℝ` column `v`. | blockV (P : Matrix (Ix m) (Ix m) ℝ) : Fin m → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockV",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockC",
+   "kind": "lean_decl",
+   "signature": "blockC (P : Matrix (Ix m) (Ix m) ℝ) : ℝ",
+   "statement": "The `ℝ ⊕ ℝ` corner `c`. | blockC (P : Matrix (Ix m) (Ix m) ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockC",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quad_sumElim",
+   "kind": "lean_decl",
+   "signature": "quad_sumElim {P : Matrix (Ix m) (Ix m) ℝ} (hP : P.IsSymm) (u : Fin m → ℝ) (t : ℝ) : (Sum.elim u (fun _ => t)) ⬝ᵥ (P *ᵥ Sum.elim u (fun _ => t)) = u ⬝ᵥ (blockQ P *ᵥ u) + 2 * t * (u ⬝ᵥ blockV P) + t ^ 2 * blockC P",
+   "statement": "Quadratic form of a symmetric `P` at `(u, t)`. | quad_sumElim {P : Matrix (Ix m) (Ix m) ℝ} (hP : P.IsSymm) (u : Fin m → ℝ) (t : ℝ) : (Sum.elim u (fun _ => t)) ⬝ᵥ (P *ᵥ Sum.elim u (fun _ => t)) = u ⬝ᵥ (blockQ P *ᵥ u) + 2 * t * (u ⬝ᵥ blockV P) + t ^ 2 * blockC P",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quad_sumElim",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockQ_quad_nonneg",
+   "kind": "lean_decl",
+   "signature": "blockQ_quad_nonneg (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (u : Fin m → ℝ) : 0 ≤ u ⬝ᵥ (blockQ H⁻¹ *ᵥ u)",
+   "statement": "blockQ_quad_nonneg (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (u : Fin m → ℝ) : 0 ≤ u ⬝ᵥ (blockQ H⁻¹ *ᵥ u)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockQ_quad_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockQ_quad_le",
+   "kind": "lean_decl",
+   "signature": "blockQ_quad_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (u : Fin m → ℝ) : u ⬝ᵥ (blockQ H⁻¹ *ᵥ u) ≤ (∑ j, u j ^ 2) / (2 * β * lam)",
+   "statement": "blockQ_quad_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (u : Fin m → ℝ) : u ⬝ᵥ (blockQ H⁻¹ *ᵥ u) ≤ (∑ j, u j ^ 2) / (2 * β * lam)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockQ_quad_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockC_nonneg",
+   "kind": "lean_decl",
+   "signature": "blockC_nonneg (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : 0 ≤ blockC H⁻¹",
+   "statement": "blockC_nonneg (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : 0 ≤ blockC H⁻¹",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockC_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockC_le",
+   "kind": "lean_decl",
+   "signature": "blockC_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : blockC H⁻¹ ≤ 1 / (2 * β)",
+   "statement": "blockC_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : blockC H⁻¹ ≤ 1 / (2 * β)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockC_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sq_le_mul_of_quadratic_nonneg",
+   "kind": "lean_decl",
+   "signature": "sq_le_mul_of_quadratic_nonneg {A B C : ℝ} (_hA : 0 ≤ A) (hC : 0 ≤ C) (h : ∀ t : ℝ, 0 ≤ A + 2 * t * B + t ^ 2 * C) : B ^ 2 ≤ A * C",
+   "statement": "Discriminant: `∀ t, 0 ≤ A + 2tB + t²C` implies `B² ≤ A C`. | sq_le_mul_of_quadratic_nonneg {A B C : ℝ} (_hA : 0 ≤ A) (hC : 0 ≤ C) (h : ∀ t : ℝ, 0 ≤ A + 2 * t * B + t ^ 2 * C) : B ^ 2 ≤ A * C",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sq_le_mul_of_quadratic_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sum_blockV_sq_le",
+   "kind": "lean_decl",
+   "signature": "sum_blockV_sq_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : ∑ j, blockV H⁻¹ j ^ 2 ≤ 1 / (4 * β ^ 2 * lam)",
+   "statement": "`∑ vⱼ² ≤ 1/(4β²λ)`. | sum_blockV_sq_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : ∑ j, blockV H⁻¹ j ^ 2 ≤ 1 / (4 * β ^ 2 * lam)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sum_blockV_sq_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "blockQ_isSymm",
+   "kind": "lean_decl",
+   "signature": "blockQ_isSymm (hHs : H.IsSymm) : (blockQ H⁻¹).IsSymm",
+   "statement": "blockQ_isSymm (hHs : H.IsSymm) : (blockQ H⁻¹).IsSymm",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.blockQ_isSymm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sum_blockQ_sq_le",
+   "kind": "lean_decl",
+   "signature": "sum_blockQ_sq_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : ∑ j, ∑ k, blockQ H⁻¹ j k ^ 2 ≤ m / (2 * β * lam) ^ 2",
+   "statement": "`∑ⱼ∑ₖ Qⱼₖ² ≤ m/(2βλ)²`. | sum_blockQ_sq_le (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) : ∑ j, ∑ k, blockQ H⁻¹ j k ^ 2 ≤ m / (2 * β * lam) ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_hessian.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sum_blockQ_sq_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "le_quadratic_of_second_le",
+   "kind": "lean_decl",
+   "signature": "le_quadratic_of_second_le {t K : ℝ} (hd1 : ∀ s ∈ Icc 0 t, HasDerivAt φ (φ1 s) s) (hd2 : ∀ s ∈ Icc 0 t, HasDerivAt φ1 (φ2 s) s) (hK : ∀ s ∈ Icc 0 t, φ2 s ≤ K) (ht : 0 ≤ t) : φ t ≤ φ 0 + φ1 0 * t + K * t ^ 2 / 2",
+   "statement": "Quadratic upper bound from a bounded second derivative on `[0, t]`. | le_quadratic_of_second_le {t K : ℝ} (hd1 : ∀ s ∈ Icc 0 t, HasDerivAt φ (φ1 s) s) (hd2 : ∀ s ∈ Icc 0 t, HasDerivAt φ1 (φ2 s) s) (hK : ∀ s ∈ Icc 0 t, φ2 s ≤ K) (ht : 0 ≤ t) : φ t ≤ φ 0 + φ1 0 * t + K * t ^ 2 / 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.le_quadratic_of_second_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dikin_feasible",
+   "kind": "lean_decl",
+   "signature": "dikin_feasible (hS : IsOpen S) (h0 : (0 : ℝ) ∈ S) (hd1 : ∀ t ∈ S, HasDerivAt φ (φ1 t) t) (hd2 : ∀ t ∈ S, HasDerivAt φ1 (φ2 t) t) (hd3 : ∀ t ∈ S, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ S, 0 ≤ φ2 t) (hsc : ∀ t ∈ S, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) (hblow : ∀ t₀ : ℝ, 0 < t₀ → Ico 0 t₀ ⊆ S → t₀ ∉ S → Tendsto φ (𝓝[<] t₀) atTop) (hr : φ2 0 < 1) : Icc 0 1 ⊆ S",
+   "statement": "**Dikin feasibility.** If `φ = B(θ + t u)` on the open set `S ∋ 0` of feasible `t`, `B` blows up at the boundary of `S`, and `φ2 0 = ‖u‖²_{B,θ} < 1`, then `[0, 1] ⊆ S`. | dikin_feasible (hS : IsOpen S) (h0 : (0 : ℝ) ∈ S) (hd1 : ∀ t ∈ S, HasDerivAt φ (φ1 t) t) (hd2 : ∀ t ∈ S, HasDerivAt φ1 (φ2 t) t) (hd3 : ∀ t ∈ S, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ S, 0 ≤ φ2 t) (hsc : ∀ t ∈ S, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) (hblow : ∀ t₀ : ℝ, 0 < t₀ → Ico 0 t₀ ⊆ S → t₀ ∉ S → Tendsto φ (𝓝[<] t₀) atTop) (hr : φ2 0 < 1) : Icc 0 1 ⊆ S",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dikin_feasible",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "remainder_bound_of_norm_sq_le",
+   "kind": "lean_decl",
+   "signature": "remainder_bound_of_norm_sq_le {n γ r N : ℝ} (hn : 0 < n) (hγ : 0 < γ) (_hN0 : 0 ≤ N) (hN : N ≤ 3 * r ^ 2 / (2 * n * γ)) : γ * (2 / 3 * (√N) ^ 3) ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "statement": "Remainder bound: if `0 ≤ N ≤ 3 r²/(2nγ)`, then `γ (2/3) N^{3/2} ≤ 2 |r|³/(√γ n √n)`. | remainder_bound_of_norm_sq_le {n γ r N : ℝ} (hn : 0 < n) (hγ : 0 < γ) (_hN0 : 0 ≤ N) (hN : N ≤ 3 * r ^ 2 / (2 * n * γ)) : γ * (2 / 3 * (√N) ^ 3) ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.remainder_bound_of_norm_sq_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "small_of_r_le",
+   "kind": "lean_decl",
+   "signature": "small_of_r_le {n γ r : ℝ} (hnγ : 64 ≤ n * γ) (hr : r ^ 4 ≤ n * γ) : r ^ 2 / (n * γ) ≤ 1 / 8",
+   "statement": "Smallness: `r⁴ ≤ nγ`, `nγ ≥ 64` give `r²/(nγ) ≤ 1/8`. | small_of_r_le {n γ r : ℝ} (hnγ : 64 ≤ n * γ) (hr : r ^ 4 ≤ n * γ) : r ^ 2 / (n * γ) ≤ 1 / 8",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.small_of_r_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lemma_4_2_hat",
+   "kind": "lean_decl",
+   "signature": "lemma_4_2_hat {S : Set ℝ} (hn : 0 < n) (hγ : 0 < γ) (hnγ : 64 ≤ n * γ) (hr : r ^ 4 ≤ n * γ) (hS : IsOpen S) (h0 : (0 : ℝ) ∈ S) (hd1 : ∀ t ∈ S, HasDerivAt φ (φ1 t) t) (hd2 : ∀ t ∈ S, HasDerivAt φ1 (φ2 t) t) (hd3 : ∀ t ∈ S, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ S, 0 ≤ φ2 t) (hsc : ∀ t ∈ S, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) (hblow : ∀ t₀ : ℝ, 0 < t₀ → Ico 0 t₀ ⊆ S → t₀ ∉ S → Tendsto φ (𝓝[<] t₀) atTop) (hquad : γ * φ2 0 ≤ r ^ 2 / (4 * n)) : Icc 0 1 ⊆ S ∧ φ2 0 ≤ r ^ 2 / (4 * n * γ) ∧ γ * |φ 1 - φ 0 - φ1 0 - φ2 0 / 2| ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "statement": "**KS Lemma 4.2 for `ûᵢ`.** Line data of `B(θ⁽ⁱ⁾ + t ûᵢ^θ)` on the open feasible parameter set `S`; `γ ‖û‖²_B ≤ r²/(4n)` (from (63) and `⟨û, Hû⟩ = ℓ r²/(n+ℓ)² ≤ r²/(4n)`). If `nγ ≥ 64` and `r⁴ ≤ nγ`, then `û` is feasible, `‖û‖²_B ≤ r²/(4nγ)` and `γ |R(û)| ≤ 2|r|³/(√γ n √n)`. | lemma_4_2_hat {S : Set ℝ} (hn : 0 < n) (hγ : 0 < γ) (hnγ : 64 ≤ n * γ) (hr : r ^ 4 ≤ n * γ) (hS : IsOpen S) (h0 : (0 : ℝ) ∈ S) (hd1 : ∀ t ∈ S, HasDerivAt φ (φ1 t) t) (hd2 : ∀ t ∈ S, HasDerivAt φ1 (φ2 t) t) (hd3 : ∀ t ∈ S, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ S, 0 ≤ φ2 t) (hsc : ∀ t ∈ S, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) (hblow : ∀ t₀ : ℝ, 0 < t₀ → Ico 0 t₀ ⊆ S → t₀ ∉ S → Tendsto φ (𝓝[<] t₀) atTop) (hquad : γ * φ2 0 ≤ r ^ 2 / (4 * n)) : Icc 0 1 ⊆ S ∧ φ2 0 ≤ r ^ 2 / (4 * n * γ) ∧ γ * |φ 1 - φ 0 - φ1 0 - φ2 0 / 2| ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lemma_4_2_hat",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lemma_4_2_loo",
+   "kind": "lean_decl",
+   "signature": "lemma_4_2_loo (hn : 0 < n) (hγ : 0 < γ) (hnγ : 64 ≤ n * γ) (hr : r ^ 4 ≤ n * γ) (hd1 : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt φ (φ1 t) t) (hd2 : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt φ1 (φ2 t) t) (hd3 : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc (0 : ℝ) 1, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) (hbreg : γ * (φ 1 - φ 0 - φ1 0) ≤ r ^ 2 / (2 * n)) : φ2 0 ≤ 3 * r ^ 2 / (2 * n * γ) ∧ γ * |φ 1 - φ 0 - φ1 0 - φ2 0 / 2| ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "statement": "**KS Lemma 4.2 for `uᵢ`.** Line data of `B(θ⁽ⁱ⁾ + t uᵢ^θ)` on `[0, 1]` (feasible since `θᵢ(z) ∈ D`); `γ D_B(θ⁽ⁱ⁾ + uᵢ^θ, θ⁽ⁱ⁾) ≤ r²/(2n)` (Bregman additivity and optimality). If `nγ ≥ 64` and `r⁴ ≤ nγ`, then `‖uᵢ‖²_B ≤ 3r²/(2nγ)` and `γ |R(uᵢ)| ≤ 2|r|³/(√γ n √n)`. | lemma_4_2_loo (hn : 0 < n) (hγ : 0 < γ) (hnγ : 64 ≤ n * γ) (hr : r ^ 4 ≤ n * γ) (hd1 : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt φ (φ1 t) t) (hd2 : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt φ1 (φ2 t) t) (hd3 : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt φ2 (φ3 t) t) (hg0 : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ φ2 t) (hsc : ∀ t ∈ Icc (0 : ℝ) 1, |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) (hbreg : γ * (φ 1 - φ 0 - φ1 0) ≤ r ^ 2 / (2 * n)) : φ2 0 ≤ 3 * r ^ 2 / (2 * n * γ) ∧ γ * |φ 1 - φ 0 - φ1 0 - φ2 0 / 2| ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lemma_4_2_loo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "abs_sub_le_of_sandwich",
+   "kind": "lean_decl",
+   "signature": "abs_sub_le_of_sandwich {Δ q Ri Rh E : ℝ} (hlo : q + Ri ≤ Δ) (hhi : Δ ≤ q + Rh) (hRi : |Ri| ≤ E) (hRh : |Rh| ≤ E) : |Δ - q| ≤ E",
+   "statement": "The two-competitor sandwich: `q + Rᵢ ≤ Δ ≤ q + R̂`, `|Rᵢ|, |R̂| ≤ E` give `|Δ - q| ≤ E`. | abs_sub_le_of_sandwich {Δ q Ri Rh E : ℝ} (hlo : q + Ri ≤ Δ) (hhi : Δ ≤ q + Rh) (hRi : |Ri| ≤ E) (hRh : |Rh| ≤ E) : |Δ - q| ≤ E",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.abs_sub_le_of_sandwich",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sandwich_of_representation",
+   "kind": "lean_decl",
+   "signature": "sandwich_of_representation {Δ q Qi Qh Ri Rh : ℝ} (hΔ : Δ = Qi + Ri) (hcomp : Δ ≤ Qh + Rh) (hQi : q ≤ Qi) (hQh : Qh = q) : q + Ri ≤ Δ ∧ Δ ≤ q + Rh",
+   "statement": "The sandwich from the representation (40)–(42): if the insertion cost is the value `Δ = Q(uᵢ) + R(uᵢ)` at the inserted minimizer, `Δ ≤ Q(û) + R(û)` (feasible competitor `û`), and the quadratic part satisfies `Q(uᵢ) ≥ q`, `Q(û) = q` (`q = r²/(2(n+ℓ))`, KS (42)), then `q + R(uᵢ) ≤ Δ ≤ q + R(û)`. | sandwich_of_representation {Δ q Qi Qh Ri Rh : ℝ} (hΔ : Δ = Qi + Ri) (hcomp : Δ ≤ Qh + Rh) (hQi : q ≤ Qi) (hQh : Qh = q) : q + Ri ≤ Δ ∧ Δ ≤ q + Rh",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sandwich_of_representation",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "prop_2_14_39_pointwise",
+   "kind": "lean_decl",
+   "signature": "prop_2_14_39_pointwise {n γ r Δ q : ℝ} (hn : 0 < n) (hγ : 0 < γ) (hloc : r ^ 4 ≤ n * γ → |Δ - q| ≤ 2 * |r| ^ 3 / (√γ * n * √n)) (hΔ0 : 0 ≤ Δ) (hΔ1 : Δ ≤ r ^ 2 / (2 * n)) (hq0 : 0 ≤ q) (hq1 : q ≤ r ^ 2 / (2 * n)) : |Δ - q| ≤ 2 * (1 + 2 * r ^ 4) / (√γ * n * √n)",
+   "statement": "**(39), pointwise.** If on `{r⁴ ≤ nγ}` the error is at most `2|r|³/(√γ n √n)`, and always `Δ, q ∈ [0, r²/(2n)]`, then `|Δ - q| ≤ 2 (1 + 2 r⁴)/(√γ n √n)`. | prop_2_14_39_pointwise {n γ r Δ q : ℝ} (hn : 0 < n) (hγ : 0 < γ) (hloc : r ^ 4 ≤ n * γ → |Δ - q| ≤ 2 * |r| ^ 3 / (√γ * n * √n)) (hΔ0 : 0 ≤ Δ) (hΔ1 : Δ ≤ r ^ 2 / (2 * n)) (hq0 : 0 ≤ q) (hq1 : q ≤ r ^ 2 / (2 * n)) : |Δ - q| ≤ 2 * (1 + 2 * r ^ 4) / (√γ * n * √n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.prop_2_14_39_pointwise",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "prop_2_14_39",
+   "kind": "lean_decl",
+   "signature": "prop_2_14_39 {X : Type*} [MeasurableSpace X] (ν : Measure X) [IsProbabilityMeasure ν] {n γ : ℝ} {Δ q r : X → ℝ} (hint : Integrable (fun z => Δ z - q z) ν) (hr4 : Integrable (fun z => r z ^ 4) ν) (hpt : ∀ z, |Δ z - q z| ≤ 2 * (1 + 2 * r z ^ 4) / (√γ * n * √n)) : ∫ z, |Δ z - q z| ∂ν ≤ 2 * (1 + 2 * ∫ z, r z ^ 4 ∂ν) / (√γ * n * √n)",
+   "statement": "**Proposition 2.14 (39)** (conditional on `F⁽ⁱ⁾`, as an integral over the law `ν` of the inserted row): `∫ |Δ - r²/(2(n+ℓ))| dν ≤ 2 (1 + 2 ∫ r⁴ dν)/(√γ n √n)`. | prop_2_14_39 {X : Type*} [MeasurableSpace X] (ν : Measure X) [IsProbabilityMeasure ν] {n γ : ℝ} {Δ q r : X → ℝ} (hint : Integrable (fun z => Δ z - q z) ν) (hr4 : Integrable (fun z => r z ^ 4) ν) (hpt : ∀ z, |Δ z - q z| ≤ 2 * (1 + 2 * r z ^ 4) / (√γ * n * √n)) : ∫ z, |Δ z - q z| ∂ν ≤ 2 * (1 + 2 * ∫ z, r z ^ 4 ∂ν) / (√γ * n * √n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.prop_2_14_39",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "prop_2_14_38",
+   "kind": "lean_decl",
+   "signature": "prop_2_14_38 {X : Type*} [MeasurableSpace X] (ν : Measure X) [IsProbabilityMeasure ν] {Y : X → ℝ} (hY : AEStronglyMeasurable Y ν) (hY4 : Integrable (fun z => Y z ^ 4) ν) {K s b : ℝ} (hs : 0 ≤ s) (hF1 : ∫ z, Y z ^ 4 ∂ν ≤ K ^ 4 * s ^ 2) : ∫ z, (b - Y z) ^ 4 ∂ν ≤ 8 * max 1 (K ^ 4) * (b ^ 2 + s) ^ 2",
+   "statement": "**Proposition 2.14 (38)** from (F1): if `Y = ⟨Z, θ⟩` has `E Y⁴ ≤ K⁴ s²` with `s = λ‖θ‖² ≥ 0`, then `E (b - Y)⁴ ≤ 8 max(1, K⁴) (b² + s)²`. | prop_2_14_38 {X : Type*} [MeasurableSpace X] (ν : Measure X) [IsProbabilityMeasure ν] {Y : X → ℝ} (hY : AEStronglyMeasurable Y ν) (hY4 : Integrable (fun z => Y z ^ 4) ν) {K s b : ℝ} (hs : 0 ≤ s) (hF1 : ∫ z, Y z ^ 4 ∂ν ≤ K ^ 4 * s ^ 2) : ∫ z, (b - Y z) ^ 4 ∂ν ≤ 8 * max 1 (K ^ 4) * (b ^ 2 + s) ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.prop_2_14_38",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "pV",
+   "kind": "lean_decl",
+   "signature": "pV (p : (Ix m) → ℝ) : Fin m → ℝ",
+   "statement": "The `V`-coordinates of `p`. | pV (p : (Ix m) → ℝ) : Fin m → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.pV",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "liftK",
+   "kind": "lean_decl",
+   "signature": "liftK (K : Matrix (Fin m) (Fin m) ℝ) : Matrix (Ix m) (Ix m) ℝ",
+   "statement": "`K` extended by zero to `V ⊕ ℝ`. | liftK (K : Matrix (Fin m) (Fin m) ℝ) : Matrix (Ix m) (Ix m) ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.liftK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quad_liftK",
+   "kind": "lean_decl",
+   "signature": "quad_liftK (K : Matrix (Fin m) (Fin m) ℝ) (u : (Ix m) → ℝ) : u ⬝ᵥ (liftK K *ᵥ u) = pV u ⬝ᵥ (K *ᵥ pV u)",
+   "statement": "quad_liftK (K : Matrix (Fin m) (Fin m) ℝ) (u : (Ix m) → ℝ) : u ⬝ᵥ (liftK K *ᵥ u) = pV u ⬝ᵥ (K *ᵥ pV u)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quad_liftK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "pV_add",
+   "kind": "lean_decl",
+   "signature": "pV_add (p u : (Ix m) → ℝ) : pV (p + u) = pV p + pV u",
+   "statement": "pV_add (p u : (Ix m) → ℝ) : pV (p + u) = pV p + pV u",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.pV_add",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "pV_smul",
+   "kind": "lean_decl",
+   "signature": "pV_smul (t : ℝ) (u : (Ix m) → ℝ) : pV (t • u) = t • pV u",
+   "statement": "pV_smul (t : ℝ) (u : (Ix m) → ℝ) : pV (t • u) = t • pV u",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.pV_smul",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "BarrierLineData",
+   "kind": "lean_decl",
+   "signature": "BarrierLineData (B : (Fin m → ℝ) → ℝ) (Dc : Set (Fin m → ℝ)) (c : Fin m → ℝ) (K : Matrix (Fin m) (Fin m) ℝ) : Prop",
+   "statement": "KS Definition 2.7 along every line through `c`, with `D²B(c)[v,v] = vᵀ K v`. | BarrierLineData (B : (Fin m → ℝ) → ℝ) (Dc : Set (Fin m → ℝ)) (c : Fin m → ℝ) (K : Matrix (Fin m) (Fin m) ℝ) : Prop",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.BarrierLineData",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ridgeForm_nonneg",
+   "kind": "lean_decl",
+   "signature": "ridgeForm_nonneg {β lam : ℝ} (hβ : 0 < β) (hl : 0 < lam) (x : (Ix m) → ℝ) : 0 ≤ ridgeForm β lam x",
+   "statement": "ridgeForm_nonneg {β lam : ℝ} (hβ : 0 < β) (hl : 0 < lam) (x : (Ix m) → ℝ) : 0 ≤ ridgeForm β lam x",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ridgeForm_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadPart",
+   "kind": "lean_decl",
+   "signature": "quadPart (A : Matrix (Ix m) (Ix m) ℝ) (g : (Ix m) → ℝ) (c₀ : ℝ) (p : (Ix m) → ℝ) : ℝ",
+   "statement": "The quadratic part `½ pᵀ A p + gᵀ p + c₀`. | quadPart (A : Matrix (Ix m) (Ix m) ℝ) (g : (Ix m) → ℝ) (c₀ : ℝ) (p : (Ix m) → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadPart",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "looObj",
+   "kind": "lean_decl",
+   "signature": "looObj (A : Matrix (Ix m) (Ix m) ℝ) (g : (Ix m) → ℝ) (c₀ γ : ℝ) (B : (Fin m → ℝ) → ℝ) (p : (Ix m) → ℝ) : ℝ",
+   "statement": "The leave-one-out objective `G = quadPart + γ B(pV)`. | looObj (A : Matrix (Ix m) (Ix m) ℝ) (g : (Ix m) → ℝ) (c₀ γ : ℝ) (B : (Fin m → ℝ) → ℝ) (p : (Ix m) → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.looObj",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertion",
+   "kind": "lean_decl",
+   "signature": "insertion (A : Matrix (Ix m) (Ix m) ℝ) (g : (Ix m) → ℝ) (c₀ γ : ℝ) (B : (Fin m → ℝ) → ℝ) (Dc : Set (Fin m → ℝ)) (pstar a : (Ix m) → ℝ) (r n : ℝ) : ℝ",
+   "statement": "The insertion cost `Δ = inf_{pV ∈ Dc} [G(p) + (r + aᵀ(p - p⋆))²/(2n)] - G(p⋆)`. | insertion (A : Matrix (Ix m) (Ix m) ℝ) (g : (Ix m) → ℝ) (c₀ γ : ℝ) (B : (Fin m → ℝ) → ℝ) (Dc : Set (Fin m → ℝ)) (pstar a : (Ix m) → ℝ) (r n : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertion",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dot_mulVec_symm",
+   "kind": "lean_decl",
+   "signature": "dot_mulVec_symm {A : Matrix (Ix m) (Ix m) ℝ} (hA : A.IsSymm) (u p : (Ix m) → ℝ) : u ⬝ᵥ (A *ᵥ p) = p ⬝ᵥ (A *ᵥ u)",
+   "statement": "dot_mulVec_symm {A : Matrix (Ix m) (Ix m) ℝ} (hA : A.IsSymm) (u p : (Ix m) → ℝ) : u ⬝ᵥ (A *ᵥ p) = p ⬝ᵥ (A *ᵥ u)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dot_mulVec_symm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadPart_line",
+   "kind": "lean_decl",
+   "signature": "quadPart_line {A : Matrix (Ix m) (Ix m) ℝ} (hA : A.IsSymm) (g : (Ix m) → ℝ) (c₀ : ℝ) (p u : (Ix m) → ℝ) (t : ℝ) : quadPart A g c₀ (p + t • u) = quadPart A g c₀ p + t * ((A *ᵥ p) ⬝ᵥ u + g ⬝ᵥ u) + t ^ 2 / 2 * (u ⬝ᵥ (A *ᵥ u))",
+   "statement": "quadPart_line {A : Matrix (Ix m) (Ix m) ℝ} (hA : A.IsSymm) (g : (Ix m) → ℝ) (c₀ : ℝ) (p u : (Ix m) → ℝ) (t : ℝ) : quadPart A g c₀ (p + t • u) = quadPart A g c₀ p + t * ((A *ᵥ p) ⬝ᵥ u + g ⬝ᵥ u) + t ^ 2 / 2 * (u ⬝ᵥ (A *ᵥ u))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadPart_line",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "bregman_identity",
+   "kind": "lean_decl",
+   "signature": "bregman_identity (hA : A.IsSymm) (_hγ : 0 ≤ γ) (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (u : (Ix m) → ℝ) {φ1 : ℝ → ℝ} (hopen : IsOpen {t : ℝ | pV pstar + t • pV u ∈ Dc}) (h0 : pV pstar ∈ Dc) (hd1 : HasDerivAt (fun s : ℝ => B (pV pstar + s • pV u)) (φ1 0) 0) : (A *ᵥ pstar) ⬝ᵥ u + g ⬝ᵥ u + γ * φ1 0 = 0",
+   "statement": "First-order optimality along a line and the Bregman identity: for feasible `p⋆ + u`, `G(p⋆+u) - G(p⋆) = ½uᵀAu + γ (φ 1 - φ 0 - φ1 0)`, `φ(t) = B(p⋆_V + t u_V)`. | bregman_identity (hA : A.IsSymm) (_hγ : 0 ≤ γ) (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (u : (Ix m) → ℝ) {φ1 : ℝ → ℝ} (hopen : IsOpen {t : ℝ | pV pstar + t • pV u ∈ Dc}) (h0 : pV pstar ∈ Dc) (hd1 : HasDerivAt (fun s : ℝ => B (pV pstar + s • pV u)) (φ1 0) 0) : (A *ᵥ pstar) ⬝ᵥ u + g ⬝ᵥ u + γ * φ1 0 = 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.bregman_identity",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "looObj_sub_eq",
+   "kind": "lean_decl",
+   "signature": "looObj_sub_eq (hA : A.IsSymm) (hγ : 0 ≤ γ) (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (u : (Ix m) → ℝ) {φ1 : ℝ → ℝ} (hopen : IsOpen {t : ℝ | pV pstar + t • pV u ∈ Dc}) (h0 : pV pstar ∈ Dc) (hd1 : HasDerivAt (fun s : ℝ => B (pV pstar + s • pV u)) (φ1 0) 0) : looObj A g c₀ γ B (pstar + u) - looObj A g c₀ γ B pstar = u ⬝ᵥ (A *ᵥ u) / 2 + γ * (B (pV pstar + pV u) - B (pV pstar) - φ1 0)",
+   "statement": "**KS (40)–(41)** along the segment: if `p⋆` and `p⋆ + u` are feasible, `G(p⋆+u) - G(p⋆) = ½uᵀAu + γ (φ 1 - φ 0 - φ1 0)`. | looObj_sub_eq (hA : A.IsSymm) (hγ : 0 ≤ γ) (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (u : (Ix m) → ℝ) {φ1 : ℝ → ℝ} (hopen : IsOpen {t : ℝ | pV pstar + t • pV u ∈ Dc}) (h0 : pV pstar ∈ Dc) (hd1 : HasDerivAt (fun s : ℝ => B (pV pstar + s • pV u)) (φ1 0) 0) : looObj A g c₀ γ B (pstar + u) - looObj A g c₀ γ B pstar = u ⬝ᵥ (A *ᵥ u) / 2 + γ * (B (pV pstar + pV u) - B (pV pstar) - φ1 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.looObj_sub_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sq_dot_le",
+   "kind": "lean_decl",
+   "signature": "sq_dot_le {H : Matrix (Ix m) (Ix m) ℝ} (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (a u : (Ix m) → ℝ) : (a ⬝ᵥ u) ^ 2 ≤ (u ⬝ᵥ (H *ᵥ u)) * (a ⬝ᵥ (H⁻¹ *ᵥ a))",
+   "statement": "Cauchy–Schwarz for the inverse form: `(aᵀu)² ≤ (uᵀHu)(aᵀH⁻¹a)`. | sq_dot_le {H : Matrix (Ix m) (Ix m) ℝ} (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) (a u : (Ix m) → ℝ) : (a ⬝ᵥ u) ^ 2 ≤ (u ⬝ᵥ (H *ᵥ u)) * (a ⬝ᵥ (H⁻¹ *ᵥ a))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sq_dot_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quad_ge",
+   "kind": "lean_decl",
+   "signature": "quad_ge {H : Matrix (Ix m) (Ix m) ℝ} (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) {n r : ℝ} (hn : 0 < n) (a u : (Ix m) → ℝ) : r ^ 2 / (2 * (n + a ⬝ᵥ (H⁻¹ *ᵥ a))) ≤ u ⬝ᵥ (H *ᵥ u) / 2 + (r + a ⬝ᵥ u) ^ 2 / (2 * n)",
+   "statement": "**KS (42), lower bound.** | quad_ge {H : Matrix (Ix m) (Ix m) ℝ} (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) {n r : ℝ} (hn : 0 < n) (a u : (Ix m) → ℝ) : r ^ 2 / (2 * (n + a ⬝ᵥ (H⁻¹ *ᵥ a))) ≤ u ⬝ᵥ (H *ᵥ u) / 2 + (r + a ⬝ᵥ u) ^ 2 / (2 * n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quad_ge",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quad_hat",
+   "kind": "lean_decl",
+   "signature": "quad_hat {H : Matrix (Ix m) (Ix m) ℝ} (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) {n r : ℝ} (hn : 0 < n) (a : (Ix m) → ℝ) : let ℓ",
+   "statement": "**KS (42), attainment** at `û = -(r/(n+ℓ)) H⁻¹ a`, and `ûᵀHû = ℓ r²/(n+ℓ)²`. | quad_hat {H : Matrix (Ix m) (Ix m) ℝ} (hβ : 0 < β) (hl : 0 < lam) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (H *ᵥ x)) {n r : ℝ} (hn : 0 < n) (a : (Ix m) → ℝ) : let ℓ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quad_hat",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "barrier_part_le",
+   "kind": "lean_decl",
+   "signature": "barrier_part_le (hAr : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (hβ : 0 < β) (hl : 0 < lam) (u : (Ix m) → ℝ) : γ * (pV u ⬝ᵥ (K *ᵥ pV u)) ≤ u ⬝ᵥ ((A + γ • liftK K) *ᵥ u)",
+   "statement": "The `V`-part of the Hessian is dominated: `γ u_Vᵀ K u_V ≤ uᵀ H u` for `H = A + γ K̃`, `A ⪰ ridge ⪰ 0`. | barrier_part_le (hAr : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (hβ : 0 < β) (hl : 0 < lam) (u : (Ix m) → ℝ) : γ * (pV u ⬝ᵥ (K *ᵥ pV u)) ≤ u ⬝ᵥ ((A + γ • liftK K) *ᵥ u)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.barrier_part_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hess_lower",
+   "kind": "lean_decl",
+   "signature": "hess_lower (hAr : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (hγ : 0 ≤ γ) (hK : ∀ v, 0 ≤ v ⬝ᵥ (K *ᵥ v)) (x : (Ix m) → ℝ) : ridgeForm β lam x ≤ x ⬝ᵥ ((A + γ • liftK K) *ᵥ x)",
+   "statement": "The Hessian `H = A + γ K̃` inherits the ridge lower bound (63). | hess_lower (hAr : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (hγ : 0 ≤ γ) (hK : ∀ v, 0 ≤ v ⬝ᵥ (K *ᵥ v)) (x : (Ix m) → ℝ) : ridgeForm β lam x ≤ x ⬝ᵥ ((A + γ • liftK K) *ᵥ x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hess_lower",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hess_isSymm",
+   "kind": "lean_decl",
+   "signature": "hess_isSymm (hA : A.IsSymm) (hKs : K.IsSymm) : (A + γ • liftK K).IsSymm",
+   "statement": "hess_isSymm (hA : A.IsSymm) (hKs : K.IsSymm) : (A + γ • liftK K).IsSymm",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hess_isSymm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertion_nonneg",
+   "kind": "lean_decl",
+   "signature": "insertion_nonneg (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (hfeas : pV pstar ∈ Dc) {a : (Ix m) → ℝ} {r n : ℝ} (hn : 0 < n) : 0 ≤ insertion A g c₀ γ B Dc pstar a r n",
+   "statement": "**KS (36)** for `insertion`: `0 ≤ Δ`. | insertion_nonneg (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (hfeas : pV pstar ∈ Dc) {a : (Ix m) → ℝ} {r n : ℝ} (hn : 0 < n) : 0 ≤ insertion A g c₀ γ B Dc pstar a r n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertion_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertion_bddBelow",
+   "kind": "lean_decl",
+   "signature": "insertion_bddBelow (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) {a : (Ix m) → ℝ} {r n : ℝ} (hn : 0 < n) : BddBelow (Set.range fun p : {p : (Ix m) → ℝ // pV p ∈ Dc} => looObj A g c₀ γ B p.1 + (r + a ⬝ᵥ (p.1 - pstar)) ^ 2 / (2 * n) - looObj A g c₀ γ B pstar)",
+   "statement": "insertion_bddBelow (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) {a : (Ix m) → ℝ} {r n : ℝ} (hn : 0 < n) : BddBelow (Set.range fun p : {p : (Ix m) → ℝ // pV p ∈ Dc} => looObj A g c₀ γ B p.1 + (r + a ⬝ᵥ (p.1 - pstar)) ^ 2 / (2 * n) - looObj A g c₀ γ B pstar)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertion_bddBelow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertion_le",
+   "kind": "lean_decl",
+   "signature": "insertion_le (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (hfeas : pV pstar ∈ Dc) {a : (Ix m) → ℝ} {r n : ℝ} (hn : 0 < n) : insertion A g c₀ γ B Dc pstar a r n ≤ r ^ 2 / (2 * n)",
+   "statement": "**KS (36)** for `insertion`: `Δ ≤ r²/(2n)` (test at `p⋆`). | insertion_le (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (hfeas : pV pstar ∈ Dc) {a : (Ix m) → ℝ} {r n : ℝ} (hn : 0 < n) : insertion A g c₀ γ B Dc pstar a r n ≤ r ^ 2 / (2 * n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertion_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertion_quadratic_approx",
+   "kind": "lean_decl",
+   "signature": "insertion_quadratic_approx (hA : A.IsSymm) (hKs : K.IsSymm) (hK : ∀ v, 0 ≤ v ⬝ᵥ (K *ᵥ v)) (hAr : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (hβ : 0 < β) (hl : 0 < lam) (hDc : Convex ℝ Dc) (hfeas : pV pstar ∈ Dc) (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (hB : BarrierLineData B Dc (pV pstar) K) {n : ℝ} (hn : 0 < n) (hγ : 0 < γ) (hnγ : 64 ≤ n * γ) (a : (Ix m) → ℝ) {r : ℝ} (hr : r ^ 4 ≤ n * γ) : |insertion A g c₀ γ B Dc pstar a r n - r ^ 2 / (2 * (n + a ⬝ᵥ ((A + γ • liftK K)⁻¹ *ᵥ a)))| ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "statement": "**KS (39), pointwise: the hypothesis `hloc`.** For the leave-one-out objective with minimizer `p⋆`, Hessian `H = A + γ K̃` (`K = D²B(p⋆_V)`) and `ℓ = aᵀH⁻¹a`: if `nγ ≥ 64` and `r⁴ ≤ nγ`, then `|Δ - r²/(2(n+ℓ))| ≤ 2|r|³/(√γ n √n)`. | insertion_quadratic_approx (hA : A.IsSymm) (hKs : K.IsSymm) (hK : ∀ v, 0 ≤ v ⬝ᵥ (K *ᵥ v)) (hAr : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (hβ : 0 < β) (hl : 0 < lam) (hDc : Convex ℝ Dc) (hfeas : pV pstar ∈ Dc) (hmin : ∀ p, pV p ∈ Dc → looObj A g c₀ γ B pstar ≤ looObj A g c₀ γ B p) (hB : BarrierLineData B Dc (pV pstar) K) {n : ℝ} (hn : 0 < n) (hγ : 0 < γ) (hnγ : 64 ≤ n * γ) (a : (Ix m) → ℝ) {r : ℝ} (hr : r ^ 4 ≤ n * γ) : |insertion A g c₀ γ B Dc pstar a r n - r ^ 2 / (2 * (n + a ⬝ᵥ ((A + γ • liftK K)⁻¹ *ᵥ a)))| ≤ 2 * |r| ^ 3 / (√γ * n * √n)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_objective.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertion_quadratic_approx",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eigU'",
+   "kind": "lean_decl",
+   "signature": "eigU' (hR : R.PosDef) : SqMat d",
+   "statement": "`U` of the eigendecomposition of `R`. | eigU' (hR : R.PosDef) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.eigU'",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "facP",
+   "kind": "lean_decl",
+   "signature": "facP (hR : R.PosDef) : SqMat d",
+   "statement": "`P = U diag(√λ)`. | facP (hR : R.PosDef) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.facP",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "facQ",
+   "kind": "lean_decl",
+   "signature": "facQ (hR : R.PosDef) : SqMat d",
+   "statement": "`Q = diag(1/√λ) Uᵀ = P⁻¹`. | facQ (hR : R.PosDef) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.facQ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eigU'_mul_star",
+   "kind": "lean_decl",
+   "signature": "eigU'_mul_star (hR : R.PosDef) : eigU' hR * star (eigU' hR) = 1",
+   "statement": "eigU'_mul_star (hR : R.PosDef) : eigU' hR * star (eigU' hR) = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.eigU'_mul_star",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "star_mul_eigU'",
+   "kind": "lean_decl",
+   "signature": "star_mul_eigU' (hR : R.PosDef) : star (eigU' hR) * eigU' hR = 1",
+   "statement": "star_mul_eigU' (hR : R.PosDef) : star (eigU' hR) * eigU' hR = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.star_mul_eigU'",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sqrt_eig_pos",
+   "kind": "lean_decl",
+   "signature": "sqrt_eig_pos (i : Fin d) : 0 < √(hR.1.eigenvalues i)",
+   "statement": "sqrt_eig_pos (i : Fin d) : 0 < √(hR.1.eigenvalues i)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sqrt_eig_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "diag_sqrt_mul_inv",
+   "kind": "lean_decl",
+   "signature": "diag_sqrt_mul_inv : (diagonal fun i => √(hR.1.eigenvalues i)) * (diagonal fun i => (√(hR.1.eigenvalues i))⁻¹) = 1",
+   "statement": "diag_sqrt_mul_inv : (diagonal fun i => √(hR.1.eigenvalues i)) * (diagonal fun i => (√(hR.1.eigenvalues i))⁻¹) = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.diag_sqrt_mul_inv",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "diag_inv_mul_sqrt",
+   "kind": "lean_decl",
+   "signature": "diag_inv_mul_sqrt : (diagonal fun i => (√(hR.1.eigenvalues i))⁻¹) * (diagonal fun i => √(hR.1.eigenvalues i)) = 1",
+   "statement": "diag_inv_mul_sqrt : (diagonal fun i => (√(hR.1.eigenvalues i))⁻¹) * (diagonal fun i => √(hR.1.eigenvalues i)) = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.diag_inv_mul_sqrt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "facP_mul_facQ",
+   "kind": "lean_decl",
+   "signature": "facP_mul_facQ : facP hR * facQ hR = 1",
+   "statement": "facP_mul_facQ : facP hR * facQ hR = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.facP_mul_facQ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "facQ_mul_facP",
+   "kind": "lean_decl",
+   "signature": "facQ_mul_facP : facQ hR * facP hR = 1",
+   "statement": "facQ_mul_facP : facQ hR * facP hR = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.facQ_mul_facP",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "star_diag_real",
+   "kind": "lean_decl",
+   "signature": "star_diag_real (f : Fin d → ℝ) : star (diagonal f) = diagonal f",
+   "statement": "star_diag_real (f : Fin d → ℝ) : star (diagonal f) = diagonal f",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.star_diag_real",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "facP_mul_star",
+   "kind": "lean_decl",
+   "signature": "facP_mul_star : facP hR * star (facP hR) = R",
+   "statement": "facP_mul_star : facP hR * star (facP hR) = R",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.facP_mul_star",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "isUnit_facP",
+   "kind": "lean_decl",
+   "signature": "isUnit_facP : IsUnit (facP hR)",
+   "statement": "isUnit_facP : IsUnit (facP hR)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.isUnit_facP",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "star_facQ_mul_facQ",
+   "kind": "lean_decl",
+   "signature": "star_facQ_mul_facQ : star (facQ hR) * facQ hR = R⁻¹",
+   "statement": "`Qᵀ Q = R⁻¹`. | star_facQ_mul_facQ : star (facQ hR) * facQ hR = R⁻¹",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.star_facQ_mul_facQ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lineM",
+   "kind": "lean_decl",
+   "signature": "lineM (hR : R.PosDef) (S : SqMat d) : SqMat d",
+   "statement": "`M = Q S Qᵀ`. | lineM (hR : R.PosDef) (S : SqMat d) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lineM",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lineM_isHermitian",
+   "kind": "lean_decl",
+   "signature": "lineM_isHermitian (hR : R.PosDef) (hS : S.IsHermitian) : (lineM hR S).IsHermitian",
+   "statement": "lineM_isHermitian (hR : R.PosDef) (hS : S.IsHermitian) : (lineM hR S).IsHermitian",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lineM_isHermitian",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "line_factor",
+   "kind": "lean_decl",
+   "signature": "line_factor (t : ℝ) : R + t • S = facP hR * ((1 : ℝ) • (1 : SqMat d) + t • lineM hR S) * star (facP hR)",
+   "statement": "`R + tS = P (I + tM) Pᵀ`. | line_factor (t : ℝ) : R + t • S = facP hR * ((1 : ℝ) • (1 : SqMat d) + t • lineM hR S) * star (facP hR)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.line_factor",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "det_line",
+   "kind": "lean_decl",
+   "signature": "det_line (t : ℝ) : (R + t • S).det = R.det * ∏ k, (1 + t * (lineM_isHermitian hR hS).eigenvalues k)",
+   "statement": "`det(R + tS) = det R · ∏ₖ (1 + t μₖ)`. | det_line (t : ℝ) : (R + t • S).det = R.det * ∏ k, (1 + t * (lineM_isHermitian hR hS).eigenvalues k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.det_line",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "posDef_line_iff",
+   "kind": "lean_decl",
+   "signature": "posDef_line_iff (t : ℝ) : (R + t • S).PosDef ↔ ∀ k, 0 < 1 + t * (lineM_isHermitian hR hS).eigenvalues k",
+   "statement": "`R + tS ≻ 0 ↔ ∀ k, 1 + t μₖ > 0`. | posDef_line_iff (t : ℝ) : (R + t • S).PosDef ↔ ∀ k, 0 < 1 + t * (lineM_isHermitian hR hS).eigenvalues k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.posDef_line_iff",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lineFeas",
+   "kind": "lean_decl",
+   "signature": "lineFeas (t : ℝ) : Prop",
+   "statement": "Feasibility of the factors. | lineFeas (t : ℝ) : Prop",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lineFeas",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "isOpen_lineFeas",
+   "kind": "lean_decl",
+   "signature": "isOpen_lineFeas : IsOpen {t : ℝ | lineFeas μ t}",
+   "statement": "isOpen_lineFeas : IsOpen {t : ℝ | lineFeas μ t}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.isOpen_lineFeas",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ld1",
+   "kind": "lean_decl",
+   "signature": "ld1 (t : ℝ) : ℝ",
+   "statement": "ld1 (t : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ld1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ld2",
+   "kind": "lean_decl",
+   "signature": "ld2 (t : ℝ) : ℝ",
+   "statement": "ld2 (t : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ld2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ld3",
+   "kind": "lean_decl",
+   "signature": "ld3 (t : ℝ) : ℝ",
+   "statement": "ld3 (t : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ld3",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hasDerivAt_log_factor",
+   "kind": "lean_decl",
+   "signature": "hasDerivAt_log_factor (k : Fin d) {t : ℝ} (ht : 0 < 1 + t * μ k) : HasDerivAt (fun s => Real.log (1 + s * μ k)) (μ k / (1 + t * μ k)) t",
+   "statement": "hasDerivAt_log_factor (k : Fin d) {t : ℝ} (ht : 0 < 1 + t * μ k) : HasDerivAt (fun s => Real.log (1 + s * μ k)) (μ k / (1 + t * μ k)) t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hasDerivAt_log_factor",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hasDerivAt_ld0",
+   "kind": "lean_decl",
+   "signature": "hasDerivAt_ld0 (c : ℝ) {t : ℝ} (ht : lineFeas μ t) : HasDerivAt (fun s => c - ∑ k, Real.log (1 + s * μ k)) (ld1 μ t) t",
+   "statement": "hasDerivAt_ld0 (c : ℝ) {t : ℝ} (ht : lineFeas μ t) : HasDerivAt (fun s => c - ∑ k, Real.log (1 + s * μ k)) (ld1 μ t) t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hasDerivAt_ld0",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hasDerivAt_ld1",
+   "kind": "lean_decl",
+   "signature": "hasDerivAt_ld1 {t : ℝ} (ht : lineFeas μ t) : HasDerivAt (ld1 μ) (ld2 μ t) t",
+   "statement": "hasDerivAt_ld1 {t : ℝ} (ht : lineFeas μ t) : HasDerivAt (ld1 μ) (ld2 μ t) t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hasDerivAt_ld1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hasDerivAt_ld2",
+   "kind": "lean_decl",
+   "signature": "hasDerivAt_ld2 {t : ℝ} (ht : lineFeas μ t) : HasDerivAt (ld2 μ) (ld3 μ t) t",
+   "statement": "hasDerivAt_ld2 {t : ℝ} (ht : lineFeas μ t) : HasDerivAt (ld2 μ) (ld3 μ t) t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hasDerivAt_ld2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ld2_nonneg",
+   "kind": "lean_decl",
+   "signature": "ld2_nonneg (t : ℝ) : 0 ≤ ld2 μ t",
+   "statement": "ld2_nonneg (t : ℝ) : 0 ≤ ld2 μ t",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ld2_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ld_sc",
+   "kind": "lean_decl",
+   "signature": "ld_sc (t : ℝ) : |ld3 μ t| ≤ 2 * (ld2 μ t * √(ld2 μ t))",
+   "statement": "(SC): `|φ'''| ≤ 2 φ'' √φ''`. | ld_sc (t : ℝ) : |ld3 μ t| ≤ 2 * (ld2 μ t * √(ld2 μ t))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ld_sc",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logDet_line_eq",
+   "kind": "lean_decl",
+   "signature": "logDet_line_eq {t : ℝ} (ht : lineFeas (lineM_isHermitian hR hS).eigenvalues t) : logDetBarrier (R + t • S) = -Real.log R.det - ∑ k, Real.log (1 + t * (lineM_isHermitian hR hS).eigenvalues k)",
+   "statement": "On the feasible set, `-log det(R + tS) = -log det R - ∑ log(1 + tμₖ)`. | logDet_line_eq {t : ℝ} (ht : lineFeas (lineM_isHermitian hR hS).eigenvalues t) : logDetBarrier (R + t • S) = -Real.log R.det - ∑ k, Real.log (1 + t * (lineM_isHermitian hR hS).eigenvalues k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.logDet_line_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lineFeas_iff",
+   "kind": "lean_decl",
+   "signature": "lineFeas_iff (t : ℝ) : lineFeas (lineM_isHermitian hR hS).eigenvalues t ↔ (R + t • S).PosDef",
+   "statement": "lineFeas_iff (t : ℝ) : lineFeas (lineM_isHermitian hR hS).eigenvalues t ↔ (R + t • S).PosDef",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lineFeas_iff",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logDet_line_deriv",
+   "kind": "lean_decl",
+   "signature": "logDet_line_deriv {t : ℝ} (ht : (R + t • S).PosDef) : let μ",
+   "statement": "Derivatives, convexity and (SC) of `t ↦ -log det(R + tS)` on the feasible set. | logDet_line_deriv {t : ℝ} (ht : (R + t • S).PosDef) : let μ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.logDet_line_deriv",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logDet_line_blowup",
+   "kind": "lean_decl",
+   "signature": "logDet_line_blowup {t₀ : ℝ} (ht₀ : 0 < t₀) (hfeas : ∀ t ∈ Ico 0 t₀, (R + t • S).PosDef) (hnot : ¬ (R + t₀ • S).PosDef) : Tendsto (fun s : ℝ => logDetBarrier (R + s • S)) (𝓝[<] t₀) atTop",
+   "statement": "Blow-up at the first infeasible point. | logDet_line_blowup {t₀ : ℝ} (ht₀ : 0 < t₀) (hfeas : ∀ t ∈ Ico 0 t₀, (R + t • S).PosDef) (hnot : ¬ (R + t₀ • S).PosDef) : Tendsto (fun s : ℝ => logDetBarrier (R + s • S)) (𝓝[<] t₀) atTop",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.logDet_line_blowup",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logDet_line_second_zero",
+   "kind": "lean_decl",
+   "signature": "logDet_line_second_zero : ld2 (lineM_isHermitian hR hS).eigenvalues 0 = (S * R⁻¹ * S * R⁻¹).trace",
+   "statement": "`φ''(0) = ∑ μₖ² = tr(S R⁻¹ S R⁻¹)`. | logDet_line_second_zero : ld2 (lineM_isHermitian hR hS).eigenvalues 0 = (S * R⁻¹ * S * R⁻¹).trace",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_logdet_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.logDet_line_second_zero",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "matOf",
+   "kind": "lean_decl",
+   "signature": "matOf (w : EuclideanSpace ℝ (Fin d × Fin d)) : SqMat d",
+   "statement": "`vec`/`unvec` between matrices and the Frobenius Euclidean space. | matOf (w : EuclideanSpace ℝ (Fin d × Fin d)) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.matOf",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirSpace",
+   "kind": "lean_decl",
+   "signature": "dirSpace (d : ℕ) : Submodule ℝ (EuclideanSpace ℝ (Fin d × Fin d)) where carrier",
+   "statement": "Traceless symmetric matrices. | dirSpace (d : ℕ) : Submodule ℝ (EuclideanSpace ℝ (Fin d × Fin d)) where carrier",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirSpace",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirDim",
+   "kind": "lean_decl",
+   "signature": "dirDim (d : ℕ) : ℕ",
+   "statement": "The dimension `m = dim V`. | dirDim (d : ℕ) : ℕ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirDim",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirBasis",
+   "kind": "lean_decl",
+   "signature": "dirBasis (d : ℕ) : OrthonormalBasis (Fin (dirDim d)) ℝ (dirSpace d)",
+   "statement": "dirBasis (d : ℕ) : OrthonormalBasis (Fin (dirDim d)) ℝ (dirSpace d)",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirBasis",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirE",
+   "kind": "lean_decl",
+   "signature": "dirE (a : Fin (dirDim d)) : SqMat d",
+   "statement": "The basis matrices `Eₐ`. | dirE (a : Fin (dirDim d)) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirE",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirE_mem",
+   "kind": "lean_decl",
+   "signature": "dirE_mem (a : Fin (dirDim d)) : ((dirBasis d a : dirSpace d) : EuclideanSpace ℝ (Fin d × Fin d)) ∈ dirSpace d",
+   "statement": "dirE_mem (a : Fin (dirDim d)) : ((dirBasis d a : dirSpace d) : EuclideanSpace ℝ (Fin d × Fin d)) ∈ dirSpace d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirE_mem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirE_isHermitian",
+   "kind": "lean_decl",
+   "signature": "dirE_isHermitian (a : Fin (dirDim d)) : (dirE a).IsHermitian",
+   "statement": "dirE_isHermitian (a : Fin (dirDim d)) : (dirE a).IsHermitian",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirE_isHermitian",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirE_trace",
+   "kind": "lean_decl",
+   "signature": "dirE_trace (a : Fin (dirDim d)) : (dirE a).trace = 0",
+   "statement": "dirE_trace (a : Fin (dirDim d)) : (dirE a).trace = 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirE_trace",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inner_eq_sum",
+   "kind": "lean_decl",
+   "signature": "inner_eq_sum (x y : EuclideanSpace ℝ (Fin d × Fin d)) : inner ℝ x y = ∑ i, ∑ j, x (i, j) * y (i, j)",
+   "statement": "inner_eq_sum (x y : EuclideanSpace ℝ (Fin d × Fin d)) : inner ℝ x y = ∑ i, ∑ j, x (i, j) * y (i, j)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.inner_eq_sum",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirE_orth",
+   "kind": "lean_decl",
+   "signature": "dirE_orth (a b : Fin (dirDim d)) : ∑ i, ∑ j, dirE a i j * dirE b i j = if a = b then 1 else 0",
+   "statement": "dirE_orth (a b : Fin (dirDim d)) : ∑ i, ∑ j, dirE a i j * dirE b i j = if a = b then 1 else 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirE_orth",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirE_span",
+   "kind": "lean_decl",
+   "signature": "dirE_span {S : SqMat d} (hS : S.IsHermitian) (htr : S.trace = 0) : S = ∑ a, frobPair (dirE a) S • dirE a",
+   "statement": "Every traceless symmetric `S` is `∑ₐ ⟨Eₐ, S⟩ Eₐ`. | dirE_span {S : SqMat d} (hS : S.IsHermitian) (htr : S.trace = 0) : S = ∑ a, frobPair (dirE a) S • dirE a",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirE_span",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ",
+   "kind": "lean_decl",
+   "signature": "coordθ (c : Fin (dirDim d) → ℝ) : SqMat d",
+   "statement": "`θ(c) = I + ∑ₐ cₐ Eₐ`. | coordθ (c : Fin (dirDim d) → ℝ) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirS",
+   "kind": "lean_decl",
+   "signature": "dirS (v : Fin (dirDim d) → ℝ) : SqMat d",
+   "statement": "The direction `S_v = ∑ₐ vₐ Eₐ`. | dirS (v : Fin (dirDim d) → ℝ) : SqMat d",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirS",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ_add_smul",
+   "kind": "lean_decl",
+   "signature": "coordθ_add_smul (c v : Fin (dirDim d) → ℝ) (t : ℝ) : coordθ (c + t • v) = coordθ c + t • dirS v",
+   "statement": "coordθ_add_smul (c v : Fin (dirDim d) → ℝ) (t : ℝ) : coordθ (c + t • v) = coordθ c + t • dirS v",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ_add_smul",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirS_isHermitian",
+   "kind": "lean_decl",
+   "signature": "dirS_isHermitian (v : Fin (dirDim d) → ℝ) : (dirS v).IsHermitian",
+   "statement": "dirS_isHermitian (v : Fin (dirDim d) → ℝ) : (dirS v).IsHermitian",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirS_isHermitian",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "dirS_trace",
+   "kind": "lean_decl",
+   "signature": "dirS_trace (v : Fin (dirDim d) → ℝ) : (dirS v).trace = 0",
+   "statement": "dirS_trace (v : Fin (dirDim d) → ℝ) : (dirS v).trace = 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.dirS_trace",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ_trace",
+   "kind": "lean_decl",
+   "signature": "coordθ_trace (c : Fin (dirDim d) → ℝ) : (coordθ c).trace = d",
+   "statement": "coordθ_trace (c : Fin (dirDim d) → ℝ) : (coordθ c).trace = d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ_trace",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ_mem_iff",
+   "kind": "lean_decl",
+   "signature": "coordθ_mem_iff (c : Fin (dirDim d) → ℝ) : coordθ c ∈ traceDomain d ↔ (coordθ c).PosDef",
+   "statement": "coordθ_mem_iff (c : Fin (dirDim d) → ℝ) : coordθ c ∈ traceDomain d ↔ (coordθ c).PosDef",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ_mem_iff",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordOf",
+   "kind": "lean_decl",
+   "signature": "coordOf (θ : SqMat d) : Fin (dirDim d) → ℝ",
+   "statement": "Coordinates of a point of `R_d°`. | coordOf (θ : SqMat d) : Fin (dirDim d) → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordOf",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ_coordOf",
+   "kind": "lean_decl",
+   "signature": "coordθ_coordOf {θ : SqMat d} (hθ : θ ∈ traceDomain d) : coordθ (coordOf θ) = θ",
+   "statement": "coordθ_coordOf {θ : SqMat d} (hθ : θ ∈ traceDomain d) : coordθ (coordOf θ) = θ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ_coordOf",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "frobPair_coordθ",
+   "kind": "lean_decl",
+   "signature": "frobPair_coordθ (z : SqMat d) (c : Fin (dirDim d) → ℝ) : frobPair z (coordθ c) = z.trace + ∑ a, c a * frobPair z (dirE a)",
+   "statement": "frobPair_coordθ (z : SqMat d) (c : Fin (dirDim d) → ℝ) : frobPair z (coordθ c) = z.trace + ∑ a, c a * frobPair z (dirE a)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.frobPair_coordθ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sumsq_coordθ",
+   "kind": "lean_decl",
+   "signature": "sumsq_coordθ (c : Fin (dirDim d) → ℝ) : ∑ i, ∑ j, coordθ c i j ^ 2 = d + ∑ a, c a ^ 2",
+   "statement": "`‖θ(c)‖_F² = d + ‖c‖²`. | sumsq_coordθ (c : Fin (dirDim d) → ℝ) : ∑ i, ∑ j, coordθ c i j ^ 2 = d + ∑ a, c a ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sumsq_coordθ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordDom",
+   "kind": "lean_decl",
+   "signature": "coordDom (d : ℕ) : Set (Fin (dirDim d) → ℝ)",
+   "statement": "The feasible coordinates `Dc = {c | θ(c) ∈ R_d°}`. | coordDom (d : ℕ) : Set (Fin (dirDim d) → ℝ)",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordDom",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordB",
+   "kind": "lean_decl",
+   "signature": "coordB (c : Fin (dirDim d) → ℝ) : ℝ",
+   "statement": "The barrier in coordinates. | coordB (c : Fin (dirDim d) → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordB",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessK",
+   "kind": "lean_decl",
+   "signature": "hessK (R : SqMat d) : Matrix (Fin (dirDim d)) (Fin (dirDim d)) ℝ",
+   "statement": "`K_{ab} = tr(Eₐ R⁻¹ E_b R⁻¹)`. | hessK (R : SqMat d) : Matrix (Fin (dirDim d)) (Fin (dirDim d)) ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessK_quad",
+   "kind": "lean_decl",
+   "signature": "hessK_quad (R : SqMat d) (v : Fin (dirDim d) → ℝ) : v ⬝ᵥ (hessK R *ᵥ v) = (dirS v * R⁻¹ * dirS v * R⁻¹).trace",
+   "statement": "hessK_quad (R : SqMat d) (v : Fin (dirDim d) → ℝ) : v ⬝ᵥ (hessK R *ᵥ v) = (dirS v * R⁻¹ * dirS v * R⁻¹).trace",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessK_quad",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessK_isSymm",
+   "kind": "lean_decl",
+   "signature": "hessK_isSymm (R : SqMat d) : (hessK R).IsSymm",
+   "statement": "hessK_isSymm (R : SqMat d) : (hessK R).IsSymm",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessK_isSymm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mem_coordDom_line_iff",
+   "kind": "lean_decl",
+   "signature": "mem_coordDom_line_iff (c v : Fin (dirDim d) → ℝ) (t : ℝ) : c + t • v ∈ coordDom d ↔ (coordθ c + t • dirS v).PosDef",
+   "statement": "mem_coordDom_line_iff (c v : Fin (dirDim d) → ℝ) (t : ℝ) : c + t • v ∈ coordDom d ↔ (coordθ c + t • dirS v).PosDef",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.mem_coordDom_line_iff",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "barrierLineData_logDet",
+   "kind": "lean_decl",
+   "signature": "barrierLineData_logDet {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDom d) : BarrierLineData coordB (coordDom d) c (hessK (coordθ c))",
+   "statement": "**KS Definition 2.7 for `-log det` along every line**, in coordinates. | barrierLineData_logDet {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDom d) : BarrierLineData coordB (coordDom d) c (hessK (coordθ c))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.barrierLineData_logDet",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessK_psd",
+   "kind": "lean_decl",
+   "signature": "hessK_psd {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDom d) (v : Fin (dirDim d) → ℝ) : 0 ≤ v ⬝ᵥ (hessK (coordθ c) *ᵥ v)",
+   "statement": "hessK_psd {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDom d) (v : Fin (dirDim d) → ℝ) : 0 ≤ v ⬝ᵥ (hessK (coordθ c) *ᵥ v)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessK_psd",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "convex_coordDom",
+   "kind": "lean_decl",
+   "signature": "convex_coordDom : Convex ℝ (coordDom d)",
+   "statement": "convex_coordDom : Convex ℝ (coordDom d)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.convex_coordDom",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "alphaZ",
+   "kind": "lean_decl",
+   "signature": "alphaZ (z : SqMat d) : (Iy d) → ℝ",
+   "statement": "`a(z) = (-(⟨z, Eₐ⟩)ₐ, 1)`. | alphaZ (z : SqMat d) : (Iy d) → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.alphaZ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "resid_coord",
+   "kind": "lean_decl",
+   "signature": "resid_coord (z : SqMat d) (p : (Iy d) → ℝ) : p (Sum.inr ()) - frobPair z (coordθ (pV p)) = alphaZ z ⬝ᵥ p - z.trace",
+   "statement": "resid_coord (z : SqMat d) (p : (Iy d) → ℝ) : p (Sum.inr ()) - frobPair z (coordθ (pV p)) = alphaZ z ⬝ᵥ p - z.trace",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.resid_coord",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lsA",
+   "kind": "lean_decl",
+   "signature": "lsA (Z : Fin n → SqMat d) (i : Fin n) : Matrix (Iy d) (Iy d) ℝ",
+   "statement": "The least-squares part `A_ls = (1/n) ∑_{j ≠ i} a(Zⱼ) a(Zⱼ)ᵀ`. | lsA (Z : Fin n → SqMat d) (i : Fin n) : Matrix (Iy d) (Iy d) ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.lsA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadA",
+   "kind": "lean_decl",
+   "signature": "quadA (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) : Matrix (Iy d) (Iy d) ℝ",
+   "statement": "`A = A_ls + diag(2βλ, …, 2βλ, 2β)`, `λ = 2/d`. | quadA (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) : Matrix (Iy d) (Iy d) ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadG",
+   "kind": "lean_decl",
+   "signature": "quadG (Z : Fin n → SqMat d) (i : Fin n) : (Iy d) → ℝ",
+   "statement": "quadG (Z : Fin n → SqMat d) (i : Fin n) : (Iy d) → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadC",
+   "kind": "lean_decl",
+   "signature": "quadC (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) : ℝ",
+   "statement": "quadC (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadC",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quad_lsA",
+   "kind": "lean_decl",
+   "signature": "quad_lsA (Z : Fin n → SqMat d) (i : Fin n) (p : (Iy d) → ℝ) : p ⬝ᵥ (lsA Z i *ᵥ p) = (1 / n) * ∑ j ∈ Finset.univ.erase i, (alphaZ (Z j) ⬝ᵥ p) ^ 2",
+   "statement": "quad_lsA (Z : Fin n → SqMat d) (i : Fin n) (p : (Iy d) → ℝ) : p ⬝ᵥ (lsA Z i *ᵥ p) = (1 / n) * ∑ j ∈ Finset.univ.erase i, (alphaZ (Z j) ⬝ᵥ p) ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quad_lsA",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadA_isSymm",
+   "kind": "lean_decl",
+   "signature": "quadA_isSymm (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) : (quadA Z i β).IsSymm",
+   "statement": "quadA_isSymm (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) : (quadA Z i β).IsSymm",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadA_isSymm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadA_ridge",
+   "kind": "lean_decl",
+   "signature": "quadA_ridge (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) (x : (Iy d) → ℝ) : ridgeForm β (2 / d) x ≤ x ⬝ᵥ (quadA Z i β *ᵥ x)",
+   "statement": "quadA_ridge (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) (x : (Iy d) → ℝ) : ridgeForm β (2 / d) x ≤ x ⬝ᵥ (quadA Z i β *ᵥ x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadA_ridge",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "looF_coord",
+   "kind": "lean_decl",
+   "signature": "looF_coord (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) (p : (Iy d) → ℝ) : looF TighterWindow.frobPair frobRidge Z i β (coordθ (pV p)) (p (Sum.inr ())) = quadPart (quadA Z i β) (quadG Z i) (quadC Z i β) p",
+   "statement": "The leave-one-out objective `looF` of `comparison_lindeberg` in coordinates. | looF_coord (Z : Fin n → SqMat d) (i : Fin n) (β : ℝ) (p : (Iy d) → ℝ) : looF TighterWindow.frobPair frobRidge Z i β (coordθ (pV p)) (p (Sum.inr ())) = quadPart (quadA Z i β) (quadG Z i) (quadC Z i β) p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.looF_coord",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "isClosed_posSemidef",
+   "kind": "lean_decl",
+   "signature": "isClosed_posSemidef : IsClosed {A : SqMat d | A.PosSemidef}",
+   "statement": "isClosed_posSemidef : IsClosed {A : SqMat d | A.PosSemidef}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.isClosed_posSemidef",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "continuous_coordθ",
+   "kind": "lean_decl",
+   "signature": "continuous_coordθ : Continuous (coordθ : (Fin (dirDim d) → ℝ) → SqMat d)",
+   "statement": "continuous_coordθ : Continuous (coordθ : (Fin (dirDim d) → ℝ) → SqMat d)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.continuous_coordθ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "continuous_coordθ_pV",
+   "kind": "lean_decl",
+   "signature": "continuous_coordθ_pV : Continuous fun p : (Iy d) → ℝ => coordθ (pV p)",
+   "statement": "continuous_coordθ_pV : Continuous fun p : (Iy d) → ℝ => coordθ (pV p)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.continuous_coordθ_pV",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "continuous_quadPart",
+   "kind": "lean_decl",
+   "signature": "continuous_quadPart (A : Matrix (Iy d) (Iy d) ℝ) (g : (Iy d) → ℝ) (c₀ : ℝ) : Continuous (quadPart A g c₀)",
+   "statement": "continuous_quadPart (A : Matrix (Iy d) (Iy d) ℝ) (g : (Iy d) → ℝ) (c₀ : ℝ) : Continuous (quadPart A g c₀)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.continuous_quadPart",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadPart_lower",
+   "kind": "lean_decl",
+   "signature": "quadPart_lower {A : Matrix (Iy d) (Iy d) ℝ} {β lam : ℝ} (hβ : 0 < β) (_hl : 0 < lam) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) (p : (Iy d) → ℝ) : (2 * β * min lam 1) / 2 * (∑ k, p k ^ 2) - √(∑ k, g k ^ 2) * √(∑ k, p k ^ 2) + c₀ ≤ quadPart A g c₀ p",
+   "statement": "Lower bound `quadPart ≥ (w/2) s - ‖g‖ √s + c₀`, `s = ∑ pₖ²`, `w = 2β min(λ, 1)`. | quadPart_lower {A : Matrix (Iy d) (Iy d) ℝ} {β lam : ℝ} (hβ : 0 < β) (_hl : 0 < lam) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) (p : (Iy d) → ℝ) : (2 * β * min lam 1) / 2 * (∑ k, p k ^ 2) - √(∑ k, g k ^ 2) * √(∑ k, p k ^ 2) + c₀ ≤ quadPart A g c₀ p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.quadPart_lower",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sqrt_le_of_quadratic",
+   "kind": "lean_decl",
+   "signature": "sqrt_le_of_quadratic {w g2 K x : ℝ} (hw : 0 < w) (hg : 0 ≤ g2) (hK : 0 ≤ K) (hx : 0 ≤ x) (h : w / 2 * x ^ 2 - g2 * x ≤ K) : x ≤ 4 * g2 / w + 4 * K / w + 1",
+   "statement": "sqrt_le_of_quadratic {w g2 K x : ℝ} (hw : 0 < w) (hg : 0 ≤ g2) (hK : 0 ≤ K) (hx : 0 ≤ x) (h : w / 2 * x ^ 2 - g2 * x ≤ K) : x ≤ 4 * g2 / w + 4 * K / w + 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sqrt_le_of_quadratic",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "exists_minimizer",
+   "kind": "lean_decl",
+   "signature": "exists_minimizer {A : Matrix (Iy d) (Iy d) ℝ} {β lam γ : ℝ} (hβ : 0 < β) (hl : 0 < lam) (hγ : 0 < γ) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ coordDom d ∧ ∀ p, pV p ∈ coordDom d → looObj A g c₀ γ coordB pstar ≤ looObj A g c₀ γ coordB p",
+   "statement": "**Existence of the leave-one-out minimizer** (KS Lemma 0): for `A ⪰ ridge`, `γ > 0`, the objective `quadPart + γ·(-log det θ(p_V))` attains its infimum on the feasible coordinates. | exists_minimizer {A : Matrix (Iy d) (Iy d) ℝ} {β lam γ : ℝ} (hβ : 0 < β) (hl : 0 < lam) (hγ : 0 < γ) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ coordDom d ∧ ∀ p, pV p ∈ coordDom d → looObj A g c₀ γ coordB pstar ≤ looObj A g c₀ γ coordB p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.exists_minimizer",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordPt",
+   "kind": "lean_decl",
+   "signature": "coordPt (θ : SqMat d) (b : ℝ) : (Iy d) → ℝ",
+   "statement": "The coordinate vector of a point `(θ, b)` of `R_d° × ℝ`. | coordPt (θ : SqMat d) (b : ℝ) : (Iy d) → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordPt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "pV_coordPt",
+   "kind": "lean_decl",
+   "signature": "pV_coordPt (θ : SqMat d) (b : ℝ) : pV (coordPt θ b) = coordOf θ",
+   "statement": "pV_coordPt (θ : SqMat d) (b : ℝ) : pV (coordPt θ b) = coordOf θ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.pV_coordPt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordPt_inr",
+   "kind": "lean_decl",
+   "signature": "coordPt_inr (θ : SqMat d) (b : ℝ) : coordPt θ b (Sum.inr ()) = b",
+   "statement": "coordPt_inr (θ : SqMat d) (b : ℝ) : coordPt θ b (Sum.inr ()) = b",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordPt_inr",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordOf_coordθ",
+   "kind": "lean_decl",
+   "signature": "coordOf_coordθ (c : Fin (dirDim d) → ℝ) : coordOf (coordθ c) = c",
+   "statement": "coordOf_coordθ (c : Fin (dirDim d) → ℝ) : coordOf (coordθ c) = c",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordOf_coordθ",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordPt_eq",
+   "kind": "lean_decl",
+   "signature": "coordPt_eq (p : (Iy d) → ℝ) : coordPt (coordθ (pV p)) (p (Sum.inr ())) = p",
+   "statement": "coordPt_eq (p : (Iy d) → ℝ) : coordPt (coordθ (pV p)) (p (Sum.inr ())) = p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordPt_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "looObj_coordPt",
+   "kind": "lean_decl",
+   "signature": "looObj_coordPt (Z : Fin n → SqMat d) (i : Fin n) (β γ : ℝ) {θ : SqMat d} (hθ : θ ∈ traceDomain d) (b : ℝ) : looF TighterWindow.frobPair frobRidge Z i β θ b + γ * logDetBarrier θ = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB (coordPt θ b)",
+   "statement": "The actual objective at `(θ, b)` equals the coordinate objective at `coordPt θ b`. | looObj_coordPt (Z : Fin n → SqMat d) (i : Fin n) (β γ : ℝ) {θ : SqMat d} (hθ : θ ∈ traceDomain d) (b : ℝ) : looF TighterWindow.frobPair frobRidge Z i β θ b + γ * logDetBarrier θ = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB (coordPt θ b)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.looObj_coordPt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "value_coordPt",
+   "kind": "lean_decl",
+   "signature": "value_coordPt (q : traceDomain d × ℝ) : looF TighterWindow.frobPair frobRidge Z i β q.1.1 q.2 + γ * logDetBarrier q.1.1 = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB (coordPt q.1.1 q.2)",
+   "statement": "value_coordPt (q : traceDomain d × ℝ) : looF TighterWindow.frobPair frobRidge Z i β q.1.1 q.2 + γ * logDetBarrier q.1.1 = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB (coordPt q.1.1 q.2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_actual.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.value_coordPt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "feas_coordPt",
+   "kind": "lean_decl",
+   "signature": "feas_coordPt (q : traceDomain d × ℝ) : pV (coordPt q.1.1 q.2) ∈ coordDom d",
+   "statement": "feas_coordPt (q : traceDomain d × ℝ) : pV (coordPt q.1.1 q.2) ∈ coordDom d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_actual.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.feas_coordPt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "resid_coordPt",
+   "kind": "lean_decl",
+   "signature": "resid_coordPt (z : SqMat d) (q : traceDomain d × ℝ) : q.2 - TighterWindow.frobPair z q.1.1 = alphaZ z ⬝ᵥ coordPt q.1.1 q.2 - z.trace",
+   "statement": "resid_coordPt (z : SqMat d) (q : traceDomain d × ℝ) : q.2 - TighterWindow.frobPair z q.1.1 = alphaZ z ⬝ᵥ coordPt q.1.1 q.2 - z.trace",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_actual.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.resid_coordPt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "looValue_eq_min",
+   "kind": "lean_decl",
+   "signature": "looValue_eq_min (_hβ : 0 ≤ β) (_hγ : 0 ≤ γ) {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDom d) (hmin : ∀ p, pV p ∈ coordDom d → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB p) : looValue (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB pstar",
+   "statement": "looValue_eq_min (_hβ : 0 ≤ β) (_hγ : 0 ≤ γ) {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDom d) (hmin : ∀ p, pV p ∈ coordDom d → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB p) : looValue (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB pstar",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_actual.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.looValue_eq_min",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertionCost_eq_insertion",
+   "kind": "lean_decl",
+   "signature": "insertionCost_eq_insertion (hn : 0 < n) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDom d) (hmin : ∀ p, pV p ∈ coordDom d → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB p) (z : SqMat d) : insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z = insertion (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB (coordDom d) pstar (alphaZ z) (pstar (Sum.inr ()) - TighterWindow.frobPair z (coordθ (pV pstar))) n",
+   "statement": "insertionCost_eq_insertion (hn : 0 < n) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDom d) (hmin : ∀ p, pV p ∈ coordDom d → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB p) (z : SqMat d) : insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z = insertion (quadA Z i β) (quadG Z i) (quadC Z i β) γ coordB (coordDom d) pstar (alphaZ z) (pstar (Sum.inr ()) - TighterWindow.frobPair z (coordθ (pV pstar))) n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_actual.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertionCost_eq_insertion",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ks_row_local_actual",
+   "kind": "lean_decl",
+   "signature": "ks_row_local_actual (hd : 0 < d) (hn : 0 < n) (Z : Fin n → SqMat d) (i : Fin n) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) : ∃ (θs : SqMat d) (bs : ℝ) (H : Matrix (Iy d) (Iy d) ℝ), θs ∈ traceDomain d ∧ looValue (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ = looF TighterWindow.frobPair frobRidge Z i β θs bs + γ * logDetBarrier θs ∧ H.IsSymm ∧ (∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) ∧ (∀ z, 0 ≤ alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)) ∧ (∀ z, 0 ≤ insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z) ∧ (∀ z, insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z ≤ (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * n)) ∧ (64 ≤ n * γ → ∀ z, (bs - TighterWindow.frobPair z θs) ^ 4 ≤ n * γ → |insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z - (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * (n + alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)))| ≤ 2 * |bs - TighterWindow.frobPair z θs| ^ 3 / (√γ * n * √n))",
+   "statement": "**The hypothesis `hloc` (and the sandwich (36)) for the actual objective.** For the leave-one-out objective on `R_d°` with `B₊ = -log det` there are a minimizer `(θ⋆, b⋆)` (value `looValue`) and a symmetric `H ⪰ 2β diag(λ, …, λ, 1)` (`λ = 2/d`, orthonormal coordinates) such that, with `r(z) = b⋆ - ⟨z, θ⋆⟩` and `ℓ(z) = a(z)ᵀ H⁻¹ a(z)`: `ℓ ≥ 0`, `0 ≤ Δ ≤ r²/(2n)`, and `|Δ - r²/(2(n+ℓ))| ≤ 2|r|³/(√γ n √n)` whenever `nγ ≥ 64` and `r⁴ ≤ nγ`. | ks_row_local_actual (hd : 0 < d) (hn : 0 < n) (Z : Fin n → SqMat d) (i : Fin n) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) : ∃ (θs : SqMat d) (bs : ℝ) (H : Matrix (Iy d) (Iy d) ℝ), θs ∈ traceDomain d ∧ looValue (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ = looF TighterWindow.frobPair frobRidge Z i β θs bs + γ * logDetBarrier θs ∧ H.IsSymm ∧ (∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) ∧ (∀ z, 0 ≤ alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)) ∧ (∀ z, 0 ≤ insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z) ∧ (∀ z, insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z ≤ (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * n)) ∧ (64 ≤ n * γ → ∀ z, (bs - TighterWindow.frobPair z θs) ^ 4 ≤ n * γ → |insertionCost (traceDomain d) TighterWindow.frobPair frobRidge logDetBarrier Z i β γ z - (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * (n + alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)))| ≤ 2 * |bs - TighterWindow.frobPair z θs| ^ 3 / (√γ * n * √n))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_actual.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ks_row_local_actual",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logDet_line_lower",
+   "kind": "lean_decl",
+   "signature": "logDet_line_lower {R S : SqMat d} (hR : R.PosDef) (hS : S.IsHermitian) {t t₀ : ℝ} (ht0 : 0 ≤ t) (htt : t ≤ t₀) (hpd : (R + t • S).PosDef) : -Real.log R.det - t₀ * ∑ k, |(lineM_isHermitian hR hS).eigenvalues k| ≤ logDetBarrier (R + t • S)",
+   "statement": "A `-log det` line is bounded below on `[0, t₀]` while it stays feasible. | logDet_line_lower {R S : SqMat d} (hR : R.PosDef) (hS : S.IsHermitian) {t t₀ : ℝ} (ht0 : 0 ≤ t) (htt : t ≤ t₀) (hpd : (R + t • S).PosDef) : -Real.log R.det - t₀ * ∑ k, |(lineM_isHermitian hR hS).eigenvalues k| ≤ logDetBarrier (R + t • S)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.logDet_line_lower",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sc_add",
+   "kind": "lean_decl",
+   "signature": "sc_add {a2 a3 b2 b3 : ℝ} (ha : 0 ≤ a2) (hb : 0 ≤ b2) (h1 : |a3| ≤ 2 * (a2 * √a2)) (h2 : |b3| ≤ 2 * (b2 * √b2)) : |a3 + b3| ≤ 2 * ((a2 + b2) * √(a2 + b2))",
+   "statement": "sc_add {a2 a3 b2 b3 : ℝ} (ha : 0 ≤ a2) (hb : 0 ≤ b2) (h1 : |a3| ≤ 2 * (a2 * √a2)) (h2 : |b3| ≤ 2 * (b2 * √b2)) : |a3 + b3| ≤ 2 * ((a2 + b2) * √(a2 + b2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.sc_add",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "box_line_lo",
+   "kind": "lean_decl",
+   "signature": "box_line_lo (t : ℝ) : R + t • S - m • (1 : SqMat d) = (R - m • 1) + t • S",
+   "statement": "box_line_lo (t : ℝ) : R + t • S - m • (1 : SqMat d) = (R - m • 1) + t • S",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.box_line_lo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "box_line_hi",
+   "kind": "lean_decl",
+   "signature": "box_line_hi (t : ℝ) : M • (1 : SqMat d) - (R + t • S) = (M • 1 - R) + t • (-S)",
+   "statement": "box_line_hi (t : ℝ) : M • (1 : SqMat d) - (R + t • S) = (M • 1 - R) + t • (-S)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.box_line_hi",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "boxBarrier_line_eq",
+   "kind": "lean_decl",
+   "signature": "boxBarrier_line_eq (t : ℝ) : boxBarrier m M (R + t • S) = logDetBarrier ((R - m • 1) + t • S) + logDetBarrier ((M • 1 - R) + t • (-S)) + d * Real.log ((1 - m) * (M - 1))",
+   "statement": "boxBarrier_line_eq (t : ℝ) : boxBarrier m M (R + t • S) = logDetBarrier ((R - m • 1) + t • S) + logDetBarrier ((M • 1 - R) + t • (-S)) + d * Real.log ((1 - m) * (M - 1))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.boxBarrier_line_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mem_boxDomain_line_iff",
+   "kind": "lean_decl",
+   "signature": "mem_boxDomain_line_iff (hR : R ∈ boxDomain d m M) (hS : S.IsHermitian) (hStr : S.trace = 0) (t : ℝ) : R + t • S ∈ boxDomain d m M ↔ ((R - m • 1) + t • S).PosDef ∧ ((M • 1 - R) + t • (-S)).PosDef",
+   "statement": "mem_boxDomain_line_iff (hR : R ∈ boxDomain d m M) (hS : S.IsHermitian) (hStr : S.trace = 0) (t : ℝ) : R + t • S ∈ boxDomain d m M ↔ ((R - m • 1) + t • S).PosDef ∧ ((M • 1 - R) + t • (-S)).PosDef",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.mem_boxDomain_line_iff",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "boxBarrier_line",
+   "kind": "lean_decl",
+   "signature": "boxBarrier_line (hR : R ∈ boxDomain d m M) (hS : S.IsHermitian) (hStr : S.trace = 0) : ∃ φ1 φ2 φ3 : ℝ → ℝ, IsOpen {t : ℝ | R + t • S ∈ boxDomain d m M} ∧ (∀ t, R + t • S ∈ boxDomain d m M → HasDerivAt (fun s : ℝ => boxBarrier m M (R + s • S)) (φ1 t) t ∧ HasDerivAt φ1 (φ2 t) t ∧ HasDerivAt φ2 (φ3 t) t ∧ 0 ≤ φ2 t ∧ |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) ∧ (∀ t₀ : ℝ, 0 < t₀ → Ico 0 t₀ ⊆ {t : ℝ | R + t • S ∈ boxDomain d m M} → R + t₀ • S ∉ boxDomain d m M → Tendsto (fun s : ℝ => boxBarrier m M (R + s • S)) (𝓝[<] t₀) atTop) ∧ φ2 0 = (S * (R - m • 1)⁻¹ * S * (R - m • 1)⁻¹).trace + (S * (M • 1 - R)⁻¹ * S * (M • 1 - R)⁻¹).trace",
+   "statement": "**Line data of the box barrier.** | boxBarrier_line (hR : R ∈ boxDomain d m M) (hS : S.IsHermitian) (hStr : S.trace = 0) : ∃ φ1 φ2 φ3 : ℝ → ℝ, IsOpen {t : ℝ | R + t • S ∈ boxDomain d m M} ∧ (∀ t, R + t • S ∈ boxDomain d m M → HasDerivAt (fun s : ℝ => boxBarrier m M (R + s • S)) (φ1 t) t ∧ HasDerivAt φ1 (φ2 t) t ∧ HasDerivAt φ2 (φ3 t) t ∧ 0 ≤ φ2 t ∧ |φ3 t| ≤ 2 * (φ2 t * √(φ2 t))) ∧ (∀ t₀ : ℝ, 0 < t₀ → Ico 0 t₀ ⊆ {t : ℝ | R + t • S ∈ boxDomain d m M} → R + t₀ • S ∉ boxDomain d m M → Tendsto (fun s : ℝ => boxBarrier m M (R + s • S)) (𝓝[<] t₀) atTop) ∧ φ2 0 = (S * (R - m • 1)⁻¹ * S * (R - m • 1)⁻¹).trace + (S * (M • 1 - R)⁻¹ * S * (M • 1 - R)⁻¹).trace",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.boxBarrier_line",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordDomBox",
+   "kind": "lean_decl",
+   "signature": "coordDomBox (d : ℕ) (m M : ℝ) : Set (Fin (dirDim d) → ℝ)",
+   "statement": "Feasible coordinates of the box. | coordDomBox (d : ℕ) (m M : ℝ) : Set (Fin (dirDim d) → ℝ)",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordDomBox",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordBBox",
+   "kind": "lean_decl",
+   "signature": "coordBBox (m M : ℝ) (c : Fin (dirDim d) → ℝ) : ℝ",
+   "statement": "The box barrier in coordinates. | coordBBox (m M : ℝ) (c : Fin (dirDim d) → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordBBox",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessKBox",
+   "kind": "lean_decl",
+   "signature": "hessKBox (m M : ℝ) (R : SqMat d) : Matrix (Fin (dirDim d)) (Fin (dirDim d)) ℝ",
+   "statement": "`K = hessK(R - mI) + hessK(MI - R)`. | hessKBox (m M : ℝ) (R : SqMat d) : Matrix (Fin (dirDim d)) (Fin (dirDim d)) ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessKBox",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "barrierLineData_box",
+   "kind": "lean_decl",
+   "signature": "barrierLineData_box {m M : ℝ} {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDomBox d m M) : BarrierLineData (coordBBox m M) (coordDomBox d m M) c (hessKBox m M (coordθ c))",
+   "statement": "barrierLineData_box {m M : ℝ} {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDomBox d m M) : BarrierLineData (coordBBox m M) (coordDomBox d m M) c (hessKBox m M (coordθ c))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.barrierLineData_box",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessKBox_isSymm",
+   "kind": "lean_decl",
+   "signature": "hessKBox_isSymm (m M : ℝ) (R : SqMat d) : (hessKBox m M R).IsSymm",
+   "statement": "hessKBox_isSymm (m M : ℝ) (R : SqMat d) : (hessKBox m M R).IsSymm",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessKBox_isSymm",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hessKBox_psd",
+   "kind": "lean_decl",
+   "signature": "hessKBox_psd {m M : ℝ} {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDomBox d m M) (v : Fin (dirDim d) → ℝ) : 0 ≤ v ⬝ᵥ (hessKBox m M (coordθ c) *ᵥ v)",
+   "statement": "hessKBox_psd {m M : ℝ} {c : Fin (dirDim d) → ℝ} (hc : c ∈ coordDomBox d m M) (v : Fin (dirDim d) → ℝ) : 0 ≤ v ⬝ᵥ (hessKBox m M (coordθ c) *ᵥ v)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.hessKBox_psd",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "convex_coordDomBox",
+   "kind": "lean_decl",
+   "signature": "convex_coordDomBox {m M : ℝ} : Convex ℝ (coordDomBox d m M)",
+   "statement": "convex_coordDomBox {m M : ℝ} : Convex ℝ (coordDomBox d m M)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_box_line.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.convex_coordDomBox",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ_coordOf_of",
+   "kind": "lean_decl",
+   "signature": "coordθ_coordOf_of {θ : SqMat d} (hH : θ.IsHermitian) (htr : θ.trace = d) : coordθ (coordOf θ) = θ",
+   "statement": "coordθ_coordOf_of {θ : SqMat d} (hH : θ.IsHermitian) (htr : θ.trace = d) : coordθ (coordOf θ) = θ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ_coordOf_of",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordDomG",
+   "kind": "lean_decl",
+   "signature": "coordDomG (D : Set (SqMat d)) : Set (Fin (dirDim d) → ℝ)",
+   "statement": "Feasible coordinates of a domain `D`. | coordDomG (D : Set (SqMat d)) : Set (Fin (dirDim d) → ℝ)",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordDomG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordBG",
+   "kind": "lean_decl",
+   "signature": "coordBG (Bm : SqMat d → ℝ) (c : Fin (dirDim d) → ℝ) : ℝ",
+   "statement": "A barrier in coordinates. | coordBG (Bm : SqMat d → ℝ) (c : Fin (dirDim d) → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordBG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "exists_minimizerG",
+   "kind": "lean_decl",
+   "signature": "exists_minimizerG {A : Matrix (Iy d) (Iy d) ℝ} {β lam γ : ℝ} (hβ : 0 < β) (hl : 0 < lam) (hγ : 0 ≤ γ) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) {Dc : Set (Fin (dirDim d) → ℝ)} {Bc : (Fin (dirDim d) → ℝ) → ℝ} (hBnn : ∀ c ∈ Dc, 0 ≤ Bc c) (h0 : pV (0 : (Iy d) → ℝ) ∈ Dc) (hcont : ContinuousOn (looObj A g c₀ γ Bc) {p | pV p ∈ Dc}) (hcl : ∀ Mv : ℝ, IsClosed {p | pV p ∈ Dc ∧ looObj A g c₀ γ Bc p ≤ Mv}) : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ Dc ∧ ∀ p, pV p ∈ Dc → looObj A g c₀ γ Bc pstar ≤ looObj A g c₀ γ Bc p",
+   "statement": "exists_minimizerG {A : Matrix (Iy d) (Iy d) ℝ} {β lam γ : ℝ} (hβ : 0 < β) (hl : 0 < lam) (hγ : 0 ≤ γ) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) {Dc : Set (Fin (dirDim d) → ℝ)} {Bc : (Fin (dirDim d) → ℝ) → ℝ} (hBnn : ∀ c ∈ Dc, 0 ≤ Bc c) (h0 : pV (0 : (Iy d) → ℝ) ∈ Dc) (hcont : ContinuousOn (looObj A g c₀ γ Bc) {p | pV p ∈ Dc}) (hcl : ∀ Mv : ℝ, IsClosed {p | pV p ∈ Dc ∧ looObj A g c₀ γ Bc p ≤ Mv}) : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ Dc ∧ ∀ p, pV p ∈ Dc → looObj A g c₀ γ Bc pstar ≤ looObj A g c₀ γ Bc p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.exists_minimizerG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordθ_coordOfD",
+   "kind": "lean_decl",
+   "signature": "coordθ_coordOfD {θ : SqMat d} (hθ : θ ∈ D) : coordθ (coordOf θ) = θ",
+   "statement": "coordθ_coordOfD {θ : SqMat d} (hθ : θ ∈ D) : coordθ (coordOf θ) = θ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordθ_coordOfD",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "value_coordPtG",
+   "kind": "lean_decl",
+   "signature": "value_coordPtG (q : D × ℝ) : looF TighterWindow.frobPair frobRidge Z i β q.1.1 q.2 + γ * Bm q.1.1 = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) (coordPt q.1.1 q.2)",
+   "statement": "value_coordPtG (q : D × ℝ) : looF TighterWindow.frobPair frobRidge Z i β q.1.1 q.2 + γ * Bm q.1.1 = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) (coordPt q.1.1 q.2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.value_coordPtG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "feas_coordPtG",
+   "kind": "lean_decl",
+   "signature": "feas_coordPtG (q : D × ℝ) : pV (coordPt q.1.1 q.2) ∈ coordDomG D",
+   "statement": "feas_coordPtG (q : D × ℝ) : pV (coordPt q.1.1 q.2) ∈ coordDomG D",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.feas_coordPtG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "resid_coordPtG",
+   "kind": "lean_decl",
+   "signature": "resid_coordPtG (z : SqMat d) (q : D × ℝ) : q.2 - TighterWindow.frobPair z q.1.1 = alphaZ z ⬝ᵥ coordPt q.1.1 q.2 - z.trace",
+   "statement": "resid_coordPtG (z : SqMat d) (q : D × ℝ) : q.2 - TighterWindow.frobPair z q.1.1 = alphaZ z ⬝ᵥ coordPt q.1.1 q.2 - z.trace",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.resid_coordPtG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "looValue_eq_minG",
+   "kind": "lean_decl",
+   "signature": "looValue_eq_minG {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDomG D) (hmin : ∀ p, pV p ∈ coordDomG D → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) p) : looValue D TighterWindow.frobPair frobRidge Bm Z i β γ = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar",
+   "statement": "looValue_eq_minG {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDomG D) (hmin : ∀ p, pV p ∈ coordDomG D → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) p) : looValue D TighterWindow.frobPair frobRidge Bm Z i β γ = looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.looValue_eq_minG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "insertionCost_eq_insertionG",
+   "kind": "lean_decl",
+   "signature": "insertionCost_eq_insertionG (hBnn : ∀ θ ∈ D, 0 ≤ Bm θ) (hn : 0 < n) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDomG D) (hmin : ∀ p, pV p ∈ coordDomG D → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) p) (z : SqMat d) : insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z = insertion (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) (coordDomG D) pstar (alphaZ z) (pstar (Sum.inr ()) - TighterWindow.frobPair z (coordθ (pV pstar))) n",
+   "statement": "insertionCost_eq_insertionG (hBnn : ∀ θ ∈ D, 0 ≤ Bm θ) (hn : 0 < n) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) {pstar : (Iy d) → ℝ} (hfeas : pV pstar ∈ coordDomG D) (hmin : ∀ p, pV p ∈ coordDomG D → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) p) (z : SqMat d) : insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z = insertion (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) (coordDomG D) pstar (alphaZ z) (pstar (Sum.inr ()) - TighterWindow.frobPair z (coordθ (pV pstar))) n",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.insertionCost_eq_insertionG",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ks_row_local_generic",
+   "kind": "lean_decl",
+   "signature": "ks_row_local_generic {D : Set (SqMat d)} {Bm : SqMat d → ℝ} (hD : ∀ θ ∈ D, θ.IsHermitian ∧ θ.trace = d) (hBnn : ∀ θ ∈ D, 0 ≤ Bm θ) (hconv : Convex ℝ (coordDomG D)) (Kf : (Fin (dirDim d) → ℝ) → Matrix (Fin (dirDim d)) (Fin (dirDim d)) ℝ) (hKs : ∀ c, (Kf c).IsSymm) (hKpsd : ∀ c ∈ coordDomG D, ∀ v, 0 ≤ v ⬝ᵥ (Kf c *ᵥ v)) (hBLD : ∀ c ∈ coordDomG D, BarrierLineData (coordBG Bm) (coordDomG D) c (Kf c)) (hd : 0 < d) (hn : 0 < n) (Z : Fin n → SqMat d) (i : Fin n) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) (hexist : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ coordDomG D ∧ ∀ p, pV p ∈ coordDomG D → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) p) : ∃ (θs : SqMat d) (bs : ℝ) (H : Matrix (Iy d) (Iy d) ℝ), θs ∈ D ∧ looValue D TighterWindow.frobPair frobRidge Bm Z i β γ = looF TighterWindow.frobPair frobRidge Z i β θs bs + γ * Bm θs ∧ H.IsSymm ∧ (∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) ∧ (∀ z, 0 ≤ alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)) ∧ (∀ z, 0 ≤ insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z) ∧ (∀ z, insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z ≤ (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * n)) ∧ (64 ≤ n * γ → ∀ z, (bs - TighterWindow.frobPair z θs) ^ 4 ≤ n * γ → |insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z - (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * (n + alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)))| ≤ 2 * |bs - TighterWindow.frobPair z θs| ^ 3 / (√γ * n * √n))",
+   "statement": "**`hloc` and (36) for a general barrier on the trace-`d` slice.** | ks_row_local_generic {D : Set (SqMat d)} {Bm : SqMat d → ℝ} (hD : ∀ θ ∈ D, θ.IsHermitian ∧ θ.trace = d) (hBnn : ∀ θ ∈ D, 0 ≤ Bm θ) (hconv : Convex ℝ (coordDomG D)) (Kf : (Fin (dirDim d) → ℝ) → Matrix (Fin (dirDim d)) (Fin (dirDim d)) ℝ) (hKs : ∀ c, (Kf c).IsSymm) (hKpsd : ∀ c ∈ coordDomG D, ∀ v, 0 ≤ v ⬝ᵥ (Kf c *ᵥ v)) (hBLD : ∀ c ∈ coordDomG D, BarrierLineData (coordBG Bm) (coordDomG D) c (Kf c)) (hd : 0 < d) (hn : 0 < n) (Z : Fin n → SqMat d) (i : Fin n) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) (hexist : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ coordDomG D ∧ ∀ p, pV p ∈ coordDomG D → looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) pstar ≤ looObj (quadA Z i β) (quadG Z i) (quadC Z i β) γ (coordBG Bm) p) : ∃ (θs : SqMat d) (bs : ℝ) (H : Matrix (Iy d) (Iy d) ℝ), θs ∈ D ∧ looValue D TighterWindow.frobPair frobRidge Bm Z i β γ = looF TighterWindow.frobPair frobRidge Z i β θs bs + γ * Bm θs ∧ H.IsSymm ∧ (∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) ∧ (∀ z, 0 ≤ alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)) ∧ (∀ z, 0 ≤ insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z) ∧ (∀ z, insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z ≤ (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * n)) ∧ (64 ≤ n * γ → ∀ z, (bs - TighterWindow.frobPair z θs) ^ 4 ≤ n * γ → |insertionCost D TighterWindow.frobPair frobRidge Bm Z i β γ z - (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * (n + alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)))| ≤ 2 * |bs - TighterWindow.frobPair z θs| ^ 3 / (√γ * n * √n))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_generic.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ks_row_local_generic",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "box_det_le",
+   "kind": "lean_decl",
+   "signature": "box_det_le {R : SqMat d} (hR : R ∈ boxDomain d m M) : (R - m • (1 : SqMat d)).det ≤ (M - m) ^ d ∧ (M • (1 : SqMat d) - R).det ≤ (M - m) ^ d",
+   "statement": "box_det_le {R : SqMat d} (hR : R ∈ boxDomain d m M) : (R - m • (1 : SqMat d)).det ≤ (M - m) ^ d ∧ (M • (1 : SqMat d) - R).det ≤ (M - m) ^ d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_box.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.box_det_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coordDomG_box_iff",
+   "kind": "lean_decl",
+   "signature": "coordDomG_box_iff (c : Fin (dirDim d) → ℝ) : c ∈ coordDomG (boxDomain d m M) ↔ (coordθ c - m • 1).PosDef ∧ (M • 1 - coordθ c).PosDef",
+   "statement": "coordDomG_box_iff (c : Fin (dirDim d) → ℝ) : c ∈ coordDomG (boxDomain d m M) ↔ (coordθ c - m • 1).PosDef ∧ (M • 1 - coordθ c).PosDef",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_box.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.coordDomG_box_iff",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "continuousOn_coordBG_box",
+   "kind": "lean_decl",
+   "signature": "continuousOn_coordBG_box : ContinuousOn (fun p : (Iy d) → ℝ => coordBG (boxBarrier m M) (pV p)) {p | pV p ∈ coordDomG (boxDomain d m M)}",
+   "statement": "continuousOn_coordBG_box : ContinuousOn (fun p : (Iy d) → ℝ => coordBG (boxBarrier m M) (pV p)) {p | pV p ∈ coordDomG (boxDomain d m M)}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_box.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.continuousOn_coordBG_box",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "exists_minimizer_box",
+   "kind": "lean_decl",
+   "signature": "exists_minimizer_box (hm : m < 1) (hM : 1 < M) {A : Matrix (Iy d) (Iy d) ℝ} {β lam γ : ℝ} (hβ : 0 < β) (hl : 0 < lam) (hγ : 0 < γ) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ coordDomG (boxDomain d m M) ∧ ∀ p, pV p ∈ coordDomG (boxDomain d m M) → looObj A g c₀ γ (coordBG (boxBarrier m M)) pstar ≤ looObj A g c₀ γ (coordBG (boxBarrier m M)) p",
+   "statement": "exists_minimizer_box (hm : m < 1) (hM : 1 < M) {A : Matrix (Iy d) (Iy d) ℝ} {β lam γ : ℝ} (hβ : 0 < β) (hl : 0 < lam) (hγ : 0 < γ) (hA : ∀ x, ridgeForm β lam x ≤ x ⬝ᵥ (A *ᵥ x)) (g : (Iy d) → ℝ) (c₀ : ℝ) : ∃ pstar : (Iy d) → ℝ, pV pstar ∈ coordDomG (boxDomain d m M) ∧ ∀ p, pV p ∈ coordDomG (boxDomain d m M) → looObj A g c₀ γ (coordBG (boxBarrier m M)) pstar ≤ looObj A g c₀ γ (coordBG (boxBarrier m M)) p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_box.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.exists_minimizer_box",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "ks_row_local_box",
+   "kind": "lean_decl",
+   "signature": "ks_row_local_box (hm : m < 1) (hM : 1 < M) (hd : 0 < d) (hn : 0 < n) (Z : Fin n → SqMat d) (i : Fin n) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) : ∃ (θs : SqMat d) (bs : ℝ) (H : Matrix (Iy d) (Iy d) ℝ), θs ∈ boxDomain d m M ∧ looValue (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ = looF TighterWindow.frobPair frobRidge Z i β θs bs + γ * boxBarrier m M θs ∧ H.IsSymm ∧ (∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) ∧ (∀ z, 0 ≤ alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)) ∧ (∀ z, 0 ≤ insertionCost (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ z) ∧ (∀ z, insertionCost (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ z ≤ (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * n)) ∧ (64 ≤ n * γ → ∀ z, (bs - TighterWindow.frobPair z θs) ^ 4 ≤ n * γ → |insertionCost (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ z - (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * (n + alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)))| ≤ 2 * |bs - TighterWindow.frobPair z θs| ^ 3 / (√γ * n * √n))",
+   "statement": "**`hloc` and (36) on the spectral box** (`0 < m < 1 < M`, barrier `B_{m,M}`). | ks_row_local_box (hm : m < 1) (hM : 1 < M) (hd : 0 < d) (hn : 0 < n) (Z : Fin n → SqMat d) (i : Fin n) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) : ∃ (θs : SqMat d) (bs : ℝ) (H : Matrix (Iy d) (Iy d) ℝ), θs ∈ boxDomain d m M ∧ looValue (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ = looF TighterWindow.frobPair frobRidge Z i β θs bs + γ * boxBarrier m M θs ∧ H.IsSymm ∧ (∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) ∧ (∀ z, 0 ≤ alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)) ∧ (∀ z, 0 ≤ insertionCost (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ z) ∧ (∀ z, insertionCost (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ z ≤ (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * n)) ∧ (64 ≤ n * γ → ∀ z, (bs - TighterWindow.frobPair z θs) ^ 4 ≤ n * γ → |insertionCost (boxDomain d m M) TighterWindow.frobPair frobRidge (boxBarrier m M) Z i β γ z - (bs - TighterWindow.frobPair z θs) ^ 2 / (2 * (n + alphaZ z ⬝ᵥ (H⁻¹ *ᵥ alphaZ z)))| ≤ 2 * |bs - TighterWindow.frobPair z θs| ^ 3 / (√γ * n * √n))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/ks_prop_2_14_box.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.KS214.ks_row_local_box",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  }
+ ],
+ "conditional_files": [],
+ "remaining_statement": [
+  "None for hloc / (36) on R_d° (ks_row_local_actual) and on the spectral box (ks_row_local_box). (37) not formalized (unused). Integrabilities, ∫r⁴, ∫(ℓ-ℓ̄)² of A02's RowLocalG are outside this deliverable."
+ ]
+}

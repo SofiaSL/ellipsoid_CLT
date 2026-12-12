@@ -1,0 +1,129 @@
+{
+ "worker_id": "A14",
+ "summary": "G-side V input of KSRowInput formalized unconditionally. Coordinates of rowFeatG X in a symmetric orthonormal family b are sqrt(2/d)·(gB b)·y with y=embedMat⁻¹ X ~ stdGaussianPi(d*d), gB b·(gB b)^T=I; A02's prop_2_16_gauss_hessian then gives prop_2_16_lawG. Common mean E_W ℓ = E_G ℓ proved via integral_quadratic_eq_of_moments + A10's moments_lawW/lawG + polarization. V_bound_both (exact let-form requested by A10) packages integrabilities and both V bounds with V = 2β⁻²N(√(30000/d)/(2/d)+1)²; V_input_rowG adds √V ≤ c_V β⁻¹ d√d via A02's sqrt_V_le.",
+ "proved": [
+  "gB_mul_transpose",
+  "coordZ_rowFeatG_embedMat",
+  "lawG_eq_map",
+  "prop_2_16_lawG",
+  "integrable_ellZ_sub_sq_lawG",
+  "integrable_ellZ_sub_sq_lawW",
+  "integral_ellZ_lawW_eq_lawG",
+  "V_bound_both",
+  "V_input_rowG"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.gB_mul_transpose",
+   "statement": "B B^T = I for B_{jk} = b_j(matIdx k), b orthonormal",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.coordZ_rowFeatG_embedMat",
+   "statement": "<rowFeatG(embedMat y), b_j> = sqrt(2/d) (B y)_j, i.e. coordZ b ∘ rowFeatG ∘ embedMat = gaussY sqrt(2/d) (gB b)",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.lawG_eq_map",
+   "statement": "KSMean.lawG d = (stdGaussianPi (d*d)).map (rowFeatG ∘ embedMat)",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.prop_2_16_lawG",
+   "statement": "∫ (ellZ b (blocks H⁻¹) - E_G)^2 dlawG ≤ 2 β⁻² N (√2+1)^2 (same hyps as prop_2_16_lawW; λ=σ²=2/d)",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.integrable_ellZ_sub_sq_lawG",
+   "statement": "Integrable ((ellZ b Q v c z - m)^2) (lawG d)",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.integrable_ellZ_sub_sq_lawW",
+   "statement": "Integrable ((ellZ b Q v c z - m)^2) (lawWg (stdGaussianPoint d) quadFeature)",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.integral_ellZ_lawW_eq_lawG",
+   "statement": "E_W ellZ = E_G ellZ for symmetric orthonormal b (covariance matching)",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.V_bound_both",
+   "statement": "let ℓ := ellZ b (blockQ H⁻¹) (blockV H⁻¹) (blockC H⁻¹); ℓbar := E_W ℓ: both integrabilities and ∫(ℓ-ℓbar)^2 ≤ 2β⁻²N(√(30000/d)/(2/d)+1)^2 under lawW and lawG",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSMeanGen.V_input_rowG",
+   "statement": "∃ V>0, √V ≤ √2(√7500+1)/β·(d√d) (N ≤ d²) and the four V facts of V_bound_both with ≤ V",
+   "file": "tighter/ks_row_vgauss.lean",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "build": {
+  "commands": [
+   "lake env lean tighter/ks_row_vgauss.lean (exit 0, no errors)",
+   "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.ks_row_vgauss (exit 0)"
+  ],
+  "axiom_check": "scratch file #print axioms: [propext, Classical.choice, Quot.sound] for all listed"
+ },
+ "conditional": [],
+ "open_gaps": [
+  "None for the V input. Remaining KSRowInput items (A10): instantiate b := KS214.dirE, N := dirDim d (needs dirDim d ≤ d² and 1 ≤ dirDim d, i.e. d ≥ 2), identify A05's leverage with ellZ dirE (blocks H⁻¹), and 0 ≤ ℓbar / ℓ ≥ 0 if required by RowLocalG."
+ ],
+ "interface_offers": [
+  "theorem V_bound_both (hd : 0 < d) {β} (hβ : 0 < β) (hN : 1 ≤ N) (b : Fin N → Mat d) (hsym : ∀ j, (b j).IsHermitian) (hb : ∀ j l, ∑ a, ∑ c, b j a c * b l a c = if j = l then 1 else 0) (H : Matrix (Fin N ⊕ Unit) (Fin N ⊕ Unit) ℝ) (hHs : H.IsSymm) (hH : ∀ x, ridgeForm β (2 / d) x ≤ x ⬝ᵥ (H *ᵥ x)) : let ℓ := ellZ b (blockQ H⁻¹) (blockV H⁻¹) (blockC H⁻¹); let ℓbar := ∫ z, ℓ z ∂lawWg (stdGaussianPoint d) quadFeature; Integrable (fun z => (ℓ z - ℓbar)^2) lawW ∧ Integrable (...) (KSMean.lawG d) ∧ ∫ (ℓ-ℓbar)^2 ∂lawW ≤ V0 ∧ ∫ (ℓ-ℓbar)^2 ∂lawG ≤ V0, V0 = 2*(β^2)⁻¹*N*(√(30000/d)/(2/d)+1)^2",
+  "theorem prop_2_16_lawG (same hyps as prop_2_16_lawW) : ∫ (ellZ .. - E_G ellZ)^2 ∂KSMean.lawG d ≤ 2*(β^2)⁻¹*N*(√2+1)^2",
+  "theorem integral_ellZ_lawW_eq_lawG (hd) b hsym Q v c : ∫ ellZ ∂lawW = ∫ ellZ ∂lawG"
+ ],
+ "interface_requests": [],
+ "files": [
+  "tighter/ks_row_vgauss.lean",
+  "round_parallel_lean/math/upper/vgauss/ledger_A14.json",
+  "round_parallel_lean/math/upper/vgauss/report_A14.json"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "schema_version": "ellipsoid-slack-attempt/1.0",
+ "agent_tag": "C-lower-certificate",
+ "route": "Lower side via an explicit primal certificate (common-level X with lambda_min(X)>=3 s_d) at m_-=floor((1-f)mu_d). Steps: (i) exact convex-duality characterization of tau>=s in the actual model (new, deterministic); (ii) exact margin-to-radial-distortion equivalence (new, deterministic); (iii) quantitative test of the least-norm anchor (diagnostic); (iv) audit of the two 2026 preprints that claim the fixed-slack / loglog-slack lower side, to see whether either supplies a usable certificate at f=d^(-c).",
+ "verdict": "quantified_obstruction",
+ "proved_slack": null,
+ "failure_probability": null,
+ "theorem": {
+  "status": "No count-window theorem proved. Two new deterministic lemmas (L1, L2) proved; they restate the needed certificate exactly but do not produce it.",
+  "strongest_lower_side_known_to_me": "Inherited, NOT audited, NOT polynomial: arXiv:2608.12415 (Sharp Phase Transition for Ellipsoid Fitting), Theorem 1.1 with Remark 1.3: for v_i ~ N(0,I_d/d) iid and m<=(1-eps_d)d^2/4 with eps_d=1/poly(log log d), a fit exists with probability 1-o_d(1) (no explicit failure rate stated in the parts read). arXiv:2608.10184 (Misiakiewicz-Wen) abstract: for limsup m/d^2=alpha*<1/4 fixed, a fit with all eigenvalues in a fixed interval [lambda_-(alpha*),lambda_+(alpha*)] subset (0,inf) exists with probability ->1; no dependence of lambda_- on 1/4-alpha* stated in the abstract. Neither reaches f=d^(-c) or (log d)^(-c).",
+  "conditional_read_off": "CONDITIONAL (on an unverified preprint plus an unverified margin claim): if the 2608.12415 witness at m=(1-eps_d)mu_d has lambda_min(normalized X)>=3 s_d with s_d>>d^(-1/4) sqrt(log d) with probability >=p0 (the paper says truncation gives 'a positive definite matrix' at vanishing slack, Section 5 intro / Section 6, not audited), then the accepted tail gives P(no fit at m=(1-eps_d)mu_d) <= C log(ed)/(sqrt(d) s_d^2)+C d^(-25), an explicit rate for the loglog window. This is a rate upgrade only, not a polynomial window."
+ },
+ "proof": {
+  "L1_proof": "Setup: on the full-rank event, A={X in Sym_d: Tr X=d, g_i^T X g_i = g_j^T X g_j for all i,j} is a nonempty affine set; tau=max_{X in A} lambda_min(X) is attained. For 0<=s<1 put K_s={X: Tr X=d, X>=sI}, compact convex. tau>=s iff A meets K_s. Direction space of A is D={x: Tr x=0, <g_ig_i^T-g_jg_j^T,x>=0}; D^perp=span{I} + W, W={M_w=sum_i w_i g_i g_i^T: sum_i w_i=0}. (=>) If X in A cap K_s and w in 1-perp, then <M_w,X>=c*sum w_i=0 where c is the common level, while X=sI+(1-s)d*P with P a density, so 0=<M_w,X> >= s Tr M_w+(1-s)d lambda_min(M_w). (<=) If A cap K_s is empty, strict separation of a closed affine set from a disjoint compact convex set gives H with sup_A<H,.> < min_{K_s}<H,.>; H must be constant on A, so H in D^perp, H=aI+M_w; the aI part is constant on both sets (trace d), so WLOG H=M_w (replace w by -w if needed) and min_{K_s}<M_w,X> > 0 = value on A, i.e. s Tr M_w+(1-s)d lambda_min(M_w) > 0. Hence: tau>=s iff for every w in 1-perp, lambda_min(M_w) <= -(s/(1-s)) Tr(M_w)/d. Sanity: s=-kappa/(1-kappa) recovers D1 (M_w>=kappa I, Tr M_w=d => tau<=-kappa/(1-kappa)).",
+  "L2_proof": "For delta>0 with delta*max_i R_i<1: if S~>=delta I and g_i^T S~ g_i=1 for all i, then S0=S~-delta I>=0 and g_i^T S0 g_i=1-delta R_i, so with h_i=g_i/sqrt(1-delta R_i) one has h_i^T S0 h_i=1. Conversely any PSD fit S0 of the h_i gives S~=S0+delta I >= delta I fitting the g_i. Normalizing X=d S~/Tr S~ gives lambda_min(X)>=d delta/Tr S~. With R_i=d+sqrt(2d) xi_i and delta=beta/d, the new squared radii R'_i=R_i/(1-beta R_i/d) have relative fluctuation (1/(1-beta)) sqrt(2/d) xi_i+O(1/d): a margin beta is exactly a fit for the same directions u_i with radial spread inflated by 1/(1-beta).",
+  "anchor_obstruction": "Y=I-T^dagger b. A proved certificate from Y needs ||T^dagger b||_op<=1-3s_d. The only proved bound in the band d^2/5<=m<=3d^2/10 is || ||Y-I||_op 1_G ||_L4 <= C sqrt(L_d) (accepted), which does not give <1. Diagnostic (numerics only, d=40,80, 3 reps): lambda_min(Y)=0.28 at m=0.05d^2, 0.13 at 0.08d^2, ~0.01 at 0.10d^2, -0.05 at 0.12d^2, -0.24 at 0.15d^2, -0.52 at 0.20d^2, stable in d; ||Y-I||_F/sqrt(d) is about 0.52 at 0.10d^2, consistent with ||Y-I||_op ~ 2||Y-I||_F/sqrt(d) (semicircle edge). So the anchor itself dies at about d^2/10; any certificate at (1-f)d^2/4 needs a correction Delta in ker T with ||Delta||_op of order 1, i.e. a genuinely nonlinear construction.",
+  "why_corrections_stall": "By L1 the margin certificate is equivalent to a uniform statement over the (m-2)-dimensional set {w in 1-perp: Tr M_w=d}: sup lambda_min(M_w) <= -kappa_d. This is an escape-through-the-mesh statement for the subspace W spanned by rank-one differences. Gordon/CGMT controls it for Gaussian-spanned subspaces, and for those the kinematic threshold has only O(d) additive error, i.e. f~d^(-1). For W the rows are not Gaussian, and no comparison with rates is available. The two known routes that reach the threshold for the actual rows (Gaussian-equivalence universality in 2608.10184, graph-matrix analysis of the iteration Q_{i+1}=Q_0+(1/(1-gamma))Pi_S^perp(F(Q_i)-Q_i-C_F I)-(F(Q_i)-Q_i-C_F I), F(x)=max(2x,0), in 2608.12415, Remark 2.2) lose the rate. In the 2608.12415 route the parts read use truncation degree q=polylog(d) (Lemma 4.10, Section 4.2; q=Theta(log^4 d) in Lemma 4.3, needs q<<d^delta), and slack is handled in Section 6 (not read). HEURISTIC accounting: F has a kink, so its Chebyshev tail in L2(semicircle) after degree J is about J^(-3/2); shape-norm bounds for degree-J graph matrices carry J^(O(J)) combinatorial factors against d^(-1/2) gains, forcing J<=c log d/log log d and slack at best a power of J. This explains a (log d)^(-c) or (log log d)^(-c) slack and shows d^(-c) needs a different mechanism."
+ },
+ "dependencies": [
+  {
+   "id": "PRIMAL-CERTIFICATE, MEAN-AMPLIFICATION, hard-margin tail",
+   "source": "ellipsoid_endpoint_mean_handoff.json (accepted)",
+   "use": "reductions only; not new"
+  },
+  {
+   "id": "arXiv:2608.12415 Thm 1.1, Thm 1.2, Remark 1.3, Remark 2.2, Lemmas 4.3/4.10",
+   "status": "inherited, unaudited preprint",
+   "normalization": "v_i~N(0,I_d/d); fit for scaled points equals fit for g_i with S rescaled by d, same threshold d^2/4; o_d(1)=1/poly(log log d) per Remark 1.3"
+  },
+  {
+   "id": "arXiv:2608.10184 abstract (Misiakiewicz-Wen)",
+   "status": "inherited, unaudited; fixed alpha*<1/4",
+   "normalization": "x_i~N(0,I_d), fit x^T S x=d, same as ours"
+  },
+  {
+   "id": "Hahn-Banach strict separation (closed convex vs compact convex, disjoint)",
+   "status": "standard"
+  }
+ ],
+ "new_lemmas": [
+  {
+   "id": "L1 (polar characterization of the hard margin)",
+   "status": "proved, deterministic, actual model, on full-rank event",
+   "statement": "For 0<=s<1: tau>=s iff for every w in R^m with sum w_i=0, lambda_min(sum_i w_i g_i g_i^T) <= -(s/(1-s)) * Tr(sum_i w_i g_i g_i^T)/d. In particular P(tau(m_-)>=3 s_d)>=p0 is equivalent to P(sup{lambda_min(M): M in W, Tr M=d} <= -3s_d/(1-3s_d))>=p0, W the (m-1)-dim span of differences g_ig_i^T-g_jg_j^T."
+  },
+  {
+   "id": "L2 (margin equals radial distortion)",
+   "status": "proved, deterministic",
+   "statement": "For 0<delta<1/max_i R_i: the g_i admit a fit S~>=delta I iff the points g_i/sqrt(1-delta R_i) admit a PSD fit. Normalized margin lambda_min(dS~/Tr S~)>=d delta/Tr S~. With delta=beta/d the relative radial fluctuations are multiplied by 1/(1-beta)+O(d^(-1/2)) with the directions unchanged."
+  },
+  {
+   "id": "D-anchor (diagnostic only)",
+   "status": "heuristic/numerical",
+   "statement": "lambda_min(Y) crosses 0 near m=0.10 d^2 (d=40,80); the least-norm anchor cannot be the certificate above about d^2/10."
+  }
+ ],
+ "remaining_gaps": [
+  {
+   "gap": "Constant-probability certificate at m_-",
+   "needed": "P(sup_{w in 1-perp, Tr M_w=d} lambda_min(M_w) <= -kappa_d)>=p0 with kappa_d>>d^(-1/4) sqrt(log d) (e.g. kappa_d=d^(-3/16)) at m=floor((1-d^(-1/8))mu_d)",
+   "proved": "only for m<=d^2/C (literature: Kane-Diakonikolas, Hsieh-Kothari-Potechin-Xu, Bandeira-Maillard-Mendelson-Paquette, Tulsiani-Wu; C~1000 safe per 2608.12415 intro); fixed slack (2608.10184, unaudited); slack 1/poly(log log d) (2608.12415, unaudited, margin size not checked)",
+   "shortfall": "from slack 1/poly(loglog d) to d^(-1/8): super-polylogarithmic"
+  },
+  {
+   "gap": "Anchor operator norm",
+   "needed": "||T^dagger b||_op<=1-3s_d",
+   "proved": "<=C sqrt(L_d) in L4 on G",
+   "shortfall": "fails for m above about d^2/10 even numerically"
+  },
+  {
+   "gap": "Gaussian comparison for the escape statement in L1",
+   "needed": "a rate-explicit comparison of sup_{M in W, Tr M=d} lambda_min(M) between rank-one-spanned W and a Gaussian-spanned reference, with error o(d^(-1/8))",
+   "proved": "none; covariance matching alone does not suffice (handoff guard)"
+  }
+ ],
+ "audit": "Signs: L1 at s=0 gives fit iff no nonzero PSD-ish M_w with positive trace, which is the Gordan alternative; at s<0 it recovers D1. Strict versus nonstrict: tau is attained, so tau>=s iff A meets K_s. Separation needs A nonempty (full-rank event, probability 1 for large d) and K_s compact (s<1). L2: requires delta R_i<1 for all i; with delta=beta/d and max R_i<=3d/2 on G, any beta<2/3 is fine. Literature: only abstracts and partial HTML were read; no theorem in 2608.12415 or 2608.10184 was audited, so all uses are labeled inherited or unaudited, and no window is claimed. Numerics: small d, few reps, diagnostic only. Nothing labeled proved depends on numerics or preprints.",
+ "recommended_next": "Cheapest next estimate: read Section 6 of arXiv:2608.12415 and extract the explicit d-dependence of its truncation error. Concretely, does its witness at slack eps have lambda_min>=c*eps with failure probability <=d^(-c) for truncation degree J and iteration depth k, with errors of the form J^(-a)+k*J^(O(J)) polylog(d) d^(-1/2)? If yes, optimizing J~log d/log log d gives an explicit (log d)^(-c) lower-side window with explicit rate via PRIMAL-CERTIFICATE plus the accepted tail. A polynomial window d^(-c) needs a mechanism without J^(O(J)) losses, e.g. a rate-explicit Gaussian-equivalence for the escape statement L1. Alternatively, L2 reduces the margin question to the fit threshold for inflated radial spread; a monotone coupling in radial spread would turn any exact-fit window into a margin window."
+}

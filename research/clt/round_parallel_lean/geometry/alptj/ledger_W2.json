@@ -1,0 +1,200 @@
+[
+ {
+  "name": "alptj_lemma52",
+  "kind": "lean_decl",
+  "statement": "L4 = ALPTJ Lemma 5.2 (r=1): for 1≤m≤N, 0<ε≤1, 0<α, 0<ψ, H1, net hypotheses, m*2*log(12eN/(mε)) ≤ L: P{X | ∃ a, AmLe X m a ∧ ∃ F, |F|≤m, ∃ E⊆F, ∃ z∈net F, ψαLa < Σ_k (Σ_{i∈E} z_i X_ik)(Σ_{j∈F\\E} z_j X_jk)} ≤ ofReal(exp(-(L/2)))",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_lemma52",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "net : Finset (Fin N) → Finset (Fin N → ℝ) with card (net F) ≤ (3/ε)^|F| and each z ∈ net F: supp z ⊆ F, ∑ z² ≤ 1, ∀ i, |z i| ≤ α (the paper's N(F,ε,α) ⊆ B₂ ∩ αB∞ ∩ R^F; the ε-net property itself is not needed)"
+ },
+ {
+  "name": "alptj_lemma52_count",
+  "kind": "lean_decl",
+  "statement": "L4 with explicit count: same event ≤ ofReal((12eN/(mε))^m · exp(-L)), needs only 0 ≤ L",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_lemma52_count",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "net : Finset (Fin N) → Finset (Fin N → ℝ) with card (net F) ≤ (3/ε)^|F| and each z ∈ net F: supp z ⊆ F, ∑ z² ≤ 1, ∀ i, |z i| ≤ α (the paper's N(F,ε,α) ⊆ B₂ ∩ αB∞ ∩ R^F; the ε-net property itself is not needed)"
+ },
+ {
+  "name": "alptj_lemma53",
+  "kind": "lean_decl",
+  "statement": "L5 = ALPTJ Lemma 5.3 (r=1): for 1≤k≤N, 1≤m≤N, 0<ε≤1, α,β,L,ψ>0, B finite set of m-sparse x with Σx²≤β²: P{X | ∃ a, AmLe X m a ∧ ∃ F, |F|≤k, ∃ x∈B, ∃ z∈net F, ψαβLa < Σ_l (Σ_{i∈F} z_i X_il)(Σ_{j∈Fᶜ} x_j X_jl)} ≤ ofReal(|B| (6eN/(kε))^k exp(-(L/2)))",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_lemma53",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "net : Finset (Fin N) → Finset (Fin N → ℝ) with card (net F) ≤ (3/ε)^|F| and each z ∈ net F: supp z ⊆ F, ∑ z² ≤ 1, ∀ i, |z i| ≤ α (the paper's N(F,ε,α) ⊆ B₂ ∩ αB∞ ∩ R^F; the ε-net property itself is not needed)"
+ },
+ {
+  "name": "alptj_lemma53_strong",
+  "kind": "lean_decl",
+  "statement": "L5 with exp(-L) in place of exp(-L/2)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_lemma53_strong",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "net : Finset (Fin N) → Finset (Fin N → ℝ) with card (net F) ≤ (3/ε)^|F| and each z ∈ net F: supp z ⊆ F, ∑ z² ≤ 1, ∀ i, |z i| ≤ α (the paper's N(F,ε,α) ⊆ B₂ ∩ αB∞ ∩ R^F; the ε-net property itself is not needed)"
+ },
+ {
+  "name": "alptj_w2_markov",
+  "kind": "lean_decl",
+  "statement": "for fixed w, product law of independent b_j with H1, |c_j|≤1: P(ψL‖w‖ < ⟨w, Σ c_j b_j⟩) ≤ 2^{#{c_j≠0}} e^{-L}",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_markov",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "alptj_w2_cond",
+  "kind": "lean_decl",
+  "statement": "conditioning: W measurable, depending only on X_E, c=0 on E, |c|≤1: Measure.pi ν {ψL‖W X‖ < ⟨W X, Σ c_j X_j⟩} ≤ ofReal(2^{#{c≠0}} e^{-L})",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_cond",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "alptj_w2_count",
+  "kind": "lean_decl",
+  "statement": "Σ_{F ⊆ Fin N, |F|≤m} x^{|F|} ≤ (e N x/m)^m for x ≥ 1, 1 ≤ m ≤ N",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_count",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "alptj_w2_norm_le",
+  "kind": "lean_decl",
+  "statement": "AmLe X m a, z m-sparse with Σz² ≤ β², β ≥ 0, 1≤m≤N ⇒ ‖Σ z_i X_i‖ ≤ β a",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_norm_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "alptj_w2_block52",
+  "kind": "lean_decl",
+  "statement": "single (F,E,z) event of L4 ≤ 2^{|F|} e^{-L}",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_block52",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "alptj_w2_block53",
+  "kind": "lean_decl",
+  "statement": "single (F,x,z) event of L5 ≤ 2^{|F|} e^{-L}",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_block53",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "alptj_w2_pow_exp",
+  "kind": "lean_decl",
+  "statement": "Q>0, m*2*log Q ≤ L ⇒ Q^m e^{-L} ≤ e^{-L/2}",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.alptj_w2_pow_exp",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none beyond the explicit arguments"
+ },
+ {
+  "name": "ENNReal.sum_ofReal_triple",
+  "kind": "lean_decl",
+  "statement": "Σ_a Σ_{b∈B a} Σ_{c∈C a} ofReal(g a) = ofReal(Σ Σ Σ g a) for g ≥ 0",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_cross.lean",
+  "declaration_name": "ENNReal.sum_ofReal_triple",
+  "axioms": "not separately printed (used by the audited theorems)",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "colBound_gaussian",
+  "kind": "lean_decl",
+  "statement": "∀ C0>0, ∃ C>0, ∃ φ : ℕ → ℝ≥0∞, Tendsto φ atTop (𝓝 0) ∧ ∀ d N, N ≤ d*d → stdGaussianSample d N {v | ∃ I, (I.card:ℝ) ≤ C0 d log d ∧ ¬ColBound v I (C² d log²d)} ≤ φ d  (C = 2√(12C0+8), φ d = exp(-d) for d ≥ 3)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.colBound_gaussian",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none (unconditional)"
+ },
+ {
+  "name": "colBound_fin",
+  "kind": "lean_decl",
+  "statement": "t ≥ 0: stdGaussianSample d N {∃ I, |I| ≤ s ∧ ¬ColBound v I (4t²)} ≤ ofReal((27(N+1))^s 9^d e^{-t²/2})",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.colBound_fin",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none (unconditional)"
+ },
+ {
+  "name": "colBound_of_net",
+  "kind": "lean_decl",
+  "statement": "deterministic: colBilin v w z ≤ c on 1/4-nets of both unit balls ⇒ ColBound v I (4c²)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.colBound_of_net",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none (unconditional)"
+ },
+ {
+  "name": "bilin_tail",
+  "kind": "lean_decl",
+  "statement": "‖w‖,‖z‖ ≤ 1, t ≥ 0: P(t ≤ Σ_i w_i⟨v_i,z⟩) ≤ e^{-t²/2}",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.bilin_tail",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none (unconditional)"
+ },
+ {
+  "name": "colBound_rate",
+  "kind": "lean_decl",
+  "statement": "scalar exponent bookkeeping for d ≥ 3",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.colBound_rate",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none (unconditional)"
+ },
+ {
+  "name": "count_nine_le",
+  "kind": "lean_decl",
+  "statement": "Σ_{|I|≤s} 9^{|I|} ≤ (27(N+1))^s",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/alptj_w2_colbound.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.count_nine_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none (unconditional)"
+ }
+]

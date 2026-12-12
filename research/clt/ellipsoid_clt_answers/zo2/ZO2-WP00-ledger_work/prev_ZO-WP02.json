@@ -1,0 +1,204 @@
+{
+ "schema_version": "ellipsoid-zero-one-response/1.0",
+ "agent_id": "graph_tensors",
+ "work_package_ids": [
+  "ZO-WP02"
+ ],
+ "answers": [
+  {
+   "question_id": "ZO-WP02-Q01",
+   "status": "proved",
+   "result_summary": "Yes, as an exact device, with the caveat that it only removes the part of b that is exactly linear in Z with a deterministic coefficient. For any deterministic integrable a(theta), r=exp(-int a)>0 gives the exact identity d/dtheta E h(rZ)=E[h'(rZ) r(b-aZ)+(1/2)h''(rZ) r^2 c]. Initial law and all signs are unchanged. The L2-optimal choice is a*(theta)=Cov(b_theta,Z_theta)/Var(Z_theta). It is admissible (int|a*|<infinity) whenever int (Var b)^{1/2}/(Var Z)^{1/2} dtheta<infinity. Var Z_theta is bounded below if the theta-path keeps a nondegenerate width; this is not proved along the path. Two exact structural facts limit what calibration can do. (i) At theta=0, E[b_0|rows]=E[c_0|rows]=0 exactly, because no row depends on the angles u_i at theta=0. So no deterministic linear part exists at theta=0 and a*(0)=0 is forced. (ii) The residual that must be bounded for ZO-L04 is not the variance-orthogonal residual but its conditional mean on the cutoff window (Q03). So the integrating factor should be chosen to minimize int sup_window|E(b-aZ|W)|, not the L2 residual.",
+   "precise_statement": "Let a be deterministic, measurable, with int_0^1|a|<infinity, and set r=exp(-int_0^theta a). Then for h in C^2_b: d/dtheta E h(r Z_theta)=E[h'(rZ) r(b_theta-a Z_theta)+(1/2)h''(rZ) r^2 c_theta]. r(0)=1, so W_0=Z_0, and sign(W_theta)=sign(Z_theta). The fixed-alpha endpoint sign transfer (polar_anticoncentration.endpoint_sign) applies to W_1 unchanged, and no bound on r(1) is needed. Moreover E[b_0|F_0]=E[c_0|F_0]=0, where F_0=sigma(T_i,s_i,H_i0).",
+   "definitions_and_units": "Path and units (analytic_core.angular_interpolation/response_closure; the review's sign convention is binding). B_i(theta)=T_i e+s_i[sqrt(theta)U_i+sqrt(1-theta)H_i0], with Q_i=T_i e+s_i U_i, where U_i is a function of the direction u_i=g_i/||g_i|| only, normalized so that Cov U_i=Id on Sym0. T_i and s_i depend only on ||g_i||, s_i^2=(||g_i||^2/d)^2 d/(d+2). V_theta is the regularized value (lambda=1, beta=d^2, mu=d^-4 or d^-5). Z_theta=kappa d V_theta, kappa=16/(9pi^2). y_i=(<B_i,X>+z)/lambda, sum_i y_i=0, Y:=X-I, which is traceless because Tr X=d. W:=exp(-beta X)/Tr exp(-beta X) (PSD, trace 1), W_0=W-I/d. Stein kernel: S_U(A,C)=(d+2)[u^T(AC+CA)u/2-(u^TAu)(u^TCu)]. Angular bracket: Gamma_i(W'):=(S_Ui-Id):(W' (x) W')=(d+2)[u_i^T W'^2 u_i-(u_i^T W' u_i)^2]-||W'||_F^2 for traceless W'. For an operator K on Sym0, Gamma_i^K:=(S_Ui-Id):K=(d+2)[u_i^T calK u_i-K[(u_iu_i^T)_0,(u_iu_i^T)_0]]-Tr K, with calK=sum_jk K_jk E_jE_k (the WP05 calM contraction). Fields: b_theta=(kappa d/2)sum_i s_i^2(S_Ui-Id):D_i0^2V, c_theta=(kappa d)^2 sum_i s_i^2<D_i0V,(S_Ui-Id)D_i0V>, and d/dtheta E h(Z)=E[h'(Z)b+(1/2)h''(Z)c]. Calibration r(theta)=exp(-int_0^theta a), W_theta:=r Z_theta (this W is a scalar, distinct from the soft-min matrix W), btilde=r(b-aZ), ctilde=r^2 c.",
+   "quantifiers": "Each fixed d and fixed alpha; theta in [0,1]; moments as justified by the poly(d) budget of quantitative_Gram_exception (E sup_theta(|b|+|c|)^2<=C d^60).",
+   "assumptions": [
+    "Smoothness/integrability of V along the path as in CC-C018 (smooth regularized proxy; never apply the identity to an indicator)."
+   ],
+   "proof": [
+    "Chain rule: d/dtheta h(rZ)=h'(rZ)(r'Z+r dZ/dtheta), and r'=-a r. Taking expectations and applying CC-C018 with test function F=h(r Z) gives E[(1/2)sum s_i^2(S_Ui-Id):D_i0^2 h(rZ)]. With D^2h(rZ)=h' r D^2Z+h'' r^2 DZ(x)DZ, the b and c fields appear with factors r and r^2. The -aZ term comes from r'.",
+    "At theta=0 the rows are T_i e+s_i H_i0. These are functions of the radii and of H_i0, all independent of the directions u_i; hence V, D_i0^2V and D_i0V are F_0-measurable. Since E_u S_U=Id on Sym0 (checked exactly: E[(d+2)(u^TW'^2u-(u^TW'u)^2)]=Tr W'^2, gamma_var.py), conditioning on F_0 kills each row's term.",
+    "a*=Cov(b,Z)/Var Z minimizes E(b-aZ-l)^2 over deterministic (a,l). Cauchy-Schwarz gives |a*|<=(Var b/Var Z)^{1/2}."
+   ],
+   "unproved_dependencies": [
+    "A positive lower bound on Var Z_theta uniformly in theta (needed only if a* is used)."
+   ],
+   "error_bounds": [],
+   "counterexample": null,
+   "numerical_evidence": null,
+   "source_references": [
+    {
+     "source": "ZO-L04 refinements; analytic_core.affine_response_closure; CC-C018",
+     "use": "Path identity and calibration device."
+    }
+   ]
+  },
+  {
+   "question_id": "ZO-WP02-Q02",
+   "status": "conditional_result",
+   "result_summary": "Split result. (1) The width side is a pure MOMENT problem and needs no cancellation. Since D_i0V=-y_i Y exactly, c_theta=(kappa d)^2 sum_i s_i^2 y_i^2 Gamma_i(Y). Using |Gamma_i(Y)|<=(d+2)||Y||_op^2+||Y||_F^2, the KKT identity sum_i y_i B_i0=W_0-mu Y, and the row Gram bound, I prove the deterministic inequality |c_theta|<=kappa^2 d^2 (max_i s_i^2)(||W_0||_F+mu||Y||_F)^2((d+2)||Y||_op^2+||Y||_F^2)/s_*^2, where s_* is the smallest singular value of y -> sum y_i B_i0 on 1-perp. With s_*>=c d (GoodGram), ||Y||_op=O(1), ||Y||_F^2=O(d) and DUAL FLATNESS ||W_0||_F^2=O(1/d), this gives |c|=O(1), hence D(+/-A)=O(1)=o(A^2). Each input must hold in L^p, not O_P, and these L^p versions are unproved. Only ||W_0||_F<=1 is currently known. With it, the bound is O(d), so the known E||y||^2=O(d^-2) is one factor d short of what is needed. (2) The drift side cannot be bounded without cancellation. I derive the exact resummed row Hessian D_i^2V=-w_i(x)w_i/(lambda+q_i)+y_i^2 J_{-i}, which gives b_theta=(kappa d/2)sum_i s_i^2[-Gamma_i(w_i0)/(lambda+q_i)+y_i^2 Gamma_i^{J_{-i}}]. Absolute bounds on both sums are polynomially large: m terms, each controlled at best by (d+2)||.||_op^2/(lambda+q), and ||J||_op up to 1/mu=d^4. So B(+/-A)=o(A) is NOT obtained. The needed cancellation is identified in Q04.",
+   "precise_statement": "(a) PROVED (deterministic, every theta, d>=2, on {s_*>0}): |c_theta|<=kappa^2 d^2 (max_i s_i^2)[(||W_0||_F+mu||Y||_F)/s_*]^2[(d+2)||Y||_op^2+||Y||_F^2]. (b) CONDITIONAL: suppose there are p>1 and K<infinity, independent of d, such that for fixed alpha, sup_theta E[(d^2/s_*^2)^p (d||W_0||_F^2)^p (||Y||_op^2+||Y||_F^2/d)^p (max_i s_i^2)^p; GoodGram] <= K. Then limsup_d int_0^1 E|c_theta| dtheta<=C kappa^2 K^{1/p}. Hence D(+/-A)=O(1)=o(A^2), and the same holds for r^2 c with r bounded. (c) PROVED (exact): b_theta=(kappa d/2)sum_i s_i^2[-Gamma_i(P0 w_i)/(lambda+q_i)+y_i^2 Gamma_i^{J_{-i,00}}], with w_i=X-y_i(J_{-i}bhat_i)_X, q_i=<bhat_i,J_{-i}bhat_i>, bhat_i=(B_i,1), and J_{-i} the inverse of minus the Hessian of the leave-row-i objective in (X,z), evaluated at the full optimizer.",
+   "definitions_and_units": "Path and units (analytic_core.angular_interpolation/response_closure; the review's sign convention is binding). B_i(theta)=T_i e+s_i[sqrt(theta)U_i+sqrt(1-theta)H_i0], with Q_i=T_i e+s_i U_i, where U_i is a function of the direction u_i=g_i/||g_i|| only, normalized so that Cov U_i=Id on Sym0. T_i and s_i depend only on ||g_i||, s_i^2=(||g_i||^2/d)^2 d/(d+2). V_theta is the regularized value (lambda=1, beta=d^2, mu=d^-4 or d^-5). Z_theta=kappa d V_theta, kappa=16/(9pi^2). y_i=(<B_i,X>+z)/lambda, sum_i y_i=0, Y:=X-I, which is traceless because Tr X=d. W:=exp(-beta X)/Tr exp(-beta X) (PSD, trace 1), W_0=W-I/d. Stein kernel: S_U(A,C)=(d+2)[u^T(AC+CA)u/2-(u^TAu)(u^TCu)]. Angular bracket: Gamma_i(W'):=(S_Ui-Id):(W' (x) W')=(d+2)[u_i^T W'^2 u_i-(u_i^T W' u_i)^2]-||W'||_F^2 for traceless W'. For an operator K on Sym0, Gamma_i^K:=(S_Ui-Id):K=(d+2)[u_i^T calK u_i-K[(u_iu_i^T)_0,(u_iu_i^T)_0]]-Tr K, with calK=sum_jk K_jk E_jE_k (the WP05 calM contraction). Fields: b_theta=(kappa d/2)sum_i s_i^2(S_Ui-Id):D_i0^2V, c_theta=(kappa d)^2 sum_i s_i^2<D_i0V,(S_Ui-Id)D_i0V>, and d/dtheta E h(Z)=E[h'(Z)b+(1/2)h''(Z)c]. Calibration r(theta)=exp(-int_0^theta a), W_theta:=r Z_theta (this W is a scalar, distinct from the soft-min matrix W), btilde=r(b-aZ), ctilde=r^2 c.",
+   "quantifiers": "Fixed alpha=+A or -A; d->infinity first, then A->infinity. No uniformity in alpha growing with d is required or claimed.",
+   "assumptions": [
+    "Regularized proxy as in model_and_units.regularized_endpoint (lambda=1, beta=d^2, mu=d^-4).",
+    "GoodGram exceptional event handled by the poly(d) moment budget and P(GoodGram^c)<=exp(-c d) (analytic_core.quantitative_Gram_exception)."
+   ],
+   "proof": [
+    "Gradient: V depends on B_i only through -(1/(2lambda))(<B_i,X>+z)^2, so D_iV=-y_i X by the envelope theorem. Its traceless part is D_i0V=-y_i P0X=-y_i Y, so <D_i0V,(S_Ui-Id)D_i0V>=y_i^2 Gamma_i(Y).",
+    "Bracket bound: 0<=u^TY^2u-(u^TYu)^2<=||Y||_op^2, so |Gamma_i(Y)|<=(d+2)||Y||_op^2+||Y||_F^2.",
+    "KKT: stationarity in X on the trace-d slice gives W-mu(X-I)-sum_i y_i B_i=nu I, and stationarity in z gives sum_i y_i=0. Taking traceless parts, sum_i y_i B_i0=W_0-mu Y. Therefore ||y||_2<=(||W_0||_F+mu||Y||_F)/s_*. Here ||W_0||_F^2=||W||_F^2-1/d<=max_k p_k-1/d, where p_k are the soft-min weights.",
+    "Combine with sum_i s_i^2 y_i^2|Gamma_i|<=(max s^2)||y||^2 max_i|Gamma_i| to get (a). Then (b) follows by Holder's inequality on GoodGram, and from the exp(-cd) probability times the d^60 budget off GoodGram.",
+    "Exact Hessian (c). Write -(1/(2lambda))l^2=min_u[-u l+lambda u^2/2] with l=<B,X>+z. Then V(B)=min_u[lambda u^2/2+Psi(u bhat)], where Psi(Y',w)=max_{X,z}[F_{-i}(X,z)-<Y',X>-wz] is convex, and u*=y_i. Implicit differentiation of lambda u=l(u) gives du=<w_i,dB>/(lambda+q_i), with (dX,dz)=-J_{-i}(u dB_ext+bhat du). Substituting into D^2V[dB,dB]=-<dB,X>du-u<dB,dX> gives -<w_i,dB>^2/(lambda+q_i)+y_i^2 J_{-i}[dB,dB]. A finite-difference check at d=3, m=4 (hess_check.py) agrees to 6 digits on 3 random directions.",
+    "Contracting (c) with (S_Ui-Id) on the traceless block gives the stated b field. The rank-one part gives Gamma_i(P0w_i); the operator part gives Gamma_i^{J}.",
+    "Crude size of b: |Gamma_i^K|<=(d+2)(d+3)/2 ||K||_op+Tr K for PSD K. With ||J||_op<=1/mu=d^4 and E||y||^2=O(d^-2), the second sum is only O(d^5)-bounded in L1 after the factor kappa d/2. The first sum has no better a priori bound because ||w_i|| involves y_i J b_i. Hence absolute values cannot give B=o(A)."
+   ],
+   "unproved_dependencies": [
+    "DUAL FLATNESS in L^p: E[(d||W_0||_F^2)^p]=O(1) along the path at fixed alpha. Equivalently, the soft-min weights satisfy max_k p_k=O(1/d), i.e. Theta(d) eigenvalues of X lie within O(1/beta) of the bottom of the spectrum.",
+    "Operator and Frobenius flatness in L^p: E[(||Y||_op^2+||Y||_F^2/d)^p]=O(1). ZO-P02 gives these only O_P and only at the endpoint.",
+    "For the drift: the cancellations of Q04 (G1, G2)."
+   ],
+   "error_bounds": [
+    {
+     "quantity": "E|c_theta| (width field)",
+     "bound": "<= C kappa^2 K^{1/p} under (b); unconditionally <= C kappa^2 d^2 E[(max s^2)(1+mu||Y||_F)^2((d+2)||Y||_op^2+||Y||_F^2)/s_*^2], which is O(d) at natural sizes",
+     "conditions": "fixed alpha, GoodGram plus poly budget",
+     "critical_scale_consequence": "D(+/-A)=O(1) closes the second-order part of ZO-L04 once dual flatness is proved in L^p; without it the bound is off by a factor d."
+    },
+    {
+     "quantity": "E|b_theta| (drift field)",
+     "bound": "polynomial in d only (crude)",
+     "conditions": "lambda=1, beta=d^2, mu=d^-4",
+     "critical_scale_consequence": "Insufficient; cancellation is mandatory."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "hess_check": "finite difference vs formula at d=3, m=4, beta=3, mu=0.3, lambda=0.7: (-0.981500,-0.981499), (-0.037844,-0.037844), (-0.011289,-0.011289); embedded hess_check.py, seed 3. Small-d diagnostic of an exact identity only."
+   },
+   "source_references": [
+    {
+     "source": "analytic_core.response_closure, endpoint_stein.full_gradient, quantitative_Gram_exception, uniform_small_ball; ZO-P02; CC-C046",
+     "use": "Field definitions, gradient, Gram exception budget, known norm bounds."
+    }
+   ]
+  },
+  {
+   "question_id": "ZO-WP02-Q03",
+   "status": "conditional_result",
+   "result_summary": "Yes, with a strictly weaker hypothesis than ZO-L04, and with absolute values taken only AFTER a signed conditional expectation. I prove a windowed Volterra lemma. Let beta_theta(w)=E[btilde_theta|W_theta=w] and gamma_theta(w)=E[ctilde_theta|W_theta=w] (signed regression functions). At alpha=A, suppose for all large A: limsup_d int_0^1 sup_{0<=w<=A/2}|beta_theta(w)| dtheta<=delta_0 A, with delta_0<1/(2e C_1), and limsup_d int_0^1 sup_{0<=w<=A/2}|gamma_theta(w)| dtheta=o(A^2). Mirror conditions hold at alpha=-A on [-A/2,0]. Then the outer 0-1 law holds. Compared with ZO-L04: (i) only conditional drifts given the margin value, restricted to the cutoff window, enter; (ii) the drift may be as large as a small constant multiple of A, not o(A); (iii) combined with Q02(b), the width side needs only O(1).",
+   "precise_statement": "Let psi be smooth and nonincreasing, with psi=1 on (-inf,0], psi=0 on [1,inf), |psi'|<=C_1, |psi''|<=C_2. For n>=1 put l_k=kA/(2n) and h_k(z)=psi((z-l_k)/(A/(2n))), k=0..n-1. With eps_n(theta)=(2nC_1/A)sup_{[0,A/2]}|beta_theta|+(2n^2C_2/A^2)sup_{[0,A/2]}|gamma_theta| and E_n=int_0^1 eps_n: P(W_1<=0)<=e^{E_n} P(Z_0(A)<=A/2)+E_n^n/n!. Consequently, under the hypotheses above, lim_{A->inf} limsup_d P(fail at alpha=A)=0 (and similarly for infeasibility at alpha=-A). With the endpoint sign transfer and ZO-L01, this gives (N_R-mu_d)/d=O_P(1).",
+   "definitions_and_units": "Path and units (analytic_core.angular_interpolation/response_closure; the review's sign convention is binding). B_i(theta)=T_i e+s_i[sqrt(theta)U_i+sqrt(1-theta)H_i0], with Q_i=T_i e+s_i U_i, where U_i is a function of the direction u_i=g_i/||g_i|| only, normalized so that Cov U_i=Id on Sym0. T_i and s_i depend only on ||g_i||, s_i^2=(||g_i||^2/d)^2 d/(d+2). V_theta is the regularized value (lambda=1, beta=d^2, mu=d^-4 or d^-5). Z_theta=kappa d V_theta, kappa=16/(9pi^2). y_i=(<B_i,X>+z)/lambda, sum_i y_i=0, Y:=X-I, which is traceless because Tr X=d. W:=exp(-beta X)/Tr exp(-beta X) (PSD, trace 1), W_0=W-I/d. Stein kernel: S_U(A,C)=(d+2)[u^T(AC+CA)u/2-(u^TAu)(u^TCu)]. Angular bracket: Gamma_i(W'):=(S_Ui-Id):(W' (x) W')=(d+2)[u_i^T W'^2 u_i-(u_i^T W' u_i)^2]-||W'||_F^2 for traceless W'. For an operator K on Sym0, Gamma_i^K:=(S_Ui-Id):K=(d+2)[u_i^T calK u_i-K[(u_iu_i^T)_0,(u_iu_i^T)_0]]-Tr K, with calK=sum_jk K_jk E_jE_k (the WP05 calM contraction). Fields: b_theta=(kappa d/2)sum_i s_i^2(S_Ui-Id):D_i0^2V, c_theta=(kappa d)^2 sum_i s_i^2<D_i0V,(S_Ui-Id)D_i0V>, and d/dtheta E h(Z)=E[h'(Z)b+(1/2)h''(Z)c]. Calibration r(theta)=exp(-int_0^theta a), W_theta:=r Z_theta (this W is a scalar, distinct from the soft-min matrix W), btilde=r(b-aZ), ctilde=r^2 c. beta_theta, gamma_theta are versions of the conditional expectations; 'sup' means essential supremum w.r.t. Law(W_theta).",
+   "quantifiers": "alpha=+A fixed; d->infinity first (limsup), then n fixed large, then A->infinity. Reflect for alpha=-A.",
+   "assumptions": [
+    "ZO-L04 hypotheses on the path identity, the theta=0 proxy limit alpha+Xi with Xi tight, and fixed-alpha endpoint sign transfer.",
+    "Deterministic calibration from Q01 (any a with int|a|<inf)."
+   ],
+   "proof": [
+    "Write H_k(theta)=E h_k(W_theta). Then 1{W<=0}<=h_0(W) and h_k<=1{W<=l_{k+1}}<=h_{k+1}, with h_n:=1.",
+    "By Q01, H_k'(theta)=E[h_k'(W)beta_theta(W)+(1/2)h_k''(W)gamma_theta(W)]: condition on W_theta inside the expectation, which is legitimate because h_k', h_k'' are bounded functions of W. Since h_k', h_k'' are supported on [l_k,l_{k+1}] within [0,A/2], |H_k'|<=eps_n(theta)P(W_theta<=l_{k+1})<=eps_n(theta)H_{k+1}(theta).",
+    "Volterra iteration: H_k(theta)<=H_k(0)+int_0^theta eps_n H_{k+1}. Iterating n times with H_n<=1 gives H_0(1)<=sum_{j<n}E_n^j/j! H_j(0)+E_n^n/n!<=e^{E_n}max_j H_j(0)+E_n^n/n!.",
+    "H_j(0)<=P(W_0<=A/2)=P(Z_0(A)<=A/2), since W_0=Z_0 and all levels are <=A/2. By the theta=0 hypothesis, limsup_d P(Z_0(A)<=A/2)=P(Xi<=-A/2)->0 as A->inf.",
+    "Under the hypotheses, E_n<=2nC_1 delta_0+o(1) as A->inf, for each fixed n. Since 2eC_1delta_0<1, E_n^n/n!<=(2nC_1delta_0)^n/n!<=(2eC_1delta_0)^n->0 as n->inf, using n!>=(n/e)^n, and e^{E_n}<=e^{2nC_1delta_0+1} is fixed for fixed n. Choose n, then A.",
+    "Sign transfer: P(actual fit fails at m=mu_d-Ad)<=P(W_1<=0)+o_d(1), where W_1 has the sign of V_1. The mirror argument at -A bounds P(fit), and ZO-L01 finishes."
+   ],
+   "unproved_dependencies": [
+    "The windowed signed conditional-drift bound for btilde (open; reduced to G1, G2 in Q04).",
+    "The windowed width bound for ctilde (implied by Q02(b), hence by dual flatness in L^p)."
+   ],
+   "error_bounds": [
+    {
+     "quantity": "failure probability at alpha=A",
+     "bound": "e^{E_n}P(Z_0(A)<=A/2)+E_n^n/n!",
+     "conditions": "all d, n, A; E_n as defined",
+     "critical_scale_consequence": "The tail vanishes in the nested limit d->inf, n->inf, A->inf whenever the windowed drift is <=delta_0 A and the windowed width is o(A^2)."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": null,
+   "source_references": [
+    {
+     "source": "ZO-L04 and its refinement 'cutoff-weighted signed response integrals'; ZO-L01",
+     "use": "Framework strengthened here."
+    }
+   ]
+  },
+  {
+   "question_id": "ZO-WP02-Q04",
+   "status": "conditional_result",
+   "result_summary": "The width field needs NO cancellation; it is a moment problem (Q02). The drift field needs cancellation in exactly two graph-matrix contractions per row: G1(theta)=sum_i s_i^2 Gamma_i(P0 w_i)/(lambda+q_i), a rank-one test with the four-cycle angular bracket; G2(theta)=sum_i s_i^2 y_i^2 Gamma_i^{J_{-i}}, an operator test with the WP05 calM-type contraction calJ=sum J_jk E_jE_k. Proved structure: both brackets have exact zero mean against any test independent of u_i, with exact variance Var Gamma(W')=2(d+2)^2 Tr W'^4/((d+4)(d+6))-(2d^2-24)(Tr W'^2)^2/(d(d+4)(d+6))<=2Tr W'^4. At theta=0 every test is independent of all u_i, so the brackets have zero conditional mean. The variance of the centered sums obeys an exact Efron-Stein-type decomposition: diagonal terms plus cross terms E[xi_i(xi_j-xi_j^{(i)})] that involve only the second-order stability of the row-j test under resampling the angle of row i. The drift is therefore carried by (1) the one-row angular sensitivity of the tests (leave-one-out decoupling), and (2) the pairwise resampling covariances. I could not bound either directly: both require the contracted KKT/cavity stability listed as open in uniform_small_ball.remaining_gap.",
+   "precise_statement": "(i) For traceless W' fixed and u uniform on S^{d-1}: E Gamma(W')=0 and E Gamma(W')^2=2(d+2)^2TrW'^4/((d+4)(d+6))-(2d^2-24)(TrW'^2)^2/(d(d+4)(d+6)). For K fixed on Sym0, E Gamma^K=0. (ii) Let xi_i denote the row-i term of G1 or G2. Write each row term as xi_i=xi_i^{(i)}+(xi_i-xi_i^{(i)}), where xi_i^{(i)} uses tests computed with U_i replaced by an independent copy U_i' (the bracket still uses u_i). Then E[xi_i^{(i)}|all but u_i]=0. Moreover E(sum_i xi_i^{(i)})^2=sum_i E(xi_i^{(i)})^2+sum_{i!=j}E[xi_i^{(i)}(xi_j^{(i)}-xi_j^{(i)(i')})] (exact), where (i') denotes resampling u_i in the bracket too. Hence the signed drift is E b=(kappa d/2)sum_i E(xi_i-xi_i^{(i)}), with centered fluctuations controlled by the two displayed sums. (iii) Flat-spectrum suppression: if W'^2=(TrW'^2/d)I, the bracket variance is exactly 8(TrW'^2)^2/(d(d+6))=O((TrW'^2)^2/d^2). So operator flatness of the tests directly suppresses the centered part of G1.",
+   "definitions_and_units": "Path and units (analytic_core.angular_interpolation/response_closure; the review's sign convention is binding). B_i(theta)=T_i e+s_i[sqrt(theta)U_i+sqrt(1-theta)H_i0], with Q_i=T_i e+s_i U_i, where U_i is a function of the direction u_i=g_i/||g_i|| only, normalized so that Cov U_i=Id on Sym0. T_i and s_i depend only on ||g_i||, s_i^2=(||g_i||^2/d)^2 d/(d+2). V_theta is the regularized value (lambda=1, beta=d^2, mu=d^-4 or d^-5). Z_theta=kappa d V_theta, kappa=16/(9pi^2). y_i=(<B_i,X>+z)/lambda, sum_i y_i=0, Y:=X-I, which is traceless because Tr X=d. W:=exp(-beta X)/Tr exp(-beta X) (PSD, trace 1), W_0=W-I/d. Stein kernel: S_U(A,C)=(d+2)[u^T(AC+CA)u/2-(u^TAu)(u^TCu)]. Angular bracket: Gamma_i(W'):=(S_Ui-Id):(W' (x) W')=(d+2)[u_i^T W'^2 u_i-(u_i^T W' u_i)^2]-||W'||_F^2 for traceless W'. For an operator K on Sym0, Gamma_i^K:=(S_Ui-Id):K=(d+2)[u_i^T calK u_i-K[(u_iu_i^T)_0,(u_iu_i^T)_0]]-Tr K, with calK=sum_jk K_jk E_jE_k (the WP05 calM contraction). Fields: b_theta=(kappa d/2)sum_i s_i^2(S_Ui-Id):D_i0^2V, c_theta=(kappa d)^2 sum_i s_i^2<D_i0V,(S_Ui-Id)D_i0V>, and d/dtheta E h(Z)=E[h'(Z)b+(1/2)h''(Z)c]. Calibration r(theta)=exp(-int_0^theta a), W_theta:=r Z_theta (this W is a scalar, distinct from the soft-min matrix W), btilde=r(b-aZ), ctilde=r^2 c.",
+   "quantifiers": "Exact identities for every d>=2 (bracket formulas checked symbolically); decomposition holds at every theta.",
+   "assumptions": [
+    "Tests computed from the regularized optimizer, which is smooth in the rows (strict concavity from the ridge)."
+   ],
+   "proof": [
+    "Bracket moments: computed exactly with the uniform-sphere moment code from WP05 (weingarten_frame.py single-column moments, here with sphere dimension d). The result is E[(d+2)(u^TW'^2u-(u^TW'u)^2)]=TrW'^2 and the second moment displayed, which gives the variance formula. For d>=4 the second term is negative, so Var<=2(d+2)^2/((d+4)(d+6))TrW'^4<=2TrW'^4.",
+    "Operator bracket: E(d+2)u^T calK u=(d+2)TrK/d and E(d+2)K[(uu^T)_0,(uu^T)_0]=(d+2)sum K_jk E[(u^TE_ju)(u^TE_ku)]=2TrK/d, so E Gamma^K=0.",
+    "theta=0: no row depends on u_i, so all tests are F_0-measurable and (i) applies conditionally.",
+    "Decomposition (ii): xi_i^{(i)} depends on u_i only through the bracket, and its test is independent of u_i; conditional mean zero follows from (i). For i!=j, E[xi_i^{(i)} xi_j^{(i)(i')}]=0, because xi_j^{(i)(i')} does not depend on u_i and E[xi_i^{(i)}|everything except u_i]=0. Subtracting gives the exact cross-term formula.",
+    "Identification of the cancelling contractions: the four-cycle bracket Gamma_i(P0w_i) is the angular Stein analogue of 8Tr(X^2calM)+4sum M Tr(XEXE) in WP05 (S_cav); the operator bracket Gamma^J is the calM contraction (d+2)u^T calJ u. The rank-one structure enters through (d+2)u^T(.)u, whose fluctuations are controlled by Tr W'^4 and ||calJ||_F rather than by Frobenius norms."
+   ],
+   "unproved_dependencies": [
+    "One-row angular sensitivity: sum_i E|xi_i-xi_i^{(i)}|, after the factor kappa d/2 and windowing, must be <=delta_0 A in the Q03 sense. This is a leave-one-out bound on d(w_i,q_i,J_{-i})/dU_i contracted with the bracket.",
+    "Pairwise resampling stability: sum_{i!=j}|E[xi_i^{(i)}(xi_j^{(i)}-xi_j^{(i)(i')})]| = o(d^-2) (after the (kappa d/2)^2 factor, o(1)).",
+    "Size control of J_{-i} in the ridge-dominated sector: ||J||_op can be as large as 1/mu=d^4. Without a curvature lower bound on the kernel directions the G2 bracket is not even polynomially small."
+   ],
+   "error_bounds": [
+    {
+     "quantity": "centered bracket fluctuation per row",
+     "bound": "Var Gamma_i(W')<=2Tr W'^4<=2||W'||_op^2||W'||_F^2 (test independent of u_i)",
+     "conditions": "exact for every d>=4",
+     "critical_scale_consequence": "With ||P0w_i||_op=O(1), ||P0w_i||_F^2=O(d) and q_i>=c d^{5/2}, the centered part of G1 would be o(1) after the factor kappa d; none of these three inputs is proved."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "symbolic": "gamma_var.py output: E[...]={Tr(W^2):1}; E[(...)^2]={(TrW^2)^2:(d+2)(d^2+6d+12)/(d(d+4)(d+6)), TrW^4:2(d+2)^2/((d+4)(d+6))} (exact rational functions, sympy)."
+   },
+   "source_references": [
+    {
+     "source": "WP05 answer (S_cav, calM contraction, centered-basis lemma); analytic_core.angular_interpolation.stein_kernel",
+     "use": "Identification of the contractions."
+    }
+   ]
+  }
+ ],
+ "claim_updates": [
+  {
+   "claim_id": "ZO-L04",
+   "assessment": "confirmed",
+   "reason": "The reduction was re-derived. It is strengthened in ZO-WP02-Q03: conditional windowed drifts may be up to delta_0 A with delta_0<1/(2eC_1), and only signed conditional expectations given W on the window enter.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "analytic_core.response_closure (c_field)",
+   "assessment": "confirmed",
+   "reason": "With D_i0V=-y_iY exactly, c_field=(kappa d)^2 sum s_i^2 y_i^2 Gamma_i(Y), and Gamma_i is signed with exact conditional mean zero.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "analytic_core.endpoint_stein.full_hessian",
+   "assessment": "not_checked",
+   "reason": "I did not check its equivalence to the resummed leave-one-out form. The resummed form D_i^2V=-w_i(x)w_i/(lambda+q_i)+y_i^2J_{-i} was verified independently by finite differences and is the one used here.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "CC-C046 (E||y||^2=O(d^-2))",
+   "assessment": "needs_more_assumptions",
+   "reason": "This is correct as an upper bound, but it is one factor of d too weak for the width field. The natural scale from KKT plus dual flatness is ||y||^2=O(d^-3).",
+   "corrected_statement": "||y||_2<=(||W_0||_F+mu||Y||_F)/s_*; dual flatness ||W_0||_F^2=O(1/d) in L^p would give E||y||^2=O(d^-3)."
+  }
+ ],
+ "remaining_obstructions": [
+  "Width side: dual flatness in L^p, i.e. the soft-min weight matrix of the regularized optimizer has ||W_0||_F^2=O(1/d), together with L^p versions of ||Y||_op=O(1) and ||Y||_F^2=O(d). This closes D(+/-A)=O(1) by a proved deterministic inequality.",
+  "Drift side: windowed signed conditional drift <=delta_0 A. It reduces to the one-row angular sensitivity and the pairwise resampling stability of the two contractions G1 (rank-one test, four-cycle bracket, divided by lambda+q_i) and G2 (operator test calJ of the leave-one-out inverse Hessian). The ridge-dominated sector of J (up to d^4) is the first uncontrolled object.",
+  "No bound toward tightness is proved unconditionally in this package."
+ ],
+ "recommended_next_questions": [
+  "Prove max_k p_k=O(1/d) in L^p for the soft-min weights at beta=d^2 (dual flatness). This is a bottom-of-spectrum clustering statement for the critical optimizer; generic SDP rank counting (Pataki) suggests dual rank Theta(d) but gives no flatness.",
+  "Replace the ridge-dominated J by a curvature-weighted form in which G2 is contracted only against the active-face block, or choose mu larger with a proved bridge, so that ||J_{-i}|| restricted to the bracket is polynomially controlled.",
+  "Numerically (ZO-WP06) estimate the windowed regressions E[b_theta|Z_theta] and E[c_theta|Z_theta] at alpha=+/-A for moderate d, as diagnostics of the delta_0 A criterion."
+ ]
+}

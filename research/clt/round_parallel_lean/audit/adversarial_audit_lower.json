@@ -1,0 +1,94 @@
+{
+ "auditor": "A09",
+ "target": "A03 round_parallel_lean/math/lower/lower_proof.md (+ledger_A03.json, report_A03.json)",
+ "primary_source": "KS arXiv:2608.27372v1 (Thm 1.9, eq. (3), Prop 3.1 with (44)-(47), proof of Thm 1.9, Thm 2.9, Lemmas 2.8/2.11) and ALPTJ11 = arXiv:0904.4723 (Theorems 3.2, 3.3) opened directly.",
+ "verdict": "accept_with_corrections",
+ "first_invalid_step": "None found that invalidates the theorem. Citation defect inherited from KS: KS (46) is attributed to ALPTJ11 Theorem 3.2, but its form (RIP constant delta_m, probability C exp(-c sqrt(m) log(eN/(m sqrt(m/n)))) + P(max|X_i|>=K' sqrt n) + P(max||X_i|^2/n-1|>=theta')) is ALPTJ11 Theorem 3.3. With r=1, K=1, K'=2 the transcription is correct up to a leading constant C on the exponential (absorbed in A03's C exp(-c sqrt d)) and the P(max|X_i|>=2 sqrt n) term (dominated by P(max||X_i|^2/n-1|>=theta) for theta<3, so KS's factor 2 covers it).",
+ "per_step_checks": [
+  {
+   "locator": "Sec 1 FIT_G (a) good event",
+   "status": "verified",
+   "note": "||Z||op<=||H||op, Davidson-Szarek + Lipschitz; Tr Z~N(0,d); E||Z_+||^2=mu_d, Var<=1, E||Z_+||>=d/2 for d>=4; chi^2_D bounds plausible."
+  },
+  {
+   "locator": "Sec 1 (b)(ii) trace floor",
+   "status": "verified",
+   "note": "(d^(3/2)/12-d)/2>=d^(3/2)/25 iff sqrt d>=300 (d>=90000); A03's d>=360000 is sufficient (conservative, not 'equivalent')."
+  },
+  {
+   "locator": "Sec 1 (b)(iii),(c) width w(T)>=(1/2-s)d-4s sqrt d-2",
+   "status": "verified",
+   "note": "(a^2-c)/(a+b)>=a-b-c/a valid since a^2>=c; measurable selection lower bound; Cauchy-Schwarz bad-event term; correction of earlier '-3' confirmed."
+  },
+  {
+   "locator": "Sec 1 (d) Gordon margin and [MW-2.3]",
+   "status": "verified",
+   "note": "3fd/16-f sqrt d/4-9/4>=fd/8 under sqrt d>=8, fd>=72; t=fd/16 gives 2exp(-f^2 d^2/1024). Gordon min-max statement standard (MW not re-opened by me)."
+  },
+  {
+   "locator": "Sec 1 (e),(f) separation and normalization",
+   "status": "verified",
+   "note": "Spectral window of T, compact convex B', strict separation contradiction; R_G spectrum in [1/kappa,25kappa] subset [f/49,1225/f], ||R_G||_F<=25 sqrt d."
+  },
+  {
+   "locator": "Sec 2 KS Thm 2.9 on moving box",
+   "status": "verified",
+   "note": "KS constants depend only on K_feat; B_{a,b} 2d-s.c., B(I)=0, nonnegativity proof does not use fixed a,b; Lambda_ref<=4/beta; sqrt(dimV)(tau/lambda+1)/n<=C' d^(-1/2) for n>=d^2/8."
+  },
+  {
+   "locator": "Sec 3 value chain and balances",
+   "status": "verified",
+   "note": "beta^7 d=L: beta^(-5/2)(L/d)^(1/2)=beta exactly; beta^(-2)d^(-1/2)=d^(-1/14)L^(-3/7)beta<=beta; gamma 2d log n<=4beta; C1=1256+16C_KS(sqrt8+C'). Failure 128 C_KS d^(-10/7)L^(-4/7), 24 d^(-13/7)L^(-1/7) (only F_G needed), FIT_G terms. Joint W,G product-space union bound yields a W-only event E_obj correctly."
+  },
+  {
+   "locator": "Sec 3 minimizer existence/measurability",
+   "status": "plausible_unverified",
+   "note": "Strong convexity, compact closed box, Berge with unique argmin gives continuity; fine in prose, nontrivial in Lean."
+  },
+  {
+   "locator": "Sec 4 LOO (L1)-(L5)",
+   "status": "verified",
+   "note": "||R^(i)||_F^2<=C1 d/2 on single event E_obj; deterministic LOO monotonicity; Laurent-Massart split with t=12L; 4*2450*12=117600; f sqrt d=K d^(3/7)L^(5/14)>=sqrt L; union 4d^(-10); E_obj added once. Conditioning uses N_i in F^(i) correctly."
+  },
+  {
+   "locator": "Sec 5 exactification",
+   "status": "verified",
+   "note": "KS A_X=P_1perp L_X with L_X(R)=(<W_i,R>)_i, the same normalization as A03's A_W; Thm 1.9 bound C(||y||_2/d+(log d)^4||y||_inf/sqrt d) gives e_d; positivity Rhat+Delta>=(f/196)I; constant measurements, c_d>0, fit. Condition (P) arithmetic checked."
+  },
+  {
+   "locator": "Sec 6 (A1) ALPT term and norm-concentration term",
+   "status": "verified",
+   "note": "Checked against ALPTJ11 Thm 3.3 (see first_invalid_step). Gaussian: |E||x||-sqrt d|<=1, 1-Lipschitz, giving 4 d^2 exp(-(log d-1)^2/2). A03 correctly uses theta_d in (46); KS writes theta=t_d in (46) but bounds (47) at theta_d (KS slip, harmless)."
+  },
+  {
+   "locator": "Sec 6 (A2)-(D) and uniformity in n<=0.3d^2 (padding)",
+   "status": "verified",
+   "note": "Not re-derived by me. (D) exponent arithmetic is consistent: coefficient of log gamma is (1-eps)(1-1/L)/2-0.3=1/30>0 with L=6, eps=1/5. Uniformity of Thm 1.9's C over the n-range via padding is plausible but KS state Thm 1.9 only for n/d^2->alpha. [Upgraded 2026-12-08 after independent re-derivation; see addendum.]"
+  },
+  {
+   "locator": "Sec 7 Theorem LOWER total",
+   "status": "verified",
+   "note": "Union bound terms correct; dominant 128 C_KS d^(-10/7)L^(-4/7); antitonicity extends to sequences."
+  }
+ ],
+ "corrections": [
+  "Cite ALPTJ11 Theorem 3.3 (not 3.2) for KS (46); keep the leading constant C on the exponential term and note that P(max|X_i|>=2 sqrt n) is absorbed.",
+  "'equivalent to sqrt(d)>=600' should read 'implied by sqrt(d)>=300'; d>=360000 remains a valid sufficient condition.",
+  "Label Section 6 p_T as 'proved (prose) modulo KS Sec. 3 tools, (A2)-(D) re-traced by A03, not independently re-derived by the auditor'; uniformity of C_T over n in [d^2/8,0.3d^2] relies on A03's padding argument.",
+  "In Lean, hExact should carry an explicit rate p_T(d) (or Tendsto) on a measurable inner event, as A03 recommends; do not state it on the possibly non-Borel set {ExactifierBound}."
+ ],
+ "corrected_statement": "Conditional on KS Thm 2.9 (27), KS Prop 2.6, KS Lemma 2.8/2.11, Gordon min-max (MW Lemma 2.3), Laurent-Massart, and KS Thm 1.9 with p_T(n,d)<=4 d^2 exp(-(log d-1)^2/2)+C exp(-c sqrt d) uniformly for n<=0.3 d^2 (KS Sec. 3 with ALPTJ11 Thm 3.3): there are absolute K_* and d_0(K) such that for K>=K_*, d>=d_0(K), f=K d^(-1/14)L^(5/14), and every integer d^2/8<=n<=(1-f)mu_d, P(no fit)<=C'' d^(-10/7) L^(-4/7). Prose; not formalized.",
+ "addendum_2026-12-08": {
+  "scope": "Independent re-derivation of A03 p_T terms (A2)-(D) from KS Sec. 3 (Prop 3.1, 3.3, 3.4, Lemma 3.12, Cor 3.13, Lemma 3.14, proof of Thm 2.3).",
+  "exceptional_event_inventory": "Thm 1.9 <- Lemma 2.2 (deterministic) + Thm 2.3. Thm 2.3 is deterministic on Prop 3.1 ((44) with C0'=5K, (45)), Prop 3.3 (deterministic on (44) once C(log d)^(3/2)/sqrt d<=1/2) and Prop 3.4. Prop 3.4 uses G\u00b0 = (i) (45), (ii) max||x_i||^2<=2d, (iii) Cor 3.13 = Lemma 3.12 (deterministic on (45) in dimension p_l) + max||u_{i,l}||^2<=Cd, plus the net bound on E_bad\u2229G\u00b0. Lemma 3.14 and Prop 2.4 are conditional/fixed-vector bounds with no exceptional event. The inventory is complete; no hidden o(1) found.",
+  "A2": "verified. For fixed I, X_I is d x |I| Gaussian; ||X_I||op<=sqrt d+sqrt|I|+u except e^(-u^2/2); threshold C1 sqrt(d) log d gives exp(-c C1^2 d log^2 d). #I<=sum_{k<=m} C(n',k)<=exp(m log(e n'))<=exp(15K d log^2 d) for m=5K d log d, n'=d^2. With c C1^2>15K+1, the total is <=2exp(-d log^2 d). (KS's (44) is C sqrt(d) log d, which is what Prop 3.3 needs: ||A||op<=d^(-3/2)||X_I||^2 (log d)^2.)",
+  "A3": "verified. (46) with m=D, theta=1/2: C exp(-c sqrt D log(e n'/D))<=C e^(-cd), plus 2P(max|||w_i||^2/D-1|>=1/2)<=C n' e^(-cd); block partition q<=C adds no probability.",
+  "B": "verified. Lemma 3.12 uses only Lambda<=C1 p from (45)'s first estimate in dimension p_l (n<=C p_l^2 after padding); L-1 applications give <=L C d^2 e^(-cd).",
+  "C": "verified. Laurent-Massart with t=d/8: d+2sqrt(d^2/8)+d/4=1.957d<=2d, so P(||x_i||^2>2d)<=e^(-d/8); the same for ||u_{i,l}||^2 (p_l<=d). Union over (L+1) n' gives (L+1)d^2 e^(-d/8).",
+  "D": "verified. #I and the head net are exp(C d log^2 d) (K fixed after gamma); tail net (C/gamma)^n with n<=0.3d^2 (actual n, not padded); (1-eps)D_L=(4/5)(5/12)d^2-O(d)=d^2/3-O(d) for L=6, eps=1/5. Exponent d^2[(0.3+1/3)log C+(1/3-0.3)log gamma]+C d log^2 d = d^2[0.633 log C+0.0333 log gamma]+o(d^2). Taking log gamma<=-30(0.633 log C+1) gives <=exp(-d^2/2) for d large. Order of choices: L,eps (from alpha<=0.3) -> K0 (Cor 3.13) -> gamma (with C from Lemma 3.14 independent of gamma, K) -> K>=max(K0,(C/(2gamma))^2) -> C0=5K. No circularity.",
+  "padding": "verified. Prop 3.1 events are monotone under removing samples (sup over I subset [n], ||L_X R||_2 and the sup over z in R^n restrict). Thm 2.3 for n implies it for n''<=n by zero padding of lambda. Net bound D is evaluated at the actual n<=0.3 d^2, correctly not padded.",
+  "total": "p_T(n,d)<=4d^2 exp(-(log d-1)^2/2)+C exp(-c sqrt d)+2exp(-d log^2 d)+C L d^2 e^(-cd)+(L+1)d^2 e^(-d/8)+exp(-d^2/2) <= 4d^2 exp(-(log d-1)^2/2)+C exp(-c sqrt d) for d>=d_T. A03's result is confirmed.",
+  "residual_dependencies": "Prop 2.4 (vector anti-concentration, via Kolmogorov-Rogozin/Esseen and Brascamp-Lieb), Lemma 3.10 (covering) and Lemma 3.14's constant C(L,eps,K_x) are cited, not re-derived. ALPTJ11 Thm 3.3 checked (prior entry).",
+  "updated_verdict": "accept_with_corrections (unchanged). The Sec. 6 (A2)-(D) checks are upgraded from plausible_unverified to verified."
+ }
+}

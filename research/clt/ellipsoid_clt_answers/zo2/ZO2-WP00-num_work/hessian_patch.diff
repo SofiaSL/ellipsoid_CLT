@@ -1,0 +1,4 @@
+49c49
+<     Hs = P.T @ ((cd.svec(Dm))[:, None] * P + beta * np.outer(a, a @ P))
+---
+>     Hs = P.T @ (Dm[cd.iu][:, None] * P + beta * np.outer(a, a @ P))

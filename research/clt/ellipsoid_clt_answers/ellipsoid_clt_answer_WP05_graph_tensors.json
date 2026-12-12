@@ -1,0 +1,629 @@
+{
+ "agenda_format_version": "1.0.0",
+ "report_id": "WP05_graph_tensors_2026-12-08",
+ "agent_id": "graph_tensors",
+ "work_package_ids": [
+  "WP05"
+ ],
+ "assigned_question_ids": [
+  "Q05.1",
+  "Q05.2",
+  "Q05.3",
+  "Q05.4",
+  "Q05.5"
+ ],
+ "answers": [
+  {
+   "question_id": "Q05.1",
+   "status": "proved",
+   "result_summary": "The supplied same-column C_4 and two-column C_22 tensors of U-C016 are CORRECT, coefficient by coefficient, for arbitrary noncommuting traceless symmetric tests. I verified them with a method independent of the conditional-sphere derivation: exact orthogonal Weingarten calculus symbolic in m, with trace invariants tracked as exact labels and no random test matrices. The same computation extends both tensors to general tests that need not be traceless (all 17 trace invariants), and it gives the second- and third-order tensors and the trace-direction (eta_i=|u_i|^2-1) cumulants. Independent checks: the m=d=2 value -3/2 for both tensors; the Gaussian-chaos limit C_4 -> 4(U+V)=12 SymTr; the 1/m expansion C_22=-(4/m)U+(20/m^2)U+(8P+2Q+12V)/m^2+O(m^-3); and Monte Carlo at d=3, m=4 and 6 (10^7 frames each, generic noncommuting non-traceless tests, all |z|<=1.34).",
+   "theorem": {
+    "model": "Real Haar row-Stiefel frame (equivalently the first d coordinates of the columns of a Haar O(m) matrix); u_i=sqrt(m/d)U_i.",
+    "quantifiers": "All integers m>=4 (Weingarten range); the single-column formulas hold for every m>=1, and the two-column formulas extend to m>=2 by the conditional-sphere derivation of U-C016, which agrees with the rational functions found here (e.g. at m=2). Any d<=m. Arbitrary real symmetric d x d tests A,B,C,D.",
+    "assumptions": [
+     "Tests are fixed (deterministic) symmetric matrices; for the U-C016 form they are traceless."
+    ],
+    "conclusion": "With P=Tr(AB)Tr(CD), Q=Tr(AC)Tr(BD)+Tr(AD)Tr(BC), U=Tr(ABCD)+Tr(ABDC), V=Tr(ACBD), D_m=(m-1)(m+1)(m+4)(m+6): C_4=4m(m+2)/((m+4)(m+6))*(U+V)-8(m+3)/((m+4)(m+6))*(P+Q); C_22=8(m^2+5m+3)/D_m*P+2(m^3-4m^2-20m-12)/((m-1)D_m)*Q-4m(m+2)(m+3)/D_m*U+12m(m+2)/D_m*V, exactly as in U-C016. Lower orders in x-normalization: kappa_2(x_A,x_B)=2Tr(AB)/(m(m+2))-2TrA TrB/(m^2(m+2)); cross-column covariance=-1/(m-1) times that (this confirms U-C014 for general tests); kappa_3(x_A,x_B,x_C)=8Tr(ABC)/(m(m+2)(m+4))-8[TrA Tr(BC)+TrB Tr(AC)+TrC Tr(AB)]/(m^2(m+2)(m+4))+16 TrA TrB TrC/(m^3(m+2)(m+4)). For normalized traceless tests this gives C_3=2sqrt(2) sqrt(m(m+2)) Tr(ABC)/(m+4) -> 2sqrt(2)Tr(ABC). Trace sector (L-normalization; exact rational functions in trace_sector_results.json): Var(eta_i)=2(m-d)/(d(m+2)), Cov(eta_i,eta_j)=-2(m-d)/(d(m-1)(m+2)), kappa_3(eta,eta,eta)=8(m-d)(m-2d)/(d^2(m+2)(m+4)), kappa_3(eta,L(B),L(C))=8m(m-d)Tr(BC)/(d^3(m+2)(m+4)), kappa_4(eta,L(B),L(C),L(D))=48m^2(m-d)Tr(BCD)/(d^4(m+2)(m+4)(m+6)), kappa_22(eta,L(B)|L(C),L(D))=-16m^2(m-d)(2m+3)Tr(BCD)/(d^4(m-1)(m+1)(m+2)(m+4)(m+6)). At m=d^2/4 their leading orders are 2/d, -8/d^3, 8/d^2, 8Tr(BC)/d^3, 48Tr(BCD)/d^4 and -128Tr(BCD)/d^6.",
+    "normalization": "U-C016 normalization X_i(B)=sqrt(m(m+2)/2)x_B(i) for the traceless tensors; L-normalization (m/d)^k kappa(x) for the general and trace-sector tensors.",
+    "uniformity": "Exact identities of rational functions; no asymptotics are involved."
+   },
+   "proof_steps": [
+    "Embed each d x d test as A+0 in an m x m matrix. Then x_A(i)=z_i^T(A+0)z_i, with z_i the i-th column of a Haar O(m) matrix O, and every trace word in the embedded tests equals the same word in A,B,C,D.",
+    "Weingarten formula (Collins-Sniady 2006; Collins-Matsumoto 2009): E[prod_{s=1}^{2n} O_{r_s c_s}] = sum over pairs of pairings (p,q) of delta_p(r) delta_q(c) Wg_m(p,q). Here Wg_m(p,q) is a class function of the coset type of p and q (the half-lengths of the cycles of p union q).",
+    "Compute Wg symbolically in m by solving the Gram system sum_q m^{loops(p,q)} Wg(q,e)=delta_{p,e} restricted to class functions. This takes 1, 2, 3 and 5 unknowns for n=1..4. Result for n=4: Wg(4)=-(5m+6)/[m(m-3)(m-2)(m-1)(m+1)(m+2)(m+4)(m+6)], Wg(31)=2/[(m-3)(m-2)(m-1)(m+1)(m+2)(m+6)], Wg(22)=(m^2+5m+18)/[...], Wg(211)=-(m^3+6m^2+3m-6)/[...], Wg(1111)=(m+3)(m^2+6m+1)/[m(m-3)(m-1)(m+1)(m+2)(m+4)(m+6)]. The n=2 values reproduce the classical (m+1)/[m(m-1)(m+2)] and -1/[m(m-1)(m+2)].",
+    "For each row pairing p, the index contraction sum_r prod_k A_k[r_{2k-1},r_{2k}] delta_p(r) is a product of traces of words. It is computed by following the cycles of p together with the matrix edges and canonicalized up to rotation and reversal (the tests are symmetric). Column pairings q are restricted to those compatible with the sample-column pattern. This gives every mixed moment exactly as a polynomial in trace invariants with rational-in-m coefficients.",
+    "Joint cumulants follow from the moment-cumulant (Moebius) formula over set partitions. For the traceless restriction, drop every monomial that contains a length-one word. Multiply by (m(m+2)/2)^2 to reach the U-C016 normalization.",
+    "Symbolic comparison with the supplied formulas gives a zero difference in all 6 trace invariants for C_4 and for C_22 (weingarten_results.json: check_C4_traceless_matches_U-C016=true, check_C22_traceless_matches_U-C016=true).",
+    "Specializations: identical tests give C_4=12m(m+2)Tr(B^4)/((m+4)(m+6))-24(m+3)(TrB^2)^2/((m+4)(m+6)) and C_22=-4m(m+2)(2m+3)Tr(B^4)/((m-1)(m+1)(m+4)(m+6))+4(3m^3+4m^2-24m-18)(TrB^2)^2/((m-1)^2(m+1)(m+4)(m+6)), matching U-C016. Evaluating these at m=2 with Tr B^2=1 and Tr B^4=1/2 gives -3/2 for both.",
+    "Independent numerical check (mc_check.py): d=3, integer-entry symmetric non-traceless noncommuting A,B,C,D, frames from U=(G G^T)^(-1/2) G, 2x10^7 frames in total. The empirical kappa_4, kappa_22, kappa_3 and kappa_21 agree with the exact general-test formulas within 1.34 standard errors at m=4 and m=6."
+   ],
+   "unproved_dependencies": [],
+   "error_bounds": [],
+   "source_references": [
+    {
+     "source_id_or_url": "B. Collins, P. Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, Comm. Math. Phys. 264 (2006) 773-795",
+     "locator": "Orthogonal Weingarten formula (Section 3)",
+     "use": "Exact Haar O(m) moment formula; the Weingarten function was recomputed here from the Gram system rather than imported."
+    },
+    {
+     "source_id_or_url": "B. Collins, S. Matsumoto, On some properties of orthogonal Weingarten functions, J. Math. Phys. 50 (2009) 113516",
+     "locator": "Definition of Wg^O as a class function of coset type",
+     "use": "Class-function structure used to reduce the Gram system."
+    },
+    {
+     "source_id_or_url": "U-C016, U-C014, U-C015",
+     "locator": "app_universality_and_graphs claims",
+     "use": "Supplied formulas being audited."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "script": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/mc_check.py",
+    "results": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/mc_check_results.json",
+    "ensemble": "Haar Stiefel via polar decomposition of Gaussian d x m matrices",
+    "d": 3,
+    "m": [
+     4,
+     6
+    ],
+    "seed": 20261208,
+    "frames_per_m": 10000000,
+    "max_abs_z": 1.34
+   },
+   "next_questions": [
+    "Use frame_tensor_table.json (all sample partitions up to order 4, general tests, L-normalization) as the regression table for any graph compiler (U-T011)."
+   ]
+  },
+  {
+   "question_id": "Q05.2",
+   "status": "proved",
+   "result_summary": "Yes. Every fourth-order sample-collision pattern reduces exactly to C_4 and the three pairings of C_22. This holds for nonidentical tests and for general tests, and it was verified symbolically in m by Weingarten calculus, not only derived from the row-sum identity. The reduction is canonical. A frame cumulant array is exchangeable with zero slot sums. Such arrays have a basis indexed by the partitions with no singleton block, built from centered deltas (delta_{ik}-1/m). Consequently every label-summed contraction equals (a_4) x (sum_k Rperp_kkkk) plus sum over the three pairings of (a_pair) x (sum_{k,l} Rperp_kkll), where Rperp is the response tensor centered in every sample slot. Collisions k=l stay inside the pair sums and must not be dropped. At order 3 the reduction is (a_3) x (sum_k Rperp_kkk) with a_3=m^2 C_3/((m-1)(m-2)); at order 2 it is a_2=m C_2/(m-1).",
+   "theorem": {
+    "model": "Any exchangeable array kappa_{i_1...i_k} (k fixed test arguments in fixed slots) on [m]^k whose value depends only on the equality pattern ker(i) and which satisfies sum_{i_s} kappa=0 in each slot s. Frame cumulants of the E_i are such arrays (U-C015), for general tests.",
+    "quantifiers": "k=2,3,4 explicitly. The order-4 statement holds for all m>=4, and the order-3 statement for m>=3. For general k it holds for all m outside the finite set where the evaluation matrix of the Delta_pi is singular, in particular for all sufficiently large m.",
+    "assumptions": [
+     "Unsigned frame variables only. Do not combine these identities with independent row-sign symmetrization on the same variables (U-F015)."
+    ],
+    "conclusion": "(i) Recursion (U-C015 confirmed for general tests): C_31=-C_4/(m-1) (m>=2); C_211(AB|C|D)=[C_4/(m-1)-C_22(AB|CD)]/(m-2) (m>=3); C_1111=[C_22(AB|CD)+C_22(AC|BD)+C_22(AD|BC)-3C_4/(m-1)]/((m-2)(m-3)) (m>=4); C_21=-C_3/(m-1); C_111=2C_3/((m-1)(m-2)); C_11=-C_2/(m-1). (ii) Centered basis: kappa=sum_{pi in NS(k)} a_pi Delta_pi with Delta_pi(i)=prod_{B in pi} sum_{k=1}^m prod_{s in B}(delta_{i_s k}-1/m). Order 4: a_4=m[(m^2-2m+3)C_4-(m-1)^2(C_22^{12|34}+C_22^{13|24}+C_22^{14|23})]/((m-1)(m-2)(m-3)), a_{12|34}=[(m-1)(m^2-3m+1)C_22^{12|34}+(m-1)(C_22^{13|24}+C_22^{14|23})-(2m-3)C_4]/((m-1)(m-2)(m-3)), and similarly for the other two pairings. Hence a_4=C_4(1+O(1/m))-sum C_22(1+O(1/m)) and a_pair=C_22^pair+O(C_4/m^2). (iii) Contraction rule: sum_{i in [m]^4} kappa_i R_i = a_4 sum_k Rperp_{kkkk}+a_{12|34} sum_{k,l} Rperp_{kkll}+a_{13|24} sum_{k,l} Rperp_{klkl}+a_{14|23} sum_{k,l} Rperp_{kllk}, with Rperp=R x_1 P x_2 P x_3 P x_4 P and P=I-11^T/m. Order 3: a_3 sum_k Rperp_kkk. Order 2: (m/(m-1))C_2 sum_k Rperp_kk.",
+    "normalization": "Any normalization of the tests; the C's carry their own (U-C016 or L-normalization).",
+    "uniformity": "Exact algebraic identities."
+   },
+   "proof_steps": [
+    "Row-sum identities. sum_i E_i=0 holds deterministically, so for fixed other labels sum_{i_1} kappa(L_{i_1}(A_1),...,L_{i_k}(A_k))=0 by multilinearity. Exchangeability under column permutations (Haar invariance of U -> U Pi) makes kappa a function of ker(i).",
+    "Summing the label of a singleton slot gives c_pi=-(m-|pi|+1)^{-1} sum_{B in pi minus {a}} c_{pi with a merged into B}. The merged partitions have strictly fewer singletons, so by induction on the number of singletons all values are determined by the values on NS(k), the partitions without singletons. This gives the injectivity of kappa -> (c_pi)_{pi in NS}. For k=4 the recursion yields (i), with denominators m-1, m-2, m-3; this is the stated range m>=4 (for m<4 the patterns with 4 distinct labels do not exist).",
+    "The identities (i) were also verified directly and independently. The exact Weingarten cumulants for patterns {123}{4}, {12}{3}{4} and {1}{2}{3}{4} (and the order-2 and order-3 patterns), computed for general non-traceless tests, coincide symbolically with the right-hand sides (weingarten_results.json: all check_* true).",
+    "Each Delta_pi is exchangeable and has zero slot sums, because slot s occurs in exactly one factor and sum_{i_s}(delta_{i_s k}-1/m)=0. As m -> infinity, Delta_pi(i) -> 1[ker(i) is coarser than pi]. The evaluation matrix on NS(k) is therefore a perturbation of a unitriangular matrix, so it is invertible for all but finitely many m. Combined with injectivity, the Delta_pi with pi in NS(k) form a basis.",
+    "For k=4, solving the 4x4 system symbolically and substituting back reproduces all 15 pattern values exactly (centered_basis_results.json: order4_basis_reproduces_all_15_patterns=true). The coefficients have denominators (m-1)(m-2)(m-3), so the order-4 statement holds for all m>=4.",
+    "Contraction: sum_i Delta_pi(i)R_i=sum_{(k_B)} sum_i prod_B prod_{s in B} P[i_s,k_B] R_i=sum_{(k_B)} Rperp(i_s=k_{B(s)}). A brute-force check at m=6 with random R and random C's gives 0.149754843053982 for both the direct label sum and the formula.",
+    "Graph-basis reconciliation. In the frame representation, the only connected sample diagrams that survive after centering are one-vertex diagrams (all legs on one sample) and, at order 4, two-vertex diagrams with two legs per vertex. The two-vertex sum runs over all (k,l) INCLUDING k=l. Because a_pair is about C_22 ~ -4U/m and there are m^2 pairs (k,l), the two-vertex sector has the same aggregate order as the one-vertex sector whenever Rperp_{kkll} is comparable to Rperp_{kkkk}. This is the precise sense in which collision terms cannot be discarded (U-F014)."
+   ],
+   "unproved_dependencies": [],
+   "error_bounds": [],
+   "source_references": [
+    {
+     "source_id_or_url": "U-C015",
+     "locator": "explicit_exchangeable_order_three/four",
+     "use": "Supplied recursion, confirmed and extended to general tests."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "script": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/centered_basis.py",
+    "results": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/centered_basis_results.json"
+   },
+   "next_questions": [
+    "Derive the order-6 NS basis coefficients (partitions {6},{4,2},{3,3},{2,2,2}) needed for the frame two-triangle sector; the order-6 frame tensors require Weingarten n=6 (10395 pairings), which is feasible with the same code."
+   ]
+  },
+  {
+   "question_id": "Q05.3",
+   "status": "conditional_result",
+   "result_summary": "Power counting with the explicit hypothesis H_diff (stated below) in the retained-intercept independent-row representation, after the one-dimensional resummation of Q05.4, gives the following. (1) Two sectors survive at O(1) in the normalized mean and therefore determine b. The first is the one-boundary mixed fourth-cumulant sector S_cav=Delta E[r^2 dq] (four-cycles plus intercept three-cycles). The second is the second-order curvature-fluctuation sector Delta E[r^2 dq^2]; it contains the two-triangle products 16(Tr X calM)^2+32Tr(MYMY)+32<X^2,M calM_0> and the radial term E r^2*Delta Var(dq). (2) All two-boundary (h'') sectors are O(1/d), including R_cav=12TrX^4-8sqrt2 t TrX^3 and the sixth-order law-of-r sector with the two-triangle 80(TrX^3)^2. So sigma_eff^2=sigma^2 at this order unless the per-row shift depends on the current margin value (Q05.5). (3) The two-triangle product is NOT subleading relative to the six-cycle: for response-like directions (normalized traceless part of G_+) the numerics give d(TrB^3)^2 -> 1.16, d TrB^4 -> 2.84 and d^2 TrB^6 -> 13.0, so 80(TrB^3)^2 ~ 93/d dominates 480TrB^6 ~ 6240/d^2. (4) The four-cycle part of S_cav is nonnegative for every symmetric X and PSD M (a proved lemma). At the all-Gaussian cavity the intercept three-cycle terms of S_cav have conditional mean exactly zero (also proved). Hence b=0 requires a cancellation between the positive four-cycle sector and the dq^2 (radial/two-triangle) sector, or from intercept terms in rank-one-rich hybrid cavities. Power counting alone cannot decide the sign, and crude decoupled toy evaluations give nonzero O(1) values. In the frame representation the covariance deficit alone shifts alpha by +2c_star=32/(9pi^2) (U-C017), so higher frame cumulants must contribute -32/(9pi^2)+b.",
+   "theorem": {
+    "model": "Retained-intercept row-wise comparison (U-C003, U-C022, ROOT_C07) for the smooth proxy V of U-C011, organized by the resummed one-row insertion of Q05.4. Normalized statistic Z=c_star*d*V.",
+    "quantifiers": "d -> infinity, m=p/2-alpha*d+o(d), fixed alpha; per-row orders are uniform over the hybrid cavities i=1..m under H_diff.",
+    "assumptions": [
+     "H_diff (heuristic hypothesis, NOT proved): every hybrid cavity witness X satisfies Tr X=d and Tr|X|^k<=C_k d for k<=8; |t|=O(1); ||b_vec||=O(1).",
+     "H_curv (NOT proved): the cavity curvature qbar_w=E q+lambda(1+c^2/C0) satisfies qbar_w=(1+o(1)) c_star d^2 E[r^2]/2. This is the calibration forced if the expected one-row drop of Z is (1+o(1))/d, which is equivalent to the Haar slope dE Z/dm=-1/d. In addition, ||M||_op<=C qbar/d^2 and Tr(X calM)<=C qbar.",
+     "Q05.4 resummation with its cubic-response remainder negligible (hypothesis H_cub there)."
+    ],
+    "conclusion": "POWER-COUNTING TABLE (vertices = cumulant blocks of the inserted row; labels = sample sums; sizes per row in Z units; total = per row times m ~ d^2/4). [T1] Delta kappa_1, Delta kappa_2: exactly 0 (retained intercept, isotropy): total 0. [T2] odd total cumulants of signed rows: exactly 0, but they reappear inside even mixed cumulants (U-C007). [T3] one-boundary h' sector, one Delta kappa_4 vertex with legs (r,r,D,D) contracted by M; traces 8Tr(X^2 calM)+4sum_jk M_jk Tr(X E_j X E_k) (four-cycles), -4sqrt2 t Tr(X calM) and -4sqrt2 Tr(X^2 M b_vec) (three-cycles times intercept); coefficient 12 and 4sqrt2; per row c_star d S_cav/(2 qbar_w^2)=Theta(d^-2); total Theta(1): SURVIVES (part of b). [T4] one-boundary second order in dq, legs (r,r,D,D,D,D) with two M's: (a) two-triangle kappa_3 x kappa_3 blocks 16(Tr X calM)^2+32Tr(MYMY) with Y_ac=Tr(X E_a E_c), and 32<X^2, M calM_0> (calM_0=traceless part of calM); (b) disconnected radial piece E[r^2] Delta Var(dq) with Delta Var(dq)=8Tr(calM^2)+4sum mu_a mu_b Tr((F_aF_b)^2)-8sqrt2 Tr((M b_vec)calM)+...; (c) Delta kappa_6 six-cycles 480 SymTr(XXEEEE)[M,M]. Per row (a),(b)=Theta(d^-2) and (c)=O(d^-3); totals Theta(1),Theta(1),O(1/d): (a),(b) SURVIVE (part of b). [T5] third order in dq and the cubic response Phi''': relative size (d^-1/2)^3 under H_diff: total O(d^-1/2) (heuristic). [T6] two-boundary h'' sector, one Delta kappa_4 vertex with legs (r,r,r,r): R_cav=12TrX^4-8sqrt2 t TrX^3=Theta(d); per row c_star^2 d^2 R_cav/(8 qbar_w^2)=Theta(d^-3); total Theta(1/d): does not change sigma^2. [T7] law-of-r skew sector kappa_3(r)=2sqrt2 TrX^3 with phi''': per row O(|t| d^-3); total O(|t|/d). [T8] law-of-r sixth order: 480TrX^6+80(TrX^3)^2+288sqrt2 a TrX^5-80sqrt2 a^3 TrX^3 with phi^(6): per row O(d^-4) (the two-triangle term dominates TrX^6 by a factor d); total O(d^-2). FRAME REPRESENTATION (label counting only, response sizes unknown): [F1] covariance deficit Var(eta)=2(m-d)/(d(m+2)) vs 2m/(d(m+2)): Theta(1) shift +2c_star in alpha; [F2] a_3 sum_k Rperp_kkk with a_3=m^2C_3/((m-1)(m-2)) and C_3 -> 2sqrt2 Tr(ABC): m labels; [F3] a_4 sum_k Rperp_kkkk (m labels, a_4 ~ 12SymTr) and a_pair sum_{k,l} Rperp_kkll (m^2 labels, a_pair ~ -(4/m)U): equal aggregate order; [F4] two C_3 blocks (1/72) a_3^2 sum_{k,l} Rperp_{kkk,lll}: m^2 labels including the k=l collision.",
+    "normalization": "Z=c_star d V, per-row orders derived from S_cav, R_cav and the q-expansion with the explicit factors above.",
+    "uniformity": "Orders are heuristic under H_diff/H_curv; the algebraic identities and the two sign lemmas are exact."
+   },
+   "proof_steps": [
+    "Exact inputs. S_cav and R_cav of ROOT_C07 follow from the polarized U-C005 tensor by contracting legs (X,-t),(X,-t),(E_j,-b_j),(E_k,-b_k). I rederived both and checked them by Monte Carlo at d=3 with generic X, PSD M and barB (scav_check.py: S_cav MC 94.24+-0.68 vs formula 94.43; R_cav MC 299.0+-4.4 vs 304.3). The U-C005 and U-C006 signed-row differences, and the new order-8 difference Delta kappa_8=40320p8+10752p3p5+23040sqrt2 a p7-4480a^2 p3^2-5376sqrt2 a^3 p5+1792sqrt2 a^5 p3 with p_k=TrB^k, were re-expanded symbolically from the ROOT_C03 generating function (sixth_and_powercount.py).",
+    "Resummed per-row expansion (Q05.4). V(1)=min_u[u^2/(2w)+Phi(uD)], with quadratic coefficient q(D)+1/w. To second order in dq the per-row mean difference is Delta E V=(1/2)[Delta E(r^2 dq)/qbar_w^2-Delta E(r^2 dq^2)/qbar_w^3]+O(Delta E(r^2 dq^3)/qbar_w^4)+E_cub, using Delta E r^2=0 exactly. The first bracket term equals S_cav/(2qbar_w^2).",
+    "Moment rule for the sixth-order sector. In fixed-intercept form (the even moments of signed rows equal those of fixed-intercept rows), Delta E[r^2 dq^2] is the sum over all set partitions of the six legs {r,r,D,D,D,D} containing at least one block of size >=3 (the Gaussian reference has none). Blocks of size 1 carry the means -t (r legs) and -b_j (D legs); blocks of size k>=2 carry 2^(k/2-1)(k-1)! SymTr; the D legs are contracted pairwise by M. The two-triangle and radial pieces listed in [T4] are the partitions of types (3,3) and (4,2).",
+    "Four-cycle positivity lemma (proved). Write M=sum_l mu_l F_l (x) F_l with mu_l>=0 and F_l orthonormal in Sym_0. Then calM=sum_l mu_l F_l^2 and Tr(X^2 calM)=sum_l mu_l ||F_l X||_F^2. Also sum_jk M_jk Tr(X E_j X E_k)=sum_l mu_l Tr((XF_l)^2), and |Tr(A^2)|<=||A||_F^2. Hence 4Tr(X^2 calM)<=8Tr(X^2calM)+4sum M_jk Tr(XE_jXE_k)<=12Tr(X^2 calM), and for PSD X the lower constant improves to 8. The four-cycle sector of S_cav is therefore nonnegative, and strictly positive unless F_l X=0 for every l with mu_l>0.",
+    "Gaussian-endpoint lemma (proved). In an all-Gaussian cavity with rows eps_j(H_j,1), barB_-=Hbar and ||P_c A(X)||^2=sum_j<H_j-Hbar,X>^2. So X, M (and the whole cavity optimizer) are functions of the contrasts {H_j-Hbar} only, and Hbar is independent of them, with law N(0, Id/C0) on Sym_d. Therefore, conditionally on the contrasts, t=<Hbar,X> ~ N(0,||X||_F^2/C0) and b_vec=P_Sym0 Hbar is centered and independent of (X,M). Hence E[S_cav | contrasts]=8Tr(X^2calM)+4sum M_jk Tr(XE_jXE_k)>=0, and the intercept three-cycle terms average to zero.",
+    "Orders. Under H_diff: Var r ~ ||X||_F^2 ~ d, kappa_3(r) ~ d, kappa_4(r) ~ d, Tr(X calM) ~ qbar, Tr(calM^2) ~ qbar^2/d. With qbar_w ~ c_star d^3 m_2/2 (H_curv, m_2=TrX^2/d), substituting into Delta E V and multiplying by c_star d and by m ~ d^2/4 gives the totals in the table. For example, [T3] gives b-contribution ~ (d^2/4)c_star d S_cav/(2qbar^2) ~ (S_cav/qbar)/(4m_2)=Theta(1); [T6] gives (d^2/4)c_star^2 d^2 12 d m_4/(8qbar^2)=Theta(1/d).",
+    "Toy evaluation (heuristic only, sixth_and_powercount.py). Take M=projector onto a Haar subspace N of Sym_0 with dim N=p-m, and X=dG_+/TrG_+ (m_2 -> 9pi^2/32). Then S_4cyc/qbar=8m_2+4 (numerically 26.0-27.2 at d=12..24, matching the formula) and Tr(X calM)/qbar=1. Including [T4](a),(b) in the same toy, the m_2-proportional parts of [T3] and [T4] cancel and a nonzero O(1) remainder of order -(6+2sqrt2 t)/(2m_2) is left. This shows only that b is an O(1) quantity not forced to vanish by counting; the toy ignores the true anisotropy of M and is not a prediction of b.",
+    "Why the radial variable enters (exact reformulation used in [T4](b)). For a rank-one row the inserted constraint is u^T X u=b_i <barA,X> with b_i=d/|g_i|^2 (scale invariance of the one-constraint drop, Q05.4). In polar coordinates the radial inverse-chi-square variable b_i enters r linearly, and dq becomes relatively O(1/d) under H_diff. This is the WP03 radial sector; the large dq of the unnormalized Q coordinates is just the norm |g|^2."
+   ],
+   "unproved_dependencies": [
+    "H_diff",
+    "H_curv",
+    "H_cub of Q05.4",
+    "Self-averaging of the per-row coefficients over hybrid cavities (needed to sum rows)"
+   ],
+   "error_bounds": [
+    {
+     "quantity": "two-boundary R-sector contribution to Var(Z)",
+     "bound": "c_star^2 d^2 sum_i R_cav,i/(4 qbar_w,i^2)=O(1/d)",
+     "conditions": "H_diff, H_curv",
+     "critical_scale_consequence": "sigma_eff^2=sigma^2+O(1/d) from this sector."
+    },
+    {
+     "quantity": "law-of-r sixth-order sector (incl. 80(TrX^3)^2)",
+     "bound": "O(d^-2) in the mean of Z",
+     "conditions": "H_diff, H_curv, smooth cutoff with bounded derivatives",
+     "critical_scale_consequence": "negligible"
+    }
+   ],
+   "source_references": [
+    {
+     "source_id_or_url": "ROOT_C07, U-C005, U-C006, ROOT_C03",
+     "locator": "root_lemmas / app_universality_and_graphs",
+     "use": "Exact tensor inputs, independently re-verified here."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "scripts": [
+     "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/sixth_and_powercount.py",
+     "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/scav_check.py"
+    ],
+    "results": [
+     "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/sixth_and_powercount_results.json",
+     "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/scav_check_results.json"
+    ],
+    "trace_scaling_Gplus": {
+     "sqrt(d)TrB3": 1.08,
+     "dTrB4": 2.84,
+     "d^2TrB6": 13.0,
+     "d(TrB3)^2": 1.16,
+     "d_range": "50-800"
+    },
+    "trace_scaling_GOE": {
+     "dTrB4": 2.0,
+     "d^2TrB6": 5.0,
+     "d(TrB3)^2": "~0"
+    }
+   },
+   "next_questions": [
+    "Evaluate S_cav and Delta E[r^2 dq^2] with the TRUE cavity curvature operator (inverse SDP sigma-term Hessian, WP04) along hybrid cavities; this pair of contractions determines b."
+   ]
+  },
+  {
+   "question_id": "Q05.4",
+   "status": "conditional_result",
+   "result_summary": "Yes, at the level of single-row insertion. Inserting one row is EXACTLY a one-dimensional convex problem. This holds for the true margin, where tau_{m+1}=min_y max_{X in slice_m}[lambda_min X-y<D,X>] (partial SDP duality), and for the smooth proxy, where V(1)=min_u[u^2/(2w)+Phi(uD)] with Phi(Y)=max_X[F0(X)-<Y,X>] and w=C0/(lambda(C0+c^2)). No iteration and no polynomial degree is involved. A quadratic-growth lemma gives the resummed leading term V0-r^2/(2(q+lambda(1+c^2/C0))) with an explicit cubic remainder of at most (4/3)L|r|^3/q_w^3. This exposes a correction to ROOT_C07/U-C022. The row-zero s-Taylor series of ROOT_C07 has fourth-to-second coefficient ratio exactly q/lambda+c^2/C0 (in magnitude), and in the quadratic model its radius of convergence is sqrt(lambda C0/(C0 q+lambda c^2)), which is <1 iff q>lambda(1-c^2/C0). So the displayed fourth-order coefficient h'S_cav/(2lambda^2 a) is the leading term only when q<<lambda. Otherwise the resummed coefficient h'S_cav/(2qbar_w^2 a) must be used, and it is smaller by (lambda/qbar_w)^2. Numerically (d=4) the exact Legendre formula matches the true V(1) to solver precision. The resummed quadratic formula is off by 3e-4 to 8e-2, while the ROOT_C07 fourth-order polynomial is off by 2x10^1 to 1.4x10^7. The o(1/d) truncation bound in the margin is NOT proved: it needs probabilistic control of L=sup|Phi'''| along the direction M D0 and of dq (hypotheses H_cub and H_dq).",
+   "theorem": {
+    "model": "(a) True trace margin of any nested constraint process: slice_m={X in L_m: Tr X=d}, new constraint <D,X>=0. For rank-one data D=u u^T-b barA_m with b=d/|g|^2; for the Haar reference D=G_{m+1}-Gbar_m, which is isotropic Gaussian and independent of L_m. (b) Smooth proxy V of U-C011 with cavity objective F0 (strictly concave, ridge mu>0) and inserted augmented row (B,c).",
+    "quantifiers": "Deterministic statements for every instance satisfying the assumptions; d, m arbitrary.",
+    "assumptions": [
+     "(a) The new trace-d slice slice_m cap {<D,X>=0} is nonempty (generic for m+1<=p).",
+     "(b) beta, lambda, mu>0, C0=||c_-||^2>0; F0 is C^3 on the trace-d affine space; H=-D^2F0(X0) restricted to Sym_0 is positive definite, M=H^{-1}.",
+     "Quadratic-growth lemma: phi(u)=Phi(uD)+u^2/(2w) satisfies |phi'''|<=L on |u|<=2|r|/q_w, where q_w=q+1/w, and 4L|r|<=q_w^2."
+    ],
+    "conclusion": "(A) Exact insertion duality: tau_{m+1}=min_{y in R} Psi(y), Psi(y)=max_{X in slice_m}[lambda_min(X)-y<D,X>], with Psi convex and Psi(0)=tau_m. The drop tau_m-tau_{m+1}=Psi(0)-min Psi is >=0, and it is 0 iff some maximizer of the cavity margin already satisfies <D,X>=0. The drop is invariant under D -> cD (c not 0), so for rank-one rows it depends only on (u, b=d/|g|^2) through D=uu^T-b barA_m. (B) Exact Legendre resummation: V(1)=min_u[u^2/(2w)+Phi(uD)], with Phi(0)=V0, d/du Phi(uD)|_0=-r, d^2/du^2=q=<D0,MD0> and d^3/du^3 Phi(uD)=-D^3F0(X(u))[xi,xi,xi], xi=M(u)D0. (C) Remainder: |V(1)-(V0-r^2/(2q_w))|<=(4/3)L|r|^3/q_w^3, with q_w=q+lambda(1+c^2/C0), and the minimizer lies between 0 and 2r/q_w. (D) ROOT_C07 series: V(s)=V0-s^2r^2/(2lambda)+s^4[c^2r^2/(2lambda C0)+r^2 q/(2lambda^2)]+O(s^6), so |V_4/V_2|=q/lambda+c^2/C0. In the quadratic model (F0 quadratic) V(s)=V0-w(s)r^2/(2(1+w(s)q)) exactly; this has poles at s^2=-lambda C0/(C0 q+lambda c^2), so the s-series diverges at s=1 iff q>lambda(1-c^2/C0). (E) Lower bound: with N=ker(P_{c_-}A_-) cap Sym_0, q>=||P_N D0||_F^2/(beta+mu), and E||P_N D0||^2>=dim N>=p-m for an isotropic inserted row independent of the cavity. (F) Resummed comparison coefficients: in the ROOT_C07 formula, replace h'(V0/a)S_cav/(2lambda^2a) by h'(V0/a)S_cav/(2qbar_w^2 a)-h'(V0/a)Delta E[r^2dq^2]/(2qbar_w^3 a), and h''R_cav/(8lambda^2a^2) by h''R_cav/(8qbar_w^2a^2), up to O(Delta E[r^2 dq^3]/qbar_w^4), E_cub and the h-Taylor remainder.",
+    "normalization": "V and tau in trace-d units; multiply by c_star d for Z.",
+    "uniformity": "(A)-(E) are deterministic and exact. (F) is a conditional expansion whose error terms are listed but not bounded probabilistically."
+   },
+   "proof_steps": [
+    "(A) The program max t s.t. X-tI PSD, Pi X=Y, <D,X>=0 is a convex program with an affine equality constraint. Its objective lambda_min is concave and finite on the whole affine slice, and it has a feasible point in the relative interior of the domain (any point of the nonempty new slice) and a finite optimal value (<=1). By Rockafellar, Convex Analysis, Cor. 28.2.2, there is a Lagrange multiplier for the single constraint and no duality gap: tau_{m+1}=min_y sup_X[lambda_min X-y<D,X>]. Psi is a supremum of affine functions of y, hence convex. Scale invariance holds because {<cD,X>=0}={<D,X>=0}. For rank-one data, on L_m every <A_i,X> equals <barA_m,X>, so <A_{m+1},X>=<barA_m,X> is the new constraint; with A_{m+1}=(|g|^2/d)uu^T this is <uu^T-b barA_m,X>=0.",
+    "(B) The inserted penalty is -(w/2)<D,X>^2=min_u[-u<D,X>+u^2/(2w)]. The function (X,u) -> F0(X)-u<D,X>+u^2/(2w) is strongly concave in X (ridge) and strongly convex in u, with coercive level sets, so min and max commute (Sion, after restricting to compact sublevel sets). Then max_X min_u=min_u[u^2/(2w)+Phi(uD)]. Phi is C^3 by the implicit function theorem: grad F0(X(u))=uD0 gives X'(u)=-M D0, Phi'=-<D,X(u)>, Phi''=<D0,M D0>, and differentiating M(u) gives Phi'''=-D^3F0[xi,xi,xi].",
+    "(C) Let u0=r/q_w and assume |phi'''|<=L on [-2|u0|,2|u0|] with 4L|r|<=q_w^2. Then phi'(u)=-r+q_w u+e(u) with |e|<=Lu^2/2. At u=2u0 we get |e|<=2Lr^2/q_w^2<=|r|/2, so phi'(2u0) has the sign of r, while phi'(0)=-r. Convexity puts the minimizer u* between 0 and 2u0. Comparing with the quadratic model psi on that interval (|phi-psi|<=L|u|^3/6) gives min phi<=psi(u0)+L|u0|^3/6 and min phi>=min psi-L(2|u0|)^3/6, which is the bound (4/3)L|r|^3/q_w^3.",
+    "(D) Expanding w(s)=s^2C0/(lambda(C0+s^2c^2))=s^2/lambda-s^4c^2/(lambda C0)+... in the quadratic-model formula reproduces exactly the s^2 and s^4 coefficients of ROOT_C07, which confirms the ROOT_C07 algebra. The singularity solves 1+w(s)q=0.",
+    "(E) For PD H and any y: <x,H^{-1}x> >= <x,y>^2/<y,Hy>. Take y=P_N D0. On N the penalty Hessian vanishes, and the soft-min Hessian is <=beta in operator norm: by Daleckii-Krein, the divided differences of beta e^{-beta lambda}/Tr e^{-beta X} are bounded by beta. Hence <y,Hy><=(beta+mu)||y||^2.",
+    "Regime analysis. Under the proved conditioning only (U-C012: kappa=O(1)), the bridge budget forces lambda<=rho_d=o(1/d) and beta>=log d/rho_d. If ||P_N D0||^2 is of order p-m ~ d^2/4, then (E) gives q/lambda >= (p-m)/(lambda(beta+mu)), and this ratio is large unless lambda beta is of order d^2 or more. With the natural kappa ~ 1/d, lambda may be as large as rho_d d^2 and the ratio is not forced to be large. In the bulk (mu-dominated) directions q can be as large as ||D0||^2/mu, with mu<=rho_d/d^2. So the fourth-order row-zero truncation is valid only on a parameter range where it must be checked separately. The resummed form (B)-(C) is valid on all of them.",
+    "Numerical illustration (resummation_check.py, d=4, 4 Gaussian cavity rows with random intercept signs, rank-one inserted row, beta=4, mu=0.2, lambda in {0.5,0.05,0.005}, seeds 0-3): q/lambda ranges over 8.9-13426. The 1-D Legendre minimum equals the directly optimized V(1) to <1e-6. The resummed quadratic formula has errors 2.8e-4 to 8.0e-2, consistent with (C). The ROOT_C07 fourth-order polynomial at s=1 has errors 2.2e1 to 1.4e7.",
+    "(F) Expand r^2/(2q(D)) around qbar and use Delta E r^2=0. The h'' term follows from (V(1)-V0)^2=r^4/(4qbar_w^2)(1+O(dq/qbar)) and Delta E r^4=R_cav (signed rows)."
+   ],
+   "unproved_dependencies": [
+    "H_cub: sum over rows of c_star d E|E_cub,i| and of its actual-minus-Gaussian difference is o(1). This requires bounds on D^3F0 along xi=M D0. For rank-one rows ||D0||_op is about d/sqrt2, so this is where the rank-one structure enters.",
+    "H_dq: the dq-expansion remainder Delta E[r^2 dq^3]/qbar^4, summed over rows, is o(1/d) in V. This is plausible after polar rescaling, where dq/qbar=O(1/d); it is not proved.",
+    "Removal of the smooth proxy at critical scale (U-C011/U-C021) with the resummed derivatives."
+   ],
+   "error_bounds": [
+    {
+     "quantity": "one-row resummation remainder",
+     "bound": "(4/3) L |r|^3 / q_w^3",
+     "conditions": "|phi'''|<=L on |u|<=2|r|/q_w and 4L|r|<=q_w^2",
+     "critical_scale_consequence": "Need sum_i c_star d (4/3)L_i|r_i|^3/q_w,i^3=o(1) (more precisely its actual-minus-Gaussian difference). With m ~ d^2/4, r ~ sqrt(d), q_w ~ d^3 (H_diff, H_curv) this requires L_i=o(d^{9/2}); no such bound is proved."
+    },
+    {
+     "quantity": "ROOT_C07 s^4/s^2 coefficient ratio",
+     "bound": "exactly q/lambda+c^2/C0 >= ||P_N D0||^2/(lambda(beta+mu))",
+     "conditions": "smooth proxy assumptions",
+     "critical_scale_consequence": "The fourth-order row-zero Taylor term is the leading correction only if q/lambda=o(1)."
+    }
+   ],
+   "source_references": [
+    {
+     "source_id_or_url": "R. T. Rockafellar, Convex Analysis, Princeton 1970",
+     "locator": "Corollary 28.2.2 (Lagrange multipliers for affine constraints)",
+     "use": "Partial duality for one inserted constraint in (A)."
+    },
+    {
+     "source_id_or_url": "M. Sion, On general minimax theorems, Pacific J. Math. 8 (1958)",
+     "locator": "Main theorem",
+     "use": "Exchange of max and min in (B)."
+    },
+    {
+     "source_id_or_url": "ROOT_C07, U-C011, U-C012, U-C022",
+     "locator": "root_lemmas and app_universality_and_graphs",
+     "use": "Objects being resummed and parameter budgets."
+    }
+   ],
+   "counterexample": {
+    "type": "failure of fourth-order row-zero truncation (not of ROOT_C07 algebra)",
+    "instance": "resummation_check.py seed 0, lambda=0.005: exact V(1)=-0.395252, ROOT_C07 order-4 polynomial at s=1: 1.4077e7, resummed: -0.383147, 1-D Legendre: -0.395252",
+    "data": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/resummation_check_results.json"
+   },
+   "numerical_evidence": {
+    "script": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/resummation_check.py",
+    "results": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/resummation_check_results.json",
+    "d": 4,
+    "seeds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "lambda": [
+     0.5,
+     0.05,
+     0.005
+    ],
+    "beta": 4.0,
+    "mu": 0.2,
+    "solver": "scipy BFGS gtol 1e-11"
+   },
+   "next_questions": [
+    "Bound Phi''' along M D0 for rank-one rows at the bridge parameters, or replace the soft-min by the exact SDP sigma-term curvature and use the exact insertion duality (A)."
+   ]
+  },
+  {
+   "question_id": "Q05.5",
+   "status": "conditional_result",
+   "result_summary": "Bounding all connected cumulants of order >=3 of the actual margin is neither available nor necessary. I prove a transport form of the Lindeberg comparison. If each one-row replacement changes E h(Z) by b_theta E h'(Z) up to errors whose sum is o(1), uniformly over a convergence-determining class of h, then Z_actual has the same limit law as Z_Haar+b, so Gaussianity is inherited from FND-C014. Variance changes appear exactly when the per-row shift depends on the current value of Z (affine velocity field). The method of moments applied to Z_actual itself would need uniform-in-degree graph bounds (U-T015), and these are not available. The diagrams required are those of Q05.3 [T3],[T4] (mean) and [T6] together with the z-dependence of [T3],[T4] (variance); all others must enter epsilon_theta.",
+   "theorem": {
+    "model": "Hybrid sequence Z_0 (all Gaussian/Haar rows), Z_1, ..., Z_m (all rank-one rows), with Z_theta=c_star d tau computed from the theta-th hybrid (or a regularized proxy with a critical-scale removal bound).",
+    "quantifiers": "For each d; then d -> infinity in the critical window.",
+    "assumptions": [
+     "There are deterministic b_theta with sum_theta b_theta -> b and sum_theta b_theta^2 -> 0.",
+     "For every h in C_b^3 with ||h^(k)||_inf<=1 for k<=3: |E h(Z_{theta+1})-E h(Z_theta)-b_theta E h'(Z_theta)|<=eps_theta, with sum_theta eps_theta -> 0."
+    ],
+    "conclusion": "|E h(Z_m)-E h(Z_0+B)|<=sum_theta eps_theta+(1/2)sum_theta b_theta^2, where B=sum_theta b_theta. Consequently, if Z_0 -> N(alpha,sigma^2) (FND-C014), then Z_m -> N(alpha+b,sigma^2), and P(Z_m>=0) -> Phi((alpha+b)/sigma) because the limit is continuous. Variant: if E h(Z_{theta+1})-E h(Z_theta)=E[(b_theta+gamma_theta(Z_theta-alpha))h'(Z_theta)]+O(eps_theta) with sum|gamma_theta| bounded and sum gamma_theta -> g, then the limit is N(alpha+b, sigma^2 e^{2g}) (an affine transport), so sigma_eff^2=sigma^2 e^{2g}.",
+    "normalization": "Z=c_star d tau_tr.",
+    "uniformity": "The bound is explicit for each d."
+   },
+   "proof_steps": [
+    "Set B_theta=sum_{k>=theta} b_k and g_theta(z)=h(z+B_{theta+1}). Then E h(Z_{theta+1}+B_{theta+1})-E h(Z_theta+B_theta) equals [E g_theta(Z_{theta+1})-E g_theta(Z_theta)-b_theta E g_theta'(Z_theta)] minus [E g_theta(Z_theta+b_theta)-E g_theta(Z_theta)-b_theta E g_theta'(Z_theta)].",
+    "The first bracket is at most eps_theta in absolute value, since g_theta is a translate of h and lies in the same class. The second is at most ||h''||b_theta^2/2 by Taylor's theorem. Summing over theta telescopes to the bound.",
+    "Smooth h with bounded derivatives determine weak convergence, so Z_m and Z_0+B have the same limit. FND-C014 gives Z_0 -> N(alpha,sigma^2), and B -> b.",
+    "Variant: for the velocity field v_theta(z)=b_theta+gamma_theta(z-alpha), compose the affine flows z -> alpha+(1+gamma_theta)(z-alpha)+b_theta. The same telescoping applies with g_theta=h composed with the remaining flow, which has bounded derivatives when sum|gamma_theta| is bounded. Products of (1+gamma_theta) converge to e^g.",
+    "Identification of the inputs. Under the Q05.4 resummation, b_theta=c_star d (1/2)E[S_cav/qbar_w^2-Delta E(r^2dq^2)/qbar_w^3], evaluated in the theta-th hybrid cavity. eps_theta collects [T5]-[T8], the h-Taylor remainders, the regularization removal and the fluctuation of b_theta about its mean. Under H_diff/H_curv, b_theta=O(d^-2), so sum b_theta^2=O(d^-2)."
+   ],
+   "unproved_dependencies": [
+    "Per-row expansion with sum_theta eps_theta -> 0 for the actual margin or a removable proxy (requires H_cub, H_dq and the critical-scale bridge).",
+    "Concentration of the cavity coefficients b_theta, i.e. the absence of z-dependence beyond the affine part."
+   ],
+   "error_bounds": [
+    {
+     "quantity": "transport comparison error",
+     "bound": "sum_theta eps_theta+(1/2)sum_theta b_theta^2",
+     "conditions": "assumptions above",
+     "critical_scale_consequence": "Yields the full critical profile Phi((alpha+b)/sigma_eff), including the zero event via continuity of the Gaussian limit."
+    }
+   ],
+   "source_references": [
+    {
+     "source_id_or_url": "FND-C014",
+     "locator": "app_foundation claims",
+     "use": "Haar endpoint limit N(alpha,sigma^2)."
+    }
+   ],
+   "counterexample": null,
+   "numerical_evidence": null,
+   "next_questions": [
+    "Prove the one-row expansion with eps_theta=o(d^-2) uniformly over hybrids for the exact margin using the insertion duality (Q05.4 A)."
+   ]
+  }
+ ],
+ "claim_updates": [
+  {
+   "claim_id": "U-C016",
+   "assessment": "confirmed",
+   "reason": "All C_4 and C_22 coefficients were reproduced by an independent symbolic orthogonal-Weingarten computation for arbitrary noncommuting traceless tests, and confirmed by Monte Carlo and by the m=d=2 specialization. Extended to general tests and to the trace sector (frame_tensor_table.json, trace_sector_results.json).",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "U-C015",
+   "assessment": "confirmed",
+   "reason": "All order-3 and order-4 recursions verified symbolically for general (non-traceless) noncommuting tests. Ranges: C_211 needs m>=3 and C_1111 needs m>=4. Strengthened by the centered-basis lemma (Q05.2).",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "U-C014",
+   "assessment": "confirmed",
+   "reason": "The covariance 2[m Tr(AB)-TrA TrB]/(d^2(m+2)) and the cross-sample factor -1/(m-1) were re-derived for general tests.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "U-C005",
+   "assessment": "confirmed",
+   "reason": "Re-expanded from the ROOT_C03 generating function. The polarized contraction used in ROOT_C07 was re-derived.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "U-C006",
+   "assessment": "confirmed",
+   "reason": "The kappa_6 difference was re-expanded symbolically. The diagnostic spectrum gives (TrB^3)^2=1/(2d), TrB^4=3/(2d), TrB^6=11/(4d^2). For G_+-like response directions d(TrB^3)^2 -> 1.16. Added: Delta kappa_8=40320p8+10752p3p5+23040sqrt2 a p7-4480a^2p3^2-5376sqrt2 a^3p5+1792sqrt2 a^5p3.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "ROOT_C03",
+   "assessment": "confirmed",
+   "reason": "Identity re-derived and its Taylor coefficients through t^8 checked symbolically.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "ROOT_C07",
+   "assessment": "needs_more_assumptions",
+   "reason": "The algebra is correct: the Schur identity, the s^4 coefficient, S_cav and R_cav were re-derived and checked by Monte Carlo. But the fourth row-response coefficient is the LEADING comparison term only if q/lambda=o(1), where q=<D0,M D0>. The exact ratio of the s^4 to the s^2 coefficient is q/lambda+c^2/C0, and q>=||P_N D0||^2/(beta+mu). In the quadratic model the s-series diverges at s=1 iff q>lambda(1-c^2/C0). In a d=4 test with q/lambda in 9-13000, the fourth-order polynomial misses V(1) by 2x10^1-1.4x10^7, whereas the exact 1-D Legendre resummation is exact.",
+   "corrected_statement": "Use V(1)=min_u[u^2/(2w)+Phi(uD)], w=C0/(lambda(C0+c^2)). The resummed conditional coefficient difference is h'(V0/a)[S_cav/(2qbar_w^2)-Delta E(r^2 dq^2)/(2qbar_w^3)]/a+h''(V0/a)R_cav/(8qbar_w^2a^2)+remainders, with qbar_w=E q+lambda(1+c^2/C0). The lambda^2 of ROOT_C07 is recovered only in the limit q/lambda -> 0."
+  },
+  {
+   "claim_id": "U-C022",
+   "assessment": "needs_more_assumptions",
+   "reason": "The row-zero Taylor expansion with a sixth-order remainder is not a small-parameter expansion when q/lambda is large (ROOT_C07 update). The remainder D^6 f grows like (q/lambda)^2 relative to D^4 f in the quadratic model. The comparison should be organized around the exact 1-D insertion formula instead (Q05.4, Q05.5).",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "U-C017",
+   "assessment": "confirmed",
+   "reason": "Consistent with the FND-C014 deformation: t=sqrt(1-d/m)-1=-2/d+O(d^-2) corresponds to the event {tau_H>=-2/d}, i.e. alpha -> alpha+2c_star=alpha+32/(9pi^2). It is a surrogate shift only.",
+   "corrected_statement": null
+  },
+  {
+   "claim_id": "ROOT_C06",
+   "assessment": "confirmed",
+   "reason": "The Chebyshev series of |x|, the tail bound 2R/(pi(2J+1)), the Frobenius functional-calculus bound and the k sqrt(d) eps/2 accumulation via nonexpansiveness were re-checked by hand. Q05.4 offers a route that avoids the exponential degree growth for row-insertion analysis.",
+   "corrected_statement": null
+  }
+ ],
+ "new_lemmas": [
+  {
+   "id": "WP05-L1 centered zero-sum basis",
+   "status": "proved",
+   "theorem": {
+    "model": "Exchangeable arrays on [m]^k with zero slot sums (frame cumulant arrays).",
+    "quantifiers": "k=2,3,4 for m>=k; general k for all but finitely many m.",
+    "assumptions": [
+     "Values depend only on ker(i)."
+    ],
+    "conclusion": "kappa=sum_{pi without singletons} a_pi Delta_pi; contractions reduce to slot-centered responses on non-singleton diagonals (explicit a_2, a_3, a_4, a_pair in Q05.2)."
+   },
+   "proof_steps": [
+    "See Q05.2 proof steps 2-6."
+   ],
+   "dependencies": [
+    "U-C015 row-sum identity"
+   ]
+  },
+  {
+   "id": "WP05-L2 exact one-constraint insertion duality",
+   "status": "proved",
+   "theorem": {
+    "model": "Trace margin of nested constraint processes (rank-one and Haar).",
+    "quantifiers": "Every instance with nonempty new slice.",
+    "assumptions": [
+     "New trace-d slice nonempty."
+    ],
+    "conclusion": "tau_{m+1}=min_y max_{X in slice_m}[lambda_min X-y<D,X>]. The drop is scale invariant in D, and for rank-one rows D=uu^T-(d/|g|^2)barA_m. For the Haar reference D is isotropic Gaussian independent of L_m. Since tau(1)=1 in both models, E tau_R(m)-E tau_H(m)=-sum_{k<m}[E drop_R(k)-E drop_H(k)] whenever E|tau(k)|<infinity."
+   },
+   "proof_steps": [
+    "Q05.4 proof step (A).",
+    "Haar: G_{k+1}-Gbar_k is independent of the contrasts of the first k Gaussian rows (Gaussian sample mean independence)."
+   ],
+   "dependencies": []
+  },
+  {
+   "id": "WP05-L3 Legendre resummation and quadratic-growth remainder",
+   "status": "proved",
+   "theorem": {
+    "model": "Smooth proxy V of U-C011 with one inserted augmented row.",
+    "quantifiers": "Deterministic.",
+    "assumptions": [
+     "Strict concavity (ridge), C^3, the derivative condition in Q05.4."
+    ],
+    "conclusion": "V(1)=min_u[u^2/(2w)+Phi(uD)] and |V(1)-V0+r^2/(2q_w)|<=(4/3)L|r|^3/q_w^3; the ROOT_C07 series has coefficient ratio q/lambda+c^2/C0."
+   },
+   "proof_steps": [
+    "Q05.4 proof steps (B)-(E)."
+   ],
+   "dependencies": [
+    "U-C011",
+    "ROOT_C07 Schur identity"
+   ]
+  },
+  {
+   "id": "WP05-L4 four-cycle positivity and Gaussian-endpoint centering",
+   "status": "proved",
+   "theorem": {
+    "model": "ROOT_C07 contraction S_cav.",
+    "quantifiers": "Every symmetric X and PSD M on Sym_0; for the endpoint statement, every all-Gaussian cavity.",
+    "assumptions": [
+     "M PSD."
+    ],
+    "conclusion": "4Tr(X^2calM)<=8Tr(X^2calM)+4sum M_jk Tr(XE_jXE_k)<=12Tr(X^2calM). At an all-Gaussian cavity, E[S_cav|contrasts] equals this nonnegative four-cycle sector, since t and b_vec are centered Gaussians independent of (X,M)."
+   },
+   "proof_steps": [
+    "Q05.3 proof steps 4-5."
+   ],
+   "dependencies": [
+    "ROOT_C07"
+   ]
+  },
+  {
+   "id": "WP05-L5 transport Lindeberg lemma",
+   "status": "proved",
+   "theorem": {
+    "model": "Hybrid sequence of scalar statistics.",
+    "quantifiers": "Each d.",
+    "assumptions": [
+     "Per-row first-order shift expansion with errors eps_theta."
+    ],
+    "conclusion": "|E h(Z_m)-E h(Z_0+sum b_theta)|<=sum eps_theta+(1/2)sum b_theta^2. The affine-velocity variant gives the variance change e^{2g}."
+   },
+   "proof_steps": [
+    "Q05.5 proof steps 1-4."
+   ],
+   "dependencies": []
+  },
+  {
+   "id": "WP05-C1 b reduces to two cavity contractions",
+   "status": "conditional_result",
+   "theorem": {
+    "model": "Retained-intercept comparison of the smooth proxy at critical m.",
+    "quantifiers": "d -> infinity, m=p/2-alpha d+o(d).",
+    "assumptions": [
+     "H_diff",
+     "H_curv",
+     "H_cub",
+     "H_dq",
+     "critical-scale bridge",
+     "concentration of cavity coefficients"
+    ],
+    "conclusion": "b=lim c_star d sum_{i=1}^m (1/2)E[S_cav,i/qbar_w,i^2-Delta E_i(r^2 dq^2)/qbar_w,i^3] and sigma_eff^2=sigma^2 (the h'' sectors are O(1/d)), unless the coefficients depend on Z."
+   },
+   "proof_steps": [
+    "Combine WP05-L3, the Q05.3 table and WP05-L5."
+   ],
+   "dependencies": [
+    "WP05-L3",
+    "WP05-L5",
+    "ROOT_C07",
+    "FND-C014"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "name": "weingarten_frame.py",
+   "purpose": "Exact symbolic orthogonal-Weingarten frame cumulants, U-C016 audit, row-sum identities",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/weingarten_frame.py",
+   "sha256": "e4eb4998f550506552838d974e7eca1d4d45cf08679c1993197ebf339c81d834",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 weingarten_frame.py weingarten_results.json"
+  },
+  {
+   "name": "weingarten_results.json",
+   "purpose": "Output: Wg_n for n<=4, all checks, general-test kappa_4/kappa_22/kappa_3 tables",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/weingarten_results.json",
+   "sha256": "815149ffcd957367c428b697fab2d6886032093866978ef75fe743c0da176a48"
+  },
+  {
+   "name": "frame_tensor_table.json",
+   "purpose": "Machine-readable table: all sample partitions to order 4, general tests, L-normalization",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/frame_tensor_table.json",
+   "sha256": "939265fd93337736a057a56b2d634c845663498de7486b453361f419e058dd9a",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 make_tensor_table.py"
+  },
+  {
+   "name": "make_tensor_table.py",
+   "purpose": "Generator for frame_tensor_table.json",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/make_tensor_table.py",
+   "sha256": "6116dd4ec93b5b508d952d384664b985a516cfab9c49f33601a91330dea7d194",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 make_tensor_table.py"
+  },
+  {
+   "name": "trace_sector.py",
+   "purpose": "Exact trace-direction (eta_i) frame cumulants",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/trace_sector.py",
+   "sha256": "95ef4b08bac80d0ca54e9ce8b90e17dafa44f3d1ce7c2893125979d6847ccd52",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 trace_sector.py"
+  },
+  {
+   "name": "trace_sector_results.json",
+   "purpose": "Output of trace_sector.py with leading orders at m=d^2/4",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/trace_sector_results.json",
+   "sha256": "ea0ff9d2286a584bc969b786c208458140419319903509d80753b15212ab8ec9"
+  },
+  {
+   "name": "mc_check.py",
+   "purpose": "Monte Carlo check of the general-test frame cumulants at d=3, m=4,6",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/mc_check.py",
+   "sha256": "0dfbf7afadd4a65c5d7b6e6fde34c6690ea43e2a9254b7395b9af4caa143796c",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 mc_check.py"
+  },
+  {
+   "name": "mc_check_results.json",
+   "purpose": "MC results with z-scores",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/mc_check_results.json",
+   "sha256": "f98d4fdb7f969da18d9ee3de3656156981dc31d622f328326f22d3619bb10ee4"
+  },
+  {
+   "name": "centered_basis.py",
+   "purpose": "Q05.2 centered basis lemma, symbolic and brute-force",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/centered_basis.py",
+   "sha256": "28cd5775d84c6b7e202c0a8c846adb90d28668a82bb2f7245a2b14213d04c20c",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 centered_basis.py"
+  },
+  {
+   "name": "centered_basis_results.json",
+   "purpose": "Explicit a_2, a_3, a_4, a_pair and checks",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/centered_basis_results.json",
+   "sha256": "c5c62185b84282709a9ed22f261f4e768212c4090b6567e609480bc5de059758"
+  },
+  {
+   "name": "sixth_and_powercount.py",
+   "purpose": "ROOT_C03/U-C005/U-C006 symbolic check, kappa_8, trace scaling, toy S_cav",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/sixth_and_powercount.py",
+   "sha256": "c76d3fa5e81d0c8738f0df4f5439175a3cf8abd6485efa99fc198e303eae3e9f",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 sixth_and_powercount.py"
+  },
+  {
+   "name": "sixth_and_powercount_results.json",
+   "purpose": "Output",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/sixth_and_powercount_results.json",
+   "sha256": "7e77e6135f7a1e738d40b762ce0574789625c97e7c59419a39d8748e40f9169f"
+  },
+  {
+   "name": "scav_check.py",
+   "purpose": "Monte Carlo check of ROOT_C07 S_cav and R_cav",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/scav_check.py",
+   "sha256": "8d93d05fb5de9a0dbf46023ef84ff491951a0c5a6b42755dc1e38d5e56878d6e",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 scav_check.py"
+  },
+  {
+   "name": "scav_check_results.json",
+   "purpose": "Output",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/scav_check_results.json",
+   "sha256": "8e777cf31ac8430a8534a8d88d5b42e3624cf2b532d061dca2e3d36218f9bf36"
+  },
+  {
+   "name": "resummation_check.py",
+   "purpose": "Exact V(1) vs ROOT_C07 order-4 Taylor vs resummed vs 1-D Legendre",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/resummation_check.py",
+   "sha256": "f07bbf6e8dd71a4979ca2f25b5dd6f1859771a2e332cee0ff060d48fb29a8128",
+   "reproduction_command": "cd /home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts && OMP_NUM_THREADS=8 python3 resummation_check.py"
+  },
+  {
+   "name": "resummation_check_results.json",
+   "purpose": "Output",
+   "location": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP05_artifacts/resummation_check_results.json",
+   "sha256": "f2b6947f4621b826d387f2027a3ffd9bff976b38a389354db3e0e29c7629c10f"
+  }
+ ],
+ "remaining_obstruction": "CONVENTIONS (shared with WP01). Frame: G is d x m standard Gaussian, U=(G G^T)^(-1/2) G (Haar row-Stiefel), u_i=sqrt(m/d) U_i, E_i=u_i u_i^T-I/d, L_i(A)=<E_i,A>; x_A(i)=U_i^T A U_i, so kappa(L_{i1}(A1),...,L_{ik}(Ak))=(m/d)^k kappa(x_{A1}(i1),...). U-C016 normalization for traceless tests: X_i(B)=d*sqrt((m+2)/(2m)) u_i^T B u_i=sqrt(m(m+2)/2) x_B(i), so Cov(X_i(A),X_i(B))=Tr(AB). Independent rows: Q=(g g^T-I)/sqrt(2) (covariance Id on Sym_d), canonical Frobenius Gaussian G; signed augmented rows eps(Q,1) (actual) and eps(G,1) (reference); Delta always means actual minus reference. Joint cumulant of quadratic forms: kappa(q_{B1},...,q_{Bk})=2^(k/2-1)(k-1)! SymTr(B1...Bk), SymTr=average over permutations. Margin: Z=c_star*d*tau_tr, c_star=16/(9pi^2); a=1/(c_star d). Centering b and variance sigma_eff^2 are defined by Z -> N(alpha+b, sigma_eff^2), so P(fit) -> Phi((alpha+b)/sigma_eff); b>0 means MORE feasible. Cavity notation (ROOT_C07): X=X0 cavity optimizer (trace d), M=H^{-1} on Sym_0 with matrix elements M_jk in an orthonormal basis E_j of Sym_0, calM:=sum_jk M_jk E_j E_k (a d x d PSD matrix), t=<barB_-,X>, b_vec=P_Sym0 barB_-, D=B-c*barB_-, r=<D,X>, q=<D0,M D0>, qbar=E q, dq=q-qbar. || OBSTRUCTION: The tensor algebra is closed: frame tensors are verified to order 4 for general tests, and the sample-collision patterns are reduced to non-singleton diagonals. The centering b is reduced, conditionally, to two cavity contractions summed over hybrid rows: S_cav=8Tr(X^2calM)+4sum M_jk Tr(XE_jXE_k)-4sqrt2 t Tr(X calM)-4sqrt2 Tr(X^2 M b_vec) (the four-cycle part is >=0), and Delta E[r^2 dq^2] (two-triangle 16(TrX calM)^2+32Tr(MYMY)+32<X^2,M calM_0> plus the radial E r^2 Delta Var(dq)), each divided by powers of the resummed curvature qbar_w. What remains open: (i) the law of the cavity curvature operator M (for the exact margin, the inverse SDP sigma-term Hessian) along hybrid cavities, which determines the sign and size of b; (ii) a bound on the cubic response Phi''' along M D0 for rank-one rows; (iii) the critical-scale bridge for the resummed derivatives. Power counting does NOT force b=0. The four-cycle sector is strictly positive, its intercept partner averages to zero at the Gaussian endpoint, and a decoupled toy evaluation leaves an O(1) remainder. Zero bias therefore requires an exact cancellation against the dq^2 radial/two-triangle sector. No claim on TARGET_MAIN is made.",
+ "recommended_next_questions": [
+  "WP06: measure the exact one-constraint drops E[tau_k-tau_{k+1}] for rank-one vs Haar processes at k near p/2 (d=20-60), using WP05-L2. Their cumulative difference is an exact sum rule for the mean shift, and each drop is a 1-D convex problem.",
+  "WP04: compute the cavity curvature operator M (sigma-term of the SDP margin) and evaluate S_cav and Delta E[r^2 dq^2] on actual cavities; in particular test whether M is concentrated on the range-range block of X0.",
+  "WP01/WP03: redo the bias contraction in polar coordinates D=uu^T-b barA, with b=d/chi_d^2 entering r linearly; then dq/qbar=O(1/d) and the radial inverse-chi-square moments E b=d/(d-2), Var b=2d^2/((d-2)^2(d-4)) appear explicitly.",
+  "Extend the Weingarten compiler to n=6 to obtain the frame two-triangle tensors (partitions {3,3}, {6}, {4,2}, {2,2,2}) and test the frame-representation reconciliation of the +32/(9pi^2) surrogate shift."
+ ],
+ "is_formatting_example": false
+}
