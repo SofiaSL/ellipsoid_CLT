@@ -1,0 +1,12 @@
+'EllipsoidFitting.TighterWindow.gordonMinMax_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.fit_final_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gordonMinMax_holds : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E], GordonMinMaxStatement E
+@fit_final_unconditional : ∀ {d k : ℕ} {f : ℝ},
+  90000 ≤ d →
+    0 < f →
+      f ≤ 1 →
+        72 ≤ f * ↑d →
+          ↑k ≤ (1 - f) * muD ↑d →
+            (designMeasure (MatE d) k) {X | ¬HasWellConditionedFit d f X} ≤
+              ENNReal.ofReal (2 * Real.exp (-(f ^ 2 * ↑d ^ 2 / 1024)))

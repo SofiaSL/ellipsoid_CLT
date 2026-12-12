@@ -1,0 +1,99 @@
+{
+ "auditor": "A09",
+ "date": "2026-12-08",
+ "targets": [
+  "round_parallel_lean/stretch/stretch_two_sided.md",
+  "round_parallel_lean/stretch/ks_theorem_2_9_moment_form.md"
+ ],
+ "primary_source": "KS arXiv:2608.27372v1 Sec. 2.2.3 (pp.22-26) and Sec. 4.1 (Lemmas 4.1/4.2, proofs of Props 2.14/2.16), read directly alongside both files",
+ "verdict": "accept_with_corrections",
+ "first_invalid_step": "None found. Theorem 2.9' and the two-sided d^(-1/8) chain check line by line. The result remains conditional on the printed KS internals, KS Thm 1.9 with A03's p_T rate, GAP_G (Gordon), FIT_G, and the textbook tools behind Lemma B/C.",
+ "per_step_checks": [
+  {
+   "locator": "moment_form Sec.1 statement (H_M) over Lindeberg and Efron-Stein leave-one-out arrays",
+   "status": "verified",
+   "note": "Exactly the two families in which KS use (37): Lindeberg arrays (W_1..W_{i-1},G_{i+1}..G_n) in the mean step and pure arrays (Z_j)_{j!=i} in Efron-Stein. Both are hybrid patterns with m=n-1, covered by the Main Lemma."
+  },
+  {
+   "locator": "moment_form Lemma 0",
+   "status": "verified",
+   "note": "Strict convexity from the ridge; the barrier blows up at the relative boundary and D is bounded, so sublevel sets are compact; Berge gives continuity; second moments finite via (F1)."
+  },
+  {
+   "locator": "moment_form Steps 1-5 (35),(36),Lemma 4.1,Lemma 2.15,(40)-(42),Lemma 4.2",
+   "status": "verified",
+   "note": "All deterministic or conditional on F^(i); none uses (37), Lambda_ref or identical distribution (checked in KS text)."
+  },
+  {
+   "locator": "moment_form Step 6 (38), Step 7 (39)",
+   "status": "verified",
+   "note": "Pointwise in S^(i): C gamma^(-1/2) n^(-3/2)(1+S^2), using S^(3/2)<=1+S^2; matches KS proof p.46."
+  },
+  {
+   "locator": "moment_form Steps 8-9 (Prop 2.16 and one-step display)",
+   "status": "verified",
+   "note": "Matches KS p.25: |E_i(Phi_i-Phi_{i-1})|<=C gamma^(-1/2)n^(-3/2)(1+S^2)+C beta^(-1)n^(-2)sqrt(dimV)(tau/lambda+1)S. Uses |1/(n+l)-1/(n+lbar)|<=|l-lbar|/n^2, conditional Cauchy-Schwarz and (38)."
+  },
+  {
+   "locator": "moment_form Step 10 (replacing (37) in the mean)",
+   "status": "verified",
+   "note": "|E Phi_i-E Phi_{i-1}|<=E|E_i(.)|; taking expectations of the pointwise bound needs only E S and E S^2 for the Lindeberg arrays. Summation gives (25'). Valid."
+  },
+  {
+   "locator": "moment_form Step 11 (Efron-Stein, variance C M_2/n)",
+   "status": "verified",
+   "note": "Phi_Z-Phi_Z^(i)=Delta_i(Z_i)-Delta_i(Z_i'), both in [0,r^2/(2n)], so |diff|<=(r^2+r'^2)/(2n); E_i(r^2+r'^2)^2<=2(E_i r^4+E_i r'^4)<=C S^2 by (38) for an independent copy; E<=C M_2/n^2 with (H_M) on the pure arrays; (1/2) sum over n gives C M_2/n. Correct."
+  },
+  {
+   "locator": "moment_form Step 12 / (27')",
+   "status": "verified",
+   "note": "Chebyshev at t/2 on each marginal: 4(Var W+Var G)/t^2."
+  },
+  {
+   "locator": "moment_form Sec.4 corollary",
+   "status": "verified",
+   "note": "lambda=2/d, tau<=C d^(-1/2), sqrt(dimV)(tau/lambda+1)/n<=8(C_reg/2+1)d^(-1/2) for n>=d^2/8; (H_M) from the Main Lemma with Mbar absolute for beta>=1/d."
+  },
+  {
+   "locator": "two_sided Sec.1 Lemmas C, B, Main Lemma (m>=d^2/9, n>=max(101,d^2/8))",
+   "status": "verified",
+   "note": "Same as the earlier audit; d/sqrt m<=3 gives R_m<=3C1/sqrt A; n/m<=1.05 for n>=21."
+  },
+  {
+   "locator": "two_sided scalar facts P1-P5",
+   "status": "verified",
+   "note": "max_d d^(-1/12)(1+log d)^(1/3)=4^(1/3)e^(-1/4)=1.236 at log d=3; sqrt8*1.237<=3.5; beta^(-1)d^(-1/2)=beta; theta gamma log n<=4 d^(-1/3)L^(1/3)<=4.95 beta; C3=4.5 C2."
+  },
+  {
+   "locator": "two_sided Sec.2 UNSAT (Theorem U')",
+   "status": "verified",
+   "note": "Lemma FR' (threshold A via Lemma B, all-W iid array); chain Phi_W<=(A+6)beta; f^2/196<=(A+7+C3)beta with f^2=K^2 beta; failures 5C2 d^(-3/2) (Chebyshev, n>=d^2/5), 15 d^(-7/4), exp(-q0^2 d^2/40). GAP_G side conditions eventual."
+  },
+  {
+   "locator": "two_sided Sec.3 S1 (Gaussian mean in expectation)",
+   "status": "verified",
+   "note": "E F_G(I,0;beta)^2<=(sqrt3+2)^2<=16 (E[((1/2n)sum X)^2]<=1+2/n with E X=2, E X^2=12); FIT_G conditions eventual at f=K d^(-1/8); barrier step adds 3/n+5beta. Removing FIT_G from the failure budget is legitimate."
+  },
+  {
+   "locator": "two_sided S2-S5 (value bound, l2/l_inf residual, exactification)",
+   "status": "verified",
+   "note": "C1'=1258+C3; ||y||_2<=sqrt(C1')d^(7/8); Laurent-Massart term 117600 L/(f sqrt d)<=117600 sqrt L since K^2 d^(3/4)>=1+log d for K>=1, d>=3; box-only use is correctly flagged; e_d<=f/196 under K>=392 C_T sqrt(C1') and 784 C_T C_r L^(9/2) d^(-3/8)<=K eventually."
+  },
+  {
+   "locator": "two_sided Theorem L', Theorem 2S failure budgets",
+   "status": "verified",
+   "note": "SAT: 8C2 d^(-3/2)+4d^(-10)+p_T; UNSAT as above. Both O(d^(-3/2)). The exactifier requires n<=0.3d^2, which holds."
+  },
+  {
+   "locator": "two_sided Sec.5 Lean interface",
+   "status": "plausible_unverified",
+   "note": "Proposal only. H_KS_LB_moments must quantify over the hybrid law (product of x-rows and Gamma-rows by pattern) with fixed laws, not a free reference law; see lean_hypothesis_audit.json on the free-nu collapse in lower_conditional.lean."
+  }
+ ],
+ "corrections": [
+  "Theorem 2S's conditional list should explicitly include the textbook tools of Lemma B/C (HDP 4.7.1, 4.4.8, LT 6.3/4.12, vdV-W 2.3.1, McDiarmid, hypercontractivity) and MW-2.3/2.4 for GAP_G/FIT_G, as the dependency table already does.",
+  "State in Theorem 2.9' that (H_M) is required for both families with the 1/(2n) normalization over n-1 rows (as in Sec.1); the Main Lemma uses exactly this.",
+  "In any Lean version, fix the reference and hybrid laws (no free measure argument), to avoid the hypothesis collapse found in lower_conditional.lean."
+ ],
+ "corrected_statement": "Prose-proved (Gaussian points), conditional on the printed KS lemmas of Sec. 2.2.3/4.1, KS Thm 1.9 with p_T<=4d^2 e^(-(log d-1)^2/2)+C e^(-c sqrt d), GAP_G, FIT_G, and the cited standard tools: for K>=max(K_U+1,K_L), f=K d^(-1/8) and d>=d_0(K), P(fit at m_+)<=5C2 d^(-3/2)+15 d^(-7/4)+e^(-q0^2 d^2/40) and P(no fit at m_-)<=8C2 d^(-3/2)+4d^(-10)+p_T. Not formalized."
+}

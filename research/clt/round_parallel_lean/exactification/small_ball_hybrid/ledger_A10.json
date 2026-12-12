@@ -1,0 +1,123 @@
+[
+ {
+  "name": "hybridSmallBall",
+  "kind": "lean_decl",
+  "statement": "∃ (A c Cf q0 : ℝ) (dR : ℕ), 0 < A ∧ 0 < c ∧ 0 ≤ Cf ∧ 0 < q0 ∧ Stretch.HybridSmallBallHyp A c Cf q0 dR",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBall",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "hybridSmallBallHyp",
+  "kind": "lean_decl",
+  "statement": "Stretch.HybridSmallBallHyp (10 ^ 14) (1 / 16384) 2 (1 / 30000000) 10000",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "hybridSmallBallHyp_of_expSup",
+  "kind": "lean_decl",
+  "statement": "ExpSupBound → HybridSmallBallHyp (10^14) (1/16384) 2 (1/30000000) 10000 (hypothesis discharged by expSupBound)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp_of_expSup",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "integral_iSup_devFam_le",
+  "kind": "lean_decl",
+  "statement": "E sup over finite normalized family of LOO hybrid L1 deviations ≤ hybRate n d τ (symmetrization for row-dependent families + contraction + operator norms)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_sym.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Sym.integral_iSup_devFam_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "exists_qfBound_gaussSum",
+  "kind": "lean_decl",
+  "statement": "E‖∑ s_j gaussMat(x_j)‖_op ≤ 400√n for |s_j| ≤ 1",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_gopnorm.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Sym.exists_qfBound_gaussSum",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "tail_of_lipschitzOn",
+  "kind": "lean_decl",
+  "statement": "F ∈ [0,1], L-Lipschitz on K ⇒ P(E F + P(Kᶜ) + t ≤ F) ≤ P(Kᶜ) + exp(-t²/(2L²))",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_conc.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Conc.tail_of_lipschitzOn",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "tail_iSup_devFam",
+  "kind": "lean_decl",
+  "statement": "per-N tail: P(a < sup devFam) ≤ exp(-nd/2) + exp(-(a/2)²/(2 lipC²))",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_tail.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Tail.tail_iSup_devFam",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "abs_devH_sub_le",
+  "kind": "lean_decl",
+  "statement": "|devH x - devH y| ≤ (2ρ+√n)/n ‖x-y‖ on diagEnergy ≤ ρ²",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_lip.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Lip.abs_devH_sub_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "smallBallGoodAbsLOO_of_devZ",
+  "kind": "lean_decl",
+  "statement": "devZ ≤ 1/128 on normalized set ⇒ SmallBallGoodAbsLOO A (1/16384) Z i",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_det.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Det.smallBallGoodAbsLOO_of_devZ",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "hybridLaw_eq_map / map_flatSeed / diagEnergy_tail",
+  "kind": "lean_decl",
+  "statement": "seed representation of hybridLaw, flattening to stdGaussianPi, chi-square tail",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_laws.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Laws.*",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ },
+ {
+  "name": "popRow_lower / popRow_upper / continuousOn_popRow",
+  "kind": "lean_decl",
+  "statement": "population L1 bounds √S/(2√240) ≤ m ≤ √S for both row types",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/small_ball_hybrid_pop.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.Hybrid.Pop.*",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": "none"
+ }
+]

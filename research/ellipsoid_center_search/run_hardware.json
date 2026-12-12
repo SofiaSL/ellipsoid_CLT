@@ -1,0 +1,35 @@
+{
+  "packages": {
+    "cvxpy": {
+      "available": false,
+      "error": {
+        "message": "No module named 'cvxpy'",
+        "type": "ModuleNotFoundError"
+      }
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.4.6"
+    },
+    "scipy": {
+      "available": true,
+      "version": "1.17.1"
+    },
+    "threadpoolctl": {
+      "available": true,
+      "version": "3.8.0"
+    },
+    "torch": {
+      "available": true,
+      "version": "2.14.1+debian"
+    }
+  },
+  "platform": "Linux-7.2.12+deb14-amd64-x86_64-with-glibc2.43",
+  "projection_backend": "explicit CPU scipy.linalg.eigh",
+  "python": "3.14.10",
+  "xpu": {
+    "available": false,
+    "devices": [],
+    "reason": "No XPU available to this PyTorch process"
+  }
+}

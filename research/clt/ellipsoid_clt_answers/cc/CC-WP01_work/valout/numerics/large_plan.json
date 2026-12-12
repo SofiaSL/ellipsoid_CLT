@@ -1,0 +1,14 @@
+[
+  {
+    "d": 96,
+    "n": 60,
+    "n_seq": 0,
+    "n_crosscheck": 0,
+    "ensembles": [
+      "R"
+    ],
+    "targets": [
+      "haar"
+    ]
+  }
+]

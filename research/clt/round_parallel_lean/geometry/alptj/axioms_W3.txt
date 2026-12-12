@@ -1,0 +1,8 @@
+'EllipsoidFitting.TighterWindow.alptj51c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj52_of_netExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.bm_le_of_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.absD_le_of_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.exists_dyadic_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.bm_of_net_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.absD_le_split' depends on axioms: [propext, Classical.choice, Quot.sound]

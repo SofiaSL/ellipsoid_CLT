@@ -1,0 +1,471 @@
+{
+ "worker_id": "A05",
+ "task": "quadratic_form",
+ "items": [
+  {
+   "name": "weightedChiSq",
+   "kind": "lean_decl",
+   "signature": "weightedChiSq {k : ℕ} (a : Fin k → ℝ) (g : Fin k → ℝ) : ℝ",
+   "statement": "`S_a(g) = ∑ᵢ aᵢ (gᵢ² - 1)`. | weightedChiSq {k : ℕ} (a : Fin k → ℝ) (g : Fin k → ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.weightedChiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "measurable_weightedChiSq",
+   "kind": "lean_decl",
+   "signature": "measurable_weightedChiSq {k : ℕ} (a : Fin k → ℝ) : Measurable (weightedChiSq a)",
+   "statement": "measurable_weightedChiSq {k : ℕ} (a : Fin k → ℝ) : Measurable (weightedChiSq a)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.measurable_weightedChiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "weightedChiSq_neg",
+   "kind": "lean_decl",
+   "signature": "weightedChiSq_neg {k : ℕ} (a : Fin k → ℝ) (g : Fin k → ℝ) : weightedChiSq (-a) g = -weightedChiSq a g",
+   "statement": "weightedChiSq_neg {k : ℕ} (a : Fin k → ℝ) (g : Fin k → ℝ) : weightedChiSq (-a) g = -weightedChiSq a g",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.weightedChiSq_neg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "exp_mul_weightedChiSq",
+   "kind": "lean_decl",
+   "signature": "exp_mul_weightedChiSq {k : ℕ} (a : Fin k → ℝ) (t : ℝ) (g : Fin k → ℝ) : exp (t * weightedChiSq a g) = ∏ i, (exp (-(t * a i)) * exp (t * a i * g i ^ 2))",
+   "statement": "exp_mul_weightedChiSq {k : ℕ} (a : Fin k → ℝ) (t : ℝ) (g : Fin k → ℝ) : exp (t * weightedChiSq a g) = ∏ i, (exp (-(t * a i)) * exp (t * a i * g i ^ 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exp_mul_weightedChiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "integrable_exp_mul_weightedChiSq",
+   "kind": "lean_decl",
+   "signature": "integrable_exp_mul_weightedChiSq {k : ℕ} (a : Fin k → ℝ) {t : ℝ} (ht : ∀ i, t * a i < 1 / 2) : Integrable (fun g => exp (t * weightedChiSq a g)) (stdGaussianPi k)",
+   "statement": "integrable_exp_mul_weightedChiSq {k : ℕ} (a : Fin k → ℝ) {t : ℝ} (ht : ∀ i, t * a i < 1 / 2) : Integrable (fun g => exp (t * weightedChiSq a g)) (stdGaussianPi k)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_exp_mul_weightedChiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mgf_weightedChiSq",
+   "kind": "lean_decl",
+   "signature": "mgf_weightedChiSq {k : ℕ} (a : Fin k → ℝ) {t : ℝ} (ht : ∀ i, t * a i < 1 / 2) : mgf (weightedChiSq a) (stdGaussianPi k) t = ∏ i, (exp (-(t * a i)) * (√(1 - 2 * (t * a i)))⁻¹)",
+   "statement": "mgf_weightedChiSq {k : ℕ} (a : Fin k → ℝ) {t : ℝ} (ht : ∀ i, t * a i < 1 / 2) : mgf (weightedChiSq a) (stdGaussianPi k) t = ∏ i, (exp (-(t * a i)) * (√(1 - 2 * (t * a i)))⁻¹)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mgf_weightedChiSq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "inv_sqrt_eq_exp",
+   "kind": "lean_decl",
+   "signature": "inv_sqrt_eq_exp {w : ℝ} (hw : 0 < w) : (√w)⁻¹ = exp (-(Real.log w / 2))",
+   "statement": "`(√w)⁻¹ = exp (-(log w)/2)` for `w > 0`. | inv_sqrt_eq_exp {w : ℝ} (hw : 0 < w) : (√w)⁻¹ = exp (-(Real.log w / 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.inv_sqrt_eq_exp",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "coord_mgf_bound",
+   "kind": "lean_decl",
+   "signature": "coord_mgf_bound {z m : ℝ} (hm : 0 ≤ m) (hm2 : 2 * m < 1) (hz : z ≤ m) : exp (-z) * (√(1 - 2 * z))⁻¹ ≤ exp (z ^ 2 / (1 - 2 * m))",
+   "statement": "One coordinate: for `z ≤ m`, `0 ≤ m < 1/2`, `exp (-z) (1-2z)^(-1/2) ≤ exp (z²/(1-2m))`. | coord_mgf_bound {z m : ℝ} (hm : 0 ≤ m) (hm2 : 2 * m < 1) (hz : z ≤ m) : exp (-z) * (√(1 - 2 * z))⁻¹ ≤ exp (z ^ 2 / (1 - 2 * m))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.coord_mgf_bound",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mgf_weightedChiSq_le",
+   "kind": "lean_decl",
+   "signature": "mgf_weightedChiSq_le {k : ℕ} (a : Fin k → ℝ) {t m : ℝ} (hm : 0 ≤ m) (hm2 : 2 * m < 1) (htm : ∀ i, t * a i ≤ m) : mgf (weightedChiSq a) (stdGaussianPi k) t ≤ exp (t ^ 2 * (∑ i, a i ^ 2) / (1 - 2 * m))",
+   "statement": "Product bound: if `t aᵢ ≤ m` for all `i`, then `mgf ≤ exp (t² ∑ aᵢ² / (1-2m))`. | mgf_weightedChiSq_le {k : ℕ} (a : Fin k → ℝ) {t m : ℝ} (hm : 0 ≤ m) (hm2 : 2 * m < 1) (htm : ∀ i, t * a i ≤ m) : mgf (weightedChiSq a) (stdGaussianPi k) t ≤ exp (t ^ 2 * (∑ i, a i ^ 2) / (1 - 2 * m))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mgf_weightedChiSq_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "weightedChiSq_upper_tail",
+   "kind": "lean_decl",
+   "signature": "weightedChiSq_upper_tail {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ weightedChiSq a g} ≤ exp (-x)",
+   "statement": "**Laurent–Massart upper tail, signed weights.** | weightedChiSq_upper_tail {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ weightedChiSq a g} ≤ exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.weightedChiSq_upper_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "weightedChiSq_lower_tail",
+   "kind": "lean_decl",
+   "signature": "weightedChiSq_lower_tail {k : ℕ} (a : Fin k → ℝ) {F x : ℝ} (hF : 0 < F) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (ha0 : ∀ i, 0 ≤ a i) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | weightedChiSq a g ≤ -(2 * F * √x)} ≤ exp (-x)",
+   "statement": "**Laurent–Massart lower tail, nonnegative weights.** | weightedChiSq_lower_tail {k : ℕ} (a : Fin k → ℝ) {F x : ℝ} (hF : 0 < F) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (ha0 : ∀ i, 0 ≤ a i) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | weightedChiSq a g ≤ -(2 * F * √x)} ≤ exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.weightedChiSq_lower_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "weightedChiSq_two_sided",
+   "kind": "lean_decl",
+   "signature": "weightedChiSq_two_sided {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |weightedChiSq a g|} ≤ 2 * exp (-x)",
+   "statement": "**Two-sided tail, signed weights.** `P(|S_a| ≥ 2F√x + 2Mx) ≤ 2 exp (-x)`. | weightedChiSq_two_sided {k : ℕ} (a : Fin k → ℝ) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (haF : ∑ i, a i ^ 2 ≤ F ^ 2) (haM : ∀ i, |a i| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |weightedChiSq a g|} ≤ 2 * exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.weightedChiSq_two_sided",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "isHermitian_of_isSymm'",
+   "kind": "lean_decl",
+   "signature": "isHermitian_of_isSymm' {A : Matrix (Fin k) (Fin k) ℝ} (h : A.IsSymm) : A.IsHermitian",
+   "statement": "isHermitian_of_isSymm' {A : Matrix (Fin k) (Fin k) ℝ} (h : A.IsSymm) : A.IsHermitian",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.isHermitian_of_isSymm'",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eigenvectorBasis_dot",
+   "kind": "lean_decl",
+   "signature": "eigenvectorBasis_dot {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (i j : Fin k) : ⇑(hA.eigenvectorBasis i) ⬝ᵥ ⇑(hA.eigenvectorBasis j) = if i = j then 1 else 0",
+   "statement": "Orthonormality of the eigenvectors as plain vectors. | eigenvectorBasis_dot {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (i j : Fin k) : ⇑(hA.eigenvectorBasis i) ⬝ᵥ ⇑(hA.eigenvectorBasis j) = if i = j then 1 else 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eigenvectorBasis_dot",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eigenCombo",
+   "kind": "lean_decl",
+   "signature": "eigenCombo {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (y : Fin k → ℝ) : Fin k → ℝ",
+   "statement": "The vector `∑ⱼ yⱼ bⱼ` in the eigenbasis. | eigenCombo {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (y : Fin k → ℝ) : Fin k → ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eigenCombo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_eigenCombo",
+   "kind": "lean_decl",
+   "signature": "quadForm_eigenCombo {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (y : Fin k → ℝ) : eigenCombo hA y ⬝ᵥ (A *ᵥ eigenCombo hA y) = ∑ j, hA.eigenvalues j * y j ^ 2",
+   "statement": "quadForm_eigenCombo {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (y : Fin k → ℝ) : eigenCombo hA y ⬝ᵥ (A *ᵥ eigenCombo hA y) = ∑ j, hA.eigenvalues j * y j ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_eigenCombo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "qf_trace_eq_sum_eigenvalues",
+   "kind": "lean_decl",
+   "signature": "qf_trace_eq_sum_eigenvalues {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) : A.trace = ∑ j, hA.eigenvalues j",
+   "statement": "qf_trace_eq_sum_eigenvalues {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) : A.trace = ∑ j, hA.eigenvalues j",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.qf_trace_eq_sum_eigenvalues",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_eigenCombo_sub_trace",
+   "kind": "lean_decl",
+   "signature": "quadForm_eigenCombo_sub_trace {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (y : Fin k → ℝ) : eigenCombo hA y ⬝ᵥ (A *ᵥ eigenCombo hA y) - A.trace = weightedChiSq hA.eigenvalues y",
+   "statement": "quadForm_eigenCombo_sub_trace {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (y : Fin k → ℝ) : eigenCombo hA y ⬝ᵥ (A *ᵥ eigenCombo hA y) - A.trace = weightedChiSq hA.eigenvalues y",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_eigenCombo_sub_trace",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "stdGaussianPi_eigenCombo",
+   "kind": "lean_decl",
+   "signature": "stdGaussianPi_eigenCombo {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {U : Set (Fin k → ℝ)} (hU : MeasurableSet U) : stdGaussianPi k U = stdGaussianPi k {y | eigenCombo hA y ∈ U}",
+   "statement": "Rotation to an orthonormal basis: `stdGaussianPi k U = stdGaussianPi k {y | ∑ yⱼ bⱼ ∈ U}`. | stdGaussianPi_eigenCombo {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {U : Set (Fin k → ℝ)} (hU : MeasurableSet U) : stdGaussianPi k U = stdGaussianPi k {y | eigenCombo hA y ∈ U}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stdGaussianPi_eigenCombo",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_sub_trace_law",
+   "kind": "lean_decl",
+   "signature": "quadForm_sub_trace_law {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {S : Set ℝ} (hS : MeasurableSet S) : stdGaussianPi k {g | g ⬝ᵥ (A *ᵥ g) - A.trace ∈ S} = stdGaussianPi k {y | weightedChiSq hA.eigenvalues y ∈ S}",
+   "statement": "`gᵀ A g - Tr A` has the law of `∑ⱼ λⱼ (yⱼ² - 1)`. | quadForm_sub_trace_law {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {S : Set ℝ} (hS : MeasurableSet S) : stdGaussianPi k {g | g ⬝ᵥ (A *ᵥ g) - A.trace ∈ S} = stdGaussianPi k {y | weightedChiSq hA.eigenvalues y ∈ S}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_sub_trace_law",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_sub_trace_law_real",
+   "kind": "lean_decl",
+   "signature": "quadForm_sub_trace_law_real {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {S : Set ℝ} (hS : MeasurableSet S) : (stdGaussianPi k).real {g | g ⬝ᵥ (A *ᵥ g) - A.trace ∈ S} = (stdGaussianPi k).real {y | weightedChiSq hA.eigenvalues y ∈ S}",
+   "statement": "quadForm_sub_trace_law_real {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {S : Set ℝ} (hS : MeasurableSet S) : (stdGaussianPi k).real {g | g ⬝ᵥ (A *ᵥ g) - A.trace ∈ S} = (stdGaussianPi k).real {y | weightedChiSq hA.eigenvalues y ∈ S}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_sub_trace_law_real",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_upper_tail",
+   "kind": "lean_decl",
+   "signature": "quadForm_upper_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ g ⬝ᵥ (A *ᵥ g) - A.trace} ≤ exp (-x)",
+   "statement": "**Quadratic-form upper tail** (any symmetric `A`): with `∑ λ² ≤ F²`, `|λⱼ| ≤ M`. | quadForm_upper_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ g ⬝ᵥ (A *ᵥ g) - A.trace} ≤ exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_upper_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_lower_tail",
+   "kind": "lean_decl",
+   "signature": "quadForm_lower_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F x : ℝ} (hF : 0 < F) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hpsd : ∀ j, 0 ≤ hA.eigenvalues j) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | g ⬝ᵥ (A *ᵥ g) - A.trace ≤ -(2 * F * √x)} ≤ exp (-x)",
+   "statement": "**Quadratic-form lower tail** (PSD `A`). | quadForm_lower_tail {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F x : ℝ} (hF : 0 < F) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hpsd : ∀ j, 0 ≤ hA.eigenvalues j) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | g ⬝ᵥ (A *ᵥ g) - A.trace ≤ -(2 * F * √x)} ≤ exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_lower_tail",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "quadForm_two_sided",
+   "kind": "lean_decl",
+   "signature": "quadForm_two_sided {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ 2 * exp (-x)",
+   "statement": "**Quadratic-form two-sided tail** (any symmetric `A`). | quadForm_two_sided {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) {F M x : ℝ} (hF : 0 < F) (hM : 0 < M) (hlF : ∑ j, hA.eigenvalues j ^ 2 ≤ F ^ 2) (hlM : ∀ j, |hA.eigenvalues j| ≤ M) (hx : 0 ≤ x) : (stdGaussianPi k).real {g | 2 * F * √x + 2 * M * x ≤ |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ 2 * exp (-x)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.quadForm_two_sided",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "qf_eigenvalue_eq_quad",
+   "kind": "lean_decl",
+   "signature": "qf_eigenvalue_eq_quad {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (j : Fin k) : hA.eigenvalues j = ⇑(hA.eigenvectorBasis j) ⬝ᵥ (A *ᵥ ⇑(hA.eigenvectorBasis j))",
+   "statement": "qf_eigenvalue_eq_quad {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (j : Fin k) : hA.eigenvalues j = ⇑(hA.eigenvectorBasis j) ⬝ᵥ (A *ᵥ ⇑(hA.eigenvectorBasis j))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.qf_eigenvalue_eq_quad",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "abs_eigenvalues_le_of_QFBound",
+   "kind": "lean_decl",
+   "signature": "abs_eigenvalues_le_of_QFBound {A : Mat k} {r : ℝ} (hQ : QFBound A r) (hA : A.IsHermitian) (j : Fin k) : |hA.eigenvalues j| ≤ r",
+   "statement": "`QFBound A r` bounds every eigenvalue: `|λⱼ| ≤ r`. | abs_eigenvalues_le_of_QFBound {A : Mat k} {r : ℝ} (hQ : QFBound A r) (hA : A.IsHermitian) (j : Fin k) : |hA.eigenvalues j| ≤ r",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.abs_eigenvalues_le_of_QFBound",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "frobInner_self_eq_sum_eigenvalues_sq",
+   "kind": "lean_decl",
+   "signature": "frobInner_self_eq_sum_eigenvalues_sq {A : Mat k} (hA : A.IsHermitian) : frobInner A A = ∑ j, hA.eigenvalues j ^ 2",
+   "statement": "`‖A‖_F² = ∑ λⱼ²` for symmetric `A`. | frobInner_self_eq_sum_eigenvalues_sq {A : Mat k} (hA : A.IsHermitian) : frobInner A A = ∑ j, hA.eigenvalues j ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.frobInner_self_eq_sum_eigenvalues_sq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "measurableSet_quadForm_gt",
+   "kind": "lean_decl",
+   "signature": "measurableSet_quadForm_gt (A : Mat k) (t : ℝ) : MeasurableSet {g : Fin k → ℝ | t < |g ⬝ᵥ (A *ᵥ g) - A.trace|}",
+   "statement": "measurableSet_quadForm_gt (A : Mat k) (t : ℝ) : MeasurableSet {g : Fin k → ℝ | t < |g ⬝ᵥ (A *ᵥ g) - A.trace|}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.measurableSet_quadForm_gt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "stdGaussianPoint_quadForm_two_sided",
+   "kind": "lean_decl",
+   "signature": "stdGaussianPoint_quadForm_two_sided {d : ℕ} (A : Mat d) {r x : ℝ} (hA : QFBound A r) (hr : 0 ≤ r) (hx : 0 ≤ x) : stdGaussianPoint d {g | 2 * Real.sqrt (frobInner A A) * Real.sqrt x + 2 * r * x < |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ ENNReal.ofReal (2 * Real.exp (-x))",
+   "statement": "**Two-sided Gaussian quadratic-form tail** for `QFBound A r`: `P(2 ‖A‖_F √x + 2 r x < |gᵀ A g - Tr A|) ≤ 2 exp (-x)`. | stdGaussianPoint_quadForm_two_sided {d : ℕ} (A : Mat d) {r x : ℝ} (hA : QFBound A r) (hr : 0 ≤ r) (hx : 0 ≤ x) : stdGaussianPoint d {g | 2 * Real.sqrt (frobInner A A) * Real.sqrt x + 2 * r * x < |g ⬝ᵥ (A *ᵥ g) - A.trace|} ≤ ENNReal.ofReal (2 * Real.exp (-x))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/quadratic_form_matrix.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stdGaussianPoint_quadForm_two_sided",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  }
+ ],
+ "conditional_files": []
+}

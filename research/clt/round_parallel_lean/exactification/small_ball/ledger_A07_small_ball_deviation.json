@@ -1,0 +1,125 @@
+{
+ "worker_id": "A07",
+ "items": [
+  {
+   "name": "exists_qfBound_signedCov",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_qfBound_signedCov",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "symmetrization",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_symmetrization.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.symmetrization",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "measurePreserving_swapSel",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_symmetrization.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.measurePreserving_swapSel",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "contraction_abs_linear",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_deviation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.contraction_abs_linear",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "abs_frobPair_le_of_QFBound",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_deviation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.abs_frobPair_le_of_QFBound",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sum_abs_sum_sgn_le",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_deviation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sum_abs_sum_sgn_le",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "integral_symL_le",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integral_symL_le",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "continuousOn_popL1",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.continuousOn_popL1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "smallBallDeviation_std",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.smallBallDeviation_std",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "smallBallDeviation_wArr",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.smallBallDeviation_wArr",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "ksRidgeSmallBall_wArr",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_wArr",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "devRate_le",
+   "kind": "lean_decl",
+   "file": "tighter/small_ball_assembly.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.devRate_le",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "declared_at_utc": "2026-12-08T16:17:06.239273+00:00",
+  "plan": [
+    {
+      "d": 96,
+      "n": 60,
+      "n_seq": 0,
+      "n_crosscheck": 0,
+      "ensembles": [
+        "R"
+      ],
+      "targets": [
+        "haar"
+      ]
+    }
+  ],
+  "backend": "scs_fast",
+  "workers": 3,
+  "fresh_outcomes_observed_before_declaration": 0,
+  "timing_pilot_seed": [
+    202612080999,
+    96,
+    82,
+    0
+  ],
+  "pilot_elapsed_seconds": 47.88764439999795,
+  "pilot_excluded_from_inferential_samples": true,
+  "expected_solver_wall_seconds": 957.7528879999591,
+  "completion_rule": "Complete all replicate IDs 0 through 59; no outcome-dependent early stopping or count increase. Timing pilot is excluded.",
+  "budget_decision": "Single alpha=0 query at d96 doubles the independent count relative to two-query pairs for the same work. Fixed 60 follows the 47.8876-second pilot and about 20 minutes of remaining solver budget with roughly 20% timing reserve. No width or two-probability fit will be manufactured for this cell.",
+  "target_completion_utc": "2026-12-08 16:38:00 UTC",
+  "alternative_timing_pilot_d80_seconds": 14.953445294999256
+}

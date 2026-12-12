@@ -1,0 +1,866 @@
+{
+  "schema_version": "ellipsoid-zero-one-round-review/1.0",
+  "document_type": "audited agent-response review and revised research instructions",
+  "date": "2026-12-08",
+  "title": "From the critical CLT to optimal outer 0–1 behavior: corrections and proof targets",
+  "scope": "This file reviews the attached Claude Code response, proves several reductions, and specifies remaining work. It does not prove the sharp 0–1 law or the actual-model CLT.",
+  "input_manifest": [
+    {
+      "filename": "ellipsoid_clt_cc_round_response.json",
+      "sha256": "c4f77637daa2a7ab85d915ab144412fea83773789f5a5f64957344722edbb5a1",
+      "role": "Response bundle audited in this round; source claim IDs below refer to its JSON fields."
+    },
+    {
+      "filename": "ellipsoid_clt_critical_center_handoff.json",
+      "sha256": "212891fe801a6c4368535968dbed34fbfd5efaded673a21ef501346c8f2cef82",
+      "role": "Previous complete analytic framework; not reproduced in full here."
+    }
+  ],
+  "executive_assessment": [
+    "No result in the response determines the actual rank-one limiting center or proves optimal-scale threshold tightness.",
+    "The larger-dimensional data do not disprove zero centering. Their apparent movement toward zero is only about 1.1 sampling standard errors. Even center -1/4 is compatible with a modest two-term finite-size sensitivity model.",
+    "The main trace-deformation and radius-preserving proxy calculations survive the independent checks performed in this round.",
+    "CC-WP02 gives a credible improvement to a bounded common-level witness and Frobenius norm O_P(sqrt(d)) for actual-endpoint optimizers. It does not give a critical O(1/d) margin.",
+    "Several exact claims need repair: the radial Stein discrepancy, the finite-shift optimizer restriction, the frozen-section exceptional case, and the support assumptions in the Gaussian characterization.",
+    "For optimal outer 0–1 behavior, bounded total response is enough. It is unnecessary to identify an exact order-d center, exact variance, or Gaussian shape.",
+    "A new exact reduction bounds Wasserstein distance between threshold laws by an aggregate signed cavity-response budget. An O(d) budget is sufficient.",
+    "A local O(1/d) relative signed-hazard bound on every fixed critical band gives an explicit O(d) sprinkling comparison. A global relative bound at all sample sizes is an invalid target because its denominator can vanish.",
+    "Finite-dimensional numerical evidence is never to be labeled an asymptotic disproof. Nothing in this review is Lean-verified."
+  ],
+  "model_and_units": {
+    "ambient_space": "Sym_d with Frobenius inner product; D=d(d+1)/2; K=PSD_d; mu_d=D/2.",
+    "actual_problem": "g_1,g_2,... iid N(0,I_d). Fit(m) means exists X>=0 with g_i^T X g_i=1 for every i<=m.",
+    "threshold": "N_R=max{m>=0: Fit(m)} under one infinite iid stream. N_R<=D almost surely. q_R(m)=P(N_R>=m). Use integer rounding consistently.",
+    "center_convention": "A positive shift beta in N_R=mu_d+beta*d+fluctuations means greater feasibility. In margin notation m=mu_d-alpha*d, positive alpha means fewer constraints.",
+    "rank_one_rows": "Q_i=(g_i g_i^T-I_d)/sqrt(2). The actual event equals common-level PSD feasibility for these rows almost surely.",
+    "common_level_event": "For symmetric rows B_1,...,B_m, E_m means exists nonzero X>=0 such that <B_i,X> is the same for every i. Equivalently impose Tr(X)=d. For actual rows and m>=d, spanning forces the common value g_i^T X g_i to be strictly positive and permits rescaling to 1. For m<d both actual fitting and the common-level event hold almost surely.",
+    "Haar_reference": "H_i iid standard Gaussian in Sym_d (canonical Frobenius coordinates). The span of H_i-H_1 is Haar of dimension m-1. N_H is its common-level threshold. E N_H=mu_d+1/2 exactly. Conic concentration implies E|N_H-mu_d|=O(d).",
+    "row_mixture": "nu_theta=(1-theta)Law(H)+theta Law(Q), with independent label and row choices. All rows remain at full strength. q_theta(m)=P(E_m) and N_theta is the coupled-prefix threshold for this law.",
+    "cavity": "A cavity contains m-1 iid nu_theta rows. h_H and h_R are conditional probabilities that a fresh H or Q row kills a feasible cavity. Set Delta_theta(m)=E[1_{cavity feasible}(h_H-h_R)] and p_theta(m)=q_theta(m-1)-q_theta(m)=P(N_theta=m-1).",
+    "regularized_endpoint": "V=max_{Tr(X)=d,z in R} {smin_beta(X) -(mu/2)||X-I||_F^2 -(1/(2 lambda))sum_i(<Q_i,X>+z)^2}, where smin_beta(X)=-log Tr exp(-beta X)/beta. Use beta=d^2, lambda=1 and mu=d^-4 or the previously specified smaller ridge, with an explicit value/sign bridge. Do not confuse ridge mu with mu_d.",
+    "endpoint_fields": "r_i=<Q_i,X>+z; y_i=r_i/lambda; sum y_i=0. Let kappa=16/(9*pi^2), Z=kappa*d*V, L=(Delta_g-g dot grad_g)/2. A=LZ; C=Gamma(Z)=(kappa*d)^2 sum_i y_i^2||Xg_i||^2>=0. Endpoint C differs from the signed second-order field c in angular interpolation.",
+    "radial_units": "u_i=g_i/||g_i||, b_i=d/||g_i||^2, beta_d=d/(d-2), c_i=b_i/beta_d=(d-2)/||g_i||^2. E c_i=1, q=2/(d-2), v^2=Var(c_i)=q/(1-q)=2/(d-4). The generator is sum_i[(1-c_i)partial_i+q c_i^2 partial_ii].",
+    "radial_margin": "phi_u(c)=sup{lambda_min(X): u_i^T X u_i=c_i for all i}. Affine normalized-data margin equals beta_d*phi_u(c). Where differentiable, partial_i phi_u=y_i in the polar affine dual units. These y_i are not the Q-row residual multipliers without unit conversion.",
+    "numerical_mean_statistic": "b_N(d)=(E N_R-mu_d-1/2)/d. This is a threshold-mean statistic. Identifying its limit with a limiting profile center additionally requires uniform integrability. A fixed-m margin mean is a different statistic."
+  },
+  "primary_goal": {
+    "statement": "For every deterministic g(d)->infinity, q_R(mu_d-d*g(d))->1 and q_R(mu_d+d*g(d))->0, with rounding and trivial extreme sample sizes handled.",
+    "equivalent_form": "(N_R-mu_d)/d is tight, i.e. O_P(1).",
+    "proof_target": "For every eta>0 find finite A_eta such that liminf_d q_R(mu_d-A_eta*d)>=1-eta and limsup_d q_R(mu_d+A_eta*d)<=eta.",
+    "permitted_uncertainty": [
+      "Unknown bounded order-d centering shift",
+      "Non-Gaussian tight laws",
+      "Different tight subsequential limits",
+      "A narrower transition window"
+    ],
+    "not_implied": [
+      "A lower bound Theta(d) on the transition width",
+      "A CLT",
+      "Convergence of normalized means or variances",
+      "Zero order-d center shift"
+    ],
+    "insufficient_substitutes": [
+      "N_R/mu_d->1",
+      "A window d^(1+epsilon) for every fixed epsilon>0",
+      "A result only at g(d)=log d",
+      "Tightness of a fixed-alpha margin without sample-count location control",
+      "A signed expected-capacity shift O(d) without fluctuation or transport control"
+    ],
+    "center_equivalence": "mu_d=d(d+1)/4 and d^2/4 differ by d/4, so they give equivalent outer 0–1 statements."
+  },
+  "checked_positive_results": [
+    {
+      "id": "ZO-P01",
+      "source": "CC-WP00; prior foundation notes",
+      "status": "checked mathematical arguments, subject to their stated primary inputs",
+      "statement": "Trace deformation, moment-matched examples, and radius-preserving proxy shift remain valid surrogate results. They do not fix the actual center."
+    },
+    {
+      "id": "ZO-P02",
+      "source": "CC-WP02-L1/L2",
+      "status": "credible endpoint proof; uniform path and moment upgrades remain unfinished",
+      "statement": "||Y-I||_op=O_P(1) and ||X_opt||_F=O_P(sqrt(d)) at the actual endpoint. The witness only supplies a lower margin of constant order.",
+      "key_check": "Condition on angles: W_i=E^*(EE^*)^-1 e_i, ||sum W_i^2||<=d/lambda_min(EE^*); centered radial coefficients are independent of W_i. BvH Cor.2.17 applies after truncation with sigma=O(1), v=O(d^-1/2), R=O(sqrt(log(d)/d))."
+    },
+    {
+      "id": "ZO-P03",
+      "source": "CC-WP02-L3; CC-WP08",
+      "status": "exact identities checked",
+      "statement": "Retained-intercept Sherman–Morrison leverage cancellation and endpoint OU/envelope identities survive. Generic kernel response still needs adaptive curvature estimates."
+    },
+    {
+      "id": "ZO-P04",
+      "source": "WP03 radial generator",
+      "status": "exact reduction, not a critical-scale bound",
+      "statement": "Radial Poincare can yield tight centered fluctuations without CLT or second-derivative susceptibility estimates; the needed dual moment upper bound is open."
+    }
+  ],
+  "corrections": [
+    {
+      "id": "ZO-C01",
+      "source_claim": "WP03-L9 / Q03.5",
+      "status": "algebraic error",
+      "issue": "The raw and standardized radial Stein discrepancies are mixed; a factor v^2 is absent from the linear term.",
+      "corrected_statement": "For c=1+v*xi and v^2=q/(1-q): q*c^2-v^2=q*v^2*(xi^2-1)+2*q*v*xi=v^2*[q*(xi^2-1)+2*sqrt(q*(1-q))*xi].",
+      "consequence": "The omitted factor is order 1/d. Correct the displayed formula and every downstream use. The exact smart-path identity and kappa_3(c)=16/((d-4)(d-6)) survive."
+    },
+    {
+      "id": "ZO-C02",
+      "source_claim": "WP03-L5T",
+      "status": "false finite-shift statement with exact counterexample",
+      "issue": "A finite shift of the radial right-hand side is optimized only over old optimizers.",
+      "corrected_statement": "The transformed optimization must range over all admissible old feasible matrices, with denominator/sign conditions. Restriction to old optimizers can be used for a derivative at zero under appropriate Danskin hypotheses. Counterexample: d=2, u1=e1, u2=(e1+e2)/sqrt2, c=(1,2), Tr X=2. Old optimum tau=1-1/sqrt5, common multiplier 3/5. At shift s=1 actual tau(c+1)=1-1/sqrt13, while the transformed old optimizer gives 1-sqrt5/8, strictly smaller. Three orthogonal copies give a d=6 spanning counterexample.",
+      "consequence": "The finite transformation lemma must be repaired. The derivative-at-zero argument may survive and must be checked separately; do not discard or retain all downstream claims indiscriminately."
+    },
+    {
+      "id": "ZO-C03",
+      "source_claim": "WP03-L5 inverse participation and unweighted consequences",
+      "status": "unsupported implication",
+      "issue": "A lower bound on a weighted expected squared norm is converted to typical delocalization or an upper bound on an expected inverse participation number.",
+      "corrected_statement": "Retain only the proved weighted expectation bound. In general E S>=a does not imply P(S>=a/2)->1 or E(1/S)<=1/a. To remove c_i^2 weights, prove an adaptive exceptional-tail estimate such as E[sum c_i^2 y_i^2 1_{max|c-1|>epsilon_d}]=o(1/d), not only radius concentration in probability.",
+      "consequence": "This is a variance-floor observation, not the moment upper bound needed for threshold tightness."
+    },
+    {
+      "id": "ZO-C04",
+      "source_claim": "WP03-L8 refined diagonal H_SUSC criterion",
+      "status": "proof gap",
+      "issue": "Cross-time products involving the tilted radial semigroup are replaced by same-point diagonal products.",
+      "corrected_statement": "The diagonal term involves D_i(C_0) R_i(t) g_i(C_t). Stationarity does not turn this into D_i(c)g_i(c). Supply a two-time bound or stronger separate Holder bounds. Retain the unsplit criterion only within its verified hypotheses.",
+      "consequence": "This refinement cannot yet be used to close a CLT. The Poincare-only 0–1 route avoids this second-order requirement."
+    },
+    {
+      "id": "ZO-C05",
+      "source_claim": "CC-WP04 HC frozen-direction corollary",
+      "status": "missing exceptional case",
+      "issue": "sum_k Psi_C(k)=delta(C)+1/2 is applied when C may equal {0}.",
+      "corrected_statement": "For pointed C, sum_{k>=0}Psi_C(k)=delta(C)+(1/2)1_{C!={0}}. Therefore eps_frozen=E delta(PSD cap u^perp)-delta(PSD)+1-(1/2)P(PSD cap u^perp={0}). Substituting v_0(PSD) is valid only when this probability equals 2v_0, e.g. uniform u. For u=dir(gg^T-I), d>=2, the probability is P(chi_d^2<1).",
+      "consequence": "The exact non-frozen Psi sum survives. Retain the exceptional term in exact finite-d formulas, and separately bound the n-dependent direction-freezing error."
+    },
+    {
+      "id": "ZO-C06",
+      "source_claim": "CC-WP08-L3 Gaussian iff",
+      "status": "missing positivity/support/boundary hypotheses",
+      "issue": "A local density ODE on the support is claimed to characterize the full Gaussian distribution.",
+      "corrected_statement": "The weak identity (c p)'=a p is correct. Gaussian p implies a=c'-c(z-m)/v. The converse needs sufficient positivity, connected full support and boundary/normalization conditions. Counterexample to the stated local converse: p proportional exp(-z^2/2) on (-1,1), c=1-z^2 and a=z^3-3z. Then (cp)'=ap and a=c'-cz, with zero boundary flux, but p is truncated Gaussian.",
+      "consequence": "Use the identity as an exact necessary relation; do not invoke an unconditional iff or asymptotic characterization without the required global hypotheses."
+    },
+    {
+      "id": "ZO-C07",
+      "source_claim": "CC-WP02-L3 inverse splitting",
+      "status": "ambiguous and false if read as an additive operator norm bound",
+      "issue": "The full inverse is described as a zero-extended kernel inverse plus O(d^-2). Cross blocks and corrections can be much larger.",
+      "corrected_statement": "State the Schur complement explicitly. For H=[[A,B],[B*,D+C]] with D>=c*d^2 I and PSD curvature norm O(d), B(D+C)^-1 B* <= O(1/d) A. Thus the kernel Schur complement is relatively comparable to A. Give quadratic-form bounds including range terms instead of an unqualified additive full inverse error.",
+      "consequence": "Leverage cancellation survives. Ridge-free generic response estimates remain conditional on adaptive geometry."
+    },
+    {
+      "id": "ZO-C08",
+      "source_claim": "review1 R02-05; CC-WP08 small-d conclusions",
+      "status": "asymptotic status overstatement",
+      "issue": "Measurements at d=6,8 or d<=16 are described as disproving asymptotic little-o conditions or excluding asymptotic slope 2.",
+      "corrected_statement": "Label these as finite-dimensional numerical diagnostics. Sign changes in theta do not disprove affine closure with theta-dependent coefficients. Finite-d nonconcentration does not disprove eventual concentration. Slope 1 is incompatible with the exact asymptotic chaos lower bound if variance stays nonzero; slope 2 is not excluded by the small-d slope estimates.",
+      "consequence": "Keep proven identities separate from empirical obstacles. Outer 0–1 does not require constant-energy closure."
+    },
+    {
+      "id": "ZO-C09",
+      "source_claim": "CC-WP01 margin reference and center extrapolation",
+      "status": "normalization and inference caution",
+      "issue": "The exact threshold mean is used as if it supplied an exact fixed-m margin mean; fitted asymptotic centers are overinterpreted.",
+      "corrected_statement": "E N_H=mu_d+1/2 is exact. E Z_H(alpha) approximately alpha+1/(2d) is not an exact established identity. Normalized threshold-mean convergence requires uniform integrability in addition to weak convergence. Report goodness-of-fit conditional on correction family, not as probability that a center is correct.",
+      "consequence": "The data establish finite-d displacements. They do not refute zero centering or robustly exclude -1/4."
+    },
+    {
+      "id": "ZO-C10",
+      "source_claim": "CC-WP01 numerical metadata",
+      "status": "terminology and stale summaries",
+      "issue": "Some metadata retains a -0.13 to -0.15 shift at all larger dimensions; exact=true is used for floating-point resolved thresholds.",
+      "corrected_statement": "Use the detailed d=48/64/96 values reproduced below. exact=true means a numerical threshold bracket collapsed to an integer, not exact arithmetic. Large-d labels are float64. Two d=24 exact-certificate claims retain only summary logs rather than complete rational witnesses.",
+      "consequence": "Preserve solver evidence without overstating certification or asymptotic conclusions."
+    },
+    {
+      "id": "ZO-C11",
+      "source_claim": "CC-WP04 CG interpretation",
+      "status": "interpretation exceeds proved invariance",
+      "issue": "Congruence invariance is followed by a claim that whitening correlations carry exactly the order-d center term.",
+      "corrected_statement": "Actual feasibility and kill indicators are exactly congruence invariant. This does not evaluate, or even prove a particular size for, the discarded-dependence correction in an independent-row proxy.",
+      "consequence": "Retain the invariance theorem and label the subsequent explanation as an unproved mechanism."
+    },
+    {
+      "id": "ZO-C12",
+      "source_claim": "Potential next-round global relative-hazard target",
+      "status": "do not impose an impossible global sufficient hypothesis",
+      "issue": "A bound |Delta_theta(m)|<=C(theta)*p_theta(m)/d is demanded for every sample count including deterministic-feasibility regimes.",
+      "corrected_statement": "Use the aggregate budget below or the local critical-band version. At theta=1 and m=2<=d, actual fitting is automatic, so p_1(2)=0, while replacing a row by a Gaussian matrix can kill with positive probability. Near theta=1 the global ratio can be nonintegrable.",
+      "consequence": "Do not reintroduce a disappearing-denominator obstruction through a global hypothesis when only critical bands are needed."
+    }
+  ],
+  "proved_reductions": [
+    {
+      "id": "ZO-L01",
+      "name": "Threshold tightness equivalence",
+      "status": "proved elementary reduction",
+      "statement": "The every-diverging-g outer 0–1 law is equivalent to (N_R-mu_d)/d=O_P(1), equivalently lim_{A->infinity} limsup_d [1-q_R(mu_d-Ad)+q_R(mu_d+Ad)]=0.",
+      "proof": [
+        "Tightness implies the fixed-A tail bound. For any diverging g, eventually g>=A; monotonicity compares its two probabilities to those at +/-A. Take d first, then A.",
+        "If tightness fails, choose epsilon>0 and d_j increasing with normalized tail beyond j at least epsilon. A slowly increasing piecewise-constant g along this subsequence contradicts the outer law. Integer rounding changes thresholds by at most one."
+      ],
+      "warning": "Tightness need not imply any normalized moment bound."
+    },
+    {
+      "id": "ZO-L02",
+      "name": "Aggregate signed-hazard transport",
+      "status": "proved reduction; probabilistic budget OPEN",
+      "hypotheses": [
+        "Rows and events are the mixture/common-level model defined above.",
+        "B_d:=integral_0^1 sum_{m=1}^D m*|Delta_theta(m)| dtheta <= C*d with C independent of d."
+      ],
+      "conclusion": "W_1(Law(N_R),Law(N_H))<=B_d. Consequently E|N_R-mu_d|=O(d), and the full outer 0–1 law follows by Markov.",
+      "proof": [
+        "Differentiate the finite product mixture: every row contributes the same conditional expectation, giving partial_theta q_theta(m)=m*Delta_theta(m) exactly.",
+        "For integer-valued thresholds, W_1=sum_{m>=1}|P(N_R>=m)-P(N_H>=m)|.",
+        "Integrate the derivative, take the absolute value for each m, and sum: W_1<=integral sum m|Delta|.",
+        "Conic concentration in ambient dimension D gives E|N_H-mu_d|=O(sqrt(D))=O(d). The 1-Lipschitz function n->|n-mu_d| then gives E|N_R-mu_d|<=E|N_H-mu_d|+W_1.",
+        "Markov gives P(|N_R-mu_d|>=d*g)<=C_total/g."
+      ],
+      "critical_distinctions": [
+        "Absolute value is AFTER the signed cavity expectation. E|h_H-h_R| is a stronger and possibly unusable quantity.",
+        "Only bounding E N_R-E N_H permits cancellation across m and does not prove transport/tightness.",
+        "The O(d) budget is sufficient, not necessary, and has not been established for the actual model."
+      ]
+    },
+    {
+      "id": "ZO-L03",
+      "name": "Local relative hazard gives O(d) sprinkling",
+      "status": "proved reduction; local hazard bound OPEN",
+      "hypotheses": [
+        "There is one nonnegative integrable c(theta), K=integral_0^1 c<infinity, independent of the fixed band radius R.",
+        "For every fixed R<infinity, for all sufficiently large d depending on R, and almost every theta: |Delta_theta(n)|<=c(theta)*p_theta(n)/d whenever |n-mu_d|<=R*d."
+      ],
+      "conclusion": "For fixed alpha, m=round(mu_d+alpha*d), and every fixed L>K/4, q_H(m+ceil(L*d))-exp(-c_L*d)<=q_R(m)<=q_H(m-ceil(L*d))+exp(-c_L*d) for all large d. Thus the optimal outer law follows.",
+      "proof": [
+        "The upper differential inequality is partial_theta q_m <= (m*c(theta)/d)(q_{m-1}-q_m). This is a cooperative pure-death backward equation.",
+        "Stop its comparison chain at ell=m-ceil(L*d), bounding unknown time-dependent boundary values by 1. Until boundary hitting, every initial value is <=q_H(ell).",
+        "For time-varying rates n*c(theta)/d, the number removed from m initial labels by time 1 has law Binomial(m,1-exp(-K/d)); its mean is (K/4)*d+O(1).",
+        "A Chernoff bound gives boundary-hit probability exp(-c_L*d) because L>K/4. This proves the upper sandwich.",
+        "Reverse theta and start at m+ceil(L*d), stopped at m, to get the lower sandwich. The only required band has radius |alpha|+L+o(1).",
+        "At alpha=+A and -A take d->infinity and then A->infinity, using the Haar tails and monotonicity."
+      ],
+      "cautions": [
+        "Do not impose this relative condition globally at small m; see ZO-C12.",
+        "If a c depending on band radius is used, explicitly prove a sublinear dependence sufficient to keep the sprinkling shift smaller than the tail gap.",
+        "Any additive error term needs its own propagated bound; do not omit it from the differential comparison."
+      ]
+    },
+    {
+      "id": "ZO-L04",
+      "name": "Buffered angular-cutoff criterion",
+      "status": "proved reduction; contracted bounds OPEN",
+      "hypotheses": [
+        "Use the radius-preserving angular path and its regularized normalized margin Z_theta(alpha). Retain the endpoint sign-transfer lemma for each fixed alpha.",
+        "For smooth h, partial_theta E h(Z)=E[h'(Z)b+(1/2)h''(Z)c], with the full signed contracted response fields.",
+        "At theta=0 and each fixed alpha, the proxy law converges to alpha+Xi for one fixed tight Xi; its already-computed Gaussian law is stronger than necessary.",
+        "B(alpha)=limsup_d integral E|b_theta(alpha)| and D(alpha)=limsup_d integral E|c_theta(alpha)| satisfy B(+A)+B(-A)=o(A), D(+A)+D(-A)=o(A^2)."
+      ],
+      "conclusion": "The optimal outer 0–1 law holds.",
+      "proof": [
+        "At alpha=A choose h_A=1 on z<=0, h_A=0 on z>=A/2, 0<=h_A<=1, derivative bounds C/A and C/A^2.",
+        "Integrating the response identity bounds the actual failure probability by E h_A(Z_0(A))+C B(A)/A+C D(A)/A^2+o_d(1).",
+        "The initial term tends to zero as A->infinity because the limiting proxy is A+Xi. Reflect the cutoff at alpha=-A for the feasibility tail.",
+        "Apply fixed-alpha sign transfer and ZO-L01."
+      ],
+      "refinements": [
+        "Absolute values must follow the complete signed row/diagram contraction.",
+        "If full-field L1 bounds fail, it is sufficient to control the corresponding two cutoff-weighted signed response integrals.",
+        "Allow positive deterministic calibration r(theta,alpha)=exp(-integral_0^theta a). For W=rZ the fields become r(b-aZ) and r^2 c. Initial law and endpoint signs are unchanged. No uniform asymptotic bound on r(1) is needed when using sign transfer directly.",
+        "The signed angular second-order field c is not the nonnegative endpoint energy C."
+      ]
+    },
+    {
+      "id": "ZO-L05",
+      "name": "Endpoint energy plus location separation",
+      "status": "proved sufficient criterion; estimates OPEN",
+      "statement": "The regularized endpoint is even in the Gaussian rows, so Gaussian Poincare already gives Var(Z)<=E C. The sharper existing estimate Var(Z)<=E C/2+O(d^-5) is optional. If E C is uniformly bounded at alpha=+/-A and E Z(A)>=a A-b, E Z(-A)<=-a A+b for fixed a>0,b<infinity, then Chebyshev and endpoint sign transfer prove outer 0–1 as A->infinity.",
+      "energy_target": "d^2 E sum_i y_i^2 ||X g_i||^2=O(1), with the appropriate uniform-in-fixed-alpha/nested-tail quantifiers.",
+      "joint_contraction_target": "Tr[X^2 sum_i y_i^2 g_i g_i^T] <= C ||X||_F^2 ||y||_2^2 in a suitable moment or localized expectation sense is a possible route. It is additional adaptive information, not implied by separate primal/dual norm bounds.",
+      "warnings": [
+        "A variance bound alone does not give location.",
+        "Convergence in distribution of the proxy does not imply convergence of its mean without uniform integrability.",
+        "Small-d observations do not distinguish d^-2 from d^-3 asymptotics for ||y||^2.",
+        "Concentration of C or an affine Stein drift is unnecessary for this criterion."
+      ]
+    },
+    {
+      "id": "ZO-L06",
+      "name": "Radial Poincare simplification",
+      "status": "exact inequality; moment and location estimates OPEN",
+      "statement": "For F=kappa*d*beta_d*phi_u(c), Var_r(F|u)<=(kappa*d*beta_d)^2*q*E_r[sum_i c_i^2 y_i^2|u]. Hence d*E_r[sum_i c_i^2 y_i^2|u]=O_P(1) yields tight centered radial fluctuations.",
+      "proof": [
+        "The reversible product radial generator has spectral gap 1 and Dirichlet form q E sum c_i^2(partial_i F)^2.",
+        "The envelope derivative partial_i phi=y_i gives the stated bound, using approximation if necessary for the nonsmooth value.",
+        "Since d^2*q=O(d), the scaled dual moment gives a tight conditional variance.",
+        "If conditional variance is only bounded in probability over u, first restrict to the event Var_r<=M, apply conditional Chebyshev there, then take M large."
+      ],
+      "remaining_requirements": [
+        "Tightness of the angular conditional mean around its deterministic location.",
+        "Location/sign separation as alpha moves to +/-A.",
+        "Moment/tail justifications for the derivative and Poincare domain."
+      ],
+      "not_required": [
+        "Stein-kernel concentration",
+        "Hessian susceptibility tending to zero",
+        "A deterministic conditional-variance limit",
+        "A Gaussian radial law"
+      ]
+    }
+  ],
+  "empirical_reanalysis": {
+    "new_threshold_cells": [
+      {
+        "d": 48,
+        "n": 200,
+        "b_N": -0.139895833333334,
+        "SE": 0.02785583226247308,
+        "sd_N_over_d": 0.393941,
+        "q_mu_successes": 75,
+        "q_d2over4_successes": 123
+      },
+      {
+        "d": 64,
+        "n": 160,
+        "b_N": -0.09013671874999929,
+        "SE": 0.03218246976892185,
+        "sd_N_over_d": 0.40708,
+        "q_mu_successes": 72,
+        "q_d2over4_successes": 112
+      },
+      {
+        "d": 96,
+        "n": 24,
+        "b_N": -0.06814236111110954,
+        "SE": 0.0582325544176174,
+        "sd_N_over_d": 0.28528,
+        "q_mu_successes": 10,
+        "q_d2over4_successes": 16
+      }
+    ],
+    "audit_scope": "Relevant embedded raw threshold data were decoded as data, hash checked, and independently aggregated. No new SDP simulations were performed.",
+    "trend_check": "The d48-to-d64 and d48-to-d96 increases toward zero are approximately 1.17 and 1.11 sampling standard errors.",
+    "certification": "All larger-d thresholds remain floating-point classifications with numerical brackets. They are not exact rational or interval certificates.",
+    "two_term_sensitivity": {
+      "schema": "ellipsoid-center-extrapolation-sensitivity/1.0",
+      "source": "upload/ellipsoid_clt_cc_round_response.json: cc_responses/CC-WP01/artifacts/cc_analysis.json",
+      "definition": "b_N=(mean(N_R)-mu_d-1/2)/d, mu_d=d(d+1)/4; source means pooled by inverse sampling variance",
+      "model": "b_N(d)=b_inf+c/sqrt(d)+e/d; b_inf fixed separately to 0 and -1/4",
+      "input_rows": [
+        {
+          "d": 16,
+          "b_N": -0.15776516315416994,
+          "SE": 0.010634601243750576,
+          "N": 2000,
+          "sources": [
+            {
+              "source": "WP01",
+              "n": 1500,
+              "b_N": -0.1552083333333334,
+              "SE": 0.012219201500985896
+            },
+            {
+              "source": "handoff",
+              "n": 500,
+              "b_N": -0.16575000000000006,
+              "SE": 0.021593594342611572
+            }
+          ]
+        },
+        {
+          "d": 24,
+          "b_N": -0.14218950280154843,
+          "SE": 0.013292999412331592,
+          "N": 1200,
+          "sources": [
+            {
+              "source": "WP01",
+              "n": 800,
+              "b_N": -0.14838541666666671,
+              "SE": 0.01644783581809908
+            },
+            {
+              "source": "handoff",
+              "n": 400,
+              "b_N": -0.13052083333333306,
+              "SE": 0.022571828684873268
+            }
+          ]
+        },
+        {
+          "d": 32,
+          "b_N": -0.1406459109831031,
+          "SE": 0.01589984329958324,
+          "N": 700,
+          "sources": [
+            {
+              "source": "WP01",
+              "n": 400,
+              "b_N": -0.15335937500000085,
+              "SE": 0.021503823932083072
+            },
+            {
+              "source": "handoff",
+              "n": 300,
+              "b_N": -0.12531249999999972,
+              "SE": 0.023615825686622204
+            }
+          ]
+        },
+        {
+          "d": 40,
+          "b_N": -0.15349999999999966,
+          "SE": 0.036130883131798325,
+          "N": 150,
+          "sources": [
+            {
+              "source": "handoff",
+              "n": 150,
+              "b_N": -0.15349999999999966,
+              "SE": 0.036130883131798325
+            }
+          ]
+        },
+        {
+          "d": 48,
+          "b_N": -0.139895833333334,
+          "SE": 0.02785583226247308,
+          "N": 200,
+          "sources": [
+            {
+              "source": "CCWP01",
+              "n": 200,
+              "b_N": -0.139895833333334,
+              "SE": 0.027855832262473082
+            }
+          ]
+        },
+        {
+          "d": 64,
+          "b_N": -0.09013671874999929,
+          "SE": 0.03218246976892185,
+          "N": 160,
+          "sources": [
+            {
+              "source": "CCWP01",
+              "n": 160,
+              "b_N": -0.09013671874999929,
+              "SE": 0.03218246976892185
+            }
+          ]
+        },
+        {
+          "d": 96,
+          "b_N": -0.06814236111110954,
+          "SE": 0.0582325544176174,
+          "N": 24,
+          "sources": [
+            {
+              "source": "CCWP01",
+              "n": 24,
+              "b_N": -0.06814236111110954,
+              "SE": 0.058232554417617405
+            }
+          ]
+        }
+      ],
+      "reproduction_python": "import numpy as np\nfrom scipy.stats import chi2\n\ndef fit_fixed_center(rows, b_inf):\n    d = np.array([r[\"d\"] for r in rows], dtype=float)\n    y = np.array([r[\"b_N\"] for r in rows], dtype=float)\n    se = np.array([r[\"SE\"] for r in rows], dtype=float)\n    X = np.column_stack((1 / np.sqrt(d), 1 / d))\n    w = 1 / se**2\n    information = X.T @ (w[:, None] * X)\n    covariance = np.linalg.inv(information)\n    coefficients = np.linalg.solve(information, X.T @ (w * (y - b_inf)))\n    fitted = b_inf + X @ coefficients\n    residuals = y - fitted\n    statistic = float(np.sum(w * residuals**2))\n    dof = len(rows) - X.shape[1]\n    return {\n        \"fixed_b_inf\": float(b_inf),\n        \"c\": float(coefficients[0]),\n        \"e\": float(coefficients[1]),\n        \"coefficient_covariance\": covariance.tolist(),\n        \"coefficient_SE\": np.sqrt(np.diag(covariance)).tolist(),\n        \"chi_square\": statistic,\n        \"dof\": int(dof),\n        \"p_value\": float(chi2.sf(statistic, dof)),\n        \"fitted_b_N\": fitted.tolist(),\n        \"residuals\": residuals.tolist(),\n    }\n\n# rows is the JSON input_rows array. N is descriptive sample size only;\n# the regression uses supplied pooled SE values, not N as weights.\n# print(fit_fixed_center(rows, 0.0))\n# print(fit_fixed_center(rows, -0.25))\n",
+      "results": [
+        {
+          "fixed_b_inf": 0.0,
+          "c": -1.1520112036618653,
+          "e": 2.097657327671149,
+          "coefficient_covariance": [
+            [
+              0.04273374187056606,
+              -0.18742336273841115
+            ],
+            [
+              -0.18742336273841118,
+              0.8421973368723727
+            ]
+          ],
+          "coefficient_SE": [
+            0.20672141125332436,
+            0.91771310161312
+          ],
+          "chi_square": 1.6813107897867794,
+          "dof": 5,
+          "p_value": 0.8912458182154731,
+          "fitted_b_N": [
+            -0.1568992179360195,
+            -0.1477509135921223,
+            -0.138096942038322,
+            -0.12970753148840136,
+            -0.12257730030942843,
+            -0.11122550471287146,
+            -0.09572605395930228
+          ],
+          "residuals": [
+            -0.000865945218150449,
+            0.005561410790573873,
+            -0.0025489689447810993,
+            -0.023792468511598303,
+            -0.01731853302390557,
+            0.02108878596287217,
+            0.027583692848192745
+          ]
+        },
+        {
+          "fixed_b_inf": -0.25,
+          "c": 1.4271832691124056,
+          "e": -4.287273059469084,
+          "coefficient_covariance": [
+            [
+              0.04273374187056606,
+              -0.18742336273841115
+            ],
+            [
+              -0.18742336273841118,
+              0.8421973368723727
+            ]
+          ],
+          "coefficient_SE": [
+            0.20672141125332436,
+            0.91771310161312
+          ],
+          "chi_square": 5.174402071627413,
+          "dof": 5,
+          "p_value": 0.3949690144393649,
+          "fitted_b_N": [
+            -0.16115874893871635,
+            -0.13731381258099495,
+            -0.13168454121206707,
+            -0.1315243380427153,
+            -0.13332202758769485,
+            -0.13859073291515372,
+            -0.14899781192102787
+          ],
+          "residuals": [
+            0.0033935857845464046,
+            -0.00487569022055348,
+            -0.008961369771036037,
+            -0.02197566195728437,
+            -0.00657380574563915,
+            0.048454014165154435,
+            0.08085545080991834
+          ]
+        }
+      ],
+      "cautions": [
+        "Exploratory sensitivity analysis, not a prespecified test or asymptotic inference.",
+        "Sampling SEs are estimated and treated as known; chi-square goodness-of-fit calibration is approximate.",
+        "Covariance is inverse X^T W X, not multiplied by residual chi-square/dof.",
+        "Pooled means are inverse-variance averages of source means; N is total source sample count and is not a regression weight.",
+        "p-values do not give probabilities that a limiting center is true.",
+        "No new simulation or solver runs were performed."
+      ]
+    }
+  },
+  "work_packages": [
+    {
+      "id": "ZO-WP00",
+      "title": "Repair the mathematical interface",
+      "objective": "Correct the reusable lemmas before further analytic work.",
+      "questions": [
+        {
+          "id": "ZO-WP00-Q01",
+          "question": "Can you propagate ZO-C01 through every use of the raw radial Stein discrepancy and identify which quantitative conclusions change?"
+        },
+        {
+          "id": "ZO-WP00-Q02",
+          "question": "Can you replace WP03-L5T by the correct finite transformation over all feasible matrices, including denominator conditions, and separately prove the derivative-at-zero statement?"
+        },
+        {
+          "id": "ZO-WP00-Q03",
+          "question": "Can you repair the frozen-section formula including zero sections and obtain a quantitative n-dependent freezing error?"
+        },
+        {
+          "id": "ZO-WP00-Q04",
+          "question": "Can you give a globally correct version of the heteroskedastic Gaussian characterization and a valid two-time replacement for the refined H_SUSC diagonal estimate?"
+        }
+      ],
+      "required_deliverables": [
+        "Corrected exact statements and proofs",
+        "Dependency list classifying downstream claims as unchanged, repaired, conditional or withdrawn",
+        "Exact counterexample checks"
+      ],
+      "pitfalls": [
+        "Do not equate finite-d numerics with an asymptotic counterexample.",
+        "Do not let optional CLT repairs delay the independent 0–1 work packages."
+      ]
+    },
+    {
+      "id": "ZO-WP01",
+      "title": "Signed cavity transport",
+      "objective": "Prove either the aggregate O(d) budget in ZO-L02 or the local relative bound in ZO-L03.",
+      "questions": [
+        {
+          "id": "ZO-WP01-Q01",
+          "question": "Can you bound integral sum_m m*|E[1_cavity(h_H-h_R)]| by C*d, taking the absolute value only after the signed expectation?"
+        },
+        {
+          "id": "ZO-WP01-Q02",
+          "question": "Can you prove |Delta_theta(m)|<=c(theta)*p_theta(m)/d on every fixed critical band with one integrable c independent of band radius?"
+        },
+        {
+          "id": "ZO-WP01-Q03",
+          "question": "If neither bound holds, which states, row features, or theta regimes cause failure? Give an analytic obstruction or a correctly labeled empirical diagnostic."
+        },
+        {
+          "id": "ZO-WP01-Q04",
+          "question": "Can first/second signed moments or a cavity response contraction prove a local estimate without a full kinematic formula for non-Haar subspaces?"
+        }
+      ],
+      "required_deliverables": [
+        "A theorem with all theta, d and sample-count quantifiers",
+        "Explicit remainder budgets and exceptional-set contributions",
+        "Either a completed bound or the narrowest remaining lemma"
+      ],
+      "pitfalls": [
+        "No global relative hypothesis at all m.",
+        "No extrapolation from the single theta=0 Haar cavity.",
+        "Do not replace |E signed difference| by E absolute difference without showing the stronger estimate is attainable."
+      ]
+    },
+    {
+      "id": "ZO-WP02",
+      "title": "Buffered angular response",
+      "objective": "Apply the existing radius-preserving path to two tail cutoffs instead of closing a CLT.",
+      "questions": [
+        {
+          "id": "ZO-WP02-Q01",
+          "question": "Can a deterministic positive integrating factor remove the leading linear-in-Z response?"
+        },
+        {
+          "id": "ZO-WP02-Q02",
+          "question": "Can the resulting fully contracted fields satisfy B(+/-A)=o(A), D(+/-A)=o(A^2), or bounded O(1) estimates?"
+        },
+        {
+          "id": "ZO-WP02-Q03",
+          "question": "If full-field bounds fail, can the two cutoff-weighted response integrals alone tend to zero in the nested d-then-A limit?"
+        },
+        {
+          "id": "ZO-WP02-Q04",
+          "question": "Which graph-matrix contractions require cancellation, and can they be bounded directly without evaluating limiting coefficients?"
+        }
+      ],
+      "required_deliverables": [
+        "Exact field definitions after calibration",
+        "Two tail bounds with explicit errors",
+        "Sign-transfer and parameter-limit bookkeeping"
+      ],
+      "pitfalls": [
+        "The angular c field can be signed.",
+        "An O_P bound without expectation or localization control cannot be substituted into an L1 integral.",
+        "Do not demand uniformity for alpha growing with d when fixed-alpha followed by A->infinity suffices."
+      ]
+    },
+    {
+      "id": "ZO-WP03",
+      "title": "Endpoint energy and sample-count location",
+      "objective": "Obtain bounded fluctuations and location separation without affine Stein closure.",
+      "questions": [
+        {
+          "id": "ZO-WP03-Q01",
+          "question": "Can you bound d^2 E sum_i y_i^2||Xg_i||^2 uniformly at the required fixed alpha values?"
+        },
+        {
+          "id": "ZO-WP03-Q02",
+          "question": "Can you prove the needed adaptive joint contraction along X^2 using Frobenius control, rather than a worst-case weighted covariance operator norm?"
+        },
+        {
+          "id": "ZO-WP03-Q03",
+          "question": "Can you prove E Z(A)>=a A-b and E Z(-A)<=-a A+b, or direct sign-tail equivalents, with a>0 and constants independent of A?"
+        },
+        {
+          "id": "ZO-WP03-Q04",
+          "question": "If moments are too strong, can a truncated energy argument and explicit exceptional-set probability give the same tail conclusion?"
+        }
+      ],
+      "required_deliverables": [
+        "Energy estimate or exact narrower geometric lemma",
+        "A separate location estimate",
+        "All moment and uniform-integrability assumptions stated"
+      ],
+      "pitfalls": [
+        "Energy control does not determine the center.",
+        "Do not infer joint contractions from separate adaptive norms.",
+        "Do not require concentration of C unless it is specifically needed for a proposed method."
+      ]
+    },
+    {
+      "id": "ZO-WP04",
+      "title": "Conditional radial tightness",
+      "objective": "Use first-order Poincare estimates and control the angular conditional mean.",
+      "questions": [
+        {
+          "id": "ZO-WP04-Q01",
+          "question": "Can you prove d E_r[sum c_i^2 y_i^2|u]=O_P(1), with explicit dependence on the fixed critical-window parameter?"
+        },
+        {
+          "id": "ZO-WP04-Q02",
+          "question": "Can you bound the angular conditional-mean variance or tails on the normalized scale using its vanishing first Hoeffding component and higher overlap terms?"
+        },
+        {
+          "id": "ZO-WP04-Q03",
+          "question": "Can you prove location control without Gaussianizing the radii or identifying their order-one centering correction?"
+        },
+        {
+          "id": "ZO-WP04-Q04",
+          "question": "Can you establish the adaptive-tail estimate required to replace weighted dual moments by unweighted ones, if that replacement is needed?"
+        }
+      ],
+      "required_deliverables": [
+        "A conditional fluctuation bound",
+        "Angular mean/location analysis",
+        "Clear unit conversion between affine polar and trace/Q multipliers"
+      ],
+      "pitfalls": [
+        "The variance lower bound supplies no moment upper bound.",
+        "The refined H_SUSC diagonal argument is currently incomplete.",
+        "A conditional variance mixture is acceptable for outer 0–1 if the resulting fluctuations are tight."
+      ]
+    },
+    {
+      "id": "ZO-WP05",
+      "title": "Geometric and moment upgrades",
+      "objective": "Turn the new endpoint witness estimate into estimates that feed a critical response bound.",
+      "questions": [
+        {
+          "id": "ZO-WP05-Q01",
+          "question": "Can the pointwise bounded-witness proof be made uniform along the angular path with a complete polynomial-mesh argument?"
+        },
+        {
+          "id": "ZO-WP05-Q02",
+          "question": "Can you obtain suitable moment versions of ||Y-I||_op=O_P(1) and ||X_opt||_F=O_P(sqrt(d))?"
+        },
+        {
+          "id": "ZO-WP05-Q03",
+          "question": "Can contracted Schur-complement estimates avoid requiring a uniform lower bound on every adaptive PQ weight?"
+        },
+        {
+          "id": "ZO-WP05-Q04",
+          "question": "For a fixed operator cap L, can d*(tau-tau_cap) be bounded in probability with suitable tails, rather than tending to zero? Explain precisely how the cap comparison would transfer the outer law."
+        }
+      ],
+      "required_deliverables": [
+        "Uniformity and moment estimates with exceptional-event bounds",
+        "Correct quadratic-form inverse comparison",
+        "A bounded-near-optimal witness theorem or explicit obstruction"
+      ],
+      "pitfalls": [
+        "A bounded feasible witness with margin -O(1) is not a near-optimal witness on the 1/d scale.",
+        "Primal Frobenius control is not primal operator flatness.",
+        "No literal full inverse additive O(d^-2) claim without proof."
+      ]
+    },
+    {
+      "id": "ZO-WP06",
+      "title": "Numerical diagnostics for the weaker estimates",
+      "objective": "Measure the quantities needed for tightness; treat center extrapolation as secondary.",
+      "questions": [
+        {
+          "id": "ZO-WP06-Q01",
+          "question": "Can you measure the local signed hazard d*Delta/p on a prespecified theta and alpha grid, using cavity-clustered error bars and explicit small-denominator handling?"
+        },
+        {
+          "id": "ZO-WP06-Q02",
+          "question": "Can you measure the fully weighted endpoint energy and the same statistic's radial/angular variance decomposition, avoiding comparison of different regularizations?"
+        },
+        {
+          "id": "ZO-WP06-Q03",
+          "question": "Can you compare |N_R-mu_d|/d tail quantiles and moment estimates across d with prespecified sample counts and uncertainty?"
+        },
+        {
+          "id": "ZO-WP06-Q04",
+          "question": "Can you reproduce the two-term center sensitivity and keep exact threshold means separate from heuristic margin calibrations?"
+        }
+      ],
+      "required_deliverables": [
+        "Raw complete records and reproducible aggregation code",
+        "Predeclared stopping/sample plan",
+        "Numerical vs exact certification labels"
+      ],
+      "pitfalls": [
+        "Do not report goodness-of-fit p-values as probabilities of an asymptotic center.",
+        "Do not classify unfinished solves by completion order.",
+        "Do not use a fixed iteration residual as an uncalibrated feasibility classifier."
+      ]
+    }
+  ],
+  "response_contract": {
+    "format": "Return one JSON file with schema_version, agent_id, work_package_ids, answers, claim_updates, artifacts, remaining_obstructions and recommended_next_questions.",
+    "answer_fields": [
+      "question_id",
+      "status",
+      "result_summary",
+      "precise_statement",
+      "definitions_and_units",
+      "quantifiers",
+      "assumptions",
+      "proof",
+      "unproved_dependencies",
+      "error_bounds",
+      "counterexample",
+      "numerical_evidence",
+      "source_references"
+    ],
+    "allowed_status": [
+      "proved",
+      "conditional_result",
+      "disproved_with_exact_counterexample",
+      "empirical",
+      "blocked",
+      "not_attempted"
+    ],
+    "rules": [
+      "A conditional reduction is not proof of its open hypothesis.",
+      "For asymptotic disproof provide an asymptotic argument or a counterexample sequence.",
+      "State whether bounds hold in probability, in expectation, or with uniform integrability.",
+      "Track sign convention and unit conversion.",
+      "Do not invent source theorems or assert a formal verification that was not run.",
+      "Embed new code/data needed to reproduce each result or state precisely what is unavailable.",
+      "Use primary sources for imported technical theorems."
+    ]
+  },
+  "primary_references": [
+    {
+      "id": "BLOG",
+      "url": "https://sofia.lc/blog/ellipsoid_sharpened",
+      "role": "User target: every-diverging-g outer 0–1 statement and stronger CLT conjecture."
+    },
+    {
+      "id": "ALMT",
+      "url": "https://tropp.caltech.edu/papers/ALMT14-Living-Edge-preprint.pdf",
+      "role": "Haar conic concentration and kinematic formulas; baseline tightness."
+    },
+    {
+      "id": "BVH",
+      "url": "https://arxiv.org/pdf/2201.05142",
+      "locator": "Corollary 2.17, PDF page 15",
+      "role": "Sharp independent-matrix norm bound used in the new bounded-witness argument; primary statement checked this round."
+    }
+  ],
+  "embedded_independent_audits": [
+    {
+      "name": "new_response_numerics_audit.md",
+      "sha256": "1ad4eb74b4b66be5daaccd5c0e465b96045c2a181d6f72c54f0115ed649181d3",
+      "text": "# Audit of CC-WP00 and CC-WP01 in the new response\n\nSource: `upload/ellipsoid_clt_cc_round_response.json`, entries `cc_responses/CC-WP00` and `CC-WP01`, with earlier `WP00` checked where relevant. This is an independent inspection and recomputation of selected artifacts, not a full rerun of all numerical solvers.\n\n## Verified raw sample summaries\n\nThe embedded compressed numerical artifacts were decompressed as data and their SHA-256 hashes checked. Own code recomputed the following from the raw nested-threshold records. Here b_N=(mean N-mu_d-1/2)/d, and +/- is one sampling standard error.\n\n| d | n | b_N | SE | sd(N)/d | q(mu_d) | q(d^2/4) |\n|---|---:|---:|---:|---:|---:|---:|\n|48|200|-0.1398958333|0.0278558323|0.3939409578|75/200|123/200|\n|64|160|-0.0901367188|0.0321824698|0.4070796208|72/160|112/160|\n|96|24|-0.0681423611|0.0582325544|0.2852800895|10/24|16/24|\n\nAll three cells contain every replicate ID from 0 to n-1, and each numerical threshold interval is a singleton. The `exact` record field means a resolved threshold from float64 primal/dual tests, not exact arithmetic certification. The experiment plan reduced the d=96 sample size from 48 to 24 before observing any d=96 outcome; no finish-order selection was found in these complete cells.\n\nThe movement from d=48 to d=64 is 1.17 sampling standard errors, and from d=48 to d=96 is 1.11. It is suggestive but not strong evidence of a trend toward zero. Several CC-WP01 metadata fields still say the shift is about -0.13 to -0.15 through d=96; that stale wording conflicts with the detailed tables above.\n\n## Finite-size extrapolation is not robust to the correction family\n\nThe response's one-correction fits are accurately reported. For d>=16, the constrained model b_N(d)=c/sqrt(d) gives chi-square 6.90594 on 6 degrees of freedom, p=0.32963. A free limit in that same family is -0.07581 +/- 0.03499. Goodness-of-fit p-values are not probabilities that a proposed limit is correct; these are exploratory fits with trend-model uncertainty.\n\nIndependent sensitivity check using the same pooled means and sampling SEs:\n\n    b_N(d) = b_inf + c/sqrt(d) + e/d.\n\nFor d>=16:\n\n| fixed b_inf | c | e | chi-square | dof | p |\n|---:|---:|---:|---:|---:|---:|\n|0|-1.1520112|2.0976573|1.6813108|5|0.8912458|\n|-1/4|1.4271833|-4.2872731|5.1744021|5|0.3949690|\n\nThus -1/4 is disfavored by the response's tested *single-correction* families, but is compatible with a modest two-correction family. This is not evidence for -1/4; it is a direct demonstration that available finite data cannot distinguish the proposed asymptotic centers without information on the correction form. The same conclusion holds for d_min=24 or 32.\n\nRecomputation uses X columns d^(-1/2),d^(-1), W=diag(SE^-2), and coef=(X'WX)^(-1)X'W(y-b_inf), followed by sum W*(y-b_inf-X coef)^2. Inputs are `cc_analysis.json/b_from_N_pooled_by_d` embedded in CC-WP01.\n\n## Normalization and certification cautions\n\n1. The exact identity E N_H=mu_d+1/2 concerns the nested Haar threshold. It follows from q_H(m)=2h_m and sum odd intrinsic volumes=1/2: E N_H=2 sum_j ceil(j/2)v_j=delta+1/2.\n2. The formula E Z_H(alpha)=alpha+1/(2d)+o(1/d) for a fixed-m normalized margin is not proved. CC-Q01.1 admits this in its dependencies. Its replacement of a simulated Haar margin by a 'noise-free reference' removes Monte Carlo noise but introduces unquantified deterministic approximation error. It should not be labeled an exact Haar correction.\n3. Identifying the limit of b_N with a limiting profile's center needs uniform integrability in addition to weak convergence. A CLT alone need not give convergence of the normalized mean.\n4. All large-d labels are float64. The 46 small-d exact-certifier claims concern dyadic-rational inputs. Of those, d=24 has only two summary log lines, not saved full exact witnesses, and therefore cannot be independently re-certified from saved fractions alone. This limitation is disclosed in the answer.\n5. Numerically stable O(1) normalized means and variances are consistent with optimal threshold tightness but cannot prove it or control unseen tails.\n\n## Foundation audit\n\nNo sign or scaling error was found in CC-WP00's trace deformation, moment-matched family, or radius-preserving Gaussian-angular proxy calculations. The deterministic trace-deformation remainder proof with constant112 is valid on inspection. Positive t shrinks the cone and shifts its statistical dimension downward, matching the stated sign.\n\nThe CC-WP00 caveat about the nonanalytic test x_+^2 in the published PSD variance derivation has an existing repair in the same bundle: `earlier_answers/WP00/new_lemmas/WP00-L1`. C^1 polynomial approximation, extension outside [-3,3], Gaussian Poincare, and exponentially small spectral-norm tails extend the polynomial-trace covariance formula to x_+^2. The Chebyshev coefficients give Var projection-energy/d^2 -> 4/pi^2+1/4, hence intrinsic-volume variance/d^2 -> 4/pi^2-1/4. The structural argument checks out; the published polynomial-trace theorem remains an external dependency.\n\nFor the sharp outer 0-1 target, the exact variance asymptotic and Gaussian profile are unnecessary. Conic concentration and trace-deformation control already provide the needed Haar/proxy tail control. The actual angular endpoint remains unproved.\n"
+    },
+    {
+      "name": "new_response_kkt_audit.md",
+      "sha256": "8a073b01f77c5d6daba1202de248dad2ad1f5afd2f6db2555b1e2b60d20d4642",
+      "text": "# Audit of CC-WP02 and CC-WP04; implications for optimal outer 0–1 law\n\n## Assessment\n\nThe endpoint improvement in CC-WP02-L1/L2 is credible and substantive: a bounded-operator-norm feasible common-level witness with margin bounded below by a constant, and consequently Frobenius norm O_P(sqrt(d)) for the hard and regularized optimizers. It does not prove an O(1/d) margin, primal operator flatness near the optimum, dual flatness, critical response bounds, or threshold tightness. CC-WP04 obtains useful exact bookkeeping but no limiting angular drift.\n\n## 1. Checking the bounded witness argument\n\nGiven angular rows G_i, let E map Z to (<G_i,Z>)_i, M=EE*, and W_i=E* M^{-1} e_i. The radial scalar pairs are independent of E. The response's centered scalar xi simplifies algebraically to\n\n    xi = nu - (E nu / E w) w.\n\nHence its centering and independence assertions are correct. For actual chi-square radii it is a constant multiple of a centered reciprocal radius; its variance is O(d) in the Q units used by the handoff.\n\nFor every unit x in R^d, the map a -> (E* M^{-1} a)x has rank at most d and operator norm at most lambda_min(M)^(-1/2). Therefore\n\n    ||sum_i W_i^2|| <= d/lambda_min(M),\n    ||Cov(vec(sum_i xi_i W_i))|| = Var(xi)/lambda_min(M).\n\nOn lambda_min(M)>=c d^2, these yield sigma=O(1), v=O(d^{-1/2}). Truncating xi at O(sqrt(d log d)) gives R=O(sqrt(log d/d)). Brailovskaya–van Handel, arXiv:2201.05142v3, Corollary 2.17 indeed bounds the norm by 2 sigma plus\n\n    C[v^(1/2) sigma^(1/2) (log d)^(3/4)\n      + sigma_* sqrt(t) + R^(1/3) sigma^(2/3) t^(2/3) + R t]\n\nwith tail 4d exp(-t). Every error term is o(1) for t=O(log d), since sigma_*<=v. I verified the primary paper's theorem statement (PDF page 15, arXiv PDF https://arxiv.org/pdf/2201.05142). The omitted sigma_* term in the response's prose is harmless.\n\nThe scalar correction is also O_P(1). Put s=1^T M^{-1}1. The lower Gram bound gives s<=O(1), while s>=m^2/(1^T M1)=Omega_P(1). With w=Ew*1+w_c, ||w_c||_2=O_P(sqrt(d)), ||xi||_2=O_P(d^(3/2)), one gets a denominator comparable to s. The linear numerator xi^T M^{-1}1 has conditional variance O(s/d), and the remaining term is bounded by ||xi||_2 ||w_c||_2/lambda_min(M)=O_P(1). This proves the asserted correction bound.\n\nUniformity in the angular path looks like bookkeeping, not a fundamental new obstruction: use t rather than theta, E_t=cos(t) A+sin(t) H, and\n\n    (E_t* M_t^{-1})' = E_t'^* M_t^{-1} - E_t* M_t^{-1} M_t' M_t^{-1}.\n\nThis has a polynomial bound on the uniform Gram event. A polynomial mesh combined with Corollary 2.17 at arbitrarily large fixed multiples of log d controls the matrix term. Uniform lower bounds on s can use ||sum_i G_i(t)|| <= ||sum_i A_i||+||sum_i H_i||. Moment upgrades still need explicit exceptional-event handling; the response properly does not claim them.\n\n## 2. KKT claims: what is exact, and what is conditional\n\nThe retained-intercept Sherman–Morrison identity is exact, provided ell_i is defined with the stated lambda factor:\n\n    lambda^{-1}<a_i,H_full^{-1}a_i> = ell_i/(1+ell_i) < 1.\n\nThus cancellation of the apparent k^2/lambda singularity is real. It does not control generic traceless response directions, which see soft-min curvature on ker(T).\n\nThe inverse-split prose should be rewritten as an explicit Schur-complement estimate. With kernel/range blocks H=[[A,B],[B*,D+C]], D>=c d^2 I and PSD curvature norm <=Cd, positivity implies\n\n    B(D+C)^{-1}B* <= O(1/d) A.\n\nThus the kernel Schur complement is (1+O(1/d))-comparable to A. One cannot in general read the full inverse statement as an absolute O(d^{-2}) difference from the zero-extended kernel inverse: cross blocks can be O(d^{-1}) even if A>=c/d, and the kernel inverse correction can be O(1). Relative quadratic-form estimates are the safe formulation.\n\nThe proposed ridge-free O(d) inverse bound remains conditional on quantitative adaptive nondegeneracy and lower PQ weights. Uniform lower bounds on all positive weights may be much stronger than needed and are questionable under a projection-like spectrum with eigenvalues approaching zero. Contracted estimates should remain the target. The reported d^(2.8) growth at tiny d is empirical evidence, not a disproof of any asymptotic scaling.\n\n## 3. Finite-d correction to CC-WP04's frozen-section formula\n\nThe exact non-frozen Haar-cavity sum using Psi_C(k) appears correct. The frozen-direction simplification misses zero sections.\n\nFor a pointed cone C, define Psi_C(k)=2 sum_{j>=1 odd} v_{k+j}(C). Then\n\n    sum_{k>=0} Psi_C(k) = delta(C) + sum_{j odd}v_j(C)\n                         = delta(C) + (1/2) 1_{C != {0}}.\n\nThe last equality uses conic Gauss–Bonnet for a nonzero pointed cone; it is false for C={0}. Therefore the correct frozen capacity difference is\n\n    eps_frozen = E delta(PSD cap u^perp) - delta(PSD) + 1\n                 - (1/2) P(PSD cap u^perp = {0}).\n\nThe response's expression E delta(C) - (delta(PSD)-1+v_0(PSD)) is exact only when P(C={0})=2v_0(PSD), as for uniform u. For actual u=dir((gg^T-I)/sqrt(2)), d>=2, the zero-section probability is P(chi_d^2<1), not 2v_0(PSD). These terms are negligible asymptotically for the intended laws, but they must be retained in an exact finite-d theorem. The n-dependent freezing error also requires a quantitative bound before a frozen one-row experiment is treated as the exact capacity cost.\n\nThe congruence-invariance lemma for actual feasibility and kill events is exact. Its final assertion that correlations in whitened rows carry 'exactly the O(d) center term' is an interpretation, not a proved evaluated center correction. The invariance itself does not determine a correction's size or value.\n\n## 4. A new sufficient 0–1 route from the signed hazards\n\nLet nu_theta=(1-theta)nu_H+theta nu_R be the full-strength row-mixture law. Let q_theta(m) be common-level PSD feasibility for m iid rows and N_theta its last feasible prefix. At endpoints the Haar event is the standard conic model, and the actual rank-one common-level event agrees a.s. with ellipsoid fitting: for m>=d the sampled vectors span R^d and the common quadratic value of a nonzero PSD witness is positive; for m<d both events hold a.s.\n\nFor a cavity of m-1 rows let h_H,h_R be conditional fresh-row kill probabilities. Set\n\n    Delta_theta(m) = E[1_cavity_feasible (h_H-h_R)],\n    p_theta(m) = q_theta(m-1)-q_theta(m).\n\nThe finite product-mixture identity is exact:\n\n    partial_theta q_theta(m) = m Delta_theta(m).\n\n### 4a. Aggregate transport budget (no division by a small hazard)\n\nIn dimension p=d(d+1)/2, N_theta<=p a.s. For integer-valued laws,\n\n    W_1(Law(N_R),Law(N_H)) = sum_{m>=1}|q_1(m)-q_0(m)|\n      <= integral_0^1 sum_{m>=1} m |Delta_theta(m)| dtheta.\n\nConsequently the single estimate\n\n    integral_0^1 sum_m m |Delta_theta(m)| dtheta = O(d)\n\nimplies W_1=O(d). Haar conic concentration gives E|N_H-mu_d|=O(d), so the triangle inequality gives E|N_R-mu_d|=O(d), and Markov proves the full outer 0–1 law for every diverging g(d).\n\nThis is a sufficient target, not a proved bound for the actual model. It requires absolute values after averaging each signed cavity difference, not E|h_H-h_R|. A signed mean-capacity bound alone is insufficient.\n\n### 4b. Local relative-hazard bound gives an explicit sprinkling sandwich\n\nSuppose one nonnegative integrable function c(theta), with K=integral c<infinity, works independently of every fixed band radius R: for all sufficiently large d depending on R,\n\n    |Delta_theta(m)| <= c(theta) p_theta(m)/d\n\nwhenever |m-mu_d|<=Rd, for almost every theta. Then, for fixed alpha, m=round(mu_d+alpha d), and any fixed L>K/4,\n\n    q_H(m+ceil(Ld)) - exp(-c_L d)\n       <= q_R(m)\n       <= q_H(m-ceil(Ld)) + exp(-c_L d).\n\nProof: the differential upper bound is partial_theta q_m <= (m c(theta)/d)(q_{m-1}-q_m), the backward equation for a pure-death process. Stop it at m-ceil(Ld), where the unknown boundary is bounded by 1. The probability of reaching the boundary is bounded by\n\n    P[Binomial(m,1-exp(-K/d)) >= ceil(Ld)].\n\nIts mean is (K/4)d+O(1), so Chernoff gives exp(-c_Ld). All initial values before hitting the boundary are at most q_H(m-ceil(Ld)). Reversing theta and starting at m+ceil(Ld), stopped at m, gives the lower bound. Only the band |n-mu_d|<=(|alpha|+L+o(1))d is used. Haar tails and monotonicity then prove the desired theorem.\n\nThe local qualification is essential. A global relative bound for all m may fail: at the actual endpoint, two points always fit (d>=2), whereas replacing a row by a Gaussian matrix has a tiny but positive kill probability. Thus p_theta(2) can vanish as theta->1 while Delta_theta(2) does not, producing a nonintegrable relative ratio. The aggregate budget avoids this artificial singularity.\n\n### Interpretation\n\nFor a CLT with unchanged centering, one might seek an o(1/d) relative signed hazard. The outer law permits O(1/d) on the critical bands, or an O(d) total transport budget. Sign changes in theta are harmless. Neither sign changes nor a small-d nonzero gamma value disprove an asymptotic o(1/d) claim. This new sufficient criterion bypasses shrinking a constraint to zero; every row is drawn at full strength throughout the product-mixture interpolation.\n"
+    },
+    {
+      "name": "new_response_stein_audit.md",
+      "sha256": "3ada8cc4072a4d48892f00191df731529a11ecd04a66cb77e6cdc4622f16f108",
+      "text": "# Independent audit of CC-WP08 and WP03\n\n## Scope and principal conclusion\n\nRead the full answer/proof/lemma text for CC-WP08 and WP03 in the uploaded coordinator bundle; read summaries of WP06 and the three prior review partials. I did not rerun their Monte Carlo or claim a complete verification of all embedded code.\n\nCC-WP08 adds exact endpoint identities and finite-dimensional numerical diagnostics, not an actual-model CLT or optimal 0–1 theorem. WP03 adds useful exact inverse-gamma semigroup/Poincare identities and conditional CLT reductions. For the 0–1 objective, its Poincare inequality is more useful immediately than its second-order Stein analysis.\n\n## Identities that survive direct checking\n\nFor Q_i=(g_i g_i^T-I)/sqrt(2) and Gaussian OU/2 generator L=(Delta-g.grad)/2,\n\n- D_i V=-y_i X, sum_i y_i=0.\n- grad_{g_i} V=-sqrt(2)y_i Xg_i.\n- sum_i <Q_i,D_i V>=-lambda ||y||^2.\n- L V=sum_i T_i:D_i^2 V+lambda||y||^2.\n- For Z=kappa d V, C=Gamma(Z)=(kappa d)^2 sum_i y_i^2 ||Xg_i||^2 >=0.\n- E A=0 and E C=-Cov(Z,A), A=LZ.\n- Even-chaos spectral decomposition gives E C >=2 Var(Z)-||Proj_2 Z||_2^2. Combining the handoff's independently assumed second-chaos estimate gives Var(Z)<=E C/2+O(d^-5).\n\nThe finite-d KKT contraction, including centered btilde_i and coefficient 1-1/m, checks algebraically. Their finite-difference evidence is supportive but is not the proof.\n\nThe inverse-gamma tilted semigroup differentiation and Poincare identities WP03-L1–L4, the fixed-d Bessel lower bound in L5, the basic Stein kernel L7, and the unsplit L8 second-order bound all appear consistent with their displayed derivations. The conditional angular first-Hoeffding cancellation L10 is correct by rotation/sign invariance.\n\n## Concrete corrections\n\n### 1. WP03-L9 / Q03.5 raw versus standardized Stein discrepancy\n\nSet q=2/(d-2), v^2=q/(1-q), c=1+v xi. The correct identity is\n\n    q c^2-v^2 = q v^2(xi^2-1)+2 q v xi\n                =v^2[q(xi^2-1)+2 sqrt(q(1-q)) xi].\n\nThe response instead writes q v^2(xi^2-1)+2 sqrt(q(1-q)) xi, missing a factor v^2 in the linear term. This changes that term by order d. The underlying exact smart-path formula remains valid, as does kappa_3(c)=16/((d-4)(d-6)); this is an algebra/normalization correction, not a refutation of those formulas.\n\n### 2. WP03-L5 inverse participation conclusion\n\nThe proved bound is on E[sum_i c_i^2 y_i^2], asymptotically at least 1/d under the stated macro condition. A lower bound on E S does NOT upper-bound E[1/S] and does not establish a high-probability bound on inverse participation. Thus 'participation number at most d in mean' does not follow. Retain the exact weighted norm lower bound only. Converting to unweighted E||y||^2 requires additional tail control for the adaptive witness, such as E[sum c_i^2y_i^2 1_{max|c_i-1|>epsilon_d}]=o(1/d). High-probability radius concentration alone does not imply this. The precise conditional L8 H_DELOC could provide such control, but it is open. Also, the asymptotic numerical constant requires control of the conditional mean in the displayed bound; it is not unconditional merely from the fixed-d identity.\n\n### 3. WP03-L5T finite shift optimizer restriction\n\nThe map X -> (X+kappa(X)s I)/(1+kappa(X)s), where U(X)=kappa(X)c and Tr X=d, maps old feasible candidates to new feasible candidates wherever its denominator is positive. The exact new optimum must maximize over ALL admissible old feasible X. One cannot restrict this finite-s maximization to old optimizers: candidates with smaller lambda_min but larger kappa can overtake. Restricting to old optimizers is appropriate for a derivative at s=0 under Danskin hypotheses. The global formula also needs denominator/domain conditions for the feasible mapping. Its local envelope derivative may be salvageable, but the stated finite-s formula is too strong.\n\n### 4. Refined diagonal H_SUSC proof gap in Q03.1\n\nThe unsplit L8 bound uses the L8 operator norm of the whole weighted Hessian and is plausible. The refined replacement by same-point diagonal products is not justified by the displayed proof. The diagonal term contains D_i(c) u_i(c), with\n\n    u_i(c)=integral E[R_i(t) g_i(C_t)|C_0=c] dt.\n\nIts bound involves cross-time products D_i(C_0)R_i(t)g_i(C_t), and the symmetric term g_i(C_0)R_i(t)^2D_i(C_t). Stationarity alone does not bound those by the same-point norm ||D_i(c)g_i(c)||. One can use separate Holder norms or formulate the required two-time weighted estimate explicitly. The current refined assumption needs a new lemma. Also the theorem's precise H_DELOC is a conditional L8 norm bound, stronger than the summary's bare O_P norm statement.\n\n### 5. CC-WP08-L3 needs support/boundary hypotheses\n\nThe local relation (c p)'=a p and a=c'-c(z-m)/v implies a Gaussian density only on each region where c>0. To infer a full Gaussian law one must also control support and boundary flux. Counterexample: take truncated standard Gaussian density p on (-1,1), c(z)=1-z^2, a(z)=z^3-3z. Then c p vanishes at the endpoints and E[a(Z)psi(Z)+c(Z)psi'(Z)]=0 for every test psi, and a=c'-cz on its support, but Z is not N(0,1). A full-real-line positivity/support condition repairs the statement. This matters if anyone reuses the advertised 'iff' literally.\n\n### 6. Degenerate angular component in WP03-L11\n\nWeak convergence M_d-m_d ->0 does not imply Kolmogorov convergence to a point mass, so their last d_K(M_d-m_d,N(0,s_a^2)) term need not vanish when s_a=0. The claimed weak combined Gaussian limit is still correct, by Slutsky or a smoothed convolution argument; only the asserted use of that displayed bound to prove it needs adjustment.\n\n## What the numerics do and do not say\n\nCC-WP08's relative C dispersion about .54–.68 at d=8–16 and a_eff about 8–10 discourage the strongest affine/constant-energy closure at those dimensions. They do not rule out its asymptotic validity, and do not rule out a Gaussian limit obtained via a nonconstant conditional energy. In particular slope a=2 is not asymptotically disproved by those data; slope a=1 would conflict with the exact asymptotic lower bound if Var Z stays nonzero.\n\nThe comparison of '97% radial variance' from WP03 with '61% angular energy' from WP08 uses unregularized versus regularized statistics. It is suggestive, but is not an empirical variance/energy decomposition of the same function without an additional comparison.\n\nThe mean d^2||y||^2 is order 1 at the small tested actual endpoints, while d^3||y||^2 also remains numerically moderate. This short dimension range does not distinguish the two asymptotic scalings. Target C directly, using joint optimizer/data structure; separate norm bounds may lose a factor d.\n\n## Sharper 0–1 work targets\n\n1. Conditional radial fluctuations: the exact Poincare inequality gives\n\n    Var_r(kappa d beta phi | u)\n      <=(kappa d beta)^2 q E_r[sum_i c_i^2 y_i^2 |u].\n\nHence tightness of d E_r sum_i c_i^2 y_i^2 (over u) implies tightness of the centered radial fluctuation. No H_SUSC, Stein kernel concentration, variance limit, or Gaussian approximation is needed. Random conditional variance tightness is sufficient by conditional Chebyshev and truncation.\n\n2. Angular conditional mean: its first Hoeffding component vanishes exactly, but that fact alone gives no vanishing variance. The displayed spherical Poincare bound can yield O(1) variance under suitable moment versions of polar dual norm 1/d and primal operator norm O(1). O(1), rather than o(1), suffices for 0–1 once location is controlled.\n\n3. Endpoint alternative: E C=O(1) gives bounded variance by the chaos bound, without concentration of C. It is only a sufficient condition: C can grow while Var Z remains bounded by superconcentration. A weighted energy target is more natural than separate norms:\n\n    d^2 E sum_i y_i^2 ||X g_i||^2=O(1).\n\n4. Essential missing ingredient in either route: location as alpha varies. For example, at alpha=+A and -A one needs positive/negative means of order A together with variance o(A^2), or the two smooth cutoff transport bounds from the parent's preceding answer. Bounded central variance or the positive variance lower bound does not locate the transition.\n\n5. Any finite-d observation labeled 'disproved_with_counterexample' of an asymptotic o(1/d) condition must be downgraded unless accompanied by an asymptotic theorem. The older signed-cavity partial has such a label and a later explicit frozen-direction correction; CC-WP04 must supersede it.\n\n\n## Exact counterexample to finite-s old-optimizer restriction\n\nTake d=2, u_1=e_1, u_2=(e_1+e_2)/sqrt(2), c=(1,2), Tr X=2. Write\n\n    X=[[1+x,y],[y,1-x]], x=kappa-1, y=2kappa-1.\n\nThen tau(c)=1-min_kappa sqrt((kappa-1)^2+(2kappa-1)^2)\n           =1-1/sqrt(5), with unique kappa=3/5.\n\nAt s=1 the true new optimum is tau(c+1)=1-1/sqrt(13), whereas the proposed finite-s formula restricted to the old optimum gives\n\n    (tau(c)+kappa)/(1+kappa)=1-sqrt(5)/8.\n\nThe latter is strictly smaller, since 5/64>1/13. To satisfy d>4 and spanning hypotheses, take d=6 and three orthogonal copies of these two directions, with c=(1,2,1,2,1,2) and trace 6. Pinching to the three planes and averaging their permutations cannot reduce lambda_min and preserves all constraints and kappa. The problem reduces exactly to the d=2 calculation; every old optimizer must have kappa=3/5. Thus this is a genuine counterexample under the stated dimension and independence requirements.\n\n## Primal Frobenius versus energy\n\nIf only ||X||F^2=O(d) and ||y||^2=O(d^-3) are known, energy boundedness still needs an adaptive contraction estimate:\n\n    Tr[X^2 sum_i y_i^2 g_i g_i^T] <= C ||X||F^2 ||y||^2\n\nin an appropriate moment sense. Independence cannot be inserted because X and y depend on the rows. A weighted covariance operator bound sum_i y_i^2 g_i g_i^T <= C ||y||^2 I would suffice but can be overly strong if the weights localize. The displayed scalar contraction along X^2 is the more precise target. Crude Frobenius times maximum radius costs an extra factor d.\n"
+    }
+  ]
+}

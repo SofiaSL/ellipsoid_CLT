@@ -1,0 +1,105 @@
+{
+ "worker_id": "A07",
+ "task": "KSRidgeSmallBall",
+ "items": [
+  {
+   "name": "memLp_frobPair_quadFeature",
+   "kind": "lean_decl",
+   "statement": "@memLp_frobPair_quadFeature : ∀ {d : ℕ} (R : SqMat d), MeasureTheory.MemLp (fun g => (frobPair (quadFeature g)) R) 4 (stdGaussianPi d)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.memLp_frobPair_quadFeature",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "abs_moment_lower",
+   "kind": "lean_decl",
+   "statement": "@abs_moment_lower : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {Y : Ω → ℝ}, MeasureTheory.MemLp Y 4 μ → ∀ {s K : ℝ}, 0 ≤ s → 0 < K → ∫ (ω : Ω), Y ω ^ 2 ∂μ = s ^ 2 → ∫ (ω : Ω), Y ω ^ 4 ∂μ ≤ K * s ^ 4 → s / (2 * √(2 * K)) ≤ ∫ (ω : Ω), |Y ω| ∂μ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.abs_moment_lower",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "population_smallBall",
+   "kind": "lean_decl",
+   "statement": "@population_smallBall : ∀ {d : ℕ}, 0 < d → ∀ {R : SqMat d}, Matrix.IsHermitian R → ∀ (b : ℝ), √(frobRidge R + b ^ 2) / (2 * √(2 * 120)) ≤ ∫ (g : Fin d → ℝ), |b - (frobPair (quadFeature g)) R| ∂stdGaussianPi d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.population_smallBall",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "contraction_step",
+   "kind": "lean_decl",
+   "statement": "@contraction_step : ∀ {T : Type u_1} [Nonempty T] (A x : T → ℝ) (φ : ℝ → ℝ), (∀ (u v : ℝ), |φ u - φ v| ≤ |u - v|) → ∀ {MA Mx : ℝ}, (∀ (τ : T), |A τ| ≤ MA) → (∀ (τ : T), |x τ| ≤ Mx) → (⨆ τ, A τ + φ (x τ)) + ⨆ τ, A τ - φ (x τ) ≤ (⨆ τ, A τ + x τ) + ⨆ τ, A τ - x τ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.contraction_step",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "rademacher_contraction",
+   "kind": "lean_decl",
+   "statement": "",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.rademacher_contraction",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "sq_mean_abs_le",
+   "kind": "lean_decl",
+   "statement": "@sq_mean_abs_le : ∀ {n : ℕ}, 0 < n → ∀ (y : Fin n → ℝ), (1 / ↑n * ∑ i, |y i|) ^ 2 ≤ 1 / ↑n * ∑ i, y i ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sq_mean_abs_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "ksRidgeSmallBall_of_deviation",
+   "kind": "lean_decl",
+   "statement": "@ksRidgeSmallBall_of_deviation : ∀ {d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ}, 0 < d → 0 < n → ∀ (g : Ω → Fin n → Fin d → ℝ) {T : ℝ} {p : ENNReal}, SmallBallDeviation μ (psdTraceSet d) g (1 / (4 * √240)) T p → KSRidgeSmallBall μ (psdTraceSet d) (fun ω i => quadFeature (g ω i)) (1 / 3840) T p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_of_deviation",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "SmallBallDeviation (explicit hypothesis argument)"
+  },
+  {
+   "name": "ksRidgeSmallBall_wArr_of_deviation",
+   "kind": "lean_decl",
+   "statement": "@ksRidgeSmallBall_wArr_of_deviation : ∀ {d n : ℕ}, 0 < d → 0 < n → ∀ {T : ℝ} {p : ENNReal}, SmallBallDeviation (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => √↑d • v i) (1 / (4 * √240)) T p → KSRidgeSmallBall (EllipsoidFitting.gaussianSample d n) (psdTraceSet d) (fun v i => quadFeature (√↑d • v i)) (1 / 3840) T p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksRidgeSmallBall_wArr_of_deviation",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": "SmallBallDeviation (explicit hypothesis argument)"
+  },
+  {
+   "name": "SmallBallDeviation",
+   "kind": "interface",
+   "statement": "def EllipsoidFitting.TighterWindow.SmallBallDeviation.{u_1} : {d : ℕ} → {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → {n : ℕ} → Set (SqMat d) → (Ω → Fin n → Fin d → ℝ) → ℝ → ℝ → ENNReal → Prop :=",
+   "prose_status": "proved in literature (symmetrization + contraction + trace duality + E||sum eps_i W_i||_op bound + Markov/McDiarmid)",
+   "lean_status": "open (named hypothesis)",
+   "file": "tighter/small_ball.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.SmallBallDeviation",
+   "axioms": "n/a",
+   "remaining_assumptions": "symmetrization inequality with measurable sups; operator-norm bound E||sum_i eps_i W_i||_op <= C(sqrt(n d) + d)/sqrt d (covariance estimation) or KS Lemma 4.3; Markov or bounded differences for p_d -> 0"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "worker_id": "A07",
+ "task": "Lipschitz Gaussian concentration",
+ "summary": "tighter/gaussian_concentration_lipschitz.lean compiles (0 errors, 0 warnings). Smoothing by convolution with a normalized ContDiffBump (sup-norm ball radius delta/(L sqrt n + 1)) gives C^1 F with GradBound F L and |F-f|<=delta; limit delta->0+ gives the same constant 2/pi^2 for Euclidean-Lipschitz f. Corollaries for the Euclidean norm and finite inf/sup.",
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.EuclidLip.continuous",
+   "type": "@EuclidLip.continuous : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 ≤ L → EuclidLip f L → Continuous f",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gradBound_of_euclidLip",
+   "type": "@gradBound_of_euclidLip : ∀ {n : ℕ} {F : (Fin n → ℝ) → ℝ}, ContDiff ℝ 1 F → ∀ {L : ℝ}, 0 ≤ L → EuclidLip F L → GradBound F L",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.exists_smooth_approx",
+   "type": "@exists_smooth_approx : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 ≤ L → EuclidLip f L → ∀ {δ : ℝ}, 0 < δ → ∃ F, ContDiff ℝ 1 F ∧ GradBound F L ∧ ∀ (x : Fin n → ℝ), |F x - f x| ≤ δ",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.integrable_of_euclidLip",
+   "type": "@integrable_of_euclidLip : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 ≤ L → EuclidLip f L → MeasureTheory.Integrable f (EllipsoidFitting.TighterWindow.stdGaussianPi n)",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_lipschitz",
+   "type": "@gaussian_concentration_lipschitz : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 < L → EuclidLip f L → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.euclidNorm_eq",
+   "type": "@euclidNorm_eq : ∀ {n : ℕ} (g : Fin n → ℝ), euclidNorm g = ‖WithLp.toLp 2 g‖",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.euclidLip_euclidNorm",
+   "type": "@euclidLip_euclidNorm : ∀ {n : ℕ}, EuclidLip euclidNorm 1",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_euclidNorm",
+   "type": "@gaussian_concentration_euclidNorm : ∀ {n : ℕ} {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {g | t ≤ |euclidNorm g - ∫ (h : Fin n → ℝ), euclidNorm h ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / Real.pi ^ 2)))",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.euclidLip_inf'",
+   "type": "@euclidLip_inf' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, (∀ j ∈ s, EuclidLip (f j) L) → EuclidLip (fun x => s.inf' hs fun j => f j x) L",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.euclidLip_sup'",
+   "type": "@euclidLip_sup' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, (∀ j ∈ s, EuclidLip (f j) L) → EuclidLip (fun x => s.sup' hs fun j => f j x) L",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_inf'",
+   "type": "@gaussian_concentration_inf' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, 0 < L → (∀ j ∈ s, EuclidLip (f j) L) → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |(s.inf' hs fun j => f j x) - ∫ (y : Fin n → ℝ), s.inf' hs fun j => f j y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_sup'",
+   "type": "@gaussian_concentration_sup' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, 0 < L → (∀ j ∈ s, EuclidLip (f j) L) → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |(s.sup' hs fun j => f j x) - ∫ (y : Fin n → ℝ), s.sup' hs fun j => f j y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "build": {
+  "command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.gaussian_concentration_lipschitz",
+  "exit_code": 0,
+  "axiom_check": "all 12 names [propext, Classical.choice, Quot.sound]"
+ },
+ "open_gaps": [],
+ "interface_offers": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_lipschitz",
+   "type": "@gaussian_concentration_lipschitz : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 < L → EuclidLip f L → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |f x - ∫ (y : Fin n → ℝ), f y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_inf'",
+   "type": "@gaussian_concentration_inf' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, 0 < L → (∀ j ∈ s, EuclidLip (f j) L) → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |(s.inf' hs fun j => f j x) - ∫ (y : Fin n → ℝ), s.inf' hs fun j => f j y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_sup'",
+   "type": "@gaussian_concentration_sup' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, 0 < L → (∀ j ∈ s, EuclidLip (f j) L) → ∀ {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {x | t ≤ |(s.sup' hs fun j => f j x) - ∫ (y : Fin n → ℝ), s.sup' hs fun j => f j y ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / (Real.pi ^ 2 * L ^ 2))))"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_euclidNorm",
+   "type": "@gaussian_concentration_euclidNorm : ∀ {n : ℕ} {t : ℝ}, 0 ≤ t → (EllipsoidFitting.TighterWindow.stdGaussianPi n) {g | t ≤ |euclidNorm g - ∫ (h : Fin n → ℝ), euclidNorm h ∂EllipsoidFitting.TighterWindow.stdGaussianPi n|} ≤ ENNReal.ofReal (2 * Real.exp (-(2 * t ^ 2 / Real.pi ^ 2)))"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.exists_smooth_approx",
+   "type": "@exists_smooth_approx : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 ≤ L → EuclidLip f L → ∀ {δ : ℝ}, 0 < δ → ∃ F, ContDiff ℝ 1 F ∧ GradBound F L ∧ ∀ (x : Fin n → ℝ), |F x - f x| ≤ δ"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.euclidLip_inf'",
+   "type": "@euclidLip_inf' : ∀ {n : ℕ} {ι : Type u_1} {s : Finset ι} (hs : s.Nonempty) {f : ι → (Fin n → ℝ) → ℝ} {L : ℝ}, (∀ j ∈ s, EuclidLip (f j) L) → EuclidLip (fun x => s.inf' hs fun j => f j x) L"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.euclidLip_euclidNorm",
+   "type": "@euclidLip_euclidNorm : ∀ {n : ℕ}, EuclidLip euclidNorm 1"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Concentration.integrable_of_euclidLip",
+   "type": "@integrable_of_euclidLip : ∀ {n : ℕ} {f : (Fin n → ℝ) → ℝ} {L : ℝ}, 0 ≤ L → EuclidLip f L → MeasureTheory.Integrable f (EllipsoidFitting.TighterWindow.stdGaussianPi n)"
+  }
+ ],
+ "interface_requests": []
+}

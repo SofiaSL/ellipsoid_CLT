@@ -1,0 +1,63 @@
+{
+ "worker_id": "A12",
+ "summary": "Reassigned from Lemma 3.10 to the KS (61) sequential-block tower and the probabilistic side of Cor 3.13. A11's KSFixedPairUniform (and KSFixedPairHyp for m ≤ 3d²/10) is now formalized conditional only on A04's KSFrobUpperHyp (KS Prop 3.1 in dimension p) and NucCoveringHyp (KS Lemma 3.10). The tower is an abstract lmarginal lemma. Each block composes A11's cor313_rows with A03's lt_block_bound through a measure-preserving identification of the fresh coordinates. The setup is L=6 contiguous blocks with ε=1/5, so Σ m0 q ≥ d²/3 - 5d against m ≤ 3d²/10. Constants: K = 40C1²+1, τ = 1/2, γ = exp(-30M), M = log Ccov + log(40e) + log(1+4Cu) + 1. The admissibility bound |I| ≤ C0 d log d is not needed.",
+ "proved": [
+  "KS (61) tower for Gaussian data, for all admissible I,h,t (prose = Lean proof)"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.tower_bound",
+   "type": "(n : ℕ) (F : ℕ → Finset δ) (E : ℕ → Set (∀ i, X i)) (ρ : ℕ → ℝ≥0∞) (hEm : ∀ ℓ < n, MeasurableSet (E ℓ)) (hfresh : ∀ ℓ r, ℓ < r → r < n → IndepOfBlock (F r) (E ℓ)) (hblock : ∀ ℓ < n, ∀ x, blockProb μ (F ℓ) (E ℓ) x ≤ ρ ℓ) : Measure.pi μ (⋂ ℓ ∈ range n, E ℓ) ≤ ∏ ℓ ∈ range n, ρ ℓ",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_tower tighter.exact_tower_block tighter.exact_tower_conditional",
+   "exit_code": 0
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.blockProb_le",
+   "type": "see tighter/exact_tower_block.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_tower tighter.exact_tower_block tighter.exact_tower_conditional",
+   "exit_code": 0
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.fixedPair_tower_le",
+   "type": "see tighter/exact_tower_conditional.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_tower tighter.exact_tower_block tighter.exact_tower_conditional",
+   "exit_code": 0
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksFixedPairUniform_of_hyps",
+   "type": "(hF : KSFrobUpperHyp) (hcov : NucCoveringHyp) {Cu : ℝ} (hCu : 0 < Cu) : ∃ K γ τ : ℝ, 0 < K ∧ 0 < γ ∧ 0 < τ ∧ KSFixedPairUniform Cu K γ τ",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_tower tighter.exact_tower_block tighter.exact_tower_conditional",
+   "exit_code": 0
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksFixedPairHyp_of_hyps",
+   "type": "(hF : KSFrobUpperHyp) (hcov : NucCoveringHyp) {m : ℕ → ℕ} (hm : ∀ᶠ d in atTop, (m d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10) : KSFixedPairHyp m",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.exact_tower tighter.exact_tower_block tighter.exact_tower_conditional",
+   "exit_code": 0
+  }
+ ],
+ "conditional": [
+  "ksFixedPairUniform_of_hyps / ksFixedPairHyp_of_hyps / towerGood_tendsto: on KSFrobUpperHyp (A04; ksFrobUpperHyp_of_alptj reduces it to ALPTJ33) and NucCoveringHyp"
+ ],
+ "open_gaps": [
+  "NucCoveringHyp (KS Lemma 3.10) := ∀ c0 : ℝ, 0 < c0 → ∃ Ccov : ℝ, 1 ≤ Ccov ∧ ∀ d p q : ℕ, c0 * d ≤ p → c0 * d ≤ q → p ≤ d → q ≤ d → ∀ γ : ℝ, 0 < γ → LtNuclearCovering p q (γ * d) γ ⌊Ccov ^ (p * q)⌋₊ (only c0 = 1/7 used)",
+  "KSFrobUpperHyp (A04 interface; A0 = 15 used)",
+  "ksFixedPairHyp_of_hyps needs m ≤ 3d²/10; for mMinus (fK K) this needs a short eventual bound (center ≈ d²/4)"
+ ],
+ "interface_offers": [
+  "def NucCoveringHyp (above)",
+  "theorem ksFixedPairUniform_of_hyps (above)",
+  "theorem ksFixedPairHyp_of_hyps (above)",
+  "theorem tower_bound (abstract lmarginal tower)",
+  "theorem stdGaussianSample_eq (S) : stdGaussianSample d m S = Measure.pi (gμ m d) (cur ⁻¹' S)",
+  "theorem stdGaussianSample_map_cols (he : Injective e) : (stdGaussianSample d m).map (fun v i => v i ∘ e) = stdGaussianSample p m"
+ ],
+ "interface_requests": [
+  "A13 / Lemma 3.10 owner: deliver NucCoveringHyp in exactly this form (or at c0 = 1/7)."
+ ]
+}

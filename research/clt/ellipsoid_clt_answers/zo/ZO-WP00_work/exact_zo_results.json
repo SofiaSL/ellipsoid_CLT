@@ -1,0 +1,30 @@
+{
+ "C01_corrected_identity_exact_at_q=2/(d-2),d=6..40": true,
+ "C01_note": "Exact in xi for each rational q=2/(d-2); symbolic simplify in q fails only because sympy cannot use 0<q<1.",
+ "C01_alt_form_exact": true,
+ "C01_old_display_wrong_at_d=10": true,
+ "WP03_L9_second_formula_exact_h=c^k,k<=3": true,
+ "C02_tau(c)": "1 - sqrt(5)/5",
+ "C02_kappa(c)": "3/5",
+ "C02_tau(c+1)": "1 - sqrt(13)/13",
+ "C02_old_optimizer_transform": "1 - sqrt(5)/8",
+ "C02_restricted_strictly_smaller": true,
+ "C02_values_numeric": [
+  0.7226499018873854,
+  0.7204915028125263
+ ],
+ "C02_repaired_sup_over_all_feasible": [
+  "1 - sqrt(13)/13"
+ ],
+ "C02_repaired_equals_true": true,
+ "C02_derivative_at_0": "3*sqrt(5)/25",
+ "C02_kappa(1-tau)": "3*sqrt(5)/25",
+ "C02_derivative_matches": true,
+ "C06_ODE_(cp)_prime_eq_ap": true,
+ "C06_a_eq_cprime_minus_c_z": true,
+ "C06_zero_boundary_flux": true,
+ "C06_weak_identity_test_integral": "0",
+ "C05_d2_P(chi2<1)": "1 - exp(-1/2)",
+ "C05_d2_2v0": "1 - sqrt(2)/2",
+ "C05_d2_differ": true
+}

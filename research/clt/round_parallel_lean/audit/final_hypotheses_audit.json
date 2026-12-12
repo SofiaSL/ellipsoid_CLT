@@ -1,0 +1,59 @@
+{
+ "auditor": "A09",
+ "date": "2026-12-09",
+ "targets": [
+  "KSRowInputA10.two_sided_window_of_hyps (tighter/ks_row_input_final.lean)",
+  "Stretch.stretch_window_of_KS3 (tighter/stretch_row_input.lean)"
+ ],
+ "build": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.ks_row_input_final tighter.stretch_row_input -> exit 0, 'Build completed successfully (20461 jobs)', no error/sorry lines in the raw log.",
+ "axioms": "lake env lean scratch (exit 0): both theorems depend only on [propext, Classical.choice, Quot.sound].",
+ "import_closure_scan": "A script followed the local imports recursively (1106 project-local modules). After stripping comments, none contains sorry, native_decide, a top-level axiom, admit, implemented_by or extern.",
+ "verdict": "reject",
+ "first_invalid_step": "KS44Good C C0 (tighter/exact_sparse.lean:331) requires ColBound v I (C^2 d log d), i.e. sup_{|I|<=C0 d log d} ||X_I||_op^2 <= C^2 d log d. This is FALSE with probability -> 1 for every fixed C, C0 > 0 when m ~ d^2/4. Hence KS44Hyp (mMinus (fK K)) and KS44Uniform (5K) C44 are false, and both window theorems are vacuous as stated.",
+ "independent_counterexample": "Take z = e_1. The values x_{i1}^2, i <= m ~ d^2/4, are iid chi^2_1. Let t = log d, so P(x^2 >= t) ~ 2 d^(-1/2)/sqrt(2 pi log d) and the count N_t ~ Bin(m, .) has mean ~ d^(3/2)/sqrt(log d), far above k = floor(C0 d log d). By binomial concentration N_t >= k w.p. -> 1. Choosing I = k of those indices gives sum_{i in I}(x_i.e_1)^2 >= k log d ~ C0 d log^2 d > C^2 d log d once log d > C^2/C0. So ColBound(C^2 d log d) fails. (Sharper: the top-k sum is ~ 2 C0 d log^2 d.) KS (44) itself is ||X_I|| <= C sqrt(d) log d (KS proof p.28: tail 2exp(-c C1^2 d (log d)^2) at level C1 sqrt(d) log d, and Prop 3.3 needs ||X_I||^2 <= C d log^2 d to reach (log d)^4). This independently confirms A04's report and the correction note in exact_upper44_conditional.lean.",
+ "per_hypothesis": [
+  {
+   "name": "KSUpperHyp m (UpperGood C: for all z, ||L* z||_* <= C d ||z||_2, at m = mMinus(fK K))",
+   "true": "yes (KS Prop 3.1 (45); ALPTJ11 Thm 3.3 with m=D, theta=1/2, block partition). Standard N(0,I_d) points, features (x x^T - I)/sqrt d, nuclear norm in dual (QFBound) form.",
+   "quantifiers": "exists C, w.p. -> 1; matches KS",
+   "vacuous": "no",
+   "smuggles": "no"
+  },
+  {
+   "name": "KSUpperUniform CU (for every m with eventually m <= 0.3 d^2)",
+   "true": "yes with one CU: UpperGood is monotone under taking the first m'' <= m points (z in R^(m'') pads by zeros, ||z||_2 unchanged), and the first m'' points have the m''-sample law. So P(not UpperGood at m) <= P(not UpperGood at floor(0.3 d^2)) -> 0. m = 0 is trivial.",
+   "vacuous": "no",
+   "smuggles": "no"
+  },
+  {
+   "name": "KS44Hyp m (for all C0>0 exists C>0, P(not KS44Good C C0) -> 0)",
+   "true": "NO: the ColBound part is false (see first_invalid_step). The GramRIP part, ||Q_I - I||op <= C (log d)^(3/2)/sqrt d with Q_I = (1/d)(<W_i,W_j>), matches KS (44a) and is true.",
+   "fix": "Use KS44GoodLog2 (ColBound C^2 d (log d)^2, exact_upper44b_conditional.lean) and re-derive the deterministic step KS44Good => SparseGood (exact_sparse.lean:364ff) from the log^2 form. KS's Prop 3.3 proof yields exactly c sqrt(d)/(log d)^4 with ||X_I||^2 <= C d log^2 d and ||y||_inf <= C(log d)^2, so the target SparseGood is unchanged."
+  },
+  {
+   "name": "KS44Uniform C0 C",
+   "true": "NO, same reason (it contains m = mMinus).",
+   "fix": "Uniform version of KS44GoodLog2. It is monotone under subsamples, as exact_upper44_uniform_conditional.lean already shows for the Log2 form."
+  },
+  {
+   "name": "KSLightTailHyp m (exists K, gamma > 0, for all C0 > 0, P(not LightTailGood K gamma C0) -> 0)",
+   "true": "yes (KS Prop 3.4: K and gamma depend only on alpha and K_x, and the bound holds for every fixed C0, since #I <= exp(C0 d log^2 d) = exp(o(d^2))). IsLight is t_i^2 <= ||t||^2/(K d); the head condition is ||h||_1 <= d^(2/3)||t||_2; the conclusion is ||L*(h+t)||_* >= gamma d ||t||_2 in certificate form. Quantifier order matches KS.",
+   "vacuous": "no",
+   "smuggles": "no"
+  },
+  {
+   "name": "KSLightTailUniform K gamma (5K)",
+   "true": "yes for the KS-chosen K, gamma (with K >= K0 and 2gamma >= C K^(-1/2), as in the proof of Prop 3.4). Monotone under subsamples: pad h, t by zeros; IsLight, the l1/l2 conditions and adjMap are unchanged. Evaluate at m = floor(0.3 d^2) (alpha = 0.3 < 1/2; L = 6, eps = 1/5 gives exponent coefficient 1/30 > 0).",
+   "coupling": "No circularity. In KS, L and eps are fixed from alpha; then K0; then gamma (using the C of Lemma 3.14, independent of gamma and K); then K >= max(K0,(C/(2gamma))^2); then C0 = 5K. The statement for C0 = 5K is one instance of 'for every C0'. In the Lean theorem K and gamma are parameters with this hypothesis, so they are existentially supplied, which is legitimate. Likewise C44 is chosen after C0 = 5K, which is legitimate in form.",
+   "vacuous": "no",
+   "smuggles": "no"
+  }
+ ],
+ "consequence": "Both theorems compile with clean axioms but assume a false hypothesis (KS44Hyp, resp. KS44Uniform), so neither currently proves anything. Neither may be reported as the window result until the chain is rebuilt on KS44GoodLog2 / KS44HypLog2 (A15's repair).",
+ "corrections": [
+  "Replace KS44Good by KS44GoodLog2 everywhere in the import chains of two_sided_window_of_hyps and stretch_window_of_KS3; re-prove the sparse step (KS Prop 3.3) with the log^2 column bound and recheck the (log d)^4 exponent.",
+  "After the repair, re-run this audit: lake build exit code, #print axioms, a sorry/axiom scan of the closure, and a check that no remaining hypothesis is false.",
+  "Add a regression note in exact_sparse.lean's KS44Good docstring: it is false and must not be used."
+ ],
+ "corrected_statement": "As of 2026-12-09, NOT established in Lean: the d^(-1/14) and d^(-1/8) windows. Valid pending the repair: conditional on KSUpperHyp/Uniform (true), KSLightTailHyp/Uniform (true) and KS44HypLog2/Uniform (true, KS (44)), together with a re-proved Prop 3.3 deduction."
+}

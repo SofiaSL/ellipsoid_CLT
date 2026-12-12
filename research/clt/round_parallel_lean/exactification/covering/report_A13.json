@@ -1,0 +1,100 @@
+{
+ "worker_id": "A13",
+ "summary": "KS Lemma 3.10 is formalized with no conditions. nucCoveringHyp_holds : NucCoveringHyp (A12's def), so LtNuclearCovering p q (γd) γ ⌊Ccov^(pq)⌋₊ for c0 d ≤ p,q ≤ d, Ccov = exp(6600/c0²). Route: iterated dual Sudakov with op-norm cells (A12/A03), not Sudakov minoration. Inputs proved from scratch: Cameron–Martin for the matrix Gaussian, the shift inequality, the Gaussian tail of a unit functional, a 1/4-net median bound for the rectangular op norm, ‖X‖_F² ≤ ‖X‖_*‖X‖_op, and columns ≤ op.",
+ "proved": [
+  "KS Lemma 3.10 (iterated dual Sudakov route)"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.nucCoveringHyp_holds",
+   "type": "NucCoveringHyp (A12, tighter/exact_tower_conditional.lean), Ccov = exp(6600/c0^2)",
+   "file": "tighter/exact_covering_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ltNuclearCovering_ratio",
+   "type": "(p q : ℕ) (hpq : 1 ≤ p + q) {γ ρ : ℝ} (hγ : 0 < γ) (hρ : 1 ≤ ρ) : LtNuclearCovering p q (γ * ρ) γ ⌊exp (3300 * (p + q) * ρ)⌋₊",
+   "file": "tighter/exact_covering.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ltNuclearCovering_of_le_pow",
+   "type": "(p q : ℕ) {R γ : ℝ} (hR : 0 < R) (hγ : 0 < γ) (k : ℕ) (hk : R ≤ γ * 4 ^ k) : LtNuclearCovering p q R γ ⌊2 ^ (k + 1) * exp ((2 + 128 / 3) * Mop p q ^ 2 * R / γ)⌋₊",
+   "file": "tighter/exact_covering.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.matGauss_shift",
+   "type": "ofReal (exp (-(msq x)/2)) * matGauss p q S ≤ matGauss p q {y | y + x ∈ S} for measurable symmetric S",
+   "file": "tighter/exact_covering_gauss.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.matGauss_map_add",
+   "type": "Cameron–Martin: (matGauss p q).map (· + x) = withDensity (ofReal (exp (mdot x y - msq x / 2)))",
+   "file": "tighter/exact_covering_gauss.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.matGauss_tail",
+   "type": "msq θ ≤ 1 → 0 ≤ t → matGauss p q {y | t ≤ mdot θ y} ≤ ofReal (exp (-(t^2)/2))",
+   "file": "tighter/exact_covering_gauss.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.sudakov_card",
+   "type": "dual Sudakov packing: f-ε-separated family in Frobenius ball radius r has card ≤ 2 exp(2M²r²/ε²) given IsCovGauge f and 1/2 ≤ μ{f ≤ M}",
+   "file": "tighter/exact_covering_sudakov.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.sudakov_net",
+   "type": "f-net inside any subset of a Frobenius ball, same size",
+   "file": "tighter/exact_covering_sudakov.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.cov_of_diam",
+   "type": "iterated dual Sudakov covering of K with msq(x-y) ≤ 2R f(x-y), K ⊆ ball(0,R)",
+   "file": "tighter/exact_covering_sudakov.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.opN_median",
+   "type": "(1/2 : ℝ≥0∞) ≤ matGauss p q {y | opN y ≤ Mop p q}, Mop = 2√(2((p+q)log 9+log 2))",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.msq_le_of_rectNucLe",
+   "type": "RectNucLe (of X) s → msq X ≤ s * opN X",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.colSq_le_opN_sq",
+   "type": "ltCol (of X) j ⬝ᵥ ltCol (of X) j ≤ opN X ^ 2",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.opN_isCovGauge",
+   "type": "IsCovGauge opN (subadditive, even, homogeneous, continuous)",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.exact_covering_final",
+ "exit_code": 0,
+ "axiom_check": "scratch file importing tighter.exact_covering_final, #print axioms: [propext, Classical.choice, Quot.sound] for all listed",
+ "conditional": [],
+ "open_gaps": [],
+ "interface_offers": [
+  "theorem nucCoveringHyp_holds : NucCoveringHyp",
+  "theorem ltNuclearCovering_ratio (p q : ℕ) (hpq : 1 ≤ p + q) {γ ρ : ℝ} (hγ : 0 < γ) (hρ : 1 ≤ ρ) : LtNuclearCovering p q (γ * ρ) γ ⌊exp (3300 * (p + q) * ρ)⌋₊",
+  "theorem matGauss_shift / matGauss_tail / opN_median (see formalized)"
+ ],
+ "interface_requests": [
+  "Coordinator: exact_covering_final imports tighter.exact_tower_conditional only for the NucCoveringHyp def; plug nucCoveringHyp_holds into ksLightTailHyp_of_alptj_cov etc. A11's tighter/exact_lighttail_covering.lean (volume route) still contains sorry and is superseded."
+ ]
+}

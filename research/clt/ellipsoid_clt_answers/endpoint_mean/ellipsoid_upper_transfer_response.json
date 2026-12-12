@@ -1,0 +1,71 @@
+{
+  "schema_version": "ellipsoid-upper-transfer-response/1.0",
+  "responds_to_filename": "ellipsoid_reference_closure_and_transfer.json",
+  "responds_to_sha256": "d776eb7d8f7dab53ad68b151056eb2ad31d76603b74de1edac848fd4e0c41bcf",
+  "date": "2026-12-08",
+  "reference_closure_verdict": "accepted",
+  "actual_upper_endpoint_verdict": "quantified_obstruction",
+  "model_for_each_new_claim": {
+    "D1_dual_certificate_margin_lemma": "deterministic (any points g_i in R^d)",
+    "D2_certificate_to_mean_transfer": "actual rank-one (conditional on an unproved certificate event; uses only the accepted actual concentration theorem)",
+    "O1_second_order_cancellation_and_third_cumulant": "actual rank-one vs Gaussian-angular reference (exact covariance identity; third cumulant to leading order)",
+    "O2_curvature_obstruction_for_J_t": "deterministic sensitivity statement about V_0 with rho=d^(-4); heuristic in its size claim, flagged as such",
+    "O3_spike_obstruction": "actual rank-one (a priori bound is trivial and rigorous; the needed bound is unproved)",
+    "inherited_reference_theorem": "Gaussian-angular reference only; not relabeled as actual progress"
+  },
+  "attempted_signed_estimate": {
+    "statement": "Attempted (one approach): a constant-probability actual upper certificate. Find, with probability >= 1/2 at m=m_plus, a vector y with sum_i y_i=0 and lambda_min(M(y)) >= kappa_d*Tr(M(y))/d, where M(y)=sum_i y_i*g_i*g_i^T and kappa_d=f/16. By D1-D2 this gives a_act(m_plus) <= -f/32, a signed one-sided bound with no absolute values.",
+    "cancellation_mechanism": "The certificate is the dual (sign-carrying) object: weak duality <M(y),X>=c*sum_i y_i=0 forces lambda_min(X) negative for every common-level X simultaneously, so no integral of E|J_t| arises. Its existence is a conic-intersection statement for the random subspace W={M(y): y perp 1} and the cone C_kappa={M: lambda_min(M)>=kappa*Tr(M)/d}. For a Haar-random subspace of dimension m-1 in Sym_d (dimension D=d(d+1)/2), the approximate kinematic formula puts the threshold at m-1+delta(C_kappa)=D+O(sqrt(D)), and delta(PSD)=D/2+O(d) matches mu_d to relative O(1/d). For the reference, REF8 plus D1's converse (conic duality) supplies the certificate at kappa about f/4. The cancellation one would need in the actual model is that W, spanned by rank-one g_i*g_i^T, behaves like a Gaussian-angular subspace on the test set relevant to C_kappa."
+  },
+  "new_estimates": [
+    {
+      "id": "D1",
+      "model": "deterministic",
+      "title": "Dual certificate with explicit margin",
+      "statement": "Let g_1..g_m in R^d be arbitrary and let y in R^m satisfy sum_i y_i=0. Put M=sum_i y_i*g_i*g_i^T, T=Tr M=sum_i y_i*||g_i||^2, mu=lambda_min(M). If mu>0, set kappa=d*mu/T in (0,1]. Then every X with Tr X=d and g_i^T X g_i common to all i satisfies lambda_min(X) <= -kappa/(1-kappa) (with -infinity if kappa=1). In particular tau_act <= -kappa.",
+      "proof": "Let c be the common value and lam=lambda_min(X). Then <M,X>=sum_i y_i*g_i^T X g_i=c*sum_i y_i=0. Write X=lam*I+Y with Y PSD and Tr Y=d*(1-lam). Then 0=<M,X>=lam*T+<M,Y> >= lam*T+mu*Tr Y=lam*(T-d*mu)+d*mu. Since mu>0, T>=d*mu, and T-d*mu>0 unless M is scalar (then lam<=-infinity, i.e., no common-level X exists). Rearranging gives lam <= -d*mu/(T-d*mu)=-kappa/(1-kappa). Since <Q_i,X>=(g_i^T X g_i-Tr X)/sqrt(2), common <Q_i,X> is the same as common g_i^T X g_i at Tr X=d, so this bounds tau_act.",
+      "remark": "Only weak duality is used. The converse (tau_act<-sigma implies such a y exists with kappa/(1-kappa) close to sigma) is standard conic duality but is not needed or claimed here."
+    },
+    {
+      "id": "D2",
+      "model": "actual rank-one, conditional on a certificate event",
+      "title": "Certificate-to-mean transfer at the upper endpoint",
+      "statement": "Let m be deterministic in the band. Suppose that with probability at least p>0 there is y as in D1 with kappa>=kappa_d. If C*L_d/(sqrt(d)*(kappa_d/2)^2)+C*d^(-25)<p, then a_act(m) <= -kappa_d/2 and P(tau_act(m)>=0) <= 4*C*L_d/(sqrt(d)*kappa_d^2)+C*d^(-25).",
+      "proof": "If a_act>-kappa_d/2, then on the certificate event tau_act<=-kappa_d by D1, so |tau_act-a_act|>kappa_d/2; the accepted tail gives p<=C*L_d/(sqrt(d)*(kappa_d/2)^2)+C*d^(-25), a contradiction. Then {tau_act>=0} is contained in {|tau_act-a_act|>=kappa_d/2}. Only hard-margin tails of the accepted actual theorem are used; no new regularized-value bridge is needed.",
+      "status": "Proved as an implication. Its hypothesis (the certificate event) is NOT proved in the actual model."
+    }
+  ],
+  "obstruction_analysis": {
+    "O1_second_order_cancellation": {
+      "model": "actual rank-one vs Gaussian-angular reference",
+      "content": "For traceless Y, E<U_i,Y>^2=(d(d+2)/2)*E(u^T Y u)^2=(d(d+2)/2)*2*||Y||_F^2/(d(d+2))=||Y||_F^2=E<H_i,Y>^2. So the covariances agree exactly, and in a leave-one-out (Lindeberg) expansion of E J_t the Gaussian integration-by-parts term of each row cancels against the rank-one term to second order. This cancellation is exact and signed. The first uncancelled term per row is the third cumulant. To leading order in d, kappa_3(<U,x>) is about (d/sqrt 2)^3*8*Tr(x^3)/d^3=2*sqrt(2)*Tr(x^3), which is not small: |Tr x^3|<=||x||_op*||x||_F^2. The Gaussian H has kappa_3=0."
+    },
+    "O2_curvature": {
+      "model": "deterministic (sensitivity of V_0); size statement is an explicit non-claim",
+      "content": "Bounding the third-order Lindeberg remainder requires third derivatives of V_0 in a single row's feature. These derivatives are controlled by the inverse curvature of the inner concave objective. Off the row span, its only strict concavity is the ridge rho=d^(-4), since lambda_min is nonsmooth and has no curvature. Available bounds are therefore polynomial in 1/rho=d^4 per row. That is far above the per-row budget f/m, about d^(-2-1/8), needed for the m rows to sum to O(f). Increasing the ridge lowers V and so cannot give an UPPER bound on V_act. This is why I abandoned the J_t route for the certificate route; no E J_t bound is claimed."
+    },
+    "O3_spike": {
+      "model": "actual rank-one",
+      "content": "Universality of the certificate or of the primal distance Phi_act=min_{x in K_(-sigma)}||Gamma_act x-q|| needs a uniform one-dimensional CLT for <U_i,x>/||x||_F over the competing set. Its Berry-Esseen ratio is of order ||x||_op/||x||_F. In the reference calibration the relevant x have ||x||_op=O(1) and ||x||_F of order sqrt(d), so the ratio is d^(-1/2). But K_(-sigma) contains spiky x (for example d*v*v^T-I with ||x||_op about ||x||_F about d), where the ratio is order 1 and no CLT holds. The rigorous a priori control in the actual model is trivial: X+sigma*I PSD with trace d(1+sigma) gives ||X||_op<=d*(1+sigma). A net argument using min_w max_i (w^T g_i)^2 >= c*log(m/d) would improve this only by a log factor, to C*d/log d (sketched, not claimed). Literature check: Bandeira-Maillard (arXiv:2310.05787) obtain asymptotic universality only under the restriction that the shortest axis stays bounded away from 0, i.e. bounded ||X||_op, and they give no rate. Both missing ingredients, spike exclusion and a rate, are visible there."
+    }
+  },
+  "answers": {
+    "REF-Q1": "Accepted (Gaussian-angular reference only). Checks: (i) REF1: for x in Sym_0, <A_i,I+x>=sqrt(d)*t_i+s_i*<H_i,x>, since <H_i,I>=0 and <e,I+x>=sqrt(d). So the common-level condition is Hx+nu in span(w), equivalently B^T(Hx+nu)=0, i.e. Gamma x=q. B is radius-measurable and H is independent of the radii, so Gamma has iid N(0,1) entries conditionally and q is fixed. z is eliminated exactly. (ii) REF7: Phi,phi>=0; {Phi>a} increases to {Phi>0} and {phi>=a} increases to {phi>0} as a decreases to 0. Continuity from below gives P(Phi>0)<=2P(phi>0), and compactness of K_sigma turns Phi=0 into an exact solution. Valid given the convex upper-tail CGMT for every a>0. (iii) REF10: with p_d<=C*d^(-8) and ||1-S/2||_2=O(d^3), E[V_ref*1_bad]>=-C*d^3*d^(-4)=-C/d=o(f), and the good-event bound f/6-1/(2d^2) is retained. Spot checks: (d/2)*E||M_+||_F^2=(d/2)*(d+1)/2=mu_d, and ||q||^2 is about S_c, about md, both correct. REF11: H^T restricted to an m-dimensional subspace, with m about d^2/4<N about d^2/2, has least singular value about sqrt(N)-sqrt(m), about 0.207*d>=d/10. Correct. No invalid implication found. I re-derived only these essential steps, not the whole proof.",
+    "TRANS-Q1": "No actual-model upper-endpoint statement was proved. Proved: D1 (deterministic certificate margin lemma, tau_act<=-kappa/(1-kappa)) and D2 (actual model, conditional: a certificate with kappa_d and probability p beyond the concentration tail implies a_act(m_plus)<=-kappa_d/2). The certificate event itself is unproved at m_plus.",
+    "TRANS-Q2": "Mechanism: signed weak duality (D1), which applies to all common-level X at once, so absolute values of J_t are never taken. Hypotheses of D1: none beyond sum y_i=0 and lambda_min(M(y))>0. D2 uses only the accepted actual hard-margin tail P(|tau_act-a_act|>t)<=C*L_d/(sqrt(d)*t^2)+C*d^(-25). No new pathwise input along the interpolation is used. The ONLY missing input is existence of the certificate y in the actual model with kappa_d>>r_d.",
+    "TRANS-Q3": "Conditional only: with kappa_d=f/16=d^(-1/8)/16, the bound is 4*C*L_d/(sqrt(d)*kappa_d^2)+C*d^(-25)=1024*C*L_d*d^(-1/4)+C*d^(-25). With the weaker kappa_d=d^(-3/16) it is 4*C*L_d*d^(-1/8). Since the certificate is unproved, no actual upper-side zero-one theorem is proved.",
+    "TRANS-Q4": "Strongest rigorous actual bound on the selected quantity at m_plus: the trivial global bound V_act<=1 (lambda_min(X)<=1 at Tr X=d), so a_act(m_plus)<=1, a d-exponent of 0 with no decay. For I_(m_plus) only the finite-d integrability bound of the governing file holds, which is polynomially large. First unproved estimate: existence, with probability >=1/2 at m=m_plus, of y perp 1 with lambda_min(sum_i y_i*g_i*g_i^T)>=(f/16)*Tr(.)/d. Equivalently, Phi_act_(-f/16)>0. Why control falls short: (O2) the J_t Lindeberg route needs inverse curvature, and the curvature is only rho=d^(-4). (O3) the CGMT/universality route needs a uniform CLT for <U_i,x>, which fails on spiky x, where the a priori control is only ||X||_op<=d(1+sigma) against the needed d^(o(1)). Explicit independent constructions such as y_i=R_i-Rbar fail: the mean of M is about 2m*I, of order d^2, while the fluctuation in operator norm is of order sqrt(m)*d^(3/2), about d^(5/2). One precise next estimate (spike exclusion, actual model): at m=m_plus and sigma=f/16, P(exists X with Tr X=d, lambda_min(X)>=-sigma, g_i^T X g_i common, ||X||_op>=d^(1/8)) <= 1/4. Paired with a quantitative restricted comparison on {||X-I||_op<=d^(1/8)}, whose Berry-Esseen ratio is d^(1/8)/||x||_F, this reduces the upper side to a bounded-spectrum universality with an explicit rate."
+  },
+  "remaining_unproved_dependencies": [
+    "Actual certificate event at m_plus: with probability >= p (p beyond the concentration tail) there is y perp 1 with lambda_min(sum y_i g_i g_i^T) >= kappa_d*Tr/d, kappa_d >> d^(-1/4)*sqrt(L_d).",
+    "Sufficient decomposition of that event: (a) spike exclusion ||X||_op<=d^(1/8) for all common-level X with lambda_min(X)>=-kappa_d, with probability >=3/4; and (b) a quantitative comparison between the actual and Gaussian-angular restricted distances min_{x in K_(-kappa_d), ||x||_op<=d^(1/8)} ||Gamma x-q|| with error small enough to preserve positivity from REF8.",
+    "Accepted actual concentration theorem (inherited, not re-audited)."
+  ],
+  "actual_upper_threshold_proved": false,
+  "relative_slack": null,
+  "actual_failure_probability": null,
+  "external_lookups_used": [
+    "https://arxiv.org/abs/2310.05787 (abstract only: universality for approximate ellipsoid fitting, bounded shortest axis, no explicit rate)"
+  ],
+  "stopping_reason": "Bounded-obstruction stop rule: one approach (actual dual certificate), one audit. The certificate is reduced exactly (D1, D2) to an unproved actual-model conic-intersection event. Its first missing ingredient is spike exclusion plus a rate, quantified in O3. No simulation, CLT-centering, log-removal or broad literature work was performed."
+}

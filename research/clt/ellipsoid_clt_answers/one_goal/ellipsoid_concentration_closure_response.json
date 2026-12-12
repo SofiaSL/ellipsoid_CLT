@@ -1,0 +1,97 @@
+{
+ "schema_version": "ellipsoid-concentration-closure-response/1.0",
+ "responds_to_filename": "ellipsoid_concentration_closure.json",
+ "responds_to_sha256": "3b777ff9057c39db4367868203587b84f419ce06eea5b4347e0ffc91a3f28d68",
+ "verdict": "accept_tier_b",
+ "completed_tier": "B",
+ "answers": {
+  "CLOSE-Q1": "Yes. Fetched MW26 Lemma 2.6 (arXiv 2608.10184v1, Sec. 2.3): y_i iid N(0,I_p); V_{i,(a,b)}=sqrt2*y_ia*y_ib (a<b), from the orthonormal basis E_ab=(e_a e_b^T+e_b e_a^T)/sqrt2; for compact K in (0,1/2), along every sequence n/p^2->rho* in K, lambda_min(VV^T/p^2)->(1-sqrt(2rho*))^2 in probability. This is exactly B(g) with p=d, n=m, K=[1/5,3/10]. Since sqrt(2alpha)<=sqrt(3/5), the edge is >=Delta^2 d^2 with Delta=1-sqrt(3/5), and s_row>=a_edge*d (a_edge^2=Delta^2/2) holds with probability ->1 uniformly in the band by the subsequence argument. The rate is qualitative only. The KNH normalization also matches independently: 2*d*sqrt(m)*(1/(2sqrt a)+sqrt a-sqrt2)=d^2(1-sqrt(2a))^2 (checked in sympy). Gaussian coordinates are the source's own model. KNH was not re-fetched and is not needed beyond this cross-check.",
+  "CLOSE-Q2": "Yes. ||hh^T-kk^T||_F=||h(h-k)^T+(h-k)k^T||_F<=(||h||+||k||)||h-k||<=4sqrt(d)||h-k|| on the ball of radius 2sqrt(d). The square-free coordinates are a subset of the orthonormal Frobenius coordinates, and projection is 1-Lipschitz. Summing over rows gives ||B(h(g))-B(h(g'))||_F^2<=16d*sum_i||g_i-g_i'||^2, so the constant is 4sqrt(d) with no sqrt(m). s_row=sigma_m(B) because m<=d(d-1)/2, and it is 1-Lipschitz in operator norm by Weyl. Laurent-Massart with x=d/2 gives the threshold (2+sqrt2)d<4d, so P(clip)<=m*e^{-d/2}. Then P(F>=a_edge d)>=3/4, so EF>=3a_edge d/4 because F>=0, and the event F<a_edge d/2 is a deviation of at least a_edge d/4 below the mean. Gaussian concentration gives exp(-c*a_edge^2 d/256). The implication is valid.",
+  "CLOSE-Q3": "Yes. Q_i^0=s_i U_i with s_i=R_i/sqrt(d(d+2)). The off-diagonal coordinate of U_i is sqrt(d(d+2)/2)*sqrt2*u_a u_b=sqrt(d(d+2))g_a g_b/R_i=[sqrt(d(d+2))/(sqrt2 R_i)]*B_{i,(a,b)}. The off-diagonal basis is part of an orthonormal basis of Sym_0, so M>=B_U B_U^T. With R_i<=4d the multiplier is >=1/(4sqrt2). So s_row(E_U)>=(a_edge d/2)/(4sqrt2)=Delta d/16, which gives c0=(1-sqrt(3/5))/16 (checked symbolically). Under polar independence the event depends only on the angles, so P(lambda_min(M)<c0^2 d^2)<=C e^{-cd}. With s_i>=1/3 on G_I and T^*y=E_U^*(diag(s)y), where the lower bound holds on all of R^m, we get c_star=c0/3.",
+  "CLOSE-Q4": "Yes. FIX1: the global bound ||E_eta||_L2<=C d^4||S||_L8^2||max R||_L4=C d^{4+6+3/2}=C d^{23/2} holds, so p_d=o(d^-24) is the correct sufficient rate and p_d=O(d^-25) gives O(d^-1). FIX2: ||Y-I||_F<=sqrt(S)/(c_* d)=O_{L8(G)}(sqrt d), so rho||Y-I||^2=O(d^-3), and on G_I it is O(d^-3 L_d). FIX3: N_aff=mu_w(xi_hat^T a_ang+mu_xi 1^T a_ang)+xi^T M^-1 w_c is an exact identity on G_I. DETAIL1: E||A||/sqrt(2m)<=2sqrt d+O(1) and E|TrA|/(d sqrt(2m))<=d^{-1/2} give E||H||<=4sqrt d. The small-ball constants give 1/144 and a lower-bound coefficient of 1.88e-4*d. DETAIL2: m_eta is C^{1,1} for eta>0, which with unique, continuous maximizers and Danskin gives C^1 with grad=-sqrt2 y_i X g_i. DETAIL3: Chernoff gives N(e m/(sN))^s<=d^-28, and 30L_d N<=16d^2 L_d iff d^2-15d+30>=0, i.e. d>=13. Every inverse-Gram-dependent quantity (A_Y, Psi, a, F, ||y||, s_*, D_aff, N_aff) is used only times 1_G. Off G only the ridge bounds ||y||^2<=S, ||X||_F^2<=d+d^4 S and |V|<=2+S are used. Largest radial moment: E|R-d|^16<=C d^8 (for ||S||_L8). Also used: E R^4, E|R-d|^8, and the exact inverse moments E R^-1=1/(d-2) and E R^-2=1/((d-2)(d-4)) (checked: E xi=0, E xi^2=d(d+2)/(d-4)).",
+  "CLOSE-Q5": "Yes. Every bound on G is free of eta, so Var(V_eta)<=E E_eta<=C L_d/sqrt d for each deterministic eta in (0,1]. This uses the even-function Poincare inequality (odd chaoses vanish), which removes the factor 2. For eta=0, |V_eta-V_0|<=eta/2 gives V_eta->V_0 in L2, so the variance bound passes to the limit. The bridge was checked: ||X_tau-I||^2=||X_tau-tau I||^2-d(1-tau)^2<=d(d-1)(1-tau)^2. In the upper bridge, <Y,W>=1-b.y_W follows from W^0=T^*y_W and T(Y-I)=-b. The tail follows by Chebyshev, using E[delta^2 1_G]<=C L_d^2/d^4. Constants are uniform for each fixed (d,m,eta). G depends on m, and no claim is made simultaneously over m or eta. No unproved probabilistic premise remains beyond the cited theorems.",
+  "CLOSE-Q6": "Still conditional for a sharper zero-one window: a two-sided quantitative mean separation, E V_eta(d,m_-)>=c_sep*eps_d and E V_eta(d,m_+)<=-c_sep*eps_d, with eps_d/(d^{-1/4}sqrt(L_d))->infinity and eta<=c_sep*eps_d/2. The concentration argument establishes no location, zero, or slope of E V_eta(d,m) beyond the elementary monotonicity in m. It does not settle the center d^2/4 vs d(d+1)/4, the CLT, or removal of the log."
+ },
+ "corrections": [],
+ "editorial_notes_nonblocking": [
+  "Step 3(a): Cauchy-Schwarz actually gives |mu_xi|<=C d^{-27/2}; the stated C d^{-13} is valid.",
+  "LG1 uniformity follows directly from the sequence form of MW Lemma 2.6 plus compactness of K=[1/5,3/10]. The separate c_K statement in the source does not by itself give c_K>=a_edge^2."
+ ],
+ "unproved_dependencies": [],
+ "cited_dependencies": [
+  "MW26 Lemma 2.6 (fetched and verified)",
+  "KNH Theorem 1.2(2a) (normalization cross-check only; not re-fetched)",
+  "Gaussian Lipschitz concentration (Vershynin HDP Thm 5.2.3)",
+  "Tropp 1405.1102 Prop. 5.1 small-ball",
+  "Tropp 1004.4389 matrix Chernoff/Bernstein",
+  "Laurent-Massart chi-square tails",
+  "Davidson-Szarek Gaussian singular values",
+  "degree-2 Gaussian hypercontractivity (incl. Hilbert-valued)",
+  "Gaussian Poincare / Hermite expansion",
+  "Sion minimax"
+ ],
+ "proof_dependency_ledger": [
+  {
+   "claim": "LG-CLOSED: P(lambda_min(M)<c0^2 d^2)<=C e^{-cd}, c0=(1-sqrt(3/5))/16",
+   "depends_on": [
+    "MW26-L2.6",
+    "clipped 4sqrt(d)-Lipschitz bound",
+    "GAUSS-CONC",
+    "chi-square upper tail",
+    "polar independence"
+   ],
+   "status": "verified"
+  },
+  {
+   "claim": "Good event G, P(G^c)<=C d^-25, s_*>=c_star d with c_star=c0/3",
+   "depends_on": [
+    "LG-CLOSED",
+    "Laurent-Massart (x=28 log d)",
+    "matrix Chernoff",
+    "restricted geometry"
+   ],
+   "status": "verified"
+  },
+  {
+   "claim": "Restricted geometry: ||k||_F<=||k||_*/(2^-14 sqrt d) on ker T",
+   "depends_on": [
+    "Tropp Prop 5.1",
+    "hypercontractivity + Paley-Zygmund",
+    "signed-Wishart width"
+   ],
+   "status": "verified"
+  },
+  {
+   "claim": "Anchor: ||A_Y 1_G||_L4<=C sqrt(L_d)",
+   "depends_on": [
+    "G_lo",
+    "matrix Bernstein conditional on angles",
+    "chi-square moments up to 8th"
+   ],
+   "status": "verified"
+  },
+  {
+   "claim": "Optimizer moments on G; energy E E_eta<=C L_d/sqrt d",
+   "depends_on": [
+    "ridge/KKT",
+    "restricted geometry",
+    "anchor",
+    "global L2 energy d^{23/2} with P(G^c)<=C d^-25"
+   ],
+   "status": "verified"
+  },
+  {
+   "claim": "Variance and hard-margin tail, all eta in [0,1]",
+   "depends_on": [
+    "even Gaussian Poincare",
+    "L2 limit eta->0",
+    "Sion duality bridge",
+    "Chebyshev"
+   ],
+   "status": "verified"
+  }
+ ],
+ "final_theorem": "Actual-model Tier B (CONC-TIER-B with LG-CLOSED). There are absolute C,c>0 and d0 such that for every d>=d0, every deterministic integer m in [d^2/5,3d^2/10], and every deterministic eta in [0,1], with g_i iid N(0,I_d): Var(V_eta(d,m))<=C log(e d)/sqrt d. There is an eta-independent event G (depending on m) with P(G^c)<=C d^-25 on which s_*>=c_star d (c_star=(1-sqrt(3/5))/48), max_i R_i<=3d/2, and eta/(2d)-(1-1/d)(1-tau)^2/(2d^2)<=V_eta-tau<=eta/2+1/(2c_star^2 d^2). For all t>0, P(|tau-E V_eta(d,m)|>eta/2+t)<=min(1, C log(e d)/(sqrt d t^2)+C d^-25). Constants are uniform for each fixed m and eta. This is not a simultaneous statement over m or eta, d0 is not explicit, the log is retained, and nothing is asserted about the location or zero of E V_eta.",
+ "threshold_location_proved": false,
+ "stopping_reason": "Bounded verification completed. The lower-Gram upgrade, FIX1-3, DETAIL1-3, the exceptional-event exponent, G-localization, eta=0, and per-m uniformity were all checked. One source fetch (MW26 Lemma 2.6). Sympy constant checks only, with no simulations and no subagents."
+}

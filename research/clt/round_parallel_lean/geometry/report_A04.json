@@ -1,0 +1,142 @@
+{
+ "worker_id": "A04",
+ "summary": "Deterministic parts of GAP_G and FIT_G, including the corrected width term -4 s sqrt d, are formalized and axiom-clean. So are the convex separation step, the spectral reduction and the rotation invariance of the iid Gaussian design. The probabilistic GAP_G and FIT_G statements are formalized conditional on Gordon's escape theorem and min-max lower tail, each stated as an event-form Prop. They also assume two width bounds as named hypotheses. The Gaussian-mean hypotheses are discharged (A05's chi_square_norm). A ridgePhi adapter in A06's format is provided.",
+ "proved": [
+  "GAP_G and FIT_G arithmetic, re-derived: margin fd/7 with E||g_{n-1}||>=sqrt(n-3) (more conservative than the source sqrt(n-2)); corrected FIT margin 3fd/16 - f sqrt d/4 - 9/4 >= fd/8 when sqrt d>=8 and fd>=72; the -4 s sqrt d term is lower order (<= fd/32)."
+ ],
+ "formalized": {
+  "files": [
+   "tighter/gaussian_scalars.lean",
+   "tighter/gaussian_linalg.lean",
+   "tighter/gaussian_spectral.lean",
+   "tighter/gaussian_gap.lean",
+   "tighter/gaussian_fit.lean",
+   "tighter/gaussian_rotation.lean",
+   "tighter/gaussian_design.lean"
+  ],
+  "declarations": [
+   "EllipsoidFitting.TighterWindow.gap_escape_margin",
+   "EllipsoidFitting.TighterWindow.gap_objective_bookkeeping",
+   "EllipsoidFitting.TighterWindow.fit_width_margin",
+   "EllipsoidFitting.TighterWindow.fit_correction_lower_order",
+   "EllipsoidFitting.TighterWindow.kappaOf_le / inv_kappaOf_ge / twentyFive_kappaOf_le",
+   "EllipsoidFitting.TighterWindow.trace_eq_d_frob_ge",
+   "EllipsoidFitting.TighterWindow.sum_sq_sub_ge_centered",
+   "EllipsoidFitting.TighterWindow.exists_common_zero_of_forall_exists_nonneg",
+   "EllipsoidFitting.TighterWindow.convex_specBox / isCompact_specBox",
+   "EllipsoidFitting.TighterWindow.eq_specMat_eigenvalues / frobInner_specMat / loewnerLB_specMat / eigenvalues_ge_of_loewnerLB",
+   "EllipsoidFitting.TighterWindow.spectral_witness_bounds",
+   "EllipsoidFitting.TighterWindow.witness_mem_T",
+   "EllipsoidFitting.TighterWindow.T_subset_specBox",
+   "EllipsoidFitting.TighterWindow.rescale_specBox",
+   "EllipsoidFitting.TighterWindow.fit_of_box_margin / fit_of_margin",
+   "EllipsoidFitting.TighterWindow.gap_loss_lower_bound",
+   "EllipsoidFitting.TighterWindow.centeredSq_eq_tail / householder_spec",
+   "EllipsoidFitting.TighterWindow.designMeasure_map_rotate / designMeasure_map_tail",
+   "EllipsoidFitting.TighterWindow.gaussNormMean_succ_ge / gaussNormMean_le_sqrt",
+   "EllipsoidFitting.TighterWindow.le_ridgePhi_of_gapLoss"
+  ],
+  "axiom_output": "all 39 audited declarations: [propext, Classical.choice, Quot.sound]; see round_parallel_lean/geometry/axioms_A04.txt",
+  "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.gaussian_scalars tighter.gaussian_linalg tighter.gaussian_spectral tighter.gaussian_gap tighter.gaussian_fit tighter.gaussian_rotation tighter.gaussian_design tighter.gaussian_gap_conditional tighter.gaussian_fit_conditional tighter.gaussian_gap_adapter_conditional",
+  "exit_code": 0,
+  "warnings": 0,
+  "sorry": 0
+ },
+ "conditional": [
+  {
+   "declaration": "gap_conditional / gap_ridgePhi_conditional",
+   "file": "tighter/gaussian_gap_conditional.lean, tighter/gaussian_gap_adapter_conditional.lean",
+   "hypotheses": [
+    "hG : GordonEscapeStatement (MatE d) [foundational: Gordon escape through the mesh with Gaussian concentration]",
+    "hwidth : gaussWidth (psdSphere d) <= sqrt(muD d) [PSD-cone width; standard, not formalized]"
+   ]
+  },
+  {
+   "declaration": "fit_conditional / fit_conditional'",
+   "file": "tighter/gaussian_fit_conditional.lean, tighter/gaussian_gap_adapter_conditional.lean",
+   "hypotheses": [
+    "hG : GordonMinMaxStatement (MatE d) [foundational: Gordon min-max lower tail, MW Lemma 2.3]",
+    "hwidth : (1/2-f/16)d - 4(f/16)sqrt d - 2 <= gaussWidth (boxSphere d f) [corrected width; pointwise core formalized as witness_mem_T, expectation + good-event probability C e^{-cd} not formalized]"
+   ]
+  }
+ ],
+ "open_gaps": [
+  "ALPTJ33: ALPTJ arXiv:0904.4723 Theorem 3.3 (r=1) for independent psi1 vectors; not formalized (needs chaining / decoupling)",
+  "A06/A08: switch KS44Good/KS44Uniform to the log^2 ColBound constant (KS44GoodLog2)"
+ ],
+ "interface_offers": [
+  "gap_ridgePhi_conditional (see A06 message): designMeasure (MatE d) (k+1) {X | ridgePhi (traceDomain d) frobPair frobRidge (featG X) β < f^2/98} <= ofReal (exp (-(f^2 d^2/392)))",
+  "fit_conditional' : designMeasure (MatE d) k {X | ¬ HasWellConditionedFit d f X} <= ofReal (2 exp (-(f^2 d^2/1024)))",
+  "le_ridgePhi_of_gapLoss, fit_of_box_margin, exists_common_zero_of_forall_exists_nonneg, designMeasure_map_rotate, trace_eq_d_frob_ge, gaussNormMean_le_sqrt, gaussNormMean_succ_ge",
+  "featG X i = sqrt(2/d) • symPart (toMat (X i)): the Frobenius-Gaussian reference features (diagonal variance 2/d, off-diagonal 1/d)"
+ ],
+ "interface_requests": [
+  "A01: target GordonEscapeStatement / GordonMinMaxStatement for E = EuclideanSpace ℝ (Fin d × Fin d) once gordon_comparison is proved.",
+  "A07/SAT_BOX: HasWellConditionedFit uses LoewnerLB/LoewnerUB with f/49 and 1225/f; SAT_BOX uses the strict box (f/98, 2450/f), which contains it."
+ ],
+ "round2": {
+  "summary": "Missing theorem 2 (PSD-cone width) is fully discharged. Missing theorem 3 (corrected FIT width, including the good-event probability) is discharged except for the operator-norm tail. That tail P(||S||_op > 3 sqrt d) <= 1/(40 d^2) is the single remaining named hypothesis (OpNormTail); the Davidson-Szarek constant 3 needs Gordon/Slepian, because a net plus union bound only gives about 4.2. New corollaries: gap_final_conditional (only Gordon escape), gap_barrier_expectation_conditional (for A06), fit_final_conditional (Gordon min-max + OpNormTail).",
+  "new_files": [
+   "tighter/gaussian_width_psd.lean",
+   "tighter/gaussian_matrix_concentration.lean",
+   "tighter/gaussian_width_fit.lean",
+   "tighter/gaussian_corollaries_conditional.lean"
+  ],
+  "build_command": "flock <lock> env LEAN_NUM_THREADS=12 lake build tighter.gaussian_corollaries_conditional (+ all tighter.gaussian_* modules)",
+  "exit_code": 0,
+  "warnings": 0,
+  "axioms": "14 new declarations: [propext, Classical.choice, Quot.sound]; round_parallel_lean/geometry/axioms_A04_round2.txt",
+  "open_gaps": [
+   "GordonEscapeStatement (MatE d)",
+   "GordonMinMaxStatement (MatE d)",
+   "OpNormTail d : stdGaussian (MatE d) {g | ¬ OpBound (symPart (toMat g)) (3*sqrt d)} <= ofReal (1/(40 d^2)), needed for d >= 90000 (or along the sequence)"
+  ]
+ },
+ "round3": {
+  "summary": "OpNormTail is proved unconditionally (opNormTail_holds) with the original constant 3, so no reparametrization was needed. The proof uses Slepian via A01's gordon_comparison on a finite net obtained from compactness, so no covering-number bound is needed. The net plus union-bound route with constant 5 would have required a volumetric covering bound that is not available. Final corollaries: fit_final_gordon_only (only GordonMinMaxStatement) and gap_final_conditional / gap_barrier_expectation_gordon_only (only GordonEscapeStatement).",
+  "files": [
+   "tighter/gaussian_opnorm.lean",
+   "tighter/gaussian_final_conditional.lean"
+  ],
+  "build_exit_code": 0,
+  "warnings": 0,
+  "axioms": "round_parallel_lean/geometry/axioms_A04_round3.txt (all [propext, Classical.choice, Quot.sound])",
+  "open_gaps": [
+   "GordonEscapeStatement (MatE d)",
+   "GordonMinMaxStatement (MatE d)"
+  ]
+ },
+ "round4": {
+  "summary": "GordonMinMaxStatement is proved for every E (gordonMinMax_holds), and FIT_G is unconditional (fit_final_unconditional). Work split agreed with A01: A01 owns gordon_escape_* and GordonEscapeStatement; A04 owns gordon_minmax_matE.lean. To avoid name clashes with A01's modules, two of my declarations were renamed: supOn -> supOnE (and its lemmas) in gaussian_width_fit.lean, and gaussNormMean_eq -> gaussNormMean_eq_gNorm in gaussian_gap_adapter_conditional.lean. No other worker's file used these names.",
+  "build_exit_code": 0,
+  "axioms": "round_parallel_lean/geometry/axioms_A04_round4.txt",
+  "open_gaps": [
+   "GordonEscapeStatement (MatE d), owned by A01 (in progress, tighter/gordon_escape.lean)"
+  ]
+ },
+ "round6": {
+  "summary": "KS (45) and (44) are reduced to a single exact external input, ALPTJ33 (ALPTJ arXiv:0904.4723 Thm 3.3, r=1). The hypotheses of Thm 3.3 are verified formally: H1 psi1 bounds via Gaussian MGFs, and the norm conditions via A05's chi-square tails. KS (44) and (45) are delivered uniformly in m <= 3d^2/10, using monotonicity under restriction. The generic-p Frobenius form KSFrobUpperHyp is delivered for A11. GAP_G is now unconditional, using A01's gordonEscapeStatement. Finding: A06's KS44Good uses ColBound C^2 d log d, which is false w.h.p.; KS (44) is C^2 d log^2 d, and the delivered KS44GoodLog2 uses that. A10 independently confirmed that ALPTJ Thm 3.3 needs the genuine chaining argument.",
+  "files": [
+   "tighter/exact_upper_psi1.lean",
+   "tighter/exact_upper_conditional.lean",
+   "tighter/exact_upper44_conditional.lean",
+   "tighter/exact_upper44b_conditional.lean",
+   "tighter/exact_upper_uniform_conditional.lean",
+   "tighter/exact_upper44_uniform_conditional.lean",
+   "tighter/gaussian_gap_unconditional.lean"
+  ],
+  "build_exit_code": 0,
+  "axioms": "round_parallel_lean/geometry/axioms_A04_round6.txt",
+  "open_gaps": [
+   "ALPTJ33: ALPTJ arXiv:0904.4723 Theorem 3.3 (r=1) for independent psi1 vectors; not formalized (needs chaining / decoupling)",
+   "A06/A08: switch KS44Good/KS44Uniform to the log^2 ColBound constant (KS44GoodLog2)"
+  ]
+ },
+ "round7": {
+  "plan": "round_parallel_lean/geometry/ALPTJ_PLAN.md",
+  "done": [
+   "tighter/alptj_defs.lean: AmLe, BmLe, ALPTJThm32, decouple_sum (ALPTJ Lemma 5.4), am_sq_le, bootstrap_sq (axioms clean)"
+  ],
+  "caveat": "L0 (Thm 3.2 => Thm 3.3) at full order with rate O(1) needs a separate argument; see plan"
+ }
+}

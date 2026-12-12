@@ -1,0 +1,2322 @@
+{
+ "worker_id": "A05",
+ "items": [
+  {
+   "name": "RelativeWindow",
+   "kind": "interface",
+   "statement": "def RelativeWindow (f : ℕ → ℝ) : Prop := CenteredWindow center f, where CenteredWindow c f := ∀ m : ℕ → ℕ, ((∀ᶠ d in atTop, (m d : ℝ) ≤ (1 - f d) * c d) → Tendsto (fun d => fitProb d (m d)) atTop (𝓝 1)) ∧ ((∀ᶠ d in atTop, (1 + f d) * c d ≤ m d) → Tendsto (fun d => fitProb d (m d)) atTop (𝓝 0)); center d = d*(d+1)/4; fitProb = EllipsoidFitting.fitProb (model/basic.lean, unchanged)",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RelativeWindow",
+   "axioms": [],
+   "remaining_assumptions": "none"
+  },
+  {
+   "name": "logScale",
+   "kind": "lean_decl",
+   "signature": "logScale (d : ℕ) : ℝ",
+   "statement": "`L(d) = log (e · max 1 d)`. For `d ≥ 1` this is `log (e d) = 1 + log d`; the `max` only fixes the convention at `d = 0`. | logScale (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logScale",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logScale_eq_one_add",
+   "kind": "lean_decl",
+   "signature": "logScale_eq_one_add {d : ℕ} (hd : 1 ≤ d) : logScale d = 1 + Real.log d",
+   "statement": "logScale_eq_one_add {d : ℕ} (hd : 1 ≤ d) : logScale d = 1 + Real.log d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logScale_eq_one_add",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logScale_eq_log",
+   "kind": "lean_decl",
+   "signature": "logScale_eq_log {d : ℕ} (hd : 1 ≤ d) : logScale d = Real.log (Real.exp 1 * d)",
+   "statement": "logScale_eq_log {d : ℕ} (hd : 1 ≤ d) : logScale d = Real.log (Real.exp 1 * d)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logScale_eq_log",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "one_le_logScale",
+   "kind": "lean_decl",
+   "signature": "one_le_logScale (d : ℕ) : 1 ≤ logScale d",
+   "statement": "one_le_logScale (d : ℕ) : 1 ≤ logScale d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.one_le_logScale",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "logScale_pos",
+   "kind": "lean_decl",
+   "signature": "logScale_pos (d : ℕ) : 0 < logScale d",
+   "statement": "logScale_pos (d : ℕ) : 0 < logScale d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.logScale_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_gamma_eq",
+   "kind": "lean_decl",
+   "signature": "upper_gamma_eq (hd : 0 < d) (hid : β ^ 7 * d * L ^ 2 = 1) : β / d = β ^ 8 * L ^ 2",
+   "statement": "Under the upper identity, `γ = β/d = β^8 L^2`. | upper_gamma_eq (hd : 0 < d) (hid : β ^ 7 * d * L ^ 2 = 1) : β / d = β ^ 8 * L ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_gamma_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_sqrt_gamma",
+   "kind": "lean_decl",
+   "signature": "upper_sqrt_gamma (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : Real.sqrt (β / d) = β ^ 4 * L",
+   "statement": "upper_sqrt_gamma (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : Real.sqrt (β / d) = β ^ 4 * L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_sqrt_gamma",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_balance_first",
+   "kind": "lean_decl",
+   "signature": "upper_balance_first (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : (β ^ 2)⁻¹ / (d * Real.sqrt (β / d)) = β * L",
+   "statement": "First balance: `β^(-2)/(d √γ) = h` with `γ = β/d`, `h = β L`. | upper_balance_first (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : (β ^ 2)⁻¹ / (d * Real.sqrt (β / d)) = β * L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_balance_first",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_balance_second",
+   "kind": "lean_decl",
+   "signature": "upper_balance_second (hd : 0 < d) : β / d * d * L = β * L",
+   "statement": "Second balance: the additive barrier cost `γ d L = h`. | upper_balance_second (hd : 0 < d) : β / d * d * L = β * L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_balance_second",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_feature_ratio_pow",
+   "kind": "lean_decl",
+   "signature": "upper_feature_ratio_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : ((β ^ 2)⁻¹ / Real.sqrt d / (β * L)) ^ 14 = 1 / (d * L ^ 2)",
+   "statement": "The second feature term divided by `h`: `(β^(-2) d^(-1/2) / h)^14 = 1/(d L^2)`. | upper_feature_ratio_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : ((β ^ 2)⁻¹ / Real.sqrt d / (β * L)) ^ 14 = 1 / (d * L ^ 2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_feature_ratio_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_comparison_failure_pow",
+   "kind": "lean_decl",
+   "signature": "upper_comparison_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : ((β ^ 2)⁻¹ / (d ^ 2 * (β * L) ^ 2)) ^ 7 = 1 / (d ^ 10 * L ^ 6)",
+   "statement": "Failure exponent, comparison with `t = h` and `n ≍ d^2`: `(β^(-2)/(d^2 h^2))^7 = d^(-10) L^(-6)`. | upper_comparison_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : ((β ^ 2)⁻¹ / (d ^ 2 * (β * L) ^ 2)) ^ 7 = 1 / (d ^ 10 * L ^ 6)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_comparison_failure_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_anchor_failure_pow",
+   "kind": "lean_decl",
+   "signature": "upper_anchor_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : (1 / (d ^ 2 * (β * L))) ^ 7 = 1 / (d ^ 13 * L ^ 5)",
+   "statement": "Failure exponent, anchor Markov bound with `n ≍ d^2`: `(1/(d^2 h))^7 = d^(-13) L^(-5)`. | upper_anchor_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : (1 / (d ^ 2 * (β * L))) ^ 7 = 1 / (d ^ 13 * L ^ 5)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_anchor_failure_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_d_beta_pow",
+   "kind": "lean_decl",
+   "signature": "upper_d_beta_pow (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : (d * β) ^ 7 = d ^ 6 / L ^ 2",
+   "statement": "`(d β)^7 = d^6 / L^2`; this drives `n γ → ∞`. | upper_d_beta_pow (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d * L ^ 2 = 1) : (d * β) ^ 7 = d ^ 6 / L ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_d_beta_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_gamma_eq",
+   "kind": "lean_decl",
+   "signature": "lower_gamma_eq (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : β / (d * L) = β ^ 8 / L ^ 2",
+   "statement": "lower_gamma_eq (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : β / (d * L) = β ^ 8 / L ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_gamma_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_sqrt_gamma",
+   "kind": "lean_decl",
+   "signature": "lower_sqrt_gamma (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : Real.sqrt (β / (d * L)) = β ^ 4 / L",
+   "statement": "lower_sqrt_gamma (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : Real.sqrt (β / (d * L)) = β ^ 4 / L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_sqrt_gamma",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_balance_first",
+   "kind": "lean_decl",
+   "signature": "lower_balance_first (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : (β ^ 2)⁻¹ / (d * Real.sqrt (β / (d * L))) = β",
+   "statement": "First balance: `β^(-2)/(d √γ) = β` with `γ = β/(d L)`. | lower_balance_first (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : (β ^ 2)⁻¹ / (d * Real.sqrt (β / (d * L))) = β",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_balance_first",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_balance_second",
+   "kind": "lean_decl",
+   "signature": "lower_balance_second (hd : 0 < d) (hL : 0 < L) : β / (d * L) * d * L = β",
+   "statement": "Second balance: `γ d L = β`. | lower_balance_second (hd : 0 < d) (hL : 0 < L) : β / (d * L) * d * L = β",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_balance_second",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_feature_ratio_pow",
+   "kind": "lean_decl",
+   "signature": "lower_feature_ratio_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : ((β ^ 2)⁻¹ / Real.sqrt d / β) ^ 14 = 1 / (d * L ^ 6)",
+   "statement": "`(β^(-2) d^(-1/2) / β)^14 = 1/(d L^6)`. | lower_feature_ratio_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : ((β ^ 2)⁻¹ / Real.sqrt d / β) ^ 14 = 1 / (d * L ^ 6)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_feature_ratio_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_comparison_failure_pow",
+   "kind": "lean_decl",
+   "signature": "lower_comparison_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : ((β ^ 2)⁻¹ / (d ^ 2 * β ^ 2)) ^ 7 = 1 / (d ^ 10 * L ^ 4)",
+   "statement": "Comparison failure with `t = β`: `(β^(-2)/(d^2 β^2))^7 = d^(-10) L^(-4)`. | lower_comparison_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : ((β ^ 2)⁻¹ / (d ^ 2 * β ^ 2)) ^ 7 = 1 / (d ^ 10 * L ^ 4)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_comparison_failure_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_anchor_failure_pow",
+   "kind": "lean_decl",
+   "signature": "lower_anchor_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : (1 / (d ^ 2 * β)) ^ 7 = 1 / (d ^ 13 * L)",
+   "statement": "Anchor Markov failure: `(1/(d^2 β))^7 = d^(-13) L^(-1)`. | lower_anchor_failure_pow (hβ : 0 < β) (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : (1 / (d ^ 2 * β)) ^ 7 = 1 / (d ^ 13 * L)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_anchor_failure_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_d_beta_pow",
+   "kind": "lean_decl",
+   "signature": "lower_d_beta_pow (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : (d * β / L) ^ 7 = d ^ 6 / L ^ 6",
+   "statement": "`(d β / L)^7 = d^6 / L^6`; this drives `n γ → ∞` on the lower side. | lower_d_beta_pow (hd : 0 < d) (hL : 0 < L) (hid : β ^ 7 * d = L) : (d * β / L) ^ 7 = d ^ 6 / L ^ 6",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_d_beta_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperBeta",
+   "kind": "lean_decl",
+   "signature": "upperBeta (d L : ℝ) : ℝ",
+   "statement": "Upper `β = d^(-1/7) L^(-2/7)`. | upperBeta (d L : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperBeta",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperGamma",
+   "kind": "lean_decl",
+   "signature": "upperGamma (d L : ℝ) : ℝ",
+   "statement": "Upper `γ = β/d = d^(-8/7) L^(-2/7)`. | upperGamma (d L : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperGamma",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperH",
+   "kind": "lean_decl",
+   "signature": "upperH (d L : ℝ) : ℝ",
+   "statement": "Upper `h = β L = d^(-1/7) L^(5/7)`. | upperH (d L : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperH",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lowerBeta",
+   "kind": "lean_decl",
+   "signature": "lowerBeta (d L : ℝ) : ℝ",
+   "statement": "Lower `β = d^(-1/7) L^(1/7)`. | lowerBeta (d L : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerBeta",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lowerGamma",
+   "kind": "lean_decl",
+   "signature": "lowerGamma (d L : ℝ) : ℝ",
+   "statement": "Lower `γ = β/(d L) = d^(-8/7) L^(-6/7)`. | lowerGamma (d L : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerGamma",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "slack",
+   "kind": "lean_decl",
+   "signature": "slack (K d L : ℝ) : ℝ",
+   "statement": "The slack `f_K = K d^(-1/14) L^(5/14)`. | slack (K d L : ℝ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.slack",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eq_of_log_eq",
+   "kind": "lean_decl",
+   "signature": "eq_of_log_eq {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (h : Real.log x = Real.log y) : x = y",
+   "statement": "Positive reals with equal logarithms are equal; used for `rpow` identities. | eq_of_log_eq {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (h : Real.log x = Real.log y) : x = y",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eq_of_log_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperBeta_pos",
+   "kind": "lean_decl",
+   "signature": "upperBeta_pos (hd : 0 < d) (hL : 0 < L) : 0 < upperBeta d L",
+   "statement": "upperBeta_pos (hd : 0 < d) (hL : 0 < L) : 0 < upperBeta d L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperBeta_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lowerBeta_pos",
+   "kind": "lean_decl",
+   "signature": "lowerBeta_pos (hd : 0 < d) (hL : 0 < L) : 0 < lowerBeta d L",
+   "statement": "lowerBeta_pos (hd : 0 < d) (hL : 0 < L) : 0 < lowerBeta d L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerBeta_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "log_upperBeta",
+   "kind": "lean_decl",
+   "signature": "log_upperBeta (hd : 0 < d) (hL : 0 < L) : Real.log (upperBeta d L) = -(1 / 7) * Real.log d - 2 / 7 * Real.log L",
+   "statement": "log_upperBeta (hd : 0 < d) (hL : 0 < L) : Real.log (upperBeta d L) = -(1 / 7) * Real.log d - 2 / 7 * Real.log L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.log_upperBeta",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "log_lowerBeta",
+   "kind": "lean_decl",
+   "signature": "log_lowerBeta (hd : 0 < d) (hL : 0 < L) : Real.log (lowerBeta d L) = -(1 / 7) * Real.log d + 1 / 7 * Real.log L",
+   "statement": "log_lowerBeta (hd : 0 < d) (hL : 0 < L) : Real.log (lowerBeta d L) = -(1 / 7) * Real.log d + 1 / 7 * Real.log L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.log_lowerBeta",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperBeta_identity",
+   "kind": "lean_decl",
+   "signature": "upperBeta_identity (hd : 0 < d) (hL : 0 < L) : upperBeta d L ^ 7 * d * L ^ 2 = 1",
+   "statement": "The upper `rpow` parameter satisfies the positive identity `β^7 d L^2 = 1`. | upperBeta_identity (hd : 0 < d) (hL : 0 < L) : upperBeta d L ^ 7 * d * L ^ 2 = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperBeta_identity",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lowerBeta_identity",
+   "kind": "lean_decl",
+   "signature": "lowerBeta_identity (hd : 0 < d) (hL : 0 < L) : lowerBeta d L ^ 7 * d = L",
+   "statement": "The lower `rpow` parameter satisfies the positive identity `β^7 d = L`. | lowerBeta_identity (hd : 0 < d) (hL : 0 < L) : lowerBeta d L ^ 7 * d = L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerBeta_identity",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_balances",
+   "kind": "lean_decl",
+   "signature": "upper_balances (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / (d * Real.sqrt (upperGamma d L)) = upperH d L ∧ upperGamma d L * d * L = upperH d L ∧ upperBeta d L * L = upperH d L",
+   "statement": "upper_balances (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / (d * Real.sqrt (upperGamma d L)) = upperH d L ∧ upperGamma d L * d * L = upperH d L ∧ upperBeta d L * L = upperH d L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_balances",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperH_eq",
+   "kind": "lean_decl",
+   "signature": "upperH_eq (hd : 0 < d) (hL : 0 < L) : upperH d L = d ^ (-(1 / 7 : ℝ)) * L ^ (5 / 7 : ℝ)",
+   "statement": "`h = d^(-1/7) L^(5/7)`. | upperH_eq (hd : 0 < d) (hL : 0 < L) : upperH d L = d ^ (-(1 / 7 : ℝ)) * L ^ (5 / 7 : ℝ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperH_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upperGamma_eq",
+   "kind": "lean_decl",
+   "signature": "upperGamma_eq (hd : 0 < d) (hL : 0 < L) : upperGamma d L = d ^ (-(8 / 7 : ℝ)) * L ^ (-(2 / 7 : ℝ))",
+   "statement": "`γ = d^(-8/7) L^(-2/7)`. | upperGamma_eq (hd : 0 < d) (hL : 0 < L) : upperGamma d L = d ^ (-(8 / 7 : ℝ)) * L ^ (-(2 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upperGamma_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_feature_term_eq",
+   "kind": "lean_decl",
+   "signature": "upper_feature_term_eq (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / Real.sqrt d = d ^ (-(3 / 14 : ℝ)) * L ^ (4 / 7 : ℝ)",
+   "statement": "`β^(-2) d^(-1/2) = d^(-3/14) L^(4/7)`. | upper_feature_term_eq (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / Real.sqrt d = d ^ (-(3 / 14 : ℝ)) * L ^ (4 / 7 : ℝ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_feature_term_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_feature_ratio_eq",
+   "kind": "lean_decl",
+   "signature": "upper_feature_ratio_eq (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / Real.sqrt d / upperH d L = d ^ (-(1 / 14 : ℝ)) * L ^ (-(1 / 7 : ℝ))",
+   "statement": "`β^(-2) d^(-1/2) / h = d^(-1/14) L^(-1/7)`. | upper_feature_ratio_eq (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / Real.sqrt d / upperH d L = d ^ (-(1 / 14 : ℝ)) * L ^ (-(1 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_feature_ratio_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_comparison_failure_eq",
+   "kind": "lean_decl",
+   "signature": "upper_comparison_failure_eq (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / (d ^ 2 * upperH d L ^ 2) = d ^ (-(10 / 7 : ℝ)) * L ^ (-(6 / 7 : ℝ))",
+   "statement": "Comparison failure with `t = h`, `n = d^2`: `β^(-2)/(d^2 h^2) = d^(-10/7) L^(-6/7)`. | upper_comparison_failure_eq (hd : 0 < d) (hL : 0 < L) : (upperBeta d L ^ 2)⁻¹ / (d ^ 2 * upperH d L ^ 2) = d ^ (-(10 / 7 : ℝ)) * L ^ (-(6 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_comparison_failure_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_anchor_failure_eq",
+   "kind": "lean_decl",
+   "signature": "upper_anchor_failure_eq (hd : 0 < d) (hL : 0 < L) : 1 / (d ^ 2 * upperH d L) = d ^ (-(13 / 7 : ℝ)) * L ^ (-(5 / 7 : ℝ))",
+   "statement": "Anchor Markov failure, `n = d^2`: `1/(d^2 h) = d^(-13/7) L^(-5/7)`. | upper_anchor_failure_eq (hd : 0 < d) (hL : 0 < L) : 1 / (d ^ 2 * upperH d L) = d ^ (-(13 / 7 : ℝ)) * L ^ (-(5 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_anchor_failure_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_d_beta_eq",
+   "kind": "lean_decl",
+   "signature": "upper_d_beta_eq (hd : 0 < d) (hL : 0 < L) : d * upperBeta d L = d ^ (6 / 7 : ℝ) * L ^ (-(2 / 7 : ℝ))",
+   "statement": "`d β = d^(6/7) L^(-2/7)` (upper). | upper_d_beta_eq (hd : 0 < d) (hL : 0 < L) : d * upperBeta d L = d ^ (6 / 7 : ℝ) * L ^ (-(2 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_d_beta_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "slack_sq",
+   "kind": "lean_decl",
+   "signature": "slack_sq (K : ℝ) (hd : 0 < d) (hL : 0 < L) : slack K d L ^ 2 = K ^ 2 * upperH d L",
+   "statement": "The slack squared is `K^2 h`: `f_K^2 = K^2 d^(-1/7) L^(5/7)`. | slack_sq (K : ℝ) (hd : 0 < d) (hL : 0 < L) : slack K d L ^ 2 = K ^ 2 * upperH d L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.slack_sq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_slack_dominates",
+   "kind": "lean_decl",
+   "signature": "upper_slack_dominates {K C f : ℝ} (hd : 0 < d) (hL : 0 < L) (hK : 0 ≤ K) (hKC : 98 * C ≤ K ^ 2) (hf : slack K d L ≤ f) : C * upperH d L ≤ f ^ 2 / 98",
+   "statement": "Upper slack: if `98 C ≤ K^2` and `f ≥ f_K`, then the Gaussian gap `f^2/98` dominates the total error `C h`. | upper_slack_dominates {K C f : ℝ} (hd : 0 < d) (hL : 0 < L) (hK : 0 ≤ K) (hKC : 98 * C ≤ K ^ 2) (hf : slack K d L ≤ f) : C * upperH d L ≤ f ^ 2 / 98",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_slack_dominates",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "upper_slack_dominates_strict",
+   "kind": "lean_decl",
+   "signature": "upper_slack_dominates_strict {K C f : ℝ} (hd : 0 < d) (hL : 0 < L) (hK : 0 ≤ K) (hKC : 98 * C < K ^ 2) (hf : slack K d L ≤ f) : C * upperH d L < f ^ 2 / 98",
+   "statement": "Strict version: `98 C < K^2` gives `C h < f^2/98`. | upper_slack_dominates_strict {K C f : ℝ} (hd : 0 < d) (hL : 0 < L) (hK : 0 ≤ K) (hKC : 98 * C < K ^ 2) (hf : slack K d L ≤ f) : C * upperH d L < f ^ 2 / 98",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.upper_slack_dominates_strict",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_balances",
+   "kind": "lean_decl",
+   "signature": "lower_balances (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / (d * Real.sqrt (lowerGamma d L)) = lowerBeta d L ∧ lowerGamma d L * d * L = lowerBeta d L",
+   "statement": "lower_balances (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / (d * Real.sqrt (lowerGamma d L)) = lowerBeta d L ∧ lowerGamma d L * d * L = lowerBeta d L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_balances",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lowerGamma_eq",
+   "kind": "lean_decl",
+   "signature": "lowerGamma_eq (hd : 0 < d) (hL : 0 < L) : lowerGamma d L = d ^ (-(8 / 7 : ℝ)) * L ^ (-(6 / 7 : ℝ))",
+   "statement": "Lower `γ = d^(-8/7) L^(-6/7)`. | lowerGamma_eq (hd : 0 < d) (hL : 0 < L) : lowerGamma d L = d ^ (-(8 / 7 : ℝ)) * L ^ (-(6 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lowerGamma_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_feature_term_eq",
+   "kind": "lean_decl",
+   "signature": "lower_feature_term_eq (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / Real.sqrt d = d ^ (-(3 / 14 : ℝ)) * L ^ (-(2 / 7 : ℝ))",
+   "statement": "Lower `β^(-2) d^(-1/2) = d^(-3/14) L^(-2/7)`. | lower_feature_term_eq (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / Real.sqrt d = d ^ (-(3 / 14 : ℝ)) * L ^ (-(2 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_feature_term_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_feature_ratio_eq",
+   "kind": "lean_decl",
+   "signature": "lower_feature_ratio_eq (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / Real.sqrt d / lowerBeta d L = d ^ (-(1 / 14 : ℝ)) * L ^ (-(3 / 7 : ℝ))",
+   "statement": "Lower `β^(-2) d^(-1/2) / β = d^(-1/14) L^(-3/7)`. | lower_feature_ratio_eq (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / Real.sqrt d / lowerBeta d L = d ^ (-(1 / 14 : ℝ)) * L ^ (-(3 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_feature_ratio_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_comparison_failure_eq",
+   "kind": "lean_decl",
+   "signature": "lower_comparison_failure_eq (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / (d ^ 2 * lowerBeta d L ^ 2) = d ^ (-(10 / 7 : ℝ)) * L ^ (-(4 / 7 : ℝ))",
+   "statement": "Lower comparison failure with `t = β`, `n = d^2`: `d^(-10/7) L^(-4/7)`. | lower_comparison_failure_eq (hd : 0 < d) (hL : 0 < L) : (lowerBeta d L ^ 2)⁻¹ / (d ^ 2 * lowerBeta d L ^ 2) = d ^ (-(10 / 7 : ℝ)) * L ^ (-(4 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_comparison_failure_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_anchor_failure_eq",
+   "kind": "lean_decl",
+   "signature": "lower_anchor_failure_eq (hd : 0 < d) (hL : 0 < L) : 1 / (d ^ 2 * lowerBeta d L) = d ^ (-(13 / 7 : ℝ)) * L ^ (-(1 / 7 : ℝ))",
+   "statement": "Lower anchor Markov failure, `n = d^2`: `1/(d^2 β) = d^(-13/7) L^(-1/7)`. | lower_anchor_failure_eq (hd : 0 < d) (hL : 0 < L) : 1 / (d ^ 2 * lowerBeta d L) = d ^ (-(13 / 7 : ℝ)) * L ^ (-(1 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_anchor_failure_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "lower_d_beta_eq",
+   "kind": "lean_decl",
+   "signature": "lower_d_beta_eq (hd : 0 < d) (hL : 0 < L) : d * lowerBeta d L / L = d ^ (6 / 7 : ℝ) * L ^ (-(6 / 7 : ℝ))",
+   "statement": "`d β / L = d^(6/7) L^(-6/7)` (lower). | lower_d_beta_eq (hd : 0 < d) (hL : 0 < L) : d * lowerBeta d L / L = d ^ (6 / 7 : ℝ) * L ^ (-(6 / 7 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.lower_d_beta_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sqrt_lowerBeta_eq",
+   "kind": "lean_decl",
+   "signature": "sqrt_lowerBeta_eq (hd : 0 < d) (hL : 0 < L) : Real.sqrt (lowerBeta d L) = d ^ (-(1 / 14 : ℝ)) * L ^ (1 / 14 : ℝ)",
+   "statement": "`√β_lower = d^(-1/14) L^(1/14)`. | sqrt_lowerBeta_eq (hd : 0 < d) (hL : 0 < L) : Real.sqrt (lowerBeta d L) = d ^ (-(1 / 14 : ℝ)) * L ^ (1 / 14 : ℝ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sqrt_lowerBeta_eq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "slack_ge_lower_requirement",
+   "kind": "lean_decl",
+   "signature": "slack_ge_lower_requirement {K : ℝ} (hK : 0 ≤ K) (hd : 0 < d) (hL : 1 ≤ L) : K * d ^ (-(1 / 14 : ℝ)) * L ^ (1 / 14 : ℝ) ≤ slack K d L",
+   "statement": "Lower slack: `f_K = K d^(-1/14) L^(5/14) ≥ K d^(-1/14) L^(1/14) = K √β_lower` for `L ≥ 1`; the lower-side positivity requirement is implied by the upper-side choice. | slack_ge_lower_requirement {K : ℝ} (hK : 0 ≤ K) (hd : 0 < d) (hL : 1 ≤ L) : K * d ^ (-(1 / 14 : ℝ)) * L ^ (1 / 14 : ℝ) ≤ slack K d L",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.slack_ge_lower_requirement",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "slack_eq_mul_sqrt_lowerBeta_mul",
+   "kind": "lean_decl",
+   "signature": "slack_eq_mul_sqrt_lowerBeta_mul (K : ℝ) (hd : 0 < d) (hL : 0 < L) : slack K d L = K * Real.sqrt (lowerBeta d L) * L ^ (2 / 7 : ℝ)",
+   "statement": "slack_eq_mul_sqrt_lowerBeta_mul (K : ℝ) (hd : 0 < d) (hL : 0 < L) : slack K d L = K * Real.sqrt (lowerBeta d L) * L ^ (2 / 7 : ℝ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/parameters.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.slack_eq_mul_sqrt_lowerBeta_mul",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_log_exp_mul_rpow_div_rpow",
+   "kind": "lean_decl",
+   "signature": "tendsto_log_exp_mul_rpow_div_rpow {a : ℝ} (ha : 0 < a) (b : ℝ) : Tendsto (fun x : ℝ => Real.log (Real.exp 1 * x) ^ b / x ^ a) atTop (𝓝 0)",
+   "statement": "`(log (e x))^b / x^a → 0` for every `a > 0` and every real `b`. | tendsto_log_exp_mul_rpow_div_rpow {a : ℝ} (ha : 0 < a) (b : ℝ) : Tendsto (fun x : ℝ => Real.log (Real.exp 1 * x) ^ b / x ^ a) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_log_exp_mul_rpow_div_rpow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_logScale_rpow_div_rpow",
+   "kind": "lean_decl",
+   "signature": "tendsto_logScale_rpow_div_rpow {a : ℝ} (ha : 0 < a) (b : ℝ) : Tendsto (fun d : ℕ => logScale d ^ b / (d : ℝ) ^ a) atTop (𝓝 0)",
+   "statement": "Log-versus-power domination along the integers: `L(d)^b / d^a → 0` for `a > 0`. | tendsto_logScale_rpow_div_rpow {a : ℝ} (ha : 0 < a) (b : ℝ) : Tendsto (fun d : ℕ => logScale d ^ b / (d : ℝ) ^ a) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_logScale_rpow_div_rpow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mono",
+   "kind": "lean_decl",
+   "signature": "mono (a b : ℝ) (d : ℕ) : ℝ",
+   "statement": "The monomial `d^a L(d)^b`. | mono (a b : ℝ) (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mono",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mono_pos",
+   "kind": "lean_decl",
+   "signature": "mono_pos (a b : ℝ) {d : ℕ} (hd : 1 ≤ d) : 0 < mono a b d",
+   "statement": "mono_pos (a b : ℝ) {d : ℕ} (hd : 1 ≤ d) : 0 < mono a b d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mono_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mono_nonneg",
+   "kind": "lean_decl",
+   "signature": "mono_nonneg (a b : ℝ) (d : ℕ) : 0 ≤ mono a b d",
+   "statement": "mono_nonneg (a b : ℝ) (d : ℕ) : 0 ≤ mono a b d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mono_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_mono_zero",
+   "kind": "lean_decl",
+   "signature": "tendsto_mono_zero {a : ℝ} (ha : a < 0) (b : ℝ) : Tendsto (mono a b) atTop (𝓝 0)",
+   "statement": "`d^a L^b → 0` for `a < 0` and any real `b`. | tendsto_mono_zero {a : ℝ} (ha : a < 0) (b : ℝ) : Tendsto (mono a b) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_mono_zero",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_mono_atTop",
+   "kind": "lean_decl",
+   "signature": "tendsto_mono_atTop {a : ℝ} (ha : 0 < a) (b : ℝ) : Tendsto (mono a b) atTop atTop",
+   "statement": "`d^a L^b → ∞` for `a > 0` and any real `b`. | tendsto_mono_atTop {a : ℝ} (ha : 0 < a) (b : ℝ) : Tendsto (mono a b) atTop atTop",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_mono_atTop",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_logScale_rpow_le",
+   "kind": "lean_decl",
+   "signature": "eventually_logScale_rpow_le {a : ℝ} (ha : 0 < a) (b : ℝ) : ∀ᶠ d : ℕ in atTop, logScale d ^ b ≤ (d : ℝ) ^ a",
+   "statement": "Eventually `L(d)^b ≤ d^a` for every `a > 0` and real `b`. | eventually_logScale_rpow_le {a : ℝ} (ha : 0 < a) (b : ℝ) : ∀ᶠ d : ℕ in atTop, logScale d ^ b ≤ (d : ℝ) ^ a",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_logScale_rpow_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "fK",
+   "kind": "lean_decl",
+   "signature": "fK (K : ℝ) (d : ℕ) : ℝ",
+   "statement": "`f_K(d) = K d^(-1/14) L(d)^(5/14)`. | fK (K : ℝ) (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "fK_eq_mono",
+   "kind": "lean_decl",
+   "signature": "fK_eq_mono (K : ℝ) (d : ℕ) : fK K d = K * mono (-(1 / 14)) (5 / 14) d",
+   "statement": "fK_eq_mono (K : ℝ) (d : ℕ) : fK K d = K * mono (-(1 / 14)) (5 / 14) d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fK_eq_mono",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "fK_pos",
+   "kind": "lean_decl",
+   "signature": "fK_pos {K : ℝ} (hK : 0 < K) {d : ℕ} (hd : 1 ≤ d) : 0 < fK K d",
+   "statement": "fK_pos {K : ℝ} (hK : 0 < K) {d : ℕ} (hd : 1 ≤ d) : 0 < fK K d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fK_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "fK_nonneg",
+   "kind": "lean_decl",
+   "signature": "fK_nonneg {K : ℝ} (hK : 0 ≤ K) (d : ℕ) : 0 ≤ fK K d",
+   "statement": "fK_nonneg {K : ℝ} (hK : 0 ≤ K) (d : ℕ) : 0 ≤ fK K d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fK_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_fK",
+   "kind": "lean_decl",
+   "signature": "tendsto_fK (K : ℝ) : Tendsto (fK K) atTop (𝓝 0)",
+   "statement": "`f_K → 0`. | tendsto_fK (K : ℝ) : Tendsto (fK K) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_fK_lt_half",
+   "kind": "lean_decl",
+   "signature": "eventually_fK_lt_half (K : ℝ) : ∀ᶠ d : ℕ in atTop, fK K d < 1 / 2",
+   "statement": "`f_K < 1/2` eventually. | eventually_fK_lt_half (K : ℝ) : ∀ᶠ d : ℕ in atTop, fK K d < 1 / 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_fK_lt_half",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_fK_le",
+   "kind": "lean_decl",
+   "signature": "eventually_fK_le (K : ℝ) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ d : ℕ in atTop, fK K d ≤ ε",
+   "statement": "`f_K ≤ ε` eventually, for every `ε > 0`. | eventually_fK_le (K : ℝ) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ d : ℕ in atTop, fK K d ≤ ε",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_fK_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_natCast_mul_fK",
+   "kind": "lean_decl",
+   "signature": "tendsto_natCast_mul_fK {K : ℝ} (hK : 0 < K) : Tendsto (fun d : ℕ => (d : ℝ) * fK K d) atTop atTop",
+   "statement": "`d f_K(d) → ∞` for `K > 0`. | tendsto_natCast_mul_fK {K : ℝ} (hK : 0 < K) : Tendsto (fun d : ℕ => (d : ℝ) * fK K d) atTop atTop",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_natCast_mul_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_fK_div_rpow",
+   "kind": "lean_decl",
+   "signature": "tendsto_fK_div_rpow (K : ℝ) {c : ℝ} (hc : c < 1 / 14) : Tendsto (fun d : ℕ => fK K d / (d : ℝ) ^ (-c)) atTop (𝓝 0)",
+   "statement": "For every fixed `0 < c < 1/14`, `f_K(d)/d^(-c) = K d^(c - 1/14) L^(5/14) → 0`. | tendsto_fK_div_rpow (K : ℝ) {c : ℝ} (hc : c < 1 / 14) : Tendsto (fun d : ℕ => fK K d / (d : ℝ) ^ (-c)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_fK_div_rpow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_fK_le_rpow",
+   "kind": "lean_decl",
+   "signature": "eventually_fK_le_rpow (K : ℝ) {c : ℝ} (hc : c < 1 / 14) : ∀ᶠ d : ℕ in atTop, fK K d ≤ (d : ℝ) ^ (-c)",
+   "statement": "For every fixed `c < 1/14` (in particular every `0 < c < 1/14`), eventually `f_K(d) ≤ d^(-c)`. Obtained by log-versus-power domination. | eventually_fK_le_rpow (K : ℝ) {c : ℝ} (hc : c < 1 / 14) : ∀ᶠ d : ℕ in atTop, fK K d ≤ (d : ℝ) ^ (-c)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_fK_le_rpow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_fK_le_rpow_one_fifteenth",
+   "kind": "lean_decl",
+   "signature": "eventually_fK_le_rpow_one_fifteenth (K : ℝ) : ∀ᶠ d : ℕ in atTop, fK K d ≤ (d : ℝ) ^ (-(1 / 15 : ℝ))",
+   "statement": "The endpoint `c = 1/15` (exponent difference `1/14 - 1/15 = 1/210`). | eventually_fK_le_rpow_one_fifteenth (K : ℝ) : ∀ᶠ d : ℕ in atTop, fK K d ≤ (d : ℝ) ^ (-(1 / 15 : ℝ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_fK_le_rpow_one_fifteenth",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_exp_neg_fK_sq",
+   "kind": "lean_decl",
+   "signature": "tendsto_exp_neg_fK_sq {K c : ℝ} (hK : K ≠ 0) (hc : 0 < c) : Tendsto (fun d : ℕ => Real.exp (-(c * fK K d ^ 2 * (d : ℝ) ^ 2))) atTop (𝓝 0)",
+   "statement": "Gaussian escape: `exp (-c f_K^2 d^2) → 0` for `c > 0`, `K ≠ 0`. | tendsto_exp_neg_fK_sq {K c : ℝ} (hK : K ≠ 0) (hc : 0 < c) : Tendsto (fun d : ℕ => Real.exp (-(c * fK K d ^ 2 * (d : ℝ) ^ 2))) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_exp_neg_fK_sq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "betaU",
+   "kind": "lean_decl",
+   "signature": "betaU (d : ℕ) : ℝ",
+   "statement": "Upper `β(d) = d^(-1/7) L(d)^(-2/7)` along the integers. | betaU (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.betaU",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "gammaU",
+   "kind": "lean_decl",
+   "signature": "gammaU (d : ℕ) : ℝ",
+   "statement": "Upper `γ(d) = β/d`. | gammaU (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gammaU",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hU",
+   "kind": "lean_decl",
+   "signature": "hU (d : ℕ) : ℝ",
+   "statement": "Upper `h(d) = β L`. | hU (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.hU",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "betaU_identity",
+   "kind": "lean_decl",
+   "signature": "betaU_identity {d : ℕ} (hd : 1 ≤ d) : betaU d ^ 7 * d * logScale d ^ 2 = 1",
+   "statement": "betaU_identity {d : ℕ} (hd : 1 ≤ d) : betaU d ^ 7 * d * logScale d ^ 2 = 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.betaU_identity",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_betaU",
+   "kind": "lean_decl",
+   "signature": "tendsto_betaU : Tendsto betaU atTop (𝓝 0)",
+   "statement": "tendsto_betaU : Tendsto betaU atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_betaU",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_hU",
+   "kind": "lean_decl",
+   "signature": "tendsto_hU : Tendsto hU atTop (𝓝 0)",
+   "statement": "tendsto_hU : Tendsto hU atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_hU",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "hU_pos",
+   "kind": "lean_decl",
+   "signature": "hU_pos {d : ℕ} (hd : 1 ≤ d) : 0 < hU d",
+   "statement": "hU_pos {d : ℕ} (hd : 1 ≤ d) : 0 < hU d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.hU_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_upper_feature_ratio",
+   "kind": "lean_decl",
+   "signature": "tendsto_upper_feature_ratio : Tendsto (fun d : ℕ => (betaU d ^ 2)⁻¹ / Real.sqrt d / hU d) atTop (𝓝 0)",
+   "statement": "The smaller feature term is `o(h)`: `β^(-2) d^(-1/2) / h → 0`. | tendsto_upper_feature_ratio : Tendsto (fun d : ℕ => (betaU d ^ 2)⁻¹ / Real.sqrt d / hU d) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_upper_feature_ratio",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_mul_gammaU",
+   "kind": "lean_decl",
+   "signature": "tendsto_mul_gammaU (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (n d : ℝ) * gammaU d) atTop atTop",
+   "statement": "`n γ → ∞` whenever `n(d) ≥ d^2/5` eventually (upper side). | tendsto_mul_gammaU (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (n d : ℝ) * gammaU d) atTop atTop",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_mul_gammaU",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_upper_comparison_failure",
+   "kind": "lean_decl",
+   "signature": "tendsto_upper_comparison_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (betaU d ^ 2)⁻¹ / (n d * hU d ^ 2)) atTop (𝓝 0)",
+   "statement": "Upper comparison failure with `t = h`: `β^(-2)/(n h^2) → 0` whenever `n ≥ d^2/5`. | tendsto_upper_comparison_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (betaU d ^ 2)⁻¹ / (n d * hU d ^ 2)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_upper_comparison_failure",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_upper_anchor_failure",
+   "kind": "lean_decl",
+   "signature": "tendsto_upper_anchor_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => 1 / (n d * hU d)) atTop (𝓝 0)",
+   "statement": "Upper anchor Markov failure: `1/(n h) → 0` whenever `n ≥ d^2/5`. | tendsto_upper_anchor_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => 1 / (n d * hU d)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_upper_anchor_failure",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "betaL",
+   "kind": "lean_decl",
+   "signature": "betaL (d : ℕ) : ℝ",
+   "statement": "Lower `β(d) = d^(-1/7) L(d)^(1/7)`. | betaL (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.betaL",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "gammaL",
+   "kind": "lean_decl",
+   "signature": "gammaL (d : ℕ) : ℝ",
+   "statement": "Lower `γ(d) = β/(d L)`. | gammaL (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gammaL",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "betaL_identity",
+   "kind": "lean_decl",
+   "signature": "betaL_identity {d : ℕ} (hd : 1 ≤ d) : betaL d ^ 7 * d = logScale d",
+   "statement": "betaL_identity {d : ℕ} (hd : 1 ≤ d) : betaL d ^ 7 * d = logScale d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.betaL_identity",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "betaL_pos",
+   "kind": "lean_decl",
+   "signature": "betaL_pos {d : ℕ} (hd : 1 ≤ d) : 0 < betaL d",
+   "statement": "betaL_pos {d : ℕ} (hd : 1 ≤ d) : 0 < betaL d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.betaL_pos",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_betaL",
+   "kind": "lean_decl",
+   "signature": "tendsto_betaL : Tendsto betaL atTop (𝓝 0)",
+   "statement": "tendsto_betaL : Tendsto betaL atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_betaL",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_lower_feature_ratio",
+   "kind": "lean_decl",
+   "signature": "tendsto_lower_feature_ratio : Tendsto (fun d : ℕ => (betaL d ^ 2)⁻¹ / Real.sqrt d / betaL d) atTop (𝓝 0)",
+   "statement": "Lower smaller feature term is `o(β)`. | tendsto_lower_feature_ratio : Tendsto (fun d : ℕ => (betaL d ^ 2)⁻¹ / Real.sqrt d / betaL d) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_lower_feature_ratio",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_lower_correction_ratio",
+   "kind": "lean_decl",
+   "signature": "tendsto_lower_correction_ratio : Tendsto (fun d : ℕ => (d : ℝ) ^ (-(1 / 2) : ℝ) * logScale d ^ (9 / 2 : ℝ) / Real.sqrt (betaL d)) atTop (𝓝 0)",
+   "statement": "Exactification correction: `d^(-1/2) L^(9/2) = o(√β)`. | tendsto_lower_correction_ratio : Tendsto (fun d : ℕ => (d : ℝ) ^ (-(1 / 2) : ℝ) * logScale d ^ (9 / 2 : ℝ) / Real.sqrt (betaL d)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_lower_correction_ratio",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_mul_gammaL",
+   "kind": "lean_decl",
+   "signature": "tendsto_mul_gammaL (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (n d : ℝ) * gammaL d) atTop atTop",
+   "statement": "`n γ → ∞` whenever `n(d) ≥ d^2/5` eventually (lower side). | tendsto_mul_gammaL (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (n d : ℝ) * gammaL d) atTop atTop",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_mul_gammaL",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_lower_comparison_failure",
+   "kind": "lean_decl",
+   "signature": "tendsto_lower_comparison_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (betaL d ^ 2)⁻¹ / (n d * betaL d ^ 2)) atTop (𝓝 0)",
+   "statement": "Lower comparison failure with `t = β`: `β^(-2)/(n β^2) → 0` whenever `n ≥ d^2/5`. | tendsto_lower_comparison_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => (betaL d ^ 2)⁻¹ / (n d * betaL d ^ 2)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_lower_comparison_failure",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_lower_anchor_failure",
+   "kind": "lean_decl",
+   "signature": "tendsto_lower_anchor_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => 1 / (n d * betaL d)) atTop (𝓝 0)",
+   "statement": "Lower anchor Markov failure: `1/(n β) → 0` whenever `n ≥ d^2/5`. | tendsto_lower_anchor_failure (n : ℕ → ℕ) (hn : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ n d) : Tendsto (fun d => 1 / (n d * betaL d)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_lower_anchor_failure",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_natCast_rpow_neg",
+   "kind": "lean_decl",
+   "signature": "tendsto_natCast_rpow_neg {a : ℝ} (ha : 0 < a) : Tendsto (fun d : ℕ => (d : ℝ) ^ (-a)) atTop (𝓝 0)",
+   "statement": "tendsto_natCast_rpow_neg {a : ℝ} (ha : 0 < a) : Tendsto (fun d : ℕ => (d : ℝ) ^ (-a)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_natCast_rpow_neg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "tendsto_exp_neg_mul_natCast_pow",
+   "kind": "lean_decl",
+   "signature": "tendsto_exp_neg_mul_natCast_pow {c : ℝ} (hc : 0 < c) (k : ℕ) (hk : k ≠ 0) : Tendsto (fun d : ℕ => Real.exp (-(c * (d : ℝ) ^ k))) atTop (𝓝 0)",
+   "statement": "tendsto_exp_neg_mul_natCast_pow {c : ℝ} (hc : 0 < c) (k : ℕ) (hk : k ≠ 0) : Tendsto (fun d : ℕ => Real.exp (-(c * (d : ℝ) ^ k))) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rate_asymptotics.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.tendsto_exp_neg_mul_natCast_pow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "center",
+   "kind": "lean_decl",
+   "signature": "center (d : ℕ) : ℝ",
+   "statement": "The center `μ_d = d(d+1)/4`. | center (d : ℕ) : ℝ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.center",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "center_nonneg",
+   "kind": "lean_decl",
+   "signature": "center_nonneg (d : ℕ) : 0 ≤ center d",
+   "statement": "center_nonneg (d : ℕ) : 0 ≤ center d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.center_nonneg",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "center_sub_sq",
+   "kind": "lean_decl",
+   "signature": "center_sub_sq (d : ℕ) : center d - (d : ℝ) ^ 2 / 4 = d / 4",
+   "statement": "center_sub_sq (d : ℕ) : center d - (d : ℝ) ^ 2 / 4 = d / 4",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.center_sub_sq",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mMinus",
+   "kind": "lean_decl",
+   "signature": "mMinus (f : ℕ → ℝ) (d : ℕ) : ℕ",
+   "statement": "`m₋ = ⌊(1 - f) μ_d⌋`. | mMinus (f : ℕ → ℝ) (d : ℕ) : ℕ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mMinus",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mPlus",
+   "kind": "lean_decl",
+   "signature": "mPlus (f : ℕ → ℝ) (d : ℕ) : ℕ",
+   "statement": "`m₊ = ⌈(1 + f) μ_d⌉`. | mPlus (f : ℕ → ℝ) (d : ℕ) : ℕ",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mPlus",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mMinus_le",
+   "kind": "lean_decl",
+   "signature": "mMinus_le (hf : f d ≤ 1) : (mMinus f d : ℝ) ≤ (1 - f d) * center d",
+   "statement": "mMinus_le (hf : f d ≤ 1) : (mMinus f d : ℝ) ≤ (1 - f d) * center d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mMinus_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sub_one_lt_mMinus",
+   "kind": "lean_decl",
+   "signature": "sub_one_lt_mMinus : (1 - f d) * center d - 1 < mMinus f d",
+   "statement": "sub_one_lt_mMinus : (1 - f d) * center d - 1 < mMinus f d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sub_one_lt_mMinus",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "le_mPlus",
+   "kind": "lean_decl",
+   "signature": "le_mPlus : (1 + f d) * center d ≤ mPlus f d",
+   "statement": "le_mPlus : (1 + f d) * center d ≤ mPlus f d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.le_mPlus",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mPlus_lt",
+   "kind": "lean_decl",
+   "signature": "mPlus_lt (hf : -1 ≤ f d) : (mPlus f d : ℝ) < (1 + f d) * center d + 1",
+   "statement": "mPlus_lt (hf : -1 ≤ f d) : (mPlus f d : ℝ) < (1 + f d) * center d + 1",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mPlus_lt",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "le_mMinus_of_le",
+   "kind": "lean_decl",
+   "signature": "le_mMinus_of_le {m : ℕ} (h : (m : ℝ) ≤ (1 - f d) * center d) : m ≤ mMinus f d",
+   "statement": "Every integer below `(1 - f) μ_d` is at most `m₋`. | le_mMinus_of_le {m : ℕ} (h : (m : ℝ) ≤ (1 - f d) * center d) : m ≤ mMinus f d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.le_mMinus_of_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mPlus_le_of_le",
+   "kind": "lean_decl",
+   "signature": "mPlus_le_of_le {m : ℕ} (h : (1 + f d) * center d ≤ m) : mPlus f d ≤ m",
+   "statement": "Every integer above `(1 + f) μ_d` is at least `m₊`. | mPlus_le_of_le {m : ℕ} (h : (1 + f d) * center d ≤ m) : mPlus f d ≤ m",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mPlus_le_of_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_mMinus_mem",
+   "kind": "lean_decl",
+   "signature": "eventually_mMinus_mem (hf : Tendsto f atTop (𝓝 0)) : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ mMinus f d ∧ (mMinus f d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10",
+   "statement": "Eventual membership of `m₋` in `[d^2/5, 3 d^2/10]` when `f → 0`. | eventually_mMinus_mem (hf : Tendsto f atTop (𝓝 0)) : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ mMinus f d ∧ (mMinus f d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_mMinus_mem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_mPlus_mem",
+   "kind": "lean_decl",
+   "signature": "eventually_mPlus_mem (hf : Tendsto f atTop (𝓝 0)) : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ mPlus f d ∧ (mPlus f d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10",
+   "statement": "Eventual membership of `m₊` in `[d^2/5, 3 d^2/10]` when `f → 0`. | eventually_mPlus_mem (hf : Tendsto f atTop (𝓝 0)) : ∀ᶠ d : ℕ in atTop, (d : ℝ) ^ 2 / 5 ≤ mPlus f d ∧ (mPlus f d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_mPlus_mem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_endpoints_mem_fK",
+   "kind": "lean_decl",
+   "signature": "eventually_endpoints_mem_fK (K : ℝ) : ∀ᶠ d : ℕ in atTop, ((d : ℝ) ^ 2 / 5 ≤ mMinus (fK K) d ∧ (mMinus (fK K) d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10) ∧ ((d : ℝ) ^ 2 / 5 ≤ mPlus (fK K) d ∧ (mPlus (fK K) d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10)",
+   "statement": "Both endpoints for `f_K`. | eventually_endpoints_mem_fK (K : ℝ) : ∀ᶠ d : ℕ in atTop, ((d : ℝ) ^ 2 / 5 ≤ mMinus (fK K) d ∧ (mMinus (fK K) d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10) ∧ ((d : ℝ) ^ 2 / 5 ≤ mPlus (fK K) d ∧ (mPlus (fK K) d : ℝ) ≤ 3 * (d : ℝ) ^ 2 / 10)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_endpoints_mem_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sq_lower_le_center_lower",
+   "kind": "lean_decl",
+   "signature": "sq_lower_le_center_lower (hx : 0 ≤ x) : (1 - 2 * x) * ((d : ℝ) ^ 2 / 4) ≤ (1 - x) * center d",
+   "statement": "`(1 - 2x) d^2/4 ≤ (1 - x) μ_d` for `x ≥ 0`. | sq_lower_le_center_lower (hx : 0 ≤ x) : (1 - 2 * x) * ((d : ℝ) ^ 2 / 4) ≤ (1 - x) * center d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sq_lower_le_center_lower",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "center_upper_le_sq_upper",
+   "kind": "lean_decl",
+   "signature": "center_upper_le_sq_upper (hxd : 1 + x ≤ x * d) : (1 + x) * center d ≤ (1 + 2 * x) * ((d : ℝ) ^ 2 / 4)",
+   "statement": "`(1 + x) μ_d ≤ (1 + 2x) d^2/4` once `1 + x ≤ x d`. | center_upper_le_sq_upper (hxd : 1 + x ≤ x * d) : (1 + x) * center d ≤ (1 + 2 * x) * ((d : ℝ) ^ 2 / 4)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.center_upper_le_sq_upper",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "center_lower_le_sq_lower",
+   "kind": "lean_decl",
+   "signature": "center_lower_le_sq_lower (hx : 0 ≤ x) (hxd : 1 + x ≤ x * d) : (1 - 2 * x) * center d ≤ (1 - x) * ((d : ℝ) ^ 2 / 4)",
+   "statement": "`(1 - 2x) μ_d ≤ (1 - x) d^2/4` once `1 + x ≤ x d` and `x ≥ 0`. | center_lower_le_sq_lower (hx : 0 ≤ x) (hxd : 1 + x ≤ x * d) : (1 - 2 * x) * center d ≤ (1 - x) * ((d : ℝ) ^ 2 / 4)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.center_lower_le_sq_lower",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "sq_upper_le_center_upper",
+   "kind": "lean_decl",
+   "signature": "sq_upper_le_center_upper (hx : 0 ≤ x) : (1 + x) * ((d : ℝ) ^ 2 / 4) ≤ (1 + 2 * x) * center d",
+   "statement": "`(1 + x) d^2/4 ≤ (1 + 2x) μ_d` for `x ≥ 0`. | sq_upper_le_center_upper (hx : 0 ≤ x) : (1 + x) * ((d : ℝ) ^ 2 / 4) ≤ (1 + 2 * x) * center d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sq_upper_le_center_upper",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "eventually_fK_conversion",
+   "kind": "lean_decl",
+   "signature": "eventually_fK_conversion {K : ℝ} (hK : 0 < K) : ∀ᶠ d : ℕ in atTop, 0 ≤ fK K d ∧ 1 + fK K d ≤ fK K d * d",
+   "statement": "For `f_K` with `K > 0`, eventually `0 ≤ f_K` and `1 + f_K ≤ f_K d`, so both center conversions apply. | eventually_fK_conversion {K : ℝ} (hK : 0 < K) : ∀ᶠ d : ℕ in atTop, 0 ≤ fK K d ∧ 1 + fK K d ≤ fK K d * d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/rounding.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eventually_fK_conversion",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "CenteredWindow",
+   "kind": "lean_decl",
+   "signature": "CenteredWindow (c f : ℕ → ℝ) : Prop",
+   "statement": "A two-sided window with center `c(d)` and relative slack `f(d)`. | CenteredWindow (c f : ℕ → ℝ) : Prop",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.CenteredWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "RelativeWindow",
+   "kind": "lean_decl",
+   "signature": "RelativeWindow (f : ℕ → ℝ) : Prop",
+   "statement": "The goal predicate: center `μ_d = d(d+1)/4`, relative slack `f`. Unfolds to `∀ m, ((∀ᶠ d, m d ≤ (1 - f d) * center d) → fitProb → 1) ∧ ((∀ᶠ d, (1 + f d) * center d ≤ m d) → fitProb → 0)`. | RelativeWindow (f : ℕ → ℝ) : Prop",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RelativeWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "SquareCenterWindow",
+   "kind": "lean_decl",
+   "signature": "SquareCenterWindow (f : ℕ → ℝ) : Prop",
+   "statement": "The same predicate with the square center `d^2/4`. | SquareCenterWindow (f : ℕ → ℝ) : Prop",
+   "prose_status": "definition",
+   "lean_status": "defined (compiled)",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.SquareCenterWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "CenteredWindow.of_le",
+   "kind": "lean_decl",
+   "signature": "CenteredWindow.of_le {c c' f g : ℕ → ℝ} (h : CenteredWindow c f) (hlo : ∀ᶠ d : ℕ in atTop, (1 - g d) * c' d ≤ (1 - f d) * c d) (hhi : ∀ᶠ d : ℕ in atTop, (1 + f d) * c d ≤ (1 + g d) * c' d) : CenteredWindow c' g",
+   "statement": "General transfer: shrinking the two thresholds' complements preserves a window. | CenteredWindow.of_le {c c' f g : ℕ → ℝ} (h : CenteredWindow c f) (hlo : ∀ᶠ d : ℕ in atTop, (1 - g d) * c' d ≤ (1 - f d) * c d) (hhi : ∀ᶠ d : ℕ in atTop, (1 + f d) * c d ≤ (1 + g d) * c' d) : CenteredWindow c' g",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.CenteredWindow.of_le",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "CenteredWindow.mono",
+   "kind": "lean_decl",
+   "signature": "CenteredWindow.mono {c f g : ℕ → ℝ} (h : CenteredWindow c f) (hc : ∀ d, 0 ≤ c d) (hfg : ∀ᶠ d : ℕ in atTop, f d ≤ g d) : CenteredWindow c g",
+   "statement": "Monotonicity in the slack (for any nonnegative center). | CenteredWindow.mono {c f g : ℕ → ℝ} (h : CenteredWindow c f) (hc : ∀ d, 0 ≤ c d) (hfg : ∀ᶠ d : ℕ in atTop, f d ≤ g d) : CenteredWindow c g",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.CenteredWindow.mono",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "RelativeWindow.mono",
+   "kind": "lean_decl",
+   "signature": "RelativeWindow.mono {f g : ℕ → ℝ} (h : RelativeWindow f) (hfg : ∀ᶠ d : ℕ in atTop, f d ≤ g d) : RelativeWindow g",
+   "statement": "`RelativeWindow` is monotone: a window for a smaller `f` is a window for a larger `g`. | RelativeWindow.mono {f g : ℕ → ℝ} (h : RelativeWindow f) (hfg : ∀ᶠ d : ℕ in atTop, f d ≤ g d) : RelativeWindow g",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RelativeWindow.mono",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "SquareCenterWindow.mono",
+   "kind": "lean_decl",
+   "signature": "SquareCenterWindow.mono {f g : ℕ → ℝ} (h : SquareCenterWindow f) (hfg : ∀ᶠ d : ℕ in atTop, f d ≤ g d) : SquareCenterWindow g",
+   "statement": "SquareCenterWindow.mono {f g : ℕ → ℝ} (h : SquareCenterWindow f) (hfg : ∀ᶠ d : ℕ in atTop, f d ≤ g d) : SquareCenterWindow g",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.SquareCenterWindow.mono",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindow_of_endpoints",
+   "kind": "lean_decl",
+   "signature": "relativeWindow_of_endpoints {f : ℕ → ℝ} (hminus : Tendsto (fun d => fitProb d (mMinus f d)) atTop (𝓝 1)) (hplus : Tendsto (fun d => fitProb d (mPlus f d)) atTop (𝓝 0)) : RelativeWindow f",
+   "statement": "The two endpoint limits at `m₋ = ⌊(1-f)μ⌋` and `m₊ = ⌈(1+f)μ⌉` give the whole window, by sample monotonicity of `fitProb`. | relativeWindow_of_endpoints {f : ℕ → ℝ} (hminus : Tendsto (fun d => fitProb d (mMinus f d)) atTop (𝓝 1)) (hplus : Tendsto (fun d => fitProb d (mPlus f d)) atTop (𝓝 0)) : RelativeWindow f",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindow_of_endpoints",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "RelativeWindow.endpoints",
+   "kind": "lean_decl",
+   "signature": "RelativeWindow.endpoints {f : ℕ → ℝ} (h : RelativeWindow f) (hf : ∀ᶠ d : ℕ in atTop, f d ≤ 1) : Tendsto (fun d => fitProb d (mMinus f d)) atTop (𝓝 1) ∧ Tendsto (fun d => fitProb d (mPlus f d)) atTop (𝓝 0)",
+   "statement": "Conversely a window gives the endpoint limits (when `f ≤ 1` eventually). | RelativeWindow.endpoints {f : ℕ → ℝ} (h : RelativeWindow f) (hf : ∀ᶠ d : ℕ in atTop, f d ≤ 1) : Tendsto (fun d => fitProb d (mMinus f d)) atTop (𝓝 1) ∧ Tendsto (fun d => fitProb d (mPlus f d)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RelativeWindow.endpoints",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindow_iff_endpoints",
+   "kind": "lean_decl",
+   "signature": "relativeWindow_iff_endpoints {f : ℕ → ℝ} (hf : ∀ᶠ d : ℕ in atTop, f d ≤ 1) : RelativeWindow f ↔ Tendsto (fun d => fitProb d (mMinus f d)) atTop (𝓝 1) ∧ Tendsto (fun d => fitProb d (mPlus f d)) atTop (𝓝 0)",
+   "statement": "relativeWindow_iff_endpoints {f : ℕ → ℝ} (hf : ∀ᶠ d : ℕ in atTop, f d ≤ 1) : RelativeWindow f ↔ Tendsto (fun d => fitProb d (mMinus f d)) atTop (𝓝 1) ∧ Tendsto (fun d => fitProb d (mPlus f d)) atTop (𝓝 0)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindow_iff_endpoints",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "squareCenterWindow_of_relativeWindow",
+   "kind": "lean_decl",
+   "signature": "squareCenterWindow_of_relativeWindow {f : ℕ → ℝ} (h : RelativeWindow f) (hconv : ∀ᶠ d : ℕ in atTop, 0 ≤ f d ∧ 1 + f d ≤ f d * d) : SquareCenterWindow (fun d => 2 * f d)",
+   "statement": "From center `d(d+1)/4` to center `d^2/4`, doubling the slack. | squareCenterWindow_of_relativeWindow {f : ℕ → ℝ} (h : RelativeWindow f) (hconv : ∀ᶠ d : ℕ in atTop, 0 ≤ f d ∧ 1 + f d ≤ f d * d) : SquareCenterWindow (fun d => 2 * f d)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.squareCenterWindow_of_relativeWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindow_of_squareCenterWindow",
+   "kind": "lean_decl",
+   "signature": "relativeWindow_of_squareCenterWindow {f : ℕ → ℝ} (h : SquareCenterWindow f) (hconv : ∀ᶠ d : ℕ in atTop, 0 ≤ f d ∧ 1 + f d ≤ f d * d) : RelativeWindow (fun d => 2 * f d)",
+   "statement": "From center `d^2/4` to center `d(d+1)/4`, doubling the slack. | relativeWindow_of_squareCenterWindow {f : ℕ → ℝ} (h : SquareCenterWindow f) (hconv : ∀ᶠ d : ℕ in atTop, 0 ≤ f d ∧ 1 + f d ≤ f d * d) : RelativeWindow (fun d => 2 * f d)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindow_of_squareCenterWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindow_rpow_of_fK",
+   "kind": "lean_decl",
+   "signature": "relativeWindow_rpow_of_fK {K c : ℝ} (h : RelativeWindow (fK K)) (hc : c < 1 / 14) : RelativeWindow (fun d => (d : ℝ) ^ (-c))",
+   "statement": "`RelativeWindow (f_K)` implies `RelativeWindow (d^(-c))` for every fixed `c < 1/14` (in particular every `0 < c < 1/14`), by log-versus-power domination. | relativeWindow_rpow_of_fK {K c : ℝ} (h : RelativeWindow (fK K)) (hc : c < 1 / 14) : RelativeWindow (fun d => (d : ℝ) ^ (-c))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindow_rpow_of_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindow_one_fifteenth_of_fK",
+   "kind": "lean_decl",
+   "signature": "relativeWindow_one_fifteenth_of_fK {K : ℝ} (h : RelativeWindow (fK K)) : RelativeWindow (fun d => (d : ℝ) ^ (-(1 / 15 : ℝ)))",
+   "statement": "The endpoint `c = 1/15`. | relativeWindow_one_fifteenth_of_fK {K : ℝ} (h : RelativeWindow (fK K)) : RelativeWindow (fun d => (d : ℝ) ^ (-(1 / 15 : ℝ)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindow_one_fifteenth_of_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "two_mul_fK",
+   "kind": "lean_decl",
+   "signature": "two_mul_fK (K : ℝ) (d : ℕ) : 2 * fK K d = fK (2 * K) d",
+   "statement": "two_mul_fK (K : ℝ) (d : ℕ) : 2 * fK K d = fK (2 * K) d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.two_mul_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "squareCenterWindow_fK",
+   "kind": "lean_decl",
+   "signature": "squareCenterWindow_fK {K : ℝ} (hK : 0 < K) (h : RelativeWindow (fK K)) : SquareCenterWindow (fK (2 * K))",
+   "statement": "Square-center version of the logarithmic window: `SquareCenterWindow (f_{2K})`. | squareCenterWindow_fK {K : ℝ} (hK : 0 < K) (h : RelativeWindow (fK K)) : SquareCenterWindow (fK (2 * K))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.squareCenterWindow_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "squareCenterWindow_rpow_of_fK",
+   "kind": "lean_decl",
+   "signature": "squareCenterWindow_rpow_of_fK {K c : ℝ} (hK : 0 < K) (h : RelativeWindow (fK K)) (hc : c < 1 / 14) : SquareCenterWindow (fun d => (d : ℝ) ^ (-c))",
+   "statement": "Square-center pure powers: `SquareCenterWindow (d^(-c))` for every fixed `c < 1/14`. | squareCenterWindow_rpow_of_fK {K c : ℝ} (hK : 0 < K) (h : RelativeWindow (fK K)) (hc : c < 1 / 14) : SquareCenterWindow (fun d => (d : ℝ) ^ (-c))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.squareCenterWindow_rpow_of_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "criticalWindow_of_squareCenterWindow",
+   "kind": "lean_decl",
+   "signature": "criticalWindow_of_squareCenterWindow {g : ℕ → ℝ} {ε : ℝ} (h : SquareCenterWindow g) (hg : ∀ᶠ d : ℕ in atTop, g d * ((d : ℝ) ^ 2 / 4) ≤ (d : ℝ) ^ (3 / 2 + ε)) : Window.CriticalWindow ε",
+   "statement": "A square-center window whose absolute half-width `g(d) d^2/4` is eventually at most `d^(3/2+ε)` gives the existing `Window.CriticalWindow ε`. | criticalWindow_of_squareCenterWindow {g : ℕ → ℝ} {ε : ℝ} (h : SquareCenterWindow g) (hg : ∀ᶠ d : ℕ in atTop, g d * ((d : ℝ) ^ 2 / 4) ≤ (d : ℝ) ^ (3 / 2 + ε)) : Window.CriticalWindow ε",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.criticalWindow_of_squareCenterWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "criticalWindow_of_fK",
+   "kind": "lean_decl",
+   "signature": "criticalWindow_of_fK {K ε : ℝ} (hK : 0 < K) (h : RelativeWindow (fK K)) (hε : 3 / 7 < ε) : Window.CriticalWindow ε",
+   "statement": "`RelativeWindow (f_K)` implies the absolute window `d^2/4 ± d^(3/2+ε)` for every `ε > 3/7` (half-width exponent `3/2 + ε > 27/14`). | criticalWindow_of_fK {K ε : ℝ} (hK : 0 < K) (h : RelativeWindow (fK K)) (hε : 3 / 7 < ε) : Window.CriticalWindow ε",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_predicate.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.criticalWindow_of_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "center_eq_muDim",
+   "kind": "lean_decl",
+   "signature": "center_eq_muDim (d : ℕ) : center d = muDim d",
+   "statement": "center_eq_muDim (d : ℕ) : center d = muDim d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.center_eq_muDim",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mMinus_eq_floor",
+   "kind": "lean_decl",
+   "signature": "mMinus_eq_floor (f : ℕ → ℝ) (d : ℕ) : mMinus f d = ⌊(1 - f d) * muDim d⌋₊",
+   "statement": "mMinus_eq_floor (f : ℕ → ℝ) (d : ℕ) : mMinus f d = ⌊(1 - f d) * muDim d⌋₊",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mMinus_eq_floor",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "mPlus_eq_ceil",
+   "kind": "lean_decl",
+   "signature": "mPlus_eq_ceil (f : ℕ → ℝ) (d : ℕ) : mPlus f d = ⌈(1 + f d) * muDim d⌉₊",
+   "statement": "mPlus_eq_ceil (f : ℕ → ℝ) (d : ℕ) : mPlus f d = ⌈(1 + f d) * muDim d⌉₊",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mPlus_eq_ceil",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindow_iff_spec",
+   "kind": "lean_decl",
+   "signature": "relativeWindow_iff_spec (f : ℕ → ℝ) : RelativeWindow f ↔ RelativeWindowSpec f",
+   "statement": "The two goal predicates are equivalent (definitionally). | relativeWindow_iff_spec (f : ℕ → ℝ) : RelativeWindow f ↔ RelativeWindowSpec f",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindow_iff_spec",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "RelativeWindow.toSpec",
+   "kind": "lean_decl",
+   "signature": "RelativeWindow.toSpec {f : ℕ → ℝ} (h : RelativeWindow f) : RelativeWindowSpec f",
+   "statement": "RelativeWindow.toSpec {f : ℕ → ℝ} (h : RelativeWindow f) : RelativeWindowSpec f",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RelativeWindow.toSpec",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "RelativeWindowSpec.toRelativeWindow",
+   "kind": "lean_decl",
+   "signature": "RelativeWindowSpec.toRelativeWindow {f : ℕ → ℝ} (h : RelativeWindowSpec f) : RelativeWindow f",
+   "statement": "RelativeWindowSpec.toRelativeWindow {f : ℕ → ℝ} (h : RelativeWindowSpec f) : RelativeWindow f",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.RelativeWindowSpec.toRelativeWindow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindowSpec_rpow_of_fK",
+   "kind": "lean_decl",
+   "signature": "relativeWindowSpec_rpow_of_fK {K c : ℝ} (h : RelativeWindowSpec (fK K)) (hc : c < 1 / 14) : RelativeWindowSpec (fun d => (d : ℝ) ^ (-c))",
+   "statement": "Pure-power corollaries stated for A07's predicate. | relativeWindowSpec_rpow_of_fK {K c : ℝ} (h : RelativeWindowSpec (fK K)) (hc : c < 1 / 14) : RelativeWindowSpec (fun d => (d : ℝ) ^ (-c))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindowSpec_rpow_of_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  },
+  {
+   "name": "relativeWindowSpec_one_fifteenth_of_fK",
+   "kind": "lean_decl",
+   "signature": "relativeWindowSpec_one_fifteenth_of_fK {K : ℝ} (h : RelativeWindowSpec (fK K)) : RelativeWindowSpec (fun d => (d : ℝ) ^ (-(1 / 15 : ℝ)))",
+   "statement": "relativeWindowSpec_one_fifteenth_of_fK {K : ℝ} (h : RelativeWindowSpec (fK K)) : RelativeWindowSpec (fun d => (d : ℝ) ^ (-(1 / 15 : ℝ)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/window_bridge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.relativeWindowSpec_one_fifteenth_of_fK",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": "none beyond the hypotheses displayed in the signature"
+  }
+ ],
+ "conditional_files": [],
+ "notes": "No _conditional files. All statements are scalar (real/integer) except those in tighter/window_predicate.lean, which only manipulate the predicate RelativeWindow and use fitProb_antitone/fitProb_le_one from model/monotone.lean, model/invariance.lean; no probabilistic hypothesis is assumed anywhere."
+}

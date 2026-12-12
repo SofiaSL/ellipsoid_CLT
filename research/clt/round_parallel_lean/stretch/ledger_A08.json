@@ -1,0 +1,633 @@
+{
+ "worker_id": "A08",
+ "items": [
+  {
+   "name": "anchor_inequality",
+   "kind": "prose_lemma",
+   "statement": "For any convex D in R_d^o with I in D, barrier B>=0 with B(I)=0, beta>0, gamma>=0, any (theta,b) with F^(i)(theta,b)<=F^(i)(I,0): S<=2+Y^(i)/beta and (1/m)sum_{j!=i}(<Z_j,theta>-b)^2<=(2n/m)(Y^(i)+2beta).",
+   "prose_status": "proved",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_report.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": []
+  },
+  {
+   "name": "hybrid_signed_opnorm (Lemma C)",
+   "kind": "prose_lemma",
+   "statement": "[Gaussian points x_i~N(0,I_d) and Gaussian reference only] For independent rows each W- or G-distributed, |J|=m>=d: E||sum eps_j Z_j||_op<=C1 sqrt(m).",
+   "prose_status": "proved (from standard cited results: HDP Cor 4.4.8, Thm 4.7.1; Ledoux-Talagrand Lemma 6.3)",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "standard probability theorems cited"
+   ]
+  },
+  {
+   "name": "hybrid_small_ball (Lemma B)",
+   "kind": "prose_lemma",
+   "statement": "[Gaussian points x_i~N(0,I_d) and Gaussian reference only] Independent hybrid rows, m>=max(m0,d^2/6): w.p.>=1-exp(-q0^2 m/8), for all (R,b) in R_d x R with sigma^2>=A (absolute constant): (1/m)sum(<Z_j,R>-b)^2>=c_sb sigma^2, q0=9/1600, c_sb=q0/32.",
+   "prose_status": "proved",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "McDiarmid, symmetrization (vdV-W 2.3.1), contraction (LT 4.12), Gaussian hypercontractivity cited"
+   ]
+  },
+  {
+   "name": "hybrid_scale_moment (Main Lemma)",
+   "kind": "prose_lemma",
+   "statement": "[Gaussian points x_i~N(0,I_d) and Gaussian reference only] Uniformly over hybrid patterns, deleted row i, convex D in R_d^o containing I, B>=0 with B(I)=0, gamma>=0, beta>0: E[(S^(i))^2]<=C(1+beta^-2 d^-2), E[S^(i)] likewise; S^(i)<=A' on an event of probability >=1-exp(-cm)-C/m^2.",
+   "prose_status": "proved",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "Lemmas B, C"
+   ]
+  },
+  {
+   "name": "log_free_ridge_removal",
+   "kind": "prose_lemma",
+   "statement": "[Gaussian points x_i~N(0,I_d) and Gaussian reference only] 0<=Phi_W(R_d^o;beta)-Phi_W(R_d^o)<=C beta for all beta>0, failure <=exp(-cn)+C/n^2 (same for G).",
+   "prose_status": "proved",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "Lemma B"
+   ]
+  },
+  {
+   "name": "Theorem 2.9' (modified KS Thm 2.9, moment form)",
+   "kind": "prose_lemma",
+   "statement": "Under (H_M) [E S^(i)<=M1, E(S^(i))^2<=M2 for Lindeberg and Efron-Stein LOO arrays], n gamma>=n0: |E Phi_W-E Phi_G|<=C[(n gamma)^(-1/2)(1+M2)+beta^(-1)n^(-1)sqrt(dim V)(tau/lambda+1)M1], Var sum<=C M2/n, tail 4C M2/(n t^2); C,n0 depend only on K_feat.",
+   "prose_status": "proved (prose) from printed KS lemmas",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/ks_theorem_2_9_moment_form.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "Printed KS: Def 2.5, 2.7, (18), (32)-(36), (40)-(42), Lemma 2.15, Lemma 4.1, Lemma 4.2, Prop 2.14 (38)-(39), Prop 2.16 (used verbatim)"
+   ]
+  },
+  {
+   "name": "fit_localization_FR'",
+   "kind": "prose_lemma",
+   "statement": "[Gaussian points] On Fit_n and the full-array small-ball event: zero-loss (R*,b*) in R_d x R with sigma^2<A, so F_W(R*,b*;beta)<A beta.",
+   "prose_status": "proved",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "Lemma B"
+   ]
+  },
+  {
+   "name": "Theorem U' (UNSAT, f=K d^-1/8)",
+   "kind": "prose_lemma",
+   "statement": "For K>K_U, d>=d_U(K), n=ceil((1+f)mu_d): P(Fit_n)<=5 C2 d^(-3/2)+15 d^(-7/4)+exp(-q0^2 d^2/40).",
+   "prose_status": "conditional",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "KS-LB (Thm 2.9')",
+    "GAP_G (A02, MW Lemma 2.4/2.1)",
+    "KS Lemma 2.8, 2.11"
+   ]
+  },
+  {
+   "name": "Theorem L' (SAT, f=K d^-1/8)",
+   "kind": "prose_lemma",
+   "statement": "For K>=K_L, d>=d_L(K), d^2/8<=n<=(1-f)mu_d: P(no fit)<=8 C2 d^(-3/2)+4d^(-10)+4d^2 exp(-(log d-1)^2/2)+C exp(-c sqrt d).",
+   "prose_status": "conditional",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "KS-LB (Thm 2.9')",
+    "FIT_G (A03 Sec 1; MW 2.3, 3.2) rechecked at f=K d^-1/8",
+    "LOO L1-L5 (A03 Sec 4) rechecked, box-specific",
+    "KS Thm 1.9 with A03 p_T rate (inherited-tool caveat)"
+   ]
+  },
+  {
+   "name": "Theorem 2S (two-sided d^-1/8)",
+   "kind": "prose_lemma",
+   "statement": "K>=max(K_U+1,K_L), f=K d^(-1/8): both endpoint failure probabilities O(d^(-3/2)).",
+   "prose_status": "conditional",
+   "lean_status": "none",
+   "file": "round_parallel_lean/stretch/stretch_two_sided.md",
+   "declaration_name": null,
+   "axioms": null,
+   "remaining_assumptions": [
+    "as Theorems U', L'"
+   ]
+  },
+  {
+   "name": "stretch_window_conditional",
+   "kind": "lean_decl",
+   "statement": "\u2200 {C n0 Mbar A c q0 CG CT : \u211d} {d1 dR : \u2115}, 0 \u2264 C \u2192 0 \u2264 Mbar \u2192 0 < A \u2192 0 < c \u2192 0 < q0 \u2192 0 \u2264 CG \u2192 0 \u2264 CT \u2192 KSMomentForm C n0 \u2192 MainLemmaHyp Mbar d1 \u2192 HybridSmallBallHyp A c q0 dR \u2192 Upper.HGap \u2192 GaussMeanBoxHyp CG \u2192 LOOHansonWrightUniform \u2192 ExactifierUniform CT \u2192 \u2203 K, 0 < K \u2227 RelativeWindow fun d => K * \u2191d ^ (-(1/8))",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_conditional",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm C n0",
+    "MainLemmaHyp Mbar d1",
+    "HybridSmallBallHyp A c q0 dR",
+    "Upper.HGap",
+    "GaussMeanBoxHyp CG",
+    "LOOHansonWrightUniform",
+    "ExactifierUniform CT"
+   ]
+  },
+  {
+   "name": "stretch_window_of_large_K",
+   "kind": "lean_decl",
+   "statement": "same hypotheses, any K \u2265 1 with 196(A+3+C(1+9Mbar)) < K^2 and 196 CT \u221a(satC1 C Mbar CG + 1) < K \u2192 RelativeWindow (fun d => K * d^(-1/8))",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_large_K",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm C n0",
+    "MainLemmaHyp Mbar d1",
+    "HybridSmallBallHyp A c q0 dR",
+    "Upper.HGap",
+    "GaussMeanBoxHyp CG",
+    "LOOHansonWrightUniform",
+    "ExactifierUniform CT"
+   ]
+  },
+  {
+   "name": "stretch_windowSpec_conditional",
+   "kind": "lean_decl",
+   "statement": "as stretch_window_conditional with RelativeWindowSpec",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_windowSpec_conditional",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm C n0",
+    "MainLemmaHyp Mbar d1",
+    "HybridSmallBallHyp A c q0 dR",
+    "Upper.HGap",
+    "GaussMeanBoxHyp CG",
+    "LOOHansonWrightUniform",
+    "ExactifierUniform CT"
+   ]
+  },
+  {
+   "name": "upper_tendsto_zero_stretch",
+   "kind": "lean_decl",
+   "statement": "fitProb d (mPlus (fS K) d) \u2192 0",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.upper_tendsto_zero_stretch",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm",
+    "MainLemmaHyp",
+    "HybridSmallBallHyp",
+    "Upper.HGap"
+   ]
+  },
+  {
+   "name": "lower_tendsto_one_stretch",
+   "kind": "lean_decl",
+   "statement": "fitProb d (mMinus (fS K) d) \u2192 1",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.lower_tendsto_one_stretch",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm",
+    "MainLemmaHyp",
+    "GaussMeanBoxHyp",
+    "LOOHansonWrightUniform",
+    "ExactifierUniform"
+   ]
+  },
+  {
+   "name": "sat_rate / inv_sqrt_le_betaS / feature_term_le / barrier_term_le / inv_n_betaS_sq_le / fS_sq / betaS_sq_mul_sqrt / sq_gammaS_betaS_sq / gammaS_mul",
+   "kind": "lean_decl",
+   "statement": "scalar parameter steps at beta=d^(-1/4), gamma=d^(-4/3)L^(-2/3), f=K d^(-1/8)",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.sat_rate / inv_sqrt_le_betaS / feature_term_le / barrier_term_le / inv_n_betaS_sq_le / fS_sq / betaS_sq_mul_sqrt / sq_gammaS_betaS_sq / gammaS_mul",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "phiVal_le_phiDB_box / featArr_sampleSmul / std_preimage_le / hybridLaw_allW",
+   "kind": "lean_decl",
+   "statement": "model bridges (closed box vs barrier box; std vs repository sample; all-W hybrid law)",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.phiVal_le_phiDB_box / featArr_sampleSmul / std_preimage_le / hybridLaw_allW",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KSMomentForm",
+   "kind": "interface",
+   "statement": "Theorem 2.9' (moment form) on AdmissiblePair domains, fixed laws gaussianSample/frobGaussSample, premise LOOScaleMoments (H_M) over hybridLaw",
+   "prose_status": "proved (prose) / cited",
+   "lean_status": "named Prop hypothesis (definition compiled)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.KSMomentForm",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "MainLemmaHyp",
+   "kind": "interface",
+   "statement": "Main Lemma: LOOScaleMoments with M1=M2=Mbar for d\u2265d1, n\u2265d^2/8, \u03b2\u22651/d, \u03b3>0",
+   "prose_status": "proved (prose) / cited",
+   "lean_status": "discharged from HybridSmallBallHyp (mainLemma_of_smallBall)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.MainLemmaHyp",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "HybridSmallBallHyp",
+   "kind": "interface",
+   "statement": "\u2200 d n, dR \u2264 d \u2192 d^2/9 \u2264 n \u2192 \u2200 p i, hybridLaw d n p {Z | \u00ac SmallBallGoodAbsLOO A c Z i} \u2264 ofReal (Cf * exp (-(q0*d))) (agreed with A10)",
+   "prose_status": "proved (prose) / cited",
+   "lean_status": "named Prop hypothesis (definition compiled)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.HybridSmallBallHyp",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "GaussMeanBoxHyp",
+   "kind": "interface",
+   "statement": "Step S1 (FIT_G + KS 2.11 in expectation) under frobGaussSample",
+   "prose_status": "proved (prose) / cited",
+   "lean_status": "named Prop hypothesis (definition compiled)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.GaussMeanBoxHyp",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "LOOHansonWrightUniform",
+   "kind": "interface",
+   "statement": "LOO_RESIDUAL (L3), M independent of K",
+   "prose_status": "proved (prose) / cited",
+   "lean_status": "named Prop hypothesis (definition compiled)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.LOOHansonWrightUniform",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "ExactifierUniform",
+   "kind": "interface",
+   "statement": "KS Thm 1.9, one constant for all m \u2264 3d^2/10",
+   "prose_status": "proved (prose) / cited",
+   "lean_status": "named Prop hypothesis (definition compiled)",
+   "file": "tighter/stretch_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.ExactifierUniform",
+   "axioms": null,
+   "remaining_assumptions": [
+    "not proved in Lean"
+   ]
+  },
+  {
+   "name": "mainLemma_of_smallBall",
+   "kind": "lean_decl",
+   "statement": "0<A \u2192 0<c \u2192 0\u2264Cf \u2192 0<q0 \u2192 HybridSmallBallHyp A c Cf q0 dR \u2192 MainLemmaHyp (mainConst A c Cf q0) (max dR 1)",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_main_lemma.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.mainLemma_of_smallBall",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "HybridSmallBallHyp"
+   ]
+  },
+  {
+   "name": "stretch_window_of_smallBall",
+   "kind": "lean_decl",
+   "statement": "stretch_window_conditional with MainLemmaHyp removed: KSMomentForm, HybridSmallBallHyp, Upper.HGap, GaussMeanBoxHyp, LOOHansonWrightUniform, ExactifierUniform \u2192 \u2203 K>0, RelativeWindow (fun d => K*d^(-1/8))",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_main_lemma.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_smallBall",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm",
+    "HybridSmallBallHyp",
+    "Upper.HGap",
+    "GaussMeanBoxHyp",
+    "LOOHansonWrightUniform",
+    "ExactifierUniform"
+   ]
+  },
+  {
+   "name": "rowLaw_trace_pow8 (featLaw_trace_pow8, frobGaussPoint_trace_pow8)",
+   "kind": "lean_decl",
+   "statement": "E (Tr Z)^8 \u2264 K8 = 8!\u00b74^8\u00b74 for both row laws (chi-square / Gaussian MGF)",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_trace_moments.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.rowLaw_trace_pow8 (featLaw_trace_pow8, frobGaussPoint_trace_pow8)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "frobGaussSample_eq_refFeatureSample, frobGaussPoint_eq_gaussRow",
+   "kind": "lean_decl",
+   "statement": "frobGaussSample d n = refFeatureSample d n; frobGaussPoint d = (stdGaussian (MatE d)).map gaussRow",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_gauss_law.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.frobGaussSample_eq_refFeatureSample, frobGaussPoint_eq_gaussRow",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "hGapNear_holds",
+   "kind": "lean_decl",
+   "statement": "HGapNear (GAP_G at m\u208a), from gap_final_unconditional",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_discharge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.hGapNear_holds",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "gaussMeanBoxHyp_holds",
+   "kind": "lean_decl",
+   "statement": "GaussMeanBoxHyp 1252 (Step S1), from fit_final_unconditional + A03 box lemmas",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_discharge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.gaussMeanBoxHyp_holds",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "looHansonWrightUniform_holds",
+   "kind": "lean_decl",
+   "statement": "LOOHansonWrightUniform, from A03's looChaos_failure_le",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_discharge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.looHansonWrightUniform_holds",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "exactifierUniform_of_KS",
+   "kind": "lean_decl",
+   "statement": "KSUpperUniform C \u2192 KS44Uniform (5K) C44 \u2192 KSLightTailUniform K \u03b3 (5K) \u2192 ExactifierUniform (exConst C K \u03b3 C44)",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_discharge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.exactifierUniform_of_KS",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSUpperUniform",
+    "KS44Uniform",
+    "KSLightTailUniform"
+   ]
+  },
+  {
+   "name": "stretch_window_of_KS",
+   "kind": "lean_decl",
+   "statement": "KSMomentForm, HybridSmallBallHyp, KSUpperUniform, KS44Uniform, KSLightTailUniform \u2192 \u2203 K'>0, RelativeWindow (fun d => K'*d^(-1/8))",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_discharge.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_KS",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm",
+    "HybridSmallBallHyp",
+    "KSUpperUniform",
+    "KS44Uniform",
+    "KSLightTailUniform"
+   ]
+  },
+  {
+   "name": "ksMeanBound_std_moment",
+   "kind": "lean_decl",
+   "statement": "KS (25) moment form in the shared formalism (stdGaussianSample/designMeasure, A04 pairing): from HybridSmallBallHyp + RowLocalG with M4=C8(S\u00b2+1) for the true LOO scale S (no measurability of S)",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_ks_moment.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.ksMeanBound_std_moment",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "RowLocalG input"
+   ]
+  },
+  {
+   "name": "ksMeanVarAt_of_rowInput",
+   "kind": "lean_decl",
+   "statement": "KSRowInputS C8 cV n0 \u2192 HybridSmallBallHyp \u2192 KSMeanVarAt (cmMom C8 cV mainConst) 2280 n0 (max dR 1)",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_ks_moment.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.ksMeanVarAt_of_rowInput",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSRowInputS"
+   ]
+  },
+  {
+   "name": "stretch_window_of_rowInput",
+   "kind": "lean_decl",
+   "statement": "KSRowInputS C8 cV n0 \u2192 KSUpperUniform CU \u2192 KS44Uniform (5K) C44 \u2192 KSLightTailUniform K \u03b3 (5K) \u2192 \u2203 K'>0, RelativeWindow (fun d => K'*d^(-1/8))",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_final.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_rowInput",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSRowInputS",
+    "KSUpperUniform",
+    "KS44Uniform",
+    "KSLightTailUniform"
+   ]
+  },
+  {
+   "name": "stretch_window_of_KS_final",
+   "kind": "lean_decl",
+   "statement": "KSMomentForm + uniform KS Section 3 \u2192 window (HybridSmallBallHyp from A10)",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_final.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_KS_final",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSMomentForm",
+    "KSUpperUniform",
+    "KS44Uniform",
+    "KSLightTailUniform"
+   ]
+  },
+  {
+   "name": "rowLocalG_mono, ksVarClauses, mean_transfer, measurable_phiDB, map_hybRowsG, mainDom",
+   "kind": "lean_decl",
+   "statement": "shared infrastructure (variance/MemLp/integrability unconditional; formalism transfers; pushforward of Lindeberg hybrids)",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_ks_moment.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.rowLocalG_mono, ksVarClauses, mean_transfer, measurable_phiDB, map_hybRowsG, mainDom",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ksRowInputS_holds",
+   "kind": "lean_decl",
+   "statement": "KSRowInputS 120 cVA10 64 (true LOO scale; A10's wiring/integrability/matching, A14's V)",
+   "prose_status": "proved",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_row_input.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.ksRowInputS_holds",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": []
+  },
+  {
+   "name": "stretch_window_of_KS3",
+   "kind": "lean_decl",
+   "statement": "KSUpperUniform CU \u2192 KS44Uniform (5K) C44 \u2192 KSLightTailUniform K \u03b3 (5K) \u2192 \u2203 K'>0, RelativeWindow (fun d => K'*d^(-1/8))",
+   "prose_status": "conditional",
+   "lean_status": "formalized (compiled, axioms checked)",
+   "file": "tighter/stretch_row_input.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.Stretch.stretch_window_of_KS3",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "remaining_assumptions": [
+    "KSUpperUniform",
+    "KS44Uniform",
+    "KSLightTailUniform"
+   ]
+  }
+ ]
+}

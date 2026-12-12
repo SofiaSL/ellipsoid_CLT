@@ -1,0 +1,113 @@
+{
+ "worker_id": "A10",
+ "task": "KSRowInput wiring (takeover from A02)",
+ "summary": "KSRowInput formalized unconditionally (nγ ≥ 64) on both (traceDomain, logDetBarrier) and every spectral box (boxDomain m M, boxBarrier m M), with C8 = 120, V = Vd d β, √V ≤ √2(√7500+1)/β·d√d. Hence UpperKSMeanInput and LowerKSMeanInput (cmOf 120 480 cVA10) 64 hold, and A03's two-sided window holds modulo only KSUpperHyp, KS44Hyp, KSLightTailHyp.",
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInput_upper_of_lev",
+   "file": "tighter/ks_row_input_wiring_conditional.lean",
+   "statement": "0<d → 0<n → 0<β → 0<γ → 64 ≤ n*γ → LevHyp d β V → KSRowInput (traceDomain d) logDetBarrier n β γ 120 V",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.scale_le_fRef",
+   "file": "tighter/ks_row_input_scale.lean",
+   "statement": "looValue attained at (θ⋆,b⋆) ∈ D ⇒ frobRidge θ⋆ + b⋆² ≤ fRef β x i / β (generic D, B with I ∈ D, B ≥ 0, B I = 0)",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.r4_le_M4_lawW",
+   "file": "tighter/ks_row_input_scale.lean",
+   "statement": "∫ (b⋆−⟨z,θ⋆⟩)⁴ ≤ 120((fRef/β)²+1) under lawW and lawG",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.r2_lawW",
+   "file": "tighter/ks_row_input_integrability.lean",
+   "statement": "r² integrable and ∫ r² = frobRidge θ + b² under both laws (θ Hermitian)",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.integrable_r2_div",
+   "file": "tighter/ks_row_input_integrability.lean",
+   "statement": "r²/(2(n+ℓ)) integrable for measurable ℓ ≥ 0",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.integrable_psiRowG_lawW",
+   "file": "tighter/ks_row_input_integrability.lean",
+   "statement": "psiRowG integrable under both laws (GenData)",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.levHyp_holds",
+   "file": "tighter/ks_row_input_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.levH_eq_ellZ",
+   "file": "tighter/ks_row_input_lev.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInput_of_local",
+   "file": "tighter/ks_row_input_wiring_conditional.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInput_box_of_lev",
+   "file": "tighter/ks_row_input_wiring_conditional.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInput_upper",
+   "file": "tighter/ks_row_input_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInput_box",
+   "file": "tighter/ks_row_input_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.upperKSMeanInput_holds : UpperKSMeanInput (cmOf 120 480 cVA10) 64",
+   "file": "tighter/ks_row_input_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.lowerKSMeanInput_holds : LowerKSMeanInput (cmOf 120 480 cVA10) 64",
+   "file": "tighter/ks_row_input_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.two_sided_window_of_hyps : (KSUpperHyp…) → (KS44Hyp…) → (KSLightTailHyp…) → ∃ K, 0 < K ∧ RelativeWindow (fK K)",
+   "file": "tighter/ks_row_input_final.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.KSRowInputA10.ksRowInputS_holds : Stretch.KSRowInputS 120 cVA10 64",
+   "file": "tighter/ks_row_input_stretch.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "build": {
+  "command": "flock locks; LEAN_NUM_THREADS=12 lake build tighter.ks_row_input_final",
+  "exit_code": 0
+ },
+ "conditional": [
+  "two_sided_window_of_hyps keeps A03's hypotheses hup, h44, hlt (not part of this task)"
+ ],
+ "open_gaps": [],
+ "interface_offers": [
+  "ksRowInput_upper_of_lev : 0<d → 0<n → 0<β → 0<γ → 64 ≤ n*γ → LevHyp d β V → KSMeanGen.KSRowInput (traceDomain d) logDetBarrier n β γ 120 V"
+ ],
+ "interface_requests": [
+  "Use n0 ≥ 64 in upperKSMeanInput_of_rowInput (needed by A05's local expansion)."
+ ],
+ "dependencies": [
+  "A14 tighter/ks_row_vgauss.lean (V_bound_both)",
+  "A05 ks_row_local_actual, ks_row_local_box",
+  "A02 ks_row_moments, ks_mean_v_adapter"
+ ],
+ "alptj_assessment": "T1 (full-order RIP / ‖X‖_op ≤ Cp for N ≤ A0 p²) and T2 (sparse Gram RIP) are the core ALPTJ chaining content: net arguments need e^{-cp²} (resp. e^{-c d log² d}) per-point tails, which Lipschitz concentration (L ~ √p) and Bernstein/Hanson–Wright (sub-exponential branch) do not give without ALPTJ's large/small-coordinate decomposition. Not taken; offered A04 self-contained lemmas from a written plan."
+}

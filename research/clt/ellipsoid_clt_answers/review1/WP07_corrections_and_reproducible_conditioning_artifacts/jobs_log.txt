@@ -1,0 +1,14 @@
+cond2_d12_rank1_0_200 3094
+cond2_d16_haar_0_200 3169
+cond2_d12_haar_0_200 2987
+cond2_d16_rank1_0_200 3200
+cond2_d24_rank1_0_200 3200
+cond2_d24_haar_0_200 3200
+cond2_d32_rank1_0_100 1600
+cond2_d32_haar_0_100 1600
+cond2_d32_rank1_100_200 1600
+cond2_d32_haar_100_200 1600
+cond2_d40_haar_0_100 1600
+cond2_d40_rank1_0_100 1600
+cond2_d40_haar_100_200 1600
+cond2_d40_rank1_100_200 1600

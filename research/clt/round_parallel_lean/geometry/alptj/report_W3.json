@@ -1,0 +1,58 @@
+{
+ "worker_id": "W3",
+ "summary": "L7 and L8 of the ALPTJ plan are formalized, and so is ALPTJ (5.2), r=1, as ALPTJ52. With W1's alptjNetExists and W1's L9 (alptj51c_of_alptj52), ALPTJ51c is unconditional: tighter.alptj_w3_final.alptj51c. All axioms are clean.",
+ "proved": [
+  "Paper corrections: α_k=√(2^{k+1}/m), since the floor costs a factor 2. The final constant is 36γ², not 6γ². W2's one-sided Lemma 5.2/5.3 events are made two-sided through sign-closed nets of mesh ε/2."
+ ],
+ "formalized": [
+  {
+   "name": "exists_dyadic_approx",
+   "file": "tighter/alptj_w3_approx.lean"
+  },
+  {
+   "name": "absD_le_of_net",
+   "file": "tighter/alptj_w3_approx.lean"
+  },
+  {
+   "name": "bm_le_of_net",
+   "file": "tighter/alptj_w3_approx.lean"
+  },
+  {
+   "name": "bm_of_net_event",
+   "file": "tighter/alptj_w3_boot.lean"
+  },
+  {
+   "name": "absD_le_split",
+   "file": "tighter/alptj_w3_decomp.lean"
+  },
+  {
+   "name": "alptj52_of_netExists : ALPTJNetExists → ALPTJ52",
+   "file": "tighter/alptj_w3_52.lean"
+  },
+  {
+   "name": "alptj52 : ALPTJ52",
+   "file": "tighter/alptj_w3_final.lean"
+  },
+  {
+   "name": "alptj51c : ALPTJ51c",
+   "file": "tighter/alptj_w3_final.lean"
+  }
+ ],
+ "axioms_file": "round_parallel_lean/geometry/alptj/axioms_W3.txt",
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.alptj_w3_final (exit 0)",
+ "exit_code": 0,
+ "conditional": [],
+ "open_gaps": [],
+ "interface_offers": [
+  "theorem alptj51c : ALPTJ51c (module tighter.alptj_w3_final)",
+  "theorem alptj52 : ALPTJ52",
+  "def ALPTJ52, ALPTJNetExists, alptjR, alptjGamma (tighter.alptj_w3_defs)"
+ ],
+ "interface_requests": [],
+ "notes": "Name clash with W1's alptjLam/alptjR_eq/alptjR_nonneg resolved by renaming W3's to w3Lam/w3R_eq/w3R_nonneg. Centering hypothesis of ALPTJ51c is not needed."
+}

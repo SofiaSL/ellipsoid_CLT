@@ -1,0 +1,16 @@
+'EllipsoidFitting.TighterWindow.gaussWidth_psdSphere_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.integral_coneSup_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.coneSup_sq_add_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.integral_frob_symPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.stdGaussianPi_map_embedMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.concentration_matE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.integral_sq_sub_le_matE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.goodZ_of_not_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.prob_badSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.fit_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.gap_final_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.gap_barrier_expectation_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.fit_final_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.le_integral_of_prob_lt_le' depends on axioms: [propext, Classical.choice, Quot.sound]

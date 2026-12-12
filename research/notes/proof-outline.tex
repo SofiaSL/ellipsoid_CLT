@@ -1,0 +1,1474 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+
+% ---------- operators and notation ----------
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cLs}{\mathcal{L}^{*}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\Pperp}{\Pi^{\perp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\corrd}{\operatorname{corr}_{\mathrm{dual}}}
+\newcommand{\Hor}{\mathrm{Hor}}
+\newcommand{\Init}{\mathrm{Init}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\sd}{\mathrm{sc}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\leaf}{\operatorname{leaf}}
+\newcommand{\lv}{\operatorname{lv}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\opnorm}[1]{\lVert #1\rVert_{\mathrm{op}}}
+\newcommand{\fnorm}[1]{\lVert #1\rVert_{F}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+% Lean names: typewriter, breakable after underscores
+\DeclareRobustCommand{\lean}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
+\newcommand{\mods}[1]{\mbox{\textsf{#1}}}
+\setlength{\emergencystretch}{2.5em}
+\setcounter{tocdepth}{1}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\newtheorem{hypothesis}[theorem]{Hypothesis record}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{heuristic}{heuristic}{heuristics}
+\crefname{hypothesis}{hypothesis record}{hypothesis records}
+
+\newcommand{\where}[1]{\par\smallskip\noindent{\footnotesize\raggedright\textit{In Lean:} #1\par}\smallskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Lean proof of the sharp ellipsoid-fitting threshold:\\[2pt] an outline\par}
+\vspace{6pt}
+{\large Outline of the formalization in \texttt{Ellipsoid-formalization} \quad October 2026\par}
+\end{center}
+\vspace{2pt}
+
+\begin{abstract}
+This note explains the Lean~4/Mathlib formalization of the sharpened phase transition for
+ellipsoid fitting (de la Cerda, Potechin, Tulsiani, Xu, arXiv:2608.12415, and the October 2026
+note \emph{Quantitative Sharpening of the Vanishing Slack}). For each fixed $\eta>0$ the formal
+theorems say that $m$ i.i.d.\ $\mathcal N(0,I_d/d)$ points lie on a common centered ellipsoid with
+probability tending to $1$ when $m\le d^2/4-f(d)$, and with probability tending to $0$ when
+$m\ge d^2/4+f(d)$, where $f(d)=d^2(\log\log d)^\eta/(\log d)^{3/4}$. Both sides are proved
+\emph{conditionally} on explicit records that encode the paper's random graph-matrix and
+Marchenko--Pastur estimates (and, on the negative side, an operator-norm bound on $\Pi^\perp I$
+that the paper does not prove). Everything else is proved from the standard axioms: the activation
+polynomial, the graph expansions, hereditary truncation, the combinatorics of the variance,
+calibration, both witnesses, duality, PSD perturbation and the probability bookkeeping. For each
+component we say first why it works, then give the precise statement, then say where it lives in
+Lean.
+\end{abstract}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!40!black,title=The proof in a nutshell,fonttitle=\bfseries,fontupper=\small,left=4pt,right=4pt,top=2pt,bottom=2pt]
+Fix the relative slack and a degree parameter
+\[
+\eps=\frac{(\log\log d)^\eta}{(\log d)^{3/4}},\qquad K\asymp\frac{(\log d)^{1/4}}{(\log\log d)^{\eta/3}} .
+\]
+Here $\tau\asymp\eps/(K^2\log\log d)$ is a spectral margin, $C=b_0(p)$ is the constant Chebyshev
+coefficient of the activation, $\cR$ is the least-norm correction ($\cL(I-\cR)=\one$), $\corr$ is
+the affine correction that kills constraint violations, $\gamma=2m/d^2$ and $\rho=(1-\gamma)/\gamma$
+(\cref{sec:statement,sec:heur}).
+\begin{enumerate}[leftmargin=*]
+\item \emph{Activation.} Take an explicit polynomial $p$ of degree $12K+2$ with three properties:
+its linear Chebyshev coefficient is exactly $1$; its nonlinear mass $A=\E_\sd p^2-1$ satisfies
+$1\le A\le1+\eps/4$; and $p\ge c\,\eps$ on $[-(2+\tau),2+\tau]$.
+\item \emph{Expansion.} Write the primal fixed point $Q\approx -C\cR+\corr(H(Q))$, where
+$H(Q):=\sum_{j\ge2}b_jU_j(Q/2)$, as a signed sum of
+Hermite graph matrices indexed by decorated trees. Keep only the trees of total size
+$\le\lceil C_{\mathrm{cut}}K\rceil$. At $m_-=\lfloor d^2/(2(1+A))\rfloor$ the squared coefficients form an exactly
+(sub)critical Galton--Watson law. Hence $Q$ has leading variance in $[1-o(\eps/K^4),1]$ (the $K^4$
+is the cost of comparing degree-$D$ Chebyshev polynomials at a variance $\sigma\ne1$), and
+(granting the paper's graph-matrix estimates) $\opnorm{Q}\le2+\tau$ with high probability.
+\item \emph{Primal witness.} The matrix $\Lambda=I-\cR+(C(1-\gamma))^{-1}\Pperp H$ satisfies all
+constraints exactly by algebra. If $Q$ solved the fixed point exactly, $\Lambda$ would be
+$C^{-1}p(Q)$. In fact $\Lambda=C^{-1}(p(Q)-E)$, where $E$ is a horizon error plus
+\emph{one} recursion-step error minus \emph{one} first-exit residual. Each piece is $o(\eps)$ with
+high probability, so $\Lambda\succeq C^{-1}(c\eps-o(\eps))I\succeq0$.
+\item \emph{Dual witness.} The mirror construction at $m_+=\lceil(1+\eps/2)d^2/4\rceil$ gives a PSD
+certificate $\Pi I+c_R\cR+Z\in\cS$. Its objective is about $d-c_R\fnorm{\cR}^2\approx d(1-c_R/\rho)<0$,
+because $c_R\ge\rho(1+\eps/400)$.
+\item \emph{Bookkeeping.} A union bound over six (primal) or seven (dual) failure events gives the
+result at $m_\pm$. One of the events is ``$M$ singular'', which has probability $0$ by dimension
+counting. Monotonicity in $m$ extends the result to every $m$ outside the window.
+\end{enumerate}
+\end{tcolorbox}
+
+\clearpage
+{\small\tableofcontents}
+
+%=====================================================================
+\section{The statement}\label{sec:statement}
+%=====================================================================
+
+\subsection{Model}
+A sample is $v=(v_1,\dots,v_m)$, $v_i\in\R^d$, drawn i.i.d.\ from $\mathcal N(0,I_d/d)$, so that
+$\|v_i\|^2\approx1$. A \emph{fit} is a matrix $\Lambda\in\Sym_d$ with
+\[
+\Lambda\succeq0\qquad\text{and}\qquad v_i^\top\Lambda v_i=1\quad(1\le i\le m).
+\]
+This is an origin-centered ellipsoid through all points, and degenerate (singular) $\Lambda$ are
+allowed. Write $\mathrm{fitProb}(d,m)$ for the probability that a fit exists.
+
+\where{\mods{main/definitions.lean}: \lean{IsFittingEllipsoid}, \lean{HasEllipsoidFit} (points have type
+\lean{Fin m -> Fin d -> R}), \lean{gaussianPoint} (product of $d$ copies of
+\lean{gaussianReal 0 (1/d)}), \lean{gaussianSample}, \lean{fitProb}; \mods{model/basic.lean}: \lean{noFitProb}.}
+
+The SDP objects used throughout are the following. Here $\ip AB=\Tr(A^\top B)$ is the Frobenius
+inner product.
+\begin{gather*}
+\cL(X)_i=v_i^\top Xv_i,\qquad \cLs(w)=\sum_iw_i\,v_iv_i^\top,\\
+M=\cL\cLs,\quad M_{ij}=\ip{v_i}{v_j}^2,\qquad \cS=\mathrm{span}\{v_iv_i^\top\}=\mathrm{range}\,\cLs .
+\end{gather*}
+The other recurring objects are:
+\begin{itemize}
+\item the deviation $\eta=\cL(I)-\one$, i.e.\ $\eta_i=\|v_i\|^2-1$;
+\item the projection $\Pi=\cLs M^{-1}\cL$ onto $\cS$, and $\Pperp=\mathrm{id}-\Pi$;
+\item the least-norm correction $\cR=\cLs M^{-1}\eta$;
+\item the aspect ratio $\gamma=2m/d^2$ and the dual ratio $\rho=(1-\gamma)/\gamma$.
+\end{itemize}
+The threshold $m=d^2/4$ is $\gamma=1/2$, i.e.\ $\rho=1$.
+\where{\mods{linalg/defs.lean}: \lean{constraintMap}, \lean{liftMap}, \lean{gramMatrix}, \lean{rankOneSpan},
+\lean{eta}, \lean{projS}, \lean{projPerp}, \lean{calR}, \lean{aspect}, \lean{dualRatio}. When $M$ is
+singular, Mathlib's inverse returns $0$, so $\Pi=0$ and $\cR=0$ are junk values. Every lemma that
+uses the projection carries the hypothesis \lean{IsUnit (gramMatrix v).det}.}
+
+\subsection{The slack and the main theorems}
+Fix $\eta>0$. (This $\eta$ is a rate exponent; it is unrelated to the vector $\eta$ above. In
+\mods{main.lean} the exponent is written $\varepsilon$, not to be confused with the relative slack
+$\eps$ below; the proof files call it $\eta$, as here.) Set
+\[
+f(d)=\frac{d^2(\log\log d)^\eta}{(\log d)^{3/4}},\qquad
+\eps(d)=\frac{f(d)}{d^2}=\frac{(\log\log d)^\eta}{(\log d)^{3/4}},\qquad\text{so}\qquad
+\frac{d^2}{4}\mp f(d)=(1\mp4\eps)\frac{d^2}{4}.
+\]
+The proof works with the narrower gap $\eps d^2/4=f/4$, i.e.\ at $(1\mp\eps)d^2/4$. Since $\eta>0$
+is arbitrary, constant factors in $f$ make no difference.
+
+\begin{theorem}[positive side; \lean{sharpened\_threshold\_positive}]\label{thm:pos}
+Fix $\eta>0$ and assume the two graph records of \cref{sec:prob}: for every $d$,
+\lean{OriginalGraphEstimates} at $(d,m_-(d),q(d),\gamma_-(d))$, and \lean{OriginalGraphRateBounds}
+for this family (Lean binders \lean{IP}, \lean{RP}). Then for every sequence $m(d)$ with
+$m(d)\le d^2/4-f(d)$ for all large $d$,
+\[
+\Prob\bigl[\exists\,\Lambda\succeq0:\ v_i^\top\Lambda v_i=1\ \forall i\le m(d)\bigr]\longrightarrow1 .
+\]
+\end{theorem}
+
+\begin{theorem}[negative side; \lean{sharpened\_threshold\_negative}]\label{thm:neg}
+Fix $\eta>0$. Assume the same two records at $(d,m_+(d),q(d),\gamma_+(d))$ (Lean binders
+\lean{ID}, \lean{RD}) and \lean{OriginalDualBounds} (binder \lean{G}). Then for every $m(d)$ with
+$m(d)\ge d^2/4+f(d)$ for all large $d$, the fit probability tends to $0$.
+\end{theorem}
+
+Here $m_\pm$ and $\gamma_\pm=2m_\pm/d^2$ are the specific sample sizes of the canonical setup
+\lean{sharpenedSetup} (\cref{sec:params}), and the trace order $q(d)$ is an explicit function of
+$\eta$ and $d$. The setup's three constants (degree multiplier, cutoff constant, floor) are chosen by
+\lean{Classical.choice} from existence proofs. The size $m_-$ depends on them through the degree;
+$m_+$ and $q$ do not. The hypotheses therefore concern one fixed setup. Its sizes satisfy
+$m_-\ge d^2/4-f(d)$ and $m_+\le d^2/4+f(d)$ for large $d$, and every other $m$ follows by
+monotonicity.
+
+\subsection{The hypotheses in plain words}
+The three records are hypotheses of the theorems; no instance of them is constructed. They are
+stated precisely in \cref{sec:prob}.
+\lean{OriginalGraphEstimates} (\mods{main/definitions.lean}) consists of four per-input
+probability statements about concrete Hermite graph matrices: a high-moment bound
+$\E\Tr Q_f^{2q}\le d(2\sqrt{\lv_\gamma(f)}+\text{nonideal})^{2q}$ for finite proper expansions,
+where $\lv_\gamma$ is the leading variance of \cref{subsec:lv}; a
+semicircle-concatenation estimate; a vertical estimate (the alternating Marchenko--Pastur stem
+expansion approximates the exact affine correction $-\corr$); and a seed estimate (the same
+expansion over the $h_2$ leaf approximates $\cR$).
+\lean{OriginalGraphRateBounds} (\mods{main/definitions.lean}) gives quantitative rates at the
+chosen trace order, with one constant and one geometric ratio $<1$ fixed across $d$. It also
+asserts $0\le\gamma\le3/4$; this field is redundant, since the setup proves it for $\gamma_\pm$.
+\lean{OriginalDualBounds} (\mods{main/definitions.lean}; negative side only) asserts
+$\opnorm{\Pperp I}=o(\eps)$, a bound absent from the paper (\lean{docs/paper-notes.md}~\S1.1), and
+the concentration of the dual objective terms for the actual dual construction.
+
+\subsection{What is not claimed}
+\begin{itemize}
+\item Nothing is claimed inside the window $d^2/4\pm f(d)$, in particular at $m=d^2/4$.
+\item The endpoint $\eta=0$ is not claimed. The condition $\eta>0$ is exactly what gives
+$K^4=o(\log d)$ (\cref{sec:heur}).
+\item Strong duality and non-degenerate ellipsoids are not formalized. Only the soundness direction of
+weak duality is used.
+\item The exact finite-$d$ Gaussian covariance of graph matrices is not formalized. The moment
+hypothesis is phrased with a combinatorial \emph{leading} (paired-label) variance (\cref{sec:comb}).
+\end{itemize}
+
+\subsection{Faithfulness checks}
+These are proved. The first three are off the main chain (\mods{model/invariance.lean}); the
+measurability of the fit event (\mods{model/measurable.lean}) is used in \cref{sec:reductions}.
+\begin{itemize}
+\item The same probabilities arise for i.i.d.\ vectors with law \lean{multivariateGaussian 0 (I/d)}
+on Mathlib's \lean{EuclideanSpace} (\lean{fitProb\_eq\_euclidean}, \lean{noFitProb\_eq\_euclidean}).
+\item By scale invariance, they also arise under standard normals (\lean{fitProb\_eq\_std}).
+\item Requiring $\Lambda$ symmetric costs nothing (\lean{hasEllipsoidFit\_iff\_nonsymm}).
+\item The fit event is Borel (\lean{measurableSet\_hasEllipsoidFit}).
+\end{itemize}
+All axioms are standard. The script \lean{scripts/check\_axioms.lean} checks that only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} occur.
+
+%=====================================================================
+\section{Architecture at a glance}\label{sec:arch}
+%=====================================================================
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center,
+    font=\scriptsize, execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax},
+    text width=3.5cm, inner sep=3pt, fill=blue!4, anchor=north},
+  hyp/.style={box, dashed, thick, draw=orange!70!black, fill=orange!8},
+  goal/.style={box, fill=green!8},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick},
+  harr/.style={arr, dashed, thick, draw=orange!70!black}]
+% row 1: inputs
+\node[box] (act) at (0,0) {\textbf{Activation polynomial} $p_K$\\ degree $12K+2$, $b_1=1$\\ $A\le1+\eps/4$, floor $c\,\eps$\\[2pt] \textsf{quantitative/localized\_*}};
+\node[box] (br) at (4.15,0) {\textbf{Branching \& calibration}\\ GW barrier, cutoff $\lceil C_{\mathrm{cut}}K\rceil$\\ $m_\pm$; $c_R\ge\rho(1+\eps/400)$\\[2pt] \textsf{branching, calibration}};
+\node[box] (gr) at (8.3,0) {\textbf{Graph combinatorics}\\ cactus encoding, orbit count\\ first-exit cancellation\\ leading var.\ $=$ GW mass\\[2pt] \textsf{graph/first\_exit, cactus,}\\ \textsf{orbit\_equality}};
+\node[hyp] (orig) at (12.45,0) {\textbf{Original graph/MP estimates}\\ moment, semicircle,\\ vertical, seed; rates\\[2pt] \textsf{OriginalGraphEstimates}\\ \textsf{OriginalGraphRateBounds}};
+% row 2
+\node[box, text width=3.9cm] (setup) at (2.075,-2.75) {\textbf{Setup \& truncation certificate}\\ residual var.\ $\le K^{-16}$\\ retained var.\ $\in[1-\mathrm{defect},1]$\\[2pt] \textsf{sharpened\_setup}};
+\node[box] (cc) at (10.375,-2.75) {\textbf{Construction control}\\ $\|Q\|\le2+\tau$; horizon, seed,\\ vertical, boundary radii $o(\eps)$\\[2pt] \textsf{ConstructionControl}};
+% row 3
+\node[box] (pw) at (2.075,-5.75) {\textbf{Primal witness}\\ $\Lambda=I-\cR+\frac{\Pi^\perp H}{C(1-\gamma)}$\\ exact constraints; Weyl step\\[2pt] \textsf{duality, size\_witness}};
+\node[box] (dw) at (7.9,-5.75) {\textbf{Dual witness}\\ $\Pi I+c_R\cR+Z\in\cS$\\ PSD; objective $<0$\\[2pt] \textsf{duality, size\_threshold}};
+\node[hyp] (db) at (12.45,-5.75) {\textbf{Original dual bounds}\\ $\|\Pi^\perp I\|=o(\eps)$\\ objective concentration\\[2pt] \textsf{OriginalDualBounds}};
+% row 4
+\node[box, text width=8.6cm] (ub) at (5.0,-8.2) {\textbf{Union bound} over 6 (primal) / 7 (dual) failure events, with outer measures;\\ $M$ invertible a.s.\ (dimension count) $\Rightarrow$ fit w.h.p.\ at $m_-$, no fit w.h.p.\ at $m_+$\\[2pt] \textsf{asymptotics, random\_matrix/dimension\_count, graph/size\_threshold}};
+% row 5
+\node[box] (mono) at (2.075,-10.7) {\textbf{Monotonicity in $m$}\\ prefix coupling\\[2pt] \textsf{model/monotone}};
+\node[goal, text width=4.6cm] (thm) at (7.9,-10.7) {\textbf{Main theorems}\\ fitProb $\to1$ if $m\le d^2/4-f$\\ fitProb $\to0$ if $m\ge d^2/4+f$\\[2pt] \textsf{main, quantitative/sharpened\_main}};
+% legend
+\node[box, text width=1.5cm, minimum height=0.45cm] (l1) at (12.45,-10.7) {proved};
+\node[hyp, text width=1.5cm, minimum height=0.45cm] (l2) at (12.45,-11.5) {assumed};
+% arrows
+\draw[arr] (act.south) -- (setup.north west);
+\draw[arr] (br.south) -- ([xshift=-6mm]setup.north east);
+\draw[arr] (gr.south west) -- (setup.north east);
+\draw[arr] (gr.south) -- (cc.north west);
+\draw[harr] (orig.south) -- (cc.north east);
+\draw[arr] (setup.east) -- (cc.west);
+% a bus: setup and construction control both feed both witnesses
+\coordinate (busL) at (3.3,-5.3);
+\coordinate (busR) at (9.2,-5.3);
+\draw[semithick] (setup.south -| busL) -- (busL) -- (busR) -- (cc.south -| busR);
+\fill (busL) circle (1.1pt);
+\fill (busR) circle (1.1pt);
+\draw[arr] (busL) -- (pw.north -| busL);
+\draw[arr] (busR) -- (dw.north -| busR);
+\draw[harr] (db.west) -- (dw.east);
+\draw[arr] (pw.south) -- (pw.south |- ub.north);
+\draw[arr] (dw.south) -- (dw.south |- ub.north);
+\draw[arr] (ub.south -| mono.north) -- (mono.north);
+\draw[arr] (ub.south -| thm.north) -- (thm.north);
+\draw[arr] (mono.east) -- (mono.east -| thm.west);
+\end{tikzpicture}
+\caption{Flow of the formal proof. Solid boxes are proved from the standard axioms. Dashed
+boxes are hypothesis records encoding the paper's probabilistic estimates. ``Construction control''
+is a \emph{derived} conclusion, proved from the dashed records and the proved certificate.}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{Roadmap.}
+The proof has a deterministic core surrounded by probability bookkeeping. \Cref{sec:heur} explains
+heuristically where $d^2/4$ and $(\log d)^{-3/4}$ come from. \Cref{sec:reductions} reduces the
+theorem to two sample sizes $m_\pm$, using monotonicity, almost-sure invertibility of $M$, and a
+union bound that needs no measurability. \Cref{sec:primal,sec:dual} give the two witnesses: both
+lie exactly in the right affine space by algebra, and both are PSD as soon as finitely many
+operator-norm errors fit under the floor of the activation, which \cref{sec:activation} builds.
+\Cref{sec:branching} writes the fixed point $Q$ as a hereditarily truncated sum over decorated
+trees, with a single first-exit residual, and \cref{sec:comb} shows that the leading variance of
+that expansion is exactly a Galton--Watson probability. \Cref{sec:prob} explains how the assumed
+graph-matrix estimates make every error radius $o(\eps)$, and \cref{subsec:assembly} assembles the
+main theorems from the pieces. \Cref{sec:params} collects the parameters, and
+\cref{sec:boundary} summarizes the assumption boundary.
+
+%=====================================================================
+\section{\texorpdfstring{Why $d^2/4$, and where the slack comes from}{Why d\textasciicircum 2/4, and where the slack comes from}}\label{sec:heur}
+%=====================================================================
+
+The calculations in this section are heuristics; they are not formal statements. They explain where
+the numbers in the formal proof come from.
+
+\subsection{Degrees of freedom, and the obvious feasible point}
+\begin{heuristic}[counting]
+The space $\Sym_d$ has dimension $d(d+1)/2\approx d^2/2$, and almost surely $\dim\cS=m$. Hence
+$\gamma=2m/d^2$ is the fraction of $\Sym_d$ filled by $\cS$, and a ``generic'' $H$ has
+$\fnorm{\Pi H}^2\approx\gamma\fnorm H^2$. Linear feasibility alone would allow $m$ up to $d^2/2$. The
+positivity constraint is what halves this.
+\end{heuristic}
+The natural guess $\Lambda=I$ has $\cL(I)=\one+\eta$ with $\eta_i\approx\pm\sqrt{2/d}$. The matrix
+$\cR$ is the least-Frobenius-norm element of $\cS$ with $\cL\cR=\eta$, so $I-\cR$ satisfies the
+constraints exactly. However $\opnorm{\cR}=\Theta(1)$, so $I-\cR$ is in general not PSD. One must add something
+in $\ker\cL=\cS^\perp$ that restores positivity. The paper's idea, which the formalization follows,
+is to add $\Pperp$ of a nonlinear function of a well-chosen random matrix.
+
+\subsection{The correction maps and their variance gain}
+Define
+\[
+\corr(H)=\frac{\gamma H-\Pi H}{1-\gamma},\qquad \corrd(H)=\frac{\Pi H-\gamma H}{\gamma}=-\rho\,\corr(H).
+\]
+Thus $\corr=-\mathrm{id}$ on $\cS$ and $\frac{\gamma}{1-\gamma}\mathrm{id}$ on $\cS^\perp$, so
+$H+\corr H=(1-\gamma)^{-1}\Pperp H\in\ker\cL$: adding $\corr H$ kills the constraint violation of
+$H$. Dually, $H+\corrd H=\gamma^{-1}\Pi H\in\cS$.
+\begin{heuristic}[variance gain]
+For generic $H$,
+$\fnorm{\corr H}^2\approx\gamma\fnorm H^2+\bigl(\tfrac{\gamma}{1-\gamma}\bigr)^2(1-\gamma)\fnorm H^2
+=\tfrac{\gamma}{1-\gamma}\fnorm H^2$.
+So $\corr$ multiplies variance by $\gamma/(1-\gamma)$, and $\corrd$ multiplies it by
+$\rho^2\cdot\frac{\gamma}{1-\gamma}=\rho$.
+\end{heuristic}
+
+\subsection{Branching criticality}
+Write the activation in the orthonormal basis $U_j(x/2)$ of $L^2$ of the semicircle law $\mu_\sd$ on
+$[-2,2]$:
+\[
+p(x)=C+x+\sum_{j\ge2}b_jU_j(x/2),\qquad A:=C^2+\sum_{j\ge2}b_j^2=\E_\sd p^2-1 .
+\]
+The primal construction looks for a random matrix $Q$ with semicircular behavior on $[-2,2]$ (unit
+variance) solving
+\[
+Q\;\approx\;-C\cR+\corr\bigl(H(Q)\bigr),\qquad H(Q):=\textstyle\sum_{j\ge2}b_j\,U_j(Q/2).
+\]
+Here is the whole idea in one line. Since $p(Q)=CI+Q+H(Q)$ exactly, if the fixed-point equation
+held exactly we would have
+\[
+C^{-1}p(Q)=I+C^{-1}(Q+H)=I-\cR+C^{-1}(H+\corr H)=I-\cR+\frac{\Pperp H}{C(1-\gamma)} .
+\]
+The right side satisfies $\cL(\cdot)=\one$ for free, because $\cL(I-\cR)=\one$ and $\cL\Pperp=0$.
+The left side is PSD as soon as $p\ge0$ on the spectrum of $Q$. The formal proof takes the right
+side as the \emph{definition} of the witness (\cref{prop:closed}), so feasibility is exact. The only
+cost of solving the equation approximately is three operator-norm errors in the PSD step
+(\cref{subsec:split}).
+\begin{heuristic}[criticality]\label{heur:crit}
+Measure variance by $\fnorm{\cdot}^2/d$, so that a semicircular matrix on $[-2,2]$ has variance
+$1$. In the free-probability picture a degree-$j$ word in a semicircular element of variance
+$\sigma$ has variance $\sigma^j$. The seed has variance
+$\fnorm{C\cR}^2/d\approx C^2\gamma/(1-\gamma)=C^2/\rho$, the same gain as one application of
+$\corr$. (This is the paper's estimate $\fnorm\cR^2\approx d/\rho$; it reappears in the dual
+objective, \cref{sec:dual}.) With the gain $\gamma/(1-\gamma)$ of $\corr$, the variance satisfies
+\[
+\sigma=\frac{\gamma}{1-\gamma}\Bigl(C^2+\sum_{j\ge2}b_j^2\sigma^j\Bigr).
+\]
+Unit variance $\sigma=1$ is consistent iff $\frac{\gamma}{1-\gamma}A=1$, i.e.\ $\gamma=1/(1+A)$.
+Both sides of $\sigma=1$ matter. If $\sigma>1$, the spectrum of $Q$ leaves $[-2,2]$. If $\sigma<1$,
+proper concatenations of $Q$ follow the variance-$\sigma$ Chebyshev polynomials $P^{(\sigma)}_j$,
+not $U_j(x/2)$, and the activation is off by about $|1-\sigma|D^4$ (\cref{subsec:control}). As every
+error must be $o(\eps)$ (\cref{subsec:34}), the proof needs $\sigma\in[1-o(\eps/K^4),1]$. Hence
+$m_-=\lfloor d^2/(2(1+A))\rfloor$ sits exactly at the critical point, rounded down, and the
+truncation and rounding losses are tracked carefully (\cref{subsec:mass}).
+\end{heuristic}
+
+\begin{heuristic}[why $A\ge1$, and $F=2x_+$]
+Let $F(x)=2x_+$. Then $\E_\sd[xF]=1$, $C_F=8/(3\pi)$, $\E_\sd F^2=2$, so $A_F=1$. For every
+continuous $p$ with linear coefficient $1$ one has the exact identity
+\[
+A-1=\E_\sd(p-F)^2+4\,\E_\sd[x_-\,p],
+\]
+and the right side is $\ge0$ when $p\ge0$ on $[-2,2]$ (this is proved,
+\lean{one\_le\_activationMass}; only $[-2,0]$ is really needed, since $x_-=0$ on $[0,2]$).
+Since $\gamma_c=1/(1+A)\le1/2$, the primal construction can never pass $m=d^2/4$, and it approaches
+$d^2/4$ exactly as $A\to1$. The threshold is the variance-normalization condition at $A=1$.
+\end{heuristic}
+
+\subsection{The dual mirror}
+On the dual side $W\approx Cc\,\cR+\corrd(\cdot)=Cc\,\cR-\rho\corr(\cdot)$. The coefficients
+become $(Cc,\rho b_2,\rho b_3,\dots)$, while the gain $\gamma/(1-\gamma)=1/\rho$ of $\corr$ is
+unchanged. Unit variance therefore requires $\rho^{-1}(C^2c^2+\rho^2(A-C^2))=1$, which forces
+\[
+c=c_R=\sqrt{\rho\bigl(1-\rho(A-C^2)\bigr)/C^2},\qquad c_R^2-\rho^2=\frac{\rho(1-\rho A)}{C^2}.
+\]
+The one-line idea mirrors the primal one: if $W=Cc\,\cR+\corrd(H(W))$ held exactly, then
+$C^{-1}p(W)-\Pperp I=\Pi I+c\cR+\Pi H/(\gamma C)$, which lies in $\cS$.
+\Cref{sec:dual} shows that the refutation objective is $\approx d(1-c/\rho)$; it uses the same
+normalization $\fnorm\cR^2\approx d/\rho$ as the seed variance above. This is why ``unit variance with
+$c>\rho$'' and ``$\rho A<1$'' coincide. So the dual works iff
+$c_R>\rho$, iff $\rho A<1$, iff $\gamma>A/(1+A)\ (\ge1/2)$. At $\gamma=1/2$ with $A=1$ one has
+$c_R=\rho=1$ and there is no margin. Hence the window between the two constructions has width
+$\approx(A-1)/2$ in $\gamma$, i.e.\ relative width $\approx A-1$ in $m$. Making $A\le1+\eps/4$ shrinks
+the window to the slack $\eps$.
+
+\subsection{\texorpdfstring{Where the exponent $3/4$ comes from}{Where the exponent 3/4 comes from}}\label{subsec:34}
+\begin{heuristic}[the competition behind $(\log d)^{-3/4}$]\label{heur:34}
+Two constraints compete.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Gap versus degree.} The Chebyshev coefficients of the kink $2x_+$ decay like $j^{-2}$.
+So a nonnegative polynomial of degree $O(K)$ has $A-1\gtrsim\sum_{j>K}j^{-4}\asymp K^{-3}$, and the
+formal construction achieves $A-1=O(K^{-3})$. (Only this upper bound is formalized; the lower bound,
+Cor.~3.3 of the note, is not needed.) Hence $\eps\gtrsim K^{-3}$.
+
+The PSD floor cannot exceed $O(\eps)$ (our remark): if $p\ge\kappa$ on $[-2,0]$, then
+$\mathrm{leak}\ge\kappa\,\E_\sd[x_-]=4\kappa/(3\pi)$, so $A-1\ge16\kappa/(3\pi)$, and
+$A-1\le\eps/4$ caps $\kappa$ at $3\pi\eps/64$. The construction's $q_K$ touches $0$ at $-2$; adding
+$\kappa=(2K+1)^{-3}\asymp\eps/(8a^3)$ raises $A$ by at most $9\kappa$. As the floor is
+$\Theta(\eps)$, \emph{every} error must be $o(\eps)$.
+\item \emph{Degree versus dimension (from the assumed rate).} The first-exit residual and the
+horizontal input $H=\sum_jb_j\,\mathrm{chain}_j(\mathrm{retained})$ both have $O(DS)=O(K^2)$
+vertices and $\ell^1$ coefficient mass $e^{O(K^2)}$ (\cref{sec:branching,sec:comb}). The
+\emph{assumed} nonideal rate (\lean{OriginalGraphRateBounds.nonideal}) is
+$d^{-1/2}(3\lambda)^{3D_v}(qD_v)^2$ for an $\ell^1$ budget $\lambda$ and $D_v$ vertices. At these
+budgets it is $d^{-1/2}e^{O(K^2\cdot K^2)}\mathrm{polylog}(d)$. It must be $o(\tau)$ with
+$\tau\ge(\log d)^{-2}$, which forces $e^{CK^4}\le d^{1/4}$ for every fixed $C$, i.e.\
+$K^4=o(\log d)$.
+\end{enumerate}
+Constraint (a) is intrinsic to approximating the kink. Constraint (b) is only as strong as the
+assumed rate: $e^{O(K^4)}$ is the mass $e^{O(K^2)}$ raised to a power proportional to the vertex
+count $O(K^2)$, and a milder dependence on either would weaken (b) and move the exponent.
+Together, $\eps\gtrsim K^{-3}\gg(\log d)^{-3/4}$. The formal choice sits just above this boundary:
+$K_0=(\log d)^{1/4}/(\log\log d)^{\eta/3}$ makes $K_0^3\eps=1$ exactly, while
+$K_0^4/\log d=(\log\log d)^{-4\eta/3}\to0$, which needs $\eta>0$.
+\end{heuristic}
+
+%=====================================================================
+\section{Reductions}\label{sec:reductions}
+%=====================================================================
+
+\subsection{\texorpdfstring{Monotonicity in $m$ by prefix coupling}{Monotonicity in m by prefix coupling}}
+\emph{Idea.} A fit of $v_1,\dots,v_m$ fits every sub-tuple, and the first $n$ points of an i.i.d.\
+sample are an i.i.d.\ sample. So it suffices to build witnesses at the two calibrated sizes $m_\pm$.
+On the dual side this step is indispensable. For $m>d(d+1)/2$ the matrix $M$ is singular and the
+dual witness is junk, and for $\gamma\ge1$ none of the machinery applies. The paper never states
+this step (\lean{paper-notes}~2.4).
+
+\begin{proposition}
+The map $m\mapsto\mathrm{fitProb}(d,m)$ is non-increasing, and $m\mapsto\mathrm{noFitProb}(d,m)$
+is non-decreasing. Suppose $P(d,\cdot)\le1$ is non-increasing, $P(d,m_0(d))\to1$, and eventually
+$(1-\eps_d)d^2/4\le m_0(d)$. Then $P(d,m(d))\to1$ for every $m$ with eventually
+$m(d)\le(1-\eps_d)d^2/4$. The mirror statement holds for non-decreasing $P$ above $m_+$.
+\end{proposition}
+\where{\mods{model/monotone.lean}: \lean{HasEllipsoidFit.comp}, \lean{measurePreserving\_comp\_castLE},
+\lean{fitProb\_antitone}, \lean{noFitProb\_monotone}; \mods{model/asymptotics.lean}:
+\lean{tendsto\_one\_of\_antitone\_single}, \lean{tendsto\_one\_of\_monotone\_single}.}
+
+\subsection{\texorpdfstring{Almost-sure invertibility of $M$}{Almost-sure invertibility of M}}
+\emph{Idea.} $\det M$ is a polynomial in the $md$ Gaussian coordinates. A nonzero polynomial
+vanishes only on a null set of an atomless product measure. To see that $\det M\not\equiv0$ when
+$m\le d(d+1)/2$, use the explicit configuration $\{e_a\}\cup\{e_a+e_b\}$, indexed by
+$\Sym^2([d])$. The off-diagonal entry $(a,b)$ of $xx^\top$ detects only $e_a+e_b$, and the diagonal
+then separates the rest, so the rank-one forms are linearly independent.
+
+\begin{proposition}
+If $m\le d(d+1)/2$ then $\Prob[\det M=0]=0$. In particular $\Prob[M\text{ singular}]\to0$ whenever
+eventually $m_d\le(1+\eps_d)d^2/4$ with $\eps_d\to0$.
+\end{proposition}
+\where{\mods{random\_matrix/poly\_null.lean}: \lean{MvPolynomial.measure\_pi\_zeroSet\_eq\_zero} (induction
+on the number of variables, Tonelli). \mods{random\_matrix/dimension\_count.lean}: \lean{card\_sym2\_fin},
+\lean{exists\_gram\_det\_ne\_zero}, \lean{gaussianSample\_gram\_singular},
+\lean{tendsto\_gaussianSample\_gram\_singular\_of\_le}. This replaces the paper's Woodbury and
+spectral-radius route to invertibility.}
+
+\subsection{Union bound with outer measures; where measurability is needed}
+\emph{Idea.} Suppose $v$ avoids each of finitely many named bad events. Then a deterministic witness
+theorem applies. Mathlib measures are outer measures, so countable subadditivity holds for
+\emph{arbitrary} sets. The failure probability is therefore at most a finite sum of bad-event
+probabilities, and \emph{no bad event ever needs to be shown measurable}. The bad events are
+operator-norm failures of complicated graph-matrix expressions, so this saves a great deal of work.
+
+Measurability of the fit event is needed in exactly two places on the main chain: in
+monotonicity, where \lean{fitProb\_antitone} moves the fit event along the prefix map
+(\lean{MeasurePreserving.measure\_preimage} needs a null-measurable set), and in passing between
+$\mathrm{fitProb}$ and $\mathrm{noFitProb}=1-\mathrm{fitProb}$ (\lean{noFitProb\_eq}). The fit event is the projection of the closed set
+$\{(v,\Lambda):\Lambda\succeq0,\ v_i^\top\Lambda v_i=1\}$. This set is $\sigma$-compact, so its
+projection is $\sigma$-compact and hence Borel. (Projections of Borel sets need not be Borel, which
+is why closedness is used.)
+\where{\mods{model/asymptotics.lean}: \lean{tendsto\_zero\_of\_subset\_iUnion};
+\mods{model/monotone.lean}: \lean{fitProb\_antitone};
+\mods{model/measurable.lean}: \lean{measurableSet\_hasEllipsoidFit}, \lean{noFitProb\_eq},
+\lean{tendsto\_fitProb\_one\_iff}, \lean{tendsto\_noFitProb\_one\_iff}.}
+
+\begin{remark}[eventually-quantifiers]
+All parameter conditions, and the hypotheses on $m$, hold only for large $d$ (for small $d$ the
+quantity $\log\log d$ is meaningless). The hypotheses on $m$ are satisfiable ($m\equiv0$, resp.\
+$m=d^2$); whether the theorems have content depends on the assumed records, which are not
+instantiated (\cref{sec:boundary}).
+\end{remark}
+
+%=====================================================================
+\section{The primal witness}\label{sec:primal}
+%=====================================================================
+
+\subsection{Exact constraints by construction}
+\emph{Idea.} The paper approximates $\Lambda\approx p(Q)/C$ and then repairs the constraints, which
+requires controlling $\cL$ of every error term. This is the source of several gaps in the paper
+(\lean{paper-notes}~1.3,~2.2). The formalization reverses the roles. The two error terms are
+\emph{defined} as exact differences, so the witness is identically equal to a feasible closed form,
+whatever $p,Q,H$ are, and all the approximation quality is pushed into PSD-ness.
+
+\begin{definition}[primal witness]
+For $C\neq0$, a polynomial $p$, and matrices $Q,H$, put
+\[
+\Hor:=p(Q)-CI-Q-H,\qquad \Init:=Q+C\cR,\qquad
+\Lambda:=C^{-1}\bigl(p(Q)-\Hor-\Init+\corr(H)\bigr).
+\]
+In the construction $Q=\ev(\mathrm{retained})$ and
+$H=\ev\bigl(\sum_{2\le j\le D}b_j\,\mathrm{chain}_j(\mathrm{retained})\bigr)$, the graph model of
+$\sum_jb_jU_j(Q/2)$ (\cref{subsec:hv}). The Lean argument for $H$ is named \lean{A}. The name
+``horizon error'' follows the paper's $\mathrm{HorizonErr}$.
+\end{definition}
+
+\begin{proposition}[closed form]\label{prop:closed}
+For $\gamma\neq1$, $C\neq0$ and \emph{any} $p,Q,H$,
+\[
+\Lambda=I-\cR+\frac{1}{C(1-\gamma)}\,\Pperp H .
+\]
+If $M$ is invertible, then $\cL\Lambda=\one$ exactly.
+\end{proposition}
+\begin{proof}[Proof idea]
+$p(Q)-\Hor-\Init=C(I-\cR)+H$, and $H+\corr H=(1-\gamma)^{-1}\Pperp H$. Then use
+$\cL(I-\cR)=\one$ and $\cL\Pperp=0$.
+\end{proof}
+\where{\mods{linalg/defs.lean}: \lean{horizonErr}, \lean{primalWitness}, \lean{corrPrimal};
+\mods{linalg/duality.lean}: \lean{primalWitness\_eq}, \lean{constraintMap\_primalWitness};
+\mods{linalg/projection.lean}: \lean{constraintMap\_one\_sub\_calR}, \lean{constraintMap\_projPerp},
+\lean{corrPrimal\_add\_self}.}
+
+\subsection{PSD-ness: the spectral floor and an operator-norm budget}
+Read the other way, $\Lambda=C^{-1}(p(Q)-E)$ with $E=\Hor+(\Init-\corr H)$. Suppose
+$\opnorm Q\le r$ and $p\ge\kappa>0$ on $[-r,r]$. The functional calculus then gives
+$p(Q)\succeq\kappa I$, so $\Lambda\succeq C^{-1}(\kappa-\opnorm E)I$. This ``Weyl step'' is really
+just quadratic-form arithmetic. It requires the floor of $p$ on the \emph{whole} enlarged interval
+$[-(2+\tau),2+\tau]$, not only on $[-2,2]$.
+\where{\mods{linalg/psd.lean}: \lean{spectrum\_subset\_Icc\_of\_QFBound}, \lean{loewnerLB\_aeval},
+\lean{LoewnerLB.sub\_QFBound}. Operator-norm bounds are encoded as
+$\lean{QFBound}(E,r):\iff E=E^\top\wedge|x^\top Ex|\le r\,x^\top x$ for all $x$. Because symmetry is
+part of $\lean{QFBound}$, a failure event $\neg\lean{QFBound}$ also covers asymmetry.}
+
+\subsection{The three-term error split}\label{subsec:split}
+\emph{Idea.} In the construction, $Q$ is the evaluated \emph{retained} tree expansion
+(\cref{sec:branching}). Write $\mathrm{step}$ for one proper recursion step applied to it, and
+$\mathrm{residual}=\mathrm{step}-\mathrm{retained}$. By linearity,
+$\ev(\mathrm{step})-Q=\ev(\mathrm{residual})$. Hence
+\[
+\Init-\corr H=\underbrace{\ev(\mathrm{step})+C\cR-\corr H}_{\text{step error}}
+-\underbrace{\ev(\mathrm{residual})}_{\text{first-exit residual}} .
+\]
+There is a single recursion step and a single residual, so no error accumulates with an iteration
+height. The paper's accumulated $\mathrm{IterErr}$ never appears.
+
+\begin{theorem}[deterministic fitting theorem; \lean{primalWitness\_fits}]\label{thm:pfits}
+Assume:
+\begin{itemize}
+\item $M$ is invertible, $\gamma\neq1$ and $C>0$;
+\item $\opnorm Q\le r$ and $p\ge\kappa$ on $[-r,r]$;
+\item $\opnorm{\Hor}\le e_H$, $\opnorm{\text{step error}}\le e_{\mathrm{St}}$ and
+$\opnorm{\ev(\mathrm{residual})}\le e_B$;
+\item $e_H+e_{\mathrm{St}}+e_B\le\kappa$.
+\end{itemize}
+Then $\Lambda$ is a fitting ellipsoid.
+\end{theorem}
+The step error is itself an exact combination of two deterministic errors (\cref{subsec:hv}):
+\[
+\text{step error}=-\bigl(b_0\,\mathrm{seedError}+\mathrm{verticalError}\bigr),
+\]
+which gives $e_{\mathrm{St}}=|b_0|e_{\mathrm{Seed}}+e_V$. The six primal bad events are:
+$M$ singular; $\opnorm Q>r$; horizon; seed; vertical; boundary.
+\where{\mods{graph/size\_witness.lean}: \lean{primalStepError}, \lean{primalWitness\_split},
+\lean{primalWitness\_fits}; \mods{graph/proper\_correction.lean}: \lean{primalStepError\_eq\_seed\_vertical},
+\lean{primalStepError\_bound}; \mods{graph/size\_threshold.lean}: \lean{primalSizeBad},
+\lean{primal\_size\_threshold\_of\_errors}.}
+
+\paragraph{Why each error is small.} The details are in \cref{subsec:hv,subsec:control}.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Horizon.} Since $p=b_0+x+\sum_{2\le j\le D}b_jU_j(x/2)$ identically, we have exactly
+$\Hor=\sum_{2\le j\le D}b_j\bigl(U_j(Q/2)-\ev\,\mathrm{chain}_j(\mathrm{retained})\bigr)$
+(\lean{horizonErr\_variancePolynomial}). Proper concatenations of a graph matrix of leading
+variance $\sigma$ obey the variance-$\sigma$ Chebyshev recurrence up to intersection terms (the
+assumed semicircle field, transported from $\sigma=1$). The retained variance is $1-o(\eps/K^4)$, and the mismatch with $\sigma=1$
+costs about $|1-\sigma|D^4$.
+\item \emph{Step.} It equals $-(b_0\,\mathrm{seedError}+\mathrm{verticalError})$. Alternating stems
+are the graph form of the Neumann series of $M^{-1}$, so $\mathrm{seed}_L\approx\cR$ and
+$\mathrm{lift}_L\approx-\corr$ (the assumed seed and vertical fields), up to a Marchenko--Pastur
+tail that is geometric in the path cap $L=K$.
+\item \emph{Residual.} It is supported on first exits, whose leading variance is at most $K^{-16}$
+(proved, \cref{thm:cert}). The moment field and the trace method turn this into
+$\opnorm{\ev(\mathrm{residual})}\le(1+\tau/4)(2K^{-8}+\mathrm{nonideal}+\tau/4)$.
+\end{enumerate}
+
+%=====================================================================
+\section{The dual witness}\label{sec:dual}
+%=====================================================================
+
+\subsection{Weak duality}
+\emph{Idea.} Take $Y\in\cS$, $Y\succeq0$, and any $X_0$ with $\cL X_0=\one$. Write
+$Y=\cLs y$. Every fit $\Lambda$ then satisfies
+$0\le\ip Y\Lambda=y\cdot\cL\Lambda=\sum y_i=\ip Y{X_0}$. So $\ip Y{X_0}<0$ certifies that no fit
+exists. Only this soundness direction is formalized; strong duality is neither needed nor used.
+\where{\mods{linalg/duality.lean}: \lean{not\_hasEllipsoidFit\_of\_certificate}, \lean{not\_hasEllipsoidFit\_of\_dual}.}
+
+\subsection{The target certificate and the six-term identity}
+\emph{Idea.} The certificate $\Pi I\approx I$ is nearly PSD. (Heuristically,
+$\frac dm\sum_iv_iv_i^\top\in\cS$ differs from $I$ by $O(1)$ in Frobenius norm and by $O(d^{-1/2})$
+in operator norm, so $\Pperp I$ is small. The operator-norm version needed below does not follow,
+because $\Pperp$ is not an operator-norm contraction; hence \lean{OriginalDualBounds.gap}.) But its
+objective against $X_0=I-\cR$ is about $+d$. Adding $c\cR$ contributes $-c\fnorm\cR^2\approx -c\,d/\rho$. (That
+$\fnorm\cR^2\approx d/\rho$ is the paper's estimate, assumed here through
+\lean{OriginalDualBounds}.) The objective is therefore $\approx d(1-c/\rho)$, which is negative iff
+$c>\rho$.
+
+\begin{proposition}[six-term identity; \lean{sixTerm}]
+For $M$ invertible and any $Z$,
+\[
+\ip{\Pi I+c\cR+Z}{I-\cR}=d-\fnorm{\Pperp I}^2+(c-1)\Tr\cR+\Tr Z-c\fnorm\cR^2-\ip Z\cR .
+\]
+Consequently, if $Z\in\cS$, $\Pi I+c\cR+Z\succeq0$ and
+$d+|c-1||\Tr\cR|+|\Tr Z|+|\ip Z\cR|<c\fnorm\cR^2$, then no ellipsoid fits.
+\end{proposition}
+The term $-\fnorm{\Pperp I}^2\le0$ only helps, and it is dropped.
+\where{\mods{linalg/duality.lean}: \lean{frobInner\_projS\_one\_calR}, \lean{sixTerm}, \lean{objective\_le},
+\lean{not\_hasEllipsoidFit\_of\_target}.}
+
+\subsection{The dual witness in closed form}
+\begin{definition}
+With $\Init:=W-Cc\cR$ and $\Hor=p(W)-CI-W-H$, put
+\[
+\Lambda_R:=C^{-1}\bigl(p(W)-\Hor-\Init+\corrd(H)\bigr)-\Pperp I .
+\]
+\end{definition}
+\begin{proposition}[\lean{dualWitness\_eq\_dualZ}, \lean{dualZ\_mem}]
+For $\gamma\neq0$, $C\neq0$ and any $c,p,W,H$:
+$\Lambda_R=\Pi I+c\cR+Z$ with $Z=(\gamma C)^{-1}\Pi H\in\cS$. This needs no invertibility of $M$.
+\end{proposition}
+So, for a given $H$, membership in $\cS$ and the objective do not depend on $p$ or $W$. (In the
+construction $H$ is built from the retained dual expansion, \lean{dualHorizontalMatrix}.) PSD-ness follows from the same
+split as on the primal side:
+\[
+\Lambda_R=C^{-1}\bigl(p(W)-(\Hor+\text{step error}-\ev(\mathrm{residual}))\bigr)-\Pperp I.
+\]
+The subtracted $\Pperp I$ costs one more term $C\,e_G$ in the budget, where
+$\opnorm{\Pperp I}\le e_G$. The paper bounds only $\fnorm{\Pperp I}$. Since $\Pperp$ is not an
+operator-norm contraction, the operator-norm bound is an explicit hypothesis
+(\lean{OriginalDualBounds.gap}).
+
+\subsection{The margin}
+\begin{theorem}[\lean{dualWitness\_refutes}]\label{thm:refute}
+Assume:
+\begin{itemize}
+\item $M$ is invertible, $\gamma\in(1/2,1)$, $C>0$, $d>0$;
+\item the PSD hypotheses: $\opnorm W\le r$ and $p\ge\kappa$ on $[-r,r]$; the norm bounds
+$e_H,e_{\mathrm{St}},e_B$ on the horizon error, step error and residual, and $e_G$ on $\Pperp I$;
+and the budget $e_H+e_{\mathrm{St}}+e_B+Ce_G\le\kappa$;
+\item $\rho(1+\mu)\le c\le2$, with $\theta,\mu\ge0$ and $1+3\theta<(1+\mu)(1-\theta)$;
+\item $(1-\theta)d/\rho\le\fnorm\cR^2$ and $|\Tr\cR|,|\Tr Z|,|\ip Z\cR|\le\theta d$.
+\end{itemize}
+Then no ellipsoid fits.
+\end{theorem}
+\begin{proof}[Proof idea]
+Since $0\le c\le2$ we have $|c-1|\le1$, so the left side of the objective inequality is at most
+$(1+3\theta)d$. This is $<(1+\mu)(1-\theta)d\le c\fnorm\cR^2$.
+\end{proof}
+The construction uses $c=c_R$, $\mu=\eps/400$ and $\theta=\eps/10^4$. Note that strictness $c>\rho$
+alone would not suffice: the estimates are only $\theta$-accurate, so a quantitative margin is
+needed. The seven dual bad events are: $M$ singular, spectral, horizon, step, boundary, gap,
+objective.
+\where{\mods{graph/size\_witness.lean}: \lean{dualWitness\_split}, \lean{dualWitness\_posSemidef};
+\mods{graph/size\_threshold.lean}: \lean{dualWitness\_refutes}, \lean{dualSizeBad},
+\lean{dual\_size\_threshold\_of\_errors}; \mods{quantitative/scalars.lean}: \lean{cR}, \lean{cR\_sq\_sub\_sq};
+\mods{quantitative/dual\_calibration.lean}: \lean{cR\_relative\_margin}, \lean{cR\_le\_two},
+\lean{sharpened\_dual\_objective\_margin}.}
+
+%=====================================================================
+\section{The activation polynomial}\label{sec:activation}
+%=====================================================================
+
+\subsection{\texorpdfstring{What $p$ is for}{What p is for}}
+The constraints hold for every $p$ (\cref{prop:closed}). The polynomial matters in three places.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Expansion.} As an exact polynomial identity on all of $\R$, $p(x)=b_0+x+\sum_{j\ge2}b_jU_j(x/2)$.
+So $p(Q)\approx b_0I+Q+H$, where the matrix $H$ collects the proper horizontal concatenations. This forces
+$C=b_0$, and it forces the linear coefficient to be \emph{exactly} $1$, because one copy of $Q$ is
+subtracted.
+\item \emph{Calibration.} The mass $A=b_0^2+\sum_{j\ge2}b_j^2$ fixes the critical sample size
+$m_-=\lfloor d^2/(2(1+A))\rfloor$, and $A\le1+\eps/4$ gives the dual margin.
+\item \emph{PSD.} $p$ needs a floor $c\eps$ on $[-(2+\tau),2+\tau]$.
+\end{enumerate}
+The semicircle law is never proved to be the spectral law of $Q$. It is the scalar model in which
+the coefficients are computed. $Q$ meets it only through the norm bound $\opnorm Q\le2+\tau$ and the
+assumed concatenation estimate.
+\where{\mods{random\_matrix/semicircle.lean}: \lean{semicircleDensity} ($\rho_\sd(x)=\sqrt{4-x^2}/(2\pi)$),
+\lean{outerF}, \lean{chebCoeff} ($b_j(f)=\int fU_j(x/2)\rho_\sd$),
+\lean{integral\_chebyshevU\_mul\_chebyshevU}, \lean{integral\_outerF}, \lean{integral\_outerF\_sq};
+\mods{quantitative/activation.lean}: \lean{activationMass}, \lean{polynomial\_eq\_chebProjection}.}
+
+\subsection{The comparison function and the gap identity}
+\begin{proposition}[gap identity; \lean{activation\_gap\_identity}]
+For continuous $p$ with $b_1(p)=1$,
+\[
+A(p)-1=\underbrace{\E_\sd(p-F)^2}_{\mathrm{err}(p)}+4\,\underbrace{\E_\sd[x_-p]}_{\mathrm{leak}(p)},
+\qquad F=2x_+ .
+\]
+\end{proposition}
+\begin{proof}[Proof idea]
+Pointwise, $p^2=(p-F)^2+4px+4x_-p-F^2$. Integrate, using $\E[px]=b_1=1$ and $\E F^2=2$.
+\end{proof}
+Intuitively, $F$ is the $L^2(\mu_\sd)$-optimal nonnegative function with $b_1=1$, and the leakage
+plays the role of a complementary-slackness term. The identity keeps the leakage separately. An
+$L^2$ bound alone would give only $\mathrm{leak}\le\|x_-\|\,\|p-F\|=O(K^{-3/2})$, which would destroy
+the inverse-cube gap. The coefficients of $F$ are computed exactly: $b_0(F)=8/(3\pi)$,
+$b_1(F)=1$, $b_{2k+2}(F)=(-1)^k8/(\pi(2k+1)(2k+5))$ (\lean{chebCoeff\_outerF\_even},
+\mods{quantitative/activation.lean}), and $b_{2k+3}(F)=0$ (\lean{chebCoeff\_outerF\_odd},
+\mods{quantitative/contraction.lean}).
+
+\subsection{The localized Dirichlet-kernel activation}
+\emph{Idea.} We want a polynomial that is convex, has slope in $[0,2]$, is exactly $x+\mathrm{even}$
+(so $b_1=1$ with no rescaling), and differs from $2x_+$ only by a bump of height and width $O(1/N)$
+at the kink. Here $N=2K+1$. So take a nonnegative even kernel concentrated at $0$ and integrate it
+twice.
+
+\begin{definition}
+Let $D_K(x)=1+2\sum_{j=1}^{K}(-1)^{j}T_{2j}(x/2)$, so that
+$D_K(2\sin\theta)=\sin((2K+1)\theta)/\sin\theta$. This is a Dirichlet kernel centered at the kink
+$x=0$ rather than at an endpoint. With $M_K=\int_{-2}^2D_K^6$, set
+\[
+s_K(x)=\frac{2}{M_K}\int_{-2}^xD_K^6,\qquad q_K(x)=\int_{-2}^xs_K,\qquad
+p_K=q_K+(2K+1)^{-3}.
+\]
+\end{definition}
+
+\begin{proposition}[properties of $p_K$]\label{prop:pK}
+\begin{enumerate}[label=(\alph*)]
+\item $\deg p_K\le12K+2$. Moreover $q_K(x)-q_K(-x)=2x$, hence $b_1(p_K)=1$ exactly; $0\le q_K'\le2$
+on $[-2,2]$; and $q_K-F=q_K(-|x|)\ge0$.
+\item With $N=2K+1$: $M_K\ge N^5/128$, $q_K(-x)\le16384\,N^{-5}x^{-4}$ for $0<x\le2$, and
+$q_K(0)\le16386/N$.
+\item $\mathrm{err}(q_K),\mathrm{leak}(q_K)\lesssim N^{-3}$ (explicitly $\le4\cdot16386^2/N^3$ and
+$\le2\cdot16386/N^3$). Hence
+\[
+0\le A(p_K)-1\le\frac{B_{\mathrm{gap}}}{(2K+1)^3},\qquad
+B_{\mathrm{gap}}=4\cdot16386^2+8\cdot16386+9\approx1.07\cdot10^9 .
+\]
+\item $p_K\ge(2K+1)^{-3}$ on $[-2,\infty)$, $|p_K'|\le2$ on $[-2,2]$, and $|b_j(p_K)|\le5$ for all $j$.
+\end{enumerate}
+\end{proposition}
+The proofs are elementary. Evenness of $D_K^6$ and the normalization give $s(x)+s(-x)=2$. On the
+window $[0,1/(2N)]$ one has $D_K\ge N/2$, which gives the peak. The tail uses $D_K^6x^6\le64$,
+integrated twice. Adding the constant floor changes $A$ by $2\kappa\E q_K+\kappa^2\le9\kappa$ and
+leaves $b_1$ unchanged.
+\where{\mods{quantitative/localized\_activation.lean}: \lean{centeredDirichlet}, \lean{localizedKernel},
+\lean{localizedSlope}, \lean{localizedActivation}, \lean{localizedActivation\_odd\_part},
+\lean{localizedActivation\_error\_eq}, \lean{localizedKernelMass\_lower},
+\lean{localizedActivation\_neg\_le\_scaled}, \lean{localizedActivation\_gap\_le};
+\mods{quantitative/localized\_positive.lean}: \lean{localizedFloor}, \lean{positiveLocalizedActivation},
+\lean{positiveLocalizedActivation\_floor}, \lean{positiveLocalizedActivation\_gap\_le};
+\mods{quantitative/positive\_parameters.lean}: \lean{activationCoefficients\_abs\_le}.}
+
+\begin{heuristic}[why the sixth power; our reading, not stated in the source]
+With $D_K^{2k}$ the activation tail is $q_K(-x)\sim N^{-(2k-1)}x^{-(2k-2)}$. For $2k=4$ this is
+$N^{-3}x^{-2}$, and the leakage $\int_{1/N}^2x\cdot N^{-3}x^{-2}\,dx$ picks up a factor $\log N$. The
+sixth power is the smallest even power that gives a clean $N^{-3}$ for both $\mathrm{err}$ and
+$\mathrm{leak}$.
+\end{heuristic}
+
+\begin{remark}[exact linear coefficient]
+The reflection symmetry makes $b_1=1$ exactly. Rescaling a general $L^2$-approximant by $1/b_1$
+could cost $|b_1-1|=O(\sqrt{\mathrm{err}})=O(K^{-3/2})$ in $A$, which would ruin the inverse-cube gap.
+\end{remark}
+
+\subsection{The floor beyond the edge}
+\emph{Idea.} At finite $d$ the spectrum of $Q$ is controlled only up to $[-(2+\tau),2+\tau]$. A
+degree-$N$ polynomial with floor $\kappa$ on $[-2,2]$ can dip just outside, because $|p'|$ may be of
+order $N^2$ near the edge and $U_j$ grows like $e^{j\sqrt\tau}$ beyond it. The formalization uses a
+polynomial-loss substitute for Bernstein--Walsh.
+
+\begin{proposition}[\lean{polynomial\_floor\_thick}]\label{prop:thick}
+If $\deg p'\le N$, $|p'|\le B'$ and $p\ge\kappa$ on $[-2,2]$, then on $[-(2+\tau),2+\tau]$
+\[
+p\;\ge\;\kappa-\tau B'(N+1)^2\rho_{\mathrm{Ch}}(1+\tau/2)^N,\qquad
+\rho_{\mathrm{Ch}}(R)=R+\sqrt{R^2-1},\quad\rho_{\mathrm{Ch}}(1+\tau/2)^N\le e^{2N\sqrt\tau}.
+\]
+\end{proposition}
+The spectral margin $\tau=\eps/(\log\log d\,(\lceil K_0\rceil+1)^2)$ carries a factor $D^{-2}$
+for two reasons. The first is unavoidable: the Chebyshev comparison of \cref{subsec:control} needs
+$D^2(\tau+\mathrm{defect})\le1$, since degree-$D$ Chebyshev polynomials grow like $e^{D\sqrt\tau}$
+just outside $[-2,2]$. The second is how the code proves the floor: it applies
+\cref{prop:thick}, whose loss $O(\tau N^2)$ is then $o(\eps)$, with $N\sqrt\tau\to0$. The result is a
+floor $c\,\eps\le p_K$ on $[-(2+\tau),2+\tau]$ (the existence proof produces $c=1/(32a^3)$). For
+$p_K$ the second reason is not essential (our remark, not used by the code): $q_K''=(2/M_K)D_K^6\ge0$
+on all of $\R$ and $q_K(-2)=q_K'(-2)=0$, so $q_K$ is convex with global minimum $0$ at $-2$, and
+$p_K\ge(2K+1)^{-3}$ on all of $\R$. Note also the exponent: the correct factor is
+$e^{O(N\sqrt\tau)}$, not the $e^{N\tau}$ of the paper's outer-truncation claim
+(\lean{paper-notes}~2.5).
+\where{\mods{random\_matrix/chebyshev\_growth.lean}: \lean{chebRatio}, \lean{abs\_chebyshevU\_eval\_le\_chebRatio};
+\mods{quantitative/spectral\_edge.lean}: \lean{polynomial\_floor\_thick}, \lean{spectralFloorLoss\_isLittleO};
+\mods{quantitative/positive\_parameters.lean}: \lean{positiveLocalizedActivation\_eventually\_outer}.}
+
+%=====================================================================
+\section{\texorpdfstring{The fixed point $Q$ as a branching expansion}{The fixed point Q as a branching expansion}}\label{sec:branching}
+%=====================================================================
+
+\subsection{Derivation trees and the formal fixed point}
+\emph{Idea.} Insert graph models for the three operations in the fixed-point equation
+$Q=-C\cR+\corr(H(Q))$, $H(Q)=\sum_{j\ge2}b_jU_j(Q/2)$:
+\begin{itemize}
+\item $\cR\approx$ the seed $\sum_l(-1)^l\mathrm{stem}_l(\leaf)$;
+\item $\corr\approx-$the vertical lift $\sum_l(-1)^l\mathrm{stem}_l(\mathrm{wrap}\,\cdot)$;
+\item $U_j(Q/2)\approx$ the proper $j$-fold horizontal concatenation of $Q$.
+\end{itemize}
+Expanding multilinearly writes $Q$ as a signed sum over \emph{ordered decorated trees}. A node
+$\mathrm{node}(l,[t_1,\dots,t_j])$ stands for one term of the fixed-point equation: the $j$-th
+Chebyshev mode applied to $j$ copies of $Q$, each replaced by a subtree $t_i$ and glued
+horizontally, then corrected by the $l$-th term $(-1)^l(\cdot)$ of the Neumann series of $M^{-1}$
+inside $\corr$ (an MP path of length $l$). A leaf ($j=0$) is the $l$-th Neumann term of the seed
+$\cR$. Its coefficient is $\beta_j(-1)^l$ times the children's coefficients.
+
+\begin{definition}
+Let $\cost(\mathrm{node}(l,ts))=1+l+\sum_{u\in ts}\cost(u)$; this is the number of square (sample)
+vertices of the encoded graph. With caps $L$ (path length) and $D$ (arity), set
+\[
+\mathrm{full}(\mathrm{node}(l,ts))=[l\le L,\ |ts|\le D]\;\beta_{|ts|}(-1)^l\prod_{u\in ts}\mathrm{full}(u),
+\]
+where $\beta$ are the recursion coefficients. On the primal side $\beta_j=-b_j$, matching
+$Q_0=-C\cR$ and $\corr\approx-\mathrm{lift}$. On the dual side $\beta_0=c_Rb_0$ and $\beta_j=\rho b_j$
+for $j\ge2$. In both cases $\beta_1=0$: the linear mode is the backbone $Q$ itself, so unary nodes
+carry coefficient $0$.
+\end{definition}
+\where{\mods{quantitative/hereditary.lean}: \lean{DerivationTree}, \lean{DerivationTree.cost},
+\lean{cost\_lt\_parent}; \mods{graph/first\_exit.lean}: \lean{fullCoefficient}, \lean{stepCoefficient},
+\lean{retainedCoefficient}; \mods{graph/activation\_coefficients.lean}: \lean{primalActivationCoefficients},
+\lean{dualActivationCoefficients}.}
+
+\subsection{The scalar Galton--Watson process and criticality}
+\emph{Idea.} Weight each tree by $\gamma^{\cost(t)}\mathrm{full}(t)^2$, so that each square vertex
+contributes $\gamma$. Node by node,
+\[
+\gamma^{1+l}\beta_j^2=\frac{\gamma A_\beta}{1-\gamma}\cdot\underbrace{(1-\gamma)\gamma^l}_{\text{geometric MP path law}}
+\cdot\underbrace{\beta_j^2/A_\beta}_{\text{offspring law}},\qquad A_\beta=\sum_{j\ne1}\beta_j^2 .
+\]
+On the primal side $A_\beta=A$; on the dual side $A_\beta=\rho$ (\cref{subsec:mass}).
+So at criticality $\gamma A_\beta=1-\gamma$, the squared amplitude is \emph{literally} the probability of
+the tree under a Galton--Watson process. That process has offspring law $p_j=\beta_j^2/A_\beta$ (no
+one-child nodes) and independent geometric path decorations truncated at $L$. Below criticality the
+squared amplitudes are dominated tree by tree, and the total mass is $\le1$.
+
+\begin{proposition}[\lean{weight\_eq\_squared\_amplitude}]
+If $\gamma\sum_j\beta_j^2=1-\gamma$, then $\gamma^{\cost(t)}\mathrm{full}(t)^2=\mathrm{weight}_{\mathrm{GW}}(t)$
+for every bounded tree. If $\gamma\sum_j\beta_j^2\le1-\gamma$, then $\le$ holds
+(\lean{squared\_amplitude\_le\_weight}).
+\end{proposition}
+
+Two different notions of ``subcritical'' are in play, and they must not be conflated.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Normalization}, $\gamma A_\beta\le1-\gamma$. This makes the weights a sub-probability, so the
+variance is $\le1$; ``critical'' means equality.
+\item \emph{Offspring mean} $\sum_jjp_j\le\rho_0<1$. This gives finite trees with exponential size
+tails. It holds uniformly in $K$ and does not depend on $\gamma$. For the ReLU limit the mean is
+$\beta_{\mathrm{ReLU}}=\sum_{j\ge2}jb_j(F)^2\le8/\pi^2<1$, proved from the exact coefficients and
+the telescoping bound $(2k+2)b_{2k+2}(F)^2\le\frac{8}{\pi^2}\bigl(\frac1{2k+1}-\frac1{2k+3}\bigr)$.
+\end{enumerate}
+\where{\mods{quantitative/branching.lean}: \lean{OffspringLaw}, \lean{OffspringLaw.ofSquaredCoefficients},
+\lean{totalProgenyPolynomial}; \mods{graph/tree\_mass.lean}: \lean{BoundedTree}, \lean{sum\_massMonomial};
+\mods{quantitative/contraction.lean}: \lean{reluBranchingMean\_le}, \lean{reluBranchingMean\_lt\_one}.}
+
+\subsection{Uniform subcriticality and the linear size cutoff}
+\emph{Idea.} The offspring laws $p^{(K)}$ of $p_K$ converge coefficientwise to the ReLU law. This
+alone does not give convergence of the mean, because mass could escape to high arity, where the
+weight $j$ is large. A uniform quadratic bound supplies the missing uniform integrability:
+$\sum_j(j+2)^2b_{j+2}^2\le4\E_\sd[p'^2]\le16$, from $|p_K'|\le2$. It follows that, uniformly for
+large $K$, the mean is $\le\rho_0<1$ and the uncentered second moment is $\le32$. The dual laws
+inherit both bounds, since their positive arities carry the primal mass times $\rho A\le1$.
+
+The size tail comes from a generating-function barrier. Let $T_{n+1}(z)=z\,\varphi(T_n(z))$ be the
+height-truncated total-progeny polynomial. If $s\varphi(R)\le R$, then $T_n(s)\le R$ for every $n$,
+and Markov's inequality on the coefficients bounds the probability of size $\ge n$ by $R/s^n$. The
+finite Taylor bound $\varphi(1+t)\le1+\nu t+\nu_2t^2(1+t)^D$, with $\nu$ the mean and $\nu_2$ the
+second moment, replaces the Bennett-type estimate of the note (its Lemma~5.2). The arity is up
+to $D\le14K$, so one must take $t\asymp\log K/K$ to keep $(1+t)^D\le\sqrt K$. The tail is then
+$K^{-\Theta(n/K)}$, and a cutoff \emph{linear} in $K$ gives $K^{-\alpha}$ for any prescribed
+exponent $\alpha$.
+
+\begin{theorem}[\lean{uniform\_offspring\_cutoff}]
+Let $0\le r_0<1$, $0\le\rho_0<1$ and $\alpha\ge0$. There is $C_{\mathrm{cut}}>0$ (the proof takes
+$448(\alpha+1)/((1-r_0)(1-\rho_0))$) such that, for all large $K$, the following holds for every
+offspring law with arity $\le14K$, mean $\le\rho_0$ and second moment $\le32$, and every
+$\gamma\in[0,r_0]$:
+\begin{itemize}
+\item the retained mass at size cutoff $\lceil C_{\mathrm{cut}}K\rceil$ (path cap $K$) is $\ge1-3K^{-\alpha}$;
+\item every omitted tail beyond $\lceil C_{\mathrm{cut}}K\rceil$ is $\le K^{-\alpha}$, uniformly in depth and path cap.
+\end{itemize}
+\end{theorem}
+The setup uses $r_0=3/4$ and $\alpha=16$. One cutoff serves the primal law and every dual rescaling.
+\where{\mods{quantitative/derivative\_mass.lean}: \lean{quadraticCoefficientBound\_of\_derivative\_bound};
+\mods{quantitative/contraction.lean}: \lean{eventually\_subcritical\_squaredLaws};
+\mods{quantitative/localized\_positive.lean}: \lean{positiveLocalizedOffspringLaw\_uniformly\_subcritical};
+\mods{quantitative/branching.lean}: \lean{barrier\_of\_moments}, \lean{totalProgeny\_eval\_le};
+\mods{quantitative/decorations.lean}: \lean{geometricCost}, \lean{eventually\_geometricDecorated\_linear\_cutoff};
+\mods{quantitative/dual\_offspring.lean}: \lean{dualOffspringCoefficients\_mass}, \lean{dualOffspringLaw\_mean\_le};
+\mods{graph/uniform\_cutoff.lean}.}
+
+\subsection{Hereditary size truncation and first-exit cancellation}
+\emph{Idea.} Truncate by total \emph{size}, not by iteration height. Keep exactly the trees with
+$\cost\le S$; this set is closed under subtrees, because children are strictly cheaper. The
+coefficient rule of a node reads only its children's coefficients. So one more recursion step
+applied to the retained vector reproduces the full coefficient at every node whose children are all
+retained. In particular it reproduces the retained vector itself.
+
+\begin{definition}
+Let $\mathrm{retained}=\sum_{\cost(t)\le S}\mathrm{full}(t)\,\delta_t$ and
+$\mathrm{step}=\mathrm{stepCoefficient}(\mathrm{retained})$ (one more application of the local rule),
+and put $\mathrm{residual}=\mathrm{step}-\mathrm{retained}$. A \emph{first exit} is a tree with
+$\cost>S$ all of whose children have $\cost\le S$.
+\end{definition}
+
+\begin{proposition}[first-exit cancellation]
+The residual is supported on first exits, and there it equals the full coefficient. First exits have
+$\cost\le1+L+DS=O(K^2)$. Moreover
+$\ev(\mathrm{step})-\ev(\mathrm{retained})=\ev(\mathrm{residual})$ for every sample.
+\end{proposition}
+Here $\ev(f)=\sum_tf_tM_{\mathrm{enc}(t)}(v)$ is linear, so the coefficientwise cancellation survives
+the collection of duplicate graphs. Hereditariness is load-bearing: if a parent were kept while a
+child was dropped, step and retained would disagree on that parent. A height cutoff would also be
+hereditary, but height-$i$ trees can have $D^i$ squares. The size cutoff instead bounds every
+retained graph by $3S+1$ vertices.
+\where{\mods{graph/first\_exit.lean}: \lean{retained}, \lean{step}, \lean{residual}, \lean{evaluate},
+\lean{step\_eq\_full\_of\_children}, \lean{residual\_support\_firstExit}, \lean{evaluate\_residual};
+\mods{graph/tree\_completeness.lean}: \lean{residual\_apply\_of\_firstExit}; \mods{quantitative/hereditary.lean}:
+\lean{FirstExit}, \lean{outer\_cost\_le}.}
+
+\subsection{Retained and omitted mass; rounding}\label{subsec:mass}
+At criticality the ordered squared mass of the retained vector is the probability that the
+decorated GW tree has total size $\le S$. Below criticality, every finite family of trees has mass
+$\le1$, and the mass of \emph{all} omitted trees (not only first exits) is at most the scalar tail.
+This gives the two certificates actually consumed by the construction.
+
+\begin{theorem}[\lean{sharpened\_hereditary\_truncation}; certificate \lean{SharpenedTruncation}]\label{thm:cert}
+For every $\alpha\ge0$ there is $C_{\mathrm{cut}}>0$ such that, for all large $K$, with $S=\lceil C_{\mathrm{cut}}K\rceil$ and
+$D=12K+2$:
+\begin{enumerate}[label=(\alph*)]
+\item the first-exit residual has leading variance $\le K^{-\alpha}$, primal and dual, for every path cap
+and every admissible $\gamma\le3/4$;
+\item the retained leading variance lies in $[1-3K^{-\alpha},1]$ on the dual side, and in
+$\bigl[1-3K^{-\alpha}-\lceil C_{\mathrm{cut}}K\rceil\tfrac{2(1+A)}{d^2},\,1\bigr]$ at the integer primal size $m_-$.
+\end{enumerate}
+\end{theorem}
+The rounding term deserves a word. The integer $m_-=\lfloor d^2/(2(1+A))\rfloor$ satisfies
+$\gamma_-\ge(1-\delta)\gamma_c$ with $\delta=2(1+A)/d^2$. Every retained monomial has degree
+$\le S$, so Bernoulli's inequality loses at most $S\delta$ relative to the exactly critical mass.
+The loss is linear in the size cutoff, which is another payoff of size truncation. No
+intermediate-value calibration is needed (\lean{paper-notes}~2.3). The dual has no rounding term:
+it is exactly critical at the integer $\gamma_+$, because $A_\beta=\sum_j\beta_j^2=\rho$ exactly.
+\where{\mods{graph/tree\_mass.lean}: \lean{retained\_sum\_weight}, \lean{omitted\_sum\_weight};
+\mods{graph/tree\_completeness.lean}: \lean{retained\_squared\_mass};
+\mods{graph/universal\_mass.lean}: \lean{finite\_full\_squared\_mass\_le\_one}, \lean{omitted\_full\_squared\_mass\_le};
+\mods{graph/rounding\_mass.lean}: \lean{primal\_retained\_mass\_rounding\_defect};
+\mods{graph/retained\_mass.lean}: \lean{joint\_retained\_leadingVariance\_of\_uniform};
+\mods{graph/sharpened\_truncation.lean}: \lean{residual\_leadingVariance\_le\_omitted}.}
+
+\subsection{Horizontal versus vertical pieces; seed and vertical step errors}\label{subsec:hv}
+Graph matrices are $d\times d$ and indexed by two boundary circle vertices.
+\begin{itemize}
+\item \emph{Horizontal} means concatenation along the matrix-product direction (\lean{join}): the
+right boundary of one graph is glued to the left boundary of the next. The nonlinear part of $p(Q)$
+is modelled by $H=\sum_{2\le j\le D}b_j\,\mathrm{chain}_j(\mathrm{retained})$, the proper
+horizontal polynomial. This is a combination of graphs; its evaluation $\ev H$ is the matrix $H$ of
+\cref{sec:primal,sec:dual}.
+\item \emph{Vertical} means stacking a fresh sample square on both boundaries (\lean{wrap}). This is
+the $\cLs\cL$ pattern $\sum_iv_iv_i^\top\ip{v_i}{Hv_i}$. An $l$-fold stem of extra wraps with sign
+$(-1)^l$ is the graph form of a Marchenko--Pastur/Neumann expansion of $M^{-1}$. The proper vertical
+lift is thus the graph model of $-\corr$.
+\end{itemize}
+\begin{proposition}[\lean{evaluate\_step\_eq\_lifted\_polynomial}]
+If $\beta_1=0$, then $\ev(\mathrm{step})=\beta_0\,\mathrm{seed}_L+\mathrm{lift}_L(H_\beta)$. Hence
+\begin{gather*}
+\text{primal step error}=-\bigl(b_0\,\mathrm{seedError}+\mathrm{verticalError}(H)\bigr),\\
+\text{dual step error}=Cc_R\,\mathrm{seedError}+\rho\,\mathrm{verticalError}(H),
+\end{gather*}
+where $\mathrm{seedError}=\mathrm{seed}_L-\cR$ and $\mathrm{verticalError}(H)=\mathrm{lift}_L(H)+\corr(\ev H)$.
+\end{proposition}
+These are deterministic definitions, and they assert nothing about size. Their smallness comes from
+the assumed vertical and seed estimates, after one more twist. The assumed estimates concern
+\emph{raw} linearized expansions. Each reduced output has four raw records: proper, top
+intersection, bottom intersection, and both. Their path lengths are $l,l+1,l+1,l+2$, and their
+multipliers $(-\gamma)^k/(1-\gamma)^2$ sum to $1$ only when all four fit under the raw cap. A raw
+cap of $L+2$ therefore recovers the proper cap $L$ exactly, plus two explicit tails at levels $L+1$
+and $L+2$. Their multipliers are $(1-2\gamma)/(1-\gamma)^2$ and $1/(1-\gamma)^2$, both at most
+$16$ in absolute value for $\gamma\le3/4$ (the code uses the bound $32$). The tails are single path
+levels with leading variance $O(\gamma^L)$ (explicitly $\le1024\,\bar b\,\gamma^L$, where
+$\bar b\ge\sum_jb_j^2$), which is geometrically small.
+\where{\mods{graph/horizontal\_assembly.lean}: \lean{properHorizontalChain}, \lean{properHorizontalPolynomial},
+\lean{properVerticalLift}, \lean{verticalSeed}; \mods{graph/proper\_correction.lean}: \lean{seedError},
+\lean{verticalError}, \lean{dualStepError\_eq\_seed\_vertical}; \mods{graph/vertical\_raw\_evaluation.lean}:
+\lean{sum\_multiplier}, \lean{rawPathCut\_sum}, \lean{rawVerticalLeading}, \lean{rawSeedLeading};
+\mods{graph/vertical\_tail\_variance.lean}: \lean{pathLevel}, \lean{scaled\_pathLevel\_leadingVariance\_le};
+\mods{graph/vertical\_failure.lean}: \lean{verticalError\_eq\_raw\_sub\_tails}, \lean{seedError\_eq\_raw\_sub\_tails}.}
+
+%=====================================================================
+\section{The combinatorics that make the variance computable}\label{sec:comb}
+%=====================================================================
+
+\subsection{Graph matrices}
+A shape $G$ is a bipartite graph. It has \emph{square} vertices (labeled by samples in $[m]$),
+\emph{circle} vertices (labeled by coordinates in $[d]$), a Hermite index on each square--circle
+pair ($0$ meaning no edge), and two distinguished boundary circles. Its matrix is
+\[
+M_G(v)_{ij}=\sum_{\substack{s:\square\hookrightarrow[m],\ c:\circ\hookrightarrow[d]\\ c(\mathrm{left})=i,\ c(\mathrm{right})=j}}
+\ \prod_{a,b}h_{\mathrm{idx}(a,b)}\bigl(v_{s(a)}(c(b))\bigr),
+\]
+where $h_0=1$, $h_1=x$, $h_{n+2}=xh_{n+1}-\frac{n+1}{d}h_n$ are the monic Hermite polynomials of
+$\mathcal N(0,1/d)$, so $h_2=x^2-1/d$. The labelings are injective, so every graph matrix is
+\emph{proper}: no two vertices collide. All entries are polynomials in the sample, which makes
+every trace moment integrable. (A non-integrable function would have Bochner integral $0$, and a
+moment hypothesis about it would be meaningless.) Isomorphic shapes give literally equal matrices.
+\where{\mods{graph/shape.lean}: \lean{BipartiteShape}, \lean{sampleHermite}, \lean{BipartiteShape.matrix},
+\lean{Iso.matrix\_eq}, \lean{matrix\_isPolyFn}; \mods{random\_matrix/gaussian\_poly.lean}:
+\lean{IsPolyFn.integrable}; \mods{random\_matrix/poly\_fn.lean}: \lean{IsPolyFn.trace\_pow}.}
+
+\subsection{The cactus encoding}
+A derivation encodes as
+$\mathrm{enc}(\mathrm{node}(l,ts))=\mathrm{stem}_l(\mathrm{wrap}(\mathrm{chain}(\mathrm{enc}\,t_1,\dots)))$,
+or $\mathrm{stem}_l(\leaf)$ if $ts=[]$. The pieces are:
+\begin{itemize}
+\item \lean{leaf}: one square with $h_1$ edges to both boundaries and one $h_2$ edge. It is the proper
+part of $\cLs\eta$.
+\item \lean{wrap}: a fresh square joined by $h_1$ edges to two new boundaries and to the old ones.
+On top of a single rooted piece this creates a $4$-cycle (an MP diamond), i.e.\ one Gram entry
+$\ip{v_s}{v_t}^2$. On a horizontal chain of $j\ge2$ children it instead closes a polygon of length
+$2(j+1)$ through the children's root squares; the two old boundaries at the new square are the ends
+of that polygon (they reappear as its outgoing pair in \cref{subsec:orbit}).
+\item \lean{join}: gluing the right boundary of one graph to the left boundary of the next.
+\end{itemize}
+The resulting graphs are cacti, with exact invariants: $\cost$ squares, $2\cost+1$ circles and
+$3\cost+1$ vertices; column sums $1$ at the boundaries and $2$ inside; $h_2$ edges in bijection with
+leaves; and every matrix symmetric.
+
+\emph{Proper} trees have no unary node. This matters because a one-child wrap is literally the same
+framed graph as an extra MP diamond, which would wreck the orbit count. The restriction is free:
+$\beta_1=0$ gives such trees coefficient $0$.
+\where{\mods{graph/cactus.lean}: \lean{encode}, \lean{Proper}, \lean{encode\_squares},
+\lean{encode\_vertexCount}, \lean{encode\_matrix\_isSymm}; \mods{graph/incidence.lean}:
+\lean{encode\_indexTwoCount}; \mods{graph/truncation\_variance.lean}: \lean{retained\_support\_proper}.}
+
+\paragraph{Counting.}
+An injective binary code with at most $2\cost-1$ nodes, together with the Catalan bound, shows that
+there are at most $(2S+1)4^{2S}$ derivations of cost $\le S$. This is independent of the degree and
+of any height. With $|\beta_j|\le5$, every coefficient is at most $5^{\cost}$, and absolute
+coefficient sums are at most $(2U+1)80^U\le e^{85(U+1)}$. These are the vertex and coefficient
+budgets fed to the moment hypothesis
+(\mods{graph/counting.lean}: \lean{card\_le\_of\_cost\_le}, \lean{sum\_abs\_le};
+\mods{graph/coefficient\_bounds.lean}: \lean{tree\_coefficient\_envelope}).
+
+\subsection{Leading variance}\label{subsec:lv}
+\begin{heuristic}[why $\#\Iso\cdot2^{\leaf}\cdot(\gamma/2)^{\cost}$]
+Compute $\frac1d\E\Tr(M_GM_{G'}^\top)$ to leading order by pairing the labelings of the two
+copies through an isomorphism $G\cong G'$. A shape with $s$ squares and $2s+1$ circles has
+about $m^sd^{2s+1}$ labelings. Its total Hermite degree is $4s$, contributing $d^{-4s}$, and each
+$h_2$ edge contributes an extra factor $2$ ($\E h_2^2=2/d^2$ versus $(\E h_1^2)^2=1/d^2$). The
+result is $m^sd^{-2s}2^{\leaf}=(\gamma/2)^s2^{\leaf}$ per pairing.
+\end{heuristic}
+\begin{definition}[\lean{leadingCovariance}, \lean{leadingVariance}]
+For a finitely supported $f$ on derivation trees,
+\[
+\lv_\gamma(f)=\sum_{t,u}f_tf_u\,\#\Iso(\mathrm{enc}\,t,\mathrm{enc}\,u)\,2^{\leaf(t)}(\gamma/2)^{\cost(t)}.
+\]
+\end{definition}
+This is a combinatorial surrogate for the variance. The moment hypothesis is stated in terms of it,
+and its graph-matrix edge is $2\sqrt{\lv}$.
+
+\subsection{Orbit counting: leading variance equals the ordered squared mass}\label{subsec:orbit}
+\emph{Why there is something to prove.} Distinct ordered derivations can encode isomorphic graphs,
+for instance by reversing a child list. Graphs also have automorphisms, for instance swapping the
+two middle circles of an MP diamond. So one cannot treat derivations as orthogonal. Treating them so would require
+$|\mathrm{Aut}|=2^{\cost-\leaf}$, which is false whenever a fiber has more than one element. What the
+formal count shows is $|\text{fiber}(t)|\cdot|\mathrm{Aut}(\mathrm{enc}\,t)|=2^{\cost(t)-\leaf(t)}$;
+neither factor alone is determined.
+
+\emph{The key idea: orientations.} In $\mathrm{enc}(t)$ every square $a$ has two intrinsic pairs of
+incident circles, both defined by vertex-deleted reachability:
+\begin{itemize}
+\item a \emph{parent pair}: the two $h_1$ circles still reachable from the outer boundary after
+deleting $a$;
+\item an \emph{outgoing pair}: the remaining incidences. These are two distinct $h_1$ circles (the
+ends of the polygon formed by $a$'s children), or one $h_2$ circle counted twice (a leaf).
+\end{itemize}
+The ordered tree is exactly the graph plus a choice, at each non-leaf square, of which outgoing
+circle comes ``first''. So there are $2^{\cost-\leaf}$ orientation profiles, and
+$\#\text{profiles}\cdot2^{\leaf}=2^{\cost}$.
+
+\begin{theorem}[orbit equality; \lean{proper\_finset\_iso\_row\_eq}, \lean{proper\_finset\_iso\_row\_bound}]
+Let $t$ be proper, and let $s$ be a finite set of proper trees. Then
+$\sum_{u\in s}\#\Iso(\mathrm{enc}\,t,\mathrm{enc}\,u)\,2^{\leaf(t)}\le2^{\cost(t)}$. Equality holds
+when $s$ contains every proper $u$ with $\mathrm{enc}\,u\cong\mathrm{enc}\,t$.
+\end{theorem}
+\begin{proof}[Proof idea]
+Define a \emph{realization} of $G$ as a pair (ordered square tree, isomorphism onto $G$). Then
+$\Sigma_u\Iso(\mathrm{enc}\,u,G)\cong\{\text{realizations}\}$ via path compression. Map each
+realization to its profile of first ports.
+\emph{Injective}: start at a square and its first port. Every interior circle has at most two
+$h_1$ neighbors, so walking around the polygon forces the ordered list of children
+(\lean{PolygonWalk.unique}). Recursion then reconstructs the tree \emph{and} the isomorphism.
+\emph{Surjective}: reversing the children of one square, while keeping each child's internal order,
+gives an explicit isomorphism that changes exactly one coordinate of the profile
+(\lean{exists\_singleFlip}). Filling coordinates one at a time reaches every profile.
+\end{proof}
+Consequences:
+\begin{itemize}
+\item every isomorphism fiber is exactly one local-reorientation class;
+\item cost and retained coefficients are constant on fibers;
+\item for every proper $f$, a Schur row-sum test gives $\lv_\gamma(f)\le\sum_t\gamma^{\cost(t)}f_t^2$
+(used for residuals and tails);
+\item for the retained vector equality holds, and at criticality this is the scalar generating
+function, i.e.\ the GW probability of size $\le S$.
+\end{itemize}
+
+\emph{Example.} Let $u=\mathrm{node}(0,[])$ be the bare leaf, $t_1=\mathrm{node}(0,[u,\mathrm{node}(1,[])])$ and
+$t_2=\mathrm{node}(0,[\mathrm{node}(1,[]),u])$. Both have cost $4$ and two leaves. Their graphs
+are isomorphic, the fiber is $\{t_1,t_2\}$, and $|\mathrm{Aut}|=2$ (the diamond swap). The count is
+$(2+2)\cdot2^2=16=2^4$.
+\where{\mods{graph/parent\_pairs.lean}: \lean{encode\_parentPairs}; \mods{graph/outgoing.lean}:
+\lean{OutgoingPair}; \mods{graph/outgoing\_cardinality.lean}: \lean{card\_outgoingProfile\_mul\_leaf\_factor};
+\mods{graph/reconstruction.lean}: \lean{Realization}, \lean{Realization.firstPorts\_injective};
+\mods{graph/orbit\_equality.lean}: \lean{Realization.reoriented\_of\_same\_graph},
+\lean{retainedCoefficient\_eq\_of\_iso}; \mods{graph/truncation\_variance.lean}: \lean{leadingVariance\_le};
+\mods{graph/retained\_mass.lean}: \lean{retained\_leadingVariance\_eq\_pgf}. No injectivity of
+derivations modulo isomorphism is assumed anywhere.}
+
+%=====================================================================
+\section{The probabilistic inputs and how they are applied}\label{sec:prob}
+%=====================================================================
+
+\subsection{The trace method and the choice of trace order}
+\emph{Idea.} For symmetric $Y$, $\Tr Y^{2q}\ge\opnorm Y^{2q}$. Markov's inequality then gives
+$\Prob[\opnorm Y>(1+\delta)R]\le n(1+\delta)^{-2q}\le ne^{-q\delta}$ when $\E\Tr Y^{2q}\le nR^{2q}$.
+The factor $n=d$ is the price,
+so a relative margin $\delta$ needs $q\gtrsim\log d/\delta$.
+
+\begin{lemma}[\lean{trace\_to\_norm}, \lean{trace\_to\_norm\_relative\_margin}]
+Let $Y$ be a random symmetric $n\times n$ matrix and $q>0$, with $\Tr Y^{2q}$ integrable and
+$\E\Tr Y^{2q}\le nR^{2q}$, where $R>0$. Then $\Prob[\opnorm Y>e^{\eta'}R]\le ne^{-2q\eta'}$ for every
+$\eta'\in\R$. If $0<\delta\le1$ and $(k+1)\log n\le q\delta$, then
+$\Prob[\opnorm Y>(1+\delta)R]\le n^{-k}$.
+\end{lemma}
+The construction uses $\delta=\tau/4$ and $k=1$, with trace order
+$q=4\lceil2\log d/\tau\rceil\approx8(\log d)^{9/4}(\log\log d)^{1-5\eta/3}=o(\log^3d)$. So every
+spectral failure has probability $\le d^{-1}$. Because $q\le\log^3d$, the factor $q^2$ in the
+nonideal error is harmless, and $q\tau\ge8\log d$ gives $\tau\ge8/\log^2d$.
+\where{\mods{random\_matrix/trace\_method.lean}: \lean{trace\_to\_norm}; \mods{quantitative/decorations.lean}:
+\lean{trace\_to\_norm\_relative\_margin}; \mods{graph/spectral\_limits.lean}: \lean{sharpenedTraceOrder},
+\lean{retained\_spectral\_failure\_tendsto\_zero}, \lean{boundary\_spectral\_failure\_tendsto\_zero};
+\mods{graph/boundary\_norm.lean}: \lean{evaluate\_trace\_to\_norm}.}
+
+\subsection{The original estimates, field by field}\label{subsec:records}
+\begin{hypothesis}[\lean{OriginalGraphEstimates}$(d,m,q,\gamma)$]
+The data are arbitrary radius and failure functions
+$\mathrm{nonideal}\ge0$, $\mathrm{scFail}$, $\mathrm{vRad}$, $\mathrm{vFail}$, $\mathrm{sRad}$,
+$\mathrm{sFail}$. The probabilities below are under $v\sim\mathcal N(0,I_d/d)^{\otimes m}$; $f$ ranges
+over finite proper expansions with vertex budget $D_v$ and $\ell^1$ coefficient budget
+$\|f\|_1\le\lambda$, and $Q_f=\ev(f)$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{moment}: $\E\Tr Q_f^{2q}\le d\,\bigl(2\sqrt{\lv_\gamma(f)}+\mathrm{nonideal}(D_v,\lambda)\bigr)^{2q}$.
+This is the graph-matrix analogue of the semicircle edge: dominant walks give $\mathrm{Cat}_q\sigma^q$,
+and intersections are small.
+\item \emph{semicircle}: if $\lv_\gamma(f)=1$ then, for $j>0$,
+$\Prob\bigl[\opnorm{U_j(Q_f/2)-\mathrm{chain}_j(f)}>2^j\,\mathrm{nonideal}(D_v,\lambda)\bigr]\le\mathrm{scFail}(j)$.
+Proper graph matrices behave like a free semicircular element: multiplying a concatenation by $Q$
+gives one longer concatenation plus $\sigma$ times a shorter one, which is the $U$-recurrence at
+$\sigma=1$.
+\item \emph{vertical}: for $H$ in the span of proper horizontal chains of arity $\ge2$ (with the
+same budgets),
+$\Prob\bigl[\opnorm{H(v)}\le R_H\ \wedge\ \opnorm{V^{\mathrm{raw}}_N(H)+\corr(H(v))}>\mathrm{vRad}(N,D_v,\lambda,R_H)\bigr]\le\mathrm{vFail}(N)$.
+\item \emph{seed}: $\Prob\bigl[\opnorm{S^{\mathrm{raw}}_N-\cR}>\mathrm{sRad}(N)\bigr]\le\mathrm{sFail}(N)$.
+\end{enumerate}
+\end{hypothesis}
+For fixed $d$ this record alone has essentially no content (our reading): failure bounds $1$
+satisfy the probability fields, and since a vertex budget admits only finitely many trees, a large
+$\mathrm{nonideal}(D_v,\lambda)$ satisfies the moment field. Its role is to name the radii; the
+content to check against the paper is in \lean{OriginalGraphRateBounds} and \lean{OriginalDualBounds}.
+\begin{hypothesis}[\lean{OriginalGraphRateBounds}]
+There are a constant $>0$ and a ratio $r\in(0,1)$ such that, for all large $d$, with $q$ as above
+and $K=a\lceil K_0\rceil$:
+\begin{itemize}
+\item $0\le\gamma_d\le3/4$ (\lean{aspectRange}; redundant, since the proved
+\lean{eventually\_scalar\_parameters} gives it for $\gamma_\pm$);
+\item for $D_v\le\log d$: $\mathrm{nonideal}(D_v,\lambda)\le\mathrm{const}\cdot d^{-1/2}(3\max(1,\lambda))^{3D_v}(qD_v)^2$;
+\item for $D'\le\log d$:
+$\mathrm{vRad}(N,D_v,\lambda,R_H)\le\mathrm{const}\cdot\bigl(d^{-1/2}(3\lambda')^{3D'}(qD')^2+(1+R_H)(N+1)r^N\bigr)$,
+with raw budgets $\lambda'=144(N+1)\lambda+1$ and $D'=D_v+3N+7$; similarly $\mathrm{sRad}(N)$, with
+$\lambda=1$, $D_v=0$ and tail $(N+1)r^N$;
+\item $\mathrm{scFail}(j)\le d^{-2}$ for $j\le12K+2$;
+\item $\mathrm{sFail}(K+2)\to0$ and $\mathrm{vFail}(K+2)\to0$.
+\end{itemize}
+\end{hypothesis}
+
+Three design features of these records matter.
+\begin{itemize}
+\item \emph{Per-input statements.} Each field of the two graph records is a probability statement
+about one fixed deterministic input. There is no event simultaneous over all coefficient vectors, and no field
+mentions cutoffs, retained expansions or first exits. This is enough because every input used is a
+deterministic function of $d$, and all union bounds are finite (at most $12K+3$ arities plus a fixed
+list of events).
+\item \emph{The MP tail.} The geometric MP tail is multiplied by the input spectral radius $R_H$,
+never by the coefficient mass. The construction proves $R_H=O(K^2)$ (\lean{horizontalNorm\_bound})
+from $H=p(Q)-b_0I-Q-\Hor$, as $|p|$ is polynomial in the degree on $|x|\le2+\eps'$. A naive bound
+$\|H\|_1\max\opnorm{M_G}=e^{O(K^2)}$ would swamp the decay $r^K$.
+\item \emph{Where the coefficient mass goes.} The mass $e^{O(K^2)}$ enters only the nonideal term,
+where it becomes $e^{O(K^4)}=d^{o(1)}$ and is killed by $d^{-1/2}$; this is where $\eta>0$ is used
+(\cref{heur:34}(b)).
+\end{itemize}
+
+\begin{hypothesis}[\lean{OriginalDualBounds}; negative side only]
+There is a $\mathrm{gapRadius}=o(\eps)$ with
+$\Prob_{m_+}[\opnorm{\Pperp I}>\mathrm{gapRadius}]\to0$. Moreover, with probability $\to1$:
+$(1-\eps/10^4)d/\rho_+\le\fnorm\cR^2$ and $|\Tr\cR|,|\Tr Z|,|\ip Z\cR|\le\eps d/10^4$, where
+$Z=(\gamma_+C)^{-1}\Pi H$ is the actual dual matrix.
+\end{hypothesis}
+Unlike the graph records, \lean{OriginalDualBounds} is stated for the actual construction: $H$ is
+\lean{dualHorizontalMatrix}, the evaluated proper horizontal polynomial of the retained dual
+expansion at the setup's degree, arity and size cutoff. So its \lean{objective} field is a
+construction-specific assumption, not a uniform estimate. Its \lean{gap} field has no counterpart
+in the paper.
+
+\subsection{\texorpdfstring{Construction control: every radius becomes $o(\eps)$}{Construction control: every radius becomes o(eps)}}\label{subsec:control}
+\emph{Idea.} A single quadratic envelope covers every input to which an assumed estimate is applied:
+the retained vector, the residual, the semicircle inputs, the horizontal input and the path tails.
+It allows $\lceil B_{\mathrm{env}}K^2\rceil$ vertices and coefficient mass $e^{B_{\mathrm{env}}K^2}$
+for a constant $B_{\mathrm{env}}$ (the proof takes $10000(C_{\mathrm{cut}}+2)$). Each
+assumed field is then applied at that cap, and every nonideal term is
+$d^{-1/2}e^{O(K^4)}q^2=o(\tau)\subseteq o(\eps)$.
+
+\begin{theorem}[\lean{constructionControl\_of\_original}]
+Granting the two records together with the proved scalar and hereditary facts of
+\cref{thm:cert,sec:params}, the following hold for the actual retained vector. With probability
+$\to1$, $\opnorm Q\le2+\tau$, and the horizon, seed, vertical and boundary errors are bounded by the
+radii of \cref{tab:radii}, which are all $o(\eps)$.
+\end{theorem}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{8.4cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+error & radius (order of magnitude) & source\\ \midrule
+spectral & $\opnorm Q\le2+\tau$ & moment; $\lv\le1$; nonideal $\le\tau/4$\\ \addlinespace[2pt]
+horizon & $O(\mathrm{defect}\cdot K^4)+e^{O(K)}\,\mathrm{nonideal}\bigl(O(K),e^{O(K)}\bigr)$ & semicircle; variance transport; Chebyshev comparison\\ \addlinespace[2pt]
+seed & $\mathrm{sRad}(K+2)+2\cdot(\text{tail radius})$ & seed at raw cap $K+2$; moment for the two tails\\ \addlinespace[2pt]
+vertical & $\mathrm{vRad}(K+2,\,3DS+1,\,\|H\|_1,\,R_H)+2\cdot(\text{tail radius})$ & vertical at raw cap $K+2$; $R_H=O(K^2)$\\ \addlinespace[2pt]
+boundary & $O\bigl(K^{-8}+\mathrm{nonideal}(O(K^2),e^{O(K^2)})+\tau\bigr)$ & moment; residual $\lv\le K^{-16}$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{15.2cm}\footnotesize
+Exact forms in Lean: horizon $=5e^6\,\mathrm{defect}\,(12K+3)^4+5(12K+3)2^{12K+2}\,
+\mathrm{nonideal}(3S+1,\,2e^{85(S+1)})$; boundary $=(1+\tau/4)\bigl(2K^{-8}+\mathrm{nonideal}(\lceil
+B_{\mathrm{env}}K^2\rceil,e^{B_{\mathrm{env}}K^2})+\tau/4\bigr)$.
+\end{minipage}
+\caption{The radii of \lean{ConstructionControl} and the assumed estimates that produce them.}
+\label{tab:radii}
+\end{table}
+Two steps in this theorem deserve comment.
+\begin{itemize}
+\item \emph{Variance transport.} The semicircle field is assumed only at unit leading variance,
+while the retained variance is only $\sigma\in[1-\mathrm{defect},1]$. Proper chains are homogeneous,
+$\mathrm{chain}_j(cf)=c^j\mathrm{chain}_j(f)$, and the variance-$\sigma$ Chebyshev polynomials satisfy
+$P^{(\sigma)}_j(x)=\sigma^{j/2}P^{(1)}_j(x/\sqrt\sigma)$. So the unit-variance estimate transports
+exactly, at the cost of doubling the coefficient budget (this needs $\sigma\ge1/2$).
+\item \emph{Polynomial mismatch.} The activation is written in unit-variance polynomials, so
+$P^{(\sigma)}$ must be compared with $P^{(1)}$. A convolution identity from three-term propagation
+costs $5e^6|1-\sigma|(D+1)^4$ (with $|b_j|\le5$); hence the need for $\mathrm{defect}\cdot(12K+3)^4=o(\eps)$.
+\end{itemize}
+\where{\mods{graph/construction\_limits.lean}: \lean{ConstructionControl}, \lean{constructionControl\_of\_original};
+\mods{graph/construction\_geometry.lean}: \lean{sharpened\_quadratic\_envelope};
+\mods{graph/construction\_moments.lean}: \lean{construction\_moment\_limits};
+\mods{graph/original\_estimates.lean}: \lean{variance\_semicircle\_failure},
+\lean{activation\_horizon\_failure}; \mods{graph/horizontal\_scaling.lean}: \lean{variance\_horizontal\_bound};
+\mods{quantitative/variance\_chebyshev.lean}: \lean{three\_term\_propagation},
+\lean{abs\_sum\_varianceChebyshev\_sub\_le}; \mods{graph/vertical\_failure.lean}: \lean{proper\_vertical\_failure},
+\lean{proper\_seed\_failure}; \mods{graph/uniform\_nonideal.lean}: \lean{nonidealFactor\_isLittleO\_margin}.}
+
+\subsection{Assembling the main theorems}\label{subsec:assembly}
+\emph{Proof of \cref{thm:pos}.}
+\begin{enumerate}[label=(\arabic*)]
+\item \lean{sharpenedSetup} fixes the degree multiplier $a$, the cutoff constant $C_{\mathrm{cut}}$
+and the floor constant. For large $d$ it supplies the truncation certificate (\cref{thm:cert}) and
+the scalar conditions of \cref{sec:params}.
+\item From the two graph records, \lean{primal\_control\_from\_original} gives, at $m_-$, the bound
+$\opnorm Q\le2+\tau$ and the four error radii of \cref{tab:radii}, all $o(\eps)$, each with failure
+probability $\to0$.
+\item The witness uses $\kappa=\mathrm{floor}\cdot\eps$ and $r=2+\tau$. A finite sum of $o(\eps)$
+radii is eventually $\le\kappa$, so $e_H+(|b_0|e_{\mathrm{Seed}}+e_V)+e_B\le\kappa$ for large $d$.
+\item Off the six bad events, \cref{thm:pfits} gives a fit. One of the events is ``$M$ singular'',
+which has probability $0$ because $m_-\le d^2/4\le d(d+1)/2$ (\cref{sec:reductions}). By the
+outer-measure union bound $\mathrm{noFitProb}(d,m_-)\to0$, hence $\mathrm{fitProb}(d,m_-)\to1$.
+\item Since $m_-\ge(1-\eps)d^2/4$, antitonicity in $m$ (\cref{sec:reductions}) gives every
+$m\le d^2/4-f(d)$.
+\end{enumerate}
+\emph{Proof of \cref{thm:neg}.} The structure is the same. There are seven bad events: the gap and
+objective fields of \lean{OriginalDualBounds} are added, and seed and vertical merge into one step
+event. \Cref{thm:refute} replaces \cref{thm:pfits}, with $c=c_R$, $\mu=\eps/400$, $\theta=\eps/10^4$,
+step radius $|Cc_R|e_{\mathrm{Seed}}+|\rho|e_V$ ($|Cc_R|\le5$, $\rho\le1$) and the gap entering the
+budget as $C\cdot\mathrm{gapRadius}$. This gives $\mathrm{fitProb}(d,m_+)\to0$, and monotonicity of
+$\mathrm{noFitProb}$ carries it to every $m\ge d^2/4+f(d)$.
+\where{\mods{quantitative/sharpened\_main.lean}: \lean{primal\_control\_from\_original},
+\lean{primal\_threshold\_of\_constructionControl} and their dual versions;
+\mods{graph/construction\_limits.lean}: \lean{constructionControl\_of\_original}.}
+
+%=====================================================================
+\section{Parameters and calibration}\label{sec:params}
+%=====================================================================
+
+The scales $\eps$, $K_0$, $\tau$, $q$ are global definitions depending only on $\eta$ and $d$.
+\lean{sharpenedSetup} fixes three constants for both witnesses (multiplier $a$, cutoff
+$C_{\mathrm{cut}}$, floor $c$) by \lean{Classical.choice}; the theorems use only its field
+\lean{parameters}, i.e.\ eventually \lean{SharpenedTruncation}$(K,C_{\mathrm{cut}},16)\wedge{}$%
+\lean{SharpenedParameters}$(\eta,a,c,d)$. Entries marked $^*$ are values or facts from the existence
+proofs (\lean{exists\_sharpened\_integer\_parameters}, \lean{sharpened\_hereditary\_truncation}): they
+show the constraints can be met, but are not provably properties of the chosen constants.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+quantity & value & role / why\\ \midrule
+\endhead
+slack $\eps$\newline\lean{sharpenedSlack} & $(\log\log d)^\eta/(\log d)^{3/4}$ & $d^2/4\mp f=(1\mp4\eps)d^2/4$\\
+$K_0$\newline\lean{degreeScale} & $(\log d)^{1/4}/(\log\log d)^{\eta/3}$ & $K_0^3\eps=1$; $K_0^4=o(\log d)$ iff $\eta>0$\\
+degree $K$\newline\lean{scaledDegree} & $a\lceil K_0\rceil$, fixed integer $a$ (the existence proof takes $a>\max(1,4B_{\mathrm{gap}})^*$) & $B_{\mathrm{gap}}/K^3\le\eps/4$, so $A\le1+\eps/4^*$\\
+arity $D$ & $12K+2$ & degree of $p_K$\\
+path cap $L$ & $K$ & MP decoration; loss $\gamma^{K+1}/(1-\rho_0)$\\
+size cutoff $S$\newline\lean{localizedSizeCutoff} & $\lceil C_{\mathrm{cut}}K\rceil$, with $C_{\mathrm{cut}}$ certified by \lean{SharpenedTruncation} (the existence proof exhibits $30464/(1-\rho_0)^*$) & linear cutoff, tails $K^{-16}$\\
+truncation exponent & $\alpha=16$ & needs $\alpha>7$ (defect$\cdot K^4$) and $\alpha>6$ (boundary)\\
+floor & $(2K+1)^{-3}$, giving $p_K\ge c\eps$ (existence proof: $c=1/(32a^3)^*$) & same order as the gap\\
+spectral margin $\tau$\newline\lean{degreeAdjustedMargin} & $\eps/(\log\log d\,(\lceil K_0\rceil+1)^2)$ & $\tau D^2=o(\eps)$, $D\sqrt\tau\to0$\\
+trace order $q$\newline\lean{sharpenedTraceOrder} & $4\lceil2\log d/\tau\rceil$ & failure $\le d^{-1}$; $q=o(\log^3d)$\\
+$m_-$\newline\lean{calibratedSampleSize} & $\lfloor d^2/(2(1+A))\rfloor$ & exactly subcritical, $\gamma_-A\le1-\gamma_-$\\
+$m_+$\newline\lean{dualCalibratedSampleSize} & $\lceil(1+\eps/2)d^2/4\rceil$ & $\gamma_+\in(1/2,3/4]$, $1-\rho_+A\ge\eps/4^*$\\
+dual factor & $c_R(\rho_+,C,A)$ & $\rho_+(1+\eps/400)\le c_R\le2$\\
+objective accuracy & $\theta=\eps/10^4$, $\mu=\eps/400$ & $1+3\theta<(1+\mu)(1-\theta)$\\
+defect & $3K^{-16}+\lceil C_{\mathrm{cut}}K\rceil\cdot2(1+A)/d^2$ & retained variance window\\
+\bottomrule
+\end{longtable}}
+Here $\rho_0<1$ is a uniform offspring-mean bound (the existence proof uses
+$(\beta_{\mathrm{ReLU}}+1)/2$), and $B_{\mathrm{gap}}$ is the gap constant of \cref{prop:pK}.
+$A\le1+\eps/4$ is not recorded in \lean{SharpenedParameters}; the setup recovers $\rho_+A\le1$ from
+$c_R\ge\rho_+$, which is all it needs. The constants are astronomically large but fixed, which is
+all the asymptotics need.
+
+\paragraph{Why the choices are mutually consistent.}
+\begin{enumerate}[label=(\arabic*)]
+\item $K^3\eps\to a^3$. So any $K^{-r}$ with $r>3$ is $o(\eps)$, and (in the existence proof)
+$a^3>4B_{\mathrm{gap}}$ gives $A-1\le\eps/4$.
+\item The floor $(2K+1)^{-3}\asymp\eps/(8a^3)$ is $\Theta(\eps)$, while every error radius is $o(\eps)$.
+\item $K^4=o(\log d)$ (because $\eta>0$), so $e^{O(K^4)}q^2d^{-1/2}=o((\log d)^{-2})\subseteq o(\tau)$.
+\item The derivative loss $\tau(D+1)^2=O(\eps/\log\log d)$ is $o(\eps)$. Moreover
+$D^2(\tau+\mathrm{defect})\le1$ and $\tau+\mathrm{defect}\le1/8$, as the Chebyshev comparison requires.
+\item $\mathrm{defect}\cdot(12K+3)^4=o(\eps)$. Indeed $K^{-16}K^4=K^{-12}$, and the rounding part is
+$K^{O(1)}/d^2=o(\eps)$, which the proof shows by reusing the nonideal envelope.
+\item $m_-\le d^2/4$ (since $A\ge1$) and $m_-\ge(1-\eps)d^2/4$ (since $A\le1+\eps/4$ and
+$8\le\eps d^2$). Also $m_+\le(1+\eps)d^2/4\le d(d+1)/2$, so $M$ is a.s.\ invertible at both sizes.
+\item $\gamma_+\le3/4$. This drives the uniform cutoff ($r_0=3/4$), the tail multipliers of
+\cref{subsec:hv}, and the raw coefficient budget $144=9\cdot16$ of the rate record (the code budgets
+nine raw matching records per MP level, each with multiplier at most $(1-\gamma)^{-2}\le16$). The
+rate record also contains $0\le\gamma\le3/4$ as a field, \lean{aspectRange}; it is redundant,
+because the proved \lean{eventually\_scalar\_parameters} gives it for $\gamma_-$ and $\gamma_+$, so it
+adds no real assumption.
+\item $c_R^2-\rho^2=\rho(1-\rho A)/C^2\ge\rho\eps/100$, using $C^2\le25$. This gives
+$c_R\ge\rho(1+\eps/400)$. In turn $C=b_0\to8/(3\pi)>1/2$ gives $c_R\le2$.
+\end{enumerate}
+\where{\mods{quantitative/rates.lean}, \mods{quantitative/rates\_scaled.lean}: \lean{exists\_scaled\_inverse\_cube\_calibration},
+\lean{scaledDegree\_fourth\_isLittleO\_log}; \mods{quantitative/decorations.lean}: \lean{momentMargin},
+\lean{degreeAdjustedMargin}; \mods{quantitative/nonideal\_margin.lean}; \mods{quantitative/rounding\_asymptotics.lean}:
+\lean{retainedDefect\_fourth\_isLittleO\_slack}; \mods{quantitative/calibration.lean},
+\mods{quantitative/dual\_calibration.lean}: \lean{SharpenedParameters}, \lean{exists\_sharpened\_integer\_parameters};
+\mods{main/definitions.lean}: \lean{SharpenedSetup}, \lean{sharpenedSetup}.}
+
+%=====================================================================
+\section{The assumption boundary and deviations from the paper}\label{sec:boundary}
+%=====================================================================
+
+\paragraph{Assumed.}
+Exactly three records are assumed: \lean{OriginalGraphEstimates} (moment, semicircle, vertical,
+seed), \lean{OriginalGraphRateBounds}, and on the negative side \lean{OriginalDualBounds}. They
+contain all the hard random-matrix content: trace moments of graph matrices; free/semicircle
+concatenation; Marchenko--Pastur inverse expansion and truncation, with Woodbury and diagonal
+corrections; the $m\times m\to d\times d$ transfer (\lean{paper-notes}~1.2) and the initialization
+residue (\lean{paper-notes}~1.3), both absorbed into the vertical and seed fields; and the
+operator-norm bound on $\Pperp I$ that the paper is missing (\lean{paper-notes}~1.1). No instance
+of the records is constructed, so the theorems are exactly as strong as these statements. The
+graph records and the \lean{objective} field were written to match the paper's theorems
+(\lean{docs/paper-lean-map.md}~\S5); the \lean{gap} field has no counterpart in the paper, and
+\lean{objective} is construction-specific (\cref{subsec:records}).
+
+\paragraph{Proved.}
+Everything else: every graph count, orbit identity, mass and variance bound; first-exit
+cancellation and termination (apart from the norm of the residual, which uses the moment field);
+the activation, its floors and outer truncation; integer calibration, invertibility of $M$, weak
+duality, and all probability bookkeeping.
+
+\paragraph{Main deviations from the paper.}
+\begin{enumerate}[label=(\arabic*)]
+\item The iteration $Q_{i+1}=Q_0+\corr(H(Q_i))$ over $t^*$ rounds is replaced by one hereditary size
+truncation. The witness error is one step plus one first-exit residual, with no IterErr and no
+height factor (\lean{paper-notes}~2.2).
+\item The initialization error is kept explicitly ($\Init=Q+C\cR$), and both witnesses are exact
+closed forms.
+\item The explicit polynomial $p_K$ replaces the shifted ReLU $F_\delta$. The dual coefficient $c_R$
+is computed for a general mass $A$, so the $F$ versus $F_\delta$ margin issue
+(\lean{paper-notes}~2.1) does not arise.
+\item Calibration uses explicit integers with no intermediate-value argument
+(\lean{paper-notes}~2.3).
+\item Monotonicity in $m$ is proved; the paper does not state it (\lean{paper-notes}~2.4).
+\item The outer floor is proved on the symmetric thickened interval, with the correct exponent
+(\lean{paper-notes}~2.5).
+\item Invertibility of $M$ is proved almost surely by dimension counting, replacing the
+Woodbury and spectral-radius route.
+\item The moment hypothesis uses the combinatorial leading variance, not the exact Gaussian variance.
+\item Sign and typo fixes: $\cR=\cLs M^{-1}\eta$, and the signs of $\corr$ follow the definition in
+the paper's overview section, which other passages contradict (\lean{paper-notes}~\S3, item~6).
+\end{enumerate}
+For details, see \lean{docs/paper-notes.md}.
+
+%=====================================================================
+\appendix
+\section{Map from this outline to Lean modules}\label{app:map}
+%=====================================================================
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{13.7cm}@{}}
+\toprule
+outline & modules (sans serif) and main declarations (typewriter)\\ \midrule
+\endhead
+\S1 model & \mods{main/definitions}, \mods{model/basic}, \mods{model/invariance}, \mods{model/measurable}.\quad \lean{HasEllipsoidFit}, \lean{gaussianSample}, \lean{fitProb}, \lean{fitProb\_eq\_euclidean}, \lean{measurableSet\_hasEllipsoidFit}\\ \addlinespace[1pt]
+\S1, \S10.4 theorems & \mods{main}, \mods{quantitative/sharpened\_main}.\quad \lean{sharpened\_threshold\_positive}, \lean{sharpened\_threshold\_negative}, \lean{OriginalDualBounds}, \lean{primal\_threshold\_of\_constructionControl}\\ \addlinespace[1pt]
+\S4 reductions & \mods{model/monotone}, \mods{model/asymptotics}, \mods{random\_matrix/poly\_null}, \mods{random\_matrix/dimension\_count}.\quad \lean{fitProb\_antitone}, \lean{tendsto\_zero\_of\_subset\_iUnion}, \lean{tendsto\_gaussianSample\_gram\_singular\_of\_le}\\ \addlinespace[1pt]
+\S5 primal & \mods{linalg/duality}, \mods{linalg/*}, \mods{graph/size\_witness}, \mods{graph/size\_threshold}.\quad \lean{primalWitness\_eq}, \lean{loewnerLB\_aeval}, \lean{primalWitness\_fits}, \lean{primal\_size\_threshold\_of\_errors}\\ \addlinespace[1pt]
+\S6 dual & \mods{linalg/duality}, \mods{quantitative/scalars}, \mods{graph/size\_threshold}, \mods{quantitative/dual\_calibration}.\quad \lean{sixTerm}, \lean{dualWitness\_eq\_dualZ}, \lean{dualWitness\_refutes}, \lean{cR\_sq\_sub\_sq}, \lean{cR\_relative\_margin}\\ \addlinespace[1pt]
+\S7 activation & \mods{random\_matrix/semicircle}, \mods{quantitative/activation}, \mods{localized\_activation}, \mods{localized\_positive}, \mods{spectral\_edge}, \mods{positive\_parameters}.\quad \lean{activation\_gap\_identity}, \lean{localizedActivation\_gap\_le}, \lean{positiveLocalizedActivation}, \lean{polynomial\_floor\_thick}\\ \addlinespace[1pt]
+\S8 branching & \mods{quantitative/branching}, \mods{decorations}, \mods{size\_recursion}, \mods{contraction}, \mods{derivative\_mass}, \mods{dual\_offspring}, \mods{graph/first\_exit}, \mods{tree\_mass}, \mods{tree\_completeness}, \mods{universal\_mass}, \mods{uniform\_cutoff}, \mods{sharpened\_truncation}, \mods{rounding\_mass}.\quad \lean{barrier\_of\_moments}, \lean{uniform\_offspring\_cutoff}, \lean{evaluate\_residual}, \lean{weight\_eq\_squared\_amplitude}, \lean{sharpened\_hereditary\_truncation}\\ \addlinespace[1pt]
+\S8 step errors & \mods{graph/horizontal\_assembly}, \mods{proper\_correction}, \mods{vertical\_raw\_evaluation}, \mods{vertical\_tail\_variance}.\quad \lean{evaluate\_step\_eq\_lifted\_polynomial}, \lean{rawPathCut\_sum}, \lean{scaled\_pathLevel\_leadingVariance\_le}\\ \addlinespace[1pt]
+\S9 combinatorics & \mods{graph/shape}, \mods{cactus}, \mods{incidence}, \mods{separation}, \mods{parent\_pairs}, \mods{square\_tree}, \mods{counting}, \mods{routes}, \mods{outgoing}, \mods{outgoing\_cardinality}, \mods{embedded\_chain}, \mods{iso\_gluing}, \mods{chain\_reversal}, \mods{single\_flip}, \mods{reconstruction}, \mods{orbit\_count}, \mods{orbit\_equality}, \mods{reorientation}, \mods{truncation\_variance}, \mods{retained\_mass}.\quad \lean{encode\_vertexCount}, \lean{encode\_parentPairs}, \lean{Realization.firstPorts\_injective}, \lean{exists\_singleFlip}, \lean{proper\_finset\_iso\_row\_eq}, \lean{retained\_leadingVariance\_eq\_pgf}\\ \addlinespace[1pt]
+\S10 inputs & \mods{main/definitions}, \mods{graph/original\_estimates}, \mods{original\_rates}, \mods{construction\_limits}, \mods{construction\_moments}, \mods{construction\_geometry}, \mods{horizon\_limits}, \mods{vertical\_failure}, \mods{vertical\_limits}, \mods{spectral\_limits}, \mods{boundary\_norm}, \mods{tail\_budget\_rates}, \mods{uniform\_nonideal}, \mods{random\_matrix/*}, \mods{graph/horizontal\_scaling}, \mods{quantitative/variance\_chebyshev}.\quad \lean{OriginalGraphEstimates}, \lean{OriginalGraphRateBounds}, \lean{trace\_to\_norm}, \lean{constructionControl\_of\_original}, \lean{variance\_semicircle\_failure}\\ \addlinespace[1pt]
+\S11 parameters & \mods{quantitative/rates}, \mods{rates\_scaled}, \mods{nonideal\_margin}, \mods{rounding\_asymptotics}, \mods{calibration}, \mods{dual\_calibration}, \mods{sharpened\_setup}, \mods{main/definitions}.\quad \lean{sharpenedSlack}, \lean{scaledDegree}, \lean{SharpenedParameters}, \lean{sharpenedSetup}\\
+\bottomrule
+\end{longtable}}
+
+\end{document}

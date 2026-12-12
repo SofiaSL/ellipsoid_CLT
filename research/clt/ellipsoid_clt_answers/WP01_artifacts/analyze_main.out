@@ -1,0 +1,65 @@
+/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/WP01_artifacts/analyze.py:31: RuntimeWarning: invalid value encountered in scalar subtract
+  print(f"     S-H mean zeta: {dm:+.4f} ± {dse:.4f};  probit shift = {sig*(norm.ppf(row['S'][3])-norm.ppf(row['H'][3])):+.4f}")
+d=8 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=-1.0000 | R: E zeta=-1.2656±0.0133 sd=0.843 P(fit)=0.0182 n=4000 | H: E zeta=-1.2444±0.0126 sd=0.797 P(fit)=0.0143 n=4000 | S: E zeta=-0.8214±0.0110 sd=0.695 P(fit)=0.0693 n=4000
+     R-H mean zeta: -0.0212 ± 0.0183;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = +0.0390
+     S-H mean zeta: +0.4230 ± 0.0167;  probit shift = +0.2794
+  alpha_eff=+0.0000 | R: E zeta=+0.0111±0.0055 sd=0.349 P(fit)=0.5585 n=4000 | H: E zeta=+0.0762±0.0057 sd=0.362 P(fit)=0.6310 n=4000 | S: E zeta=+0.4159±0.0042 sd=0.268 P(fit)=0.9235 n=4000
+     R-H mean zeta: -0.0651 ± 0.0080;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.0738
+     S-H mean zeta: +0.3397 ± 0.0071;  probit shift = +0.4313
+  alpha_eff=+1.0000 | R: E zeta=+0.5951±0.0035 sd=0.220 P(fit)=0.9940 n=4000 | H: E zeta=+0.7539±0.0034 sd=0.213 P(fit)=0.9968 n=4000 | S: E zeta=+1.1359±0.0015 sd=0.093 P(fit)=1.0000 n=4000
+     R-H mean zeta: -0.1588 ± 0.0048;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.0825
+     S-H mean zeta: +0.3820 ± 0.0037;  probit shift = +inf
+d=12 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=-1.0000 | R: E zeta=-1.3101±0.0115 sd=0.728 P(fit)=0.0095 n=4000 | H: E zeta=-1.1426±0.0097 sd=0.610 P(fit)=0.0112 n=4000 | S: E zeta=-0.7515±0.0085 sd=0.541 P(fit)=0.0590 n=4000
+     R-H mean zeta: -0.1675 ± 0.0150;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.0251
+     S-H mean zeta: +0.3911 ± 0.0129;  probit shift = +0.2832
+  alpha_eff=+0.0000 | R: E zeta=-0.0812±0.0069 sd=0.437 P(fit)=0.4808 n=4000 | H: E zeta=+0.0395±0.0060 sd=0.378 P(fit)=0.5677 n=4000 | S: E zeta=+0.4116±0.0049 sd=0.308 P(fit)=0.9008 n=4000
+     R-H mean zeta: -0.1207 ± 0.0091;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.0863
+     S-H mean zeta: +0.3721 ± 0.0077;  probit shift = +0.4395
+  alpha_eff=+1.0000 | R: E zeta=+0.6480±0.0044 sd=0.277 P(fit)=0.9760 n=4000 | H: E zeta=+0.8162±0.0039 sd=0.250 P(fit)=0.9965 n=4000 | S: E zeta=+1.1561±0.0030 sd=0.187 P(fit)=1.0000 n=4000
+     R-H mean zeta: -0.1682 ± 0.0059;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.2835
+     S-H mean zeta: +0.3399 ± 0.0049;  probit shift = +inf
+d=16 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=-1.0000 | R: E zeta=-1.2840±0.0116 sd=0.638 P(fit)=0.0060 n=3000 | H: E zeta=-1.0976±0.0100 sd=0.550 P(fit)=0.0070 n=3000 | S: E zeta=-0.7046±0.0091 sd=0.496 P(fit)=0.0640 n=3000
+     R-H mean zeta: -0.1864 ± 0.0154;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.0216
+     S-H mean zeta: +0.3930 ± 0.0135;  probit shift = +0.3685
+  alpha_eff=+0.0000 | R: E zeta=-0.1071±0.0080 sd=0.440 P(fit)=0.4413 n=3000 | H: E zeta=+0.0305±0.0070 sd=0.383 P(fit)=0.5540 n=3000 | S: E zeta=+0.3904±0.0062 sd=0.341 P(fit)=0.8757 n=3000
+     R-H mean zeta: -0.1376 ± 0.0106;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.1117
+     S-H mean zeta: +0.3599 ± 0.0094;  probit shift = +0.4011
+  alpha_eff=+1.0000 | R: E zeta=+0.6910±0.0058 sd=0.319 P(fit)=0.9720 n=3000 | H: E zeta=+0.8519±0.0050 sd=0.276 P(fit)=0.9963 n=3000 | S: E zeta=+1.1913±0.0043 sd=0.234 P(fit)=1.0000 n=3000
+     R-H mean zeta: -0.1608 ± 0.0077;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.3035
+     S-H mean zeta: +0.3395 ± 0.0066;  probit shift = +inf
+d=20 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=-1.0000 | R: E zeta=-1.2850±0.0135 sd=0.603 P(fit)=0.0025 n=2000 | H: E zeta=-1.0760±0.0118 sd=0.527 P(fit)=0.0110 n=2000 | S: E zeta=-0.6830±0.0104 sd=0.465 P(fit)=0.0605 n=2000
+     R-H mean zeta: -0.2090 ± 0.0179;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.2036
+     S-H mean zeta: +0.3930 ± 0.0157;  probit shift = +0.2915
+  alpha_eff=+0.0000 | R: E zeta=-0.1421±0.0103 sd=0.459 P(fit)=0.3990 n=2000 | H: E zeta=+0.0177±0.0085 sd=0.379 P(fit)=0.5305 n=2000 | S: E zeta=+0.3875±0.0076 sd=0.342 P(fit)=0.8730 n=2000
+     R-H mean zeta: -0.1598 ± 0.0133;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.1310
+     S-H mean zeta: +0.3698 ± 0.0114;  probit shift = +0.4193
+  alpha_eff=+1.0000 | R: E zeta=+0.7078±0.0078 sd=0.349 P(fit)=0.9700 n=2000 | H: E zeta=+0.8683±0.0066 sd=0.297 P(fit)=0.9965 n=2000 | S: E zeta=+1.2249±0.0057 sd=0.256 P(fit)=1.0000 n=2000
+     R-H mean zeta: -0.1606 ± 0.0102;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.3216
+     S-H mean zeta: +0.3566 ± 0.0088;  probit shift = +inf
+d=24 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=-1.0000 | R: E zeta=-1.2475±0.0127 sd=0.567 P(fit)=0.0065 n=2000 | H: E zeta=-1.0771±0.0108 sd=0.482 P(fit)=0.0040 n=2000 | S: E zeta=-0.6913±0.0101 sd=0.452 P(fit)=0.0535 n=2000
+     R-H mean zeta: -0.1704 ± 0.0166;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = +0.0663
+     S-H mean zeta: +0.3858 ± 0.0148;  probit shift = +0.4099
+  alpha_eff=+0.0000 | R: E zeta=-0.1390±0.0097 sd=0.435 P(fit)=0.3965 n=2000 | H: E zeta=+0.0282±0.0085 sd=0.381 P(fit)=0.5445 n=2000 | S: E zeta=+0.3830±0.0080 sd=0.357 P(fit)=0.8530 n=2000
+     R-H mean zeta: -0.1672 ± 0.0129;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.1475
+     S-H mean zeta: +0.3548 ± 0.0117;  probit shift = +0.3695
+  alpha_eff=+1.0000 | R: E zeta=+0.7273±0.0078 sd=0.349 P(fit)=0.9715 n=2000 | H: E zeta=+0.8934±0.0071 sd=0.316 P(fit)=0.9935 n=2000 | S: E zeta=+1.2442±0.0063 sd=0.281 P(fit)=1.0000 n=2000
+     R-H mean zeta: -0.1661 ± 0.0105;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.2287
+     S-H mean zeta: +0.3508 ± 0.0094;  probit shift = +inf
+d=32 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=-1.0000 | R: E zeta=-1.2365±0.0184 sd=0.520 P(fit)=0.0025 n=800 | H: E zeta=-1.0574±0.0159 sd=0.451 P(fit)=0.0025 n=800 | S: E zeta=-0.6532±0.0156 sd=0.441 P(fit)=0.0575 n=800
+     R-H mean zeta: -0.1791 ± 0.0243;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = +0.0000
+     S-H mean zeta: +0.4042 ± 0.0223;  probit shift = +0.4851
+  alpha_eff=+0.0000 | R: E zeta=-0.1718±0.0162 sd=0.458 P(fit)=0.3800 n=800 | H: E zeta=+0.0261±0.0133 sd=0.377 P(fit)=0.5212 n=800 | S: E zeta=+0.3864±0.0127 sd=0.358 P(fit)=0.8612 n=800
+     R-H mean zeta: -0.1979 ± 0.0210;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -0.1414
+     S-H mean zeta: +0.3603 ± 0.0184;  probit shift = +0.4069
+  alpha_eff=+1.0000 | R: E zeta=+0.7472±0.0122 sd=0.346 P(fit)=0.9800 n=800 | H: E zeta=+0.9220±0.0119 sd=0.336 P(fit)=1.0000 n=800 | S: E zeta=+1.2601±0.0107 sd=0.302 P(fit)=1.0000 n=800
+     R-H mean zeta: -0.1748 ± 0.0170;  probit shift sigma*(Phi^-1 qR - Phi^-1 qH) = -inf
+     S-H mean zeta: +0.3381 ± 0.0160;  probit shift = +nan
+d=40 (excluded non-converged=0; AlmostSolved included)
+  alpha_eff=+0.0000 | R: E zeta=-0.1634±0.0169 sd=0.409 P(fit)=0.3385 n=585
+d=48 (excluded non-converged=0; AlmostSolved included)

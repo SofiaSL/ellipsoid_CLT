@@ -1,0 +1,1025 @@
+{
+ "schema_version": "ellipsoid-zero-one-response/1.0",
+ "agent_id": "ZO-WP04_conditional_radial_tightness",
+ "work_package_ids": [
+  "ZO-WP04"
+ ],
+ "answers": [
+  {
+   "question_id": "ZO-WP04-Q01",
+   "status": "conditional_result",
+   "result_summary": "The bound is reduced exactly to a dual-spread hypothesis. Proved deterministic lemma: sum_i y_i^2 <= (||W||_F^2-1/d)/lambda_G(u). Proved radial lemma: E max_{i<=m} c_i^4 <= 27.5 for all d>=80 and m<=d^2/4 (with the stated p choice; it tends to e). Together they give d E_r[sum c_i^2y_i^2|u] <= lambda_G(u)^{-1} (E max c^4)^{1/2} (E_r[(d||W||_F^2-1)^2|u])^{1/2}. lambda_G^{-1}=O_P(1) follows from CC-C028/C045, uniformly in fixed alpha. The remaining hypothesis is (S) dual spread: E_r[(d||W||_F^2-1)^2|u]=O_P(1), equivalently the trace-one dual certificate has Frobenius norm O(d^{-1/2}). (S) is OPEN. Without (S), the trivial bound ||W||_F<=1 gives the unconditional (given Gram) result d E_r[sum c^2y^2|u]=O_P(d), i.e. Var_r(F|u)=O_P(d): radial conditional fluctuations are O_P(sqrt d), not tight. Finite-d diagnostics at alpha=0, d=12..24: d||W||_F^2 has median about 2.9 and d E_r sum c^2y^2 has median 6.9-7.3, flat in d. lambda_G median is 0.082-0.088, matching the Marchenko-Pastur edge (1-sqrt(1/2))^2=0.0858.",
+   "precise_statement": "For every u whose E-rows are linearly independent and every c>0: (i) sum_i y_i^2 <= (||W||_F^2-1/d)/lambda_G(u) <= (1-1/d)/lambda_G(u) for every dual optimal (y,W), and y is unique given W. (ii) d E_r[sum_i c_i^2 y_i^2 | u] <= lambda_G(u)^{-1} (E max_i c_i^4)^{1/2} (E_r[(d||W||_F^2-1)^2 | u])^{1/2}. (iii) Hence under (S), d E_r[sum c^2y^2|u]=O_P(1) and Var_r(F|u)<=(kappa d beta_d)^2 q E_r[...]=O_P(1) by ZO-L06; without (S), Var_r(F|u)=O_P(d).",
+   "definitions_and_units": "Polar affine units (binding, model_and_units.radial_units/radial_margin): u_i=g_i/||g_i||, c_i=(d-2)/||g_i||^2, beta_d=d/(d-2), q=2/(d-2). phi_u(c)=sup{lambda_min(X): u_i^T X u_i=c_i}; F=kappa d beta_d phi_u(c), kappa=16/(9pi^2). Fit(m) iff phi>=0. Dual: phi_u(c)=min{sum_i y_i c_i : W=sum_i y_i u_i u_i^T >=0, sum_i y_i=1}, so Tr W=1 and y_i=partial phi/partial c_i where differentiable. phi is 1-homogeneous, so the same y_i are derivatives with respect to the affine normalized-data values b_i=beta_d c_i. Gram: E_i=u_iu_i^T-I/d (traceless), G0(u)=(<E_i,E_j>)_{ij}, lambda_G=lambda_min(G0). Q-row conversion: the trace-gauge multipliers beta_i solve W_tau=(tau/d)I-sum_i beta_i(Q_i-Qbar), Q_i=(g_ig_i^T-I)/sqrt2. At the boundary phi=tau=0, when the boundary dual certificate is unique, W_tau=W and y_i=-||g_i||^2(beta_i-betabar)/sqrt2=-(d-2)(beta_i-betabar)/(sqrt2 c_i). Hence c_i y_i=-(d-2)(beta_i-betabar)/sqrt2 and sum c_i^2y_i^2=((d-2)^2/2)||J beta||^2. Consistency: sum y_i c_i=0 and sum y_i=1 both hold automatically. Away from the boundary the gauges differ and there is no exact identity. The regularized-endpoint residual multipliers y_i=r_i/lambda of model_and_units.endpoint_fields are Q-row units in the trace gauge, a third object; they are not used here.",
+   "quantifiers": "Fixed real alpha, m=round(mu_d-alpha d), d->inf. O_P is with respect to the angle law. Statement (i) is deterministic. (ii) is conditional expectation over radii given u (radii are independent of angles). Uniform over |alpha|<=A for the Gram factor, because m/d^2->1/4 lies in (0,1/2).",
+   "assumptions": [
+    "ZO-L06 (radial Poincare, spectral gap 1: L(c-1)=-(c-1), second polynomial eigenvalue 2(1-q) checked by sympy)",
+    "CC-C028/C045: smallest singular value of the off-diagonal Q-row matrix >= c_rho d with probability >= 1-exp(-c d), for m/d^2 -> rho in (0,1/2)",
+    "(S) dual spread: OPEN"
+   ],
+   "proof": [
+    "(i) svec(u u^T)=svec(I)/d+svec(E_i) with E_i orthogonal to I, so W=(sum y)I/d+sum y_iE_i=I/d+E^T y. Hence ||W||_F^2=1/d+y^TG0y>=1/d+lambda_G||y||^2. Uniqueness of y holds because the E_i are linearly independent.",
+    "Gram from CC-C028: the off-diagonal coordinates of Q_i equal ||g_i||^2/sqrt2 times those of E_i. Adding the diagonal traceless coordinates only increases EE^T in Loewner order. So s_min(E)>=s_min(Q_off) sqrt2/max_i||g_i||^2>=c_rho sqrt2/(1+eps) on {max||g||^2<=(1+eps)d}, an event of probability 1-o(1) (Laurent-Massart). lambda_G is a function of u alone; take the probability of failure over (u,radii) and use independence.",
+    "(ii) sum c^2y^2<=max c^2 sum y^2<=max c^2 (||W||^2-1/d)/lambda_G. Multiply by d, take E_r and apply Cauchy-Schwarz.",
+    "E max c^4: E max<=(sum_i E c_i^{4p})^{1/p}=m^{1/p}(E c^{4p})^{1/p}, with E c^j=(d-2)^j/prod_{l=1}^j(d-2l) for j<d/2 (sympy: E c=1, E c^2=(d-2)/(d-4)). Take p=ceil(ln m), so m^{1/p}<=e, and use ln E c^j<=sum_l ln((d-2)/(d-2l)). Evaluated exactly over d=80..5000 the bound is at most 27.47, and it tends to e.",
+    "(iii) Insert into ZO-L06: (kappa d beta)^2 q = O(d), times E_r sum c^2y^2 = O_P(1/d) under (S). Conditional Chebyshev on {Var_r<=M} as in ZO-L06."
+   ],
+   "unproved_dependencies": [
+    "(S) dual spread E_r[(d||W_u(c)||_F^2-1)^2|u]=O_P(1). This is the narrowest open lemma, equivalent in Q-row units at the boundary to ||J beta||^2=O(d^-3). A sufficient condition is lambda_max(W)=O_P(1/d) with moments.",
+    "Domain/approximation step of ZO-L06 for the nonsmooth phi (as stated there).",
+    "CC-C028/C045 cited from the CC audit, not re-proved here."
+   ],
+   "error_bounds": "Unconditional given Gram: d E_r sum c^2y^2 <= 5.25(1-1/d)d/lambda_G (5.25 >= sqrt(27.5)). Under (S) with constant C_S: <= 5.25 sqrt(C_S)/lambda_G. These bounds hold in probability over u, in expectation over radii. Numerics show bound (i) is loose by a factor of about 3.",
+   "counterexample": null,
+   "numerical_evidence": {
+    "status": "finite-d float64 diagnostics only (ZO-C08); barrier-IPM SDP, solver gap <= max_solver_gap",
+    "summary": {
+     "rd_d8_a-1.json": {
+      "d": 8,
+      "alpha": -1.0,
+      "m": 26,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       26.282371596935747,
+       44.49710047594134,
+       149.4306580342619
+      ],
+      "per_u_dE_S_mean": 84.10751193868285,
+      "pooled_dS_max": 1114.0280598291154,
+      "dW2_quantiles": [
+       3.100659304122062,
+       3.84410482991081,
+       4.805045923831184
+      ],
+      "lmin_G0_quantiles": [
+       0.010229715834194637,
+       0.025142043417094397,
+       0.04119342429950254
+      ],
+      "rankW_median": 3.0,
+      "F_mean": -3.11692672568945,
+      "F_sd": 3.0214010422163073,
+      "varr_over_poincare_quantiles": [
+       0.06596638307448272,
+       0.36137535130483767,
+       1.055307252235024
+      ],
+      "frac_varr_le_poincare": 0.875,
+      "efron_stein_m_over4_EdF2": [
+       8.042172494285936,
+       3.42034531323039
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 0.00016554936079415938,
+      "max_abs_sum_y_minus_1": 2.687624831576585e-06
+     },
+     "rd_d8_a0.json": {
+      "d": 8,
+      "alpha": 0.0,
+      "m": 18,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       4.134806385454845,
+       11.442574877774632,
+       26.786399117860956
+      ],
+      "per_u_dE_S_mean": 13.474565487245638,
+      "pooled_dS_max": 123.53645659879218,
+      "dW2_quantiles": [
+       2.4510465004764836,
+       3.072271853852645,
+       4.182113553280761
+      ],
+      "lmin_G0_quantiles": [
+       0.044212230363093755,
+       0.06960197305215961,
+       0.13317149869012462
+      ],
+      "rankW_median": 4.0,
+      "F_mean": -0.2751588366167238,
+      "F_sd": 0.9981900803975701,
+      "varr_over_poincare_quantiles": [
+       0.07442304141032127,
+       0.2702653672297889,
+       0.9335896470489543
+      ],
+      "frac_varr_le_poincare": 0.9,
+      "efron_stein_m_over4_EdF2": [
+       0.5544500631697744,
+       0.15181924096823315
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 3.2250919758336494e-05,
+      "max_abs_sum_y_minus_1": 1.1405108115702944e-06
+     },
+     "rd_d8_a1.json": {
+      "d": 8,
+      "alpha": 1.0,
+      "m": 10,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       1.119098664556917,
+       1.518732032569158,
+       2.1517732356893924
+      ],
+      "per_u_dE_S_mean": 1.8167226738411728,
+      "pooled_dS_max": 23.1272094142557,
+      "dW2_quantiles": [
+       3.212369652479932,
+       7.999999930600077,
+       7.9999999782404485
+      ],
+      "lmin_G0_quantiles": [
+       0.13542339692549712,
+       0.24680493583614932,
+       0.3378164786265973
+      ],
+      "rankW_median": 1.0,
+      "F_mean": 0.7732521933203881,
+      "F_sd": 0.2707697543618512,
+      "varr_over_poincare_quantiles": [
+       0.022607923434129387,
+       0.16238008376193155,
+       0.32864326166392005
+      ],
+      "frac_varr_le_poincare": 1.0,
+      "efron_stein_m_over4_EdF2": [
+       0.07621171600315871,
+       0.0721586736736303
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 7.097618349993784e-06,
+      "max_abs_sum_y_minus_1": 2.6913779420656425e-06
+     },
+     "rd_d12_a-1.json": {
+      "d": 12,
+      "alpha": -1.0,
+      "m": 51,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       16.058156849289936,
+       26.96828264633963,
+       48.46529355342815
+      ],
+      "per_u_dE_S_mean": 29.92555139944816,
+      "pooled_dS_max": 307.3865243332,
+      "dW2_quantiles": [
+       3.1321465053747835,
+       3.6064590617125205,
+       4.10078574097419
+      ],
+      "lmin_G0_quantiles": [
+       0.02496758753777073,
+       0.032636816326402335,
+       0.047218546856331874
+      ],
+      "rankW_median": 5.0,
+      "F_mean": -2.0964859190643157,
+      "F_sd": 1.5201941495099687,
+      "varr_over_poincare_quantiles": [
+       0.0798372883422036,
+       0.3669579601459949,
+       0.9605196497896509
+      ],
+      "frac_varr_le_poincare": 0.9,
+      "efron_stein_m_over4_EdF2": [
+       0.9166991846346995,
+       0.2924906279650024
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 2.566425274608264e-05,
+      "max_abs_sum_y_minus_1": 8.368374534439837e-07
+     },
+     "rd_d12_a0.json": {
+      "d": 12,
+      "alpha": 0.0,
+      "m": 39,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       4.738573962826123,
+       7.286117203500049,
+       16.034476284686153
+      ],
+      "per_u_dE_S_mean": 8.837400150481702,
+      "pooled_dS_max": 56.114117807761005,
+      "dW2_quantiles": [
+       2.633165593036945,
+       2.940876418221121,
+       3.394449230985191
+      ],
+      "lmin_G0_quantiles": [
+       0.06587925180870816,
+       0.08192472168899279,
+       0.0995047359898113
+      ],
+      "rankW_median": 6.0,
+      "F_mean": -0.17466890242184568,
+      "F_sd": 0.7104724389935497,
+      "varr_over_poincare_quantiles": [
+       0.07786797142095349,
+       0.2957504637030902,
+       0.5696084934922656
+      ],
+      "frac_varr_le_poincare": 0.925,
+      "efron_stein_m_over4_EdF2": [
+       1.140150288669157,
+       0.7185220680983527
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 7.0670453653498555e-06,
+      "max_abs_sum_y_minus_1": 7.378342239405811e-07
+     },
+     "rd_d12_a1.json": {
+      "d": 12,
+      "alpha": 1.0,
+      "m": 27,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       1.325995709549242,
+       2.0690109310199514,
+       3.0727243726783513
+      ],
+      "per_u_dE_S_mean": 2.1673969661135386,
+      "pooled_dS_max": 9.34758440134264,
+      "dW2_quantiles": [
+       2.458563940737642,
+       3.192312165752054,
+       11.999999795119967
+      ],
+      "lmin_G0_quantiles": [
+       0.13165850283103386,
+       0.1721879548532203,
+       0.2020559473667535
+      ],
+      "rankW_median": 8.0,
+      "F_mean": 0.9257777753696473,
+      "F_sd": 0.26068172723790717,
+      "varr_over_poincare_quantiles": [
+       0.041092708243481775,
+       0.1926269856116981,
+       0.4740104416729068
+      ],
+      "frac_varr_le_poincare": 0.975,
+      "efron_stein_m_over4_EdF2": [
+       0.05671282517986783,
+       0.03411367450520537
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 2.8300036833406317e-06,
+      "max_abs_sum_y_minus_1": 1.4239742485155915e-06
+     },
+     "rd_d16_a-1.json": {
+      "d": 16,
+      "alpha": -1.0,
+      "m": 84,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       13.1114897883638,
+       16.902506856975712,
+       21.525287079893403
+      ],
+      "per_u_dE_S_mean": 17.18321587885011,
+      "pooled_dS_max": 56.04968345278906,
+      "dW2_quantiles": [
+       3.0912669711227627,
+       3.4358515332397968,
+       3.9194275905810128
+      ],
+      "lmin_G0_quantiles": [
+       0.035028682750744285,
+       0.044885094559503694,
+       0.05308135198905429
+      ],
+      "rankW_median": 7.0,
+      "F_mean": -1.7624678911437528,
+      "F_sd": 0.9089156551855676,
+      "varr_over_poincare_quantiles": [
+       0.07692966343922708,
+       0.43591993950433633,
+       0.9347111969992973
+      ],
+      "frac_varr_le_poincare": 0.925,
+      "efron_stein_m_over4_EdF2": [
+       1.005187504595112,
+       0.31674747631051087
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 1.6426682368786416e-05,
+      "max_abs_sum_y_minus_1": 4.972559490834527e-07
+     },
+     "rd_d16_a0.json": {
+      "d": 16,
+      "alpha": 0.0,
+      "m": 68,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       5.346557789899298,
+       6.869975134056926,
+       9.563066171826769
+      ],
+      "per_u_dE_S_mean": 7.203730584279313,
+      "pooled_dS_max": 21.271381572193345,
+      "dW2_quantiles": [
+       2.692813885924396,
+       2.9443618704534646,
+       3.285627667456993
+      ],
+      "lmin_G0_quantiles": [
+       0.07398871233767296,
+       0.08281137104031758,
+       0.09487723826897482
+      ],
+      "rankW_median": 8.0,
+      "F_mean": -0.14159728591927612,
+      "F_sd": 0.5247629858894539,
+      "varr_over_poincare_quantiles": [
+       0.1022600536172002,
+       0.3899251280195481,
+       0.6764160070548472
+      ],
+      "frac_varr_le_poincare": 0.975,
+      "efron_stein_m_over4_EdF2": [
+       0.35444578864630527,
+       0.15450784966708447
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 3.3747491944291497e-06,
+      "max_abs_sum_y_minus_1": 5.044865079018024e-07
+     },
+     "rd_d16_a1.json": {
+      "d": 16,
+      "alpha": 1.0,
+      "m": 52,
+      "n_u": 40,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       2.2721614549913443,
+       3.4484104367843056,
+       4.491555488533424
+      ],
+      "per_u_dE_S_mean": 3.3915309552857082,
+      "pooled_dS_max": 11.453727692727856,
+      "dW2_quantiles": [
+       2.430590750781149,
+       2.739942499958216,
+       3.3382416594888107
+      ],
+      "lmin_G0_quantiles": [
+       0.12104385718657036,
+       0.14028141780356057,
+       0.15762150216788479
+      ],
+      "rankW_median": 10.0,
+      "F_mean": 0.905204566228568,
+      "F_sd": 0.38737835926096736,
+      "varr_over_poincare_quantiles": [
+       0.05891085832694628,
+       0.29203444284555075,
+       1.0144277006790294
+      ],
+      "frac_varr_le_poincare": 0.9,
+      "efron_stein_m_over4_EdF2": [
+       0.12942172788006023,
+       0.04640133682987005
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 1.1534830883230818e-06,
+      "max_abs_sum_y_minus_1": 2.6378509287994234e-07
+     },
+     "rd_d20_a-1.json": {
+      "d": 20,
+      "alpha": -1.0,
+      "m": 125,
+      "n_u": 24,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       10.404689464492748,
+       12.925113213694688,
+       16.040800522433784
+      ],
+      "per_u_dE_S_mean": 13.031670315925938,
+      "pooled_dS_max": 30.953020694482575,
+      "dW2_quantiles": [
+       3.0273830749714206,
+       3.2935681098230902,
+       3.6014662105164006
+      ],
+      "lmin_G0_quantiles": [
+       0.045753180197724494,
+       0.05018585622891262,
+       0.056800541485372606
+      ],
+      "rankW_median": 9.0,
+      "F_mean": -1.5737387709310335,
+      "F_sd": 0.7552240494670606,
+      "varr_over_poincare_quantiles": [
+       0.05923146767498955,
+       0.4099531738996194,
+       0.8872774197764655
+      ],
+      "frac_varr_le_poincare": 0.9166666666666666,
+      "efron_stein_m_over4_EdF2": [
+       1.7637100141369415,
+       1.2047844150247262
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 4.6390300477150426e-06,
+      "max_abs_sum_y_minus_1": 2.289736777960627e-07
+     },
+     "rd_d20_a0.json": {
+      "d": 20,
+      "alpha": 0.0,
+      "m": 105,
+      "n_u": 24,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       5.565059959895136,
+       6.945479623500163,
+       9.743178810526967
+      ],
+      "per_u_dE_S_mean": 7.306279025210993,
+      "pooled_dS_max": 17.475902131621257,
+      "dW2_quantiles": [
+       2.683274568856395,
+       2.8847807354313835,
+       3.1106596720419795
+      ],
+      "lmin_G0_quantiles": [
+       0.06694552974385874,
+       0.08821533569858046,
+       0.09689320597836838
+      ],
+      "rankW_median": 10.0,
+      "F_mean": -0.28495418852230525,
+      "F_sd": 0.5897311545395515,
+      "varr_over_poincare_quantiles": [
+       0.08776802607260607,
+       0.35424273863263944,
+       1.0675341665403475
+      ],
+      "frac_varr_le_poincare": 0.875,
+      "efron_stein_m_over4_EdF2": [
+       0.38409110721654716,
+       0.18847976887856596
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 2.971743800816995e-06,
+      "max_abs_sum_y_minus_1": 2.5840380724062584e-07
+     },
+     "rd_d20_a1.json": {
+      "d": 20,
+      "alpha": 1.0,
+      "m": 85,
+      "n_u": 24,
+      "R": 4,
+      "per_u_dE_S_quantiles": [
+       2.7649458772457574,
+       3.5554638009170105,
+       4.396671853429744
+      ],
+      "per_u_dE_S_mean": 3.6427058034834907,
+      "pooled_dS_max": 13.181470292681638,
+      "dW2_quantiles": [
+       2.458141138519995,
+       2.676380779090052,
+       2.9820700356458625
+      ],
+      "lmin_G0_quantiles": [
+       0.12058951559435865,
+       0.13290258542312922,
+       0.14766964297207288
+      ],
+      "rankW_median": 12.0,
+      "F_mean": 0.9588142223597081,
+      "F_sd": 0.38384241926915724,
+      "varr_over_poincare_quantiles": [
+       0.12090150971492597,
+       0.39361151483088097,
+       0.9153791394114317
+      ],
+      "frac_varr_le_poincare": 0.9166666666666666,
+      "efron_stein_m_over4_EdF2": [
+       0.2732946584357864,
+       0.14210210360759543
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 1.318323257060161e-06,
+      "max_abs_sum_y_minus_1": 2.0574151415875264e-07
+     },
+     "rd_d24_a-1.json": {
+      "d": 24,
+      "alpha": -1.0,
+      "m": 174,
+      "n_u": 16,
+      "R": 3,
+      "per_u_dE_S_quantiles": [
+       9.91656178131366,
+       11.193935546475391,
+       12.676828917128745
+      ],
+      "per_u_dE_S_mean": 11.52251531249531,
+      "pooled_dS_max": 23.75599630705862,
+      "dW2_quantiles": [
+       2.9577561921551703,
+       3.1806487213697494,
+       3.3874608268960493
+      ],
+      "lmin_G0_quantiles": [
+       0.05188160334229703,
+       0.05704869338365387,
+       0.06072944810653772
+      ],
+      "rankW_median": 11.0,
+      "F_mean": -1.634257343243496,
+      "F_sd": 0.7777157581039728,
+      "varr_over_poincare_quantiles": [
+       0.0475883655651457,
+       0.43310977037177234,
+       1.0736287152000252
+      ],
+      "frac_varr_le_poincare": 0.875,
+      "efron_stein_m_over4_EdF2": [
+       0.24663165805464546,
+       0.12575376701850896
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 5.510572711697748e-06,
+      "max_abs_sum_y_minus_1": 1.8517842592657985e-07
+     },
+     "rd_d24_a0.json": {
+      "d": 24,
+      "alpha": 0.0,
+      "m": 150,
+      "n_u": 16,
+      "R": 3,
+      "per_u_dE_S_quantiles": [
+       5.587144965090404,
+       6.355037482029887,
+       7.269302933527175
+      ],
+      "per_u_dE_S_mean": 6.420205145608753,
+      "pooled_dS_max": 9.594278482474692,
+      "dW2_quantiles": [
+       2.7440320598753303,
+       2.8784221864830632,
+       3.0333600450410754
+      ],
+      "lmin_G0_quantiles": [
+       0.0746260354431873,
+       0.08483089058117414,
+       0.0930517047015282
+      ],
+      "rankW_median": 12.0,
+      "F_mean": -0.008485223904615485,
+      "F_sd": 0.45898290813388815,
+      "varr_over_poincare_quantiles": [
+       0.047698427254315334,
+       0.2700256822277168,
+       0.6877455296829069
+      ],
+      "frac_varr_le_poincare": 1.0,
+      "efron_stein_m_over4_EdF2": [
+       0.22501793211605042,
+       0.07980668336895168
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 1.7074396075900111e-06,
+      "max_abs_sum_y_minus_1": 1.4407815829287074e-07
+     },
+     "rd_d24_a1.json": {
+      "d": 24,
+      "alpha": 1.0,
+      "m": 126,
+      "n_u": 16,
+      "R": 3,
+      "per_u_dE_S_quantiles": [
+       3.2276788105121654,
+       3.7262995866082163,
+       4.359224893220503
+      ],
+      "per_u_dE_S_mean": 3.8412997897304897,
+      "pooled_dS_max": 8.916355078756254,
+      "dW2_quantiles": [
+       2.5319660081049125,
+       2.658321724805731,
+       2.904168319211276
+      ],
+      "lmin_G0_quantiles": [
+       0.11116533880464327,
+       0.11891058669535351,
+       0.131770821333276
+      ],
+      "rankW_median": 14.0,
+      "F_mean": 0.9344857804832692,
+      "F_sd": 0.36414440089602,
+      "varr_over_poincare_quantiles": [
+       0.08110885590591814,
+       0.44598670303218135,
+       0.9509264958160935
+      ],
+      "frac_varr_le_poincare": 0.875,
+      "efron_stein_m_over4_EdF2": [
+       0.09408546199175391,
+       0.04691029664576244
+      ],
+      "gram_dual_inequality_holds": true,
+      "max_solver_gap": 7.819917228757411e-07,
+      "max_abs_sum_y_minus_1": 1.0001991435082402e-07
+     }
+    },
+    "seeds": "rd: seed0=1000 d+100(alpha+1), instances seed0+i; radius redraws from the same rng; R=4 (d<=20) or 3 (d=24)"
+   },
+   "source_references": [
+    "Laurent & Massart, Ann. Statist. 28 (2000), Lemma 1 (chi-square tails)",
+    "Marchenko-Pastur edge (comparison only)",
+    "CC-C028, CC-C045 (handoff claim ledger)",
+    "ZO-L06"
+   ]
+  },
+  {
+   "question_id": "ZO-WP04-Q02",
+   "status": "conditional_result",
+   "result_summary": "Proved: the angular conditional mean M(u)=E_r[F|u] has identically vanishing first Hoeffding component, by joint O(d) conjugation invariance. Proved: a deletion Efron-Stein bound Var(M) <= m E[delta_m^2], where delta_m=F_{m-1}-F_m>=0 is the one-row margin increment on nested data. Also proved: Var(F_m) <= 2m E[delta_m^2]. Tightness of the angular mean on the normalized scale therefore reduces to the single-row increment moment bound (I) E[delta_m^2]=O(d^-2) on the critical band. (I) is OPEN. Finite-d diagnostics at alpha=0: m E delta^2 and the direct one-angle Efron-Stein estimate (m/4)E(Delta_1F)^2 are both O(1) for d=8..24 (see numerical_evidence). Higher-order Hoeffding overlap terms are not needed for this bound. Without (I), no tight bound follows.",
+   "precise_statement": "Let M(u)=E_r[F(u,c)|u]. (a) For every i, E[M|u_i]=E M a.s. (b) Var M <= (1/4) sum_i E(M-M^{(i)})^2 <= (1/4) sum_i E_{u,u',c}(F(u,c)-F(u^{(i)},c))^2 <= m E[(F_{m-1}-F_m)^2]. (c) Var F_m <= 2 m E[(F_{m-1}-F_m)^2].",
+   "definitions_and_units": "Polar affine units (binding, model_and_units.radial_units/radial_margin): u_i=g_i/||g_i||, c_i=(d-2)/||g_i||^2, beta_d=d/(d-2), q=2/(d-2). phi_u(c)=sup{lambda_min(X): u_i^T X u_i=c_i}; F=kappa d beta_d phi_u(c), kappa=16/(9pi^2). Fit(m) iff phi>=0. Dual: phi_u(c)=min{sum_i y_i c_i : W=sum_i y_i u_i u_i^T >=0, sum_i y_i=1}, so Tr W=1 and y_i=partial phi/partial c_i where differentiable. phi is 1-homogeneous, so the same y_i are derivatives with respect to the affine normalized-data values b_i=beta_d c_i. Gram: E_i=u_iu_i^T-I/d (traceless), G0(u)=(<E_i,E_j>)_{ij}, lambda_G=lambda_min(G0). Q-row conversion: the trace-gauge multipliers beta_i solve W_tau=(tau/d)I-sum_i beta_i(Q_i-Qbar), Q_i=(g_ig_i^T-I)/sqrt2. At the boundary phi=tau=0, when the boundary dual certificate is unique, W_tau=W and y_i=-||g_i||^2(beta_i-betabar)/sqrt2=-(d-2)(beta_i-betabar)/(sqrt2 c_i). Hence c_i y_i=-(d-2)(beta_i-betabar)/sqrt2 and sum c_i^2y_i^2=((d-2)^2/2)||J beta||^2. Consistency: sum y_i c_i=0 and sum y_i=1 both hold automatically. Away from the boundary the gauges differ and there is no exact identity. The regularized-endpoint residual multipliers y_i=r_i/lambda of model_and_units.endpoint_fields are Q-row units in the trace gauge, a third object; they are not used here. u^{(i)} replaces u_i by an independent uniform angle; c (radii) is kept.",
+   "quantifiers": "Every d, m with m<=D, provided E F_m^2<infinity.",
+   "assumptions": [
+    "F_m square integrable (holds: lambda_min(Y+...)<= min c_i, and phi>=-C(1+max c)||.|| polynomial bounds; not re-derived here)"
+   ],
+   "proof": [
+    "(a) For O in O(d), X->OXO^T maps feasible sets to feasible sets and preserves lambda_min, so F(Ou,c)=F(u,c) for simultaneous rotation. Given u_1=v, the other u_j are iid uniform and O-invariant. Hence E[M|u_1=v]=E M(Ov,u_2,...)=E M(e_1,u_2,...), constant in v.",
+    "(b) Efron-Stein identity: (1/2)sum_i E(M-M^{(i)})^2=sum_S |S| ||M_S||^2. By (a), M_S=0 for |S|=1, so Var M=sum_{|S|>=2}||M_S||^2<=(1/4)sum_i E(M-M^{(i)})^2. Jensen over radii: (M-M^{(i)})^2<=E_r(F(u,c)-F(u^{(i)},c))^2.",
+    "Monotone deletion: F_{-i} (row i deleted) >= F(u,c) and >= F(u^{(i)},c), since fewer constraints give a larger sup. So |F(u,c)-F(u^{(i)},c)|<=(F_{-i}-F)+(F_{-i}-F^{(i)}) and the square is <=2[(F_{-i}-F)^2+(F_{-i}-F^{(i)})^2]. Both pairs have the law of (F_{m-1},F_m) on nested iid rows, so each expectation is E delta_m^2.",
+    "Summing over i gives (b). (c) is the same argument applied to full rows (u_i,c_i) without the 1/2 gain."
+   ],
+   "unproved_dependencies": [
+    "(I) single-row increment second moment E[(F_{m-1}-F_m)^2]=O(d^-2) uniformly on |mu_d-m|<=A d. Heuristically each increment has typical size about 1/d (slope); heavy tails are the obstruction."
+   ],
+   "error_bounds": "Var M <= m E delta^2; with (I) with constant C_I: Var M <= C_I/4 (1+o(1)) since m~d^2/4. Exact inequalities; holds for every finite d.",
+   "counterexample": null,
+   "numerical_evidence": {
+    "status": "finite-d diagnostics",
+    "increments": {
+     "inc_d8.json": {
+      "d": 8,
+      "m": 18,
+      "n": 200,
+      "min_delta": -3.530509218307998e-14,
+      "d_mean_delta": [
+       1.6417455088667663,
+       0.3789279458046118
+      ],
+      "m_E_delta2": [
+       8.834795420125719,
+       7.291433459614867
+      ],
+      "var_F": 1.1040896713312205,
+      "ES_bound_2mEdelta2": 17.669590840251438,
+      "d2_delta_quantiles": [
+       0.0005919829103741458,
+       0.2834532742507738,
+       11.538724722164037
+      ]
+     },
+     "inc_d12.json": {
+      "d": 12,
+      "m": 39,
+      "n": 200,
+      "min_delta": 1.7144539123409297e-05,
+      "d_mean_delta": [
+       1.3870402443017096,
+       0.1581910918950093
+      ],
+      "m_E_delta2": [
+       1.876540507372809,
+       0.46599185127781023
+      ],
+      "var_F": 0.3860622375062849,
+      "ES_bound_2mEdelta2": 3.753081014745618,
+      "d2_delta_quantiles": [
+       0.0001825305727867794,
+       0.31499290804140917,
+       11.624180320576365
+      ]
+     },
+     "inc_d16.json": {
+      "d": 16,
+      "m": 68,
+      "n": 200,
+      "min_delta": 1.4817781334924363e-06,
+      "d_mean_delta": [
+       1.339513344959839,
+       0.1344646232677458
+      ],
+      "m_E_delta2": [
+       1.437148917474353,
+       0.27380200563910123
+      ],
+      "var_F": 0.48256792985594327,
+      "ES_bound_2mEdelta2": 2.874297834948706,
+      "d2_delta_quantiles": [
+       0.0004374770151557028,
+       0.29609658970288244,
+       14.303434741338531
+      ]
+     },
+     "inc_d20.json": {
+      "d": 20,
+      "m": 105,
+      "n": 100,
+      "min_delta": 1.3890019203044446e-05,
+      "d_mean_delta": [
+       1.2173605994553909,
+       0.1597605649225497
+      ],
+      "m_E_delta2": [
+       1.0590065428801974,
+       0.27617234540680624
+      ],
+      "var_F": 0.27901358312664065,
+      "ES_bound_2mEdelta2": 2.1180130857603947,
+      "d2_delta_quantiles": [
+       0.00043102622542358495,
+       0.5823552629596807,
+       13.12320277105119
+      ]
+     },
+     "inc_d24.json": {
+      "d": 24,
+      "m": 150,
+      "n": 100,
+      "min_delta": 6.667978930674501e-07,
+      "d_mean_delta": [
+       1.138620319699109,
+       0.15287475064393458
+      ],
+      "m_E_delta2": [
+       0.9462305132490154,
+       0.2869513618750722
+      ],
+      "var_F": 0.24369406799148385,
+      "ES_bound_2mEdelta2": 1.8924610264980308,
+      "d2_delta_quantiles": [
+       0.0014311787449139471,
+       0.2915607274340831,
+       10.363476644180839
+      ]
+     }
+    },
+    "one_angle_ES": {
+     "rd_d8_a-1.json": [
+      8.042172494285936,
+      3.42034531323039
+     ],
+     "rd_d8_a0.json": [
+      0.5544500631697744,
+      0.15181924096823315
+     ],
+     "rd_d8_a1.json": [
+      0.07621171600315871,
+      0.0721586736736303
+     ],
+     "rd_d12_a-1.json": [
+      0.9166991846346995,
+      0.2924906279650024
+     ],
+     "rd_d12_a0.json": [
+      1.140150288669157,
+      0.7185220680983527
+     ],
+     "rd_d12_a1.json": [
+      0.05671282517986783,
+      0.03411367450520537
+     ],
+     "rd_d16_a-1.json": [
+      1.005187504595112,
+      0.31674747631051087
+     ],
+     "rd_d16_a0.json": [
+      0.35444578864630527,
+      0.15450784966708447
+     ],
+     "rd_d16_a1.json": [
+      0.12942172788006023,
+      0.04640133682987005
+     ],
+     "rd_d20_a-1.json": [
+      1.7637100141369415,
+      1.2047844150247262
+     ],
+     "rd_d20_a0.json": [
+      0.38409110721654716,
+      0.18847976887856596
+     ],
+     "rd_d20_a1.json": [
+      0.2732946584357864,
+      0.14210210360759543
+     ],
+     "rd_d24_a-1.json": [
+      0.24663165805464546,
+      0.12575376701850896
+     ],
+     "rd_d24_a0.json": [
+      0.22501793211605042,
+      0.07980668336895168
+     ],
+     "rd_d24_a1.json": [
+      0.09408546199175391,
+      0.04691029664576244
+     ]
+    }
+   },
+   "source_references": [
+    "Efron-Stein / Hoeffding decomposition (Efron & Stein, Ann. Statist. 9 (1981))",
+    "own derivation"
+   ]
+  },
+  {
+   "question_id": "ZO-WP04-Q03",
+   "status": "conditional_result",
+   "result_summary": "Partial. Location control without Gaussian radii reduces exactly to an anchor plus a slope condition on the deterministic means M_m=E F_m. The reduction uses the pathwise monotonicity of F_m in m, the exact event identity Fit(m)={F_m>=0}, and the fluctuation bound Var F_m <= 2m E delta_m^2 from Q02. Neither the anchor nor the slope is proved: they are exactly the order-d location (center) problem, now separated from fluctuations. No Gaussianization or radial centering constant enters.",
+   "precise_statement": "Assume (I) on the band |m-mu_d|<=A d for every A, so sup_band Var F_m<=C. Then the outer 0-1 law holds iff (A) there are m_0(d)=mu_d+O(d) with |M_{m_0}|<=C_0, and (B) for every K there is A with M_{m_0-Ad}>=K and M_{m_0+Ad}<=-K for all large d. A sufficient condition for (B) is the slope bound E delta_j>=c/d on the band. Conversely, tightness of N_R together with (I) implies (A).",
+   "definitions_and_units": "Polar affine units (binding, model_and_units.radial_units/radial_margin): u_i=g_i/||g_i||, c_i=(d-2)/||g_i||^2, beta_d=d/(d-2), q=2/(d-2). phi_u(c)=sup{lambda_min(X): u_i^T X u_i=c_i}; F=kappa d beta_d phi_u(c), kappa=16/(9pi^2). Fit(m) iff phi>=0. Dual: phi_u(c)=min{sum_i y_i c_i : W=sum_i y_i u_i u_i^T >=0, sum_i y_i=1}, so Tr W=1 and y_i=partial phi/partial c_i where differentiable. phi is 1-homogeneous, so the same y_i are derivatives with respect to the affine normalized-data values b_i=beta_d c_i. Gram: E_i=u_iu_i^T-I/d (traceless), G0(u)=(<E_i,E_j>)_{ij}, lambda_G=lambda_min(G0). Q-row conversion: the trace-gauge multipliers beta_i solve W_tau=(tau/d)I-sum_i beta_i(Q_i-Qbar), Q_i=(g_ig_i^T-I)/sqrt2. At the boundary phi=tau=0, when the boundary dual certificate is unique, W_tau=W and y_i=-||g_i||^2(beta_i-betabar)/sqrt2=-(d-2)(beta_i-betabar)/(sqrt2 c_i). Hence c_i y_i=-(d-2)(beta_i-betabar)/sqrt2 and sum c_i^2y_i^2=((d-2)^2/2)||J beta||^2. Consistency: sum y_i c_i=0 and sum y_i=1 both hold automatically. Away from the boundary the gauges differ and there is no exact identity. The regularized-endpoint residual multipliers y_i=r_i/lambda of model_and_units.endpoint_fields are Q-row units in the trace gauge, a third object; they are not used here. M_m=E F_m; delta_j=F_{j-1}-F_j>=0 on one nested iid stream.",
+   "quantifiers": "d->inf; band |m-mu_d|<=A d; fixed A then A->inf.",
+   "assumptions": [
+    "(I) from Q02",
+    "(A) anchor OPEN",
+    "(B)/slope OPEN"
+   ],
+   "proof": [
+    "Fit(m) iff phi>=0 iff F_m>=0, because X>=0 exists iff the sup of lambda_min over the affine slice is >=0, with attainment by compactness of the slice intersected with {lambda_min>=-1}.",
+    "Chebyshev: P(F_m<0)<=C/M_m^2 when M_m>0, and P(F_m>=0)<=C/M_m^2 when M_m<0.",
+    "Nested rows: F_m is nonincreasing in m pathwise, so M_m is nonincreasing and M_{m0-Ad}-M_{m0+Ad}=sum E delta_j>=2Ac on the band under the slope bound.",
+    "Combining these with ZO-L01 gives the iff. If (A) fails, M_m stays at least K on an interval of length much larger than d, or crosses outside mu_d+O(d), so threshold tightness fails along a subsequence."
+   ],
+   "unproved_dependencies": [
+    "(A) bounded-shift anchor: |E F_{mu_d}|=O(1), i.e. an O(d) center bound. Equivalent in strength to ZO-L02-type budgets.",
+    "Slope lower bound E[F_{j-1}-F_j]>=c/d on the critical band."
+   ],
+   "error_bounds": "Explicit Chebyshev rates given (I),(A),(B).",
+   "counterexample": null,
+   "numerical_evidence": {
+    "status": "finite-d diagnostics",
+    "d_mean_delta": {
+     "inc_d8.json": [
+      1.6417455088667663,
+      0.3789279458046118
+     ],
+     "inc_d12.json": [
+      1.3870402443017096,
+      0.1581910918950093
+     ],
+     "inc_d16.json": [
+      1.339513344959839,
+      0.1344646232677458
+     ],
+     "inc_d20.json": [
+      1.2173605994553909,
+      0.1597605649225497
+     ],
+     "inc_d24.json": [
+      1.138620319699109,
+      0.15287475064393458
+     ]
+    },
+    "F_mean_by_alpha": {
+     "rd_d8_a-1.json": [
+      -1.0,
+      -3.11692672568945,
+      3.0214010422163073
+     ],
+     "rd_d8_a0.json": [
+      0.0,
+      -0.2751588366167238,
+      0.9981900803975701
+     ],
+     "rd_d8_a1.json": [
+      1.0,
+      0.7732521933203881,
+      0.2707697543618512
+     ],
+     "rd_d12_a-1.json": [
+      -1.0,
+      -2.0964859190643157,
+      1.5201941495099687
+     ],
+     "rd_d12_a0.json": [
+      0.0,
+      -0.17466890242184568,
+      0.7104724389935497
+     ],
+     "rd_d12_a1.json": [
+      1.0,
+      0.9257777753696473,
+      0.26068172723790717
+     ],
+     "rd_d16_a-1.json": [
+      -1.0,
+      -1.7624678911437528,
+      0.9089156551855676
+     ],
+     "rd_d16_a0.json": [
+      0.0,
+      -0.14159728591927612,
+      0.5247629858894539
+     ],
+     "rd_d16_a1.json": [
+      1.0,
+      0.905204566228568,
+      0.38737835926096736
+     ],
+     "rd_d20_a-1.json": [
+      -1.0,
+      -1.5737387709310335,
+      0.7552240494670606
+     ],
+     "rd_d20_a0.json": [
+      0.0,
+      -0.28495418852230525,
+      0.5897311545395515
+     ],
+     "rd_d20_a1.json": [
+      1.0,
+      0.9588142223597081,
+      0.38384241926915724
+     ],
+     "rd_d24_a-1.json": [
+      -1.0,
+      -1.634257343243496,
+      0.7777157581039728
+     ],
+     "rd_d24_a0.json": [
+      0.0,
+      -0.008485223904615485,
+      0.45898290813388815
+     ],
+     "rd_d24_a1.json": [
+      1.0,
+      0.9344857804832692,
+      0.36414440089602
+     ]
+    }
+   },
+   "source_references": [
+    "ZO-L01",
+    "own derivation"
+   ]
+  },
+  {
+   "question_id": "ZO-WP04-Q04",
+   "status": "conditional_result",
+   "result_summary": "Proved conditional only on the angular Gram bound, which itself follows from CC-C028/C045. For eps_d=5 sqrt(6 ln d/d): E_r[sum_i c_i^2 y_i^2 1{max_i|c_i-1|>eps_d} | u] <= 5.25 sqrt(2) d^{-2}/lambda_G(u) = o(1/d). Consequently E_r[sum c^2y^2|u]=(1+O(eps_d))E_r[sum y^2|u]+O(d^-2)/lambda_G, so weighted and unweighted dual moments are interchangeable at the needed scale. This repairs the ZO-C03 gap by an adaptive-tail estimate, not by radius concentration in probability.",
+   "precise_statement": "For d>=d_0 and m<=d^2/4: P(max_{i<=m}|c_i-1|>eps_d)<=2 d^{-4}. Since sum c^2y^2 <= max c^2 (1-1/d)/lambda_G(u) deterministically, E_r[sum c^2y^2 1_{bad}|u] <= lambda_G^{-1}(E max c^4)^{1/2} P(bad)^{1/2} <= 5.25 sqrt2 d^{-2}/lambda_G. On the good event, (1-eps_d)^2 sum y^2 <= sum c^2y^2 <= (1+eps_d)^2 sum y^2.",
+   "definitions_and_units": "Polar affine units (binding, model_and_units.radial_units/radial_margin): u_i=g_i/||g_i||, c_i=(d-2)/||g_i||^2, beta_d=d/(d-2), q=2/(d-2). phi_u(c)=sup{lambda_min(X): u_i^T X u_i=c_i}; F=kappa d beta_d phi_u(c), kappa=16/(9pi^2). Fit(m) iff phi>=0. Dual: phi_u(c)=min{sum_i y_i c_i : W=sum_i y_i u_i u_i^T >=0, sum_i y_i=1}, so Tr W=1 and y_i=partial phi/partial c_i where differentiable. phi is 1-homogeneous, so the same y_i are derivatives with respect to the affine normalized-data values b_i=beta_d c_i. Gram: E_i=u_iu_i^T-I/d (traceless), G0(u)=(<E_i,E_j>)_{ij}, lambda_G=lambda_min(G0). Q-row conversion: the trace-gauge multipliers beta_i solve W_tau=(tau/d)I-sum_i beta_i(Q_i-Qbar), Q_i=(g_ig_i^T-I)/sqrt2. At the boundary phi=tau=0, when the boundary dual certificate is unique, W_tau=W and y_i=-||g_i||^2(beta_i-betabar)/sqrt2=-(d-2)(beta_i-betabar)/(sqrt2 c_i). Hence c_i y_i=-(d-2)(beta_i-betabar)/sqrt2 and sum c_i^2y_i^2=((d-2)^2/2)||J beta||^2. Consistency: sum y_i c_i=0 and sum y_i=1 both hold automatically. Away from the boundary the gauges differ and there is no exact identity. The regularized-endpoint residual multipliers y_i=r_i/lambda of model_and_units.endpoint_fields are Q-row units in the trace gauge, a third object; they are not used here.",
+   "quantifiers": "Deterministic in u given lambda_G(u)>0; radii expectation exact; d>=d_0 with d_0 explicit from Laurent-Massart (2x=12 ln d <= (d-2)eps_d/2).",
+   "assumptions": [
+    "lambda_G(u)>0 (a.s.); O_P(1) inverse from CC-C028/C045"
+   ],
+   "proof": [
+    "|c-1|>eps iff R<(d-2)/(1+eps) or R>(d-2)/(1-eps). This forces R-d<-(d-2)eps/2 or R-d>(d-2)eps-2. Laurent-Massart with x=6 ln d gives each tail <= d^{-6} once (d-2)eps/2>=2sqrt(dx)+2x+2, which holds for eps_d as stated and d large. Union over m<=d^2 rows gives the bound.",
+    "Use the deterministic Q01(i) bound with ||W||_F<=1, then Cauchy-Schwarz and the E max c^4 bound."
+   ],
+   "unproved_dependencies": [
+    "CC-C028/C045 (cited)"
+   ],
+   "error_bounds": "o(1/d) explicitly O(d^-2/lambda_G).",
+   "counterexample": null,
+   "numerical_evidence": null,
+   "source_references": [
+    "Laurent & Massart (2000) Lemma 1"
+   ]
+  }
+ ],
+ "claim_updates": [
+  {
+   "claim_id": "ZO-L06",
+   "update": "input checked: inverse-gamma stationary law (shape d/2), L(c-1)=-(c-1), second polynomial eigenvalue 2(1-q)>1 (sympy). Its open moment requirement is reduced to dual spread (S) via the deterministic Gram lemma."
+  },
+  {
+   "claim_id": "ZO-C03",
+   "update": "adaptive-tail estimate supplied (Q04): weighted and unweighted dual moments agree up to o(1/d), given the angular Gram bound."
+  },
+  {
+   "claim_id": "units",
+   "update": "exact boundary conversion y_i^pol=-||g_i||^2(beta_i-betabar)/sqrt2 verified numerically (relative error about 1e-6, d=8..12) and derived algebraically under boundary-dual uniqueness."
+  }
+ ],
+ "remaining_obstructions": [
+  "(S) dual spread: E_r[(d||W||_F^2-1)^2|u]=O_P(1) for the polar affine dual certificate.",
+  "(I) one-row increment second moment E(F_{m-1}-F_m)^2=O(d^-2) on the band.",
+  "(A)+(B) location: an O(d) anchor and a slope lower bound. Fluctuation control alone cannot give the outer law."
+ ],
+ "recommended_next_questions": [
+  "Prove lambda_max(W)=O_P(1/d) via the primal flatness ||X_opt-I||_op=O_P(1) of CC-WP02 and complementary slackness (W lives on the lambda_min eigenspace of X_opt; rank about d/sqrt2 in the diagnostics).",
+  "Bound delta_m by the violation |u^T X_{m-1} u - c| of the new row times a KKT response; combine with Q01 to get (I).",
+  "Combine (I) with ZO-L02 transport to obtain the anchor (A)."
+ ]
+}

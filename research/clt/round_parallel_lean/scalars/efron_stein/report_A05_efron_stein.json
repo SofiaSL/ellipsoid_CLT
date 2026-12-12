@@ -1,0 +1,34 @@
+{
+ "worker_id": "A05",
+ "task": "efron_stein",
+ "summary": "Efron-Stein inequality for Measure.pi of probability measures on Fin n -> X, in the leave-one-out form Var f <= sum_i E (f - g_i)^2 for any measurable square-integrable g_i not depending on coordinate i (this gives the Var_i and independent-copy forms by choosing g_i = conditional mean in coordinate i). Proof: tensorization by induction on n via MeasurableEquiv.piFinSuccAbove and Fubini. Also coordinate Fubini integral_pi_update (requested by A06). 20 declarations, axioms only propext/Classical.choice/Quot.sound.",
+ "files": [
+  "tighter/efron_stein.lean"
+ ],
+ "formalized": {
+  "EllipsoidFitting.TighterWindow.efronStein_pi": "efronStein_pi {n : ℕ} (μ : Fin n → Measure X) [∀ i, IsProbabilityMeasure (μ i)] {f : (Fin n → X) → ℝ} (hf : Measurable f) (hf2 : Integrable (fun x => f x ^ 2) (Measure.pi μ)) (g : Fin n → (Fin n → X) → ℝ) (hg : ∀ i, Measurable (g i)) (hg2 : ∀ i, Integrable (fun x => g i x ^ 2) (Measure.pi μ)) (hgi : ∀ i x y, g i (Function.update x i y) = g i x) : variance f (Measure.pi μ) ≤ ∑ i, ∫ x, (f x - g i x) ^ 2 ∂(Measure.pi μ)",
+  "EllipsoidFitting.TighterWindow.efronStein_integral": "efronStein_integral {n : ℕ} (μ : Fin n → Measure X) [∀ i, IsProbabilityMeasure (μ i)] {f : (Fin n → X) → ℝ} (hf : Measurable f) (hf2 : Integrable (fun x => f x ^ 2) (Measure.pi μ)) (g : Fin n → (Fin n → X) → ℝ) (hg : ∀ i, Measurable (g i)) (hg2 : ∀ i, Integrable (fun x => g i x ^ 2) (Measure.pi μ)) (hgi : ∀ i x y, g i (Function.update x i y) = g i x) : ∫ x, (f x - ∫ y, f y ∂Measure.pi μ) ^ 2 ∂Measure.pi μ ≤ ∑ i, ∫ x, (f x - g i x) ^ 2 ∂Measure.pi μ",
+  "EllipsoidFitting.TighterWindow.integral_pi_update": "integral_pi_update {n : ℕ} (μ : Fin n → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : Fin n) {F : (Fin n → X) → ℝ} (hF : Integrable F (Measure.pi μ)) : ∫ x, F x ∂Measure.pi μ = ∫ x, ∫ y, F (Function.update x i y) ∂μ i ∂Measure.pi μ",
+  "EllipsoidFitting.TighterWindow.EfronStein.two_factor_step": "two_factor_step (hF : Measurable F) (hF2 : Integrable (fun p => F p ^ 2) (α.prod β)) {G : B → ℝ} (hG : Measurable G) (hG2 : Integrable (fun b => G b ^ 2) β) (c : ℝ) : ∫ p, (F p - c) ^ 2 ∂(α.prod β) ≤ ∫ p, (F p - G p.2) ^ 2 ∂(α.prod β) + ∫ b, ((∫ a, F (a, b) ∂α) - c) ^ 2 ∂β",
+  "EllipsoidFitting.TighterWindow.EfronStein.integral_sq_sub_decomp": "integral_sq_sub_decomp {μ : Measure A} [IsProbabilityMeasure μ] {u : A → ℝ} (hu : AEStronglyMeasurable u μ) (hu2 : Integrable (fun a => u a ^ 2) μ) (c : ℝ) : ∫ a, (u a - c) ^ 2 ∂μ = ∫ a, (u a - ∫ b, u b ∂μ) ^ 2 ∂μ + (∫ b, u b ∂μ - c) ^ 2",
+  "EllipsoidFitting.TighterWindow.EfronStein.sq_integral_le": "sq_integral_le {μ : Measure A} [IsProbabilityMeasure μ] {u : A → ℝ} (hu : AEStronglyMeasurable u μ) (hu2 : Integrable (fun a => u a ^ 2) μ) : (∫ a, u a ∂μ) ^ 2 ≤ ∫ a, u a ^ 2 ∂μ",
+  "EllipsoidFitting.TighterWindow.EfronStein.integral_pi_eq_prod": "integral_pi_eq_prod {n : ℕ} (μ : Fin (n + 1) → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : Fin (n + 1)) (h : (Fin (n + 1) → X) → ℝ) : ∫ x, h x ∂Measure.pi μ = ∫ p, h ((MeasurableEquiv.piFinSuccAbove (fun _ => X) i).symm p) ∂((μ i).prod (Measure.pi fun j => μ (i.succAbove j)))",
+  "EllipsoidFitting.TighterWindow.EfronStein.integrable_pi_iff_prod": "integrable_pi_iff_prod {n : ℕ} (μ : Fin (n + 1) → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : Fin (n + 1)) (h : (Fin (n + 1) → X) → ℝ) : Integrable (fun p => h ((MeasurableEquiv.piFinSuccAbove (fun _ => X) i).symm p)) ((μ i).prod (Measure.pi fun j => μ (i.succAbove j))) ↔ Integrable h (Measure.pi μ)"
+ },
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.efron_stein (exit 0); check_file: 0 errors 0 warnings",
+ "axiom_command": "lake env lean <scratchpad>/a05/Axioms4.lean (exit 0): all 20 declarations depend on a subset of [propext, Classical.choice, Quot.sound]",
+ "conditional": [],
+ "open_gaps": [
+  "The (1/2) sum E (f(x) - f(x^(i)))^2 independent-copy form is not stated separately; it equals sum E Var_i f and follows from efronStein_pi with g_i x = integral of f(update x i y) dmu_i(y) (needs integral_pi_update and measurability of g_i)."
+ ],
+ "interface_offers": [
+  "efronStein_pi {n : ℕ} (μ : Fin n → Measure X) [∀ i, IsProbabilityMeasure (μ i)] {f : (Fin n → X) → ℝ} (hf : Measurable f) (hf2 : Integrable (fun x => f x ^ 2) (Measure.pi μ)) (g : Fin n → (Fin n → X) → ℝ) (hg : ∀ i, Measurable (g i)) (hg2 : ∀ i, Integrable (fun x => g i x ^ 2) (Measure.pi μ)) (hgi : ∀ i x y, g i (Function.update x i y) = g i x) : variance f (Measure.pi μ) ≤ ∑ i, ∫ x, (f x - g i x) ^ 2 ∂(Measure.pi μ)",
+  "efronStein_integral {n : ℕ} (μ : Fin n → Measure X) [∀ i, IsProbabilityMeasure (μ i)] {f : (Fin n → X) → ℝ} (hf : Measurable f) (hf2 : Integrable (fun x => f x ^ 2) (Measure.pi μ)) (g : Fin n → (Fin n → X) → ℝ) (hg : ∀ i, Measurable (g i)) (hg2 : ∀ i, Integrable (fun x => g i x ^ 2) (Measure.pi μ)) (hgi : ∀ i x y, g i (Function.update x i y) = g i x) : ∫ x, (f x - ∫ y, f y ∂Measure.pi μ) ^ 2 ∂Measure.pi μ ≤ ∑ i, ∫ x, (f x - g i x) ^ 2 ∂Measure.pi μ",
+  "integral_pi_update {n : ℕ} (μ : Fin n → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : Fin n) {F : (Fin n → X) → ℝ} (hF : Integrable F (Measure.pi μ)) : ∫ x, F x ∂Measure.pi μ = ∫ x, ∫ y, F (Function.update x i y) ∂μ i ∂Measure.pi μ",
+  "two_factor_step (hF : Measurable F) (hF2 : Integrable (fun p => F p ^ 2) (α.prod β)) {G : B → ℝ} (hG : Measurable G) (hG2 : Integrable (fun b => G b ^ 2) β) (c : ℝ) : ∫ p, (F p - c) ^ 2 ∂(α.prod β) ≤ ∫ p, (F p - G p.2) ^ 2 ∂(α.prod β) + ∫ b, ((∫ a, F (a, b) ∂α) - c) ^ 2 ∂β",
+  "integral_sq_sub_decomp {μ : Measure A} [IsProbabilityMeasure μ] {u : A → ℝ} (hu : AEStronglyMeasurable u μ) (hu2 : Integrable (fun a => u a ^ 2) μ) (c : ℝ) : ∫ a, (u a - c) ^ 2 ∂μ = ∫ a, (u a - ∫ b, u b ∂μ) ^ 2 ∂μ + (∫ b, u b ∂μ - c) ^ 2",
+  "sq_integral_le {μ : Measure A} [IsProbabilityMeasure μ] {u : A → ℝ} (hu : AEStronglyMeasurable u μ) (hu2 : Integrable (fun a => u a ^ 2) μ) : (∫ a, u a ∂μ) ^ 2 ≤ ∫ a, u a ^ 2 ∂μ",
+  "integral_pi_eq_prod {n : ℕ} (μ : Fin (n + 1) → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : Fin (n + 1)) (h : (Fin (n + 1) → X) → ℝ) : ∫ x, h x ∂Measure.pi μ = ∫ p, h ((MeasurableEquiv.piFinSuccAbove (fun _ => X) i).symm p) ∂((μ i).prod (Measure.pi fun j => μ (i.succAbove j)))",
+  "integrable_pi_iff_prod {n : ℕ} (μ : Fin (n + 1) → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (i : Fin (n + 1)) (h : (Fin (n + 1) → X) → ℝ) : Integrable (fun p => h ((MeasurableEquiv.piFinSuccAbove (fun _ => X) i).symm p)) ((μ i).prod (Measure.pi fun j => μ (i.succAbove j))) ↔ Integrable h (Measure.pi μ)"
+ ]
+}

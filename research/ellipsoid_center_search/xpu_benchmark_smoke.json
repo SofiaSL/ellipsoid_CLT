@@ -1,0 +1,110 @@
+[
+  {
+    "complete_iterations_per_second": 2184.023082172439,
+    "component_profile_note": "Separate profiling pass synchronizes each component; totals need not equal full-loop time.",
+    "component_profile_steps": 3,
+    "component_seconds_mean": {
+      "adjoint_and_step": 5.323967585961024e-05,
+      "cpu_eigh": 0.0002498325581351916,
+      "cpu_reconstruction": 4.054435218373934e-05,
+      "device_to_host": 2.594711259007454e-05,
+      "forward_residual": 7.417984306812286e-05,
+      "host_to_device": 2.7428070704142254e-05,
+      "simplex": 2.313234532872836e-05
+    },
+    "component_seconds_median": {
+      "adjoint_and_step": 5.239620804786682e-05,
+      "cpu_eigh": 0.000247773714363575,
+      "cpu_reconstruction": 3.992673009634018e-05,
+      "device_to_host": 2.5079119950532913e-05,
+      "forward_residual": 7.465574890375137e-05,
+      "host_to_device": 2.7927104383707047e-05,
+      "simplex": 2.3126136511564255e-05
+    },
+    "cpu_threads_requested": 1,
+    "d": 64,
+    "device": "xpu",
+    "device_name": "Intel(R) Arc(TM) Pro B70 Graphics",
+    "dtype": "float32",
+    "end_to_end_seconds": 0.001373611856251955,
+    "final_finite": true,
+    "final_min_eigenvalue": 0.015089805237948895,
+    "final_trace": 1.0,
+    "n": 1024,
+    "observed_threadpools": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "point_matrix_bytes": 262144,
+    "projection_backend": "CPU scipy.linalg.eigh(driver='evd') plus simplex and reconstruction",
+    "projection_dtype": "float64",
+    "scope": "Single-instance residual, adjoint, step, CPU spectrahedron projection, and per-iteration transfers; not convergence or trial throughput.",
+    "seconds_per_iteration": 0.00045787061875065166,
+    "seed": 1729,
+    "steps": 3,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "torch": "2.15.0+xpu"
+    },
+    "warmup": 3
+  },
+  {
+    "complete_iterations_per_second": 471.78675032569464,
+    "component_profile_note": "Separate profiling pass synchronizes each component; totals need not equal full-loop time.",
+    "component_profile_steps": 3,
+    "component_seconds_mean": {
+      "adjoint_and_step": 7.994379848241806e-05,
+      "cpu_eigh": 0.001627003929267327,
+      "cpu_reconstruction": 0.00026237887019912404,
+      "device_to_host": 3.625825047492981e-05,
+      "forward_residual": 0.00010171967248121898,
+      "host_to_device": 4.1676685214042664e-05,
+      "simplex": 2.940619985262553e-05
+    },
+    "component_seconds_median": {
+      "adjoint_and_step": 8.014403283596039e-05,
+      "cpu_eigh": 0.0016341828741133213,
+      "cpu_reconstruction": 0.0002594706602394581,
+      "device_to_host": 3.6180950701236725e-05,
+      "forward_residual": 9.917095303535461e-05,
+      "host_to_device": 3.90373170375824e-05,
+      "simplex": 2.748938277363777e-05
+    },
+    "cpu_threads_requested": 1,
+    "d": 128,
+    "device": "xpu",
+    "device_name": "Intel(R) Arc(TM) Pro B70 Graphics",
+    "dtype": "float32",
+    "end_to_end_seconds": 0.006358805112540722,
+    "final_finite": true,
+    "final_min_eigenvalue": 0.0077573503367602825,
+    "final_trace": 1.0,
+    "n": 4096,
+    "observed_threadpools": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "point_matrix_bytes": 2097152,
+    "projection_backend": "CPU scipy.linalg.eigh(driver='evd') plus simplex and reconstruction",
+    "projection_dtype": "float64",
+    "scope": "Single-instance residual, adjoint, step, CPU spectrahedron projection, and per-iteration transfers; not convergence or trial throughput.",
+    "seconds_per_iteration": 0.0021196017041802406,
+    "seed": 1729,
+    "steps": 3,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "torch": "2.15.0+xpu"
+    },
+    "warmup": 3
+  }
+]

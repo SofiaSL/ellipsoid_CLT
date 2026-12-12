@@ -1,0 +1,105 @@
+{
+ "master_seed": 390064047619,
+ "gauge": "polar affine: u_i^T X u_i = b_i (b_i=1/|v_i|^2) equals tau_aff for v_i",
+ "sensitivity": [
+  {
+   "d": 12,
+   "n": 40,
+   "median_d_y_l2sq": 5.044920617578361,
+   "median_y_participation_fraction": 0.06099178741019833,
+   "median_y_negative_mass": 1.0236778780596902,
+   "eps=0.01": {
+    "median_rel_err": 0.0006272727664925627,
+    "q90_rel_err": 0.004889711695770607,
+    "max_rel_err": 0.168998085623428
+   },
+   "eps=0.001": {
+    "median_rel_err": 1.2573111273141217e-05,
+    "q90_rel_err": 7.136758557455683e-05,
+    "max_rel_err": 0.008477454378775968
+   },
+   "eps=0.0001": {
+    "median_rel_err": 4.539008482738033e-05,
+    "q90_rel_err": 0.00038673085909224196,
+    "max_rel_err": 0.002032418951653453
+   }
+  },
+  {
+   "d": 24,
+   "n": 40,
+   "median_d_y_l2sq": 5.760302438816597,
+   "median_y_participation_fraction": 0.027776417596264615,
+   "median_y_negative_mass": 1.8791159402413244,
+   "eps=0.01": {
+    "median_rel_err": 0.002042551698309421,
+    "q90_rel_err": 0.011648495994584614,
+    "max_rel_err": 0.11655760570612364
+   },
+   "eps=0.001": {
+    "median_rel_err": 1.8463139315305463e-05,
+    "q90_rel_err": 0.0001164780134098606,
+    "max_rel_err": 0.000963416080860321
+   },
+   "eps=0.0001": {
+    "median_rel_err": 1.0734860230673087e-05,
+    "q90_rel_err": 3.617859783300968e-05,
+    "max_rel_err": 0.0005031947948278861
+   }
+  },
+  {
+   "d": 32,
+   "n": 40,
+   "median_d_y_l2sq": 5.58706229514335,
+   "median_y_participation_fraction": 0.021695524742235028,
+   "median_y_negative_mass": 2.1521212632934867,
+   "eps=0.01": {
+    "median_rel_err": 0.00302854599913781,
+    "q90_rel_err": 0.013540170736919769,
+    "max_rel_err": 0.03457273969997958
+   },
+   "eps=0.001": {
+    "median_rel_err": 8.00586211470534e-05,
+    "q90_rel_err": 0.00029217328563773136,
+    "max_rel_err": 0.0008394851386585984
+   },
+   "eps=0.0001": {
+    "median_rel_err": 0.0003759173976329654,
+    "q90_rel_err": 0.002629151952238132,
+    "max_rel_err": 0.014945630887612367
+   }
+  }
+ ],
+ "nested": [
+  {
+   "d": 10,
+   "n_angles": 30,
+   "n_radial": 60,
+   "mean_zeta_pol": -0.23957471114706708,
+   "radial_within_var": 0.6872266625558446,
+   "radial_within_var_ci95": [
+    0.589993963094764,
+    0.7933699621358404
+   ],
+   "angular_between_var_bias_corrected": 0.011872682588732234,
+   "angular_var_ci95": [
+    0.0019765147169605603,
+    0.021673322757882103
+   ],
+   "total_var": 0.6990993451445768,
+   "sigma2": 0.1552847345693511,
+   "note": "zeta_pol = c_star*d*(d/(d-2))*phi_u(c) is the polar version of c_star*d*tau_aff; negative corrected angular variance is reported, not clamped"
+  },
+  {
+   "d": 16,
+   "n_angles": 30,
+   "n_radial": 60,
+   "mean_zeta_pol": -0.20807042342492185,
+   "radial_within_var": 0.408970918907723,
+   "radial_within_var_ci95": [
+    0.37094491320665846,
+    0.4494566502525062
+   ],
+   "angular_between_var_bias_corrected": 0.008334522787931273,
+   "angular_var_ci95": [
+    0.0012153490387280756,
+    0.0160312182

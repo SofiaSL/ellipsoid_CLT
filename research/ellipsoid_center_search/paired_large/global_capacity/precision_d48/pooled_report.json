@@ -1,0 +1,186 @@
+[
+  {
+    "d": 48,
+    "m": 599,
+    "offset": -0.4,
+    "pairs": 1728,
+    "true_fit": 0.1925739159736975,
+    "one_leg_fit": 0.16609600609924574,
+    "gap": 0.026477909874451762,
+    "numerical_gap_bracket": [
+      0.025550851026703455,
+      0.02740496872220007
+    ],
+    "approx_pointwise_95": [
+      0.00853440390598081,
+      0.044422450651049314
+    ],
+    "approx_simultaneous_95": [
+      0.004760579391864039,
+      0.048196504659857184
+    ],
+    "raw_gap_range": [
+      0.03819444444444445,
+      0.03993055555555555
+    ],
+    "raw_mcnemar_p_upper": 0.0011607359754835594,
+    "raw_counts": [
+      {
+        "true": "feasible",
+        "one_leg": "feasible",
+        "count": 114
+      },
+      {
+        "true": "feasible",
+        "one_leg": "infeasible",
+        "count": 234
+      },
+      {
+        "true": "feasible",
+        "one_leg": "unknown",
+        "count": 1
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "feasible",
+        "count": 167
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "infeasible",
+        "count": 1210
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "unknown",
+        "count": 1
+      },
+      {
+        "true": "unknown",
+        "one_leg": "infeasible",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "d": 48,
+    "m": 579,
+    "offset": 0.0,
+    "pairs": 1728,
+    "true_fit": 0.5538966961819719,
+    "one_leg_fit": 0.5348696408896885,
+    "gap": 0.019027055292283372,
+    "numerical_gap_bracket": [
+      0.01764042780199199,
+      0.020413682782574757
+    ],
+    "approx_pointwise_95": [
+      -0.004154379918485298,
+      0.04220762356498354
+    ],
+    "approx_simultaneous_95": [
+      -0.008987925903289305,
+      0.047040977284497854
+    ],
+    "raw_gap_range": [
+      0.019097222222222224,
+      0.023726851851851853
+    ],
+    "raw_mcnemar_p_upper": 0.19906241457727133,
+    "raw_counts": [
+      {
+        "true": "feasible",
+        "one_leg": "feasible",
+        "count": 629
+      },
+      {
+        "true": "feasible",
+        "one_leg": "infeasible",
+        "count": 327
+      },
+      {
+        "true": "feasible",
+        "one_leg": "unknown",
+        "count": 2
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "feasible",
+        "count": 291
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "infeasible",
+        "count": 473
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "unknown",
+        "count": 2
+      },
+      {
+        "true": "unknown",
+        "one_leg": "feasible",
+        "count": 1
+      },
+      {
+        "true": "unknown",
+        "one_leg": "infeasible",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "d": 48,
+    "m": 560,
+    "offset": 0.4,
+    "pairs": 1728,
+    "true_fit": 0.8482918923608807,
+    "one_leg_fit": 0.8484675821206209,
+    "gap": -0.00017568975974032667,
+    "numerical_gap_bracket": [
+      -0.0009584772392642203,
+      0.000607097719783567
+    ],
+    "approx_pointwise_95": [
+      -0.017091438010668494,
+      0.016740418730449926
+    ],
+    "approx_simultaneous_95": [
+      -0.020669327238218606,
+      0.020318387850103755
+    ],
+    "raw_gap_range": [
+      -0.005787037037037037,
+      -0.004629629629629629
+    ],
+    "raw_mcnemar_p_upper": 0.704280768198115,
+    "raw_counts": [
+      {
+        "true": "feasible",
+        "one_leg": "feasible",
+        "count": 1301
+      },
+      {
+        "true": "feasible",
+        "one_leg": "infeasible",
+        "count": 166
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "feasible",
+        "count": 174
+      },
+      {
+        "true": "infeasible",
+        "one_leg": "infeasible",
+        "count": 85
+      },
+      {
+        "true": "unknown",
+        "one_leg": "feasible",
+        "count": 2
+      }
+    ]
+  }
+]

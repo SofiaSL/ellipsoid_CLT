@@ -1,0 +1,55 @@
+{
+ "worker_id": "A01",
+ "summary": "Main build current (no-op, exit 0), axiom audit passes. Baseline = RelativeWindow(d^(-c)) for all c<1/15 at center d^2/4 with covariance I_d/d. Inventory of reusable repo and Mathlib declarations in baseline_inventory.json. No Gordon/Slepian/Lindeberg/Lipschitz Gaussian concentration exists in repo or Mathlib v4.36; only Chernoff, sub-Gaussian/Hoeffding/Azuma, Fernique.",
+ "proved": [
+  "relative interpretation of the baseline (c<1/15, strict)"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths",
+   "type": "∀ {ε : ℝ}, 13 / 30 < ε → Window.CriticalWindow ε",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFittingChallenge.threshold_positive",
+   "type": "∀ (m : ℕ → ℕ), (∀ᶠ d in atTop, ↑(m d) ≤ ↑d ^ 2 / 4 - ↑d ^ (31 / 16)) → Tendsto (fun d => fitProb d (m d)) atTop (nhds 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "EllipsoidFittingChallenge.threshold_negative",
+   "type": "∀ (m : ℕ → ℕ), (∀ᶠ d in atTop, ↑d ^ 2 / 4 + ↑d ^ (31 / 16) ≤ ↑(m d)) → Tendsto (fun d => fitProb d (m d)) atTop (nhds 0)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "build": {
+  "command": "flock /tmp/claude-1000/-home-sofia/04da219f-bd7b-462d-8e78-7237ffecd9d9/scratchpad/lean_build.lock env LEAN_NUM_THREADS=12 lake build",
+  "cwd": "/home/sofia/projects/ellipsoid_sharpened",
+  "exit_code": 0,
+  "result": "Build completed successfully (20426 jobs); wall 3.3 s; every job Replayed, zero Built/Compiling lines: no-op, main build current after the lakefile edit (TighterWindow lib is non-default, tighter/ is empty).",
+  "axiom_audit_command": "lake env lean scripts/check_axioms.lean",
+  "axiom_audit_exit_code": 0,
+  "axiom_audit_output": "The main theorems and 39436 project declarations: only propext, Classical.choice, Quot.sound."
+ },
+ "conditional": [],
+ "open_gaps": [
+  "hasEllipsoidFit_smul_iff and fitProb-equals-standard-model bridge (absent)",
+  "any Gaussian comparison (Gordon/CGMT) or Lipschitz concentration theorem (absent in repo and Mathlib)",
+  "Courant-Fischer / Weyl inequality (absent in Mathlib)"
+ ],
+ "interface_offers": [
+  "see baseline_inventory.json reusable_repo_modules (exact names/types)"
+ ],
+ "interface_requests": []
+}

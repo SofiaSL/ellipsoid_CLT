@@ -1,0 +1,385 @@
+{
+ "worker_id": "A07",
+ "summary": "Five new modules compile with 0 errors/0 warnings; 47 theorems axiom-checked (propext, Classical.choice, Quot.sound only). Model bridge (N(0,I_d) vs repository N(0,I_d/d)) fully formalized for all d,m; deterministic common-level/feature/centering/exactifier-step transfer fully formalized; SAT/UNSAT event-to-probability lemmas (both models), null zero-point event, monotone extension and a RelativeWindowSpec endpoint reduction fully formalized; deterministic LOO/residual algebra formalized; KS exactifier enters only as explicit Prop KSExactifierHyp in tighter/exactification_conditional.lean.",
+ "proved": [
+  "All formalized items below also have prose proofs (elementary)."
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_smul_iff",
+   "type": "@hasEllipsoidFit_smul_iff : ∀ {d m : ℕ} {v : Fin m → Fin d → ℝ} {c : ℝ}, c ≠ 0 → ((EllipsoidFitting.HasEllipsoidFit fun i => c • v i) ↔ EllipsoidFitting.HasEllipsoidFit v)",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.gaussianSample_eq_map_smul",
+   "type": "gaussianSample_eq_map_smul : ∀ (d m : ℕ), EllipsoidFitting.gaussianSample d m = MeasureTheory.Measure.map (sampleSmul (√↑d)⁻¹) (stdGaussianSample d m)",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.fitProb_eq_stdFitProb",
+   "type": "fitProb_eq_stdFitProb : ∀ (d m : ℕ), EllipsoidFitting.fitProb d m = stdFitProb d m",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.noFitProb_eq_stdNoFitProb",
+   "type": "noFitProb_eq_stdNoFitProb : ∀ (d m : ℕ), EllipsoidFitting.noFitProb d m = stdNoFitProb d m",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.gaussianSample_preimage_of_pos",
+   "type": "@gaussianSample_preimage_of_pos : ∀ {d : ℕ}, 0 < d → ∀ (m : ℕ) {E : Set (Fin m → Fin d → ℝ)}, MeasurableSet E → (EllipsoidFitting.gaussianSample d m) (sampleSmul √↑d ⁻¹' E) = (stdGaussianSample d m) E",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.stdFitProb_antitone",
+   "type": "stdFitProb_antitone : ∀ (d : ℕ), Antitone (stdFitProb d)",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_iff_std",
+   "type": "tendsto_fitProb_iff_std : ∀ (m : ℕ → ℕ) (x : ENNReal), Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds x) ↔ Filter.Tendsto (fun d => stdFitProb d (m d)) Filter.atTop (nhds x)",
+   "file": "tighter/model_bridge.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_commonLevel",
+   "type": "@hasEllipsoidFit_of_commonLevel : ∀ {d m : ℕ} {v : Fin m → Fin d → ℝ} {R : EllipsoidFitting.Mat d}, Matrix.PosSemidef R → ∀ {c : ℝ}, 0 < c → (∀ (i : Fin m), v i ⬝ᵥ Matrix.mulVec R (v i) = c) → EllipsoidFitting.HasEllipsoidFit v",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_iff_commonLevel",
+   "type": "@hasEllipsoidFit_iff_commonLevel : ∀ {d m : ℕ} {v : Fin m → Fin d → ℝ}, EllipsoidFitting.HasEllipsoidFit v ↔ ∃ R, Matrix.PosSemidef R ∧ ∃ c, 0 < c ∧ ∀ (i : Fin m), v i ⬝ᵥ Matrix.mulVec R (v i) = c",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.frobInner_feature",
+   "type": "@frobInner_feature : ∀ {d : ℕ} (g : Fin d → ℝ) (R : EllipsoidFitting.Mat d), EllipsoidFitting.frobInner (feature d g) R = (√↑d)⁻¹ * (g ⬝ᵥ Matrix.mulVec R g - Matrix.trace R)",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.frobInner_feature_eq_iff",
+   "type": "@frobInner_feature_eq_iff : ∀ {d : ℕ}, 0 < d → ∀ (g : Fin d → ℝ) (R : EllipsoidFitting.Mat d) (t : ℝ), EllipsoidFitting.frobInner (feature d g) R = t ↔ g ⬝ᵥ Matrix.mulVec R g = √↑d * t + Matrix.trace R",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_feature_const",
+   "type": "@hasEllipsoidFit_of_feature_const : ∀ {d m : ℕ}, 0 < d → ∀ {v : Fin m → Fin d → ℝ} {R : EllipsoidFitting.Mat d}, Matrix.PosSemidef R → ∀ {t : ℝ}, (∀ (i : Fin m), EllipsoidFitting.frobInner (feature d (v i)) R = t) → 0 < √↑d * t + Matrix.trace R → EllipsoidFitting.HasEllipsoidFit v",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.centerMap_eq_zero_iff",
+   "type": "@centerMap_eq_zero_iff : ∀ {n : ℕ} (y : Fin n → ℝ), (centerMap n) y = 0 ↔ ∃ t, ∀ (i : Fin n), y i = t",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.centeredMap_eq_zero_iff",
+   "type": "@centeredMap_eq_zero_iff : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) (R : EllipsoidFitting.Mat d), (centeredMap Z) R = 0 ↔ ∃ t, ∀ (i : Fin n), EllipsoidFitting.frobInner (Z i) R = t",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_centered_zero",
+   "type": "@hasEllipsoidFit_of_centered_zero : ∀ {d m : ℕ}, 0 < d → ∀ {v : Fin m → Fin d → ℝ} {S : EllipsoidFitting.Mat d} {b : ℝ}, EllipsoidFitting.LoewnerLB S b → 0 < b → (centeredMap (features v)) S = 0 → (∀ (i : Fin m), v i ≠ 0) → EllipsoidFitting.HasEllipsoidFit v",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_exactified",
+   "type": "@hasEllipsoidFit_of_exactified : ∀ {d m : ℕ}, 0 < d → ∀ {v : Fin m → Fin d → ℝ} {R Δ : EllipsoidFitting.Mat d} {a e : ℝ}, EllipsoidFitting.LoewnerLB R a → EllipsoidFitting.QFBound Δ e → e < a → (centeredMap (features v)) Δ = -(centeredMap (features v)) R → (∀ (i : Fin m), v i ≠ 0) → EllipsoidFitting.HasEllipsoidFit v",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_exactified_range",
+   "type": "@hasEllipsoidFit_of_exactified_range : ∀ {d m : ℕ}, 0 < d → ∀ {v : Fin m → Fin d → ℝ} {R : EllipsoidFitting.Mat d} {a e : ℝ}, EllipsoidFitting.LoewnerLB R a → e < a → (∀ (i : Fin m), v i ≠ 0) → (∃ Δ, (centeredMap (features v)) Δ = -(centeredMap (features v)) R ∧ EllipsoidFitting.QFBound Δ e) → EllipsoidFitting.HasEllipsoidFit v",
+   "file": "tighter/exactification.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.phiObjLOO_le",
+   "type": "@phiObjLOO_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) (β : ℝ) (k : Fin n) (R : EllipsoidFitting.Mat d) (c : ℝ), phiObjLOO Z β k R c ≤ phiObj Z β R c",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.phiValLOO_le",
+   "type": "@phiValLOO_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) {β : ℝ}, 0 ≤ β → ∀ (k : Fin n) {D : Set (EllipsoidFitting.Mat d)}, D.Nonempty → phiValLOO Z β k D ≤ phiVal Z β D",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.phiVal_le_phiObj",
+   "type": "@phiVal_le_phiObj : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) {β : ℝ}, 0 ≤ β → ∀ {D : Set (EllipsoidFitting.Mat d)} {R : EllipsoidFitting.Mat d}, R ∈ D → ∀ (c : ℝ), phiVal Z β D ≤ phiObj Z β R c",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridge_le_of_phiObjLOO_le",
+   "type": "@ridge_le_of_phiObjLOO_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) {β : ℝ}, 0 < β → ∀ (k : Fin n) {R : EllipsoidFitting.Mat d} {c M : ℝ}, phiObjLOO Z β k R c ≤ M → 2 / ↑d * EllipsoidFitting.frobInner R R + c ^ 2 ≤ M / β",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ridge_le_of_phiObj_le",
+   "type": "@ridge_le_of_phiObj_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) {β : ℝ}, 0 < β → ∀ {R : EllipsoidFitting.Mat d} {c M : ℝ}, phiObj Z β R c ≤ M → 2 / ↑d * EllipsoidFitting.frobInner R R + c ^ 2 ≤ M / β",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.frob_sq_le_and_sq_le_of_ridge",
+   "type": "@frob_sq_le_and_sq_le_of_ridge : ∀ {d : ℕ}, 0 < d → ∀ {R : EllipsoidFitting.Mat d} {c B : ℝ}, 2 / ↑d * EllipsoidFitting.frobInner R R + c ^ 2 ≤ B → EllipsoidFitting.frobInner R R ≤ ↑d / 2 * B ∧ c ^ 2 ≤ B",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.centerMap_sub_const",
+   "type": "@centerMap_sub_const : ∀ {n : ℕ} (y : Fin n → ℝ) (c : ℝ), ((centerMap n) fun i => y i - c) = (centerMap n) y",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.sum_sq_centerMap_le",
+   "type": "@sum_sq_centerMap_le : ∀ {n : ℕ} (y : Fin n → ℝ), ∑ i, (centerMap n) y i ^ 2 ≤ ∑ i, y i ^ 2",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.abs_centerMap_le",
+   "type": "@abs_centerMap_le : ∀ {n : ℕ} {y : Fin n → ℝ} {B : ℝ}, (∀ (j : Fin n), |y j| ≤ B) → ∀ (i : Fin n), |(centerMap n) y i| ≤ 2 * B",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.residual_sum_sq_le",
+   "type": "@residual_sum_sq_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) (R : EllipsoidFitting.Mat d) (c : ℝ), ∑ i, (-(centeredMap Z) R) i ^ 2 ≤ ∑ i, (EllipsoidFitting.frobInner (Z i) R - c) ^ 2",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.residual_abs_le",
+   "type": "@residual_abs_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) (R : EllipsoidFitting.Mat d) (c : ℝ) {B : ℝ}, (∀ (j : Fin n), |EllipsoidFitting.frobInner (Z j) R - c| ≤ B) → ∀ (i : Fin n), |(-(centeredMap Z) R) i| ≤ 2 * B",
+   "file": "tighter/residuals.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_subset",
+   "type": "@tendsto_fitProb_one_of_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_subset'",
+   "type": "@tendsto_fitProb_one_of_subset' : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_good",
+   "type": "@tendsto_fitProb_one_of_good : ∀ {m : ℕ → ℕ} {e : (d : ℕ) → (Fin (m d) → Fin d → ℝ) → Prop}, EllipsoidFitting.GaussianSampleGood e → (∀ᶠ (d : ℕ) in Filter.atTop, ∀ (v : Fin (m d) → Fin d → ℝ), e d v → EllipsoidFitting.HasEllipsoidFit v) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_subset",
+   "type": "@tendsto_fitProb_zero_of_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_subset'",
+   "type": "@tendsto_fitProb_zero_of_subset' : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_std_subset",
+   "type": "@tendsto_fitProb_one_of_std_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_std_subset'",
+   "type": "@tendsto_fitProb_one_of_std_subset' : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (E d)) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_std_subset",
+   "type": "@tendsto_fitProb_zero_of_std_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_std_subset'",
+   "type": "@tendsto_fitProb_zero_of_std_subset' : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (E d)) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.stdGaussianSample_exists_zero_eq_zero",
+   "type": "@stdGaussianSample_exists_zero_eq_zero : ∀ {d : ℕ}, 0 < d → ∀ (m : ℕ), (stdGaussianSample d m) {v | ∃ i, v i = 0} = 0",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.gaussianSample_exists_zero_eq_zero",
+   "type": "@gaussianSample_exists_zero_eq_zero : ∀ {d : ℕ}, 0 < d → ∀ (m : ℕ), (EllipsoidFitting.gaussianSample d m) {v | ∃ i, v i = 0} = 0",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.gaussianSampleGood_ne_zero",
+   "type": "gaussianSampleGood_ne_zero : ∀ (m : ℕ → ℕ), EllipsoidFitting.GaussianSampleGood fun x v => ∀ (i : Fin (m x)), v i ≠ 0",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.stdGaussianSample_not_ne_zero",
+   "type": "@stdGaussianSample_not_ne_zero : ∀ {d : ℕ}, 0 < d → ∀ (m : ℕ), (stdGaussianSample d m) {v | ∀ (i : Fin m), v i ≠ 0}ᶜ = 0",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_eventually_le",
+   "type": "@tendsto_fitProb_one_of_eventually_le : ∀ {m m₀ : ℕ → ℕ}, Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m₀ d)) Filter.atTop (nhds 1) → (∀ᶠ (d : ℕ) in Filter.atTop, m d ≤ m₀ d) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_eventually_ge",
+   "type": "@tendsto_fitProb_zero_of_eventually_ge : ∀ {m m₀ : ℕ → ℕ}, Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m₀ d)) Filter.atTop (nhds 0) → (∀ᶠ (d : ℕ) in Filter.atTop, m₀ d ≤ m d) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.relativeWindowSpec_of_endpoints",
+   "type": "@relativeWindowSpec_of_endpoints : ∀ {f : ℕ → ℝ}, Filter.Tendsto (fun d => EllipsoidFitting.fitProb d ⌊(1 - f d) * muDim d⌋₊) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d ⌈(1 + f d) * muDim d⌉₊) Filter.atTop (nhds 0) → RelativeWindowSpec f",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.endpoints_of_relativeWindowSpec",
+   "type": "@endpoints_of_relativeWindowSpec : ∀ {f : ℕ → ℝ}, RelativeWindowSpec f → (∀ᶠ (d : ℕ) in Filter.atTop, 0 ≤ (1 - f d) * muDim d) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d ⌊(1 - f d) * muDim d⌋₊) Filter.atTop (nhds 1) ∧ Filter.Tendsto (fun d => EllipsoidFitting.fitProb d ⌈(1 + f d) * muDim d⌉₊) Filter.atTop (nhds 0)",
+   "file": "tighter/probability.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_exactifierBound",
+   "type": "@hasEllipsoidFit_of_exactifierBound : ∀ {d m : ℕ}, 0 < d → ∀ {C : ℝ} {v : Fin m → Fin d → ℝ}, ExactifierBound C v → (∀ (i : Fin m), v i ≠ 0) → ∀ {R : EllipsoidFitting.Mat d} {a B : ℝ}, EllipsoidFitting.LoewnerLB R a → (∀ (i : Fin m), |(-(centeredMap (features v)) R) i| ≤ B) → exactifierRadius C v R B < a → EllipsoidFitting.HasEllipsoidFit v",
+   "file": "tighter/exactification_conditional.lean",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "build": {
+  "command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.model_bridge tighter.exactification tighter.residuals tighter.probability tighter.exactification_conditional",
+  "exit_code": 0,
+  "single_file_checks": "python3 scripts/check_file.py tighter/<file>.lean: ok (0 errors, 0 warnings) for all five",
+  "axiom_check": "lake env lean <scratchpad>/axA07.lean (#print axioms for all 47 names): every one [propext, Classical.choice, Quot.sound]"
+ },
+ "conditional": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_exactifier_conditional",
+   "type": "@tendsto_fitProb_one_of_exactifier_conditional : ∀ {m : ℕ → ℕ}, KSExactifierHyp m → ∀ (a : ℕ → ℝ) (Good : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (Good d)ᶜ) Filter.atTop (nhds 0) → (∀ (C : ℝ), 0 < C → ∀ᶠ (d : ℕ) in Filter.atTop, ∀ v ∈ Good d, ∃ R B, EllipsoidFitting.LoewnerLB R (a d) ∧ (∀ (i : Fin (m d)), |(-(centeredMap (features v)) R) i| ≤ B) ∧ exactifierRadius C v R B < a d) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)",
+   "hypotheses": [
+    "hKS : KSExactifierHyp m",
+    "hGood : P_std((Good d)^c) -> 0",
+    "hwit : for all C>0, eventually every good sample has R with LoewnerLB R (a d), residual sup bound B, exactifierRadius C v R B < a d"
+   ],
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/exactification_conditional.lean"
+  }
+ ],
+ "open_gaps": [
+  "KSExactifierHyp m: exists C>0, P_std({v | ExactifierBound C v}^c) -> 0 (KS Thm 1.9/2.3) -- not proved in Lean; no kernel-checked equivalent found in the repository.",
+  "Probabilistic LOO residual bound (Hanson-Wright, conditioned on leave-one-out optimizer norm): max_i |<W_i,Rhat>-chat| <= C sqrt(L) and the l2 residual bound, with failure -> 0. Deterministic pieces (phiValLOO_le, ridge_le_of_phiObjLOO_le, residual_sum_sq_le, residual_abs_le) are formalized.",
+  "Existence and measurable selection of the optimizers Rhat, R^(i) (phiVal is defined as a real iInf; attainment not proved).",
+  "Positivity of Rhat >= (f/98) I (SAT_BOX/FIT_G, owned by A04/A06) is an input via hwit."
+ ],
+ "interface_offers": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.fitProb_eq_stdFitProb",
+   "type": "fitProb_eq_stdFitProb : ∀ (d m : ℕ), EllipsoidFitting.fitProb d m = stdFitProb d m"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_smul_iff",
+   "type": "@hasEllipsoidFit_smul_iff : ∀ {d m : ℕ} {v : Fin m → Fin d → ℝ} {c : ℝ}, c ≠ 0 → ((EllipsoidFitting.HasEllipsoidFit fun i => c • v i) ↔ EllipsoidFitting.HasEllipsoidFit v)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_std_subset",
+   "type": "@tendsto_fitProb_one_of_std_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_std_subset",
+   "type": "@tendsto_fitProb_zero_of_std_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_subset",
+   "type": "@tendsto_fitProb_one_of_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_subset",
+   "type": "@tendsto_fitProb_zero_of_subset : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)ᶜ) Filter.atTop (nhds 0) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_zero_of_subset'",
+   "type": "@tendsto_fitProb_zero_of_subset' : ∀ {m : ℕ → ℕ} (E : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), (∀ᶠ (d : ℕ) in Filter.atTop, E d ⊆ {v | ¬EllipsoidFitting.HasEllipsoidFit v}) → Filter.Tendsto (fun d => (EllipsoidFitting.gaussianSample d (m d)) (E d)) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 0)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.relativeWindowSpec_of_endpoints",
+   "type": "@relativeWindowSpec_of_endpoints : ∀ {f : ℕ → ℝ}, Filter.Tendsto (fun d => EllipsoidFitting.fitProb d ⌊(1 - f d) * muDim d⌋₊) Filter.atTop (nhds 1) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d ⌈(1 + f d) * muDim d⌉₊) Filter.atTop (nhds 0) → RelativeWindowSpec f"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_exactified",
+   "type": "@hasEllipsoidFit_of_exactified : ∀ {d m : ℕ}, 0 < d → ∀ {v : Fin m → Fin d → ℝ} {R Δ : EllipsoidFitting.Mat d} {a e : ℝ}, EllipsoidFitting.LoewnerLB R a → EllipsoidFitting.QFBound Δ e → e < a → (centeredMap (features v)) Δ = -(centeredMap (features v)) R → (∀ (i : Fin m), v i ≠ 0) → EllipsoidFitting.HasEllipsoidFit v"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_centered_zero",
+   "type": "@hasEllipsoidFit_of_centered_zero : ∀ {d m : ℕ}, 0 < d → ∀ {v : Fin m → Fin d → ℝ} {S : EllipsoidFitting.Mat d} {b : ℝ}, EllipsoidFitting.LoewnerLB S b → 0 < b → (centeredMap (features v)) S = 0 → (∀ (i : Fin m), v i ≠ 0) → EllipsoidFitting.HasEllipsoidFit v"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.frobInner_feature",
+   "type": "@frobInner_feature : ∀ {d : ℕ} (g : Fin d → ℝ) (R : EllipsoidFitting.Mat d), EllipsoidFitting.frobInner (feature d g) R = (√↑d)⁻¹ * (g ⬝ᵥ Matrix.mulVec R g - Matrix.trace R)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.residual_abs_le",
+   "type": "@residual_abs_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) (R : EllipsoidFitting.Mat d) (c : ℝ) {B : ℝ}, (∀ (j : Fin n), |EllipsoidFitting.frobInner (Z j) R - c| ≤ B) → ∀ (i : Fin n), |(-(centeredMap Z) R) i| ≤ 2 * B"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.residual_sum_sq_le",
+   "type": "@residual_sum_sq_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) (R : EllipsoidFitting.Mat d) (c : ℝ), ∑ i, (-(centeredMap Z) R) i ^ 2 ≤ ∑ i, (EllipsoidFitting.frobInner (Z i) R - c) ^ 2"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.phiValLOO_le",
+   "type": "@phiValLOO_le : ∀ {d n : ℕ} (Z : Fin n → EllipsoidFitting.Mat d) {β : ℝ}, 0 ≤ β → ∀ (k : Fin n) {D : Set (EllipsoidFitting.Mat d)}, D.Nonempty → phiValLOO Z β k D ≤ phiVal Z β D"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.hasEllipsoidFit_of_exactifierBound",
+   "type": "@hasEllipsoidFit_of_exactifierBound : ∀ {d m : ℕ}, 0 < d → ∀ {C : ℝ} {v : Fin m → Fin d → ℝ}, ExactifierBound C v → (∀ (i : Fin m), v i ≠ 0) → ∀ {R : EllipsoidFitting.Mat d} {a B : ℝ}, EllipsoidFitting.LoewnerLB R a → (∀ (i : Fin m), |(-(centeredMap (features v)) R) i| ≤ B) → exactifierRadius C v R B < a → EllipsoidFitting.HasEllipsoidFit v"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.tendsto_fitProb_one_of_exactifier_conditional",
+   "type": "@tendsto_fitProb_one_of_exactifier_conditional : ∀ {m : ℕ → ℕ}, KSExactifierHyp m → ∀ (a : ℕ → ℝ) (Good : (d : ℕ) → Set (Fin (m d) → Fin d → ℝ)), Filter.Tendsto (fun d => (stdGaussianSample d (m d)) (Good d)ᶜ) Filter.atTop (nhds 0) → (∀ (C : ℝ), 0 < C → ∀ᶠ (d : ℕ) in Filter.atTop, ∀ v ∈ Good d, ∃ R B, EllipsoidFitting.LoewnerLB R (a d) ∧ (∀ (i : Fin (m d)), |(-(centeredMap (features v)) R) i| ≤ B) ∧ exactifierRadius C v R B < a d) → Filter.Tendsto (fun d => EllipsoidFitting.fitProb d (m d)) Filter.atTop (nhds 1)"
+  },
+  {
+   "name": "definitions",
+   "value": "feature d g := (sqrt d)^-1 • (vecMulVec g g - 1); centeredMap Z := centerMap n ∘ measureMap Z; muDim d := d*(d+1)/4; RelativeWindowSpec f (handoff RelativeWindow); stdGaussianSample d m := Measure.pi (fun _ => Measure.pi (fun _ => gaussianReal 0 1)); KSExactifierHyp m; ExactifierBound C v"
+  }
+ ],
+ "interface_requests": [
+  "Coordinator: if the final RelativeWindow predicate is defined elsewhere, make it definitionally RelativeWindowSpec (mu_d = d(d+1)/4, deterministic n : N -> N, fitProb in ENNReal) or prove the iff; relativeWindowSpec_of_endpoints then reduces the main theorem to the floor/ceil endpoints.",
+  "A03: KSExactifierHyp was written before A03 statement appeared in round_parallel_lean/math/lower/ (empty at time of writing). Please check: standard points N(0,I_d), W_i=(g g^T - I)/sqrt d, centered map P_(1-perp), op-norm encoded as QFBound (symmetric Delta), bound C(||y||_2/d + L^4 B/sqrt d) with B >= ||y||_inf, L=log(e d), uniformly over y in range, failure prob -> 0 along the given m(d). Request a change if the KS range of n or constants differ.",
+  "A04/A06: supply hwit (LoewnerLB Rhat (a d) and residual radius < a d on a good event) in this form, or request an adapter."
+ ]
+}

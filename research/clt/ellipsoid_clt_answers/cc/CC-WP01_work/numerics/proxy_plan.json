@@ -1,0 +1,38 @@
+[
+  {
+    "d": 16,
+    "n": 1500,
+    "n_seq": 0,
+    "n_crosscheck": 2,
+    "ensembles": [
+      "B"
+    ]
+  },
+  {
+    "d": 32,
+    "n": 1000,
+    "n_seq": 0,
+    "n_crosscheck": 2,
+    "ensembles": [
+      "B"
+    ]
+  },
+  {
+    "d": 48,
+    "n": 400,
+    "n_seq": 0,
+    "n_crosscheck": 2,
+    "ensembles": [
+      "B"
+    ]
+  },
+  {
+    "d": 64,
+    "n": 200,
+    "n_seq": 0,
+    "n_crosscheck": 1,
+    "ensembles": [
+      "B"
+    ]
+  }
+]

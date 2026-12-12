@@ -1,0 +1,479 @@
+{
+ "worker_id": "A04",
+ "items": [
+  {
+   "name": "GAP margin",
+   "kind": "lean_decl",
+   "statement": "n>=(1+f)mu_d, 0<f<=1/2, d>=4, f d^2>=252 => sqrt(n-3)-sqrt(mu_d) >= f d/7",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_scalars.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_escape_margin",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "GAP bookkeeping",
+   "kind": "lean_decl",
+   "statement": "F>=d, n<=d^2/2, S>=F (fd/14)^2 => (1/(2n))(2/d)S >= f^2/98",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_scalars.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_objective_bookkeeping",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "FIT corrected width margin",
+   "kind": "lean_decl",
+   "statement": "s=f/16, n<=(1-f)mu_d, a<=sqrt n, w>=(1/2-s)d-4s sqrt d-2, sqrt d>=8, fd>=72 => w-a>=fd/8",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_scalars.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_width_margin",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Lower-order correction",
+   "kind": "lean_decl",
+   "statement": "4(f/16)sqrt d <= f d/32 for sqrt d>=8",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_scalars.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_correction_lower_order",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "kappa constants",
+   "kind": "lean_decl",
+   "statement": "kappa=(3+f/16)/(f/16) <= 49/f, 1/kappa>=f/49, 25 kappa<=1225/f",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_scalars.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.kappaOf_le / inv_kappaOf_ge / twentyFive_kappaOf_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Frobenius floor on R_d",
+   "kind": "lean_decl",
+   "statement": "Tr R = d, d>0 => ||R||_F^2 >= d (any matrix)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_linalg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.trace_eq_d_frob_ge",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Centering",
+   "kind": "lean_decl",
+   "statement": "sum (c-x_i)^2 >= sum (x_i - mean)^2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_linalg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sum_sq_sub_ge_centered",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Convex separation step",
+   "kind": "lean_decl",
+   "statement": "K compact convex nonempty, A continuous linear E->R^n, forall z!=0 exists R in K with sum z_i (AR)_i >= 0 => exists R in K, AR=0 (Mathlib geometric Hahn-Banach)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_linalg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_common_zero_of_forall_exists_nonneg",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Spectral box B' compact convex",
+   "kind": "lean_decl",
+   "statement": "specBox d a b t convex and compact",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_linalg.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.convex_specBox / isCompact_specBox",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Spectral bridge",
+   "kind": "lean_decl",
+   "statement": "R = U diag(lambda) U^T; trace/Frobenius/Loewner via eigenvalues",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_spectral.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.eq_specMat_eigenvalues / frobInner_specMat / loewnerLB_specMat / eigenvalues_ge_of_loewnerLB",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "S1 (i)-(iii) eigenvalue level",
+   "kind": "lean_decl",
+   "statement": "good-event eigenvalue bounds => q in [s r,(3+s) r], N<=d, trace floor r/25, corrected <Z,P_s> >= a - s d - 4 s r",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.spectral_witness_bounds",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "S1 matrix level",
+   "kind": "lean_decl",
+   "statement": "GoodZ hZ, 300<=sqrt d, 0<s<=1/5 => P_s in T_kappa and <Z,P_s> >= ||Z_+||_F - s d - 4 s sqrt d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.witness_mem_T",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "T_kappa subset B'",
+   "kind": "lean_decl",
+   "statement": "MW eq (72)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.T_subset_specBox",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Rescaling",
+   "kind": "lean_decl",
+   "statement": "R in B' => R_G=dR/TrR: Tr=d, spectrum [1/kappa,25 kappa], ||R_G||_F^2<=625d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.rescale_specBox",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "FIT_G deterministic core",
+   "kind": "lean_decl",
+   "statement": "margin over B' (or T_kappa) for all z!=0 => exists R_G, Tr=d, <Gamma_i,R_G>=0, f/49 I<=R_G<=1225/f I, ||R_G||_F<=25 sqrt d",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_of_box_margin / fit_of_margin",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "GAP_G deterministic core",
+   "kind": "lean_decl",
+   "statement": "escape event (centered residual >= (fd/14)^2 on PSD unit sphere) => gapLoss >= f^2/98 on R_d for all c",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_gap.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_loss_lower_bound",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Rotation deterministic",
+   "kind": "lean_decl",
+   "statement": "O^T O=1, row0 = 1/sqrt n => centeredSq x = sum_{j>=1}(Ox)_j^2; Householder H exists",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_gap.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.centeredSq_eq_tail / householder_spec",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Rotation invariance of iid Gaussian design",
+   "kind": "lean_decl",
+   "statement": "(designMeasure E n).map (rotate O) = designMeasure E n for O^T O=1; deleting first row gives designMeasure E k",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_rotation.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.designMeasure_map_rotate / designMeasure_map_tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Gaussian norm mean bounds",
+   "kind": "lean_decl",
+   "statement": "sqrt(k+1-3) <= E||g_k|| <= sqrt k (via A05 chi_square_norm)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_gap_adapter_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gaussNormMean_succ_ge / gaussNormMean_le_sqrt",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ridgePhi adapter",
+   "kind": "lean_decl",
+   "statement": "gapLoss lower bound on R_d => ridgePhi (traceDomain d) frobPair frobRidge G beta lower bound, beta>=0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_gap_adapter_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.le_ridgePhi_of_gapLoss",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "GAP_G probabilistic",
+   "kind": "lean_decl",
+   "statement": "P(exists R in R_d, c: loss < f^2/98) <= exp(-f^2 d^2/392) at n=k+1 in [(1+f)mu_d,(1+f)mu_d+1]",
+   "prose_status": "proved (cites Gordon)",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_gap_conditional.lean / gaussian_gap_adapter_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_conditional / gap_ridgePhi_conditional",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonEscapeStatement (MatE d) [foundational: Gordon escape through the mesh with Gaussian concentration]",
+    "hwidth : gaussWidth (psdSphere d) <= sqrt(muD d) [PSD-cone width; standard, not formalized]"
+   ]
+  },
+  {
+   "name": "FIT_G probabilistic",
+   "kind": "lean_decl",
+   "statement": "P(no well-conditioned R_G) <= 2 exp(-f^2 d^2/1024) at k<=(1-f)mu_d",
+   "prose_status": "proved (cites Gordon, Davidson-Szarek)",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_fit_conditional.lean / gaussian_gap_adapter_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_conditional / fit_conditional'",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonMinMaxStatement (MatE d) [foundational: Gordon min-max lower tail, MW Lemma 2.3]",
+    "hwidth : (1/2-f/16)d - 4(f/16)sqrt d - 2 <= gaussWidth (boxSphere d f) [corrected width; pointwise core formalized as witness_mem_T, expectation + good-event probability C e^{-cd} not formalized]"
+   ]
+  },
+  {
+   "name": "PSD-cone width (missing theorem 2, discharged)",
+   "kind": "lean_decl",
+   "statement": "0<d => gaussWidth (psdSphere d) <= sqrt(muD d); via coneSup = ||S_+||_F (spectral), coneSup(x)^2+coneSup(-x)^2=||S||_F^2, E||S||_F^2=d(d+1)/2, symmetry x->-x, AM-GM Jensen",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_width_psd.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gaussWidth_psdSphere_le / integral_coneSup_sq / coneSup_sq_add_neg / integral_frob_symPart",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Concentration and variance on MatE d",
+   "kind": "lean_decl",
+   "statement": "stdGaussianPi(d*d) maps to stdGaussian(MatE d); 1-Lipschitz f: P(|f-Ef|>=t) <= 2exp(-2t^2/pi^2), E(f-Ef)^2 <= 5/2 (from A07's Lipschitz concentration and Poincare)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_matrix_concentration.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.stdGaussianPi_map_embedMat / concentration_matE / integral_sq_sub_le_matE / sq_mean_ge_matE",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "Good event (trace, positive part, Frobenius parts proved)",
+   "kind": "lean_decl",
+   "statement": "g not in badSet => GoodZ; P(badSet) <= 1/(8d^2) for d>=90000 given op-norm tail <= 1/(40d^2)",
+   "prose_status": "proved",
+   "lean_status": "formalized (op-norm part is a hypothesis argument)",
+   "file": "tighter/gaussian_width_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.goodZ_of_not_bad / prob_badSet_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hop: P(||(X+X^T)/2||_op > 3 sqrt d) <= 1/(40 d^2)"
+   ]
+  },
+  {
+   "name": "Corrected FIT width (missing theorem 3, discharged except op-norm tail)",
+   "kind": "lean_decl",
+   "statement": "d>=90000, 0<f<=1 => (1/2-f/16)d - 4(f/16)sqrt d - 2 <= gaussWidth (boxSphere d f)",
+   "prose_status": "proved",
+   "lean_status": "formalized (hypothesis hop)",
+   "file": "tighter/gaussian_width_fit.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_width_lower",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hop : op-norm tail <= 1/(40 d^2)"
+   ]
+  },
+  {
+   "name": "GAP_G final",
+   "kind": "lean_decl",
+   "statement": "GAP_G in ridgePhi format; only GordonEscapeStatement assumed",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_corollaries_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_final_conditional",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonEscapeStatement (MatE d)"
+   ]
+  },
+  {
+   "name": "GAP_G in expectation (A06)",
+   "kind": "lean_decl",
+   "statement": "(f^2/98)(1-exp(-f^2d^2/392)) <= E barrierPhi(traceDomain d) frobPair frobRidge logDetBarrier (featG X) beta gamma",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_corollaries_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_barrier_expectation_conditional",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonEscapeStatement (MatE d)",
+    "hint : integrability of the barrier objective"
+   ]
+  },
+  {
+   "name": "FIT_G final",
+   "kind": "lean_decl",
+   "statement": "FIT_G; only GordonMinMaxStatement and OpNormTail assumed",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_corollaries_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_final_conditional",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonMinMaxStatement (MatE d)",
+    "hop : OpNormTail d"
+   ]
+  },
+  {
+   "name": "Operator-norm tail (OpNormTail, discharged)",
+   "kind": "lean_decl",
+   "statement": "90000<=d => P(||(X+X^T)/2||_op > 3 sqrt d) <= 1/(40 d^2); via a finite eps-net from compactness (no cardinality bound), polarization, Slepian through A01's gordon_comparison (X_j = sigma v_j^T M v_j + z vs Y_j = sqrt2 <h,v_j>), A05's gNorm_upper_tail and A07's Lipschitz concentration",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.opNormTail_holds / opBound_of_net / exists_net / net_comparison",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "FIT_G final, Gordon min-max only",
+   "kind": "lean_decl",
+   "statement": "as fit_final_conditional without OpNormTail",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_final_gordon_only",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonMinMaxStatement (MatE d)"
+   ]
+  },
+  {
+   "name": "GAP_G expectation, Gordon escape only",
+   "kind": "lean_decl",
+   "statement": "integrability discharged by A06's integrable_barrierPhi_featG",
+   "prose_status": "proved",
+   "lean_status": "conditional",
+   "file": "tighter/gaussian_final_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_barrier_expectation_gordon_only",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hG : GordonEscapeStatement (MatE d)"
+   ]
+  },
+  {
+   "name": "Gordon min-max lower tail (discharged)",
+   "kind": "lean_decl",
+   "statement": "GordonMinMaxStatement E for every finite-dim real inner product space E",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gordon_minmax_matE.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gordonMinMax_holds",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [],
+   "uses": [
+    "A01 gordon_bilinear_compact, Phi_lower_tail (tighter/gordon_escape_compact.lean)",
+    "A01 designMeasure_apply, gaussWidth_eq, gaussNormMean_eq, coordSet (tighter/gordon_escape_bridge.lean)"
+   ]
+  },
+  {
+   "name": "FIT_G unconditional",
+   "kind": "lean_decl",
+   "statement": "90000<=d, 0<f<=1, 72<=f d, k<=(1-f)mu_d => designMeasure (MatE d) k {not HasWellConditionedFit d f} <= ofReal(2 exp(-f^2 d^2/1024))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gordon_minmax_matE.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.fit_final_unconditional",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "GAP_G unconditional",
+   "kind": "lean_decl",
+   "statement": "gap_final_unconditional / gap_barrier_expectation_unconditional",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/gaussian_gap_unconditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.gap_final_unconditional",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1 bounds",
+   "kind": "lean_decl",
+   "statement": "Gaussian quadratic forms with ||A||_F<=1 have psi1 norm <= 8; Gaussian linear forms <= 4",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_upper_psi1.lean, tighter/exact_upper44b_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_quadForm / psi1_featVec / psi1_gaussLinear",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "KS (45) per-sequence",
+   "kind": "lean_decl",
+   "statement": "KSUpperHyp m",
+   "prose_status": "proved (cites ALPTJ Thm 3.3)",
+   "lean_status": "conditional",
+   "file": "tighter/exact_upper_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksUpperHyp_of_alptj",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hA : ALPTJ33 (ALPTJ arXiv:0904.4723 Theorem 3.3, r=1, constants C,c existential)"
+   ]
+  },
+  {
+   "name": "KS (45) Frobenius, generic p, uniform n<=A0 p^2 (A11 interface)",
+   "kind": "lean_decl",
+   "statement": "KSFrobUpperHyp",
+   "prose_status": "proved (cites ALPTJ Thm 3.3)",
+   "lean_status": "conditional",
+   "file": "tighter/exact_upper_uniform_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hA : ALPTJ33 (ALPTJ arXiv:0904.4723 Theorem 3.3, r=1, constants C,c existential)"
+   ]
+  },
+  {
+   "name": "KS (45) uniform in m<=3d^2/10 (A08 interface)",
+   "kind": "lean_decl",
+   "statement": "exists C>0, forall m (m d<=3d^2/10 ev.) -> P(not UpperGood C) -> 0",
+   "prose_status": "proved (cites ALPTJ Thm 3.3)",
+   "lean_status": "conditional",
+   "file": "tighter/exact_upper_uniform_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ksUpperUniform_of_alptj",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hA : ALPTJ33 (ALPTJ arXiv:0904.4723 Theorem 3.3, r=1, constants C,c existential)"
+   ]
+  },
+  {
+   "name": "KS (44) uniform, corrected X_I constant C^2 d log^2 d",
+   "kind": "lean_decl",
+   "statement": "forall C0>0 exists C>0 forall m (m d<=3d^2/10 ev.) -> P(not KS44GoodLog2 C C0) -> 0",
+   "prose_status": "proved (cites ALPTJ Thm 3.3)",
+   "lean_status": "conditional",
+   "file": "tighter/exact_upper44_uniform_conditional.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ks44UniformLog2_of_alptj",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": [
+    "hA : ALPTJ33 (ALPTJ arXiv:0904.4723 Theorem 3.3, r=1, constants C,c existential)"
+   ]
+  }
+ ]
+}

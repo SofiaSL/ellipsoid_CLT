@@ -1,0 +1,53 @@
+{
+ "worker_id": "A05",
+ "task": "chi_square",
+ "summary": "Laurent-Massart chi-square tails (both sides, exact constants) for X = sum_i g_i^2 under stdGaussianPi k (A01, tighter/gordon_stein.lean), via Mathlib Chernoff bounds and an explicit mgf (1-2t)^(-k/2) computed from the Gaussian integral; E X = k and E X^2 = k(k+2) via mgf derivatives; E||g|| >= k/sqrt(k+2) >= sqrt(k-2), in the GAP_G form E||g_{n-1}|| >= sqrt(n-3) used by tighter/gaussian_scalars.lean; norm deviation tails exp(-t^2/2) (upper) and exp(-t^2/4) (lower). 38 declarations, axioms only propext/Classical.choice/Quot.sound.",
+ "files": [
+  "tighter/chi_square.lean",
+  "tighter/chi_square_norm.lean"
+ ],
+ "formalized": {
+  "EllipsoidFitting.TighterWindow.mgf_chiSq": "mgf_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : mgf (chiSq k) (stdGaussianPi k) t = (1 - 2 * t) ^ (-((k : ℝ) / 2))",
+  "EllipsoidFitting.TighterWindow.chiSq_upper_tail": "chiSq_upper_tail (k : ℕ) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | (k : ℝ) + 2 * √(k * x) + 2 * x ≤ chiSq k g} ≤ exp (-x)",
+  "EllipsoidFitting.TighterWindow.chiSq_lower_tail": "chiSq_lower_tail {k : ℕ} (hk : 0 < k) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | chiSq k g ≤ (k : ℝ) - 2 * √(k * x)} ≤ exp (-x)",
+  "EllipsoidFitting.TighterWindow.integral_chiSq": "integral_chiSq (k : ℕ) : ∫ g, chiSq k g ∂stdGaussianPi k = k",
+  "EllipsoidFitting.TighterWindow.integral_chiSq_sq": "integral_chiSq_sq (k : ℕ) : ∫ g, chiSq k g ^ 2 ∂stdGaussianPi k = (k : ℝ) * (k + 2)",
+  "EllipsoidFitting.TighterWindow.integral_gNorm_ge": "integral_gNorm_ge (k : ℕ) : (k : ℝ) / √((k : ℝ) + 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+  "EllipsoidFitting.TighterWindow.integral_gNorm_ge_sqrt": "integral_gNorm_ge_sqrt (k : ℕ) : √((k : ℝ) - 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+  "EllipsoidFitting.TighterWindow.integral_gNorm_pred_ge": "integral_gNorm_pred_ge {n : ℕ} (hn : 1 ≤ n) : √((n : ℝ) - 3) ≤ ∫ g, gNorm (n - 1) g ∂stdGaussianPi (n - 1)",
+  "EllipsoidFitting.TighterWindow.gNorm_upper_tail": "gNorm_upper_tail (k : ℕ) {t : ℝ} (ht : 0 ≤ t) : (stdGaussianPi k).real {g | √(k : ℝ) + t ≤ gNorm k g} ≤ exp (-(t ^ 2 / 2))",
+  "EllipsoidFitting.TighterWindow.gNorm_lower_tail": "gNorm_lower_tail {k : ℕ} (hk : 0 < k) {t : ℝ} (ht : 0 ≤ t) (htk : t ≤ √(k : ℝ)) : (stdGaussianPi k).real {g | gNorm k g ≤ √(k : ℝ) - t} ≤ exp (-(t ^ 2 / 4))",
+  "EllipsoidFitting.TighterWindow.integrable_exp_mul_chiSq": "integrable_exp_mul_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : Integrable (fun g => exp (t * chiSq k g)) (stdGaussianPi k)",
+  "EllipsoidFitting.TighterWindow.integral_exp_mul_sq_std": "integral_exp_mul_sq_std {t : ℝ} (ht : t < 1 / 2) : ∫ x, exp (t * x ^ 2) ∂gaussianReal 0 1 = (√(1 - 2 * t))⁻¹",
+  "EllipsoidFitting.TighterWindow.neg_log_le_half_inv_sub": "neg_log_le_half_inv_sub {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1) : -Real.log w ≤ (w⁻¹ - w) / 2",
+  "EllipsoidFitting.TighterWindow.sub_sq_div_two_le_log_one_add": "sub_sq_div_two_le_log_one_add {y : ℝ} (hy : 0 ≤ y) : y - y ^ 2 / 2 ≤ Real.log (1 + y)",
+  "EllipsoidFitting.TighterWindow.chiSq": "chiSq (k : ℕ) (g : Fin k → ℝ) : ℝ",
+  "EllipsoidFitting.TighterWindow.gNorm": "gNorm (k : ℕ) (g : Fin k → ℝ) : ℝ"
+ },
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.chi_square tighter.chi_square_norm tighter.window_bridge (exit 0); check_file each: 0 errors 0 warnings",
+ "axiom_command": "lake env lean <scratchpad>/a05/Axioms2.lean (exit 0): all 38 declarations depend on a subset of [propext, Classical.choice, Quot.sound]",
+ "conditional": [],
+ "open_gaps": [
+  "E||g|| >= sqrt(k-1) (the sharp form, and the source form E||g_{n-1}|| >= sqrt(n-2)) is NOT formalized; the moment method gives sqrt(k-2), which is what gap_escape_margin in tighter/gaussian_scalars.lean consumes (sqrt(n-3)).",
+  "Lipschitz concentration of ||g|| (exp(-t^2/2) two-sided) is not proved; the provided norm tails come from chi-square and have exp(-t^2/2) upper, exp(-t^2/4) lower (lower requires t <= sqrt k)."
+ ],
+ "interface_offers": [
+  "mgf_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : mgf (chiSq k) (stdGaussianPi k) t = (1 - 2 * t) ^ (-((k : ℝ) / 2))",
+  "chiSq_upper_tail (k : ℕ) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | (k : ℝ) + 2 * √(k * x) + 2 * x ≤ chiSq k g} ≤ exp (-x)",
+  "chiSq_lower_tail {k : ℕ} (hk : 0 < k) {x : ℝ} (hx : 0 ≤ x) : (stdGaussianPi k).real {g | chiSq k g ≤ (k : ℝ) - 2 * √(k * x)} ≤ exp (-x)",
+  "integral_chiSq (k : ℕ) : ∫ g, chiSq k g ∂stdGaussianPi k = k",
+  "integral_chiSq_sq (k : ℕ) : ∫ g, chiSq k g ^ 2 ∂stdGaussianPi k = (k : ℝ) * (k + 2)",
+  "integral_gNorm_ge (k : ℕ) : (k : ℝ) / √((k : ℝ) + 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+  "integral_gNorm_ge_sqrt (k : ℕ) : √((k : ℝ) - 2) ≤ ∫ g, gNorm k g ∂stdGaussianPi k",
+  "integral_gNorm_pred_ge {n : ℕ} (hn : 1 ≤ n) : √((n : ℝ) - 3) ≤ ∫ g, gNorm (n - 1) g ∂stdGaussianPi (n - 1)",
+  "gNorm_upper_tail (k : ℕ) {t : ℝ} (ht : 0 ≤ t) : (stdGaussianPi k).real {g | √(k : ℝ) + t ≤ gNorm k g} ≤ exp (-(t ^ 2 / 2))",
+  "gNorm_lower_tail {k : ℕ} (hk : 0 < k) {t : ℝ} (ht : 0 ≤ t) (htk : t ≤ √(k : ℝ)) : (stdGaussianPi k).real {g | gNorm k g ≤ √(k : ℝ) - t} ≤ exp (-(t ^ 2 / 4))",
+  "integrable_exp_mul_chiSq (k : ℕ) {t : ℝ} (ht : t < 1 / 2) : Integrable (fun g => exp (t * chiSq k g)) (stdGaussianPi k)",
+  "integral_exp_mul_sq_std {t : ℝ} (ht : t < 1 / 2) : ∫ x, exp (t * x ^ 2) ∂gaussianReal 0 1 = (√(1 - 2 * t))⁻¹",
+  "neg_log_le_half_inv_sub {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1) : -Real.log w ≤ (w⁻¹ - w) / 2",
+  "sub_sq_div_two_le_log_one_add {y : ℝ} (hy : 0 ≤ y) : y - y ^ 2 / 2 ≤ Real.log (1 + y)",
+  "chiSq (k : ℕ) (g : Fin k → ℝ) : ℝ",
+  "gNorm (k : ℕ) (g : Fin k → ℝ) : ℝ"
+ ],
+ "coordination": "Messaged A01 (no overlap, reuse stdGaussianPi) and A07 (no overlap; A07 does C^1 Lipschitz concentration, which does not cover the norm)."
+}

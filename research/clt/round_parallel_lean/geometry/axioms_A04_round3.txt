@@ -1,0 +1,20 @@
+'EllipsoidFitting.TighterWindow.opNormTail_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.opBound_of_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.exists_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.net_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.fit_final_gordon_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.gap_barrier_expectation_gordon_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.gap_final_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fit_final_gordon_only : ∀ {d : ℕ},
+  GordonMinMaxStatement (MatE d) →
+    ∀ {k : ℕ} {f : ℝ},
+      90000 ≤ d →
+        0 < f →
+          f ≤ 1 →
+            72 ≤ f * ↑d →
+              ↑k ≤ (1 - f) * muD ↑d →
+                (designMeasure (MatE d) k) {X | ¬HasWellConditionedFit d f X} ≤
+                  ENNReal.ofReal (2 * Real.exp (-(f ^ 2 * ↑d ^ 2 / 1024)))
+@opNormTail_holds : ∀ {d : ℕ}, 90000 ≤ d → OpNormTail d

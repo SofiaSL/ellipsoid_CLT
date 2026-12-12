@@ -1,0 +1,313 @@
+{
+ "worker_id": "W1",
+ "items": [
+  {
+   "name": "alptj_exists_net",
+   "kind": "lean_decl",
+   "statement": "theorem alptj_exists_net (F : Finset (Fin N)) {ε α : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 ≤ α) : ∃ T : Finset (Fin N → ℝ), (∀ y ∈ T, (∀ i, i ∉ F → y i = 0) ∧ ∑ i, y i ^ 2 ≤ α ^ 2) ∧ (T.card : ℝ) ≤ (3 / ε) ^ F.card ∧ ∀ z : Fin N → ℝ, (∀ i, i ∉ F → z i = 0) → ∑ i, z i ^ 2 ≤ α ^ 2 → ∃ y ∈ T, Real.sqrt (∑ i, (z i - y i) ^ 2) ≤ ε * α",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_net.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.alptj_exists_net",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "alptj_exists_net_abs",
+   "kind": "lean_decl",
+   "statement": "theorem alptj_exists_net_abs (F : Finset (Fin N)) {δ α : ℝ} (hδ : 0 < δ) (hα : 0 ≤ α) : ∃ T : Finset (Fin N → ℝ), (∀ y ∈ T, (∀ i, i ∉ F → y i = 0) ∧ ∑ i, y i ^ 2 ≤ α ^ 2) ∧ (T.card : ℝ) ≤ (1 + 2 * α / δ) ^ F.card ∧ ∀ z : Fin N → ℝ, (∀ i, i ∉ F → z i = 0) → ∑ i, z i ^ 2 ≤ α ^ 2 → ∃ y ∈ T, Real.sqrt (∑ i, (z i - y i) ^ 2) ≤ δ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_net.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.alptj_exists_net_abs",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_tail",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_tail {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) (t : ℝ) : μ {x | t ≤ |Y x|} ≤ ENNReal.ofReal (2 * exp (-t / ψ))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_tail_real",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_tail_real {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) (t : ℝ) : μ.real {x | t ≤ |Y x|} ≤ 2 * exp (-t / ψ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_tail_real",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_smul",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_smul {α : Type*} [MeasurableSpace α] {μ : Measure α} {Y : α → ℝ} {ψ : ℝ} (h : Psi1Le μ Y ψ) {c : ℝ} (hc : c ≠ 0) : Psi1Le μ (fun x => c * Y x) (|c| * ψ)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_smul",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_linear",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_linear {n : ℕ} {ν : Measure (Fin n → ℝ)} {ψ : ℝ} (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) (hw : w ≠ 0) : Psi1Le ν (fun x => ∑ k, x k * w k) (ψ * Real.sqrt (∑ k, w k ^ 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_linear",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_linear_tail",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_linear_tail {n : ℕ} {ν : Measure (Fin n → ℝ)} [IsProbabilityMeasure ν] {ψ : ℝ} (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) (t : ℝ) : ν {x | t ≤ |∑ k, x k * w k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * Real.sqrt (∑ k, w k ^ 2))))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_linear_tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "pi_psi1_linear_tail",
+   "kind": "lean_decl",
+   "statement": "theorem pi_psi1_linear_tail {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (j : Fin N) (w : Fin n → ℝ) (t : ℝ) : Measure.pi ν {X : Fin N → Fin n → ℝ | t ≤ |∑ k, X j k * w k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * Real.sqrt (∑ k, w k ^ 2))))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.pi_psi1_linear_tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "pi_le_of_frozen",
+   "kind": "lean_decl",
+   "statement": "theorem pi_le_of_frozen {ι : Type*} [Fintype ι] [DecidableEq ι] {β : Type*} [MeasurableSpace β] (ν : ι → Measure β) [∀ i, IsProbabilityMeasure (ν i)] (E : Finset ι) {S : Set (ι → β)} (hS : MeasurableSet S) {p : ℝ≥0∞} (h : ∀ X₀ : ι → β, Measure.pi ν {X | (fun i => if i ∈ E then X₀ i else X i) ∈ S} ≤ p) : Measure.pi ν S ≤ p",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.pi_le_of_frozen",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "pi_cond_linear_tail",
+   "kind": "lean_decl",
+   "statement": "theorem pi_cond_linear_tail {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (E : Finset (Fin N)) (j : Fin N) (hj : j ∉ E) (w : (Fin N → Fin n → ℝ) → Fin n → ℝ) (hw : Measurable w) (hwE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → w X = w X') {a : ℝ} (ha : 0 < a) (hψ : 0 < ψ) (t : ℝ) : Measure.pi ν {X | Real.sqrt (∑ k, w X k ^ 2) ≤ a ∧ t ≤ |∑ k, X j k * w X k|} ≤ ENNReal.ofReal (2 * exp (-t / (ψ * a)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_psi1.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.pi_cond_linear_tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "sum_supported_eq/extF helpers",
+   "kind": "lean_decl",
+   "statement": "extension-by-zero helpers Fin |F| -> Fin N",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_net.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.extF",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "exp_le_one_add_add_sq_exp",
+   "kind": "lean_decl",
+   "statement": "theorem exp_le_one_add_add_sq_exp (u : ℝ) : exp u ≤ 1 + u + u ^ 2 * exp |u|",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exp_le_one_add_add_sq_exp",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_mono",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_mono {α : Type*} [MeasurableSpace α] {μ : Measure α} {Y : α → ℝ} {ψ ψ' : ℝ} (hY : Measurable Y) (h : Psi1Le μ Y ψ) (hle : ψ ≤ ψ') : Psi1Le μ Y ψ'",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_mono",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "mgf_psi1_le",
+   "kind": "lean_decl",
+   "statement": "theorem mgf_psi1_le {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] {Y : α → ℝ} {ψ : ℝ} (hY : Measurable Y) (h0 : ∫ x, Y x ∂μ = 0) (h : Psi1Le μ Y ψ) {l : ℝ} (hl : |l| * ψ ≤ 1 / 2) : Integrable (fun x => exp (l * Y x)) μ ∧ ∫ x, exp (l * Y x) ∂μ ≤ exp (16 * l ^ 2 * ψ ^ 2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.mgf_psi1_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "chernoff_scalar",
+   "kind": "lean_decl",
+   "statement": "theorem chernoff_scalar {t P Q : ℝ} (ht : 0 < t) (hP : 0 < P) (hQ : 0 < Q) : -(min (t / (32 * P)) (1 / (2 * Q)) * t) + 16 * min (t / (32 * P)) (1 / (2 * Q)) ^ 2 * P ≤ -(min (t ^ 2 / P) (t / Q) / 64)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.chernoff_scalar",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "bernstein_psi1_upper",
+   "kind": "lean_decl",
+   "statement": "theorem bernstein_psi1_upper {ι : Type*} [Fintype ι] {α : Type*} [MeasurableSpace α] (μ : ι → Measure α) [∀ i, IsProbabilityMeasure (μ i)] (Y : ι → α → ℝ) (hY : ∀ i, Measurable (Y i)) (h0 : ∀ i, ∫ x, Y i x ∂μ i = 0) {ψ : ℝ} (hψp : 0 < ψ) (hψ : ∀ i, Psi1Le (μ i) (Y i) ψ) (a : ι → ℝ) {s2 sinf : ℝ} (hs2 : ∑ i, a i ^ 2 ≤ s2) (hinf : ∀ i, |a i| ≤ sinf) (hs2p : 0 < s2) (hinfp : 0 < sinf) {t : ℝ} (ht : 0 < t) : (Measure.pi μ).real {x | t ≤ ∑ i, a i * Y i (x i)} ≤ exp (-(min (t ^ 2 / (ψ ^ 2 * s2)) (t / (ψ * sinf)) / 64))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.bernstein_psi1_upper",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "bernstein_psi1",
+   "kind": "lean_decl",
+   "statement": "theorem bernstein_psi1 {ι : Type*} [Fintype ι] {α : Type*} [MeasurableSpace α] (μ : ι → Measure α) [∀ i, IsProbabilityMeasure (μ i)] (Y : ι → α → ℝ) (hY : ∀ i, Measurable (Y i)) (h0 : ∀ i, ∫ x, Y i x ∂μ i = 0) {ψ : ℝ} (hψp : 0 < ψ) (hψ : ∀ i, Psi1Le (μ i) (Y i) ψ) (a : ι → ℝ) {s2 sinf : ℝ} (hs2 : ∑ i, a i ^ 2 ≤ s2) (hinf : ∀ i, |a i| ≤ sinf) (hs2p : 0 < s2) (hinfp : 0 < sinf) (t : ℝ) : Measure.pi μ {x | t ≤ |∑ i, a i * Y i (x i)|} ≤ ENNReal.ofReal (2 * exp (-(min (t ^ 2 / (ψ ^ 2 * s2)) (t / (ψ * sinf)) / 64)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.bernstein_psi1",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "psi1_linear_le",
+   "kind": "lean_decl",
+   "statement": "theorem psi1_linear_le {n : ℕ} {ν : Measure (Fin n → ℝ)} [IsProbabilityMeasure ν] {ψ : ℝ} (hψ : 0 < ψ) (hH1 : ∀ y : Fin n → ℝ, ∑ k, y k ^ 2 = 1 → Psi1Le ν (fun x => ∑ k, x k * y k) ψ) (w : Fin n → ℝ) {A : ℝ} (hA : 0 < A) (hwA : Real.sqrt (∑ k, w k ^ 2) ≤ A) : Psi1Le ν (fun x => ∑ k, x k * w k) (ψ * A)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.psi1_linear_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "pi_cond_bernstein_linear",
+   "kind": "lean_decl",
+   "statement": "theorem pi_cond_bernstein_linear {n N : ℕ} {ν : Fin N → Measure (Fin n → ℝ)} [∀ i, IsProbabilityMeasure (ν i)] {ψ : ℝ} (hψ : 0 < ψ) (hH1 : ∀ i (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) (hcent : ∀ i (y : Fin n → ℝ), ∫ x, ∑ k, x k * y k ∂ν i = 0) (E : Finset (Fin N)) (w : (Fin N → Fin n → ℝ) → Fin n → ℝ) (hw : Measurable w) (a : (Fin N → Fin n → ℝ) → Fin N → ℝ) (ha : Measurable a) (hwE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → w X = w X') (haE : ∀ X X' : Fin N → Fin n → ℝ, (∀ i ∈ E, X i = X' i) → a X = a X') (ha0 : ∀ X, ∀ i ∈ E, a X i = 0) {A s2 sinf : ℝ} (hA : 0 < A) (hs2 : 0 < s2) (hsinf : 0 < sinf) (t : ℝ) : Measure.pi ν {X | Real.sqrt (∑ k, w X k ^ 2) ≤ A ∧ ∑ i, a X i ^ 2 ≤ s2 ∧ (∀ i, |a X i| ≤ sinf) ∧ t ≤ |∑ i, a X i * ∑ k, X i k * w X k|} ≤ ENNReal.ofReal (2 * exp (-(min (t ^ 2 / ((ψ * A) ^ 2 * s2)) (t / ((ψ * A) * sinf)) / 64)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_bernstein.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.pi_cond_bernstein_linear",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "exists_isNetFor",
+   "kind": "lean_decl",
+   "statement": "exists_isNetFor E (0<ε) (ε≤1): ∃ T finite, points supported in E with ∑y²≤1, card ≤ (3/ε)^|E|, ∀ α, IsNetFor ↑T E ε α",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_netadapter.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_isNetFor",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "integrable_of_psi1",
+   "kind": "lean_decl",
+   "statement": "Measurable Y → Psi1Le μ Y ψ → Integrable Y μ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_center.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_of_psi1",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "integrable_coord_of_H1",
+   "kind": "lean_decl",
+   "statement": "H1 (unit y) → Integrable (fun x => x k) ν",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_center.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.integrable_coord_of_H1",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "hcent_of_coord",
+   "kind": "lean_decl",
+   "statement": "H1 → (∀ i k, ∫ x, x k ∂ν i = 0) → ∀ i y, ∫ x, ∑ k, x k * y k ∂ν i = 0",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_center.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.hcent_of_coord",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "alptjNetExists",
+   "kind": "lean_decl",
+   "statement": "theorem alptjNetExists : ALPTJNetExists",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_netexists.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.alptjNetExists",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "exists_net_supported_pred",
+   "kind": "lean_decl",
+   "statement": "nets inside {supp ⊆ F, ∑z² ≤ 1, P z}, card ≤ (1+2/ε)^|F|",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_netexists.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_net_supported_pred",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "alptj51c_of_alptj52",
+   "kind": "lean_decl",
+   "statement": "theorem alptj51c_of_alptj52 : ALPTJ52 → ALPTJ51c  (C₀ = 41472; centering unused)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_l9.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.alptj51c_of_alptj52",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "exists_level",
+   "kind": "lean_decl",
+   "statement": "∃ ℓ, 2^ℓ ≤ m ∧ √m Λ ≤ alptjR m N θ ℓ ∧ alptjR m N θ ℓ ≤ 4√m Λ, Λ = log(12eN/(θm))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_l9.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.exists_level",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "sum_term_le",
+   "kind": "lean_decl",
+   "statement": "∑_{k∈Icc 1 ℓ} √(2^(k+1)/m)·alptjR m N θ k ≤ 10√m Λ",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/alptj_w1_l9.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sum_term_le",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  }
+ ]
+}

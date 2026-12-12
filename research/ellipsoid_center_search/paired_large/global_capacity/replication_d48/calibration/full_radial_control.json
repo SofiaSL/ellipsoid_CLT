@@ -1,0 +1,83 @@
+[
+  {
+    "d": 48,
+    "m": 560,
+    "offset": 0.4,
+    "pairs": 192,
+    "true_minus_one_leg": {
+      "estimate": 0.025814819296300934,
+      "approx_pointwise_95": [
+        -0.022063649414817966,
+        0.07369950704675944
+      ]
+    },
+    "true_minus_full_radial": {
+      "estimate": 0.15745328161466784,
+      "approx_pointwise_95": [
+        0.1036145659830896,
+        0.21131666604109567
+      ]
+    },
+    "one_leg_minus_full_radial": {
+      "estimate": 0.1316384623183669,
+      "approx_pointwise_95": [
+        0.10558286510199706,
+        0.1578637490244481
+      ]
+    }
+  },
+  {
+    "d": 48,
+    "m": 579,
+    "offset": 0.0,
+    "pairs": 192,
+    "true_minus_one_leg": {
+      "estimate": 0.08984475762853983,
+      "approx_pointwise_95": [
+        0.030117943179675664,
+        0.14957291332764827
+      ]
+    },
+    "true_minus_full_radial": {
+      "estimate": 0.22977815723474349,
+      "approx_pointwise_95": [
+        0.17119821362356447,
+        0.2883535035834847
+      ]
+    },
+    "one_leg_minus_full_radial": {
+      "estimate": 0.1399333996062038,
+      "approx_pointwise_95": [
+        0.11343348614302312,
+        0.16652534033575692
+      ]
+    }
+  },
+  {
+    "d": 48,
+    "m": 599,
+    "offset": -0.4,
+    "pairs": 192,
+    "true_minus_one_leg": {
+      "estimate": 0.03393683085242036,
+      "approx_pointwise_95": [
+        -0.018944146348397382,
+        0.08680935365525705
+      ]
+    },
+    "true_minus_full_radial": {
+      "estimate": 0.09739538871130404,
+      "approx_pointwise_95": [
+        0.05242570443445519,
+        0.1423804521292575
+      ]
+    },
+    "one_leg_minus_full_radial": {
+      "estimate": 0.06345855785888367,
+      "approx_pointwise_95": [
+        0.044172950696454244,
+        0.08289006493530368
+      ]
+    }
+  }
+]

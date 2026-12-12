@@ -1,0 +1,830 @@
+{
+ "part_A": {
+  "symbolic": {
+   "10": {
+    "var_c": "1/3",
+    "var_c_closed_2_over_dminus4": true,
+    "linear_identity_holds": true,
+    "quadratic_identity_holds": true,
+    "var_c2": 8.88888888888889
+   },
+   "16": {
+    "var_c": "1/6",
+    "var_c_closed_2_over_dminus4": true,
+    "linear_identity_holds": true,
+    "quadratic_identity_holds": true,
+    "var_c2": 1.4972222222222222
+   },
+   "32": {
+    "var_c": "1/14",
+    "var_c_closed_2_over_dminus4": true,
+    "linear_identity_holds": true,
+    "quadratic_identity_holds": true,
+    "var_c2": 0.39737048665620095
+   },
+   "64": {
+    "var_c": "1/30",
+    "var_c_closed_2_over_dminus4": true,
+    "linear_identity_holds": true,
+    "quadratic_identity_holds": true,
+    "var_c2": 0.15516967706622878
+   }
+  },
+  "numeric": {
+   "10": {
+    "n_paths": 30000,
+    "T": 8.0,
+    "exact": {
+     "mean": 1.0,
+     "meansq": 1.3333333333333333,
+     "var_c": 0.3333333333333333,
+     "var_c2": 8.88888888888889,
+     "cov_tail_linear_at_T": 0.00011182087596750395,
+     "cov_tail_quadratic_at_T": 0.0018109801038474524
+    },
+    "by_step": {
+     "dt=0.005": {
+      "stationarity": {
+       "mean_C1": 1.0012218921398106,
+       "meansq_C1": 1.3426729761317993,
+       "mean_CT": 1.0029760818256985,
+       "meansq_CT": 1.3380169475459698
+      },
+      "linear_integral_0_T": 0.33240533908469305,
+      "linear_mc_se": 0.004488166167423849,
+      "linear_plus_exact_tail": 0.33251715996066056,
+      "quadratic_integral_0_T": 7.25821959570267,
+      "quadratic_mc_se": 0.8486893346695088,
+      "quadratic_plus_exact_tail": 7.260030575806518,
+      "quadratic_exact_curve_quadrature_0_T": 8.8871056827128,
+      "max_rel_dev_quad_integrand_curve": 1.1696894710029426,
+      "EJ_at_1_vs_exact": [
+       0.3701138288395006,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.22750149592444427,
+       0.22313016014842982
+      ]
+     },
+     "dt=0.01": {
+      "stationarity": {
+       "mean_C1": 1.0012223366192816,
+       "meansq_C1": 1.342686452432957,
+       "mean_CT": 1.0029676182366574,
+       "meansq_CT": 1.3379548413991758
+      },
+      "linear_integral_0_T": 0.33240772707394733,
+      "linear_mc_se": 0.004488205457775648,
+      "linear_plus_exact_tail": 0.33251954794991484,
+      "quadratic_integral_0_T": 7.257618991981947,
+      "quadratic_mc_se": 0.8481170833140232,
+      "quadratic_plus_exact_tail": 7.259429972085795,
+      "quadratic_exact_curve_quadrature_0_T": 8.887189004253043,
+      "max_rel_dev_quad_integrand_curve": 1.1084462058226616,
+      "EJ_at_1_vs_exact": [
+       0.3701138288395006,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.22750149592444427,
+       0.22313016014842982
+      ]
+     },
+     "dt=0.02": {
+      "stationarity": {
+       "mean_C1": 1.0012516459751253,
+       "meansq_C1": 1.342756688112466,
+       "mean_CT": 1.0030252816755645,
+       "meansq_CT": 1.3381010547226435
+      },
+      "linear_integral_0_T": 0.33239928499476307,
+      "linear_mc_se": 0.00448694958557956,
+      "linear_plus_exact_tail": 0.33251110587073057,
+      "quadratic_integral_0_T": 7.254935112254625,
+      "quadratic_mc_se": 0.8461522075689659,
+      "quadratic_plus_exact_tail": 7.256746092358473,
+      "quadratic_exact_curve_quadrature_0_T": 8.887522286768561,
+      "max_rel_dev_quad_integrand_curve": 1.1098751023736773,
+      "EJ_at_1_vs_exact": [
+       0.3701138288395006,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.22750149592444427,
+       0.22313016014842982
+      ]
+     },
+     "dt=0.04": {
+      "stationarity": {
+       "mean_C1": 1.0013277046807405,
+       "meansq_C1": 1.3428837306297812,
+       "mean_CT": 1.0031138646791151,
+       "meansq_CT": 1.3380685745653373
+      },
+      "linear_integral_0_T": 0.33243492215153964,
+      "linear_mc_se": 0.0044904225353204225,
+      "linear_plus_exact_tail": 0.33254674302750714,
+      "quadratic_integral_0_T": 7.265949436689032,
+      "quadratic_mc_se": 0.8526920142144059,
+      "quadratic_plus_exact_tail": 7.267760416792879,
+      "quadratic_exact_curve_quadrature_0_T": 8.888855358507788,
+      "max_rel_dev_quad_integrand_curve": 1.10797940267539,
+      "EJ_at_1_vs_exact": [
+       0.3701138288395006,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.22750149592444427,
+       0.22313016014842982
+      ]
+     },
+     "dt=0.08": {
+      "stationarity": {
+       "mean_C1": 1.0020860137628789,
+       "meansq_C1": 1.3444792848696734,
+       "mean_CT": 1.0034170857398574,
+       "meansq_CT": 1.3383296667504887
+      },
+      "linear_integral_0_T": 0.33248797382784906,
+      "linear_mc_se": 0.004477875769801361,
+      "linear_plus_exact_tail": 0.33259979470381656,
+      "quadratic_integral_0_T": 7.240232519254224,
+      "quadratic_mc_se": 0.8426504456805909,
+      "quadratic_plus_exact_tail": 7.242043499358072,
+      "quadratic_exact_curve_quadrature_0_T": 8.894186712573871,
+      "max_rel_dev_quad_integrand_curve": 0.8456116258901906,
+      "EJ_at_1_vs_exact": [
+       0.38524480043528886,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.24100723304073668,
+       0.22313016014842982
+      ]
+     }
+    },
+    "richardson_quadratic_first_order": 7.26063117952724,
+    "ledger_quadratic": {
+     "mc_se": 0.8486893346695088,
+     "discretization_estimate": 0.0006006037207226811,
+     "quadrature_in_t_estimate": 2.777392775854537e-05,
+     "tail_exact": 0.0018109801038474524,
+     "total_error_vs_exact": -1.6288583130823717
+    },
+    "note": "Same Brownian paths at every step size (fine path subsampled); errors are therefore strongly coupled.",
+    "domain_note": "The per-path quadratic estimator 4q C0^3 J C_t ~ c^4 has finite variance only if E c^8 < inf, i.e. d > 16. For d <= 16 the Monte Carlo SE is not a valid error bar (infinite-variance regime); use the integrand-curve check instead."
+   },
+   "16": {
+    "n_paths": 30000,
+    "T": 8.0,
+    "exact": {
+     "mean": 1.0,
+     "meansq": 1.1666666666666667,
+     "var_c": 0.16666666666666666,
+     "var_c2": 1.497222222222222,
+     "cov_tail_linear_at_T": 5.591043798375197e-05,
+     "cov_tail_quadratic_at_T": 0.0004385486883566711
+    },
+    "by_step": {
+     "dt=0.005": {
+      "stationarity": {
+       "mean_C1": 1.0017306389990444,
+       "meansq_C1": 1.1711616026140288,
+       "mean_CT": 1.0001307350797632,
+       "meansq_CT": 1.1648289822740592
+      },
+      "linear_integral_0_T": 0.1661667036020151,
+      "linear_mc_se": 0.0011245311579582615,
+      "linear_plus_exact_tail": 0.16622261403999886,
+      "quadratic_integral_0_T": 1.4564339592282547,
+      "quadratic_mc_se": 0.03695146570790537,
+      "quadratic_plus_exact_tail": 1.4568725079166114,
+      "quadratic_exact_curve_quadrature_0_T": 1.496787561505697,
+      "max_rel_dev_quad_integrand_curve": 0.10461189988055979,
+      "EJ_at_1_vs_exact": [
+       0.3695256749307263,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1826709788507169,
+       0.18009231214795235
+      ]
+     },
+     "dt=0.01": {
+      "stationarity": {
+       "mean_C1": 1.001728841844559,
+       "meansq_C1": 1.1711527194612625,
+       "mean_CT": 1.000143692125219,
+       "meansq_CT": 1.1648527574426475
+      },
+      "linear_integral_0_T": 0.16616804373940738,
+      "linear_mc_se": 0.001124442350524335,
+      "linear_plus_exact_tail": 0.16622395417739114,
+      "quadratic_integral_0_T": 1.4562377600503096,
+      "quadratic_mc_se": 0.03691339334349533,
+      "quadratic_plus_exact_tail": 1.4566763087386663,
+      "quadratic_exact_curve_quadrature_0_T": 1.4967992253904427,
+      "max_rel_dev_quad_integrand_curve": 0.10460820496523321,
+      "EJ_at_1_vs_exact": [
+       0.3695256749307263,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1826709788507169,
+       0.18009231214795235
+      ]
+     },
+     "dt=0.02": {
+      "stationarity": {
+       "mean_C1": 1.0017274963927054,
+       "meansq_C1": 1.1711472184816143,
+       "mean_CT": 1.0001633007904702,
+       "meansq_CT": 1.1648864862893353
+      },
+      "linear_integral_0_T": 0.16617255290186886,
+      "linear_mc_se": 0.0011244133564747845,
+      "linear_plus_exact_tail": 0.1662284633398526,
+      "quadratic_integral_0_T": 1.4561392850561146,
+      "quadratic_mc_se": 0.036896602906117154,
+      "quadratic_plus_exact_tail": 1.4565778337444713,
+      "quadratic_exact_curve_quadrature_0_T": 1.4968458804681972,
+      "max_rel_dev_quad_integrand_curve": 0.10442826068406634,
+      "EJ_at_1_vs_exact": [
+       0.3695256749307263,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1826709788507169,
+       0.18009231214795235
+      ]
+     },
+     "dt=0.04": {
+      "stationarity": {
+       "mean_C1": 1.0017910306086364,
+       "meansq_C1": 1.1712268495229519,
+       "mean_CT": 1.000278960550337,
+       "meansq_CT": 1.165094477315068
+      },
+      "linear_integral_0_T": 0.16619248740130182,
+      "linear_mc_se": 0.0011244103787603269,
+      "linear_plus_exact_tail": 0.16624839783928558,
+      "quadratic_integral_0_T": 1.456290113782808,
+      "quadratic_mc_se": 0.03687648289296665,
+      "quadratic_plus_exact_tail": 1.4567286624711646,
+      "quadratic_exact_curve_quadrature_0_T": 1.4970324934001316,
+      "max_rel_dev_quad_integrand_curve": 0.10479263679541173,
+      "EJ_at_1_vs_exact": [
+       0.3695256749307263,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1826709788507169,
+       0.18009231214795235
+      ]
+     },
+     "dt=0.08": {
+      "stationarity": {
+       "mean_C1": 1.0015042890652175,
+       "meansq_C1": 1.1721873107769938,
+       "mean_CT": 1.0006213784501656,
+       "meansq_CT": 1.1655944706315282
+      },
+      "linear_integral_0_T": 0.16625771526608074,
+      "linear_mc_se": 0.001123874215260324,
+      "linear_plus_exact_tail": 0.1663136257040645,
+      "quadratic_integral_0_T": 1.456366811389937,
+      "quadratic_mc_se": 0.03660298801287427,
+      "quadratic_plus_exact_tail": 1.4568053600782938,
+      "quadratic_exact_curve_quadrature_0_T": 1.4977788270993564,
+      "max_rel_dev_quad_integrand_curve": 0.1023056134910365,
+      "EJ_at_1_vs_exact": [
+       0.3843811816801643,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.19562973819334323,
+       0.18009231214795235
+      ]
+     }
+    },
+    "richardson_quadratic_first_order": 1.4570687070945565,
+    "ledger_quadratic": {
+     "mc_se": 0.03695146570790537,
+     "discretization_estimate": 0.0001961991779451111,
+     "quadrature_in_t_estimate": 3.887971831595394e-06,
+     "tail_exact": 0.0004385486883566711,
+     "total_error_vs_exact": -0.04034971430561063
+    },
+    "note": "Same Brownian paths at every step size (fine path subsampled); errors are therefore strongly coupled.",
+    "domain_note": "The per-path quadratic estimator 4q C0^3 J C_t ~ c^4 has finite variance only if E c^8 < inf, i.e. d > 16. For d <= 16 the Monte Carlo SE is not a valid error bar (infinite-variance regime); use the integrand-curve check instead."
+   },
+   "32": {
+    "n_paths": 30000,
+    "T": 8.0,
+    "exact": {
+     "mean": 1.0,
+     "meansq": 1.0714285714285714,
+     "var_c": 0.07142857142857142,
+     "var_c2": 0.3973704866562011,
+     "cov_tail_linear_at_T": 2.3961616278750847e-05,
+     "cov_tail_quadratic_at_T": 0.00012761179338191856
+    },
+    "by_step": {
+     "dt=0.005": {
+      "stationarity": {
+       "mean_C1": 1.0004071995771295,
+       "meansq_C1": 1.0710908180033922,
+       "mean_CT": 1.002355168297849,
+       "meansq_CT": 1.075709719967783
+      },
+      "linear_integral_0_T": 0.07112998178522055,
+      "linear_mc_se": 0.0002659776349681845,
+      "linear_plus_exact_tail": 0.0711539434014993,
+      "quadratic_integral_0_T": 0.39031993097890544,
+      "quadratic_mc_se": 0.003284639411529288,
+      "quadratic_plus_exact_tail": 0.3904475427722874,
+      "quadratic_exact_curve_quadrature_0_T": 0.39724379034733903,
+      "max_rel_dev_quad_integrand_curve": 0.0690226387392852,
+      "EJ_at_1_vs_exact": [
+       0.36882366132488764,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1551393842101389,
+       0.1546382645492548
+      ]
+     },
+     "dt=0.01": {
+      "stationarity": {
+       "mean_C1": 1.0004058571878565,
+       "meansq_C1": 1.071087864344155,
+       "mean_CT": 1.0023679907956227,
+       "meansq_CT": 1.075733605373892
+      },
+      "linear_integral_0_T": 0.07113058454532376,
+      "linear_mc_se": 0.00026598012911834576,
+      "linear_plus_exact_tail": 0.07115454616160251,
+      "quadratic_integral_0_T": 0.3903249668153167,
+      "quadratic_mc_se": 0.0032848312629563704,
+      "quadratic_plus_exact_tail": 0.39045257860869864,
+      "quadratic_exact_curve_quadrature_0_T": 0.3972465367947905,
+      "max_rel_dev_quad_integrand_curve": 0.06899507697763309,
+      "EJ_at_1_vs_exact": [
+       0.36882366132488764,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1551393842101389,
+       0.1546382645492548
+      ]
+     },
+     "dt=0.02": {
+      "stationarity": {
+       "mean_C1": 1.000411703853969,
+       "meansq_C1": 1.0710942533607144,
+       "mean_CT": 1.0023915282265023,
+       "meansq_CT": 1.0757755540806633
+      },
+      "linear_integral_0_T": 0.07113267589283155,
+      "linear_mc_se": 0.0002659820327747114,
+      "linear_plus_exact_tail": 0.0711566375091103,
+      "quadratic_integral_0_T": 0.39033978775276773,
+      "quadratic_mc_se": 0.0032848147655536687,
+      "quadratic_plus_exact_tail": 0.3904673995461497,
+      "quadratic_exact_curve_quadrature_0_T": 0.39725752249296675,
+      "max_rel_dev_quad_integrand_curve": 0.0689615344041686,
+      "EJ_at_1_vs_exact": [
+       0.36882366132488764,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1551393842101389,
+       0.1546382645492548
+      ]
+     },
+     "dt=0.04": {
+      "stationarity": {
+       "mean_C1": 1.0004601695961814,
+       "meansq_C1": 1.0711563458340312,
+       "mean_CT": 1.0025272731610553,
+       "meansq_CT": 1.0760319285781137
+      },
+      "linear_integral_0_T": 0.07114094984230801,
+      "linear_mc_se": 0.00026599944006752853,
+      "linear_plus_exact_tail": 0.07116491145858676,
+      "quadratic_integral_0_T": 0.3904072942617415,
+      "quadratic_mc_se": 0.003284422788613521,
+      "quadratic_plus_exact_tail": 0.3905349060551234,
+      "quadratic_exact_curve_quadrature_0_T": 0.39730146381970605,
+      "max_rel_dev_quad_integrand_curve": 0.06876799425099342,
+      "EJ_at_1_vs_exact": [
+       0.36882366132488764,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.1551393842101389,
+       0.1546382645492548
+      ]
+     },
+     "dt=0.08": {
+      "stationarity": {
+       "mean_C1": 1.0016549451731516,
+       "meansq_C1": 1.073501574140989,
+       "mean_CT": 1.002912683750433,
+       "meansq_CT": 1.0767184525127147
+      },
+      "linear_integral_0_T": 0.07116665148273399,
+      "linear_mc_se": 0.00026598732192504134,
+      "linear_plus_exact_tail": 0.07119061309901274,
+      "quadratic_integral_0_T": 0.3905912774773281,
+      "quadratic_mc_se": 0.003285505219621881,
+      "quadratic_plus_exact_tail": 0.39071888927071,
+      "quadratic_exact_curve_quadrature_0_T": 0.39747720567779604,
+      "max_rel_dev_quad_integrand_curve": 0.0677643554532017,
+      "EJ_at_1_vs_exact": [
+       0.38424413132424123,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.16752253182561744,
+       0.1546382645492548
+      ]
+     }
+    },
+    "richardson_quadratic_first_order": 0.3904425069358761,
+    "ledger_quadratic": {
+     "mc_se": 0.003284639411529288,
+     "discretization_estimate": 5.035836411260153e-06,
+     "quadrature_in_t_estimate": 9.154845198589001e-07,
+     "tail_exact": 0.00012761179338191856,
+     "total_error_vs_exact": -0.006922943883913735
+    },
+    "note": "Same Brownian paths at every step size (fine path subsampled); errors are therefore strongly coupled.",
+    "domain_note": "The per-path quadratic estimator 4q C0^3 J C_t ~ c^4 has finite variance only if E c^8 < inf, i.e. d > 16. For d <= 16 the Monte Carlo SE is not a valid error bar (infinite-variance regime); use the integrand-curve check instead."
+   },
+   "64": {
+    "n_paths": 30000,
+    "T": 8.0,
+    "exact": {
+     "mean": 1.0,
+     "meansq": 1.0333333333333334,
+     "var_c": 0.03333333333333333,
+     "var_c2": 0.15516967706622853,
+     "cov_tail_linear_at_T": 1.1182087596750395e-05,
+     "cov_tail_quadratic_at_T": 5.111104701195238e-05
+    },
+    "by_step": {
+     "dt=0.005": {
+      "stationarity": {
+       "mean_C1": 0.999742751930549,
+       "meansq_C1": 1.0325243618722357,
+       "mean_CT": 0.9987977162454538,
+       "meansq_CT": 1.030712670912782
+      },
+      "linear_integral_0_T": 0.03321313369858409,
+      "linear_mc_se": 8.205765435258749e-05,
+      "linear_plus_exact_tail": 0.03322431578618084,
+      "quadratic_integral_0_T": 0.1542317380940916,
+      "quadratic_mc_se": 0.0007396222633793871,
+      "quadratic_plus_exact_tail": 0.15428284914110355,
+      "quadratic_exact_curve_quadrature_0_T": 0.15511890526669847,
+      "max_rel_dev_quad_integrand_curve": 0.013141495430588863,
+      "EJ_at_1_vs_exact": [
+       0.3679900106815176,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.14437818884518083,
+       0.1443544030172017
+      ]
+     },
+     "dt=0.01": {
+      "stationarity": {
+       "mean_C1": 0.9997463392828781,
+       "meansq_C1": 1.0325310971000405,
+       "mean_CT": 0.998805934257706,
+       "meansq_CT": 1.030728405121121
+      },
+      "linear_integral_0_T": 0.033213361504220835,
+      "linear_mc_se": 8.205861679189903e-05,
+      "linear_plus_exact_tail": 0.03322454359181758,
+      "quadratic_integral_0_T": 0.15423348888524857,
+      "quadratic_mc_se": 0.0007396453152074816,
+      "quadratic_plus_exact_tail": 0.1542845999322605,
+      "quadratic_exact_curve_quadrature_0_T": 0.15511992300714578,
+      "max_rel_dev_quad_integrand_curve": 0.012842043517813201,
+      "EJ_at_1_vs_exact": [
+       0.3679900106815176,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.14437818884518083,
+       0.1443544030172017
+      ]
+     },
+     "dt=0.02": {
+      "stationarity": {
+       "mean_C1": 0.9997595944768073,
+       "meansq_C1": 1.0325557394880658,
+       "mean_CT": 0.9988318688640642,
+       "meansq_CT": 1.030776409769496
+      },
+      "linear_integral_0_T": 0.033214405865326695,
+      "linear_mc_se": 8.205879421738967e-05,
+      "linear_plus_exact_tail": 0.03322558795292344,
+      "quadratic_integral_0_T": 0.15423981926351255,
+      "quadratic_mc_se": 0.0007396552371493373,
+      "quadratic_plus_exact_tail": 0.1542909303105245,
+      "quadratic_exact_curve_quadrature_0_T": 0.1551239939389734,
+      "max_rel_dev_quad_integrand_curve": 0.012822973947699861,
+      "EJ_at_1_vs_exact": [
+       0.3679900106815176,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.14437818884518083,
+       0.1443544030172017
+      ]
+     },
+     "dt=0.04": {
+      "stationarity": {
+       "mean_C1": 0.9998343186682527,
+       "meansq_C1": 1.0326970586551414,
+       "mean_CT": 0.998933793906363,
+       "meansq_CT": 1.0309695912217767
+      },
+      "linear_integral_0_T": 0.033217141070994854,
+      "linear_mc_se": 8.206257587388939e-05,
+      "linear_plus_exact_tail": 0.0332283231585916,
+      "quadratic_integral_0_T": 0.1542580093755277,
+      "quadratic_mc_se": 0.0007398294409967601,
+      "quadratic_plus_exact_tail": 0.15430912042253964,
+      "quadratic_exact_curve_quadrature_0_T": 0.15514027718692144,
+      "max_rel_dev_quad_integrand_curve": 0.012713427452509956,
+      "EJ_at_1_vs_exact": [
+       0.3679900106815176,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.14437818884518083,
+       0.1443544030172017
+      ]
+     },
+     "dt=0.08": {
+      "stationarity": {
+       "mean_C1": 0.9998961462662226,
+       "meansq_C1": 1.0326938466171112,
+       "mean_CT": 0.9992871060958812,
+       "meansq_CT": 1.0316401528735857
+      },
+      "linear_integral_0_T": 0.033229430049667906,
+      "linear_mc_se": 8.207584426203809e-05,
+      "linear_plus_exact_tail": 0.033240612137264654,
+      "quadratic_integral_0_T": 0.15434092918629444,
+      "quadratic_mc_se": 0.0007401093286403073,
+      "quadratic_plus_exact_tail": 0.15439204023330638,
+      "quadratic_exact_curve_quadrature_0_T": 0.15520540251071802,
+      "max_rel_dev_quad_integrand_curve": 0.011898991490279431,
+      "EJ_at_1_vs_exact": [
+       0.38295276879829265,
+       0.36787944117144233
+      ],
+      "EJ2_at_1_vs_exact": [
+       0.15596906821429915,
+       0.1443544030172017
+      ]
+     }
+    },
+    "richardson_quadratic_first_order": 0.15428109834994658,
+    "ledger_quadratic": {
+     "mc_se": 0.0007396222633793871,
+     "discretization_estimate": 1.750791156968079e-06,
+     "quadrature_in_t_estimate": 3.392474818841862e-07,
+     "tail_exact": 5.111104701195238e-05,
+     "total_error_vs_exact": -0.0008868279251249833
+    },
+    "note": "Same Brownian paths at every step size (fine path subsampled); errors are therefore strongly coupled.",
+    "domain_note": "The per-path quadratic estimator 4q C0^3 J C_t ~ c^4 has finite variance only if E c^8 < inf, i.e. d > 16. For d <= 16 the Monte Carlo SE is not a valid error bar (infinite-variance regime); use the integrand-curve check instead."
+   }
+  }
+ },
+ "part_B": [
+  {
+   "d": 10,
+   "m": 28,
+   "alpha_eff": -0.05,
+   "n_paths": 240,
+   "n_direct": 3000,
+   "T": 3.0,
+   "gauge": "polar affine margin phi_u(c)=max{lambda_min X: u_i^T X u_i = c_i}; f=d*phi_u(c); grad f = d*y(c), y in D_u",
+   "direct": {
+    "mean": -1.0659054033580324,
+    "var": 16.17443488635272,
+    "var_ci95": [
+     15.386007498292042,
+     17.025360932091264
+    ],
+    "max_normalized_bracket_width": 4.665766410560934e-05,
+    "mean_y_l2sq": 0.6096086387266088
+   },
+   "overlap": {
+    "t_grid": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7000000000000001,
+     0.8,
+     0.9,
+     1.0,
+     1.1,
+     1.2,
+     1.3,
+     1.4000000000000001,
+     1.5,
+     1.6,
+     1.7,
+     1.8,
+     1.9000000000000001,
+     2.0,
+     2.1,
+     2.2,
+     2.3000000000000003,
+     2.4,
+     2.5,
+     2.6,
+     2.7,
+     2.8000000000000003,
+     2.9,
+     3.0
+    ],
+    "mean_integrand": [
+     26.170974196247286,
+     21.72683360673129,
+     17.830739718931124,
+     15.210146522739715,
+     12.413253063028792,
+     11.587151365049783,
+     10.219884424461773,
+     8.549098481739772,
+     7.191513428570768,
+     6.000471367025259,
+     5.497104920479253,
+     4.667215870993847,
+     4.029547729745683,
+     3.8342847064106342,
+     3.577045235212697,
+     3.304028622706045,
+     2.773762009482228,
+     2.6203962464231383,
+     2.174854007615419,
+     1.7665903592956738,
+     1.9691292500949218,
+     1.8318375677515126,
+     1.9381993211240736,
+     1.5490038488000668,
+     1.4772584757424878,
+     1.3089890176651917,
+     1.113805840588244,
+     1.050343340056404,
+     0.913546511361596,
+     0.8877499960956106,
+     0.69263393326853
+    ],
+    "integral_0_T": 17.244558892068092,
+    "integral_mc_se": 2.8166667153234832,
+    "quadrature_half_resolution_difference": 0.06573070817130144,
+    "tail_cov_estimate": -0.27927165294204614,
+    "tail_cov_mc_se": 1.0540270392240194,
+    "coarse_tail_bound_with_observed_lipschitz": 126.94865280754881,
+    "coarse_tail_bound_note": "uses the observed max d*||y||_2 as L_f; not a proof-level Lipschitz constant",
+    "variance_estimate": 16.965287239126045,
+    "variance_estimate_se": 3.0074215508682074,
+    "stationarity_check_f0_vs_fT_means": [
+     -1.2898099496724542,
+     -1.0140598237585212
+    ],
+    "sde_step": 0.005,
+    "sde_step_sensitivity_max_abs_C_difference_dt_x4": 0.031001138792211336
+   },
+   "comparison": {
+    "direct_var": 16.17443488635272,
+    "overlap_var": 16.965287239126045,
+    "ratio": 1.0488952076737228
+   }
+  },
+  {
+   "d": 14,
+   "m": 53,
+   "alpha_eff": -0.03571428571428571,
+   "n_paths": 160,
+   "n_direct": 2000,
+   "T": 3.0,
+   "gauge": "polar affine margin phi_u(c)=max{lambda_min X: u_i^T X u_i = c_i}; f=d*phi_u(c); grad f = d*y(c), y in D_u",
+   "direct": {
+    "mean": -1.4715413930046457,
+    "var": 11.195462452478864,
+    "var_ci95": [
+     10.532572647237256,
+     11.9232835820267
+    ],
+    "max_normalized_bracket_width": 7.068179266767061e-06,
+    "mean_y_l2sq": 0.4537366742667706
+   },
+   "overlap": {
+    "t_grid": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7000000000000001,
+     0.8,
+     0.9,
+     1.0,
+     1.1,
+     1.2,
+     1.3,
+     1.4000000000000001,
+     1.5,
+     1.6,
+     1.7,
+     1.8,
+     1.9000000000000001,
+     2.0,
+     2.1,
+     2.2,
+     2.3000000000000003,
+     2.4,
+     2.5,
+     2.6,
+     2.7,
+     2.8000000000000003,
+     2.9,
+     3.0
+    ],
+    "mean_integrand": [
+     23.215014675682248,
+     18.738059655360317,
+     15.374547416659775,
+     12.820402789144959,
+     10.465031898425405,
+     8.686240415815764,
+     7.435183143901715,
+     6.230315352196515,
+     4.97358150983214,
+     4.15531370298823,
+     3.79903206221183,
+     3.240185411092907,
+     2.790214238308085,
+     2.3171782066693227,
+     1.950114484842911,
+     1.7654184568504239,
+     1.3244769839928374,
+     1.193811458798864,
+     1.0007766245216254,
+     0.8735657772797142,
+     0.7634912989506147,
+     0.7164927660718122,
+     0.6593634190903565,
+     0.5591012402924148,
+     0.49430019108690876,
+     0.4215782889988988,
+     0.3418561517879333,
+     0.28319069823580245,
+     0.2695127751272125,
+     0.24657712629927656,
+     0.23545996353673765
+    ],
+    "integral_0_T": 12.56141508644441,
+    "integral_mc_se": 1.1149669174458634,
+    "quadrature_half_resolution_difference": 0.11192881722536185,
+    "tail_cov_estimate": 1.5421097055280484,
+    "tail_cov_mc_se": 0.83949974070275,
+    "coarse_tail_bound_with_observed_lipschitz": 159.16658382166082,
+    "coarse_tail_bound_note": "uses the observed max d*||y||_2 as L_f; not a proof-level Lipschitz constant",
+    "variance_estimate": 14.103524791972458,
+    "variance_estimate_se": 1.3956758368757107,
+    "stationarity_check_f0_vs_fT_means": [
+     -1.7916436990056208,
+     -1.4614162908037693
+    ],
+    "sde_step": 0.005,
+    "sde_step_sensitivity_max_abs_C_difference_dt_x4": 0.017380106697081565
+   },
+   "comparison": {
+    "direct_var": 11.195462452478864,
+    "overlap_var": 14.103524791972458,
+    "ratio": 1.2597536592916445
+   }
+  }
+ ],
+ "elapsed_s": 37.65706658363342,
+ "seed": 7772026
+}

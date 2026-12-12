@@ -1,0 +1,359 @@
+{
+ "schema_version": "ellipsoid-critical-center-response/1.0",
+ "agent_id": "critical_signed_cavity (reassigned to CC-WP04)",
+ "work_package_ids": [
+  "CC-WP04"
+ ],
+ "answers": [
+  {
+   "question_id": "CC-Q04.1",
+   "status": "blocked",
+   "result_summary": "I did not compute the limiting signed contraction (kappa d/2) sum_i s_i^2 (S_Ui-Id):D_i^2 V analytically. What I obtained is an exact gauge-free substitute at one cavity state, plus measured values. Lemma HC turns the capacity cost of one inserted row into the statistical dimension of the section PSD cap u^perp, which is cheap to compute. In a Haar cavity, at d=16-64: one baseline (radial-proxy) row costs eps_P ~ -5.8/d Gaussian rows, one actual row costs eps_R ~ -3.8/d, and the angular part is eps_R-eps_P ~ +2.0/d (+-0.6 at d=32, +-1.4 at d=64). The angular sign is POSITIVE, the same direction as the handoff's +0.2 angular correction. Summing these one-row costs additively over m ~ d^2/4 rows would give a radial shift of -1.45 in alpha units, but the proved baseline value is -2*kappa=-0.36. The one-row cost therefore depends strongly on the cavity state and is not additive. The integrated drift cannot be read off from a single cavity state.",
+   "theorem": {
+    "model": "Haar (canonical Gaussian) stream with one inserted row of law: actual Q=(gg^T-I)/sqrt2, or baseline B=T e+s H0 with the actual chi-square T,s (CC-C010 baseline).",
+    "quantifiers": "Every d>=2 (Lemma HC exact; frozen-direction corollary exact for the frozen stream).",
+    "assumptions": [],
+    "conclusion": "Lemma HC (Haar-cavity single-row capacity; proved). Let G_1,G_2,... be iid canonical Gaussians on Sym(d) and b an independent random row. Let N_b be the largest n with {b,G_1,...,G_{n-1}} common-level feasible, and N_H the same for an all-Gaussian stream. Then E N_b - E N_H = sum_{k>=0} [E Psi_{C(u_{k+2})}(k) - Psi_PSD(k+1)], where u_n=dir(b-barG_{n-1}), C(u)=PSD cap u^perp, and Psi_C(k)=2 sum_{j odd} v_{k+j}(C) in the ambient space u^perp. Proof: feasibility of the n rows is X perp span{G_j-barG}+R(b-barG). The first span is a Haar (n-2)-subspace independent of barG and b. Intersecting its complement with u^perp gives a Haar codimension-(n-2) subspace of u^perp. Apply the kinematic formula (Amelunxen-Lotz-McCoy-Tropp 2014, Thm 7.1/Fact 2.1) to C(u), and sum over n using E N=sum_n P(N>=n). Frozen-direction corollary: if u_n is replaced by one fixed-law direction u (W'=barG dropped, or frozen at n=round(mu_d)), then sum_k Psi_C(k)=delta(C)+1/2 (Gauss-Bonnet sum_j (-1)^j v_j=0), and Crofton E delta(C(U))=delta(PSD)-1+v_0(PSD) give the exact value E N_b - E N_H = eps(b) := E delta(C(u)) - (p/2-1+v_0). Here v_0(PSD)=P(H<=0) is super-exponentially small. delta(C(u))=E_Z min_s ||(Z-s u)_+||_F^2 (Moreau with polar NSD+Ru), which can be computed by a one-dimensional convex minimization. Correction to review1 SC-L1: there the identity was stated as exact with u_Q=dir(Q+W'); strictly it is the frozen-direction version. The n-dependence of W'~N(0,I/(n-1)) is a relative O(d^-2) perturbation of the direction, and modes Q and Q0 agree within MC error for d>=12.",
+    "normalization": "Capacity N in rows. An order-d center displacement b corresponds to E N_R-E N_H=b d+o(d) only under uniform integrability of the profile tails (not proved here)."
+   },
+   "proof_steps": "Lemma HC (Haar-cavity single-row capacity; proved). Let G_1,G_2,... be iid canonical Gaussians on Sym(d) and b an independent random row. Let N_b be the largest n with {b,G_1,...,G_{n-1}} common-level feasible, and N_H the same for an all-Gaussian stream. Then E N_b - E N_H = sum_{k>=0} [E Psi_{C(u_{k+2})}(k) - Psi_PSD(k+1)], where u_n=dir(b-barG_{n-1}), C(u)=PSD cap u^perp, and Psi_C(k)=2 sum_{j odd} v_{k+j}(C) in the ambient space u^perp. Proof: feasibility of the n rows is X perp span{G_j-barG}+R(b-barG). The first span is a Haar (n-2)-subspace independent of barG and b. Intersecting its complement with u^perp gives a Haar codimension-(n-2) subspace of u^perp. Apply the kinematic formula (Amelunxen-Lotz-McCoy-Tropp 2014, Thm 7.1/Fact 2.1) to C(u), and sum over n using E N=sum_n P(N>=n). Frozen-direction corollary: if u_n is replaced by one fixed-law direction u (W'=barG dropped, or frozen at n=round(mu_d)), then sum_k Psi_C(k)=delta(C)+1/2 (Gauss-Bonnet sum_j (-1)^j v_j=0), and Crofton E delta(C(U))=delta(PSD)-1+v_0(PSD) give the exact value E N_b - E N_H = eps(b) := E delta(C(u)) - (p/2-1+v_0). Here v_0(PSD)=P(H<=0) is super-exponentially small. delta(C(u))=E_Z min_s ||(Z-s u)_+||_F^2 (Moreau with polar NSD+Ru), which can be computed by a one-dimensional convex minimization. Correction to review1 SC-L1: there the identity was stated as exact with u_Q=dir(Q+W'); strictly it is the frozen-direction version. The n-dependence of W'~N(0,I/(n-1)) is a relative O(d^-2) perturbation of the direction, and modes Q and Q0 agree within MC error for d>=12.",
+   "unproved_dependencies": [
+    "An analytic large-d limit of d*eps for either row law (numerical only).",
+    "The cavity-state dependence of the one-row cost along the interpolation; this is what makes the integrated drift differ from the Haar-cavity value."
+   ],
+   "error_bounds": [
+    {
+     "quantity": "d*eps (Haar cavity)",
+     "bound": "see numerical_evidence.table",
+     "conditions": "float64 MC, 16000-32000 samples per d",
+     "critical_scale_consequence": "eps=O(1/d) is exactly the critical scale; additive summation over d^2/4 rows overshoots the proved baseline shift by a factor of about 4."
+    }
+   ],
+   "source_references": [
+    "Amelunxen, Lotz, McCoy, Tropp, Living on the edge, Inf. Inference 2014, arXiv:1303.6672: kinematic formula, Crofton, Gauss-Bonnet.",
+    "Own derivation: Lemma HC."
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "table": [
+     {
+      "d": 8,
+      "eps_actual": -0.3387,
+      "se_actual": 0.0143,
+      "eps_proxy": -0.401,
+      "se_proxy": 0.0151,
+      "d_eps_actual": -2.71,
+      "d_eps_proxy": -3.21,
+      "d_angular": 0.5,
+      "d_angular_se": 0.17
+     },
+     {
+      "d": 16,
+      "eps_actual": -0.2351,
+      "se_actual": 0.0142,
+      "eps_proxy": -0.3496,
+      "se_proxy": 0.0157,
+      "d_eps_actual": -3.76,
+      "d_eps_proxy": -5.59,
+      "d_angular": 1.83,
+      "d_angular_se": 0.34
+     },
+     {
+      "d": 32,
+      "eps_actual": -0.1164,
+      "se_actual": 0.0128,
+      "eps_proxy": -0.1801,
+      "se_proxy": 0.0131,
+      "d_eps_actual": -3.72,
+      "d_eps_proxy": -5.76,
+      "d_angular": 2.04,
+      "d_angular_se": 0.59
+     },
+     {
+      "d": 64,
+      "eps_actual": -0.062,
+      "se_actual": 0.0128,
+      "eps_proxy": -0.0905,
+      "se_proxy": 0.0174,
+      "d_eps_actual": -3.97,
+      "d_eps_proxy": -5.79,
+      "d_angular": 1.82,
+      "d_angular_se": 1.38
+     }
+    ],
+    "method": "section_statdim(_cc).py: Z canonical Gaussian; solve min_s ||(Z-s u)_+||^2 by safeguarded Newton; control variate ||Z_+||^2 (E=p/2 exactly); paired uniform-direction control whose mean reproduces the Crofton value -1 to 1-2%. Seeds: SeedSequence([20261208,d,seed]), 8 seeds per d. float64, no certificates.",
+    "raw_records_gzip_base64": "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",
+    "raw_records_sha256_uncompressed": "6f5ba98f15c138481300c728d02d0e1c02e55629ff110ed75d52a441fd521daa",
+    "extractor": "python3 -c \"import json,gzip,base64;j=json.load(open('THIS.json'));a=j['answers'][0]['numerical_evidence'];open('sd.jsonl','wb').write(gzip.decompress(base64.b64decode(a['raw_records_gzip_base64'])))\""
+   }
+  },
+  {
+   "question_id": "CC-Q04.2",
+   "status": "blocked",
+   "result_summary": "Neither deterministic closure nor affine-state closure is proved. Evidence from the discrete product-mixture path (REV-L05: each row independently baseline-Gaussian or actual with probability theta; exact SDP, d=6,8) shows the relative signed hazard gamma_theta changes sign: -0.24/-0.28 at theta=0, ~0 at 0.5, +0.23/+0.16 at theta=1. Theta-dependence of a deterministic coefficient is allowed by affine_response_closure, so this is not a counterexample to closure. It does show that any closure coefficient ell_d(theta) must vary at order one in relative units over theta, and that only the integral of r_d ell_d matters (consistent with review1 SC-L2). First unproved implication: drift_error->0, i.e. concentration of b_field around a_d Z+ell_d inside characteristic functions. No estimate for the actual angular Hessian contraction is available.",
+   "theorem": {
+    "model": "REV-L05 Haar-vs-actual product mixture (not the angular path).",
+    "quantifiers": "d=6,8 only",
+    "assumptions": [],
+    "conclusion": "Empirical only.",
+    "normalization": "gamma=E[1(h_G-h_Q)]/p_theta."
+   },
+   "proof_steps": "None (empirical).",
+   "unproved_dependencies": [
+    "affine_response_closure drift_error and second_order_error"
+   ],
+   "error_bounds": [],
+   "source_references": [
+    "review1 PARTIAL answer (signed_cavity) for full data"
+   ],
+   "counterexample": null,
+   "numerical_evidence": {
+    "hazard_d6_d8": {
+     "6_0.0": {
+      "d": 6,
+      "theta": 0.0,
+      "ncav": 4000,
+      "P_cav_feasible": 0.7205,
+      "p_hat": 0.14615,
+      "hG": 0.14615,
+      "hQ": 0.18147500000000003,
+      "gamma": -0.24170372904550122,
+      "se_cavity": 0.014428429614211294,
+      "se_seed_jackknife": 0.009366654646848696,
+      "d_gamma": -1.4502223742730074
+     },
+     "6_0.25": {
+      "d": 6,
+      "theta": 0.25,
+      "ncav": 4000,
+      "P_cav_feasible": 0.66225,
+      "p_hat": 0.1506,
+      "hG": 0.146725,
+      "hQ": 0.162225,
+      "gamma": -0.10292164674634792,
+      "se_cavity": 0.012239085819438113,
+      "se_seed_jackknife": 0.014705459435436864,
+      "d_gamma": -0.6175298804780875
+     },
+     "6_0.5": {
+      "d": 6,
+      "theta": 0.5,
+      "ncav": 4000,
+      "P_cav_feasible": 0.64925,
+      "p_hat": 0.14944375000000001,
+      "hG": 0.1520875,
+      "hQ": 0.1468,
+      "gamma": 0.03538120530299861,
+      "se_cavity": 0.011813425344161606,
+      "se_seed_jackknife": 0.010543233095932204,
+      "d_gamma": 0.21228723181799167
+     },
+     "6_0.75": {
+      "d": 6,
+      "theta": 0.75,
+      "ncav": 4000,
+      "P_cav_feasible": 0.68525,
+      "p_hat": 0.14496875,
+      "hG": 0.1572125,
+      "hQ": 0.1408875,
+      "gamma": 0.11261047639577497,
+      "se_cavity": 0.011994058231507093,
+      "se_seed_jackknife": 0.010309975644189038,
+      "d_gamma": 0.6756628583746498
+     },
+     "6_1.0": {
+      "d": 6,
+      "theta": 1.0,
+      "ncav": 4000,
+      "P_cav_feasible": 0.74425,
+      "p_hat": 0.1474375,
+      "hG": 0.18075,
+      "hQ": 0.1474375,
+      "gamma": 0.22594319626960577,
+      "se_cavity": 0.01298850252454036,
+      "se_seed_jackknife": 0.015458311928325788,
+      "d_gamma": 1.3556591776176345
+     },
+     "8_0.0": {
+      "d": 8,
+      "theta": 0.0,
+      "ncav": 3200,
+      "P_cav_feasible": 0.7328125,
+      "p_hat": 0.11376562500000001,
+      "hG": 0.11376562500000001,
+      "hQ": 0.14545312500000002,
+      "gamma": -0.27853316852080756,
+      "se_cavity": 0.018774847725283553,
+      "se_seed_jackknife": 0.015739965567079524,
+      "d_gamma": -2.2282653481664605
+     },
+     "8_0.25": {
+      "d": 8,
+      "theta": 0.25,
+      "ncav": 3200,
+      "P_cav_feasible": 0.634375,
+      "p_hat": 0.1124921875,
+      "hG": 0.109578125,
+      "hQ": 0.12123437500000002,
+      "gamma": -0.10361830682686297,
+      "se_cavity": 0.015408264797643739,
+      "se_seed_jackknife": 0.01289474092750166,
+      "d_gamma": -0.8289464546149038
+     },
+     "8_0.5": {
+      "d": 8,
+      "theta": 0.5,
+      "ncav": 3200,
+      "P_cav_feasible": 0.591875,
+      "p_hat": 0.10896093749999998,
+      "hG": 0.108515625,
+      "hQ": 0.10940625000000001,
+      "gamma": -0.008173800817380087,
+      "se_cavity": 0.014158802020812331,
+      "se_seed_jackknife": 0.016499861658154726,
+      "d_gamma": -0.0653904065390407
+     },
+     "8_0.75": {
+      "d": 8,
+      "theta": 0.75,
+      "ncav": 3200,
+      "P_cav_feasible": 0.6265625,
+      "p_hat": 0.11085156249999999,
+      "hG": 0.11767187500000001,
+      "hQ": 0.10857812500000001,
+      "gamma": 0.08203537951934599,
+      "se_cavity": 0.014046809079319074,
+      "se_seed_jackknife": 0.010910212131309924,
+      "d_gamma": 0.6562830361547679
+     },
+     "8_1.0": {
+      "d": 8,
+      "theta": 1.0,
+      "ncav": 3200,
+      "P_cav_feasible": 0.666875,
+      "p_hat": 0.10662500000000001,
+      "hG": 0.123875,
+      "hQ": 0.10662500000000001,
+      "gamma": 0.16178194607268462,
+      "se_cavity": 0.0157058209182218,
+      "se_seed_jackknife": 0.011099730429686476,
+      "d_gamma": 1.294255568581477
+     }
+    },
+    "solver": "clarabel IPM, tol 1e-9; float64; WP02 deterministic screen"
+   }
+  },
+  {
+   "question_id": "CC-Q04.3",
+   "status": "empirical",
+   "result_summary": "No analytic B_star or C_star. The empirical sign of the angular correction relative to the baseline is positive, both at the Haar cavity (d(eps_R-eps_P) ~ +2) and in the integrated center (handoff: about +0.2 at d=32). It is below the +2*kappa=0.36 that the blog's profile would need at constant width, but finite-d data cannot exclude convergence to +2*kappa. Raw one-row cumulant or capacity costs without the state-dependent response weight do not give B_star; the non-additivity factor above demonstrates this.",
+   "theorem": {
+    "model": "-",
+    "quantifiers": "-",
+    "assumptions": [],
+    "conclusion": "No theorem.",
+    "normalization": "b>0 means more feasible."
+   },
+   "proof_steps": "None.",
+   "unproved_dependencies": [
+    "Complete response calculation"
+   ],
+   "error_bounds": [],
+   "source_references": [],
+   "counterexample": null,
+   "numerical_evidence": {
+    "see": "CC-Q04.1 table"
+   }
+  },
+  {
+   "question_id": "CC-Q04.4",
+   "status": "not_attempted",
+   "result_summary": "No decisive weaker theorem was obtained in the available time. A candidate route is to bound E N_R-E N_H via Lemma HC-type section geometry for non-Haar cavities. It needs a kinematic formula for non-Haar (rank-one-generated) subspaces, which is not available.",
+   "theorem": {
+    "model": "-",
+    "quantifiers": "-",
+    "assumptions": [],
+    "conclusion": "-",
+    "normalization": "-"
+   },
+   "proof_steps": "-",
+   "unproved_dependencies": [],
+   "error_bounds": [],
+   "source_references": [],
+   "counterexample": null,
+   "numerical_evidence": null
+  },
+  {
+   "question_id": "CC-Q04.5",
+   "status": "proved",
+   "result_summary": "Gauge-free observables (q_R(n), E N_R, actual-row hazards) are exactly congruence invariant. Trace-gauge margins and Gaussian surrogates are not. The capacity/hazard bookkeeping of CC-Q04.1 therefore needs no whitening correction for the actual model. Different covariance-only proxy shifts are statements about different surrogate laws.",
+   "theorem": {
+    "model": "Actual rank-one ellipsoid fitting.",
+    "quantifiers": "Every d, m, A in GL_d (possibly data-dependent).",
+    "assumptions": [],
+    "conclusion": "Lemma CG (congruence invariance of capacities and hazards; proved). For A in GL_d, the event {exists X>=0, g_i^T X g_i=1 for all i} is invariant under g_i -> A g_i (X -> A^{-T} X A^{-1}). Hence N_R, q_R(n), and every actual-row kill indicator of REV-L05 (cavity feasibility and the next row's kill) are exactly invariant under any data-dependent or fixed congruence, including whitening S^{-1/2}. The trace gauge tau and the Haar reference are not invariant: tau_tr changes to the transformed gauge Tr(A^T A X)/... and Gaussian rows G_i do not transform as rank-one rows. Covariance-only proxy shifts computed in different gauges (+2kappa for the frame proxy U-C017, -2kappa for the radial baseline CC-C010) are statements about different surrogate models and are not contradictory. Only gauge-free observables (q, E N, hazards) should be compared across whitening. Discarded dependence is restored by including the data-dependent congruence in the row law: e.g. whitened rows u_i=S^{-1/2}g_i are exchangeable but not independent, and their 1/m correlations carry exactly the O(d) center term that the independent-row proxy drops.",
+    "normalization": "Event level."
+   },
+   "proof_steps": "Lemma CG (congruence invariance of capacities and hazards; proved). For A in GL_d, the event {exists X>=0, g_i^T X g_i=1 for all i} is invariant under g_i -> A g_i (X -> A^{-T} X A^{-1}). Hence N_R, q_R(n), and every actual-row kill indicator of REV-L05 (cavity feasibility and the next row's kill) are exactly invariant under any data-dependent or fixed congruence, including whitening S^{-1/2}. The trace gauge tau and the Haar reference are not invariant: tau_tr changes to the transformed gauge Tr(A^T A X)/... and Gaussian rows G_i do not transform as rank-one rows. Covariance-only proxy shifts computed in different gauges (+2kappa for the frame proxy U-C017, -2kappa for the radial baseline CC-C010) are statements about different surrogate models and are not contradictory. Only gauge-free observables (q, E N, hazards) should be compared across whitening. Discarded dependence is restored by including the data-dependent congruence in the row law: e.g. whitened rows u_i=S^{-1/2}g_i are exchangeable but not independent, and their 1/m correlations carry exactly the O(d) center term that the independent-row proxy drops.",
+   "unproved_dependencies": [],
+   "error_bounds": [],
+   "source_references": [
+    "Own derivation"
+   ],
+   "counterexample": null,
+   "numerical_evidence": null
+  }
+ ],
+ "claim_updates": [
+  {
+   "claim_id": "review1 SC-L1",
+   "update": "Exact only in the frozen-direction form. The general exact form is Lemma HC."
+  },
+  {
+   "claim_id": "REV-L06",
+   "update": "The pointwise-theta hypothesis fails empirically (gamma_theta=Theta(1) with a sign change at d<=8). The theta-integrated version (SC-L2) suffices and is necessary."
+  },
+  {
+   "claim_id": "CC-C010 baseline",
+   "update": "Consistent: the baseline row is more costly than the actual row at a Haar cavity. The per-row cost is non-additive, so the -2kappa center cannot be recovered from a one-row Haar-cavity cost."
+  }
+ ],
+ "new_lemmas": [
+  {
+   "id": "HC",
+   "status": "proved",
+   "statement": "Lemma HC (Haar-cavity single-row capacity; proved). Let G_1,G_2,... be iid canonical Gaussians on Sym(d) and b an independent random row. Let N_b be the largest n with {b,G_1,...,G_{n-1}} common-level feasible, and N_H the same for an all-Gaussian stream. Then E N_b - E N_H = sum_{k>=0} [E Psi_{C(u_{k+2})}(k) - Psi_PSD(k+1)], where u_n=dir(b-barG_{n-1}), C(u)=PSD cap u^perp, and Psi_C(k)=2 sum_{j odd} v_{k+j}(C) in the ambient space u^perp. Proof: feasibility of the n rows is X perp span{G_j-barG}+R(b-barG). The first span is a Haar (n-2)-subspace independent of barG and b. Intersecting its complement with u^perp gives a Haar codimension-(n-2) subspace of u^perp. Apply the kinematic formula (Amelunxen-Lotz-McCoy-Tropp 2014, Thm 7.1/Fact 2.1) to C(u), and sum over n using E N=sum_n P(N>=n). Frozen-direction corollary: if u_n is replaced by one fixed-law direction u (W'=barG dropped, or frozen at n=round(mu_d)), then sum_k Psi_C(k)=delta(C)+1/2 (Gauss-Bonnet sum_j (-1)^j v_j=0), and Crofton E delta(C(U))=delta(PSD)-1+v_0(PSD) give the exact value E N_b - E N_H = eps(b) := E delta(C(u)) - (p/2-1+v_0). Here v_0(PSD)=P(H<=0) is super-exponentially small. delta(C(u))=E_Z min_s ||(Z-s u)_+||_F^2 (Moreau with polar NSD+Ru), which can be computed by a one-dimensional convex minimization. Correction to review1 SC-L1: there the identity was stated as exact with u_Q=dir(Q+W'); strictly it is the frozen-direction version. The n-dependence of W'~N(0,I/(n-1)) is a relative O(d^-2) perturbation of the direction, and modes Q and Q0 agree within MC error for d>=12."
+  },
+  {
+   "id": "CG",
+   "status": "proved",
+   "statement": "Lemma CG (congruence invariance of capacities and hazards; proved). For A in GL_d, the event {exists X>=0, g_i^T X g_i=1 for all i} is invariant under g_i -> A g_i (X -> A^{-T} X A^{-1}). Hence N_R, q_R(n), and every actual-row kill indicator of REV-L05 (cavity feasibility and the next row's kill) are exactly invariant under any data-dependent or fixed congruence, including whitening S^{-1/2}. The trace gauge tau and the Haar reference are not invariant: tau_tr changes to the transformed gauge Tr(A^T A X)/... and Gaussian rows G_i do not transform as rank-one rows. Covariance-only proxy shifts computed in different gauges (+2kappa for the frame proxy U-C017, -2kappa for the radial baseline CC-C010) are statements about different surrogate models and are not contradictory. Only gauge-free observables (q, E N, hazards) should be compared across whitening. Discarded dependence is restored by including the data-dependent congruence in the row law: e.g. whitened rows u_i=S^{-1/2}g_i are exchangeable but not independent, and their 1/m correlations carry exactly the O(d) center term that the independent-row proxy drops."
+  }
+ ],
+ "artifacts": {
+  "work_dir": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/cc/CC-WP04_work",
+  "code_embedded": {
+   "section_statdim.py": "\"\"\"R02-05, theta=0 endpoint: statistical-dimension defect of the one-row section C_u = PSD cap u^perp.\n\nExact reduction (lemma SC-L1 in the answer JSON): with n-1 Gaussian cavity rows and one\ninserted row b, the n-row common-level problem is feasible iff (T + R v)^perp meets PSD\nnontrivially, where T is a Haar (n-2)-subspace of Sym_d, independent of v = b - barG,\nbarG ~ N(0, I/(n-1)).  Hence, for u = v/|v|,\n    P(feasible | u) = Psi_{C_u}(n-2) = 2 sum_{j odd} v_{n-2+j}(C_u)     (kinematic formula in u^perp)\nand the theta=0 signed hazard integral is E[1(h_G-h_Q)] = E Psi_{C_{u_Q}}(n-2) - E Psi_{C_U}(n-2).\nTo first order this is (hazard) * eps_d with eps_d = E delta(C_{u_Q}) - E delta(C_U),\nand Crofton gives E delta(C_U) = delta(PSD) - 1 + v_0(PSD) = p/2 - 1 + 2^{-?} (v_0 negligible).\n\ndelta(C_u) = E_Z |Pi_{C_u}(Z)|^2 with Pi_{C_u}(Z) = (Z - s u)_+, <u,(Z - s u)_+> = 0  (KKT).\nWe estimate D(u,Z) = |(Z-su)_+|^2 - |Z_+|^2 (control variate: E|Z_+|^2 = p/2 exactly)\nwith common Z for u_Q and for an independent uniform u_U.\n\nUsage: python3 -I section_statdim.py d nsamp seed [mode]\nmode = 'Q'   : u_Q = dir(Q + W'), W' ~ N(0,I/(n-1))  (exact theta=0 cavity law)\n       'Q0'  : u = dir(Q) (W' dropped)\nOutputs one JSON line per batch to stdout.\n\"\"\"\nimport os, sys, json\nos.environ.setdefault('OMP_NUM_THREADS', '1')\nos.environ.setdefault('OPENBLAS_NUM_THREADS', '1')\nimport numpy as np\n\n\ndef sym_gauss(d, rng):\n    A = rng.standard_normal((d, d))\n    return (A + A.T) / 2.0          # canonical: diag var 1, offdiag var 1/2 (Frobenius-isotropic)\n\n\ndef proj_section(Z, u, tol=1e-13, maxit=200):\n    \"\"\"Return s, X=(Z-su)_+ with <u,X>=0. f(s)=<u,(Z-su)_+> is nonincreasing; safeguarded Newton.\"\"\"\n    def f_and_df(s):\n        w, V = np.linalg.eigh(Z - s * u)\n        ut = V.T @ u @ V\n        pos = w > 0\n        Xp = (V[:, pos] * w[pos]) @ V[:, pos].T\n        f = np.sum(u * Xp)\n        # derivative of Pi_+ in eigenbasis: weights W_ij = (w_i^+ - w_j^+)/(w_i - w_j)\n        wp = np.maximum(w, 0)\n        diff = w[:, None] - w[None, :]\n        num = wp[:, None] - wp[None, :]\n        with np.errstate(divide='ignore', invalid='ignore'):\n            W = np.where(np.abs(diff) > 1e-14, num / np.where(diff == 0, 1, diff), (w[:, None] > 0) * 1.0)\n        df = -np.sum(W * ut * ut)\n        return f, df, Xp\n    lo, hi = -1.0, 1.0\n    flo, _, _ = f_and_df(lo)\n    while flo < 0:\n        lo *= 2; flo, _, _ = f_and_df(lo)\n    fhi, _, _ = f_and_df(hi)\n    while fhi > 0:\n        hi *= 2; fhi, _, _ = f_and_df(hi)\n    s = 0.0\n    for it in range(maxit):\n        f, df, Xp = f_and_df(s)\n        if abs(f) < tol:\n            break\n        if f > 0: lo = s\n        else: hi = s\n        snew = s - f / df if df < 0 else 0.5 * (lo + hi)\n        if not (lo < snew < hi):\n            snew = 0.5 * (lo + hi)\n        s = snew\n    return s, Xp, f\n\n\ndef main():\n    d = int(sys.argv[1]); N = int(sys.argv[2]); seed = int(sys.argv[3])\n    mode = sys.argv[4] if len(sys.argv) > 4 else 'Q'\n    p = d * (d + 1) // 2\n    n = int(round(d * (d + 1) / 4.0))     # alpha = 0 critical count\n    rng = np.random.default_rng(np.random.SeedSequence([20261208, d, seed]))\n    I = np.eye(d)\n    DQ = np.empty(N); DU = np.empty(N); SQ = np.empty(N); SU = np.empty(N)\n    for k in range(N):\n        Z = sym_gauss(d, rng)\n        wz = np.linalg.eigvalsh(Z)\n        Zp2 = np.sum(np.maximum(wz, 0) ** 2)\n        g = rng.standard_normal(d)\n        Q = (np.outer(g, g) - I) / np.sqrt(2.0)\n        if mode == 'Q':\n            Q = Q + sym_gauss(d, rng) / np.sqrt(n - 1)\n        uQ = Q / np.linalg.norm(Q)\n        U = sym_gauss(d, rng); uU = U / np.linalg.norm(U)\n        sq, XQ, _ = proj_section(Z, uQ)\n        su, XU, _ = proj_section(Z, uU)\n        DQ[k] = np.sum(XQ * XQ) - Zp2\n        DU[k] = np.sum(XU * XU) - Zp2\n        SQ[k] = sq; SU[k] = su\n    out = dict(d=d, p=p, n=n, mode=mode, seed=seed, N=N,\n               mean_DQ=DQ.mean(), sd_DQ=DQ.std(ddof=1), mean_DU=DU.mean(), sd_DU=DU.std(ddof=1),\n               mean_diff=(DQ - DU).mean(), sd_diff=(DQ - DU).std(ddof=1),\n               mean_sQ2=np.mean(SQ ** 2), mean_sU2=np.mean(SU ** 2))\n    print(json.dumps(out), flush=True)\n\n\nif __name__ == '__main__':\n    main()\n",
+   "section_statdim_cc.py": "\"\"\"R02-05, theta=0 endpoint: statistical-dimension defect of the one-row section C_u = PSD cap u^perp.\n\nExact reduction (lemma SC-L1 in the answer JSON): with n-1 Gaussian cavity rows and one\ninserted row b, the n-row common-level problem is feasible iff (T + R v)^perp meets PSD\nnontrivially, where T is a Haar (n-2)-subspace of Sym_d, independent of v = b - barG,\nbarG ~ N(0, I/(n-1)).  Hence, for u = v/|v|,\n    P(feasible | u) = Psi_{C_u}(n-2) = 2 sum_{j odd} v_{n-2+j}(C_u)     (kinematic formula in u^perp)\nand the theta=0 signed hazard integral is E[1(h_G-h_Q)] = E Psi_{C_{u_Q}}(n-2) - E Psi_{C_U}(n-2).\nTo first order this is (hazard) * eps_d with eps_d = E delta(C_{u_Q}) - E delta(C_U),\nand Crofton gives E delta(C_U) = delta(PSD) - 1 + v_0(PSD) = p/2 - 1 + 2^{-?} (v_0 negligible).\n\ndelta(C_u) = E_Z |Pi_{C_u}(Z)|^2 with Pi_{C_u}(Z) = (Z - s u)_+, <u,(Z - s u)_+> = 0  (KKT).\nWe estimate D(u,Z) = |(Z-su)_+|^2 - |Z_+|^2 (control variate: E|Z_+|^2 = p/2 exactly)\nwith common Z for u_Q and for an independent uniform u_U.\n\nUsage: python3 -I section_statdim.py d nsamp seed [mode]\nmode = 'Q'   : u_Q = dir(Q + W'), W' ~ N(0,I/(n-1))  (exact theta=0 cavity law)\n       'Q0'  : u = dir(Q) (W' dropped)\nOutputs one JSON line per batch to stdout.\n\"\"\"\nimport os, sys, json\nos.environ.setdefault('OMP_NUM_THREADS', '1')\nos.environ.setdefault('OPENBLAS_NUM_THREADS', '1')\nimport numpy as np\n\n\ndef sym_gauss(d, rng):\n    A = rng.standard_normal((d, d))\n    return (A + A.T) / 2.0          # canonical: diag var 1, offdiag var 1/2 (Frobenius-isotropic)\n\n\ndef proj_section(Z, u, tol=1e-13, maxit=200):\n    \"\"\"Return s, X=(Z-su)_+ with <u,X>=0. f(s)=<u,(Z-su)_+> is nonincreasing; safeguarded Newton.\"\"\"\n    def f_and_df(s):\n        w, V = np.linalg.eigh(Z - s * u)\n        ut = V.T @ u @ V\n        pos = w > 0\n        Xp = (V[:, pos] * w[pos]) @ V[:, pos].T\n        f = np.sum(u * Xp)\n        # derivative of Pi_+ in eigenbasis: weights W_ij = (w_i^+ - w_j^+)/(w_i - w_j)\n        wp = np.maximum(w, 0)\n        diff = w[:, None] - w[None, :]\n        num = wp[:, None] - wp[None, :]\n        with np.errstate(divide='ignore', invalid='ignore'):\n            W = np.where(np.abs(diff) > 1e-14, num / np.where(diff == 0, 1, diff), (w[:, None] > 0) * 1.0)\n        df = -np.sum(W * ut * ut)\n        return f, df, Xp\n    lo, hi = -1.0, 1.0\n    flo, _, _ = f_and_df(lo)\n    while flo < 0:\n        lo *= 2; flo, _, _ = f_and_df(lo)\n    fhi, _, _ = f_and_df(hi)\n    while fhi > 0:\n        hi *= 2; fhi, _, _ = f_and_df(hi)\n    s = 0.0\n    for it in range(maxit):\n        f, df, Xp = f_and_df(s)\n        if abs(f) < tol:\n            break\n        if f > 0: lo = s\n        else: hi = s\n        snew = s - f / df if df < 0 else 0.5 * (lo + hi)\n        if not (lo < snew < hi):\n            snew = 0.5 * (lo + hi)\n        s = snew\n    return s, Xp, f\n\n\ndef main():\n    d = int(sys.argv[1]); N = int(sys.argv[2]); seed = int(sys.argv[3])\n    mode = sys.argv[4] if len(sys.argv) > 4 else 'Q'\n    p = d * (d + 1) // 2\n    n = int(round(d * (d + 1) / 4.0))     # alpha = 0 critical count\n    rng = np.random.default_rng(np.random.SeedSequence([20261208, d, seed]))\n    I = np.eye(d)\n    DQ = np.empty(N); DU = np.empty(N); SQ = np.empty(N); SU = np.empty(N)\n    for k in range(N):\n        Z = sym_gauss(d, rng)\n        wz = np.linalg.eigvalsh(Z)\n        Zp2 = np.sum(np.maximum(wz, 0) ** 2)\n        g = rng.standard_normal(d)\n        Q = (np.outer(g, g) - I) / np.sqrt(2.0)\n        if mode == 'P':  # radial proxy row T e + s H0 (actual radius, Gaussian angle)\n            T = np.trace(Q) / np.sqrt(d); Q0 = Q - (np.trace(Q) / d) * I\n            H0 = sym_gauss(d, rng); H0 = H0 - (np.trace(H0) / d) * I\n            s = np.linalg.norm(Q0) / np.sqrt(p - 1)\n            Q = T * I / np.sqrt(d) + s * H0\n        if mode in ('Q', 'P'):\n            Q = Q + sym_gauss(d, rng) / np.sqrt(n - 1)\n        uQ = Q / np.linalg.norm(Q)\n        U = sym_gauss(d, rng); uU = U / np.linalg.norm(U)\n        sq, XQ, _ = proj_section(Z, uQ)\n        su, XU, _ = proj_section(Z, uU)\n        DQ[k] = np.sum(XQ * XQ) - Zp2\n        DU[k] = np.sum(XU * XU) - Zp2\n        SQ[k] = sq; SU[k] = su\n    out = dict(d=d, p=p, n=n, mode=mode, seed=seed, N=N,\n               mean_DQ=DQ.mean(), sd_DQ=DQ.std(ddof=1), mean_DU=DU.mean(), sd_DU=DU.std(ddof=1),\n               mean_diff=(DQ - DU).mean(), sd_diff=(DQ - DU).std(ddof=1),\n               mean_sQ2=np.mean(SQ ** 2), mean_sU2=np.mean(SU ** 2))\n    print(json.dumps(out), flush=True)\n\n\nif __name__ == '__main__':\n    main()\n",
+   "hazard_sdp.py": "\"\"\"R02-05: direct Monte Carlo of the signed cavity hazards h_G, h_Q of REV-L05 with an exact SDP oracle.\n\nRows (agenda normalization): G = canonical Frobenius Gaussian in Sym_d; Q = (g g^T - I)/sqrt2.\nCommon-level feasibility of rows B_1..B_n  <=>  tau_tr(B_1..B_n) >= 0, where\n   tau_tr = max{lambda_min(X): Tr X = d, <B_j - barB, X> = 0}     (trace margin; base agenda TARGET_MARGIN).\nA cavity of n-1 rows, each independently G with prob 1-theta and Q with prob theta, is drawn;\nif it is feasible (tau_cav >= 0), K fresh G rows and K fresh Q rows are inserted one at a time and\nthe kill indicators 1{tau_full < 0} are recorded (same cavity for both: cavity-clustered design).\nScreen (WP02 Q02.3(b), deterministic): tau_full >= tau_cav - |<D,X*>| ||P D||_op / ||P D||_F^2, D = B - barB_cav,\nP = projector onto the cavity slice directions; if the right side is >= 0 the row cannot kill\nand no SDP is solved for it.  The screen is exact (a sufficient condition for non-killing).\n\nUsage: python3 -I hazard_sdp.py d alpha theta ncav K seed  > out.jsonl\nInterpreter: needs clarabel (pip install clarabel numpy scipy).\n\"\"\"\nimport os, sys, json, time\nos.environ.setdefault('OMP_NUM_THREADS', '1')\nos.environ.setdefault('OPENBLAS_NUM_THREADS', '1')\nimport numpy as np\nimport scipy.sparse as sp\nimport clarabel\n\n\nclass Coords:\n    def __init__(self, d):\n        self.d = d\n        self.iu = np.triu_indices(d)\n        self.w = np.where(self.iu[0] == self.iu[1], 1.0, np.sqrt(2.0))\n        rows, cols = [], []\n        for j in range(d):\n            for i in range(j + 1):\n                rows.append(i); cols.append(j)\n        pos = {(a, b): t for t, (a, b) in enumerate(zip(self.iu[0], self.iu[1]))}\n        self.perm = np.array([pos[(a, b)] for a, b in zip(rows, cols)])\n        self.Ivec = self.svec(np.eye(d))\n\n    def svec(self, X):\n        return X[..., self.iu[0], self.iu[1]] * self.w\n\n    def smat(self, v):\n        d = self.d\n        X = np.zeros(v.shape[:-1] + (d, d))\n        X[..., self.iu[0], self.iu[1]] = v / self.w\n        X = X + np.swapaxes(X, -1, -2)\n        X[..., np.arange(d), np.arange(d)] /= 2\n        return X\n\n\ndef row(kind, d, rng):\n    if kind == 'G':\n        A = rng.standard_normal((d, d))\n        return (A + A.T) / 2.0\n    g = rng.standard_normal(d)\n    return (np.outer(g, g) - np.eye(d)) / np.sqrt(2.0)\n\n\ndef tau_tr(cd, Fv, tol=1e-9, want_X=False):\n    d = cd.d\n    C = Fv - Fv.mean(0)\n    M = np.vstack([C, cd.Ivec[None, :]])\n    U, s, Vt = np.linalg.svd(M, full_matrices=True)\n    r = int((s > s[0] * 1e-10).sum())\n    N = Vt[r:].T\n    Ut, st, Vtt = np.linalg.svd(C, full_matrices=False)\n    rt = int((st > st[0] * 1e-10).sum())\n    VT = Vtt[:rt]\n    e = cd.Ivec - VT.T @ (VT @ cd.Ivec)\n    Yv = d * e / (e @ cd.Ivec)\n    k = N.shape[1]\n    A = np.hstack([-N[cd.perm], cd.Ivec[cd.perm][:, None]])\n    P = sp.csc_matrix((k + 1, k + 1))\n    q = np.zeros(k + 1); q[-1] = -1.0\n    st_ = clarabel.DefaultSettings()\n    st_.verbose = False\n    st_.tol_gap_abs = tol; st_.tol_gap_rel = tol; st_.tol_feas = tol\n    st_.max_iter = 400\n    solver = clarabel.DefaultSolver(P, q, sp.csc_matrix(A), Yv[cd.perm], [clarabel.PSDTriangleConeT(d)], st_)\n    sol = solver.solve()\n    x = np.array(sol.x)\n    Xv = Yv + N @ x[:k]\n    lam = np.linalg.eigvalsh(cd.smat(Xv))[0]\n    if want_X:\n        return lam, str(sol.status), Xv, N\n    return lam, str(sol.status)\n\n\ndef main():\n    d = int(sys.argv[1]); alpha = float(sys.argv[2]); theta = float(sys.argv[3])\n    ncav = int(sys.argv[4]); K = int(sys.argv[5]); seed = int(sys.argv[6])\n    cd = Coords(d)\n    n = int(np.floor(d * (d + 1) / 4.0 - alpha * d + 0.5))     # inserted row is the n-th row\n    rng = np.random.default_rng(np.random.SeedSequence([5020605, d, int(round(1000 * theta)), int(round(1000 * alpha)), seed]))\n    for c in range(ncav):\n        t0 = time.time()\n        kinds = np.where(rng.random(n - 1) < theta, 'Q', 'G')\n        Fv = np.array([cd.svec(row(k, d, rng)) for k in kinds])\n        tau_c, stat, Xv, N = tau_tr(cd, Fv, want_X=True)\n        rec = dict(d=d, n=n, alpha=alpha, theta=theta, seed=seed, cav=c, nQ_cav=int((kinds == 'Q').sum()),\n                   tau_cav=tau_c, status_cav=stat)\n        if tau_c >= 0:\n            bbar = Fv.mean(0)\n            kills = {'G': [], 'Q': []}; nsdp = 0; taus = {'G': [], 'Q': []}\n            for kind in ('G', 'Q'):\n                for j in range(K):\n                    B = cd.svec(row(kind, d, rng))\n                    D = B - bbar\n                    r = D @ Xv\n                    PD = N @ (N.T @ D)\n                    nPD2 = PD @ PD\n                    op = np.abs(np.linalg.eigvalsh(cd.smat(PD))).max()\n                    lb = tau_c - abs(r) * op / nPD2\n                    if lb >= 0:\n                        kills[kind].append(0); taus[kind].append(None)\n                        continue\n                    t_full, st2 = tau_tr(cd, np.vstack([Fv, B[None, :]]))\n                    nsdp += 1\n                    kills[kind].append(int(t_full < 0)); taus[kind].append(t_full)\n            rec.update(kill_G=kills['G'], kill_Q=kills['Q'], nsdp=nsdp)\n        rec['sec'] = time.time() - t0\n        print(json.dumps(rec), flush=True)\n\n\nif __name__ == '__main__':\n    main()\n",
+   "analyze_hazard.py": "\"\"\"Cluster (cavity- and seed-) level analysis of hazard_sdp.py output.\ngamma_hat(theta) = sum_c [mean kill_G - mean kill_Q] / sum_c [(1-theta) mean kill_G + theta mean kill_Q]\n(sums over all cavities incl. infeasible ones, which contribute 0), with a cavity-cluster\ndelta-method SE and a seed-cluster jackknife SE.\"\"\"\nimport json, glob, sys, collections\nimport numpy as np\nD = collections.defaultdict(list)\nfor f in glob.glob('data/hazard/h_*.jsonl'):\n    for l in open(f):\n        r = json.loads(l)\n        hg = np.mean(r['kill_G']) if 'kill_G' in r else 0.0\n        hq = np.mean(r['kill_Q']) if 'kill_Q' in r else 0.0\n        D[(r['d'], r['theta'])].append((r['seed'], int(r['tau_cav'] >= 0), hg, hq))\nout = {}\nfor (d, th) in sorted(D):\n    A = np.array(D[(d, th)], dtype=float)\n    s, f, hg, hq = A.T\n    num = hg - hq; den = (1 - th) * hg + th * hq\n    N = len(A)\n    g = num.sum() / den.sum()\n    # delta method, cavity clusters\n    z = (num - g * den)\n    se = np.sqrt(np.sum(z ** 2)) / den.sum()\n    # seed jackknife\n    seeds = np.unique(s); jk = []\n    for sd in seeds:\n        mk = s != sd\n        jk.append(num[mk].sum() / den[mk].sum())\n    jk = np.array(jk); k = len(seeds)\n    sej = np.sqrt((k - 1) / k * np.sum((jk - jk.mean()) ** 2)) if k > 1 else float('nan')\n    out[f'{d}_{th}'] = dict(d=d, theta=th, ncav=N, P_cav_feasible=f.mean(), p_hat=den.mean(),\n                            hG=hg.mean(), hQ=hq.mean(), gamma=g, se_cavity=se, se_seed_jackknife=sej,\n                            d_gamma=d * g)\n    print(f'd={d:2d} th={th:4.2f} ncav={N:5d} Pfeas={f.mean():.3f} E[1hG]={hg.mean():.4f} E[1hQ]={hq.mean():.4f} '\n          f'gamma={g:+.3f} se={se:.3f} sej={sej:.3f}')\nif len(sys.argv) > 1:\n    json.dump(out, open(sys.argv[1], 'w'), indent=1)\n",
+   "run_proxy.sh": "#!/bin/bash\ncd \"$(dirname \"$0\")\"\nfor d in 8 16 32 64; do for s in 1 2 3 4 5 6 7 8; do N=4000; [ $d -ge 64 ] && N=2000; echo \"$d $N $s P\"; done; done | \\\n xargs -P 4 -L 1 bash -c 'OMP_NUM_THREADS=1 python3 -I section_statdim_cc.py $0 $1 $2 $3 >> data/sd_d$0_$3.jsonl'\n",
+   "build_cc.py": "import json, hashlib, glob, os, gzip, base64\nW = os.path.dirname(os.path.abspath(__file__))\ncode_files = ['section_statdim.py', 'section_statdim_cc.py', 'hazard_sdp.py', 'analyze_hazard.py', 'run_proxy.sh', 'build_cc.py']\ncode = {f: open(os.path.join(W, f)).read() for f in code_files}\nprox = json.load(open(W + '/data/proxy_summary.json'))\nstq = json.load(open(W + '/data/statdim_summary.json'))\nhz = {k: v for k, v in json.load(open(W + '/data/hazard_summary.json')).items() if v['d'] in (6, 8)}\nraw = b''.join(open(f, 'rb').read() for f in sorted(glob.glob(W + '/data/sd_*.jsonl')))\nepsQ = {k.split('_')[0]: v for k, v in stq.items() if k.endswith('_Q')}\ntable = []\nfor d in ['8', '16', '32', '64']:\n    q = epsQ[d]; p = prox[d]; dd = int(d)\n    table.append(dict(d=dd, eps_actual=q['eps'], se_actual=q['se'], eps_proxy=p['eps_P'], se_proxy=p['se'],\n                      d_eps_actual=round(dd * q['eps'], 2), d_eps_proxy=round(dd * p['eps_P'], 2),\n                      d_angular=round(dd * (q['eps'] - p['eps_P']), 2), d_angular_se=round(dd * (q['se'] ** 2 + p['se'] ** 2) ** .5, 2)))\nLEMMA_HC = (\"Lemma HC (Haar-cavity single-row capacity; proved). Let G_1,G_2,... be iid canonical Gaussians on Sym(d) and b an independent random row. \"\n \"Let N_b be the largest n with {b,G_1,...,G_{n-1}} common-level feasible, and N_H the same for an all-Gaussian stream. Then \"\n \"E N_b - E N_H = sum_{k>=0} [E Psi_{C(u_{k+2})}(k) - Psi_PSD(k+1)], where u_n=dir(b-barG_{n-1}), C(u)=PSD cap u^perp, and Psi_C(k)=2 sum_{j odd} v_{k+j}(C) in the ambient space u^perp. \"\n \"Proof: feasibility of the n rows is X perp span{G_j-barG}+R(b-barG). The first span is a Haar (n-2)-subspace independent of barG and b. Intersecting its complement with u^perp gives a Haar codimension-(n-2) subspace of u^perp. Apply the kinematic formula (Amelunxen-Lotz-McCoy-Tropp 2014, Thm 7.1/Fact 2.1) to C(u), and sum over n using E N=sum_n P(N>=n). \"\n \"Frozen-direction corollary: if u_n is replaced by one fixed-law direction u (W'=barG dropped, or frozen at n=round(mu_d)), then sum_k Psi_C(k)=delta(C)+1/2 (Gauss-Bonnet sum_j (-1)^j v_j=0), and Crofton E delta(C(U))=delta(PSD)-1+v_0(PSD) give the exact value E N_b - E N_H = eps(b) := E delta(C(u)) - (p/2-1+v_0). \"\n \"Here v_0(PSD)=P(H<=0) is super-exponentially small. delta(C(u))=E_Z min_s ||(Z-s u)_+||_F^2 (Moreau with polar NSD+Ru), which can be computed by a one-dimensional convex minimization. \"\n \"Correction to review1 SC-L1: there the identity was stated as exact with u_Q=dir(Q+W'); strictly it is the frozen-direction version. The n-dependence of W'~N(0,I/(n-1)) is a relative O(d^-2) perturbation of the direction, and modes Q and Q0 agree within MC error for d>=12.\")\nLEMMA_CG = (\"Lemma CG (congruence invariance of capacities and hazards; proved). For A in GL_d, the event {exists X>=0, g_i^T X g_i=1 for all i} is invariant under g_i -> A g_i (X -> A^{-T} X A^{-1}). Hence N_R, q_R(n), and every actual-row kill indicator of REV-L05 (cavity feasibility and the next row's kill) are exactly invariant under any data-dependent or fixed congruence, including whitening S^{-1/2}. \"\n \"The trace gauge tau and the Haar reference are not invariant: tau_tr changes to the transformed gauge Tr(A^T A X)/... and Gaussian rows G_i do not transform as rank-one rows. Covariance-only proxy shifts computed in different gauges (+2kappa for the frame proxy U-C017, -2kappa for the radial baseline CC-C010) are statements about different surrogate models and are not contradictory. Only gauge-free observables (q, E N, hazards) should be compared across whitening. \"\n \"Discarded dependence is restored by including the data-dependent congruence in the row law: e.g. whitened rows u_i=S^{-1/2}g_i are exchangeable but not independent, and their 1/m correlations carry exactly the O(d) center term that the independent-row proxy drops.\")\nJ = {\n \"schema_version\": \"ellipsoid-critical-center-response/1.0\",\n \"agent_id\": \"critical_signed_cavity (reassigned to CC-WP04)\",\n \"work_package_ids\": [\"CC-WP04\"],\n \"answers\": [\n  {\"question_id\": \"CC-Q04.1\", \"status\": \"blocked\",\n   \"result_summary\": \"I did not compute the limiting signed contraction (kappa d/2) sum_i s_i^2 (S_Ui-Id):D_i^2 V analytically. What I obtained is an exact gauge-free substitute at one cavity state, plus measured values. Lemma HC turns the capacity cost of one inserted row into the statistical dimension of the section PSD cap u^perp, which is cheap to compute. In a Haar cavity, at d=16-64: one baseline (radial-proxy) row costs eps_P ~ -5.8/d Gaussian rows, one actual row costs eps_R ~ -3.8/d, and the angular part is eps_R-eps_P ~ +2.0/d (+-0.6 at d=32, +-1.4 at d=64). The angular sign is POSITIVE, the same direction as the handoff's +0.2 angular correction. Summing these one-row costs additively over m ~ d^2/4 rows would give a radial shift of -1.45 in alpha units, but the proved baseline value is -2*kappa=-0.36. The one-row cost therefore depends strongly on the cavity state and is not additive. The integrated drift cannot be read off from a single cavity state.\",\n   \"theorem\": {\"model\": \"Haar (canonical Gaussian) stream with one inserted row of law: actual Q=(gg^T-I)/sqrt2, or baseline B=T e+s H0 with the actual chi-square T,s (CC-C010 baseline).\",\n               \"quantifiers\": \"Every d>=2 (Lemma HC exact; frozen-direction corollary exact for the frozen stream).\",\n               \"assumptions\": [], \"conclusion\": LEMMA_HC, \"normalization\": \"Capacity N in rows. An order-d center displacement b corresponds to E N_R-E N_H=b d+o(d) only under uniform integrability of the profile tails (not proved here).\"},\n   \"proof_steps\": LEMMA_HC,\n   \"unproved_dependencies\": [\"An analytic large-d limit of d*eps for either row law (numerical only).\", \"The cavity-state dependence of the one-row cost along the interpolation; this is what makes the integrated drift differ from the Haar-cavity value.\"],\n   \"error_bounds\": [{\"quantity\": \"d*eps (Haar cavity)\", \"bound\": \"see numerical_evidence.table\", \"conditions\": \"float64 MC, 16000-32000 samples per d\", \"critical_scale_consequence\": \"eps=O(1/d) is exactly the critical scale; additive summation over d^2/4 rows overshoots the proved baseline shift by a factor of about 4.\"}],\n   \"source_references\": [\"Amelunxen, Lotz, McCoy, Tropp, Living on the edge, Inf. Inference 2014, arXiv:1303.6672: kinematic formula, Crofton, Gauss-Bonnet.\", \"Own derivation: Lemma HC.\"],\n   \"counterexample\": None,\n   \"numerical_evidence\": {\"table\": table,\n     \"method\": \"section_statdim(_cc).py: Z canonical Gaussian; solve min_s ||(Z-s u)_+||^2 by safeguarded Newton; control variate ||Z_+||^2 (E=p/2 exactly); paired uniform-direction control whose mean reproduces the Crofton value -1 to 1-2%. Seeds: SeedSequence([20261208,d,seed]), 8 seeds per d. float64, no certificates.\",\n     \"raw_records_gzip_base64\": base64.b64encode(gzip.compress(raw)).decode(), \"raw_records_sha256_uncompressed\": hashlib.sha256(raw).hexdigest(),\n     \"extractor\": \"python3 -c \\\"import json,gzip,base64;j=json.load(open('THIS.json'));a=j['answers'][0]['numerical_evidence'];open('sd.jsonl','wb').write(gzip.decompress(base64.b64decode(a['raw_records_gzip_base64'])))\\\"\"}},\n  {\"question_id\": \"CC-Q04.2\", \"status\": \"blocked\",\n   \"result_summary\": \"Neither deterministic closure nor affine-state closure is proved. Evidence from the discrete product-mixture path (REV-L05: each row independently baseline-Gaussian or actual with probability theta; exact SDP, d=6,8) shows the relative signed hazard gamma_theta changes sign: -0.24/-0.28 at theta=0, ~0 at 0.5, +0.23/+0.16 at theta=1. Theta-dependence of a deterministic coefficient is allowed by affine_response_closure, so this is not a counterexample to closure. It does show that any closure coefficient ell_d(theta) must vary at order one in relative units over theta, and that only the integral of r_d ell_d matters (consistent with review1 SC-L2). First unproved implication: drift_error->0, i.e. concentration of b_field around a_d Z+ell_d inside characteristic functions. No estimate for the actual angular Hessian contraction is available.\",\n   \"theorem\": {\"model\": \"REV-L05 Haar-vs-actual product mixture (not the angular path).\", \"quantifiers\": \"d=6,8 only\", \"assumptions\": [], \"conclusion\": \"Empirical only.\", \"normalization\": \"gamma=E[1(h_G-h_Q)]/p_theta.\"},\n   \"proof_steps\": \"None (empirical).\", \"unproved_dependencies\": [\"affine_response_closure drift_error and second_order_error\"], \"error_bounds\": [], \"source_references\": [\"review1 PARTIAL answer (signed_cavity) for full data\"], \"counterexample\": None,\n   \"numerical_evidence\": {\"hazard_d6_d8\": hz, \"solver\": \"clarabel IPM, tol 1e-9; float64; WP02 deterministic screen\"}},\n  {\"question_id\": \"CC-Q04.3\", \"status\": \"empirical\",\n   \"result_summary\": \"No analytic B_star or C_star. The empirical sign of the angular correction relative to the baseline is positive, both at the Haar cavity (d(eps_R-eps_P) ~ +2) and in the integrated center (handoff: about +0.2 at d=32). It is below the +2*kappa=0.36 that the blog's profile would need at constant width, but finite-d data cannot exclude convergence to +2*kappa. Raw one-row cumulant or capacity costs without the state-dependent response weight do not give B_star; the non-additivity factor above demonstrates this.\",\n   \"theorem\": {\"model\": \"-\", \"quantifiers\": \"-\", \"assumptions\": [], \"conclusion\": \"No theorem.\", \"normalization\": \"b>0 means more feasible.\"},\n   \"proof_steps\": \"None.\", \"unproved_dependencies\": [\"Complete response calculation\"], \"error_bounds\": [], \"source_references\": [], \"counterexample\": None, \"numerical_evidence\": {\"see\": \"CC-Q04.1 table\"}},\n  {\"question_id\": \"CC-Q04.4\", \"status\": \"not_attempted\",\n   \"result_summary\": \"No decisive weaker theorem was obtained in the available time. A candidate route is to bound E N_R-E N_H via Lemma HC-type section geometry for non-Haar cavities. It needs a kinematic formula for non-Haar (rank-one-generated) subspaces, which is not available.\",\n   \"theorem\": {\"model\": \"-\", \"quantifiers\": \"-\", \"assumptions\": [], \"conclusion\": \"-\", \"normalization\": \"-\"}, \"proof_steps\": \"-\", \"unproved_dependencies\": [], \"error_bounds\": [], \"source_references\": [], \"counterexample\": None, \"numerical_evidence\": None},\n  {\"question_id\": \"CC-Q04.5\", \"status\": \"proved\",\n   \"result_summary\": \"Gauge-free observables (q_R(n), E N_R, actual-row hazards) are exactly congruence invariant. Trace-gauge margins and Gaussian surrogates are not. The capacity/hazard bookkeeping of CC-Q04.1 therefore needs no whitening correction for the actual model. Different covariance-only proxy shifts are statements about different surrogate laws.\",\n   \"theorem\": {\"model\": \"Actual rank-one ellipsoid fitting.\", \"quantifiers\": \"Every d, m, A in GL_d (possibly data-dependent).\", \"assumptions\": [], \"conclusion\": LEMMA_CG, \"normalization\": \"Event level.\"},\n   \"proof_steps\": LEMMA_CG, \"unproved_dependencies\": [], \"error_bounds\": [], \"source_references\": [\"Own derivation\"], \"counterexample\": None, \"numerical_evidence\": None}],\n \"claim_updates\": [{\"claim_id\": \"review1 SC-L1\", \"update\": \"Exact only in the frozen-direction form. The general exact form is Lemma HC.\"},\n                   {\"claim_id\": \"REV-L06\", \"update\": \"The pointwise-theta hypothesis fails empirically (gamma_theta=Theta(1) with a sign change at d<=8). The theta-integrated version (SC-L2) suffices and is necessary.\"},\n                   {\"claim_id\": \"CC-C010 baseline\", \"update\": \"Consistent: the baseline row is more costly than the actual row at a Haar cavity. The per-row cost is non-additive, so the -2kappa center cannot be recovered from a one-row Haar-cavity cost.\"}],\n \"new_lemmas\": [{\"id\": \"HC\", \"status\": \"proved\", \"statement\": LEMMA_HC}, {\"id\": \"CG\", \"status\": \"proved\", \"statement\": LEMMA_CG}],\n \"artifacts\": {\"work_dir\": W, \"code_embedded\": code,\n               \"sha256\": {f: hashlib.sha256(open(os.path.join(W, f), 'rb').read()).hexdigest() for f in code_files},\n               \"related\": \"/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/review1/ellipsoid_clt_review1_answer_signed_cavity_PARTIAL.json and signed_cavity_bundle.tar.gz\"},\n \"remaining_obstruction\": \"The cost of one row depends on the cavity state at the critical scale. Evaluating the integrated angular drift needs either the response-weighted contraction along the path or a kinematic formula for non-Haar cavities.\",\n \"recommended_next_questions\": [\"Compute the one-row section cost in mixed cavities by SDP at d=12-24 (cheaper estimators: margin decrement instead of kill indicators).\", \"Derive lim d*eps_P analytically from the weighted-capacity identity (single non-Haar row) as a calibration of Lemma HC against CC-C010.\", \"Measure whether d(eps_R-eps_P) converges (about +2 at d=16-64).\"]}\nfor f in ['schema_version', 'agent_id', 'work_package_ids', 'answers', 'claim_updates', 'new_lemmas', 'artifacts', 'remaining_obstruction', 'recommended_next_questions']:\n    assert f in J\nout = '/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/cc/ellipsoid_clt_agent_response_CC-WP04.json'\njson.dump(J, open(out, 'w'), indent=1); print(out, [ (t['d'],t['d_eps_actual'],t['d_eps_proxy'],t['d_angular'],t['d_angular_se']) for t in table])\n"
+  },
+  "sha256": {
+   "section_statdim.py": "828d6ba98cee0f8385c3adbab773fa50a515e53c9fd5f438dc109ccde474ea6f",
+   "section_statdim_cc.py": "f4ba9b0f6eda25a3a1494a179ef1e542e377d0a2be75d9153a05d6ae817b7e41",
+   "hazard_sdp.py": "0d8c7a6cedbfa1d614a560926703f3b125f28d8fd2b21a7ab9ed0895b9942443",
+   "analyze_hazard.py": "59c26762e9e3181da1ba259e6302f26aeae849733b1308842f1cf189992b410b",
+   "run_proxy.sh": "46c0ce7636b4c5eacde860b1f32c9fbcfc00fbceef28b65a17f65d3684abb9b2",
+   "build_cc.py": "8474f08b3e9b58d2dd966483f3fb9fea46c52c89a2c389b42e5020f48dc7b5ad"
+  },
+  "related": "/home/sofia/projects/graph_matrices/ellipsoid_clt_answers/review1/ellipsoid_clt_review1_answer_signed_cavity_PARTIAL.json and signed_cavity_bundle.tar.gz"
+ },
+ "remaining_obstruction": "The cost of one row depends on the cavity state at the critical scale. Evaluating the integrated angular drift needs either the response-weighted contraction along the path or a kinematic formula for non-Haar cavities.",
+ "recommended_next_questions": [
+  "Compute the one-row section cost in mixed cavities by SDP at d=12-24 (cheaper estimators: margin decrement instead of kill indicators).",
+  "Derive lim d*eps_P analytically from the weighted-capacity identity (single non-Haar row) as a calibration of Lemma HC against CC-C010.",
+  "Measure whether d(eps_R-eps_P) converges (about +2 at d=16-64)."
+ ]
+}

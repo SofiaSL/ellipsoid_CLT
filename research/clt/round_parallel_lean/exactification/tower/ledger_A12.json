@@ -1,0 +1,115 @@
+[
+ {
+  "name": "tower_bound",
+  "kind": "lean_decl",
+  "statement": "Measure.pi μ (⋂ ℓ ∈ range n, E ℓ) ≤ ∏ ℓ ∈ range n, ρ ℓ, given E ℓ measurable, E ℓ independent of block F r for r > ℓ, and blockProb μ (F ℓ) (E ℓ) x ≤ ρ ℓ for all x (abstract KS (61) tower via lmarginal)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/exact_tower.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.tower_bound",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": []
+ },
+ {
+  "name": "stdGaussianSample_eq",
+  "kind": "lean_decl",
+  "statement": "stdGaussianSample d m S = Measure.pi (gμ m d) (cur ⁻¹' S)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/exact_tower_block.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.stdGaussianSample_eq",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": []
+ },
+ {
+  "name": "blockProb_le",
+  "kind": "lean_decl",
+  "statement": "KS Lemma 3.14 + Cor 3.13 (deterministic) + (60): resampling the fresh block Iᶜ×J at any revealed point lands in rowGood C eU ∩ blockSmall eU eJ (h+t) γ with probability ≤ Ncov·blockRate d m0 q γ, where blockRate = (√(eγ²/((1/(4d)) m0)))^(m0 q); premises LtNuclearCovering p q (γd) γ Ncov, 8C² ≤ εK, m0 ≤ (1-ε)p, eγ²4d ≤ m0",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/exact_tower_block.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.blockProb_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": [
+   "LtNuclearCovering as a premise"
+  ]
+ },
+ {
+  "name": "fixedPair_tower_le",
+  "kind": "lean_decl",
+  "statement": "stdGaussianSample d m (towerGood d m C ∩ {NucLe (adjMap v (h+t)) (2γd)}) ≤ ∏_{ℓ:Fin 5} Ncov ℓ · blockRate (KS (61), explicit)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/exact_tower_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.fixedPair_tower_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": [
+   "LtNuclearCovering per block as a premise"
+  ]
+ },
+ {
+  "name": "tower_product_le",
+  "kind": "lean_decl",
+  "statement": "for d ≥ 54, 300·towerM ≤ d, m ≤ 3d²/10: ∏ ⌊Ccov^{pq}⌋·blockRate ≤ ofReal(exp(-d²/2)/(1+4Cu/γ)^m), γ = exp(-30 towerM)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/exact_tower_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.tower_product_le",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": []
+ },
+ {
+  "name": "towerGood_tendsto",
+  "kind": "lean_decl",
+  "statement": "KSFrobUpperHyp → ∃ C>0, ∀ m ≤ 3d²/10 eventually, P((towerGood d (m d) C)ᶜ) → 0 (probabilistic Cor 3.13)",
+  "prose_status": "proved",
+  "lean_status": "conditional",
+  "file": "tighter/exact_tower_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.towerGood_tendsto",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": [
+   "KSFrobUpperHyp"
+  ]
+ },
+ {
+  "name": "ksFixedPairUniform_of_hyps",
+  "kind": "lean_decl",
+  "statement": "KSFrobUpperHyp → NucCoveringHyp → ∀ Cu>0, ∃ K γ τ >0, KSFixedPairUniform Cu K γ τ",
+  "prose_status": "proved",
+  "lean_status": "conditional",
+  "file": "tighter/exact_tower_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.ksFixedPairUniform_of_hyps",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": [
+   "KSFrobUpperHyp",
+   "NucCoveringHyp"
+  ]
+ },
+ {
+  "name": "ksFixedPairHyp_of_hyps",
+  "kind": "lean_decl",
+  "statement": "KSFrobUpperHyp → NucCoveringHyp → (m ≤ 3d²/10 eventually) → KSFixedPairHyp m",
+  "prose_status": "proved",
+  "lean_status": "conditional",
+  "file": "tighter/exact_tower_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.ksFixedPairHyp_of_hyps",
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "remaining_assumptions": [
+   "KSFrobUpperHyp",
+   "NucCoveringHyp"
+  ]
+ },
+ {
+  "name": "NucCoveringHyp",
+  "kind": "interface",
+  "statement": "∀ c0>0, ∃ Ccov ≥ 1, ∀ d p q, c0 d ≤ p → c0 d ≤ q → p ≤ d → q ≤ d → ∀ γ>0, LtNuclearCovering p q (γ d) γ ⌊Ccov^(p q)⌋₊ (KS Lemma 3.10; used with c0 = 1/7)",
+  "prose_status": "proved (KS, via Urysohn; cited)",
+  "lean_status": "open (named hypothesis)",
+  "file": "tighter/exact_tower_conditional.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.NucCoveringHyp",
+  "axioms": "n/a",
+  "remaining_assumptions": [
+   "Lemma 3.10 proof (A13)"
+  ]
+ }
+]

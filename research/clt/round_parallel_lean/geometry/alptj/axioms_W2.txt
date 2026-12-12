@@ -1,0 +1,63 @@
+'EllipsoidFitting.TighterWindow.alptj_lemma52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_lemma52_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_lemma53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_lemma53_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_w2_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_w2_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_w2_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj_w2_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@alptj_lemma52 : ∀ {n N m : ℕ} (ν : Fin N → MeasureTheory.Measure (Fin n → ℝ))
+  [∀ (i : Fin N), MeasureTheory.IsProbabilityMeasure (ν i)] {ψ ε α L : ℝ},
+  1 ≤ m →
+    m ≤ N →
+      0 < ε →
+        ε ≤ 1 →
+          0 < α →
+            0 < ψ →
+              (∀ (i : Fin N) (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) →
+                ∀ (net : Finset (Fin N) → Finset (Fin N → ℝ)),
+                  (∀ (F : Finset (Fin N)), ↑(net F).card ≤ (3 / ε) ^ F.card) →
+                    (∀ (F : Finset (Fin N)),
+                        ∀ z ∈ net F, (∀ i ∉ F, z i = 0) ∧ ∑ i, z i ^ 2 ≤ 1 ∧ ∀ (i : Fin N), |z i| ≤ α) →
+                      ↑m * 2 * Real.log (12 * Real.exp 1 * ↑N / (↑m * ε)) ≤ L →
+                        (MeasureTheory.Measure.pi ν)
+                            {X |
+                              ∃ a,
+                                AmLe X m a ∧
+                                  ∃ F,
+                                    F.card ≤ m ∧
+                                      ∃ E ⊆ F,
+                                        ∃ z ∈ net F,
+                                          ψ * α * L * a < ∑ k, (∑ i ∈ E, z i * X i k) * ∑ j ∈ F \ E, z j * X j k} ≤
+                          ENNReal.ofReal (Real.exp (-(L / 2)))
+@alptj_lemma53 : ∀ {n N m k : ℕ} (ν : Fin N → MeasureTheory.Measure (Fin n → ℝ))
+  [∀ (i : Fin N), MeasureTheory.IsProbabilityMeasure (ν i)] {ψ ε α β L : ℝ},
+  1 ≤ k →
+    k ≤ N →
+      1 ≤ m →
+        m ≤ N →
+          0 < ε →
+            ε ≤ 1 →
+              0 < α →
+                0 < β →
+                  0 < L →
+                    0 < ψ →
+                      (∀ (i : Fin N) (y : Fin n → ℝ), ∑ k, y k ^ 2 = 1 → Psi1Le (ν i) (fun x => ∑ k, x k * y k) ψ) →
+                        ∀ (net : Finset (Fin N) → Finset (Fin N → ℝ)),
+                          (∀ (F : Finset (Fin N)), ↑(net F).card ≤ (3 / ε) ^ F.card) →
+                            (∀ (F : Finset (Fin N)),
+                                ∀ z ∈ net F, (∀ i ∉ F, z i = 0) ∧ ∑ i, z i ^ 2 ≤ 1 ∧ ∀ (i : Fin N), |z i| ≤ α) →
+                              ∀ (B : Finset (Fin N → ℝ)),
+                                (∀ x ∈ B, {i | x i ≠ 0}.card ≤ m ∧ ∑ i, x i ^ 2 ≤ β ^ 2) →
+                                  (MeasureTheory.Measure.pi ν)
+                                      {X |
+                                        ∃ a,
+                                          AmLe X m a ∧
+                                            ∃ F,
+                                              F.card ≤ k ∧
+                                                ∃ x ∈ B,
+                                                  ∃ z ∈ net F,
+                                                    ψ * α * β * L * a <
+                                                      ∑ l, (∑ i ∈ F, z i * X i l) * ∑ j ∈ Fᶜ, x j * X j l} ≤
+                                    ENNReal.ofReal
+                                      (↑B.card * (6 * Real.exp 1 * ↑N / (↑k * ε)) ^ k * Real.exp (-(L / 2)))

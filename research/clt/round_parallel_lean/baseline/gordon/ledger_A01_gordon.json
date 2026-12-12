@@ -1,0 +1,227 @@
+[
+ {
+  "name": "stdGaussianPi",
+  "kind": "lean_decl",
+  "statement": "def stdGaussianPi (k : ℕ) : Measure (Fin k → ℝ) := Measure.pi fun _ : Fin k => gaussianReal 0 1 (+ IsProbabilityMeasure instance)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_stein.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.stdGaussianPi",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "stein_one",
+  "kind": "lean_decl",
+  "statement": "∀ {f f' : ℝ → ℝ}, (∀ x, HasDerivAt f (f' x) x) → Continuous f' → ∀ {M M'}, (∀ x, |f x| ≤ M) → (∀ x, |f' x| ≤ M') → ∫ x, x * f x ∂gaussianReal 0 1 = ∫ x, f' x ∂gaussianReal 0 1",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_stein.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.stein_one",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "stein_pi",
+  "kind": "lean_decl",
+  "statement": "∀ {k} (c : Fin k) {G G'}, (∀ x s, HasDerivAt (fun t => G (update x c t)) (G' (update x c s)) s) → Continuous G → Continuous G' → ∀ {M M'}, (∀ x, |G x| ≤ M) → (∀ x, |G' x| ≤ M') → ∫ x, x c * G x ∂stdGaussianPi k = ∫ x, G' x ∂stdGaussianPi k",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_stein.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.stein_pi",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "interp / interp_term_fst / interp_term_snd",
+  "kind": "lean_decl",
+  "statement": "interp A B θ (g,h) = sin θ • A *ᵥ g + cos θ • B *ᵥ h on gaussPair k l = stdGaussianPi k ⊗ stdGaussianPi l; E[∑_a ∂_aF(Z_θ)(A g)_a] = sin θ ∑_{ab}(AAᵀ)_{ab} E ∂_a∂_bF(Z_θ), and similarly cos θ (BBᵀ) (Gaussian interpolation formula, integrated form)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_kahane.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.interp",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "kahane_comparison",
+  "kind": "lean_decl",
+  "statement": "(A : Matrix ι (Fin k) ℝ) (B : Matrix ι (Fin l) ℝ) {DF D2F} (F), (∀ x, HasFDerivAt F (∑ a, DF a x • proj a) x) → (∀ a x, HasFDerivAt (DF a) (∑ b, D2F a b x • proj b) x) → (∀ a b, Continuous (D2F a b)) → ∀ {C}, |F| ≤ C → |DF| ≤ C → |D2F| ≤ C → (∀ a b x, 0 ≤ ((A*Aᵀ) a b - (B*Bᵀ) a b) * D2F a b x) → ∫ F (B *ᵥ h) ∂stdGaussianPi l ≤ ∫ F (A *ᵥ g) ∂stdGaussianPi k",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_kahane.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.kahane_comparison",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "gordon_smooth",
+  "kind": "lean_decl",
+  "statement": "Gordon hypotheses + smooth h,h1,h2 (0≤h≤1, h1≤0, |h1|,|h2|≤M) → ∫ gordonF h (B *ᵥ y) ≤ ∫ gordonF h (A *ᵥ g), gordonF h x = ∏_i (1 - ∏_j h_ij(x_ij))",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_minmax.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.gordon_smooth",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "gordon_comparison",
+  "kind": "lean_decl",
+  "statement": "∀ {I J} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {k l} (A : Matrix (I × J) (Fin k) ℝ) (B : Matrix (I × J) (Fin l) ℝ), (∀ p, (A*Aᵀ) p p = (B*Bᵀ) p p) → (∀ i j j', (A*Aᵀ) (i,j) (i,j') ≤ (B*Bᵀ) (i,j) (i,j')) → (∀ i i' j j', i ≠ i' → (B*Bᵀ) (i,j) (i',j') ≤ (A*Aᵀ) (i,j) (i',j')) → ∀ c, stdGaussianPi l {h | ∀ i, ∃ j, c (i,j) ≤ (B *ᵥ h) (i,j)} ≤ stdGaussianPi k {g | ∀ i, ∃ j, c (i,j) ≤ (A *ᵥ g) (i,j)}",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_minmax.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.gordon_comparison",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "cov_identity",
+  "kind": "lean_decl",
+  "statement": "Gaussian covariance identity E fg - Ef Eg = ∫_0^{π/2} cos θ E⟨∇f(X),∇g(sinθ X+cosθ Y)⟩ dθ (bounded C¹, explicit partials)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_tis.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.cov_identity",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "herbst",
+  "kind": "lean_decl",
+  "statement": "Cov(f, e^{lf}) ≤ l L² E e^{lf} for bounded C¹ f with Σ_c (∂_c f)² ≤ L², l ≥ 0",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_tis.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.herbst",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "tis_upper",
+  "kind": "lean_decl",
+  "statement": "0 < L → Concentration.EuclidLip f L → ∀ t, stdGaussianPi n {x | t ≤ f x - ∫ f} ≤ ofReal (exp (-(max t 0)^2/(2L^2)))",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_tis.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.tis_upper",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "gordon_comparison_le / gordon_comparison_lt / gordon_expectation",
+  "kind": "lean_decl",
+  "statement": "Gordon in min-max form with ≤ and < thresholds; E minmax(B h) ≤ E minmax(A g)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_expect.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.gordon_comparison_le",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "gordon_expectation_pi / gordon_bilinear_finite",
+  "kind": "lean_decl",
+  "statement": "any Fintype index; E max_j⟨g,c_j⟩ - E max_i⟨h,r_i⟩ ≤ E min_i max_j r_iᵀ y c_j for unit r_i, c_j",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_bilinear.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.gordon_expectation_pi",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "gordon_bilinear_compact / Phi_lower_tail",
+  "kind": "lean_decl",
+  "statement": "compact U,V in spheres: E supOn V - E supOn U ≤ E Phi U V; P(Phi ≤ E Phi - t) ≤ exp(-(max t 0)^2/2)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_compact.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.gordon_bilinear_compact",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "designMeasure_eq_map / designMeasure_apply / gaussNormMean_eq / gaussWidth_eq",
+  "kind": "lean_decl",
+  "statement": "design = map of stdGaussianOn (Fin k × Fin finrank) under designEquiv; norm-mean and width in coordinates",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape_bridge.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.designMeasure_eq_map",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ },
+ {
+  "name": "gordonEscapeStatement",
+  "kind": "lean_decl",
+  "statement": "∀ E [fin-dim inner product, Borel], GordonEscapeStatement E (A04's exact Prop)",
+  "prose_status": "proved",
+  "lean_status": "formalized",
+  "file": "tighter/gordon_escape.lean",
+  "declaration_name": "EllipsoidFitting.TighterWindow.gordonEscapeStatement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "remaining_assumptions": []
+ }
+]

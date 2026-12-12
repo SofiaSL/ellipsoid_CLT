@@ -1,0 +1,55 @@
+{
+ "C007": {
+  "E_cosT": "exp(-1/2)",
+  "E_T2cosT": "0",
+  "E_f": "0",
+  "E_T2f": "1",
+  "E_f2": "-1 + cosh(1)",
+  "f_range": [
+   -0.6487212707001282,
+   2.648721270700128
+  ]
+ },
+ "C012": {
+  "ER_inv": [
+   "1/(d - 2)",
+   "1/((d - 4)*(d - 2))",
+   "1/((d - 6)*(d - 4)*(d - 2))",
+   "1/((d - 8)*(d - 6)*(d - 4)*(d - 2))"
+  ],
+  "a": "d*(d + 2)/((d - 4)*(d - 2))",
+  "b": "-2*sqrt(2)*sqrt(d)*(d + 2)/((d - 4)*(d - 2))",
+  "c": "(d + 2)*(d + 4)/((d - 4)*(d - 2))",
+  "r": "-2*sqrt(2)/sqrt(d)",
+  "nu": "(d + 2)/(d - 2)",
+  "mean_psi_plus_nu_equals_nu": true,
+  "second_moment": "(d + 2)**2*(3*d - 8)/((d - 8)*(d - 6)*(d - 2))",
+  "second_moment_matches_claim": true,
+  "var_psi": "2*(d - 4)*(d + 2)**2*(d + 4)/((d - 8)*(d - 6)*(d - 2)**2)",
+  "var_psi_matches_claim": true,
+  "var_psi_series": "2 + 44*t + 552*t**2 + O(t**3)",
+  "nu_series": "1 + 4*t + 8*t**2 + O(t**3)"
+ },
+ "weighted_identity_exact": true,
+ "semicircle": {
+  "positive_first_moment": "2*sqrt(2)/(3*pi)",
+  "minus2_times_square": "-16/(9*pi**2)",
+  "equals_minus_kappa": true
+ },
+ "width_positivity": {
+  "sigma2_over_kappa2_minus_2": 2.7860067676343863,
+  "sigma2_minus_2kappa2": 0.09039358747801307
+ },
+ "PSD_energy_variance": {
+  "chebyshev_partial_sum": 5.2422778764281555,
+  "VarF_over_d2": 0.6552847345535194,
+  "claimed": 0.6552847345693511,
+  "VarV_over_d2": 0.15528473455351943,
+  "claimed_V": 0.1552847345693511,
+  "a1_a2_a3": [
+   "16/(3*pi)",
+   "1",
+   "16/(15*pi)"
+  ]
+ }
+}

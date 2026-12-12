@@ -1,0 +1,17 @@
+'EllipsoidFitting.TighterWindow.colBound_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.colBound_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.colBound_of_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.bilin_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.colBound_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.count_nine_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@colBound_gaussian : ∀ {C0 : ℝ},
+  0 < C0 →
+    ∃ C,
+      0 < C ∧
+        ∃ φ,
+          Filter.Tendsto φ Filter.atTop (nhds 0) ∧
+            ∀ (d N : ℕ),
+              N ≤ d * d →
+                (stdGaussianSample d N)
+                    {v | ∃ I, ↑I.card ≤ C0 * ↑d * Real.log ↑d ∧ ¬ColBound v I (C ^ 2 * ↑d * Real.log ↑d ^ 2)} ≤
+                  φ d

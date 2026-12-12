@@ -1,0 +1,142 @@
+{
+ "schema_version": "ellipsoid-slack-attempt/1.0",
+ "agent_tag": "B-upper-certificate",
+ "route": "UPPER side via an explicit dual certificate y (sum y_i=0, M=sum y_i g_i g_i^T, lambda_min(M)>=kappa_d*Tr(M)/d) in the actual rank-one model, combined with D1/D2 and the accepted concentration A1.",
+ "verdict": "quantified_obstruction",
+ "proved_slack": null,
+ "failure_probability": null,
+ "theorem": {
+  "N1_exact_certificate_duality": {
+   "model": "deterministic (any g_1..g_m in R^d with I not in W)",
+   "status": "proved",
+   "statement": "Let W={sum_i y_i g_i g_i^T : sum_i y_i=0} and L={X in Sym_d : X perpendicular to W, Tr X=d}, which is exactly the set of common-level X with Tr X=d. Assume I is not in W (true almost surely for m-1<D=d(d+1)/2), so L is nonempty, and let tau=sup_{X in L} lambda_min(X). Then tau=min{c*d : M in W, c in R, M+c*I PSD, Tr M+c*d=1}, and the minimum is attained. Consequently, if tau<0 there is y with sum y_i=0 and kappa(y):=d*lambda_min(M(y))/Tr M(y) satisfying kappa/(1-kappa)=-tau exactly; together with D1, sup_y kappa(y)/(1-kappa(y)) = -tau whenever tau<0, and no certificate with kappa>0 exists when tau>=0.",
+   "corollary": "For every kappa in (0,1): {exists y with kappa(y)>=kappa} = {tau_act <= -kappa/(1-kappa)} up to the null event {I in W}. Thus the certificate route is lossless but is exactly as hard as the upper threshold: an explicit y succeeds at m_plus with kappa_d >> d^(-1/4)*sqrt(log d) only if it is within a constant factor of the optimal certificate, whose reference-model value is of order f (REF8: tau_ref(m_plus)<-f/4)."
+  },
+  "upper_side_actual_model": "No new actual-model statement is proved. The actual upper endpoint (no fit at m_plus for f=d^(-1/8), or for any explicit f=d^(-c) or (log d)^(-c)) remains unproved in this package."
+ },
+ "proof": {
+  "N1": [
+   "Step 1 (common level = orthogonality). X has g_i^T X g_i=c for all i iff <g_i g_i^T-g_j g_j^T,X>=0 for all i,j iff X is orthogonal to W, since W is spanned by the differences g_i g_i^T-g_j g_j^T. So L is the set of common-level X with Tr X=d. L is nonempty iff I is not in W: if I=sum y_i g_i g_i^T with sum y_i=0 then Tr X=<I,X>=0 on W-perp; conversely if I is not in W, the orthogonal projection of I onto W-perp is nonzero and a rescaling lies in L. Also tau<=1 since lambda_min(X)<=Tr X/d.",
+   "Step 2 (variational form). lambda_min(X)=min_{P in Pcal}<P,X>, Pcal={P PSD, Tr P=1}, a compact convex set. The map (P,X)->Tr(PX) is bilinear and continuous; L is convex. Sion's minimax theorem (one compact convex set suffices) gives tau=sup_{X in L} min_{P in Pcal}<P,X> = inf_{P in Pcal} h(P), h(P)=sup_{X in L}<P,X>.",
+   "Step 3 (inner sup). Write L=X0+E with E=W-perp intersected with I-perp, X0 in L. Then h(P)=+infinity unless P is orthogonal to E, i.e. P in E-perp=W+R*I, in which case h(P)=<P,X0>. If P=M+c*I with M in W then <P,X0>=<M,X0>+c*Tr X0=c*d. Hence tau=inf{c*d : M in W, M+c*I in Pcal}, and the constraint Tr P=1 reads Tr M+c*d=1. The decomposition P=M+cI is unique because I is not in W.",
+   "Step 4 (attainment). h is a supremum of continuous functions, hence lower semicontinuous on the compact set Pcal, and h(P)>=<P,X1>>=lambda_min(X1)>-infinity for any fixed X1 in L, while h(P)<infinity for P=I/d (h(I/d)=1). A lower semicontinuous function on a compact set attains its infimum, so a minimizer (M*,c*) exists with c*d=tau.",
+   "Step 5 (converse certificate). Suppose tau<0. Then c*=tau/d<0 and M*+c*I PSD gives mu:=lambda_min(M*)>=-c*=|tau|/d>0, and Tr M*=1-c*d=1+|tau|. Write M*=sum y_i g_i g_i^T with sum y_i=0. Then kappa=d*mu/Tr M*>=|tau|/(1+|tau|), i.e. kappa/(1-kappa)>=|tau|. D1 gives the reverse, tau<=-kappa/(1-kappa) for every certificate, so the supremum of kappa/(1-kappa) over certificates equals -tau and is attained. If tau>=0, D1 shows no certificate with lambda_min(M)>0 exists. The corollary follows because kappa->kappa/(1-kappa) is increasing."
+  ],
+  "why_explicit_certificates_were_not_closed": "Steps H1-H2 below (heuristic plus diagnostics) show the two natural explicit families, radial y and linear projection certificates P_W(B), fail at m near d^2/4 by constant factors, and nonlinear certificates (alternating projection, AMP or iterative polynomial constructions) are needed. I could not carry the spectral analysis of a nonlinear certificate in the rank-one model to any explicit rate in this run."
+ },
+ "dependencies": [
+  {
+   "id": "D1",
+   "locator": "ellipsoid_clt_answers/endpoint_mean/ellipsoid_upper_transfer_response.json, new_estimates[D1]",
+   "status": "inherited, deterministic, re-checked",
+   "normalization": "Tr M=sum y_i R_i, kappa=d*lambda_min(M)/Tr M; same normalization as N1."
+  },
+  {
+   "id": "D2",
+   "locator": "same file, new_estimates[D2]",
+   "status": "inherited implication, actual model",
+   "normalization": "needs kappa_d with C*L/(sqrt(d)*kappa_d^2)<p, i.e. kappa_d >> d^(-1/4)*sqrt(L)."
+  },
+  {
+   "id": "A1",
+   "locator": "ellipsoid_upper_transfer_audit_and_ridge_handoff.json accepted_inputs[A1]",
+   "status": "inherited (accepted), actual model"
+  },
+  {
+   "id": "REF8",
+   "locator": "ellipsoid_reference_closure_and_transfer.json complete_reference_proof[REF8] and corrected_reference_theorem",
+   "status": "inherited, Gaussian-angular reference only",
+   "use": "Via N1 applied to the reference rows, the optimal reference certificate at m_plus has kappa/(1-kappa)>f/4 w.h.p.; this calibrates the target kappa_d~f/4 but transfers nothing to the actual model."
+  },
+  {
+   "id": "Sion",
+   "locator": "M. Sion, On general minimax theorems, Pacific J. Math. 8 (1958), Thm 3.4 / Cor 3.3",
+   "status": "standard",
+   "check": "requires one compact convex set (Pcal) and a function continuous and quasi-convex/quasi-concave in each argument; a bilinear function qualifies."
+  },
+  {
+   "id": "LIT1",
+   "locator": "arXiv:2608.12415 (Aug 2026), Thm 1.2 and Remark 1.3; Def 3.3, Prop 3.4-3.5 (dual iterative construction), Lemma 4.3, Lemma 4.10, Appendices A.1 and B.4",
+   "status": "external, NOT audited here; I read the HTML excerpt only",
+   "content": "Claims no fit for m>=(1+eps)d^2/4 with probability 1-o(1), eps=1/poly(log log d) explicitly unoptimized. The refutation is a dual witness Lambda=(I-Pi_perp I)+c_R*Rcal+Z, built by an iterative graph-matrix construction W_{i+1}=W_i+Delta_{i+1}, Delta_{i+1}=(1/gamma)Pi_S H_i-H_i, with output (1/C_F)F(W)-Pi_S_perp I and c_R^2=rho*(1-rho(1-C_F^2))/C_F^2, rho=(1-gamma)/gamma, gamma=2m/d^2. Graph-matrix errors are poly(t)/sqrt(d) for degree t<=d^delta (Lemma 4.3). This is exactly an explicit nonlinear certificate of the type the brief requests, but its slack is far weaker than d^(-1/8) and I could not see in the excerpt which step loses (the truncation and slack section was not in the text I read)."
+  },
+  {
+   "id": "LIT2",
+   "locator": "arXiv:2608.10184 (Aug 2026), abstract",
+   "status": "external, not audited",
+   "content": "Claims UNSAT for liminf m/d^2>1/4 without a spectral restriction. Method: low-rank spectral head plus a Schatten-3 diffuse bulk, Gaussianized conditionally on the head, then projected Gordon escape. No explicit rate is stated in the abstract."
+  },
+  {
+   "id": "LIT3",
+   "locator": "arXiv:2608.27372 (Aug 2026), abstract",
+   "status": "external, not audited",
+   "content": "Claims a fourth-moment universal sharp threshold, equal to 1/4 for Gaussian data, together with the optimal squared fitting error in the UNSAT regime. No explicit rate is stated in the abstract."
+  },
+  {
+   "id": "LIT4",
+   "locator": "arXiv:2310.05787 (Bandeira-Maillard)",
+   "status": "external",
+   "content": "Approximate fitting threshold 1/4 with bounded axes, no rate (already noted in the prior response)."
+  }
+ ],
+ "new_lemmas": [
+  {
+   "id": "N1",
+   "model": "deterministic",
+   "status": "proved",
+   "summary": "Exact strong duality between the hard margin and the best certificate: sup kappa/(1-kappa)=-tau, attained. The certificate route is lossless but no easier."
+  },
+  {
+   "id": "H1",
+   "model": "Haar-subspace heuristic, with actual-model numerics as diagnostics",
+   "status": "heuristic",
+   "summary": "Linear projection certificate M=P_W(I), the element of W nearest to I. If W behaves like a Haar subspace of dimension alpha*D, alpha=(m-1)/D, then P_W(I)-alpha*I has Frobenius norm^2 about alpha(1-alpha)d and is approximately GOE-like. So lambda_min(P_W(I)) is about alpha-2*sqrt(alpha(1-alpha)), positive iff alpha>4/5, i.e. m>(2/5)d^2 instead of d^2/4. At m_plus, alpha is about 1/2 and lambda_min is about -1/2 with Tr/d about 1/2, so kappa is about -1. Any certificate that is a fixed linear image of a data-independent target therefore fails at the sharp threshold by a constant factor in m.",
+   "diagnostic": "Actual model, 3 samples each. d=50: m=0.25d^2 (alpha=.489) gives kappa_proj in {-0.74,-0.89,-0.98} and lambda_min in {-0.37,-0.46,-0.50}, against a Haar prediction of -0.51. m=0.40d^2 (alpha=.784) gives kappa_proj in {0.065,-0.003,-0.011}, against a Haar lambda_min prediction of -0.04 that crosses zero at alpha=0.8. m=0.45d^2 gives kappa_proj about 0.31. d=30 is similar."
+  },
+  {
+   "id": "H2",
+   "model": "actual rank-one; Cauchy-Schwarz step rigorous, semicircle edge heuristic",
+   "status": "heuristic",
+   "summary": "Every radial certificate y_i=phi(R_i) with sum y_i=0 fails. Write a_i=y_i R_i. The scalar part is Sum a_i/d=Sum y_i(R_i-d)/d<=||y||*sqrt(2dm)(1+o(1))/d, which is rigorous by Cauchy-Schwarz and S=md(1+o(1)). The angular part Z=sum a_i(u_i u_i^T-I/d) has E[Z^2|radii]=((d-1)/d^2)*Sum a_i^2*I, so its semicircle edge is about 2*sqrt(Sum a_i^2/d), about 2*sqrt(d)*||y||. Positivity would need 2dm>4d^3, i.e. m>2d^2>D. Radial certificates fail by a factor of about 8 in m, consistent with the handoff's ||Z||_op~d^2."
+  },
+  {
+   "id": "H3",
+   "model": "actual rank-one, numerics only",
+   "status": "diagnostic",
+   "summary": "A nonlinear certificate succeeds where linear ones fail. Alternating projection between the affine set {M in W, Tr M=d} and {lambda_min>=0.05} at d=30 reaches lambda_min=0.05 (the cap) for m=0.30d^2 and 0.35d^2 in 2/2 runs, and for m=0.25d^2 in 1/2 runs (the other run reached -0.146). At m=0.20d^2 the best values are -0.45 and -0.32. The projection certificate has kappa about -0.5 at m=0.30d^2. This is consistent with a threshold near d^2/4 and shows that the certificate must be a nonlinear function of the data."
+  }
+ ],
+ "remaining_gaps": [
+  {
+   "gap": "G1 (first exact missing estimate)",
+   "needed": "At m=m_plus, f=d^(-1/8): an explicit data-measurable y with sum y_i=0 and P(lambda_min(M(y))>=kappa_d*Tr M(y)/d)>=p, where kappa_d>=C_p*d^(-1/4)*sqrt(log d) (D2). Equivalently, by N1, P(tau_act(m_plus)<=-2*kappa_d)>=p.",
+   "proved": "In the actual model at m=(1+f)d^2/4 for any f->0, nothing in this package. Even a fixed f=epsilon is open here: no explicit certificate has been analyzed below m=D=d(d+1)/2, where no fit holds trivially by dimension counting.",
+   "exponent_gap": "Needed kappa_d >> d^(-1/4+o(1)), with target about d^(-1/8)/4. Proved: no positive kappa at any m<D. The external claim LIT1 would give eps=1/poly(log log d) if accepted, which is still not d^(-c) or (log d)^(-c)."
+  },
+  {
+   "gap": "G2 (route-specific)",
+   "needed": "For a nonlinear certificate M=F(W)-correction of LIT1 type, or an alternating-projection/AMP certificate, the total operator-norm error from polynomial truncation of the PSD-making function, the image-constraint corrections and the graph-matrix norm terms must be o(f)=o(d^(-1/8)) on the scale where lambda_min is about f. LIT1 Lemma 4.3 gives poly(t)/sqrt(d) for degree t<=d^delta. That would suffice if degree t=poly(1/f)=d^(O(1/8)) and polynomially many iterations gave accuracy f with constants polynomial in t. I could not verify where LIT1 loses to 1/poly(log log d).",
+   "status": "open"
+  },
+  {
+   "gap": "G3",
+   "needed": "A rigorous version of H1 (spectral edge of P_W(I) in the rank-one model). It is not needed for the upper side, but would turn the linear-certificate obstruction from heuristic into proved.",
+   "status": "open"
+  }
+ ],
+ "audit": [
+  "N1 Step 2: Sion needs compactness of only one set. Pcal is compact. L is unbounded, which is allowed. Checked.",
+  "N1 Step 3: E-perp=(W-perp intersected with I-perp)-perp=W+R*I holds in finite dimensions (closure is automatic). Checked. Uniqueness of c uses I not in W, an almost-sure event for m-1<D; m_plus is about d^2/4<D.",
+  "N1 Step 4: finiteness of tau from below holds because L is nonempty. Attainment uses lower semicontinuity on a compact set. Checked.",
+  "Possible objection: N1 makes D2 trivially an 'iff', so the certificate route contributes nothing beyond the hard margin. That is the point of N1, and it is the reason for the verdict. A certificate helps only if it is analyzable, which H1-H2 show fails for linear and radial constructions.",
+  "H1-H3 are heuristics and diagnostics only (small d, few samples). They are not used in any proved claim.",
+  "LIT1-LIT3 are external preprints read only at abstract or excerpt level. They are not relabeled as proved and are not used in N1. If the coordinator accepts LIT1 after audit, it gives an upper side with f=1/poly(log log d) and failure o(1), with no explicit rate, which is weaker than the brief's target.",
+  "Privacy: no user or project details were sent in literature lookups."
+ ],
+ "recommended_next": [
+  "Audit LIT1 (arXiv:2608.12415) Section 6, Appendix A.1 and Appendix B.4 for the step producing eps=1/poly(log log d). Determine whether the polynomial degree t and the iteration count can be taken as d^(c) with poly(t)/sqrt(d) errors. That is the most direct path to an explicit certificate with f=d^(-c). Target: total certificate error o(d^(-1/8)) at kappa about f/4.",
+  "Alternatively audit LIT2 (arXiv:2608.10184), whose projected Gordon escape on the Schatten-3 bulk is structurally close to the accepted reference CGMT argument (REF2-REF8). Its head/bulk split is a candidate replacement for the missing spike exclusion (O3 in the prior response). Extract explicit rates.",
+  "Do not pursue radial or linear-projection certificates further; H1-H2 indicate constant-factor failure at d^2/4."
+ ],
+ "numerics_scripts": "/tmp/claude-1000/-home-sofia/04da219f-bd7b-462d-8e78-7237ffecd9d9/scratchpad/Bcert/proj.py and alt.py (2 threads)"
+}

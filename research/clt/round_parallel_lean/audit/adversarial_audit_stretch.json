@@ -1,0 +1,108 @@
+{
+ "auditor": "A09",
+ "target": "A08 stretch_report.md, ledger_A08.json, report_A08.json",
+ "primary_source": "Koehler-Sohn arXiv:2608.27372v1 (downloaded and read: Thm 2.9 (24)-(27), Lemmas 2.10-2.12, Cor 2.13, Sec 2.2.3, Sec 4.1 Lemma 4.1/4.2, Props 2.14/2.16 proofs, Sec 4.3 Lemma 4.3 (73)-(76))",
+ "verdict": "accept_with_corrections",
+ "first_invalid_step": "None found that invalidates a proved claim. The weakest steps are labeling/scope: (i) the window is conditional on GAP_G, FIT_G, LOO_RESIDUAL, EXACT, which must be stated and valid at f=K d^(-1/8) with the f-dependent box a=f/98, b=2450/f (b ~ d^(1/8)); T1's versions were derived for f ~ d^(-1/14) and their f-uniformity is not checked by A08; (ii) the log-free (C/d) Rademacher bound is specific to Gaussian points g_i ~ N(0,I) and does not reproduce KS's universality setting.",
+ "per_step_checks": [
+  {
+   "locator": "Notation: S^(i)=sigma^2(theta^(i),b^(i)), lambda=2/d",
+   "status": "verified",
+   "note": "KS S^(i)=lambda_Sigma||theta^(i)||^2+(b^(i))^2 with theta the Frobenius-isometric vec of R in D (not shifted); for Gaussian points Cov(vec W)=(2/d)Id so lambda_Sigma=2/d and E(<Z,R>-b)^2=sigma^2 for both W and G."
+  },
+  {
+   "locator": "Sec 1 anchor inequality (A1),(A2)",
+   "status": "verified",
+   "note": "F^(i)(I,0)=Y^(i)+2beta since (2/d)||I||_F^2=2, B(I)=0; all terms nonneg. (2n/m)(Y+2beta)<=2.1Y+5 for beta<=1, n>=101 checked."
+  },
+  {
+   "locator": "Sec 2 moments / Paley-Zygmund",
+   "status": "verified",
+   "note": "Degree<=2 Gaussian polynomial: ||X||_4<=3||X||_2; (3a+b)^2<=10(a^2+b^2) gives E f^4<=100; PZ gives P(|f|>=1/2)>=(9/16)/100 per row law."
+  },
+  {
+   "locator": "Lemma C: E||sum eps_j Z_j||_op<=C1 sqrt(m), i.e. E||n^-1 sum eps_j Z_j||_op<=C/d",
+   "status": "verified",
+   "note": "E||sum eps X||<=2E||sum X|| for independent centered X (LT Lemma 6.3); Vershynin HDP Thm 4.7.1: E||sum_{j<=m}(g_j g_j^T-I)||<=C(sqrt(md)+d); /sqrt d gives C(sqrt m+sqrt d)<=C sqrt m for m>=d. G-part: sum eps_j G_j =law sqrt|J_G| G, E||G||_op<=C (entry var 1/d off-diag). With m~d^2/4: (1/n)E||.||~2/sqrt n=4/d, consistent with A08's numerics (heuristic only). KS (73) indeed has C sqrt(log d)/d from matrix Bernstein with truncation for generic regular features; the log d in KS Lemma 2.12 enters only through threshold sigma^2>=A log d forced by (74). Confirmed in source."
+  },
+  {
+   "locator": "Lemma B (non-iid small ball): steps 1-6",
+   "status": "verified",
+   "note": "phi 4-Lipschitz, phi(0)=0, t^2>=phi(t)/16; bounded differences 1/m so McDiarmid exp(-2 s^2 m)=exp(-q0^2 m/8) at s=q0/4; symmetrization (vdV-W 2.3.1) valid for independent non-identically distributed rows; LT contraction with absolute value factor 2*4; total 16. Rademacher term: nuclear-operator duality with ||R||_*=Tr R=d on R_d and sigma>=sqrt A gives <=C1 d/(sqrt(A m)) <= 3C1/sqrt A for m>=d^2/6; b-term <= m^(-1/2). No identical-distribution use. Replaces KM15 Thm 2.1 (stated for iid) by a self-contained argument, which is necessary and correct."
+  },
+  {
+   "locator": "Anchor event P((1/m)sum X_j>3)<=C/m^2",
+   "status": "verified",
+   "note": "E X_j=2 for both laws; uniformly bounded 4th central moments; fourth-moment Markov."
+  },
+  {
+   "locator": "Main Lemma: S^(i)<=A' on E_i; E(S^(i))^2<=A'^2+C(1+beta^-2)/m",
+   "status": "verified",
+   "note": "beta<=1: c_sb S<=8.15<9; beta>1: S<=3.5. Bad event: E[S^2 1_{E^c}]<=(E(2+Y/beta)^4)^(1/2) P(E^c)^(1/2)<=C(1+beta^-2)(e^(-cm)+C/m^2)^(1/2)<=C(1+beta^-2)/m. Uniform over hybrid pattern, i, D subset R_d^o convex with I in D, B>=0 with B(I)=0, gamma>=0, beta>0, any sublevel point. Explicit."
+  },
+  {
+   "locator": "Sec 2 log-free ridge removal 0<=Phi_W(R_d^o;beta)-Phi_W(R_d^o)<=C beta, failure e^(-cn)+C/n^2",
+   "status": "verified",
+   "note": "Same as KS proof of Lemma 2.12 with A log d replaced by A (allowed by Lemma C). Closure minimizer exists (bias explicit, R_d compact); sigma^2(R*,b*)<=max(A,3/c_sb)."
+  },
+  {
+   "locator": "Sec 2 LOO byproduct and residual monotonicity",
+   "status": "verified",
+   "note": "Monotonicity: add F^(i)(xhat)+q(xhat)<=F^(i)(x^(i))+q(x^(i)) and F^(i)(x^(i))<=F^(i)(xhat). Union bound n*C/m^2 = C/n (correct order). The further claim ||y||_inf<=C sqrt L being beta-robust is plausible: conditional Hanson-Wright needs ||R^(i)||_op/sqrt d small, which holds on the box (||R||_op<=2450/f=O(d^(1/8))) but NOT on R_d^o generally; status plausible_unverified for that sentence."
+  },
+  {
+   "locator": "Sec 3: Lambda_ref used only in (37)",
+   "status": "verified",
+   "note": "Checked KS Sec 2.2.3 and Sec 4.1: (38) uses only (F1); (39) via Lemma 4.2 uses n gamma>=n0 and yields Cgamma^(-1/2)n^(-3/2)(1+S^2) pointwise; Prop 2.16 uses only (64) and (F2); Efron-Stein uses (36),(38) and E S^2. Lambda_ref appears only via (37) and the final absorption. Hence mean<=C[(n gamma)^(-1/2)(1+M_2)+beta^(-1)n^(-1)sqrt(dim V)(tau/lambda+1)M_1], Var<=C M_2/n."
+  },
+  {
+   "locator": "Sec 3 scale arithmetic sqrt(dim V)(tau/lambda+1)/n<=C d^(-1/2)",
+   "status": "verified",
+   "note": "dim V=D-1<=d^2, tau<=C d^(-1/2) (KS Prop 2.6), lambda=2/d: d*d^(1/2)/d^2. KS Cor 2.13 writes the same as O(tau_d+d^(-1))."
+  },
+  {
+   "locator": "Sec 3 conditional status of KS internals",
+   "status": "plausible_unverified",
+   "note": "KS Props 2.14 (38),(39), Lemma 4.2, Prop 2.16, Prop 2.6 are cited, not re-proved; I read the proofs and found no hidden dependence on Lambda_ref, beta<=1, or identical distribution beyond hybrid structure KS already use. Keep labeled conditional/cited."
+  },
+  {
+   "locator": "Sec 4 rate arithmetic beta=d^(-1/4), gamma=d^(-4/3)L^(-2/3), eps=1/n",
+   "status": "verified",
+   "note": "(n gamma)^(-1/2)~d^(-1/3)L^(1/3); gamma*d*log n~d^(-1/3)L^(1/3) (B+ has theta=d; box barrier 2d); beta^(-1)d^(-1/2)=d^(-1/4); ridge C beta=d^(-1/4). Total C* d^(-1/4). beta=d^(-1/4) is optimal for beta+beta^(-1)d^(-1/2). n gamma->infinity. Note: handoff candidate wrote gamma=d^(-4/3)L^(+2/3); either sign gives o(d^(-1/4)); A08's choice is KS's."
+  },
+  {
+   "locator": "Sec 4 UNSAT chain and gap",
+   "status": "verified",
+   "note": "Phi_W(R\u00b0)>=Phi_W(R\u00b0;beta)-C beta >= Phi_W(R\u00b0,B+;beta,gamma)-eps F_W(I,0;beta)-gamma d log n (KS Lemma 2.11 with B(I)=0) >= Phi_G(R\u00b0,B+;beta,gamma)-err >= Phi_G(R\u00b0)-err (B,ridge>=0). Quadratic gap: f^2/98 > C* d^(-1/4) iff K^2>98 C*. Correct direction and scale."
+  },
+  {
+   "locator": "Sec 4 UNSAT failure budget",
+   "status": "verified",
+   "note": "Chebyshev C/(n h^2)=C d^(-3/2) at h=d^(-1/4); Markov 3/(nh)~d^(-7/4); ridge e^(-cn)+C/n^2; GAP_G exp(-f^2 d^2/392)=exp(-c d^(7/4)). Total C d^(-3/2)."
+  },
+  {
+   "locator": "Sec 4 SAT chain",
+   "status": "plausible_unverified",
+   "note": "Comparison step on f-dependent box is covered (KS constants depend only on K_feat; barrier parameter 2d independent of a,b; B_{a,b}(I)=0). ||y||_2<=C d^(7/8) correct. But FIT_G (witness ||R_G||_F<=25 sqrt d strictly inside box), LOO_RESIDUAL and EXACT (||Delta_y||_op<=C(sqrt beta+L^(9/2)d^(-1/2))) are T1 hypotheses whose validity at f=K d^(-1/8) and box upper edge 2450/f must be re-checked; p_T unquantified."
+  },
+  {
+   "locator": "Consistency with fluctuation scale",
+   "status": "verified",
+   "note": "Var Phi_G<=C/n gives std ~1/d << gap f^2=K^2 d^(-1/4); window d^(-1/8) (absolute half-width ~d^(15/8)) is far above any O(1/d)-relative fluctuation scale; no contradiction with program inputs found. The method cannot go below f~d^(-1/2) anyway."
+  },
+  {
+   "locator": "Sec 6 obstruction claim (binding term beta^-1 d^-1/2 from ||Q^(i)||<=(2 beta lambda)^-1)",
+   "status": "plausible_unverified",
+   "note": "Correct that this is the binding term of the method as written; tightness 'for this method' is heuristic, not a lower bound."
+  }
+ ],
+ "corrections": [
+  "Label Lemma C/Lemma B/ridge removal as specific to Gaussian points g_i~N(0,I_d) (Gaussian covariance estimation), not KS's general universality class.",
+  "The sentence 'LOO_RESIDUAL is beta-robust by Section 2' should be restricted to the spectral box (needs ||R^(i)||_op = o(sqrt(d/L))); label plausible/conditional.",
+  "The SAT-side window must list as explicit hypotheses versions of FIT_G, LOO_RESIDUAL and EXACT valid uniformly for f in [K d^(-1/8), f_T1] with box (f/98, 2450/f); T1's statements are not automatically sufficient.",
+  "Section 3 comparison should be stated as a modified Theorem 2.9 with M_1,M_2 in place of Lambda_ref, labeled conditional on cited KS internals (not a printed KS statement).",
+  "Note gamma sign: report uses d^(-4/3)L^(-2/3), the handoff candidate wrote L^(+2/3); both work, state which is used.",
+  "Cross-check with A03 lower proof (audited): FIT_G (0<f<=1, fd>=72), LOO_RESIDUAL (needs f sqrt d>=sqrt L) and EXACT positivity (needs C(sqrt beta+L^(9/2)d^(-1/2))<=f/196) are stated for general f, so with beta=d^(-1/4) they transfer to f=K d^(-1/8) after redoing A03's Sec. 3 balances at the new beta; this must be written out, not assumed."
+ ],
+ "corrected_statement": "Proved (prose, Gaussian points): uniformly over hybrid W/G arrays, deleted rows, convex D subset R_d^o with I in D, barriers B>=0 with B(I)=0, gamma>=0, beta>0: E(S^(i))^2<=C(1+beta^-2 d^-2); and 0<=Phi_W(R_d^o;beta)-Phi_W(R_d^o)<=C beta off probability e^(-cn)+C/n^2. Conditional on KS Props 2.14(38)-(39), Lemma 4.2, Prop 2.16, Prop 2.6 (read, no Lambda_ref dependence found): |E Phi_W-E Phi_G|(D,B;beta,gamma)<=C[(n gamma)^(-1/2)+beta^(-1)d^(-1/2)], Var<=C/n, for beta>=1/d, n gamma>=n0. UNSAT side: conditional additionally on GAP_G, no fit at n>=(1+K d^(-1/8))mu_d except with probability C d^(-3/2). SAT side at f=K d^(-1/8): conditional additionally on FIT_G, LOO_RESIDUAL, EXACT valid at that f and box; p_T unquantified. Not formalized."
+}

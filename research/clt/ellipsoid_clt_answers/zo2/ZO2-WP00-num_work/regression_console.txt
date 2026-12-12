@@ -1,0 +1,81 @@
+{
+  "hessian_regressions": [
+    {
+      "d": 2,
+      "rotated": false,
+      "spectrum": [
+        0.0,
+        1.0
+      ],
+      "true_directional_hessian": -0.46211715726000996,
+      "finite_difference": -0.46211715725312064,
+      "original_directional_hessian": -0.6535323512024064,
+      "fixed_gradient_derivative_error": 6.889322445857715e-12,
+      "metric_sandwich_lower_min_eigenvalue": 0.0,
+      "metric_sandwich_upper_min_eigenvalue": 0.0
+    },
+    {
+      "d": 4,
+      "rotated": true,
+      "spectrum": [
+        -0.7,
+        -0.1,
+        0.4,
+        1.3
+      ],
+      "true_directional_hessian": -0.29157952159267575,
+      "finite_difference": -0.2915795215833797,
+      "original_directional_hessian": -0.40830188065885764,
+      "fixed_gradient_derivative_error": 1.618041509621815e-11,
+      "metric_sandwich_lower_min_eigenvalue": -3.980158307306993e-17,
+      "metric_sandwich_upper_min_eigenvalue": -1.4034270122456452e-16
+    },
+    {
+      "d": 4,
+      "rotated": true,
+      "spectrum": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "true_directional_hessian": -0.25,
+      "finite_difference": -0.2500000000135062,
+      "original_directional_hessian": -0.3368922957205188,
+      "fixed_gradient_derivative_error": 2.5922841023741468e-11,
+      "metric_sandwich_lower_min_eigenvalue": -2.8944502775255853e-17,
+      "metric_sandwich_upper_min_eigenvalue": -1.0757764413220296e-16
+    }
+  ],
+  "spread_counterexamples": [
+    {
+      "d": 16,
+      "d_purity": 1.6000000000000005,
+      "d_operator_norm": 4.0,
+      "rare_spike_second_moment": 14.0625
+    },
+    {
+      "d": 64,
+      "d_purity": 1.7777777777777812,
+      "d_operator_norm": 8.0,
+      "rare_spike_second_moment": 62.015625
+    },
+    {
+      "d": 256,
+      "d_purity": 1.882352941176484,
+      "d_operator_norm": 16.0,
+      "rare_spike_second_moment": 254.00390625
+    },
+    {
+      "d": 1024,
+      "d_purity": 1.9393939393939867,
+      "d_operator_norm": 32.0,
+      "rare_spike_second_moment": 1022.0009765625
+    }
+  ],
+  "resampling_counterexample": {
+    "true_second_moment": 4.0,
+    "diagonal_sum": 2
+  },
+  "scope": "Deterministic algebra/numerical differentiation only; no full SDP reruns or asymptotic proof."
+}

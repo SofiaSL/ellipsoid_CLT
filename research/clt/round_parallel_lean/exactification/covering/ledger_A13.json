@@ -1,0 +1,148 @@
+{
+ "worker_id": "A13",
+ "items": [
+  {
+   "name": "nucCoveringHyp_holds",
+   "kind": "lean_decl",
+   "statement": "NucCoveringHyp (A12, tighter/exact_tower_conditional.lean), Ccov = exp(6600/c0^2)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_final.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.nucCoveringHyp_holds",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ltNuclearCovering_ratio",
+   "kind": "lean_decl",
+   "statement": "(p q : ℕ) (hpq : 1 ≤ p + q) {γ ρ : ℝ} (hγ : 0 < γ) (hρ : 1 ≤ ρ) : LtNuclearCovering p q (γ * ρ) γ ⌊exp (3300 * (p + q) * ρ)⌋₊",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ltNuclearCovering_ratio",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "ltNuclearCovering_of_le_pow",
+   "kind": "lean_decl",
+   "statement": "(p q : ℕ) {R γ : ℝ} (hR : 0 < R) (hγ : 0 < γ) (k : ℕ) (hk : R ≤ γ * 4 ^ k) : LtNuclearCovering p q R γ ⌊2 ^ (k + 1) * exp ((2 + 128 / 3) * Mop p q ^ 2 * R / γ)⌋₊",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.ltNuclearCovering_of_le_pow",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "matGauss_shift",
+   "kind": "lean_decl",
+   "statement": "ofReal (exp (-(msq x)/2)) * matGauss p q S ≤ matGauss p q {y | y + x ∈ S} for measurable symmetric S",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_gauss.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.matGauss_shift",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "matGauss_map_add",
+   "kind": "lean_decl",
+   "statement": "Cameron–Martin: (matGauss p q).map (· + x) = withDensity (ofReal (exp (mdot x y - msq x / 2)))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_gauss.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.matGauss_map_add",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "matGauss_tail",
+   "kind": "lean_decl",
+   "statement": "msq θ ≤ 1 → 0 ≤ t → matGauss p q {y | t ≤ mdot θ y} ≤ ofReal (exp (-(t^2)/2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_gauss.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.matGauss_tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "sudakov_card",
+   "kind": "lean_decl",
+   "statement": "dual Sudakov packing: f-ε-separated family in Frobenius ball radius r has card ≤ 2 exp(2M²r²/ε²) given IsCovGauge f and 1/2 ≤ μ{f ≤ M}",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_sudakov.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sudakov_card",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "sudakov_net",
+   "kind": "lean_decl",
+   "statement": "f-net inside any subset of a Frobenius ball, same size",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_sudakov.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.sudakov_net",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "cov_of_diam",
+   "kind": "lean_decl",
+   "statement": "iterated dual Sudakov covering of K with msq(x-y) ≤ 2R f(x-y), K ⊆ ball(0,R)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_sudakov.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.cov_of_diam",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "opN_median",
+   "kind": "lean_decl",
+   "statement": "(1/2 : ℝ≥0∞) ≤ matGauss p q {y | opN y ≤ Mop p q}, Mop = 2√(2((p+q)log 9+log 2))",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.opN_median",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "msq_le_of_rectNucLe",
+   "kind": "lean_decl",
+   "statement": "RectNucLe (of X) s → msq X ≤ s * opN X",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.msq_le_of_rectNucLe",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "colSq_le_opN_sq",
+   "kind": "lean_decl",
+   "statement": "ltCol (of X) j ⬝ᵥ ltCol (of X) j ≤ opN X ^ 2",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.colSq_le_opN_sq",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  },
+  {
+   "name": "opN_isCovGauge",
+   "kind": "lean_decl",
+   "statement": "IsCovGauge opN (subadditive, even, homogeneous, continuous)",
+   "prose_status": "proved",
+   "lean_status": "formalized",
+   "file": "tighter/exact_covering_opnorm.lean",
+   "declaration_name": "EllipsoidFitting.TighterWindow.opN_isCovGauge",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "remaining_assumptions": []
+  }
+ ]
+}

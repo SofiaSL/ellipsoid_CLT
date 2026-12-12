@@ -1,0 +1,850 @@
+{
+  "pairs": 450,
+  "retry_records": 0,
+  "fit": "Separate probits for both models at every d. Midpoint in n equals center + 0.5.",
+  "gap_definition": "(actual midpoint - radial midpoint) / d",
+  "bootstrap_method": "Within each (d,n), resample pairs of outcomes together, independently across sample sizes.",
+  "bootstrap_seed": 432701,
+  "joint_count_axes": {
+    "rows": "actual",
+    "columns": "radial",
+    "order": [
+      "infeasible",
+      "feasible",
+      "unknown"
+    ]
+  },
+  "dimensions": [
+    {
+      "d": 96,
+      "grid": [
+        {
+          "n": 2256,
+          "offset": -0.5,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              5,
+              23,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 2280,
+          "offset": -0.25,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              8,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 2304,
+          "offset": 0.0,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              9,
+              4,
+              0
+            ],
+            [
+              10,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 2328,
+          "offset": 0.25,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              13,
+              1,
+              0
+            ],
+            [
+              13,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 2352,
+          "offset": 0.5,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              20,
+              3,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "fits": {
+        "actual": {
+          "status": "ok",
+          "d": 96,
+          "sample_count": 150,
+          "grid_points": 5,
+          "mixed_grid_points": 5,
+          "center": 2320.7805297248315,
+          "center_se": 5.748359354480236,
+          "center_interval_95_approx": [
+            2309.513952419856,
+            2332.0471070298067
+          ],
+          "beta": 0.17479718463366206,
+          "beta_se": 0.05987874327583579,
+          "beta_interval_95_approx": [
+            0.05743700437350398,
+            0.29215736489382016
+          ],
+          "width": 47.461501632976436,
+          "width_over_d": 0.49439064201017124,
+          "width_over_d_se": 0.08586597383202285,
+          "width_over_d_interval_95_approx": [
+            0.35174926696228104,
+            0.6948759524591683
+          ],
+          "cov_beta_log_width": [
+            [
+              0.00358546389629345,
+              0.0035844274250022476
+            ],
+            [
+              0.003584427425002248,
+              0.030164887928570437
+            ]
+          ],
+          "continuity_correction": 0.5,
+          "deviance": 1.9389846841186227,
+          "deviance_dof": 3,
+          "lack_of_fit_pvalue_approx": 0.5851667330198176,
+          "hessian_condition": 9.850238547411193,
+          "gradient_inf_norm": 4.563773998503925e-09,
+          "fitted_probabilities": [
+            {
+              "n": 2256,
+              "p": 0.9155027298050149
+            },
+            {
+              "n": 2280,
+              "p": 0.8077865967195723
+            },
+            {
+              "n": 2304,
+              "p": 0.6421067345311267
+            },
+            {
+              "n": 2328,
+              "p": 0.4437069572904276
+            },
+            {
+              "n": 2352,
+              "p": 0.25873498699081987
+            }
+          ],
+          "warnings": [
+            "The grid does not span both shoulders of the transition; widen it before extrapolating.",
+            "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+          ],
+          "empirical_50pct_bracket_n": [
+            2328,
+            2352
+          ],
+          "midpoint_n": 2321.2805297248315,
+          "midpoint_in_grid": true
+        },
+        "radial": {
+          "status": "ok",
+          "d": 96,
+          "sample_count": 150,
+          "grid_points": 5,
+          "mixed_grid_points": 5,
+          "center": 2290.7602728599795,
+          "center_se": 4.826965587155547,
+          "center_interval_95_approx": [
+            2281.2995941545405,
+            2300.2209515654185
+          ],
+          "beta": -0.1379138243752148,
+          "beta_se": 0.05028089153287028,
+          "beta_interval_95_approx": [
+            -0.2364625608902055,
+            -0.03936508786022409
+          ],
+          "width": 40.09803099999882,
+          "width_over_d": 0.41768782291665435,
+          "width_over_d_se": 0.06393300370706564,
+          "width_over_d_interval_95_approx": [
+            0.30943072176000175,
+            0.5638196376252844
+          ],
+          "cov_beta_log_width": [
+            [
+              0.0025281680533402657,
+              -0.0018154931890734625
+            ],
+            [
+              -0.0018154931890734629,
+              0.023428613586762077
+            ]
+          ],
+          "continuity_correction": 0.5,
+          "deviance": 1.130339107716992,
+          "deviance_dof": 3,
+          "lack_of_fit_pvalue_approx": 0.7697556072072954,
+          "hessian_condition": 9.944656858485303,
+          "gradient_inf_norm": 2.549148622412159e-07,
+          "fitted_probabilities": [
+            {
+              "n": 2256,
+              "p": 0.810394701683641
+            },
+            {
+              "n": 2280,
+              "p": 0.6105752309940073
+            },
+            {
+              "n": 2304,
+              "p": 0.375350743633704
+            },
+            {
+              "n": 2328,
+              "p": 0.1797685061727532
+            },
+            {
+              "n": 2352,
+              "p": 0.06491396321651952
+            }
+          ],
+          "warnings": [
+            "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+          ],
+          "empirical_50pct_bracket_n": [
+            2280,
+            2304
+          ],
+          "midpoint_n": 2291.2602728599795,
+          "midpoint_in_grid": true
+        }
+      },
+      "status": "ok",
+      "gap_over_d": 0.31271100900887683,
+      "both_crossings_empirically_bracketed": true,
+      "paired_bootstrap": {
+        "requested": 5000,
+        "successful": 5000,
+        "interval_95_gap_over_d": [
+          0.17311127465744022,
+          0.4776386350575478
+        ]
+      }
+    },
+    {
+      "d": 128,
+      "grid": [
+        {
+          "n": 4032,
+          "offset": -0.5,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              22,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 4064,
+          "offset": -0.25,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 4096,
+          "offset": 0.0,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              8,
+              6,
+              0
+            ],
+            [
+              7,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 4128,
+          "offset": 0.25,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              20,
+              2,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 4160,
+          "offset": 0.5,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              25,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "fits": {
+        "actual": {
+          "status": "ok",
+          "d": 128,
+          "sample_count": 150,
+          "grid_points": 5,
+          "mixed_grid_points": 5,
+          "center": 4107.324413321569,
+          "center_se": 5.473626956140672,
+          "center_interval_95_approx": [
+            4096.596301622726,
+            4118.052525020413
+          ],
+          "beta": 0.08847197907476032,
+          "beta_se": 0.042762710594849,
+          "beta_interval_95_approx": [
+            0.0046586064275468825,
+            0.17228535172197373
+          ],
+          "width": 44.6019895279928,
+          "width_over_d": 0.34845304318744375,
+          "width_over_d_se": 0.04837396783563248,
+          "width_over_d_interval_95_approx": [
+            0.26544605219251044,
+            0.45741694895704454
+          ],
+          "cov_beta_log_width": [
+            [
+              0.0018286494174188106,
+              0.0006251951093896343
+            ],
+            [
+              0.0006251951093896342,
+              0.019272359999751295
+            ]
+          ],
+          "continuity_correction": 0.5,
+          "deviance": 4.469992913791344,
+          "deviance_dof": 3,
+          "lack_of_fit_pvalue_approx": 0.21498251880291727,
+          "hessian_condition": 10.682085959098105,
+          "gradient_inf_norm": 1.2726915915538224e-08,
+          "fitted_probabilities": [
+            {
+              "n": 4032,
+              "p": 0.9554367114573278
+            },
+            {
+              "n": 4064,
+              "p": 0.8370895396358935
+            },
+            {
+              "n": 4096,
+              "p": 0.6045374642311899
+            },
+            {
+              "n": 4128,
+              "p": 0.32550942600351207
+            },
+            {
+              "n": 4160,
+              "p": 0.12103992264324459
+            }
+          ],
+          "warnings": [
+            "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+          ],
+          "empirical_50pct_bracket_n": [
+            4096,
+            4128
+          ],
+          "midpoint_n": 4107.824413321569,
+          "midpoint_in_grid": true
+        },
+        "radial": {
+          "status": "ok",
+          "d": 128,
+          "sample_count": 150,
+          "grid_points": 5,
+          "mixed_grid_points": 4,
+          "center": 4085.226704738863,
+          "center_se": 5.588542706385666,
+          "center_interval_95_approx": [
+            4074.273362308283,
+            4096.180047169443
+          ],
+          "beta": -0.08416636922763257,
+          "beta_se": 0.043660489893638015,
+          "beta_interval_95_approx": [
+            -0.16973935696653808,
+            0.001406618511272953
+          ],
+          "width": 46.4095090760088,
+          "width_over_d": 0.36257428965631877,
+          "width_over_d_se": 0.05190802666436128,
+          "width_over_d_interval_95_approx": [
+            0.27386375060980717,
+            0.4800201385800948
+          ],
+          "cov_beta_log_width": [
+            [
+              0.0019062383777524673,
+              -0.00043827124143397563
+            ],
+            [
+              -0.00043827124143397563,
+              0.02049627920631593
+            ]
+          ],
+          "continuity_correction": 0.5,
+          "deviance": 6.187805806315708,
+          "deviance_dof": 3,
+          "lack_of_fit_pvalue_approx": 0.10282211413623285,
+          "hessian_condition": 10.816224695786262,
+          "gradient_inf_norm": 1.157386368346057e-06,
+          "fitted_probabilities": [
+            {
+              "n": 4032,
+              "p": 0.8764997916108619
+            },
+            {
+              "n": 4064,
+              "p": 0.6801620543128956
+            },
+            {
+              "n": 4096,
+              "p": 0.412405343461014
+            },
+            {
+              "n": 4128,
+              "p": 0.18118042850004284
+            },
+            {
+              "n": 4160,
+              "p": 0.05475609137771105
+            }
+          ],
+          "warnings": [
+            "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+          ],
+          "empirical_50pct_bracket_n": [
+            4064,
+            4128
+          ],
+          "midpoint_n": 4085.726704738863,
+          "midpoint_in_grid": true
+        }
+      },
+      "status": "ok",
+      "gap_over_d": 0.17263834830239289,
+      "both_crossings_empirically_bracketed": true,
+      "paired_bootstrap": {
+        "requested": 5000,
+        "successful": 5000,
+        "interval_95_gap_over_d": [
+          0.0649060446117934,
+          0.2901347800146523
+        ]
+      }
+    },
+    {
+      "d": 160,
+      "grid": [
+        {
+          "n": 6320,
+          "offset": -0.5,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              29,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 6360,
+          "offset": -0.25,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              0,
+              9,
+              0
+            ],
+            [
+              8,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 6400,
+          "offset": 0.0,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              13,
+              0,
+              0
+            ],
+            [
+              9,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 6440,
+          "offset": 0.25,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              17,
+              5,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "n": 6480,
+          "offset": 0.5,
+          "pairs": 30,
+          "joint_counts": [
+            [
+              24,
+              0,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "fits": {
+        "actual": {
+          "status": "ok",
+          "d": 160,
+          "sample_count": 150,
+          "grid_points": 5,
+          "mixed_grid_points": 5,
+          "center": 6409.361144995499,
+          "center_se": 7.75975942306459,
+          "center_interval_95_approx": [
+            6394.152295997597,
+            6424.569993993401
+          ],
+          "beta": 0.05850715622186737,
+          "beta_se": 0.04849849639415369,
+          "beta_interval_95_approx": [
+            -0.036548150015019536,
+            0.15356246245875427
+          ],
+          "width": 66.79411253435778,
+          "width_over_d": 0.41746320333973613,
+          "width_over_d_se": 0.06356255758647575,
+          "width_over_d_interval_95_approx": [
+            0.30975266317050154,
+            0.5626280153941563
+          ],
+          "cov_beta_log_width": [
+            [
+              0.002352104152493739,
+              0.0006094579320968749
+            ],
+            [
+              0.0006094579320968749,
+              0.02318282329342367
+            ]
+          ],
+          "continuity_correction": 0.5,
+          "deviance": 3.445944795062786,
+          "deviance_dof": 3,
+          "lack_of_fit_pvalue_approx": 0.3278408677327302,
+          "hessian_condition": 9.93906430905443,
+          "gradient_inf_norm": 1.4087857748507226e-10,
+          "fitted_probabilities": [
+            {
+              "n": 6320,
+              "p": 0.9107431236227586
+            },
+            {
+              "n": 6360,
+              "p": 0.7723143007677914
+            },
+            {
+              "n": 6400,
+              "p": 0.5586845616215232
+            },
+            {
+              "n": 6440,
+              "p": 0.3259154143487783
+            },
+            {
+              "n": 6480,
+              "p": 0.14684172199618373
+            }
+          ],
+          "warnings": [
+            "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+          ],
+          "empirical_50pct_bracket_n": [
+            6400,
+            6440
+          ],
+          "midpoint_n": 6409.861144995499,
+          "midpoint_in_grid": true
+        },
+        "radial": {
+          "status": "ok",
+          "d": 160,
+          "sample_count": 150,
+          "grid_points": 5,
+          "mixed_grid_points": 5,
+          "center": 6392.198383855493,
+          "center_se": 6.574233747228924,
+          "center_interval_95_approx": [
+            6379.313122484978,
+            6405.08364522601
+          ],
+          "beta": -0.0487601009031641,
+          "beta_se": 0.04108896092018077,
+          "beta_interval_95_approx": [
+            -0.12929298446889217,
+            0.031772782662563975
+          ],
+          "width": 53.1293392183005,
+          "width_over_d": 0.3320583701143781,
+          "width_over_d_se": 0.04557543730771916,
+          "width_over_d_interval_95_approx": [
+            0.25373824284703633,
+            0.43455318333503307
+          ],
+          "cov_beta_log_width": [
+            [
+              0.0016883027095001425,
+              -0.0005552022882974265
+            ],
+            [
+              -0.0005552022882974265,
+              0.018837914667481737
+            ]
+          ],
+          "continuity_correction": 0.5,
+          "deviance": 6.727918875751541,
+          "deviance_dof": 3,
+          "lack_of_fit_pvalue_approx": 0.08109455983792117,
+          "hessian_condition": 11.288592064183073,
+          "gradient_inf_norm": 1.2327675262567532e-09,
+          "fitted_probabilities": [
+            {
+              "n": 6320,
+              "p": 0.9143953478891018
+            },
+            {
+              "n": 6360,
+              "p": 0.7308707877734952
+            },
+            {
+              "n": 6400,
+              "p": 0.44534507995295
+            },
+            {
+              "n": 6440,
+              "p": 0.1866495540273122
+            },
+            {
+              "n": 6480,
+              "p": 0.050171780575292806
+            }
+          ],
+          "warnings": [
+            "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+          ],
+          "empirical_50pct_bracket_n": [
+            6360,
+            6400
+          ],
+          "midpoint_n": 6392.698383855493,
+          "midpoint_in_grid": true
+        }
+      },
+      "status": "ok",
+      "gap_over_d": 0.10726725712503146,
+      "both_crossings_empirically_bracketed": true,
+      "paired_bootstrap": {
+        "requested": 5000,
+        "successful": 5000,
+        "interval_95_gap_over_d": [
+          0.0004307931512416449,
+          0.22486522073088494
+        ]
+      }
+    }
+  ],
+  "equal_weight_average_across_measured_dimensions": {
+    "gap_over_d": 0.19753887147876706,
+    "interval_95": [
+      0.12865718238858095,
+      0.27430361398767605
+    ],
+    "successful": 5000
+  }
+}

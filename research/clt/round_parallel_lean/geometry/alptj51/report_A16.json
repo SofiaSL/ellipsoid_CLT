@@ -1,0 +1,75 @@
+{
+ "worker_id": "A16",
+ "summary": "Took over from A04. Following the A09 audit, introduced ALPTJ51c (A04's ALPTJ51 plus coordinatewise centering ∀ i k, ∫ x k ∂ν i = 0) and proved the feature rows centered. Did steps 1, 2, 3 and 5 of ALPTJ_PLAN; W2 did step 4 (colBound_gaussian, unconditional) by delegation. Final windows take the single hypothesis ALPTJ51c. Nothing depends on ALPTJ33. Uniform-in-m statements apply ALPTJ only at the maximal sample size and reach smaller m by subsample monotonicity (prob_mono_of_restrict).",
+ "proved": [
+  "step 1: θ=min(ρ,1/8), c=K'√n; √(m/n)ℓ ≤ 3ρ, ℓ ≥ L/8; C=max 48 (9C₀²R+3C₀+24), c=1/8",
+  "feature rows centered",
+  "step 2, 3, 5 as in ALPTJ_PLAN"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.alptj33Boundedc_of_51c",
+   "type": "ALPTJ51c → ∀ {R : ℝ}, 0 ≤ R → ∃ C c, 0 < C ∧ 0 < c ∧ ALPTJ33Boundedc R C c"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.integral_featVec",
+   "type": "∀ {d} (k : Fin (d*d)), ∫ x, x k ∂(Measure.map featVec (stdGaussianPoint d)) = 0"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj51c",
+   "type": "ALPTJ51c → KSFrobUpperHyp"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.prob_not_gram51",
+   "type": "see tighter/alptj51_consumers_44_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c_col",
+   "type": "ALPTJ51c → ColBoundGaussianHyp → KS44UniformLog2Hyp"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.colBoundGaussianHyp_holds",
+   "type": "ColBoundGaussianHyp"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c",
+   "type": "ALPTJ51c → KS44UniformLog2Hyp"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_of_alptj51c",
+   "type": "ALPTJ51c → ∃ K, 0 < K ∧ RelativeWindow (fK K)"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj51c",
+   "type": "ALPTJ51c → RelativeWindow fun d => ↑d ^ (-(1 / 15))"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.stretch_window_of_alptj51c",
+   "type": "ALPTJ51c → ∃ K', 0 < K' ∧ RelativeWindow fun d => K' * ↑d ^ (-(1 / 8))"
+  }
+ ],
+ "axiom_output": "all: [propext, Classical.choice, Quot.sound]; see round_parallel_lean/geometry/alptj51/axioms_A16.txt",
+ "build_command": "flock <scratchpad>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.alptj51_consumers_windows_conditional",
+ "exit_code": 0,
+ "files": [
+  "tighter/alptj51_consumers.lean",
+  "tighter/alptj51_consumers_bounded_conditional.lean",
+  "tighter/alptj51_consumers_frob_conditional.lean",
+  "tighter/alptj51_consumers_44_conditional.lean",
+  "tighter/alptj51_consumers_final_conditional.lean",
+  "tighter/alptj51_consumers_windows_conditional.lean"
+ ],
+ "conditional": [
+  "ALPTJ51c (ALPTJ Thm 5.1 (5.1), r=1, centered rows) is the only hypothesis of the final windows"
+ ],
+ "open_gaps": [
+  "ALPTJ51c itself (W1-W3: L2-L9)"
+ ],
+ "interface_offers": [
+  "def ALPTJ51c (tighter.alptj51_consumers): centering hypothesis (∀ i k, ∫ x, x k ∂(ν i) = 0) inserted before the Psi1Le hypothesis; given to W3 and W1 (W1 built adapter hcent_of_coord)",
+  "def ColBoundGaussianHyp; def ALPTJ33Boundedc"
+ ],
+ "interface_requests": [
+  "Coordinator: tighter/main.lean / solution_tighter may import tighter.alptj51_consumers_windows_conditional for the ALPTJ51c-only windows"
+ ]
+}

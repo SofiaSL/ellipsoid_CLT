@@ -1,0 +1,30 @@
+'EllipsoidFitting.TighterWindow.alptj51c_of_alptj51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.alptj33Boundedc_of_51c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.integral_featVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj51c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.prob_not_gram51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.two_sided_window_of_alptj51c_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj51c_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.stretch_window_of_alptj51c_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.colBound_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.colBoundGaussianHyp_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.two_sided_window_of_alptj51c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipsoidFitting.TighterWindow.two_sided_window_one_fifteenth_of_alptj51c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipsoidFitting.TighterWindow.stretch_window_of_alptj51c' depends on axioms: [propext, Classical.choice, Quot.sound]
+two_sided_window_of_alptj51c : ALPTJ51c → ∃ K, 0 < K ∧ RelativeWindow (fK K)
+two_sided_window_one_fifteenth_of_alptj51c : ALPTJ51c → RelativeWindow fun d => ↑d ^ (-(1 / 15))
+stretch_window_of_alptj51c : ALPTJ51c → ∃ K', 0 < K' ∧ RelativeWindow fun d => K' * ↑d ^ (-(1 / 8))

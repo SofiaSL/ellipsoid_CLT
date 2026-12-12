@@ -1,0 +1,608 @@
+{
+  "center_parameter": "beta_d = (c_d - d^2/4)/d",
+  "continuity_correction": 0.5,
+  "dimensions": [
+    {
+      "d": 16,
+      "fit": {
+        "beta": 0.22468924176733956,
+        "beta_interval_95_approx": [
+          0.10838318424515034,
+          0.34099529928952876
+        ],
+        "beta_se": 0.05934091566967382,
+        "bootstrap": {
+          "beta_interval_95_approx": [
+            0.12264380915566014,
+            0.33639721216739366
+          ],
+          "method": "Independent within-n nonparametric bootstrap of binary outcomes.",
+          "requested": 100,
+          "small_bootstrap_warning": "Fewer than 200 resamples gives a rough percentile interval.",
+          "successful": 100,
+          "width_over_d_interval_95_approx": [
+            0.3660845917672118,
+            0.6451544711355145
+          ]
+        },
+        "center": 67.59502786827743,
+        "center_interval_95_approx": [
+          65.73413094792241,
+          69.45592478863246
+        ],
+        "center_se": 0.9494546507147811,
+        "continuity_correction": 0.5,
+        "cov_beta_log_width": [
+          [
+            0.0035213442725153393,
+            0.0003100676889794116
+          ],
+          [
+            0.00031006768897941163,
+            0.022037115494317673
+          ]
+        ],
+        "d": 16,
+        "deviance": 2.5353606101824084,
+        "deviance_dof": 3,
+        "fitted_probabilities": [
+          {
+            "n": 56,
+            "p": 0.9365599580199604
+          },
+          {
+            "n": 64,
+            "p": 0.6973647208779484
+          },
+          {
+            "n": 68,
+            "p": 0.5047846110961809
+          },
+          {
+            "n": 72,
+            "p": 0.3110596180871317
+          },
+          {
+            "n": 80,
+            "p": 0.06647959264060566
+          }
+        ],
+        "gradient_inf_norm": 2.7203920285689364e-08,
+        "grid_points": 5,
+        "hessian_condition": 6.268869600190717,
+        "lack_of_fit_pvalue_approx": 0.4689345102313287,
+        "mixed_grid_points": 5,
+        "sample_count": 150,
+        "status": "ok",
+        "warnings": [
+          "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+        ],
+        "width": 7.923261651912554,
+        "width_over_d": 0.49520385324453464,
+        "width_over_d_interval_95_approx": [
+          0.3701893915296767,
+          0.6624362066533602
+        ],
+        "width_over_d_se": 0.0735125333116165
+      },
+      "grid": [
+        {
+          "d": 16,
+          "empirical_probability_bounds": [
+            0.9,
+            0.9
+          ],
+          "feasible": 27,
+          "infeasible": 3,
+          "n": 56,
+          "probability_interval_95_approx": [
+            0.7437891742081593,
+            0.9654001112526658
+          ],
+          "t": -0.5,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 16,
+          "empirical_probability_bounds": [
+            0.7666666666666667,
+            0.7666666666666667
+          ],
+          "feasible": 23,
+          "infeasible": 7,
+          "n": 64,
+          "probability_interval_95_approx": [
+            0.5907167384187784,
+            0.8820761185551049
+          ],
+          "t": 0.0,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 16,
+          "empirical_probability_bounds": [
+            0.4666666666666667,
+            0.4666666666666667
+          ],
+          "feasible": 14,
+          "infeasible": 16,
+          "n": 68,
+          "probability_interval_95_approx": [
+            0.3023238890769976,
+            0.638577003801267
+          ],
+          "t": 0.25,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 16,
+          "empirical_probability_bounds": [
+            0.36666666666666664,
+            0.36666666666666664
+          ],
+          "feasible": 11,
+          "infeasible": 19,
+          "n": 72,
+          "probability_interval_95_approx": [
+            0.21873920806100708,
+            0.5448643634520511
+          ],
+          "t": 0.5,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 16,
+          "empirical_probability_bounds": [
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "feasible": 1,
+          "infeasible": 29,
+          "n": 80,
+          "probability_interval_95_approx": [
+            0.005908590381612455,
+            0.16670390991409173
+          ],
+          "t": 1.0,
+          "total": 30,
+          "unknown": 0
+        }
+      ]
+    },
+    {
+      "d": 32,
+      "fit": {
+        "beta": 0.07448406035782544,
+        "beta_interval_95_approx": [
+          -0.03477234784252002,
+          0.1837404685581709
+        ],
+        "beta_se": 0.05574408971906937,
+        "bootstrap": {
+          "beta_interval_95_approx": [
+            -0.03785157164578923,
+            0.19805542601510087
+          ],
+          "method": "Independent within-n nonparametric bootstrap of binary outcomes.",
+          "requested": 100,
+          "small_bootstrap_warning": "Fewer than 200 resamples gives a rough percentile interval.",
+          "successful": 100,
+          "width_over_d_interval_95_approx": [
+            0.28493032912984967,
+            0.5510367318946742
+          ]
+        },
+        "center": 258.3834899314504,
+        "center_interval_95_approx": [
+          254.88728486903935,
+          261.87969499386145
+        ],
+        "center_se": 1.7838108710102198,
+        "continuity_correction": 0.5,
+        "cov_beta_log_width": [
+          [
+            0.0031074035386076553,
+            -0.0012108790321350717
+          ],
+          [
+            -0.0012108790321350717,
+            0.021889962234235838
+          ]
+        ],
+        "d": 32,
+        "deviance": 2.361428662788285,
+        "deviance_dof": 3,
+        "fitted_probabilities": [
+          {
+            "n": 240,
+            "p": 0.9088563796257892
+          },
+          {
+            "n": 256,
+            "p": 0.5806910296366926
+          },
+          {
+            "n": 264,
+            "p": 0.3589075547051058
+          },
+          {
+            "n": 272,
+            "p": 0.17711325801277777
+          },
+          {
+            "n": 288,
+            "p": 0.019866865889888577
+          }
+        ],
+        "gradient_inf_norm": 4.466444835156312e-09,
+        "grid_points": 5,
+        "hessian_condition": 7.250875990628328,
+        "lack_of_fit_pvalue_approx": 0.5008550474354214,
+        "mixed_grid_points": 4,
+        "sample_count": 150,
+        "status": "ok",
+        "warnings": [
+          "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+        ],
+        "width": 14.158239588288124,
+        "width_over_d": 0.4424449871340039,
+        "width_over_d_interval_95_approx": [
+          0.33107152184228095,
+          0.5912848243506301
+        ],
+        "width_over_d_se": 0.06546087183055004
+      },
+      "grid": [
+        {
+          "d": 32,
+          "empirical_probability_bounds": [
+            0.8666666666666667,
+            0.8666666666666667
+          ],
+          "feasible": 26,
+          "infeasible": 4,
+          "n": 240,
+          "probability_interval_95_approx": [
+            0.7031867331796371,
+            0.9469034451594525
+          ],
+          "t": -0.5,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 32,
+          "empirical_probability_bounds": [
+            0.6333333333333333,
+            0.6333333333333333
+          ],
+          "feasible": 19,
+          "infeasible": 11,
+          "n": 256,
+          "probability_interval_95_approx": [
+            0.4551356365479487,
+            0.7812607919389929
+          ],
+          "t": 0.0,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 32,
+          "empirical_probability_bounds": [
+            0.4,
+            0.4
+          ],
+          "feasible": 12,
+          "infeasible": 18,
+          "n": 264,
+          "probability_interval_95_approx": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "t": 0.25,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 32,
+          "empirical_probability_bounds": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "feasible": 5,
+          "infeasible": 25,
+          "n": 272,
+          "probability_interval_95_approx": [
+            0.0733654237184855,
+            0.3356435050641603
+          ],
+          "t": 0.5,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 32,
+          "empirical_probability_bounds": [
+            0.0,
+            0.0
+          ],
+          "feasible": 0,
+          "infeasible": 30,
+          "n": 288,
+          "probability_interval_95_approx": [
+            0.0,
+            0.11351339317396876
+          ],
+          "t": 1.0,
+          "total": 30,
+          "unknown": 0
+        }
+      ]
+    },
+    {
+      "d": 64,
+      "fit": {
+        "beta": 0.05296712414507559,
+        "beta_interval_95_approx": [
+          -0.056405969948953964,
+          0.16234021823910513
+        ],
+        "beta_se": 0.05580362443226027,
+        "bootstrap": {
+          "beta_interval_95_approx": [
+            -0.03874397216419656,
+            0.16549642907793397
+          ],
+          "method": "Independent within-n nonparametric bootstrap of binary outcomes.",
+          "requested": 100,
+          "small_bootstrap_warning": "Fewer than 200 resamples gives a rough percentile interval.",
+          "successful": 100,
+          "width_over_d_interval_95_approx": [
+            0.33325267821438576,
+            0.5360225177863736
+          ]
+        },
+        "center": 1027.389895945285,
+        "center_interval_95_approx": [
+          1020.3900179232669,
+          1034.3897739673027
+        ],
+        "center_se": 3.5714319636646574,
+        "continuity_correction": 0.5,
+        "cov_beta_log_width": [
+          [
+            0.003114044499776756,
+            -0.001703371478470732
+          ],
+          [
+            -0.0017033714784707322,
+            0.02249468649162979
+          ]
+        ],
+        "d": 64,
+        "deviance": 1.9405922943099938,
+        "deviance_dof": 3,
+        "fitted_probabilities": [
+          {
+            "n": 992,
+            "p": 0.9015762873474364
+          },
+          {
+            "n": 1024,
+            "p": 0.5556222118108607
+          },
+          {
+            "n": 1040,
+            "p": 0.33160911370528345
+          },
+          {
+            "n": 1056,
+            "p": 0.15604949511772592
+          },
+          {
+            "n": 1088,
+            "p": 0.015327054548360183
+          }
+        ],
+        "gradient_inf_norm": 8.404261026179171e-08,
+        "grid_points": 5,
+        "hessian_condition": 7.635629641405414,
+        "lack_of_fit_pvalue_approx": 0.5848280852003565,
+        "mixed_grid_points": 4,
+        "sample_count": 150,
+        "status": "ok",
+        "warnings": [
+          "Some cells have fewer than five observations of one outcome; asymptotic fit diagnostics can be inaccurate."
+        ],
+        "width": 27.809001601097837,
+        "width_over_d": 0.4345156500171537,
+        "width_over_d_interval_95_approx": [
+          0.32384729117820715,
+          0.5830027153320679
+        ],
+        "width_over_d_se": 0.06516965103967705
+      },
+      "grid": [
+        {
+          "d": 64,
+          "empirical_probability_bounds": [
+            0.9,
+            0.9
+          ],
+          "feasible": 27,
+          "infeasible": 3,
+          "n": 992,
+          "probability_interval_95_approx": [
+            0.7437891742081593,
+            0.9654001112526658
+          ],
+          "t": -0.5,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 64,
+          "empirical_probability_bounds": [
+            0.5,
+            0.5
+          ],
+          "feasible": 15,
+          "infeasible": 15,
+          "n": 1024,
+          "probability_interval_95_approx": [
+            0.33154125640533766,
+            0.6684587435946623
+          ],
+          "t": 0.0,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 64,
+          "empirical_probability_bounds": [
+            0.4,
+            0.4
+          ],
+          "feasible": 12,
+          "infeasible": 18,
+          "n": 1040,
+          "probability_interval_95_approx": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "t": 0.25,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 64,
+          "empirical_probability_bounds": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "feasible": 5,
+          "infeasible": 25,
+          "n": 1056,
+          "probability_interval_95_approx": [
+            0.0733654237184855,
+            0.3356435050641603
+          ],
+          "t": 0.5,
+          "total": 30,
+          "unknown": 0
+        },
+        {
+          "d": 64,
+          "empirical_probability_bounds": [
+            0.0,
+            0.0
+          ],
+          "feasible": 0,
+          "infeasible": 30,
+          "n": 1088,
+          "probability_interval_95_approx": [
+            0.0,
+            0.11351339317396876
+          ],
+          "t": 1.0,
+          "total": 30,
+          "unknown": 0
+        }
+      ]
+    }
+  ],
+  "finite_size_models": {
+    "beta": {
+      "linear_inverse_d": {
+        "chi_square": 0.26137013442607615,
+        "coefficients_in_powers_of_inverse_d": [
+          -0.02166309783258573,
+          3.804231370786958
+        ],
+        "condition_number": 4.391509053449732,
+        "degrees_of_freedom": 1,
+        "dimensions": [
+          16,
+          32,
+          64
+        ],
+        "limit": -0.02166309783258573,
+        "limit_interval_95_approx": [
+          -0.15703373603676546,
+          0.11370754037159402
+        ],
+        "limit_se_conditional": 0.06906792128425118,
+        "limit_se_residual_inflated": 0.06906792128425118,
+        "model": "limit + a1/d^1",
+        "residual_variance_inflation": 1.0,
+        "status": "ok",
+        "warning": "Conditional on this finite-size ansatz; the interval does not bound unmodeled finite-size corrections."
+      },
+      "linear_inverse_d_drop_smallest": {
+        "available": 2,
+        "required": 3,
+        "status": "insufficient_dimensions"
+      },
+      "quadratic_inverse_d": {
+        "available": 3,
+        "required": 4,
+        "status": "insufficient_dimensions"
+      }
+    },
+    "width_over_d": {
+      "linear_inverse_d": {
+        "chi_square": 0.02233688275654198,
+        "coefficients_in_powers_of_inverse_d": [
+          0.40852094691596436,
+          1.3345861417556004
+        ],
+        "condition_number": 4.406586065286024,
+        "degrees_of_freedom": 1,
+        "dimensions": [
+          16,
+          32,
+          64
+        ],
+        "limit": 0.40852094691596436,
+        "limit_interval_95_approx": [
+          0.24853743654590307,
+          0.5685044572860256
+        ],
+        "limit_se_conditional": 0.08162573987685019,
+        "limit_se_residual_inflated": 0.08162573987685019,
+        "model": "limit + a1/d^1",
+        "residual_variance_inflation": 1.0,
+        "status": "ok",
+        "warning": "Conditional on this finite-size ansatz; the interval does not bound unmodeled finite-size corrections."
+      },
+      "linear_inverse_d_drop_smallest": {
+        "available": 2,
+        "required": 3,
+        "status": "insufficient_dimensions"
+      },
+      "quadratic_inverse_d": {
+        "available": 3,
+        "required": 4,
+        "status": "insufficient_dimensions"
+      }
+    }
+  },
+  "model": "p_d(n) = Phi((c_d - (n - continuity_correction))/s_d)",
+  "retry_records_not_counted_as_samples": 0,
+  "schema_version": 1,
+  "thresholds": [],
+  "trial_count": 450,
+  "warnings": [
+    "No Gaussian CLT, limiting center, or limiting width is assumed or proved by this analysis.",
+    "All sampling intervals are approximate and pointwise; they exclude solver error, model misspecification, and finite-size extrapolation bias.",
+    "Unknown outcomes are never counted as infeasible and never discarded for the primary dimension-level fit.",
+    "Distinct trial_ids must represent independent random point clouds. Shared-prefix probes require threshold-level analysis, not independent Bernoulli inference.",
+    "Fixed-sample confidence intervals are not valid for arbitrary precision-based optional stopping; use a predetermined production sample count or a confidence-sequence analysis."
+  ],
+  "width_parameter": "s_d/d"
+}

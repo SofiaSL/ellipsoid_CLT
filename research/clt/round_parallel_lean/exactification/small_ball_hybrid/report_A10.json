@@ -1,0 +1,107 @@
+{
+ "worker_id": "A10",
+ "summary": "HybridSmallBallHyp (A08's form, rows j≠i, failure ofReal(Cf·exp(-q0 d))) proved unconditionally: hybridSmallBall / hybridSmallBallHyp with A=10^14, c=1/16384, Cf=2, q0=1/30000000, dR=10000. Route: seed representation of hybridLaw; symmetrization for independent non-identical rows + contraction + operator norms (actual rows: A07 signedCov; reference rows: new Gaussian net bound) give E sup ≤ hybRate; McShane extension + clamp + TIS concentration on the diagonal-energy ball (chi-square bad event exp(-nd/2)); countable dense family; deterministic reduction via population L1 lower bound and Cauchy–Schwarz.",
+ "proved": [
+  "Lemma B (hybrid small ball, constant threshold) in prose and Lean"
+ ],
+ "formalized": [
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBall",
+   "type": "∃ (A c Cf q0 : ℝ) (dR : ℕ), 0 < A ∧ 0 < c ∧ 0 ≤ Cf ∧ 0 < q0 ∧ Stretch.HybridSmallBallHyp A c Cf q0 dR",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp",
+   "type": "Stretch.HybridSmallBallHyp (10 ^ 14) (1 / 16384) 2 (1 / 30000000) 10000",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp_of_expSup",
+   "type": "ExpSupBound → HybridSmallBallHyp (10^14) (1/16384) 2 (1/30000000) 10000 (hypothesis discharged by expSupBound)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_conditional.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Sym.integral_iSup_devFam_le",
+   "type": "E sup over finite normalized family of LOO hybrid L1 deviations ≤ hybRate n d τ (symmetrization for row-dependent families + contraction + operator norms)",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_sym.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Sym.exists_qfBound_gaussSum",
+   "type": "E‖∑ s_j gaussMat(x_j)‖_op ≤ 400√n for |s_j| ≤ 1",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_gopnorm.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Conc.tail_of_lipschitzOn",
+   "type": "F ∈ [0,1], L-Lipschitz on K ⇒ P(E F + P(Kᶜ) + t ≤ F) ≤ P(Kᶜ) + exp(-t²/(2L²))",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_conc.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Tail.tail_iSup_devFam",
+   "type": "per-N tail: P(a < sup devFam) ≤ exp(-nd/2) + exp(-(a/2)²/(2 lipC²))",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_tail.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Lip.abs_devH_sub_le",
+   "type": "|devH x - devH y| ≤ (2ρ+√n)/n ‖x-y‖ on diagEnergy ≤ ρ²",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_lip.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Det.smallBallGoodAbsLOO_of_devZ",
+   "type": "devZ ≤ 1/128 on normalized set ⇒ SmallBallGoodAbsLOO A (1/16384) Z i",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_det.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Laws.*",
+   "type": "seed representation of hybridLaw, flattening to stdGaussianPi, chi-square tail",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_laws.lean"
+  },
+  {
+   "name": "EllipsoidFitting.TighterWindow.Hybrid.Pop.*",
+   "type": "population L1 bounds √S/(2√240) ≤ m ≤ √S for both row types",
+   "axioms": "[propext, Classical.choice, Quot.sound]",
+   "file": "tighter/small_ball_hybrid_pop.lean"
+  }
+ ],
+ "build": {
+  "command": "flock <scratch>/a10_lean.lock flock <scratch>/lean_build.lock env LEAN_NUM_THREADS=12 lake build tighter.small_ball_hybrid",
+  "exit_code": 0,
+  "axiom_check": "scratchpad/a10_ax.lean, exit 0, all [propext, Classical.choice, Quot.sound]"
+ },
+ "conditional": [
+  "tighter/small_ball_hybrid_conditional.lean: hybridSmallBallHyp_of_expSup takes ExpSupBound as an explicit Prop; discharged by expSupBound in tighter/small_ball_hybrid.lean"
+ ],
+ "open_gaps": [],
+ "interface_offers": [
+  "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBall : ∃ (A c Cf q0 : ℝ) (dR : ℕ), 0 < A ∧ 0 < c ∧ 0 ≤ Cf ∧ 0 < q0 ∧ Stretch.HybridSmallBallHyp A c Cf q0 dR (import tighter.small_ball_hybrid)",
+  "EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp : Stretch.HybridSmallBallHyp (10 ^ 14) (1 / 16384) 2 (1 / 30000000) 10000",
+  "Conc.tail_of_lipschitzOn (generic Lipschitz-on-a-set Gaussian tail)",
+  "Sym.symmetrizationH (row-dependent symmetrization)",
+  "Laws.map_flatSeed, Laws.hybridLaw_eq_map"
+ ],
+ "interface_requests": [
+  "Coordinator: tighter/small_ball_hybrid.lean imports tighter/stretch_conditional.lean (A08); if A08 changes HybridSmallBallHyp or hybridLaw the module must be rebuilt."
+ ],
+ "files": [
+  "tighter/small_ball_hybrid_defs.lean",
+  "tighter/small_ball_hybrid_laws.lean",
+  "tighter/small_ball_hybrid_pop.lean",
+  "tighter/small_ball_hybrid_gopnorm.lean",
+  "tighter/small_ball_hybrid_sym.lean",
+  "tighter/small_ball_hybrid_conc.lean",
+  "tighter/small_ball_hybrid_lip.lean",
+  "tighter/small_ball_hybrid_det.lean",
+  "tighter/small_ball_hybrid_tail.lean",
+  "tighter/small_ball_hybrid_conditional.lean",
+  "tighter/small_ball_hybrid.lean"
+ ]
+}
