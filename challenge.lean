@@ -1,4 +1,4 @@
-import roadmap.ellipsoid_clt
+import Ellipsoid.CLT
 
 /-!
 # Gaussian ellipsoid fitting CLT

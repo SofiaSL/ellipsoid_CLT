@@ -1,7 +1,7 @@
 name = "EllipsoidFitting"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["EllipsoidFitting", "EllipsoidFittingProof", "EllipsoidFittingComparator"]
+defaultTargets = ["EllipsoidFittingComparator"]
 # Mathlib is written for the module system; this project is not, which Lake would otherwise flag on
 # every Mathlib import.
 allowNonModules = true
@@ -17,6 +17,12 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+# The public CLT has a self-contained import tree under Ellipsoid/.
+[[lean_lib]]
+name = "Ellipsoid"
+roots = ["Ellipsoid.CLT"]
+globs = ["Ellipsoid.+"]
+
 [[lean_lib]]
 name = "EllipsoidFitting"
 roots = ["main"]
@@ -29,8 +35,7 @@ name = "EllipsoidFittingProof"
 roots = ["proof.all"]
 globs = ["proof.+"]
 
-# The CLT entry point imports its proof dependencies individually.
-# Other research modules in this library can also be built separately.
+# Archived development modules remain available as separate build targets.
 [[lean_lib]]
 name = "EllipsoidFittingRoadmap"
 roots = [

@@ -25,6 +25,18 @@ Its Linux sandbox requires Bubblewrap and permission to create user and
 network namespaces. A namespace error prevents the sandboxed check from
 starting.
 
+To check a trusted local checkout without launching Bubblewrap, use the
+[local replay](../scripts/check_kernel.lean) after building both files.
+
+```bash
+lake env lean --run scripts/check_kernel.lean
+```
+
+It compares the declarations in the public namespace, loads the solution's
+project modules and replays their safe declarations in Lean's kernel with
+Mathlib as the starting environment. It assumes the local compiled files
+are trustworthy. It provides no isolation from untrusted code.
+
 ## Inspect the checks
 
 For a focused build of the pair and a check against the project model, run
@@ -38,28 +50,48 @@ lake env lean scripts/check_main_statements.lean
 The [statement check](../scripts/check_main_statements.lean) pins the sample size,
 prefix interpretation, center, scaling and variance. It prints the fitting
 predicate, Gaussian law and solution axioms. The [axiom audit](../scripts/check_axioms.lean)
-also imports `proof.all` and checks the project and challenge namespaces for
-dependencies beyond `propext`, `Classical.choice` and `Quot.sound`.
+checks all declarations from the solution and its project imports, including
+private declarations. It rejects imports from the earlier proof and checks
+that the CLT depends on the midpoint, score, averaging and final probability
+arguments. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-For the detailed probability estimates and the drift calculation, run
+The active source tree consists of the public pair, [main](../main.lean)
+and [Ellipsoid](../Ellipsoid/). The CLT-specific modules are in
+[CLT](../Ellipsoid/CLT/) and the supporting estimates in
+[Library](../Ellipsoid/Library/). In the full checkout the original modules remain available
+as separate targets. They define many of the same names, so run checks
+of those modules in a separate Lean process.
+
+The full checkout also supports checks on the earlier development.
+These commands use the archived tree and are separate from the CLT replay.
 
 ```bash
+lake build roadmap.ellipsoid_clt
 lake env lean scripts/check_critical_clt.lean
 lake env lean scripts/check_angular_coefficient.lean
 ```
 
-The [interactive proof map](../blueprint/index.html) is self-contained.
-To rebuild its dependency graph and axiom report from the compiled CLT, run
+## Rebuild the blueprint
+
+The [interactive proof map](https://sofia.lc/blog/ellipsoid_blueprint/) is
+served from `ellipsoid_blueprint/`. To build a complete copy from the CLT
+and its imports, run
 
 ```bash
-python3 scripts/replay_blueprint.py --clt --no-package
-python3 blueprint/build.py --require-complete
+python3 scripts/replay_blueprint.py --clt
+python3 ellipsoid_blueprint/build.py --require-complete
 ```
 
-The replay audits the project modules imported by the solution. Its source
-digest ties the report to the checkout. Omitting `--no-package` also writes
-a replay archive. The separate repository-wide replay includes exploratory
-modules outside the CLT proof.
+The replay checks the Lean declarations and records their dependencies
+and axioms in `audit.json`. It also builds `replay.zip` with the standalone
+Lean tree and manuscript. The second command checks the report against
+the current checkout and regenerates the static pages.
+
+Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
+For static hosting, keep `index.html`, `sources.html`, `sections.pdf`,
+`audit.json` and `replay.zip` together under `/blog/ellipsoid_blueprint/`.
+The HTML pages embed their styles and scripts. Use `--no-package` for local
+checks that skip updating the download.
 
 ## Working locally
 

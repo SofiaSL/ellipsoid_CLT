@@ -3,7 +3,7 @@
 How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
 This repository proves the limiting distribution of that number in Lean 4.
 
-[Challenge](challenge.lean) · [Solution](solution.lean) · [Proof outline (PDF)](docs/proof-outline.pdf) · [Interactive proof map](blueprint/index.html)
+[Challenge](challenge.lean) · [Solution](solution.lean) · [Proof outline (PDF)](docs/proof-outline.pdf) · [Interactive proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
 
 ## The theorem
 
@@ -25,7 +25,14 @@ The [comparator](comparator.json) checks one theorem,
 `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`. It has no hypotheses.
 The challenge spells out the sample law, the fitting predicate, the largest
 prefix, the center and the variance. The solution applies the
-[Lean proof](roadmap/ellipsoid_clt.lean) through [`main.lean`](main.lean).
+[Lean proof](Ellipsoid/CLT.lean) through [`main.lean`](main.lean).
+
+The default build uses the files under [Ellipsoid](Ellipsoid/). Start at
+[the final step](Ellipsoid/CLT.lean) and follow the argument back through
+[the fitting profile](Ellipsoid/CLT/rank_one_upper.lean).
+[The proof guide](docs/overview.md) connects the main reductions to the
+[43-page manuscript](research/manuscript/sections.pdf).
+The earlier development remains available in the checkout for comparison.
 
 ## Reading off fitting probabilities
 

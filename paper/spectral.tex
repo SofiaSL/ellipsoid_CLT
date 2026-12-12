@@ -1,0 +1,292 @@
+\subsection{One comparison for both signs of support}\label{p25}
+We turn to the last $r$ equations. A useful way to compare the effects of
+two random matrices on a set is to compare their spectra after removing
+the scalar part. No regularity of the set beyond compactness is needed.
+
+Take a deterministic signed unit vector $w\in\R^r$ and fresh rows $g_i$.
+Use local notation on \S\S\ref{p25}--\ref{p30},
+\[
+ \alpha_i=w_i^2,\quad \beta_i=\sqrt d\,w_i,\quad b=\max_i|\beta_i|,
+ \qquad q=\sum_i\alpha_i\beta_i,\qquad p=\sum_i\alpha_i\beta_i^2 .
+\]
+Thus $q^2\le p\le b^2$. Suppose $b$ is smaller than an absolute constant.
+Let $H=\sqrt{2/d}\,G$ with $G$ standard symmetric as on \S\ref{p2}. Define
+\[
+ A=\frac1{\sqrt2}\sum_i w_i(g_i g_i^\top-I),\quad B=\sqrt{d/2}\, f(H),
+ \qquad f(x)=x+\frac q3(x^2-1)+\frac p4(x^3-2x).
+\]
+For a compact set $0\in T\subset\Ball$, put $m_T(D)=\E h_T(D^\circ)$ with
+$D^\circ=D-(\tau D)I$. We claim
+\begin{equation}\label{eq20}
+ \boxed{|m_T(A)-m_T(B)|\le C(bp+q^2+d^{-1/400})\,m_T(B)+O(d^{-2}).}
+\end{equation}
+Replacing $w$ by $-w$ reverses the skew correction $q$. The constants are
+uniform in $w,T$. For instance if $b\le L^{-490}$, $|q|+p\le L^{-980}$
+and $m_T(B)\le3\sqrt r$, the error is $O(\sqrt d/L^{970})$.
+
+\secname{Why an absolute spectral error works at every rank}
+Put $X=\sqrt{2/d}\,A$. \S\S\ref{p26}--\ref{p28} compare the ordered eigenvalues of
+$X$ and $f(H)$ to within $\eps=C(bp+q^2+d^{-1/300})$ except with
+probability $O(d^{-30})$. We may take the matrices independent.
+Centering costs a factor two. Write $S_k$ for the sum of the $k$ largest
+centered eigenvalues. Since the full sum is zero,
+\[
+ |S_k(X)-S_k(f(H))|\le 2\eps\min(k,d-k).
+\]
+On the same event, fixed positive fractions of the spectrum of $H$ lie
+above $1$ and below $-1$. On $[-3,3]$ we have $f'=1+O(b)$. Hence at least
+one of these groups lies a constant distance from the mean of $f(H)$.
+At the corresponding rank $S_k(f(H))\gtrsim d$, and by concavity
+$S_k(f(H))\gtrsim\min(k,d-k)$ everywhere.
+
+Thus the centered spectrum of $X$ lies between the two dilations
+$1\pm C\eps$ of the reference spectrum in majorization order. Apply the
+comparison on \S\ref{p15} to $F=h_T$ in both directions. Take means and
+restore the common scale. Orthogonal invariance gives \eqref{eq20}, since
+$\E(\|A\|_F^2+\|B\|_F^2)=O(d^2)$ pays for all exceptional events.
+
+\subsection{The law of the signed sum}\label{p26}
+Here is the deterministic law we will compare with $X$. It is convenient
+to allow any probability weights $\alpha_i$ with $|\beta_i|\le b$, including
+all $\beta_i=0$ for the variance-one semicircle. Set
+\[
+ K(m)=\frac1m+\sum_i\frac{\alpha_i m}{1-\beta_i m},\qquad
+ F(m)=\sum_i\frac{\alpha_i |m|^2}{|1-\beta_i m|^2}.
+\]
+We look for an inverse $m(z)$ in the lower half-plane for $\Im z>0$.
+Since $\Im K(m)=(-\Im m)(1-F(m))/|m|^2$, the relevant boundary has
+$F=1$. On each ray $m=R e^{-\ii\theta}$, $u=\cos\theta$, $0\le\theta\le\pi$,
+$F$ is strictly increasing for $0<R\le2$. Write $R(u)=1+O(b)$ for the
+unique radius there with $F=1$ and $x(u)=K(R(u)e^{-\ii\theta})$.
+
+\lead{Invert inside the arc}For $m,n$ strictly inside the lower half-disk
+bounded by this arc and the real axis,
+\begin{equation}\label{eq21}
+ K(m)-K(n)=\frac{n-m}{mn}
+ \left(1-\sum_i\frac{\alpha_i mn}{(1-\beta_i m)(1-\beta_i n)}\right).
+\end{equation}
+The sum has modulus at most $\sqrt{F(m)F(n)}<1$. The map is one-to-one
+and onto the upper half-plane. Its image is open and relatively closed
+since the boundary maps to the real line or infinity. On the two real
+segments $K'<0$ and the arc maps increasingly in $u$, as checked below.
+Thus the inverse extends continuously to the boundary from above.
+Reflect across the exterior intervals. The jump across $[x(-1),x(1)]$
+and $m(z)\sim1/z$ at infinity give, by Cauchy's formula,
+\[
+ m(z)=\int\frac{\mu(dt)}{z-t},\qquad
+ \frac{d\mu}{dt}(x(u))=\frac{R(u)\sqrt{1-u^2}}{\pi}.
+\]
+This is a probability density supported on that interval.
+
+\secname{Two terms determine the change in law}
+Expand $R^{-2}=\sum_i\alpha_i/(1-2\beta_i R u+\beta_i^2R^2)$, then
+take real parts in $K$. With $e=bp+q^2$ this gives
+\[
+ \begin{aligned}
+ R(u)&=1-qu-\tfrac p2(4u^2-1)+O(e),\\
+ x(u)&=2u+q(2u^2-1)+p(4u^3-3u)+O(e).
+ \end{aligned}
+\]
+The errors hold in $C^1[-1,1]$. Indeed the denominators stay away from
+zero, the radial derivative in the defining equation stays away from
+zero, and $\sum\alpha_i|\beta_i|^k\le b^{k-2}p$ for $k\ge3$.
+Products of correction terms cost $O(e)$.
+In particular $x'=2+O(b)$. Relative to $\nu(du)=2\sqrt{1-u^2}\,du/\pi$
+the density pulled back by $x$ is
+$R x'/2=1+qu+p(4u^2-1)+O(e)$.
+
+\subsection{Matching quantiles, including the edges}\label{p27}
+\lead{Transport the mass}Correct the density on \S\ref{p26} by moving $u$ to
+\[
+ y(u)=u+(1-u^2)(q/3+pu).
+\]
+This increasing map fixes both endpoints. Pulling $\mu$ back by $x\circ y$
+now gives density relative to $\nu$ equal to
+\[
+ \frac{R(y)x'(y)}2\,y'\sqrt{\frac{1-y^2}{1-u^2}}=1+O(e).
+\]
+Indeed the last two factors give $1-qu-p(4u^2-1)+O(e)$ uniformly up to
+the endpoints. The error in cumulative mass is therefore at most $Ce$
+times the smaller tail mass. This moves every quantile by $O(e)$ in $u$.
+For the distribution function $J$ of $\nu$, the inverse as a function of
+$\log(J/(1-J))$ has bounded derivative $J(1-J)/J'$. Apply this bound and
+use that $x\circ y$ is Lipschitz. Finally
+\[
+ x(y(u))=f(2u)+O(e).
+\]
+Thus $f$ transports the semicircle quantiles to those of $\mu$ with
+uniform error $O(e)$. It remains to locate the random spectra.
+
+\secname{A signed Gaussian comparison excludes outliers}
+Let $P$ have rows $g_i^\top$. Omit zero weights. Split $z$ into $z_+,z_-$
+by the signs of $\beta_i$ and put $v_i=\beta_i z_i$. Completing squares gives
+\[
+ d\lambda_{\max}(X)+\sum_i\beta_i
+ =\sup_{\|s\|=1,z_+}\inf_{z_-}
+ \left(2v^\top Ps-\sum_i\beta_i z_i^2\right).
+\]
+Add $2Z\|v\|$ for an independent standard normal $Z$, costing at most a
+factor two in the upper tail by conditioning on $Z\ge0$. Gordon's Gaussian
+comparison on \S\ref{p34} bounds the tail after replacing the Gaussian part
+by $2v^\top h+2\|v\| k^\top s$ for independent standard vectors $h,k$.
+Indeed the original augmented covariance minus the replacement is
+$4(1-s^\top s')(\|v\|\|v'\|-v^\top v')\ge0$, zero within each fixed
+maximizing index. Use finite nets on balls, then remove the $z_-$ cutoff
+first by uniform coercivity on bounded outer sets, then the $z_+$ cutoff.
+
+With $R_+=R(1)$, bound $2\|v\|\|k\|$ by
+$R_+\|v\|^2+\|k\|^2/R_+$. Optimizing the separate squares gives at most
+\[
+ \|k\|^2/R_++\sum_i\beta_i h_i^2/(1-R_+\beta_i).
+\]
+Subtract $\sum\beta_i$ and divide by $d$. The mean is $K(R_+)=x(1)$.
+Since $\sum\beta_i^2=d$, Gaussian quadratic form tails give an upper error
+$d^{-1/4}$ except with probability $O(d^{-40})$. Negate the weights for
+the other edge. For $H$ the same errors at $\pm2$ follow by comparing
+$s^\top Hs$ to $2k^\top s/\sqrt d$ in mean and using concentration.
+
+\subsection{From the resolvent to every ordered eigenvalue}\label{p28}
+We need only a small power of $d$ in accuracy. Put $\gamma=d^{-1/100}$,
+$z=x+\ii y$, $|x|\le5$, $\gamma\le y\le8$ and
+$\widehat m=\tau((zI-X)^{-1})$. Recall that
+$X=d^{-1}\sum_i\beta_i(g_i g_i^\top-I)$. Delete just the random term,
+\[
+ X_i=X-\beta_i g_i g_i^\top/d,\qquad
+ t_i=g_i^\top(zI-X_i)^{-1}g_i/d .
+\]
+Except with probability $O(d^{-40})$, uniformly in this rectangle and $i$,
+$|t_i-\widehat m|\le d^{-1/3}$. Indeed conditional on $X_i$ the real
+and imaginary parts concentrate about their normalized traces by the
+Gaussian quadratic form bound at operator norm $1/\gamma$. A rank-one
+change costs $O(1/(d\gamma))$ in normalized trace by interlacing.
+Use a $d^{-3}$ mesh and derivative bounds $O(\gamma^{-2})$ on the event
+$\max_i\|g_i\|^2\le2d$.
+
+\lead{The approximate equation}The rank-one inverse formula gives
+\[
+ z\widehat m=1+\frac1d\sum_i\beta_i
+ \left(\frac{t_i}{1-\beta_i t_i}-\widehat m\right).
+\]
+Whenever $1/20\le|\widehat m|\le2$, replacing $t_i$ by $\widehat m$ gives
+$z=K(\widehat m)+O(d^{-1/4})$, since $\sum|\beta_i|/d\le\sqrt{r/d}$
+is polylogarithmic. For $H$ the conclusion holds with $K(m)=1/m+m$.
+Indeed Gaussian integration by parts for $D=(zI-H)^{-1}$ gives
+$z\E\tau D=1+\E[(\tau D)^2]+d^{-1}\E\tau D^2$.
+Use concentration of $\tau D$ with Lipschitz constant $O(1/(d\gamma^2))$
+on the same mesh.
+
+\lead{Stability}Both spectra lie in $[-3,3]$ on the edge event. At $y=8$
+this puts $|\widehat m|$ between $1/16$ and $1/8$ by the imaginary part
+and the norm bound. There is no first exit as $y$ decreases. On the small
+circle $|K|>10$, on the large one $\Im K\le0$. Throughout,
+$1-F(\widehat m)\gtrsim\gamma$ by the imaginary part of $K$.
+Equation \eqref{eq21} thus gives $|\widehat m-m(z)|=O(d^{-1/4}/\gamma)$.
+
+\lead{Remove the smoothing}Integrate the negative imaginary parts divided
+by $\pi$ at height $\gamma$ from $-4$ to a variable endpoint. This compares
+distribution functions convolved with a Cauchy kernel, up to $O(\gamma)$
+from the omitted tail. Shifting the endpoint by $\pm\sqrt\gamma$ costs
+$O(\sqrt\gamma)$ for the bounded limiting density, and the kernel mass
+outside this shift is $O(\sqrt\gamma)$. Hence the unsmoothed distribution
+functions differ by $O(\sqrt\gamma)$. An interval of length $t$ inside the
+limiting support has mass at least $ct^{3/2}$ by \S\ref{p26}. Thus each ordered
+eigenvalue is within $O(\gamma^{1/3})$ of its deterministic quantile,
+using \S\ref{p27} for any part beyond the edges. This proves \eqref{eq20}.
+
+\subsection{The same two slopes suffice for the last block}\label{p29}
+Condition on the old data. Take $K=K_j$ or $K=U_j(4+x)$ for a fixed
+$|x|\le1$. Put $h=d/r$, $\delta=\delta(K)\sim r$ by \S\ref{p18} and 22.
+Choose a unit $S\in K_j$ from the same data and put
+\[
+ T=\{0\}\cup\{X-S:X\in K,\ \|X\|_F=1\}.
+\]
+\lead{Trace localization}Apply \S\ref{p36} to the convex cone of PSD
+matrices with $|g_i^\top Xg_i-\tr X|\le 10\tr X/d$ for $i\le j$.
+With high probability all its unit directions have $\tr X/\sqrt d$ within
+$L^{-8000}$ of $\beta=4\sqrt2/(3\pi)$. This gives the scale
+on \S\ref{p6} by rescaling. Apply it also to the normalized midpoint of $X,S$.
+By linearity of trace $\|(X+S)/2\|_F\ge1-O(L^{-8000})$.
+Thus $\|X-S\|_F=O(L^{-4000})$ by the parallelogram law, covering both radii.
+
+\lead{Restore the scalar and the reference}We have
+\[
+ m_T(B)=\E h_{K\cap\Ball}(B)+O(1).
+\]
+Indeed $\E|\tr B|/\sqrt d+\E|\sprod S B|=O(1)$.
+The mean of $B$ is a scalar multiple of $I$ of size $O(1/\sqrt d)$
+since $\E H^2=(1+1/d)I$. Each unit pairing has bounded variance by Gaussian
+Poincar\'e, since the derivative in $G$ is bounded by $C(1+\|H\|_{\op}^2)$
+in Frobenius operator norm. Apply this also to $I/\sqrt d$. Taking the
+positive part accounts for the added zero on both sides.
+
+\secname{A lower bound and a matching upper bound}
+In the notation of \S\ref{p14},
+\[
+ B=G+\sqrt d\left(\tfrac{\sqrt2 q}{3} B_2+\tfrac p2 B_3\right).
+\]
+Keeping the maximizing direction for $G$ and using the slope estimates
+on \S\ref{p18} and 22 gives
+\begin{equation}\label{eq22}
+ m_T(B)\ge\sqrt\delta\big(1-O(L^{-19})(|q|+p)\big)-O(1).
+\end{equation}
+Here $\E\sqrt{Q_K(G)}=\sqrt\delta+O(1)$ by concentration.
+
+For $|q|+p=O(h)$ we also need an upper bound. Use the pure Gaussian
+components $T_i$ from \S\ref{p16} and an independent standard probe $G'$.
+Those shifted estimates with $\eta=L^{-32}$ give, for either sign,
+\[
+ \E Q_K(G+G'\pm\eta T_i(G'))\le 2\delta+O(\delta L^{-51}).
+\]
+Given $(G+G')/\sqrt2$, regression and Jensen give after rescaling
+$\E Q_K(G\pm\eta 2^{-(i+1)/2}T_i(G))\le\delta+O(\delta L^{-51})$.
+The desired pair of coefficients is a convex combination of zero and
+these four axis points with total weight $O(h/\eta)$ away from zero.
+Interpolate the expected energy, then take a square root. Restoring
+$\sqrt d B_i$ costs $O(1)$ in expected support by \S\ref{p16}. Together with
+\eqref{eq22} this gives
+\begin{equation}\label{eq23}
+ m_T(B)=\sqrt\delta\big(1+O(hL^{-19})\big)+O(1).
+\end{equation}
+
+\subsection{Two applications of the comparison}\label{p30}
+The same matrix $A$ from \S\ref{p25} appears in both arguments. Its scalar
+part costs $O(1)$ in expected support, since $\E(\tr A)^2=d$.
+
+\secname{A deterministic choice of weights}
+In the notation of \S\ref{p5} take $w=-y$. Thus $b\le8a$, $q=-p(y)$ and
+$p=q(y)$. The matrix $Ay$ of \S\ref{p3} is the $A$ of \S\ref{p25} plus a scalar
+shift of Frobenius norm $O(\sqrt{r/d})$ by Cauchy--Schwarz.
+Use \eqref{eq20} and \eqref{eq22} for the translated unit directions of $K_j$, of radius
+at most $L^{-3500}$ by \S\ref{p29}. We obtain
+\[
+ \calH(y,0)\ge\sqrt D\left[1-C\left(bp+q^2+d^{-1/400}
+                 +L^{-19}(|q|+p)\right)\right]-O(1+\sqrt{r/d}).
+\]
+Since $a$ is fixed, eventually $L^{-19}\le a$ and the additive cost and
+the power saving fit in $O(h^2\sqrt D)$. This proves the hypothesis on
+\S\ref{p5} with an absolute $K_0$. All estimates are for a deterministic
+choice in the conditional expectation. \S\ref{p3} handles the adaptive choice.
+
+\secname{An independent random choice of weights}
+Take $K=U_j(4+x)$ and $T=T_x$ from \S\ref{p6}. Its radius is at most
+$\rho=L^{-3000}$. Draw an independent standard vector $u\in\R^r$ and put
+$w=-u/\|u\|$. With probability tending to one
+\[
+ b\le L^{-490},\qquad p\le4h,\qquad |q|\le h.
+\]
+Indeed use Gaussian maxima and the laws of large numbers for the second
+and fourth moments, and $\sum u_i^3=O_{\Pp}(\sqrt r)$.
+Thus $bp+q^2+d^{-1/400}=o(h)$. By \eqref{eq20} and \eqref{eq23}, conditionally on
+such weights, $\E h_T(A)=\sqrt\delta+o(d/\sqrt r)$.
+On the design event of \S\ref{p3} this support is
+$O(\rho b\sqrt{r/d})$-Lipschitz in the rows, so extension and Gaussian
+concentration give the same estimate in probability. As
+$\|u\|=\sqrt r+O_{\Pp}\eqref{eq1}$, we conclude
+\[
+ h_T\left(-\sum_i u_i B_i\right)=\sqrt{r\delta}+o_{\Pp}(d)
+\]
+where $B_i$ are the fresh row matrices of \S\ref{p6}. The Gaussian comparison
+on \S\ref{p42} transfers this to $u_i=t_i$
+since $\rho r=o(d)$. By \eqref{eq15} and cap removal,
+$\delta=r+d(Z-4x^2/(9\pi^2))+o_{\Pp}(d)$.
+Expanding the square root for tight $Z$ gives exactly the score on \S\ref{p6}.

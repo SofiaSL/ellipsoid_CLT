@@ -11,7 +11,8 @@ Allow singular matrices. The empty prefix fits.
 
 Write $N_d$ for the largest fitting prefix length. The sample has $n$ points
 because more than $n$ independent Gaussian constraints on the $n$ entries of
-a symmetric matrix are [almost surely inconsistent](../random_matrix/overdetermined_fit.lean).
+a symmetric matrix are almost surely inconsistent. The CLT proof uses
+only prefix lengths within this cloud.
 
 ## Central limit theorem
 

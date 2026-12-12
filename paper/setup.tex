@@ -1,0 +1,103 @@
+\subsection{The geometry of the Gaussian ellipsoid CLT}\label{p1}
+\lead{Theorem}Let $g_1,\ldots,g_{d(d+1)/2}$ be independent standard Gaussian
+vectors in $\R^d$. Write $N_d$ for the length of the longest prefix fitting
+a common centered ellipsoid, allowing a singular fit. Thus the equations
+$g_i^\top Xg_i=1$ must hold for a single $X\suc0$. As $d\to\infty$,
+\[
+ \frac{N_d-d(d+1)/4+352d/(225\pi^2)}{d}
+ \ \Longrightarrow\ \normal\!\left(0,\frac4{\pi^2}-\frac14\right).
+\]
+A new point imposes one equation. The last block imposes many. Even the unknown
+scale of a fit is a linear constraint once we normalize its trace. We can study
+all three operations by asking the same question. How large can a linear
+functional be on a prescribed section of a convex set?
+
+\secname{A support function with constraints}
+Let $C$ be a nonempty compact convex set in a finite-dimensional Euclidean
+space. Write $h_C(z)=\max_{x\in C}\sprod z x$. Given a linear map $M$, define
+\[
+ H_C(z;b)=\sup_{x\in C,\ Mx=b}\sprod z x,\qquad \sup\varnothing=-\infty .
+\]
+For fixed $b$ this is the support of a section. For fixed $z$ it is concave
+in $b$, since we can mix witnesses. Moreover
+\begin{equation}\label{eq1}
+ \boxed{\displaystyle H_C(z;b)=
+ \inf_{\lambda}\big\{h_C(z+M^*\lambda)-\sprod\lambda b\big\}.}
+\end{equation}
+Indeed, the right side bounds every feasible value from above. For the reverse
+bound, separate $(b,t)$, $t>H_C(z;b)$, from the closed convex hypograph
+$\{(Mx,s):x\in C,\ s\le\sprod z x\}$. If $b$ is feasible, the last coefficient
+of the separating functional must be positive. Normalize it to one and get
+an upper bound strictly below $t$. If $b$ is infeasible, separating $b$ from
+$MC$ and scaling gives $-\infty$. An infimum need not be attained.
+
+\secname{Two consequences used throughout}
+\lead{A cut}For a closed convex cone $K$, take $C=K\cap\Ball$ with $\Ball$ the
+closed unit ball. Orthogonal decomposition into the projection and its polar
+residual gives $h_C(G)=\|\Pi_KG\|$. Squaring \eqref{eq1} at $b=0$ is legitimate since
+all supports are nonnegative. Thus for $Q_K(G)=\|\Pi_KG\|^2$,
+\[
+ Q_{K\cap\ker M}(G)=\inf_\lambda Q_K(G+M^*\lambda).
+\]
+\lead{A fit}Let $R$ be an affine residual map on a trace-one slice $C$.
+The residuals can all vanish precisely when $0\in R(C)$, equivalently when
+$h_{R(C)}(w)\ge0$ for every $w$. A single negative support value proves
+infeasibility. This is the same separation argument as in \eqref{eq1}.
+
+\note{Reading guide. \S\S\ref{p2}--\ref{p6} reduce fitting to the sign of a random width
+surplus. \S\S\ref{p7}--\ref{p24} follow that width through the cuts. \S\S\ref{p25}--\ref{p30} price the
+last block using the same geometry. \S\S\ref{p31}--\ref{p42} prove the probabilistic lemmas.
+\S\ref{p43} assembles the limit. This research draft simplifies several steps of
+the verified proof. The new derivations have not been formalized.}
+
+\subsection{One residual set for both signs}\label{p2}
+Let $g_i$ be independent standard Gaussians in $\R^d$. A fit is a positive
+semidefinite matrix giving the same positive quadratic form value on every
+point, up to rescaling. Put $\mu=d(d+1)/4$, $m=\mu+O(d)$, $L=\log d$,
+$r=\lfloor dL^{1000}\rfloor$ and $j=m-r$. Expose $j$ points and reserve $r$.
+Define
+\[
+ U_\ell(a)=\{X\suc0:g_i^\top Xg_i=(1-a/d)\tr X,\ i\le\ell\},
+ \qquad K_\ell(a)=U_\ell(a)\cap\{dX\preceq10(\tr X)I\}.
+\]
+Write $K_\ell=K_\ell(4)$. The cap bounds the largest eigenvalue relative to
+the average. Level four minimizes the one-row drift on \S\ref{p7}. The key
+random number, known before seeing the last block, is
+\[
+ Z=\frac{\delta(K_j)-r}{d},\qquad \delta(K)=\E_G Q_K(G),
+\]
+where $G$ is a standard Gaussian in the space of real symmetric matrices
+with Frobenius inner product. Write $D=\delta(K_j)$. The interpretation of
+$Z$ is that a new equation typically uses one unit of statistical dimension.
+The $r$ remaining equations test whether the first block has left enough.
+
+\secname{Freeing the trace level}
+Let $C_x=\{X\in U_j(4+x):\tr X=1\}$. Set
+\[
+ e_i(x,X)=g_i^\top Xg_i-1+(4+x)/d,\quad i>j,\qquad
+ f_w(x)=\sup_{X\in C_x}w\cdot e(x,X).
+\]
+The pairs $(x,X)$ form a compact convex set since already one old equation
+determines $x$ on a compact trace-one slice. Its affine image $\calR$ under
+$e$ is the unrestricted residual set. Thus $h_{\calR}(w)=\sup_x f_w(x)$
+and $f_w$ is concave, extended by $-\infty$ on empty slices. Almost surely
+the old rows span $\R^d$, so their common value on a feasible trace-one matrix
+is positive. Consequently $0\in\calR$ is exactly the fitting event.
+
+\lead{Surplus}For $Z\ge\eps$ we work with the smaller residual set at $x=0$
+under the cap. Failure gives a separator with $w\cdot e(0,X)>0$ on this
+slice. The permutation argument on \S\S\ref{p37}--\ref{p41}
+supplies such a $w$ with regular weights outside an event of probability
+$o(1)$. \S\ref{p5} finds a witness with $-w\cdot e(0,X)>0$, a contradiction.
+
+\lead{Deficit}For $Z\le-\eps$ we keep the whole set $\calR$. A single vector
+$w$ with $\sup_x f_w(x)<0$ suffices. Concavity lets us use estimates at just
+$0$ and $\pm s$ to cover even a level chosen after seeing every row.
+
+For instance, fix $x$ and use the affine map $e(x,X)=M X+c_x$ on $C_x$.
+Then $f_w(x)=h_{C_x}(M^*w)+w\cdot c_x$. This pulls a separating direction
+in the space of residuals back to a single matrix in the original space.
+
+The common task is to estimate a support function of the first block in a
+direction made from the last block. The next two pages handle a choice of
+direction that depends arbitrarily on the data.

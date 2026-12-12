@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -17,32 +18,32 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BLUEPRINT = ROOT / "blueprint"
+BLUEPRINT = ROOT / "ellipsoid_blueprint"
 LIBRARIES = ("EllipsoidFitting", "EllipsoidFittingProof", "EllipsoidFittingRoadmap")
-SOURCE_DIRS = ("graph", "linalg", "model", "proof", "quantitative", "random_matrix", "roadmap", "tighter")
+ARCHIVE_DIRS = ("graph", "linalg", "model", "proof", "quantitative", "random_matrix", "roadmap", "tighter")
 
 
-def source_digest():
-    return subprocess.check_output(
-        [sys.executable, str(BLUEPRINT / "build.py"), "--digest"], cwd=ROOT, text=True
-    ).strip()
-
-
-def project_modules():
-    names = {"main", "definitions", "solution"}
-    for directory in SOURCE_DIRS:
-        names.update(".".join(path.relative_to(ROOT).with_suffix("").parts)
-                     for path in (ROOT / directory).rglob("*.lean"))
-    return names
+def project_modules(directories):
+    return {".".join(path.relative_to(ROOT).with_suffix("").parts)
+            for directory in directories for path in (ROOT / directory).rglob("*.lean")}
 
 
 def audit_driver(names):
-    """Load every project module, including independent research modules."""
+    """The archived sources and the standalone proof declare overlapping Lean names."""
     body = (ROOT / "scripts/blueprint_audit.lean").read_text(encoding="utf-8")
-    loaded = {line.removeprefix("import ").strip() for line in body.splitlines()
-              if line.startswith("import ")}
-    preamble = "".join(f"import {name}\n" for name in sorted(names - loaded))
-    return preamble + body
+    preamble = "".join(f"import {name}\n" for name in sorted(names))
+    return preamble + body.removeprefix("import solution\n")
+
+
+def run_audit(imports, names, build_root, env):
+    with tempfile.TemporaryDirectory() as scratch:
+        targets, output = Path(scratch) / "names.txt", Path(scratch) / "audit.json"
+        targets.write_text("\n".join(names), encoding="utf-8")
+        audit_env = dict(env, ELLIPSOID_BLUEPRINT_NAMES=str(targets), ELLIPSOID_BLUEPRINT_AUDIT=str(output))
+        driver = Path(scratch) / "BlueprintAudit.lean"
+        driver.write_text(audit_driver(imports), encoding="utf-8")
+        subprocess.run(["lake", "env", "lean", str(driver)], cwd=build_root, env=audit_env, check=True)
+        return json.loads(output.read_text(encoding="utf-8"))
 
 
 def reduce_edges(rows):
@@ -71,26 +72,37 @@ def reduce_edges(rows):
 
 
 def package_replay(report, clt):
-    files = ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "main.lean", "definitions.lean",
-             "blueprint/catalog.json", "blueprint/audit.json", "blueprint/build.py",
-             "blueprint/style.css", "blueprint/navigation.js", "docs/building.md",
+    files = ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "main.lean",
+             "docs/building.md",
              "docs/critical-clt.md", "challenge.lean", "solution.lean", "comparator.json",
              "scripts/blueprint_audit.lean", "scripts/replay_blueprint.py",
-             "scripts/check_axioms.lean", "scripts/check_main_statements.lean",
-             "scripts/check_critical_clt.lean", "scripts/check_critical_window.lean"]
-    for directory in SOURCE_DIRS:
+             "scripts/check_axioms.lean", "scripts/check_main_statements.lean", "scripts/check_kernel.lean",
+             "scripts/build.py", "scripts/prune_lake_setup_json.py", "scripts/check_file.py",
+             "scripts/module_index.py", "docs/overview.md", "docs/module-index.md", "docs/results.md",
+             "docs/critical-window.md", "docs/proof-outline.pdf", "docs/proof-outline.tex",
+             "research/manuscript/sections.pdf", "research/manuscript/sections.tex",
+             "research/manuscript/check_sections.py", "readme.md"]
+    files.extend(f"{BLUEPRINT.name}/{file}" for file in (
+        "catalog.json", "audit.json", "build.py", "style.css", "navigation.js"
+    ))
+    directories = ["Ellipsoid"]
+    if not clt:
+        directories.extend(ARCHIVE_DIRS)
+        files.extend(["definitions.lean", "scripts/check_critical_clt.lean",
+                      "scripts/check_critical_window.lean", "scripts/check_angular_coefficient.lean"])
+    for directory in directories:
         files.extend(path.relative_to(ROOT).as_posix() for path in (ROOT / directory).rglob("*.lean"))
     instructions = (
         "# Ellipsoid fitting proof replay\n\n"
         "This archive contains the Lean sources, pinned toolchain and Mathlib revision, "
         "declaration catalog, audit output, and blueprint renderer.\n\n"
         "From the extracted directory, with elan and Python 3.10 or later on PATH, run\n\n"
-        "```sh\nlake exe cache get\npython scripts/replay_blueprint.py" + (" --clt" if clt else "") + "\n```\n\n"
+        "```sh\nlake exe cache get\npython3 scripts/replay_blueprint.py" + (" --clt" if clt else "") + "\n```\n\n"
         "The strict replay returns a nonzero exit code whenever an audited declaration depends "
         "on an axiom beyond propext, Classical.choice and Quot.sound. During development, "
         "the --draft option also renders a blueprint with open estimates. The declaration "
-        "table and the reduced dependency graph are recorded in blueprint/audit.json. "
-        "Open blueprint/index.html after the replay.\n\n"
+        f"table and the reduced dependency graph are recorded in {BLUEPRINT.name}/audit.json. "
+        f"Open {BLUEPRINT.name}/index.html after the replay.\n\n"
         f"Source digest: {report['sourceDigest']}\n"
         f"Project declarations depending on further axioms: {report['dependentDeclarations']}\n"
     )
@@ -102,6 +114,7 @@ def package_replay(report, clt):
             archive.writestr("REPLAY.md", instructions)
             for filename in sorted(files):
                 archive.write(ROOT / filename, filename)
+        staged.chmod(0o644)
         staged.replace(destination)
     finally:
         staged.unlink(missing_ok=True)
@@ -120,22 +133,27 @@ def main():
     if args.threads is not None and args.threads < 1:
         parser.error("--threads must be positive")
     build_root = (args.build_root or ROOT).resolve()
+    shared_dirs = ("Ellipsoid", "scripts") if args.clt else ("Ellipsoid", "scripts", *ARCHIVE_DIRS)
     if args.build_root is None and os.name == "nt":
         cache_root = (ROOT / ".lake").resolve().parent
         if cache_root != ROOT and all((cache_root / name).is_dir() and
                                       (ROOT / name).samefile(cache_root / name)
-                                      for name in (*SOURCE_DIRS, "scripts")):
+                                      for name in shared_dirs):
             build_root = cache_root
     if build_root != ROOT:
-        for directory in (*SOURCE_DIRS, "scripts"):
+        for directory in shared_dirs:
             if not (ROOT / directory).samefile(build_root / directory):
                 raise ValueError(f"The alternate build root must share the {directory} directory.")
-        for filename in ("main.lean", "definitions.lean", "solution.lean", "lean-toolchain",
-                         "lakefile.toml", "lake-manifest.json"):
+        files = ["main.lean", "solution.lean", "challenge.lean", "lean-toolchain",
+                 "lakefile.toml", "lake-manifest.json"]
+        if not args.clt:
+            files.append("definitions.lean")
+        for filename in files:
             if (ROOT / filename).read_bytes() != (build_root / filename).read_bytes():
                 raise ValueError(f"Different {filename} at the alternate build root.")
-    digest = source_digest()
-    catalog = json.loads((BLUEPRINT / "catalog.json").read_text(encoding="utf-8"))
+    renderer = runpy.run_path(str(BLUEPRINT / "build.py"))
+    digest = renderer["source_digest"](clt=args.clt)
+    catalog = renderer["load_catalog"]()
     entries = [entry for chapter in catalog["chapters"] for entry in chapter["declarations"]]
     names = [entry["name"] for entry in entries]
     if not names or len(names) != len(set(names)):
@@ -148,15 +166,18 @@ def main():
         env.setdefault("LEAN_NUM_THREADS", str(min(3, os.cpu_count() or 1)))
     targets = ("challenge", "solution") if args.clt else (*LIBRARIES, "solution")
     subprocess.run(["lake", "build", *targets], cwd=build_root, env=env, check=True)
-    expected = {"solution", "main", "definitions"} if args.clt else project_modules()
-    with tempfile.TemporaryDirectory() as scratch:
-        targets, output = Path(scratch) / "names.txt", Path(scratch) / "audit.json"
-        targets.write_text("\n".join(names), encoding="utf-8")
-        env.update(ELLIPSOID_BLUEPRINT_NAMES=str(targets), ELLIPSOID_BLUEPRINT_AUDIT=str(output))
-        driver = Path(scratch) / "BlueprintAudit.lean"
-        driver.write_text(audit_driver(expected), encoding="utf-8")
-        subprocess.run(["lake", "env", "lean", str(driver)], cwd=build_root, env=env, check=True)
-        report = json.loads(output.read_text(encoding="utf-8"))
+    # Import the solution alone so the report verifies its actual dependency closure.
+    expected = {"main", "solution"} | project_modules(("Ellipsoid",))
+    report = run_audit({"solution"}, names, build_root, env)
+    unexpected = set(report["modules"]) - expected
+    if unexpected:
+        raise ValueError(f"Unexpected standalone CLT imports: {sorted(unexpected)}")
+    if not args.clt:
+        archived = {"definitions"} | project_modules(ARCHIVE_DIRS)
+        extra = run_audit(archived, [], build_root, env)
+        expected.update(archived)
+        for key in ("modules", "projectDeclarations", "dependentDeclarations", "directAdmissions"):
+            report[key] += extra[key]
 
     modules = set(report.pop("modules"))
     missing = expected - modules
@@ -168,9 +189,9 @@ def main():
         if entry["file"] != row["module"].replace(".", "/") + ".lean":
             raise ValueError(f"Source module mismatch for {row['name']}")
     reduce_edges(report["declarations"])
-    if source_digest() != digest:
+    if renderer["source_digest"](clt=args.clt) != digest:
         raise RuntimeError("Lean sources changed during the replay; rerun the audit.")
-    report.update(sourceDigest=digest, catalogDigest=hashlib.sha256(
+    report.update(cltOnly=args.clt, sourceDigest=digest, catalogDigest=hashlib.sha256(
                   (BLUEPRINT / "catalog.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                   toolchain=(ROOT / "lean-toolchain").read_text().strip(),
                   dependencyMode="transitive-reduction-of-selected-declarations",

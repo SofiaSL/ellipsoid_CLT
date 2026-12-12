@@ -1,0 +1,282 @@
+\subsection{Why nearby levels fluctuate together}\label{p19}
+Fix $a=4+x$, $|x|\le1$. The cones at levels $a$ and 4 see the same rows.
+Write $\delta_\ell(b)=\delta(K_\ell(b))$. We show
+\begin{equation}\label{eq15}
+ \boxed{\displaystyle
+ \frac{\delta_j(a)-\delta_j(4)}{d}
+   =-\frac{4x^2}{9\pi^2}+o_{\Pp}\eqref{eq1}.}
+\end{equation}
+Besides the bands just proved, we use the one-row mean estimate on \S\ref{p12}
+at both endpoints, with errors summing to $o(d)$ before stopping. These
+use \S\S\ref{p13}--\ref{p18} and 23--24. The midpoint needs only its band. Stop at the first failed estimate at any of the three fixed levels.
+
+\secname{A deterministic midpoint inequality}
+For the same probe $G$ set $X=\Pi_{K_\ell(a)}G$, $Y=\Pi_{K_\ell(4)}G$ and
+$b=(a+4)/2$. When both projections are nonzero put
+\[
+ \theta=\frac{\tr Y}{\tr X+\tr Y},\qquad
+ Z'=\theta X+(1-\theta)Y .
+\]
+The trace contributions are equal. Thus $Z'\in K_\ell(b)$ by the linear
+equations and convexity of the cap. For any closed convex cone the energy
+is the maximum of $2\sprod G Z-\|Z\|_F^2$ over the cone.
+Evaluating this objective at $Z'$ gives, writing $Q_c=Q_{K_\ell(c)}(G)$,
+\begin{equation}\label{eq16}
+ Q_b\ge\theta Q_a+(1-\theta)Q_4+\theta(1-\theta)\|X-Y\|_F^2.
+\end{equation}
+This uses the same mixing of trace-one witnesses as on \S\ref{p2}.
+The quadratic objective now gives a quantitative gain.
+
+\lead{Application}In the bulk $R=\mu-\ell\ge d^2/L^4$, all three energies
+are $R+O(dL^{70})$ outside a probe event of probability $O(e^{-cL^{12}})$.
+Indeed the norms are 1-Lipschitz and we allow deviations $L^6$.
+The cap and Cauchy--Schwarz give
+$\sqrt{d/10}\|X\|_F\le\tr X\le\sqrt d\|X\|_F$, and likewise for $Y$.
+The two traces are therefore comparable. By \eqref{eq16},
+\begin{equation}\label{eq17}
+ \|\Pi_{K_\ell(a)}G-\Pi_{K_\ell(4)}G\|_F\lesssim\sqrt d\,L^{35}.
+\end{equation}
+This argument requires no simultaneous optimization over all real levels.
+
+\lead{What remains}A row loss is a change in energy. Separate bounds on
+the two energies have far too much error to subtract. We compare the
+speeds along the two rays from \S\ref{p8}, then integrate the difference.
+The next page shows how the random row saves an extra factor in \eqref{eq17}.
+
+\subsection{From close projections to close row losses}\label{p20}
+In the bulk take a common cutoff $T=L^4$, larger than both cutoffs on
+\S\ref{p8}. For $c=a,4$ put $A_c=(gg^\top-(1-c/d)I)/\sqrt2$ for the same fresh
+$g$, $P_c=\Pi_{K_\ell(c)}$, and for each sign $\nu$ write
+\[
+ S_c(t)=\big(\nu\sprod{A_c}{P_c(G-\nu t A_c/d)}/d\big)_+ .
+\]
+The loss $Y_\ell(c)=\delta_\ell(c)-\delta_{\ell+1}(c)$ truncated at $T$ is
+$2\E_G\int_0^T\sum_\nu S_c(t)\,dt$. Each missed loss has conditional second
+moment $O(d^{-1/2})$ as on \S\ref{p18}.
+
+\lead{Compare at the same point}On $\|g\|^2\le2d$ and $\|G\|_F\le2d$,
+changing $A_4$ to $A_a$ in both places in $S_4$ costs $O((1+T)/\sqrt d)$
+by nonexpansiveness and $\|A_a-A_4\|_F=O(d^{-1/2})$.
+The remaining difference is bounded by
+\[
+ d^{-1}|\sprod{A_a}{(P_a-P_4)(G-\nu t A_a/d)}| .
+\]
+First use an unshifted probe. The projections are nonlinear maps.
+By \eqref{eq17} their difference $M=P_a(G)-P_4(G)$ has norm at most
+$C\sqrt d L^{35}$. Given $G$, the independent row gives
+$\E_g\sprod{A_a}M/d=a\tr M/(\sqrt2 d^2)=O(L^{35}/d)$ and standard
+deviation $\|M\|_F/d$. The quadratic form tail at $d^{-1/4}$ has exponent
+at least $c d^{1/4}/L^{35}$. Including \eqref{eq17}, failure costs $O(e^{-cL^{12}})$.
+
+\lead{Restore the shift}For each $g$ in the indicated range, the translated
+Gaussian density relative to the original law has $L^2$ norm
+$\exp(t^2\|A_a\|_F^2/(2d^2))\le e^{C L^8}$. Cauchy--Schwarz in the joint
+law transfers the exceptional probability to $O(e^{-c' L^{12}})$.
+The excluded norm tails are exponentially small in $d$. Each speed has
+fourth moment at most polynomial in $d$ by the norm bound on projection.
+Consequently $\E_{G,g}|S_a(t)-S_4(t)|^2=O(d^{-1/2})$ uniformly for
+$t\le T$. Jensen and integration give
+\[
+ \E_\ell|Y_\ell(a)-Y_\ell(4)|^2=O(L^8/\sqrt d).
+\]
+
+\lead{Sum before removing the stop}The other $O(d^2/L^4)$ rows each cost
+$O(L^2)$ by \S\ref{p18}. Thus the stopped centered differences sum to
+$o_{\Pp}(d)$ by martingale orthogonality. The initial dimensions agree.
+On survival, subtracting the predictable losses gives
+\[
+ \delta_j(a)-\delta_j(4)=-2j(D(a)-D(4))/d+o_{\Pp}(d).
+\]
+Since $j/d^2\to1/4$ and the stop fails with probability $o(1)$, \eqref{eq15} follows.
+It remains to pass from capped cones to the full slices on \S\ref{p6}.
+
+\subsection{Removing the cap with the same estimates}\label{p21}
+Let $K=K_\ell(a)\subset K'=U_\ell(a)$ be the capped and unrestricted
+cones from \S\ref{p2}. Put $g_\ell=\delta(K')-\delta(K)\ge0$. We show
+$\max_{\ell\le j} g_\ell=o_{\Pp}(d)$. Work while the capped band holds
+and $g_\ell\le d$. Write $\lambda=\sqrt{d/\delta(K')}\asymp\sqrt{d/R}$,
+which is $O(L^{-450})$. The support estimate \eqref{eq11} applies to both cones.
+
+\secname{A nearby capped witness}
+For the shifted probe $A'=G+qZ'$ on \S\ref{p16} let $X$ be its normalized
+projection on $K'$ and let $X_0$ be the normalized projection of $G+qH$
+on $K$. With the same exceptional probabilities as on \S\ref{p16},
+\begin{equation}\label{eq18}
+ \|X-X_0\|_F^2\lesssim L\lambda^2+q\eta=:e^2.
+\end{equation}
+Indeed the two unperturbed supports differ by $O(d/\sqrt R+L)$ by the
+gap bound and concentration. Perturbing the probe changes its pairing
+with every unit direction in $K'$ by $O(q\eta\sqrt R)$ by \eqref{eq11}.
+If $h=\|\Pi_{K'}A'\|_F\asymp\sqrt R$, the projection inequality gives
+$\sprod{A'}{X_0}\le h\sprod X{X_0}$. Subtract from $h$ and divide by
+$h/2$ to get \eqref{eq18}. This works also at $q=0$.
+
+\secname{Why a fourth power is enough}
+In the determinant on \S\ref{p9} we now have $\alpha U=X$, with
+$\|X\|_{\op}\lesssim\alpha+e$. A bound using only this operator norm
+would be too large. Instead, the Schatten norms satisfy
+\[
+ \tr |X|^3\lesssim\alpha+e^3,\qquad
+ \tr |X|^4\lesssim\alpha^2+e^4 .
+\]
+Use the triangle inequality, $\|X_0\|_{\op}\le10\alpha$ and
+$\|X-X_0\|_{S_k}\le\|X-X_0\|_F$ for $k\ge2$.
+In a word with $m$ factors $X$ and $n-m$ powers of $\theta$,
+Schatten H\"older bounds its trace including scalar factors, for $|z|\le2L$,
+by $(CL)^n\lambda^{n-m}$ times
+\[
+ \begin{cases}
+  1 & m=2,\\
+  \alpha+e^3 & m=3,\\
+  (\alpha^2+e^4)(C(\alpha+e))^{m-4} & m\ge4.
+ \end{cases}
+\]
+All other matrix factors have bounded operator norm. The number of words is
+absorbed in $C^n$. Terms with zero or one $X$ still obey \S\ref{p9}.
+Thus the terms of degree at least four sum to
+$O(L^5(\lambda^2+e^4))$, since $L(\lambda+e)=o(1)$.
+The cubic is odd in the ray sign and bounded by $O(L^4(\lambda+e^3))$.
+
+\subsection{Closing the comparison of the two cones}\label{p22}
+\lead{Shifted probes}The radial factor on \S\ref{p10} still costs $O(L^4\lambda^2)$
+at leading order. Indeed the normalized trace of the inverse precision
+has the same expansion. For its quadratic remainder use
+$\tr X^2/d=1/d$ and bounded resolvents on both sides of the two $X$ factors.
+Also $\tau(J_P^2)=1+O(L\lambda)$ by normalized Frobenius distance to the
+identity. For the frequency tail the rescaled matrix $LB/|v|$ on \S\ref{p10}
+has operator norm $O(L(\alpha+e))=o(1)$ and Frobenius norm at least $cL$.
+The tail is still exponentially small. Squaring the odd term on \S\ref{p21}
+and adding signs costs $O(L^8(\lambda^2+e^4))$ pointwise. The rescaled time
+interval has length $O(L)$, so the error in \eqref{eq13} is at most
+\[
+ O\big(L^{12}(\lambda^2+e^4)\big)
+   =O\big(dL^{14}/R+L^{12}q^2\eta^2\big).
+\]
+This changes the last deterministic error in \eqref{eq14} from $O(q^2\eta^2)$ to
+$O(L^{12}q^2\eta^2)$. \S\ref{p18} now gives $E_n(1)\lesssim
+dL^{91}+R_n L^{13}\eta^2$, whence $|v_i|=O(L^{-19})$ for $K'$ at late
+terminals reached before stopping. The initial unrestricted dimension is
+exactly $\mu$.
+
+\lead{Unshifted probes}Here $e\lesssim L\lambda$. In the word estimate
+on \S\ref{p21} all degrees $n\ge5$ together cost $O(L^{10}\lambda^3)$.
+Retain the quartic as in \eqref{eq5}. The odd and even bounds and the radial
+expansion on \S\ref{p10} give the mean formula on \S\ref{p12} with the harmless
+larger remainder $O(L^{30}\lambda^3)$. For $R>2d^2/L^{200}$ the relative
+change in $p$ is $O(L\lambda^2)$ by concentration, and $\lambda=O(L^{100}/\sqrt d)$.
+Hence the scalar test changes by less than any inverse power of $L$.
+Indeed $1/p,\|U\|_{\op}$ are polynomial in $L$ and each changed normalized
+trace has a factor $\|X-X_0\|_F$ by telescoping.
+
+For smaller $R$, \eqref{eq18} transfers $M,N$ from \S\ref{p14} with error $O(e)$ by
+Frobenius Cauchy--Schwarz. The slope concentration there works unchanged
+for $K'$. Also $p\tau(|U|^3)\lesssim p+L^3\lambda^2$ by \S\ref{p21}.
+This controls both cubic traces in \eqref{eq9}. The pure $U^4$ term vanishes by
+\eqref{eq7}, so the integrated error is $O(1/(p^2 L^2))$ on good probes.
+
+\lead{Stop at the first gap of size $\eps d$}For $0<\eps\le1$ stop also
+at the first failed input. Both cones have the same mean loss up to errors
+with total $o(d)$ by the sums on \S\ref{p13} and 43. Their initial gap is at
+most one. Thus the expected stopped gap is $o(d)$, so by nonnegativity
+the chance of reaching $\eps d$ before a failed input is $o(1)$.
+The other failures have probability $o(1)$. This proves the cap removal
+used on \S\ref{p6}.
+
+\subsection{One rotation for the middle of the process}\label{p23}
+We prove the middle estimate needed on \S\ref{p19} and 22. Put
+$d^2/L^{100}\le\ell\le d^2/4-d^2/L^{200}$,
+$\rho=2\sqrt{d^2/4-\ell}/d$, $\xi=2\sqrt\ell/d$.
+Thus $\rho^2+\xi^2=1$ and $p_*=\rho/2\ge L^{-100}$.
+For a unit direction $X$ write $U=\sqrt d X$, $V=G/\sqrt d$. Use
+$\calD(U,V;p_*)=\Lin W_a$ from \S\ref{p12} with $t=s/p_*$.
+In particular $p_*$ is deterministic.
+
+\lead{Escape estimate}\S\S\ref{p33}--\ref{p36} give the following estimate for the
+equations at each fixed $a$. Let $\mathcal B$ be a deterministic closed
+condition on $(G,X)$. Suppose for independent standard symmetric probes
+$G,H$, except with probability at most $200e^{-d/12500}$, all unit PSD
+$X$ with $\|X\|_{\op}\le10/\sqrt d$ satisfying $\mathcal B$ have
+$\sprod H X\le\sqrt\ell-d/L^{1100}$. Then, except on an exponentially
+small set of histories, the conditional probability over $G$ of such a
+direction in $K_\ell(a)$ is exponentially small. We now verify its hypothesis.
+
+\secname{Test the optimizer by an independent direction}
+Take $\mathcal B$ to be the intersection
+\begin{equation}\label{eq19}
+ \sprod G X\ge d\rho/2-\sqrt d\, L^{300},\qquad
+ |\calD(U,V;p_*)-D(a)|\ge L^{-4}.
+\end{equation}
+If the bound on $\sprod H X$ fails, the rotation
+\[
+ S=(\rho G+\xi H)/\sqrt d,\qquad T=(\xi G-\rho H)/\sqrt d
+\]
+gives independent scaled probes with $V=\rho S+\xi T$ and
+$\sprod{\sqrt d S}X\ge d/2-O(dL^{-1100})$ since
+$\rho(d\rho/2)+\xi\sqrt\ell=d/2$. Work on the event where
+$\|S\|_{\op},\|T\|_{\op}\le2$ and $\tau S_+^2=1/4+O(L^{-2000})$.
+Since $X$ is PSD, $\sprod{S_+}X\ge\sprod S X$, so
+\[
+ \|U-2S_+\|_F/\sqrt d=\|X-2S_+/\sqrt d\|_F=O(L^{-550}).
+\]
+For fixed $V$ the change in $\calD$ is $O(L^{-550}p_*^{-5})$.
+Indeed every changed term contains at least one $U$, leaving at most
+five powers of $1/p_*$. Telescope the products using normalized Frobenius
+distance and the operator norm bounds. The finite functional $\Lin$ costs
+a constant. The resulting $O(L^{-50})$ suffices. Thus we need just the
+value at $2S_+$, for which the next page proves the required probability
+bound. The two tests in \eqref{eq19} use $G$ alone, before seeing $H$ or the rows.
+
+\subsection{Why the rotation angle disappears}\label{p24}
+For $U=2S_+$, $t=s/p_*$ and $V=\rho S+\xi T$, put
+\[
+ C=zU-tV=A-vT,\qquad A=2zS_+-2sS,\qquad v=t\xi .
+\]
+Let $m_k=\tau(A^k)$. Conditionally on $S$, to leading order the four
+normalized traces of $C$ are
+\[
+ m_1,\quad m_2+v^2/2,\quad m_3+3v^2m_1/2,\quad
+ m_4+v^2(2m_2+m_1^2)+v^4/2 .
+\]
+Indeed odd occurrences of $T$ average to zero, $\E T^2=(d+1)I/(2d)$,
+and $\E TAT=(A+(\tr A)I)/(2d)$. Four cyclic terms with adjacent $T$'s
+give $2m_2$ and two alternating ones give $m_1^2$. Wick pairing gives
+$\E\tau T^4=1/2+O(1/d)$.
+
+\lead{Cancellation}Put $u=t^2-v^2=t^2\rho^2=4s^2$. Substitution in
+the expressions on \S\ref{p7} gives the leading terms
+\[
+ \frac{P_a}{\sqrt2}\ \leadsto\ \frac{a-u}2 m_1+\frac{m_3}3,\qquad
+ R\ \leadsto\ \frac{m_4}2-u\left(m_2+\frac{m_1^2}2\right)+\frac{u^2}4 .
+\]
+Thus averaging the four traces over $T$ simply replaces $C$ by $A$ and
+every explicit $t^2$ by $u$. This identity for the leading moments
+holds for any $A$ independent of $T$.
+
+For the variance-$1/2$ semicircle, its positive half has first four
+moments $b,1/4,4b/5,1/4$ without renormalizing the mass.
+On the two halves $A$ multiplies the eigenvalue by $2(z-s)$ or $-2s$.
+Hence the leading moments are
+\[
+ 2bz,\quad (z-s)^2+s^2,\quad
+ \tfrac{32b}{5}((z-s)^3+s^3),\quad 4((z-s)^4+s^4).
+\]
+Substitution gives exactly $W_a=z^2 F_a(z,s)$ from \S\ref{p7}. Its integral
+is $D(a)$ by \S\ref{p11}.
+
+\lead{Accuracy}On the operator norm balls, each fixed normalized trace
+coefficient before multiplying by powers of $t$ is $O(1/d)$-Lipschitz
+in the standard probes. Use telescoping and nonexpansiveness of the PSD
+projection. Extension and Gaussian concentration give errors $O(L^{-2000})$
+about the conditional means for $T$ and the semicircle values for $S$
+with the exception allowed on \S\ref{p23}. The mean accuracy for $S$ also
+follows from \S\ref{p28}, since any power of $d^{-1}$ suffices. The norm
+tails are at most $4e^{-d/10}$ by Gaussian comparison and concentration.
+On this event we may square the cubic, with total coefficient error
+$O(L^{-2000}p_*^{-6})$.
+This excludes \eqref{eq19} when the independent pairing is too large.
+
+Finally the width band and probe concentration imply
+$|p-p_*|=O(L^{170}/d)$, so the actual optimizer passes the first test
+and changing $p_*$ to $p$ costs $O(L^{170}p_*^{-7}/d)$.
+A union bound over the prefixes gives the scalar hypothesis on \S\ref{p12}
+with $B_\ell=L^{-3}$ before stopping.

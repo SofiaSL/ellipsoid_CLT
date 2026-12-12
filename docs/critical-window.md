@@ -19,9 +19,10 @@ $$
 p_d(m)=\Pr(\text{a fit exists for }m\text{ points})=\Pr(N_d\ge m).
 $$
 
-It also holds for $m>d(d+1)/2$. In that case the equations on the entries
-of a symmetric matrix are almost surely inconsistent. Lean proves this
-identity as [`tail_lastFit`](../roadmap/ellipsoid_clt_threshold.lean).
+The CLT uses [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) for
+$m\le d(d+1)/2$. That covers every fixed normalized cutoff for large $d$.
+For larger samples the identity follows separately from
+almost sure inconsistency of the overdetermined linear equations.
 
 ## Fixed and diverging offsets
 
@@ -42,10 +43,6 @@ The last two rows follow by comparison with every fixed cutoff and then
 taking a Gaussian tail limit. Rounding any real sample count changes
 $x_d$ by at most $1/d$. For example, the nearest integer to $c_d$ gives
 limiting probability $1/2$.
-
-The [Lean probability formulation](../roadmap/ellipsoid_clt.lean) uses
-$\beta=(c_d-m(d))/d$ in the limit, so `rankOne_fit_probability` gives
-$\Phi(\beta/\sigma)$.
 
 ## Why the proof can run in reverse
 

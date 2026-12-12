@@ -1,0 +1,50 @@
+\subsection{How the pieces give the CLT}\label{p43}
+Write $N_d$ for the longest fitting prefix of $d(d+1)/2$ independent Gaussian
+points, allowing singular positive semidefinite fits. Rescaling every point
+by $1/\sqrt d$ changes only the scale of the fitting matrix. Put
+\[
+ \kappa=D(4)/2=\frac{352}{225\pi^2},\qquad
+ \sigma^2=\frac4{\pi^2}-\frac14,\qquad
+ m=\mu-\kappa d+xd+o(d).
+\]
+Here $D(4)$ denotes the drift on \S\ref{p7}. The early and late parts of the
+proof meet in the statistic $Z=(\delta(K_j)-r)/d$ from \S\ref{p2}.
+
+\secname{From a single cut to the fluctuation law}
+For $a=4$, stop at the first failed width or trace estimate. The stopping
+probability before $j$ is $o(1)$ and before stopping
+$\delta_\ell\ge(m-\ell)/2$. On the first $\lfloor d^2/L^{100}\rfloor$
+rows $p$ is bounded below, so $B_\ell=L^{14}$ suffices by \S\ref{p7}.
+For $R>2d^2/L^{200}$ thereafter, \S\S\ref{p23}--\ref{p24} give $B_\ell=L^{-3}$
+using the escape estimate. For smaller $R$, \S\S\ref{p13}--\ref{p18} give the scalar bound
+$B_\ell=O(d^2/(L^{10}\delta_\ell))$. Consequently
+\[
+ \sum_{\ell<j}\frac{B_\ell}{d^2}
+ =O(L^{-86}+L^{-3}+L^{-9}),\qquad
+ \sum_{\ell<j}\frac{L^{20}}{d}\lambda_\ell^3
+ =O(L^{20}\sqrt{d/r})=o(1).
+\]
+Let $M$ be the multiplier in \eqref{eq4} at level four. For fixed $u$,
+$|M|=1+O_u(d^{-2})$. Telescope the increments
+$M^{j-1-\ell}(\psi_{\ell+1}-M\psi_\ell)$ up to stopping, taking conditional
+expectations. The summed errors vanish, and bounded weights charge early
+stopping only once. Thus $\E\psi_j=M^j\psi_0+o(1)$.
+
+Initially $(Q_{K_0}-\mu)/d$ has Gaussian limit of variance $\sigma^2+1/2$
+by the PSD projection calculation on \S\S\ref{p31}--\ref{p32}.
+Since $j/d^2\to1/4$ and
+$\log M=-\ii u/d+(u^2-2\ii uD(4))/d^2+O_u(d^{-3})$,
+centering at $r$ leaves mean $-x$ and cancels the extra variance $1/2$.
+Therefore $(Q_{K_j}-r)/d\Rightarrow\normal(-x,\sigma^2)$.
+As $r=o(d^2)$ and $Q_{K_j}/d^2\le\|G\|_F^2/d^2$ is uniformly integrable,
+$\E\delta(K_j)=o(d^2)$. Gaussian Poincar\'e gives
+$\Var_G Q_{K_j}\le4\delta(K_j)$, so $Z$ has the same limit.
+
+\secname{From the sign to the last fitting prefix}
+By \S\ref{p5} and 6 the probability of a fit is sandwiched
+between $\Pp(Z\ge\eps)-o(1)$ and $\Pp(Z\ge-\eps)+o(1)$. First let $d$
+grow and then send $\eps$ to zero. This gives $\Pp(N_d\ge m)\to\Phi(-x/\sigma)$.
+Complementing at $m=\lfloor\mu-\kappa d+xd\rfloor+1$ yields
+\[
+ \boxed{\displaystyle \frac{N_d-(\mu-\kappa d)}{d}\Rightarrow\normal(0,\sigma^2).}
+\]

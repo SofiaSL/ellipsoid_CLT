@@ -10,8 +10,8 @@ appears in the axiom list even when it is hidden several proof steps away. -/
 open Lean Elab Command
 
 private def projectModule (n : Name) : Bool :=
-  [`definitions, `main, `solution, `tighter, `graph, `linalg, `model, `proof, `quantitative,
-    `random_matrix, `roadmap].contains n.getRoot
+  [`Ellipsoid, `main, `solution, `challenge, `definitions, `tighter, `graph, `linalg, `model,
+    `proof, `quantitative, `random_matrix, `roadmap].contains n.getRoot
 
 private def moduleOf? (env : Environment) (n : Name) : Option Name := do
   return env.header.moduleNames[(← env.getModuleIdxFor? n).toNat]!

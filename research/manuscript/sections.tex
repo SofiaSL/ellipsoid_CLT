@@ -1,0 +1,2169 @@
+% Manuscript notes on the Gaussian ellipsoid CLT. Build with latexmk -pdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.92]{tgheros}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[margin=1in,top=1in,bottom=.95in,headheight=18pt,headsep=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Sections and support functions in the Gaussian ellipsoid CLT}]{hyperref}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{sea}{HTML}{006963}
+\definecolor{muted}{HTML}{455D6B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}ELLIPSOID FITTING\hspace{8pt}\textcolor{sea}{/}\hspace{8pt}\normalfont\sffamily\small\color{muted}Manuscript notes}
+\fancyhead[R]{\small\sffamily\color{muted}Sections and support functions}
+\fancyfoot[L]{\small\sffamily\color{muted}Revised draft\quad / \quad Gaussian ellipsoid CLT}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\linespread{1.065}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{\pdfbookmark[1]{#1}{arg\thepage}{\fontsize{19}{22}\selectfont\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textsf{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\secname}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\note}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\sprod}[2]{\langle #1,#2\rangle}
+\newcommand{\ps}{\psi}
+\newcommand{\normal}{\mathcal N}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suc}{\succeq}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\heading{The geometry of the Gaussian ellipsoid CLT}
+\lead{Theorem}Let $g_1,\ldots,g_{d(d+1)/2}$ be independent standard Gaussian
+vectors in $\R^d$. Write $N_d$ for the length of the longest prefix fitting
+a common centered ellipsoid, allowing a singular fit. Thus the equations
+$g_i^\top Xg_i=1$ must hold for a single $X\suc0$. As $d\to\infty$,
+\[
+ \frac{N_d-d(d+1)/4+352d/(225\pi^2)}{d}
+ \ \Longrightarrow\ \normal\!\left(0,\frac4{\pi^2}-\frac14\right).
+\]
+A new point imposes one equation. The last block imposes many. Even the unknown
+scale of a fit is a linear constraint once we normalize its trace. We can study
+all three operations by asking the same question. How large can a linear
+functional be on a prescribed section of a convex set?
+
+\secname{A support function with constraints}
+Let $C$ be a nonempty compact convex set in a finite-dimensional Euclidean
+space. Write $h_C(z)=\max_{x\in C}\sprod z x$. Given a linear map $M$, define
+\[
+ H_C(z;b)=\sup_{x\in C,\ Mx=b}\sprod z x,\qquad \sup\varnothing=-\infty .
+\]
+For fixed $b$ this is the support of a section. For fixed $z$ it is concave
+in $b$, since we can mix witnesses. Moreover
+\[
+ \boxed{\displaystyle H_C(z;b)=
+ \inf_{\lambda}\big\{h_C(z+M^*\lambda)-\sprod\lambda b\big\}.} \tag{1}
+\]
+Indeed, the right side bounds every feasible value from above. For the reverse
+bound, separate $(b,t)$, $t>H_C(z;b)$, from the closed convex hypograph
+$\{(Mx,s):x\in C,\ s\le\sprod z x\}$. If $b$ is feasible, the last coefficient
+of the separating functional must be positive. Normalize it to one and get
+an upper bound strictly below $t$. If $b$ is infeasible, separating $b$ from
+$MC$ and scaling gives $-\infty$. An infimum need not be attained.
+
+\secname{Two consequences used throughout}
+\lead{A cut}For a closed convex cone $K$, take $C=K\cap\Ball$ with $\Ball$ the
+closed unit ball. Orthogonal decomposition into the projection and its polar
+residual gives $h_C(G)=\|\Pi_KG\|$. Squaring (1) at $b=0$ is legitimate since
+all supports are nonnegative. Thus for $Q_K(G)=\|\Pi_KG\|^2$,
+\[
+ Q_{K\cap\ker M}(G)=\inf_\lambda Q_K(G+M^*\lambda).
+\]
+\lead{A fit}Let $R$ be an affine residual map on a trace-one slice $C$.
+The residuals can all vanish precisely when $0\in R(C)$, equivalently when
+$h_{R(C)}(w)\ge0$ for every $w$. A single negative support value proves
+infeasibility. This is the same separation argument as in (1).
+
+\note{Reading guide. Pages 2--6 reduce fitting to the sign of a random width
+surplus. Pages 7--24 follow that width through the cuts. Pages 25--30 price the
+last block using the same geometry. Pages 31--42 prove the probabilistic lemmas.
+Page 43 assembles the limit. This research draft simplifies several steps of
+the verified proof. The new derivations have not been formalized.}
+
+\newpage
+\heading{One residual set for both signs}
+Let $g_i$ be independent standard Gaussians in $\R^d$. A fit is a positive
+semidefinite matrix giving the same positive quadratic form value on every
+point, up to rescaling. Put $\mu=d(d+1)/4$, $m=\mu+O(d)$, $L=\log d$,
+$r=\lfloor dL^{1000}\rfloor$ and $j=m-r$. Expose $j$ points and reserve $r$.
+Define
+\[
+ U_\ell(a)=\{X\suc0:g_i^\top Xg_i=(1-a/d)\tr X,\ i\le\ell\},
+ \qquad K_\ell(a)=U_\ell(a)\cap\{dX\preceq10(\tr X)I\}.
+\]
+Write $K_\ell=K_\ell(4)$. The cap bounds the largest eigenvalue relative to
+the average. Level four minimizes the one-row drift on page 7. The key
+random number, known before seeing the last block, is
+\[
+ Z=\frac{\delta(K_j)-r}{d},\qquad \delta(K)=\E_G Q_K(G),
+\]
+where $G$ is a standard Gaussian in the space of real symmetric matrices
+with Frobenius inner product. Write $D=\delta(K_j)$. The interpretation of
+$Z$ is that a new equation typically uses one unit of statistical dimension.
+The $r$ remaining equations test whether the first block has left enough.
+
+\secname{Freeing the trace level}
+Let $C_x=\{X\in U_j(4+x):\tr X=1\}$. Set
+\[
+ e_i(x,X)=g_i^\top Xg_i-1+(4+x)/d,\quad i>j,\qquad
+ f_w(x)=\sup_{X\in C_x}w\cdot e(x,X).
+\]
+The pairs $(x,X)$ form a compact convex set since already one old equation
+determines $x$ on a compact trace-one slice. Its affine image $\calR$ under
+$e$ is the unrestricted residual set. Thus $h_{\calR}(w)=\sup_x f_w(x)$
+and $f_w$ is concave, extended by $-\infty$ on empty slices. Almost surely
+the old rows span $\R^d$, so their common value on a feasible trace-one matrix
+is positive. Consequently $0\in\calR$ is exactly the fitting event.
+
+\lead{Surplus}For $Z\ge\eps$ we work with the smaller residual set at $x=0$
+under the cap. Failure gives a separator with $w\cdot e(0,X)>0$ on this
+slice. The permutation argument on pages 37--41
+supplies such a $w$ with regular weights outside an event of probability
+$o(1)$. Page 5 finds a witness with $-w\cdot e(0,X)>0$, a contradiction.
+
+\lead{Deficit}For $Z\le-\eps$ we keep the whole set $\calR$. A single vector
+$w$ with $\sup_x f_w(x)<0$ suffices. Concavity lets us use estimates at just
+$0$ and $\pm s$ to cover even a level chosen after seeing every row.
+
+For instance, fix $x$ and use the affine map $e(x,X)=M X+c_x$ on $C_x$.
+Then $f_w(x)=h_{C_x}(M^*w)+w\cdot c_x$. This pulls a separating direction
+in the space of residuals back to a single matrix in the original space.
+
+The common task is to estimate a support function of the first block in a
+direction made from the last block. The next two pages handle a choice of
+direction that depends arbitrarily on the data.
+
+\newpage
+\heading{A uniform bound for random support functions}
+For this argument the origin of the test set is irrelevant. Condition on the
+old points. Take any compact $T$ containing zero in the Frobenius ball of radius
+$\rho=L^{-3500}$, and relabel the fresh rows $1,\ldots,r$. Put
+\[
+ A_i=((1-4/d)I-g_i g_i^\top)/\sqrt2,\qquad
+ A y=\sum_i y_i A_i,\qquad F(y)=h_T(A y).
+\]
+Here $Ay$ denotes a linear combination of matrices. Introduce just one mean
+function, using an independent copy $A'$,
+\[
+ \calH(y,M)=\E h_T(A'y+M).
+\]
+It is convex in both arguments jointly, symmetric under permutations of
+$y$, and $\rho$-Lipschitz in $M$. These properties will let us handle a
+large random shift without bounding its Frobenius norm.
+
+\lead{Proposition}Put $h=d/r$. Suppose $\calH(y,0)\ge\sqrt D\, b(y)$ for
+unit $y$ satisfying $\sqrt d\|y\|_\infty\le8a$, where $0<a\le1/8$, $D\le2r$,
+and $b$ is uniformly bounded and Lipschitz on this part of the sphere.
+With probability $1-o(1)$, simultaneously for all disjointly supported $y,v$
+with $\|y\|_2=1$, $\sqrt d\|y\|_\infty\le4a$ and $\|v\|_1\le\sqrt r$,
+\[
+ \boxed{F(y+v)\ge\sqrt D\, b(y)-\|v\|_1-o(h\sqrt r).} \tag{2}
+\]
+The estimates are uniform for fixed bounds on $b$ and its Lipschitz constant.
+
+\secname{Step 1. Freeze the shift before concentrating}
+Round each coordinate of the pair toward zero to mesh $d^{-5}$, giving
+$(u,z)$. There are $\exp(O(rL))$ possible pairs. When the data matrix with
+columns $g_i$ has operator norm at most $C\sqrt r$, every $\|A_i\|_F=O(r)$.
+The rounding then costs $O(\rho r^2d^{-5})=o(1)$ in support. The design
+event fails with probability at most $e^{-cr}$ by the Gaussian matrix norm
+bound. We pay for this event once.
+
+For a fixed rounded pair condition on the rows supporting $z$. The other
+rows are fresh, and $M=Az$ is fixed. As a function of their data matrix
+$P$, the score $h_T(Au+M)$ on $\|P\|_{\op}\le C\sqrt r$ has Lipschitz
+constant $O(\rho\sqrt{r/d})$. Indeed, subtract two copies of
+$P\diag(u)P^\top$ and use $\|u\|_\infty\le1/\sqrt d$.
+
+Extend from this ball with the same Lipschitz constant. The mean changes by
+$o(1)$ uniformly in the shift. To see this, subtract the value at $P=0$.
+The extension then grows at most linearly in $\|P\|_F$, the original at most
+quadratically, and the discarded event has exponentially small probability.
+
+\newpage
+\heading{A small list of supporting functionals}
+Gaussian concentration now bounds the probability of a shortfall greater than
+$t+1$ below $\calH(u,Az)$ \emph{on the design event} by
+$\exp(-ct^2d/(\rho^2 r))$. This bound holds after averaging over the frozen
+rows. With $t=\sqrt r/L^{1500}$ the exponent is of order $dL^{4000}$, much
+larger than $rL$. Thus all grid pairs satisfy
+\[
+ F(u+z)\ge\calH(u,Az)-t-1 .
+\]
+The conditional extension is applied for each fixed pair. We make no assumption
+that the light and heavy sets of an adaptively chosen vector are independent.
+
+\secname{Step 2. Average neighboring ranks}
+Sort $u$ and divide the sorted list into $k=\lceil L^{3200}\rceil$ consecutive
+blocks of sizes differing by at most one. Replace each entry by its block
+average and undo the sorting, obtaining $\bar u$. For example, averaging $(1,3,7,9)$ in pairs gives
+$(2,2,8,8)$. This is the average of the original vector and the vector with
+both pairs reversed. In general, average over all within-block permutations. Hence for \emph{every} fixed shift, convexity and symmetry give
+$\calH(u,M)\ge\calH(\bar u,M)$. It is harmless that averaging can change the
+zero entries. The random variables in the mean are now independent copies.
+
+The block ranges sum to at most $8a/\sqrt d$. Each block has at most $2r/k$
+entries for large $d$, so
+\[
+ \|\bar u-u\|_2^2\le\frac{2r}{k}(8a/\sqrt d)^2
+ =O(L^{-2200})=o(h^2).
+\]
+Thus $\|\bar u-y\|_2=o(h)$ and $\sqrt d\|\bar u/\|\bar u\|_2\|_\infty\le8a$.
+Homogeneity and the Lipschitz hypothesis give
+$\calH(\bar u,0)\ge\sqrt D\,b(y)-o(h\sqrt r)$.
+
+\secname{Step 3. Count profiles instead of data-dependent optimizers}
+Up to permutation, $\bar u$ is determined by $k$ integer block sums in mesh
+units. Each has polynomially many possibilities. For each of at most
+$\exp(O(kL))$ profiles, choose a subgradient $P$ at zero of $M\mapsto
+\calH(\bar u,M)$. Then $\|P\|_F\le\rho$. For each fixed $P$,
+$\Pp(|\sprod P{A_i}|>1)\le 2e^{-c/\rho}$ by the Gaussian quadratic form tail
+bound, since $\|P\|_{\op}\le\rho$ and the mean is $O(\rho/\sqrt d)$.
+As $kL=O(L^{3201})$, all pairings are bounded by one simultaneously with
+probability tending to one. Consequently
+\[
+ \calH(\bar u,Az)\ge\calH(\bar u,0)+\sprod P{Az}
+ \ge\calH(\bar u,0)-\|z\|_1 .
+\]
+Now $\|z\|_1\le\|v\|_1$ and $t+1=o(h\sqrt r)$. This proves (2).\hfill$\square$
+
+\newpage
+\heading{Completing a fit on a surplus}
+Return to the cone $K_j$ on $Z\ge\eps$. Choose a unit reference $S\in K_j$
+using the first block and set
+\[
+ T=\{X-S:X\in K_j,\ \|X\|_F=1\}.
+\]
+Here $\sprod X{Aw}=-w\cdot e(0,X)/\sqrt2$ for trace-one $X$.
+Pages 25--30 give the radius and mean bounds on page 3 with
+\[
+ b(y)=1-K_0\{2a(|p(y)|+3q(y))+p(y)^2+h^2\},\quad
+ p(y)=\sqrt d\sum_i y_i^3,\quad q(y)=d\sum_i y_i^4 .
+\]
+Here $K_0$ is independent of sufficiently small fixed $a$. On the indicated
+flat part of the sphere, $|p|\le8a$, $q\le64a^2$ and the gradient norms of
+$p,q$ are bounded by $24a,256a^2$, also on chords. Thus (2) applies. We may
+work on $D\le2r$ by tightness of $Z$.
+
+\lead{Regular weights}Write $B=r/d=1/h$. The separator reduction gives
+$\|w\|_1/\sqrt r\in[1/2,2]$, some $J$ with $\|w_J\|_1\le B$ and
+$\|w_{J^c}\|_2\le C$, and
+$\|v\|_1\le h\sqrt r/(\log B)^{3/2}$ for $v_i=w_i\ind_{\{|w_i|>a/\sqrt d\}}$.
+Put $n=\|w-v\|_2\ge1/4$ eventually and $y=(w-v)/n$. Apply (2) to $y,v/n$.
+
+\lead{The reference cost}Put $\xi_i=-\sprod S{A_i}$ and $x=\xi/\|\xi\|_2$.
+With probability tending to one,
+\[
+ \|\xi\|_2/\sqrt r=1+o(h),\quad \sqrt d\|x\|_\infty=o(1),\quad
+ |p(x)|=o(h),\quad q(x)=O(h),\quad |v\cdot\xi|=o(h\sqrt r).
+\]
+Indeed $\|S\|_{\op}\le10/\sqrt d$ by the cap. The centered quadratic form
+has variance one, third moment $O(d^{-1/2})$ and uniformly bounded moments
+of each fixed order. The mean is $O(d^{-1/2})$. Sample moments therefore
+have errors $O_{\Pp}(r^{-1/2})$. The quadratic form tail bound gives
+$\max_i|\xi_i|=O(L)$ and $\sum_i\xi_i^2\ind_{\{|\xi_i|>\log B\}}=o_{\Pp}(rh^2)$.
+For the last estimate in the display, pay $O(BL)$ on $J$, use Cauchy--Schwarz
+on the large values off $J$, and pay $\|v\|_1\log B$ elsewhere.
+
+\lead{The gap}Put $e=\|y-x\|_2^2$. Cauchy--Schwarz gives
+$|p(y)-p(x)|\lesssim\sqrt{e(q(x)+q(y))}$, and expansion gives
+$q(y)\lesssim q(x)+a^2e$. Thus $1-b(y)\lesssim K_0 a(h+e)$.
+The maximum of $\sprod X{Aw}$ on the unit directions, divided by $n\sqrt r$,
+is at least $\sqrt{D/r}\,b(y)-x\cdot y-o(h)$. Indeed that maximum before
+division equals $F(w)-w\cdot\xi$. Since $x\cdot y=1-e/2$
+and $\sqrt{D/r}\ge1+\eps h/3$, choosing $a$ sufficiently small makes this
+positive. Rescaling to trace one contradicts strict separation.
+
+\newpage
+\heading{One direction excludes all trace levels}
+For the unrestricted problem we need a single direction with negative support.
+Here is a useful fact about any concave function, including those taking the
+value $-\infty$ outside their domain.
+
+\lead{Three evaluations}Suppose $f(0)=z+O(\eta)$ and
+$f(\pm s)=z-cs^2+O(\eta)$ with errors at most $\eta$, $c,s>0$ and
+$2\eta<cs^2$. Then
+\[
+ f(0)\le\sup_x f(x)\le z+cs^2+3\eta .
+\]
+Outside $[-s,s]$, the secant slopes from zero force $f$ below the nearer
+endpoint. For $0\le x\le s$ the slope from $0$ to $x$ is at most the slope
+from $-s$ to $0$, giving $f(x)\le f(0)+(x/s)(f(0)-f(-s))$. Reflect for
+negative $x$. In particular, if $f_d(x)=z_d-cx^2+o_{\Pp}(1)$ for each fixed
+$|x|\le1$, then $\sup_x f_d(x)=z_d+o_{\Pp}(1)$ by taking $s$ small and
+then $d$ large. No uniform limit theorem in $x$ is required.
+
+\secname{Why the same direction works at every level}
+Choose a unit $S\in K_j$ from the old data, which is possible
+with high probability since $Z$ is tight and $r/d\to\infty$. For the fresh rows write
+$B_i=(g_i g_i^\top-I)/\sqrt2$, $t_i=\sprod S{B_i}$,
+$Y=-\sum_i t_i B_i$. Choose $w_i=-\sqrt{2/d}\,\beta t_i$ where $\beta$
+is the limiting trace normalization $4\sqrt2/(3\pi)$. Direct substitution gives for $X\in C_x$ and $U=X/\|X\|_F$,
+\[
+ w\cdot e(x,X)=\beta\sqrt d\|X\|_F\,
+ \frac{2}{d}\left(\sprod{U-S}Y-\sum_i t_i^2\right)
+ -\sqrt{2/d}\,\beta\,\frac{4+x}{d}\sum_i t_i .
+\]
+By the trace estimate on page 29, for each fixed
+$|x|\le1$, the factor $\beta\sqrt d\|X\|_F$ is $1+o_{\Pp}(1)$ uniformly
+on the slice. For $T_x=\{0\}\cup\{X/\|X\|_F-S:X\in C_x\}$ the radius
+is at most $L^{-3000}$. The coupling and cap removal on pages 19--22 and
+the support comparison on pages 25--30 then give
+\[
+ h_{T_x}(Y)= r+\frac d2\left(Z-\frac{4x^2}{9\pi^2}\right)+o_{\Pp}(d).
+\]
+The right side is positive with high probability, so the adjoined zero can
+be dropped. As $\sum_i t_i^2=r+O_{\Pp}(\sqrt r)$ and
+$\sum_i t_i=O_{\Pp}(\sqrt r)$, the supremum score is
+$f_w(x)=Z-4x^2/(9\pi^2)+o_{\Pp}(1)$. Indeed the supremum of the bracket after scaling by $2/d$ is tight.
+Multiplication by a uniformly positive factor $1+o_{\Pp}(1)$ changes this
+supremum by $o_{\Pp}(1)$, for either sign. The three evaluations now exclude a fit on $Z\le-\eps$, up to
+an event of vanishing probability.
+
+\newpage
+\heading{One new equation at any fixed trace level}
+We now turn to the law of $Z$. A uniform calculation at level $a$ explains
+both the displacement at $a=4$ and the quadratic penalty on page 6.
+Freeze a cone $K$ after a prefix and fix $|a-4|\le1$. Let $G$ be the standard
+symmetric Gaussian and $g$ an independent standard vector. Write
+\[
+ c=1-a/d,\quad A=(gg^\top-cI)/\sqrt2,\quad W=\Pi_KG,\quad
+ Q=\|W\|_F^2,\quad \delta=\E Q,\quad \psi=\E e^{\ii u Q/d}.
+\]
+Use a closed convex cone $K$, assume $\delta\ge dL^{126}$ and fix a real $u$. Put
+$\alpha=d^{-1/2}$, $\lambda=\sqrt{d/\delta}$, $T=dL/\sqrt\delta$,
+$p=\sqrt Q/d$, $U=W/(p\sqrt d)$ when $p>0$, $V=G/\sqrt d$ and $\tau=\tr/d$.
+Thus $\tau U^2=1$ and $\tau(UV)=p$.
+
+\secname{Inputs from the geometry of the prefix}
+On an event $E$ of probe probability at least $1-3d^{-18}$, assume
+$|\sqrt Q-\sqrt\delta|\le L+10$, $\|U\|_{\op}\le10$, $\|V\|_{\op}\le2$.
+For $H=\sqrt2 V$, let $m_n$ be the moments of the variance-one semicircle
+law. We use the following trace bounds for some fixed $C_0$ and all $n\ge1$,
+\[
+ |\tr H^n-dm_n|\le C_0^n L,\qquad
+ |\tau(UH^n)-\tau(U)\tau(H^n)|\le C_0^n p. \tag{3}
+\]
+For $0\le t\le T$, $z=1+\ii v$, $|v|\le L$, let $s=tp$, $C=zU-tV$ and set
+\[
+ P_a=\sqrt2\big[(a/2-t^2/2)\tau C+\tau(C^3)/3\big],\quad
+ R_0=\tau(C^4)/2-t^2\tau(C^2)+t^4/4,\quad R=R_0-t^2(\tau C)^2/2 .
+\]
+The model-specific input is the error $B_\ell$ in
+\[
+ |R+P_a^2/2-z^2F_a(z,s)|\le B_\ell,\qquad
+ F_a(z,s)=2(z-2s)^2-8b^2s^2+
+ b^2\big(a+\tfrac{32}{15}z^2-\tfrac{32}{5}zs+\tfrac{12}{5}s^2\big)^2 ,
+\]
+where $b=2\sqrt2/(3\pi)$. All powers here are ordinary complex powers.
+
+\lead{Conditional comparison}Writing $\chi_A=\E_{A,G}\exp(\ii u Q_{K\cap A^\perp}(G)/d)$
+and $D(a)=b^2(88/25+(a-4)^2)$, we will show
+\[
+ \chi_A=\psi\left(1-\frac{\ii u}{d}+\frac{u^2}{2d^2}
+                  -\frac{2\ii u D(a)}{d^2}\right)
+ +O_u\left(\frac{B_\ell}{d^2}+\frac{L^{20}\lambda^3}{d}\right). \tag{4}
+\]
+Page 12 weakens the polynomial input to a single scalar test and gives the
+corresponding mean loss of statistical dimension.
+The two trace bounds allow large $t$ by canceling entire families of terms
+in a log determinant. We give details since a direct Taylor bound in operator
+norm would lose a factor of $d$ near the end of the process.
+
+\newpage
+\heading{An exact transform and its small parameters}
+By (1), cutting by $A$ minimizes $Q_K$ along $G+\R A$. The gradient is $2W$.
+On each ray $G-\nu tA/d$, $\nu=\pm1$, integrate the derivative of
+$e^{\ii u Q_K/d}$ while the energy is decreasing. Convexity permits only
+one decreasing ray. Translating back to $G$ after cutting the integral at
+$T$ gives
+\[
+ \chi_A=\psi-\frac{2\ii u}d\E_G[e^{\ii u Q/d} J(G)]
+       +\text{error from rays still decreasing at }T ,
+\]
+\[
+ J(G)=\int_0^T\sum_{\nu=\pm1}\E_g
+ \big[(\nu\sprod A W/d)_+\,e^{-\nu t\sprod A G/d-t^2\|A\|_F^2/(2d^2)}\big]\,dt .
+\]
+The error has modulus at most twice the probability of such rays. Page 10
+bounds it. On $E$ factor out $p$ and use $ds=p\,dt$. Inverting the positive
+part puts the following transform over $z^2$ on the line $\Re z=1$,
+with integration measure $dv/(2\pi)$. The transform is
+\[
+ M_\nu(z,t)=\E_g\exp\left\{\frac{\nu\alpha}{\sqrt2}
+   (g^\top Cg-c\tr C)-\frac{t^2}{4d^2}(N^2-2cN+dc^2)\right\},\quad N=g^\top g.
+\]
+The identity $x_+=(2\pi)^{-1}\int e^{(1+\ii v)x}(1+\ii v)^{-2}\,dv$
+and absolute integrability justify this step.
+
+\secname{Keep the radial square}
+Put $\theta=t\alpha$, $P=I-\nu\sqrt2\alpha C+\theta^2 I$ and
+$\Gamma=t^2((d+c)^2-dc^2)/(4d^2)$. Completing the square gives the exact formula
+\[
+ M_\nu=Z_\nu\,\E_P e^{-t^2(N-d-c)^2/(4d^2)},\qquad
+ Z_\nu=e^{\Gamma-\nu c\alpha\tr C/\sqrt2}\det(P)^{-1/2}.
+\]
+Here $\E_P$ denotes normalized Gaussian integration with precision $P$.
+Its real part is positive definite, and the determinant branch is continued
+from the identity. Bounds on absolute errors will use the \emph{real} tilt.
+Write $\Delta=\tau(V^2)-(d+1)/(2d)$, so $|\Delta|=O(L/d)$ by (3).
+On $E$ we have $Tp=(1+o(1))L$, $|\theta|\le L\lambda$ and
+$\alpha\le\lambda$ since $\delta\le d(d+1)/2$.
+
+\lead{Expansion to prove}Uniformly on the central rectangle,
+\[
+ M_\nu=e^{z^2/2-zs}
+ \left[1+\nu\alpha P_a+\tfrac12t^2\Delta+
+             \alpha^2(R+P_a^2/2)\right]+O(L^{16}\lambda^3). \tag{5}
+\]
+The same estimate holds at the real point $z=20$ for sufficiently large $d$.
+In the next step we bound the coefficients of the logarithm before taking
+the exponential. This order matters because the real exponential would
+otherwise magnify a poor bound on the pure powers of $G$.
+
+\newpage
+\heading{Count occurrences of the projected matrix}
+Write $\zeta=\alpha z$ and consider the analytic function
+\[
+ f(\theta,\zeta)=-\tfrac12\tr\log(I+\nu\theta H+\theta^2I-\nu\sqrt2\zeta U).
+\]
+It is $O(d)$ on a fixed small bidisc by the operator norm bounds. The following
+three estimates explain why the expansion can be uniform in the width.
+
+\lead{No $U$}At $\zeta=0$ the coefficient of $\theta^n$ is
+$(-\nu)^n\tr T_n(H/2)/n$, by the generating function for Chebyshev
+polynomials of the first kind. For $n\ge3$ it is $O(C_1^n L)$.
+Indeed $T_n=(U_n-U_{n-2})/2$ for $n\ge2$, where $U_n$ denotes the
+second-kind polynomial. The semicircle mean of $U_n(x/2)$ vanishes for
+$n\ge1$. The sum of absolute coefficients grows at most exponentially by the three-term
+recurrence, so (3) applies term by term. Throughout this page $U$ is a
+matrix, and $U_n$ with a subscript is a polynomial.
+
+\lead{One $U$}Differentiation in $\zeta$ at zero gives
+\[
+ \partial_\zeta f(\theta,0)=\frac{\nu}{\sqrt2}
+   \sum_{n\ge0}(-\nu\theta)^n\tr\big(U\,U_n(H/2)\big).
+\]
+For $n\ge1$ the trace is $O(C_2^n dp)$ by (3), since $L/d=O(p)$.
+This is where the directional trace bound enters.
+
+\lead{Two or more $U$'s}Cauchy's coefficient bound on the bidisc gives
+$O(d C_3^n)$ for each coefficient of total degree $n$. Now $d|\zeta|^2=O(L^2)$
+and $dp|\zeta|=O(L/\lambda)$. Consequently the three contributions at total
+degree $n\ge3$ are bounded, with an enlarged exponential constant, by
+\[
+ C_4^n\big[L(L\lambda)^n+(L/\lambda)(L\lambda)^{n-1}
+                       +L^2(L\lambda)^{n-2}\big].
+\]
+Their sum for $n\ge5$ is $O(L^6\lambda^3)$. At degrees three and four we
+get $O(L^4\lambda)$ and $O(L^5\lambda^2)$, respectively.
+
+\secname{Collecting the four low degrees}
+In $\frac12\sum_{n\ge1}\tr(\nu\sqrt2\alpha C-\theta^2I)^n/n$, retain total
+degree at most four, counting $\theta^2$ twice. The terms are
+\[
+ \nu\alpha\tr C/\sqrt2-t^2/2+\tau(C^2)/2
+ +\nu\sqrt2\alpha(\tau(C^3)/3-t^2\tau C/2)+\alpha^2R_0 .
+\]
+Using $\Gamma=t^2/4+t^2/(4d)+O(t^2/d^2)$, we obtain
+\[
+ \log Z_\nu=z^2/2-zs+\nu\alpha P_a+t^2\Delta/2+\theta^2/2+
+                      \alpha^2R_0+O(L^6\lambda^3). \tag{6}
+\]
+In particular $Z_\nu$ is bounded in modulus, also for the real tilt.
+
+\newpage
+\heading{The radial correction and the tails}
+Put $J_P=P^{-1}$. The same generating function gives
+$\tau(I+\nu\theta H+\theta^2 I)^{-1}=1+O(L|\theta|/d)$ by (3).
+Expanding once in $\zeta$ gives
+\[
+ \tau J_P=1+\nu\sqrt2\alpha\tau C+O(L^2\alpha\lambda),
+ \qquad \tau(J_P^2)=1+O(L\lambda).
+\]
+Indeed the linear term is $\nu\sqrt2\zeta(\tau U+O(|\theta|))$,
+the remainder is $O(|\zeta|^2)$, and $\tau V=O(L/d)$. In particular
+$|\tau C|=O(L)$. Gaussian differentiation, valid also for the complex tilt,
+gives
+\[
+ \E_P(N-d-c)^2=2\tr(J_P^2)+(\tr J_P-d-c)^2
+                 =2d[1+(\tau C)^2+O(L^3\lambda)] .
+\]
+Under the real tilt $N-d-c$ has fourth moment $O(d^2L^4)$ by diagonalization,
+since $J_{\Re P}$ is bounded and its trace differs from $d+c$ by $O(\sqrt d L)$.
+Using $|e^{-x}-1+x|\le x^2/2$ for $x\ge0$ in the unnormalized integral
+therefore gives
+\[
+ M_\nu=Z_\nu\left[1-\tfrac12\theta^2(1+(\tau C)^2)\right]+O(L^8\lambda^3).
+\]
+This cancels $\theta^2/2$ in (6). Expanding the remaining exponential proves
+(5), since $|\alpha P_a|=O(L^4\lambda)$ and the even corrections are
+$O(L^5\lambda^2)$. The odd term cancels on adding the signs.
+
+\secname{Large frequencies and long rays}
+For $|v|>L$ represent the radial square by
+$\E_\xi \exp(\ii\xi t(N-d-c)/(\sqrt2 d))$ with $\xi$ standard normal.
+Relative to the real tilt the modulus of the Gaussian integral is
+$\det(I+B^2)^{-1/4}$, where
+\[
+ B=(\Re P)^{-1/2}\sqrt2\alpha(\nu vU+\xi\theta I)(\Re P)^{-1/2}.
+\]
+When $|\xi|\le L$, the matrix $LB/|v|$ has Frobenius norm at least $c_1 L$
+and operator norm $O(L/\sqrt d)$. This follows from $\|U\|_F=\sqrt d$
+and $|\theta|=o(1)$. Shrinking the eigenvalues to this scale only increases
+the determinant factor, which is then at most $e^{-c_2L^2}$. The Gaussian
+tail of $\xi$ gives the same order. The Fourier weight $|z|^{-2}$ is integrable.
+
+For a ray still decreasing at $T$, translation gives the same integral as
+for $M_\nu$ with an indicator $\ind_{\{\nu\sprod A W>0\}}$ in place of the
+linear tilt in $U$. On $E$ this indicator is bounded by the tilt at
+$z=20$. Formula (6) and the real radial factor bound the integral by
+$O(e^{-20Tp})=O(d^{-10})$. We control $E^c$ next.
+
+\newpage
+\heading{Integrating the signed expansion}
+\lead{Exceptional probes}For either sign let $Y(G)$ be the average over $g$
+of the translating density in $J$, restricted to $N\le2d$. Using an independent
+copy $g'$ and integrating over $G$,
+\[
+ \E Y^2=\E_{g,g'}\ind_{\{N,N'\le2d\}}e^{t^2\sprod A{A'}/d^2}=O(1).
+\]
+Indeed $2\sprod A{A'}\le(g^\top g')^2+dc^2$ and conditionally on $g$ the
+inner product has variance $N$. Here $t^2/d=o(1)$. Thus the boundary cost on
+$E^c$ is $O(d^{-9})$. Since $|\sprod A W|/d\lesssim\|G\|_F$ on this truncation,
+H\"older bounds the contribution to $\E[1_{E^c}J]$ by
+$O(Td\,\Pp(E^c)^{1/4})=O(d^{-3})$. For $N>2d$, undo the translation.
+The resulting Gaussian moments grow only polynomially in $N,d$ and the
+chi-square tail is exponential.
+
+\lead{The three integrals}For a standard normal $Z_0$ put $k(s)=\E(Z_0-s)_+$.
+Inverting (5) and adding both signs gives on $E$
+\[
+ J(G)=\frac12+\frac{\Delta}{8p^2}+\frac{D(a)}{d}
+                 +O(B_\ell/d+L^{20}\lambda^3).
+\]
+Indeed $2\int_0^\infty k(s)\,ds=1/2$ and $\int_0^\infty s^2k(s)\,ds=1/8$
+by integration of the positive part. The polynomial error costs $O(B_\ell/d)$
+by the integrable weight $e^{-s-v^2/2}/|z|^2$. The error in (5) is integrated
+over $0\le s\le Tp\le2L$. Extending the Gaussian terms in $v$ is exponentially
+accurate in $L^2$. For the polynomial integral cancel $z^2$ and shift to
+$z=s+\ii v$, giving a Gaussian tail also in $s$. Joint sign symmetry gives
+\[
+ D(a)=\E F_a(S+\ii V_0,S)=b^2\big(88/25+(a-4)^2\big)
+\]
+for independent standard normals $S,V_0$. The quadratic inside the square
+after subtracting $a$ is $(-28S^2-32\ii SV_0-32V_0^2)/15$.
+Its mean is $-4$ and its centered second moment is $288/25$.
+
+\lead{The signed average}Write $n=d(d+1)/2$. Then $\Delta/p^2=(\|G\|_F^2-n)/Q$.
+Apply Gaussian integration by parts to $f(q)=e^{\ii uq/d}/q$ with a smooth
+cutoff below $\delta/2$, equal to one above $3\delta/4$. Homogeneity gives
+$\E[(\|G\|_F^2-n)f(Q)]=2\E[Q f'(Q)]$. The cutoff equals one on $E$ and
+its derivative is $O(1/\delta)$. Cauchy--Schwarz on $E^c$ therefore gives
+\[
+ \E[\ind_E e^{\ii uQ/d}\Delta/p^2]=(2\ii u/d)\psi+O_u(1/\delta).
+\]
+Thus the averaged $J$ with its phase has main term
+$\psi(1/2+D(a)/d+\ii u/(4d))$. Multiplying by $-2\ii u/d$ proves (4).
+In particular $1/\delta=\lambda^2/d\le\lambda^3$.
+
+\newpage
+\heading{A single scalar test for all mixed traces}
+Only the integral of the correction polynomial enters the law. This gives a
+weaker hypothesis for (4), and also yields the drift of the statistical
+dimension from the same calculation.
+
+\secname{Evaluate once, before estimating coefficients}
+For a polynomial $W$ in $z,s$ with even total parity, define
+\[
+ \Lin W=2\int_0^\infty \int_{\R}
+ \frac{e^{z^2/2-zs}}{z^2}W(z,s)\,\frac{dv}{2\pi}\,ds,\qquad z=1+\ii v .
+\]
+In particular the polynomial need not be divisible by $z^2$. With
+$q=(k-j+2)/2$ an integer,
+\[
+ \boxed{\Lin(z^j s^k)=
+ \begin{cases}k!/(2^q q!),&q\ge0,\\ 0,&q<0.\end{cases}} \tag{7}
+\]
+Indeed the integral is $2\int_0^\infty s^k(-\partial_s)^j k_0(s)\,ds$,
+where $k_0(s)=\E(Z_0-s)_+$ for standard normal $Z_0$.
+For $j\le k$ integrate by parts $j$ times and use
+$2\int_0^\infty s^m k_0(s)\,ds=\E Z_0^{m+2}/((m+1)(m+2))$ for even $m$.
+For $j>k$, integrate by parts $k$ times. The result is
+$-2k!\,k_0^{(j-k-1)}(0)$ since $j-k$ is even. The identity
+$k_0(s)-k_0(-s)=-s$ gives $k!$ for $j=k+2$ and zero thereafter.
+
+\secname{The weaker hypothesis}
+For each good probe form $W_a(z,s)=R+P_a^2/2$ with $t=s/p$. In place of
+the polynomial approximation on page 7 it suffices to assume
+\[
+ \left|\E\left[\ind_E e^{\ii u Q/d}
+       \big(\Lin W_a-D(a)\big)\right]\right|\le B_\ell .
+\]
+To see this, keep $W_a$ in (5) until integration. Its coefficients grow at most
+polynomially in $d$ by the bounds on $U,V,1/p$. By the derivative formula
+above each monomial has a Gaussian tail in $s$, so extending the central
+rectangle costs less than any inverse power of $d$. The rest of page 11
+applies unchanged. In particular the $z^4\tau(U^4)$ term and the square
+$z^6(\tau(U^3))^2$ vanish exactly. This does not eliminate every mixed trace.
+
+\lead{Mean loss}Use the scalar hypothesis at $u=0$, and integrate the
+derivative of $Q_K$ itself along
+the same two rays. The truncated mean loss equals $2\E J$. The missed loss is
+at most $Q$ on the exceptional rays, hence is $O(d^2d^{-4})$ by
+Cauchy--Schwarz and the boundary estimate. We obtain
+\[
+ \delta(K)-\E_A\delta(K\cap A^\perp)
+ =1+2D(a)/d+O(B_\ell/d+L^{20}\lambda^3).
+\]
+This gives the mean input to a coupling. The variance of a difference on
+the same cloud still needs a separate estimate.
+
+\newpage
+\heading{Which traces can matter near the end?}
+The difficulty is that $t=s/p$ grows as the cone gets smaller. There is a
+short way to identify every potentially large term. Use the first few
+semicircle orthogonal polynomials for $V$, whose limiting variance is $1/2$.
+Set
+\[
+ H_2=\frac{\tau(U(V^2-I/2))}{p},\qquad
+ H_3=\frac{\tau(U(V^3-V))}{p},\qquad M=\tau(U^2 V),
+\]
+\[
+ N=2\tau(U^2 V^2)+\tau(UVUV)-1-(\tau U)^2/2.
+\]
+These four statistics are bounded on $E$ by (3) and the operator norm bounds.
+In particular $\tau(UV)=p$. Define the scalar
+\[
+ \boxed{\displaystyle J_*=N-\tfrac32 H_3+3(H_2-M)^2-M^2.} \tag{8}
+\]
+We claim that for $h=ap\tau U/2$,
+\[
+ \begin{split}
+ p^2\Lin W_a={}&J_*+h^2+2h(H_2-M)\\
+ &+\tfrac{4p}{3}\tau(U^3)H_2-2p\tau(U^3V)
+   +O\big(L/(dp^2)\big).
+ \end{split} \tag{9}
+\]
+
+\lead{Proof}All errors here are coefficientwise for polynomials of bounded
+degree. The first four pure moments of $V$ are $0,1/2,0,1/2$ up to $O(L/d)$.
+On substituting $t=s/p$ this gives
+\[
+ \begin{split}
+ pP_a/\sqrt2&=hz+\tfrac p3\tau(U^3)z^3-Mz^2s+H_2zs^2+O(L/(dp^2)),\\
+ p^2R&=\tfrac{p^2}2\tau(U^4)z^4-2p\tau(U^3V)z^3s+
+ Nz^2s^2-2H_3zs^3+O(L/(dp^2)).
+ \end{split}
+\]
+Cyclicity gives four words of type $U^2V^2$ and two of type $UVUV$.
+The pure $s^4$ coefficient uses $\tau(V^4)/2-\tau(V^2)+1/4=O(L/d)$.
+Since $dp^2\asymp\delta/d\ge L^{126}$, squaring the first line preserves
+the error order. Now use (7). For example, $\Lin$ takes $z^4s^2,z^3s^3,z^2s^4$
+to $2,3,3$, giving $2M^2-6MH_2+3H_2^2$. This proves (9).
+
+\secname{How much accuracy the last cuts require}
+For the last prefixes with $p\le 2L^{-80}$, (9) gives
+$p^2(\Lin W_a-D(a))=J_*+O(L^{-80})$. Even $|J_*|\le L^{-2}$ would suffice.
+Indeed the accumulated cost in (4) would be at most
+\[
+ O\left(L^{-2}\sum_{\ell<j}\delta_\ell^{-1}\right)=O(L^{-1})
+ \quad\text{when }\delta_\ell\ge(m-\ell)/2.
+\]
+The weaker bound
+$|\E[\ind_E e^{\ii uQ/d}J_*/p^2]|\lesssim d^2/(L^2\delta)$ also suffices.
+The next page reduces this problem to the same two geometric quantities
+used in the final block.
+
+\newpage
+
+\heading{One width function for two parts of the proof}
+We can go further for any cone with the cap on page 2. Suppose
+$p_0=\sqrt\delta/d\le L^{-80}$ and $\delta\ge dL^{126}$. Write
+$B_2=V^2-I/2$, $B_3=V^3-V$. Consider one convex function on the plane,
+\[
+ \mathcal W_K(c)=\E h_{K\cap\Ball}\big(G+\sqrt d\,(c_2 B_2+c_3 B_3)\big).
+\]
+Choose the maximizer at zero to be $U/\sqrt d$ when $Q>0$, and zero
+otherwise. Set $U=0$ in the latter case. Keeping this witness at every $c$
+gives a supporting plane with slope
+$\gamma_i=d\,\E\tau(U B_i)$, $i=2,3$. Write $v_i=\gamma_i/\sqrt\delta$.
+
+\lead{Claim}Except on a probe event of probability $O(d^{-20})$,
+\[
+ H_i=v_i+O(L^{-10}),\qquad |M|+|N|=O(L^{-10}).
+\]
+On the intersection with the event on page 7, (3) gives $|H_i|=O(1)$,
+so $|v_i|\le |H_i|+O(L^{-10})=O(1)$. Here $v_i$ is deterministic given
+the prefix. Squaring the approximation on this event gives
+\[
+ \boxed{J_*=3v_2^2-\tfrac32v_3+O(L^{-10}).} \tag{10}
+\]
+Thus $|v_i|=O(L^{-3})$ suffices. Even the relation $v_3=2v_2^2+O(L^{-3})$
+would suffice for this part of the proof.
+
+\lead{Concentration of the slope}On $\|V\|_{\op}\le2$ and
+$\sqrt Q\ge\sqrt\delta/2$, the function $G\mapsto\tau(U B_i)$ is
+$O(1/\sqrt\delta)$-Lipschitz. Indeed normalized projection is
+$O(1/\sqrt\delta)$-Lipschitz in Frobenius norm, and $B_i$ is
+$O(1/\sqrt d)$-Lipschitz there. Use $\|U\|_F\le\sqrt d$.
+The excluded set has exponentially small probability by Gaussian norm bounds
+and concentration of $\sqrt Q$ about $\sqrt\delta$ up to a bounded shift.
+A Lipschitz extension as on page 3 thus gives error $O(L/\sqrt\delta)$
+about the mean. Divide by $p=p_0+O(L/d)$ to get error $O(Ld/\delta)$,
+using also $|\E\tau(U B_i)|=O(1)$. This is $O(L^{-125})$.
+
+\lead{Two uniform traces}Let $X$ range over all elements of $K$ with
+$\tau X^2=1$. For fixed $X$ substitute $X$ for $U$ in $M,N$. Their means
+are $0,3/(2d)$ by $\E VXV=(X+(\tr X)I)/(2d)$. On the same operator norm
+ball both are $O(1/d)$-Lipschitz in $G$ and $O(1)$-Lipschitz in
+$X/\sqrt d$, since $\|X\|_{\op}\le10$. The Gaussian width of these unit
+directions is at most $\sqrt\delta$ by page 1. Sudakov's inequality gives
+a net of mesh $\eta=L^{-10}$ and log size $O(\delta/\eta^2)$.
+As $\delta/\eta^2=o(d^2\eta^2)$, the extended Gaussian tails
+$2e^{-c d^2\eta^2}$ pay for the entire net. Charge the norm failure once.
+
+\lead{Reuse}The spectral comparison for page 5 tests the same supporting
+plane. Its two polynomial perturbations are $\sqrt{2d}\, B_2/3$ and
+$\sqrt d\, B_3/2$. Thus the two slope bounds serve both arguments.
+For the random capped cones, pages 15--18 prove the required smallness
+using the pure trace estimates. Concentration here controls fluctuations only.
+
+\newpage
+
+\heading{Uniform tests from an ordinary Gaussian width}
+Why should the slopes on page 14 be small? Narrowness alone is insufficient.
+We now use the fact that the cone was formed by independent cuts. The
+argument works for each fixed $a\in[3,5]$ with the cap. For a prefix of
+length $\ell$ abbreviate $K=K_\ell(a)$, $R=\mu-\ell$ and $\delta=\delta(K)$.
+Until the end of the first block $R\ge dL^{900}$. We work while
+$|\delta-R|\le dL^{70}$ and justify this restriction on page 18.
+
+\secname{A comparison for any fixed cone in the width band}
+Let $G$ be a fresh Gaussian probe, $V=G/\sqrt d$. For $n\ge1$, uniformly
+over unit directions $X\in K$, we have
+\[
+ \left|\sprod X{\sqrt d\,(V^n-\tau(V^n)I)}\right|
+       \le C^n\sqrt\delta. \tag{11}
+\]
+The exceptional probability can be taken smaller than $d^{-30}$, even for
+all $n$ together. A constant multiple of $\sqrt\delta$ also bounds $|\sprod X G|$ without
+centering. This gives the directional half of (3) for any selected direction
+$U=\sqrt d X$ with $p\asymp\sqrt\delta/d$.
+
+\lead{A reusable spectral comparison}For a support function $F$, average
+$F(O\diag(x)O^\top)$ over a Haar orthogonal $O$ and call the result
+$\bar F(x)$. This is symmetric, convex and positively homogeneous. For
+centered lists $x,y$, write $S_k$ for the sum of the largest $k$ entries.
+If $S_k(x)\le c S_k(y)$ for every $k$ and $c\ge0$, then
+$\bar F(x)\le c\bar F(y)$ by majorization. Indeed $x$ lies in the convex
+hull of permutations of $cy$. If $\|x\|_\infty\le M$ then
+$S_k(x)\le M\min(k,d-k)$. Conversely if $S_j(y)\ge ad$ for just one
+rank $j$, concavity gives $S_k(y)\ge a\min(k,d-k)$ for every $k$.
+Page 25 uses this observation at much finer precision.
+
+\lead{Apply the comparison}Write $F(A)=\sup_X|\sprod X A|$, a nonnegative
+1-Lipschitz support function with $\E F(G)\le2\sqrt\delta$ by page 1.
+On $\|V\|_{\op}\le2$ the centered spectrum of $V^n$ is bounded by $2^{n+1}$.
+With probability at least $1/2$, an independent centered spectrum of $V$
+has a fixed positive fraction of entries above $1/4$ by the semicircle law.
+Compare the two lists as above and average over the second event.
+Orthogonal invariance bounds the restricted mean in (11) by
+$C^n\sqrt\delta$, since removing the trace of $G$ costs $O(1)$ in mean norm.
+
+Finally $G\mapsto F(\sqrt d\,(V^n-\tau(V^n)I))$ is $n2^{n-1}$-Lipschitz
+on the operator norm ball by telescoping powers. Extend from that ball.
+Its mean changes from the restricted integral by at most
+$n2^{n-1}O(d)e^{-cd}$ since the extension vanishes at zero. Gaussian
+concentration gives (11), increasing $C$ to sum the tails over $n$.
+The norm failure is paid once. Page 31 gives the pure trace half of (3).
+
+\newpage
+\heading{The same cut with a shifted probe}
+Let $H$ be an independent copy of $G$. For $i=2,3$ let $T_i(H)$ be the
+component of $\sqrt d\,B_i(H)$ of Gaussian degree $i$, where the polynomials
+on page 14 now use $V=H/\sqrt d$. Explicitly,
+\[
+ T_2=\sqrt d\,(B_2-I/(2d)),\qquad
+ T_3=\sqrt d\,\big(B_3-(3V+(\tr V)I)/(2d)\big).
+\]
+Indeed the three contractions of $V^3$ give two copies of $\E[V^2]V$
+and $(V+(\tr V)I)/(2d)$. Thus the omitted parts have bounded Frobenius
+second moment. The point of the choice is exact Gaussian regression.
+For $G_q=(G+qH)/\sqrt{1+q^2}$,
+\[
+ \E[T_i(H)\mid G_q]=(q/\sqrt{1+q^2})^i T_i(G_q).
+\]
+This follows by conditioning the Gaussian Hermite generating function
+$\exp(\sprod tH-\|t\|^2/2)$ and comparing degrees.
+
+Fix $\eta=L^{-32}$ and a sign $\sigma$. Define $Z'=H+\sigma\eta T_i(H)$,
+$F(q)=Q_K(G+q Z')$, $U_\ell(q)=\E_{G,H}F(q)$, $0\le q\le1$.
+Write $W=\Pi_K(G+q Z')$ and $B=\sprod W G$. Except with probability
+$O(d^{-18})$ we have
+\[
+ \sqrt{F(q)/R}=\sqrt{1+q^2}+O(L/\sqrt R+dL^{70}/R+q\eta),
+ \qquad cR\le B\le CR. \tag{12}
+\]
+Indeed (11) for $H$ controls the change in the support by $O(q\eta\sqrt R)$,
+using the pure traces to restore the scalar parts. The unperturbed support
+concentrates within $O(L)$ of $\sqrt{(1+q^2)\delta}$.
+Apply the same argument to $bG+qZ'$ for $b=1,1\pm1/4$.
+The squared support is convex in $b$ with derivative $2B$ at one.
+The two secants give the asserted bounds.
+
+\secname{A lower bound on the energy lost to the next row}
+For the normal $A$ on page 7 put $T=dL/\sqrt\delta$. Let $Y(q)$ be the drop
+in $U_\ell(q)$ for this row when minimizing along $G+qZ'+tA/d$, $|t|\le T$,
+averaging over $G,H$ after taking the minimum. Thus $Y(q)\ge0$ and
+$U_{\ell+1}(q)\le U_\ell(q)-Y(q)$. We claim, on each allowed history,
+\[
+ \E_A Y(q)\ge \E_{G,H}[\ind_E F(q)/B]-O(L^{10}d/R),
+ \qquad \E_A Y(q)^2=O(L^2). \tag{13}
+\]
+Here $E$ includes (12), the probe norm and pure trace bounds for $G$ and
+(11) for $G$. In the first expectation restrict the quotient to $E$.
+
+\newpage
+\heading{A scalar inequality transports the perturbation}
+\lead{Proof of (13)}Convexity bounds the truncated drop before averaging by
+$2T|\sprod A W|/d$. Conditional on $W$, its pairing with $A$ has second
+moment at most $(1+O(1/d))\|W\|_F^2$. By (12) and polynomial moment
+bounds on the exceptional set, $\E F(q)=O(R)$. Jensen gives the second bound.
+
+For the first bound, translate $G$ on the two rays as on page 8, leaving $H$ fixed.
+The average loss is twice the expectation of the nonnegative integral $J$
+there with this new $W$. Discard $E^c$. In the inversion put
+\[
+ p=\sqrt{F(q)}/d,\quad U=W/(p\sqrt d),\quad
+ p'=\tau(U G/\sqrt d)=B/(d\sqrt{F(q)}).
+\]
+The factor from the positive part is still $p$. The cross term in the
+exponent is now $-ztp'$. Both $p,p'$ are comparable to $\sqrt R/d$ by
+(12). Pages 8--10 apply with $s=tp'$ because the coefficient bounds use
+only the norm of $U$, (11) and the pure powers of $G$. In particular,
+after adding the signs the odd term cancels, and the total error from
+replacing both transforms by their leading terms is $O(L^8d/R)$
+pointwise on the central rectangle. This uses the bounds on
+$\alpha P_a,\alpha^2 R_0$ on pages 9--10, with $R_0$ the quartic there.
+After inversion the leading integral is
+\[
+ J=\frac{p}{p'}\,2\int_0^{Tp'} k(s)\,ds+O(L^{10}d/R)
+   =\frac{F(q)}{2B}+O(L^{10}d/R).
+\]
+Here $k$ is from page 11, $Tp'\gtrsim L$ and the high-frequency argument
+is unchanged. This proves (13) without any mixed polynomial approximation.
+
+\secname{Choosing the preceding perturbation}
+Put $c=1+q^2$, $q_-=q-qc/(2R)$ and $E_\ell(q)=U_\ell(q)-R(1+q^2)$.
+By convexity in $q$, $F(q_-)\ge F(q)-c(F(q)-B)/R$ since
+$qF'(q)=2(F(q)-B)$. The scalar inequality behind the proof is
+\[
+ F/B+cB/R-F/R-c\ \ge\ -(\sqrt{F/R}-\sqrt c)^2
+\]
+by the arithmetic--geometric mean inequality. Hence on $E$,
+\[
+ F-F/B-(R-1)c\le (1+q^2/R)\big[F(q_-)-R(1+q_-^2)\big]
+             +O(1/R)+(\sqrt{F/R}-\sqrt c)^2 .
+\]
+Indeed $F,B=O(R)$ and $R(1+q_-^2)=Rc-q^2c+O(1/R)$.
+Average, using (12), (13) and Cauchy--Schwarz on $E^c$ to obtain
+\[
+ E_{\ell+1}(q)\le (1+q^2/R)E_\ell(q_-)+
+ O(dL^{90}/R+q^2\eta^2)+\E_A Y(q)-Y(q). \tag{14}
+\]
+\newpage
+\heading{The two slopes for random sections}
+\lead{Justifying the width band}At $q=0$ we have $B=F$.
+Retain both sides of the estimate for $J$ on page 17. Page 11 controls
+the exceptional integral and pages 10--12 give a boundary probability
+$O(d^{-9})$. The full loss $Y_\ell=\delta(K_\ell(a))-\delta(K_{\ell+1}(a))$
+therefore satisfies, conditionally on the prefix,
+\[
+ |\E_\ell Y_\ell-1|\lesssim L^{10}d/R,\qquad
+ \E_\ell Y_\ell^2\lesssim L^2 .
+\]
+Indeed the missed loss before averaging is at most $Q$ on the boundary
+event, so its second moment is $O(d^4d^{-9/2})$ by Cauchy--Schwarz.
+Initially $|\delta(K_0)-\mu|\le1$ for large $d$ by the PSD projection estimate.
+Stop at the first exit from the band on page 15. Since
+$\sum_{\ell<j}1/(\mu-\ell)=O(L)$, the accumulated predictable error is
+$O(dL^{11})$ and the martingale has second moment $O(d^2 L^2)$.
+The maximal inequality shows that the exit probability is $o(1)$.
+
+\lead{Run the perturbation backward}Fix a late terminal $n\le j$ with
+$R_n=\mu-n\le 2d^2/L^{200}$. Set $q_n=1$ and compute $q_\ell$ from
+$q_{\ell+1}$ by the rule for $q_-$ using $R_\ell=\mu-\ell$. Since
+$(1-1/(2R))^2\le R/(R+1)$ for $R\ge1$,
+$q_{\ell+1}^2\le (R_n+1)/R_\ell$. Thus all products of the multipliers
+in (14) are $O(1)$ by summing $O(R_n/R_\ell^2)$ and
+$\sum q_{\ell+1}^2=O(R_n L)$.
+
+At the start, the gradient of $Q$ is 2-Lipschitz. Expand about $G+q_0H$.
+Regression on page 16 and $\E\|T_i\|_F^2=O(d^2)$ give
+\[
+ E_0(q_0)\le O(1+d^2\eta q_0^{i+1}+d^2\eta^2q_0^2)
+           =O(1+R_n\eta^2)
+\]
+since $q_0=O(L^{-100})$. In (14) stop the noise at band exit.
+Each weighted martingale difference is bounded above by $O(L)$ since
+$Y\ge0$, and its conditional variance is $O(L^2)$. Freedman's inequality
+bounds the probability of a sum above $dL^3$ by $\exp(-cL^4)$.
+Union over $n$, both signs and both tests. On surviving paths,
+\[
+ E_n(1)\lesssim dL^{91}+R_n L\eta^2=O(R_n L^{-63}).
+\]
+
+\lead{Read off the slopes}Convexity and regression give
+$U_n(1)\ge2\delta+2\sigma\eta\,2^{(1-i)/2}\E\sprod{\Pi_KG}{T_i(G)}$
+with $K=K_n(a)$. Use both signs. Replacing $\Pi_KG$ by $\sqrt\delta$
+times its unit direction costs $O(d)$ in the pairing by concentration.
+Replacing $T_i$ by $\sqrt d B_i$ costs $O(\sqrt\delta)$. Divide by
+$\delta$ to get $|v_i|=O(L^{-31})$, simultaneously at these terminals.
+
+\newpage
+\heading{Why nearby levels fluctuate together}
+Fix $a=4+x$, $|x|\le1$. The cones at levels $a$ and 4 see the same rows.
+Write $\delta_\ell(b)=\delta(K_\ell(b))$. We show
+\[
+ \boxed{\displaystyle
+ \frac{\delta_j(a)-\delta_j(4)}{d}
+   =-\frac{4x^2}{9\pi^2}+o_{\Pp}(1).} \tag{15}
+\]
+Besides the bands just proved, we use the one-row mean estimate on page 12
+at both endpoints, with errors summing to $o(d)$ before stopping. These
+use pages 13--18 and 23--24. The midpoint needs only its band. Stop at the first failed estimate at any of the three fixed levels.
+
+\secname{A deterministic midpoint inequality}
+For the same probe $G$ set $X=\Pi_{K_\ell(a)}G$, $Y=\Pi_{K_\ell(4)}G$ and
+$b=(a+4)/2$. When both projections are nonzero put
+\[
+ \theta=\frac{\tr Y}{\tr X+\tr Y},\qquad
+ Z'=\theta X+(1-\theta)Y .
+\]
+The trace contributions are equal. Thus $Z'\in K_\ell(b)$ by the linear
+equations and convexity of the cap. For any closed convex cone the energy
+is the maximum of $2\sprod G Z-\|Z\|_F^2$ over the cone.
+Evaluating this objective at $Z'$ gives, writing $Q_c=Q_{K_\ell(c)}(G)$,
+\[
+ Q_b\ge\theta Q_a+(1-\theta)Q_4+\theta(1-\theta)\|X-Y\|_F^2. \tag{16}
+\]
+This uses the same mixing of trace-one witnesses as on page 2.
+The quadratic objective now gives a quantitative gain.
+
+\lead{Application}In the bulk $R=\mu-\ell\ge d^2/L^4$, all three energies
+are $R+O(dL^{70})$ outside a probe event of probability $O(e^{-cL^{12}})$.
+Indeed the norms are 1-Lipschitz and we allow deviations $L^6$.
+The cap and Cauchy--Schwarz give
+$\sqrt{d/10}\|X\|_F\le\tr X\le\sqrt d\|X\|_F$, and likewise for $Y$.
+The two traces are therefore comparable. By (16),
+\[
+ \|\Pi_{K_\ell(a)}G-\Pi_{K_\ell(4)}G\|_F\lesssim\sqrt d\,L^{35}.
+ \tag{17}
+\]
+This argument requires no simultaneous optimization over all real levels.
+
+\lead{What remains}A row loss is a change in energy. Separate bounds on
+the two energies have far too much error to subtract. We compare the
+speeds along the two rays from page 8, then integrate the difference.
+The next page shows how the random row saves an extra factor in (17).
+
+\newpage
+\heading{From close projections to close row losses}
+In the bulk take a common cutoff $T=L^4$, larger than both cutoffs on
+page 8. For $c=a,4$ put $A_c=(gg^\top-(1-c/d)I)/\sqrt2$ for the same fresh
+$g$, $P_c=\Pi_{K_\ell(c)}$, and for each sign $\nu$ write
+\[
+ S_c(t)=\big(\nu\sprod{A_c}{P_c(G-\nu t A_c/d)}/d\big)_+ .
+\]
+The loss $Y_\ell(c)=\delta_\ell(c)-\delta_{\ell+1}(c)$ truncated at $T$ is
+$2\E_G\int_0^T\sum_\nu S_c(t)\,dt$. Each missed loss has conditional second
+moment $O(d^{-1/2})$ as on page 18.
+
+\lead{Compare at the same point}On $\|g\|^2\le2d$ and $\|G\|_F\le2d$,
+changing $A_4$ to $A_a$ in both places in $S_4$ costs $O((1+T)/\sqrt d)$
+by nonexpansiveness and $\|A_a-A_4\|_F=O(d^{-1/2})$.
+The remaining difference is bounded by
+\[
+ d^{-1}|\sprod{A_a}{(P_a-P_4)(G-\nu t A_a/d)}| .
+\]
+First use an unshifted probe. The projections are nonlinear maps.
+By (17) their difference $M=P_a(G)-P_4(G)$ has norm at most
+$C\sqrt d L^{35}$. Given $G$, the independent row gives
+$\E_g\sprod{A_a}M/d=a\tr M/(\sqrt2 d^2)=O(L^{35}/d)$ and standard
+deviation $\|M\|_F/d$. The quadratic form tail at $d^{-1/4}$ has exponent
+at least $c d^{1/4}/L^{35}$. Including (17), failure costs $O(e^{-cL^{12}})$.
+
+\lead{Restore the shift}For each $g$ in the indicated range, the translated
+Gaussian density relative to the original law has $L^2$ norm
+$\exp(t^2\|A_a\|_F^2/(2d^2))\le e^{C L^8}$. Cauchy--Schwarz in the joint
+law transfers the exceptional probability to $O(e^{-c' L^{12}})$.
+The excluded norm tails are exponentially small in $d$. Each speed has
+fourth moment at most polynomial in $d$ by the norm bound on projection.
+Consequently $\E_{G,g}|S_a(t)-S_4(t)|^2=O(d^{-1/2})$ uniformly for
+$t\le T$. Jensen and integration give
+\[
+ \E_\ell|Y_\ell(a)-Y_\ell(4)|^2=O(L^8/\sqrt d).
+\]
+
+\lead{Sum before removing the stop}The other $O(d^2/L^4)$ rows each cost
+$O(L^2)$ by page 18. Thus the stopped centered differences sum to
+$o_{\Pp}(d)$ by martingale orthogonality. The initial dimensions agree.
+On survival, subtracting the predictable losses gives
+\[
+ \delta_j(a)-\delta_j(4)=-2j(D(a)-D(4))/d+o_{\Pp}(d).
+\]
+Since $j/d^2\to1/4$ and the stop fails with probability $o(1)$, (15) follows.
+It remains to pass from capped cones to the full slices on page 6.
+
+\newpage
+
+\heading{Removing the cap with the same estimates}
+Let $K=K_\ell(a)\subset K'=U_\ell(a)$ be the capped and unrestricted
+cones from page 2. Put $g_\ell=\delta(K')-\delta(K)\ge0$. We show
+$\max_{\ell\le j} g_\ell=o_{\Pp}(d)$. Work while the capped band holds
+and $g_\ell\le d$. Write $\lambda=\sqrt{d/\delta(K')}\asymp\sqrt{d/R}$,
+which is $O(L^{-450})$. The support estimate (11) applies to both cones.
+
+\secname{A nearby capped witness}
+For the shifted probe $A'=G+qZ'$ on page 16 let $X$ be its normalized
+projection on $K'$ and let $X_0$ be the normalized projection of $G+qH$
+on $K$. With the same exceptional probabilities as on page 16,
+\[
+ \|X-X_0\|_F^2\lesssim L\lambda^2+q\eta=:e^2. \tag{18}
+\]
+Indeed the two unperturbed supports differ by $O(d/\sqrt R+L)$ by the
+gap bound and concentration. Perturbing the probe changes its pairing
+with every unit direction in $K'$ by $O(q\eta\sqrt R)$ by (11).
+If $h=\|\Pi_{K'}A'\|_F\asymp\sqrt R$, the projection inequality gives
+$\sprod{A'}{X_0}\le h\sprod X{X_0}$. Subtract from $h$ and divide by
+$h/2$ to get (18). This works also at $q=0$.
+
+\secname{Why a fourth power is enough}
+In the determinant on page 9 we now have $\alpha U=X$, with
+$\|X\|_{\op}\lesssim\alpha+e$. A bound using only this operator norm
+would be too large. Instead, the Schatten norms satisfy
+\[
+ \tr |X|^3\lesssim\alpha+e^3,\qquad
+ \tr |X|^4\lesssim\alpha^2+e^4 .
+\]
+Use the triangle inequality, $\|X_0\|_{\op}\le10\alpha$ and
+$\|X-X_0\|_{S_k}\le\|X-X_0\|_F$ for $k\ge2$.
+In a word with $m$ factors $X$ and $n-m$ powers of $\theta$,
+Schatten H\"older bounds its trace including scalar factors, for $|z|\le2L$,
+by $(CL)^n\lambda^{n-m}$ times
+\[
+ \begin{cases}
+  1 & m=2,\\
+  \alpha+e^3 & m=3,\\
+  (\alpha^2+e^4)(C(\alpha+e))^{m-4} & m\ge4.
+ \end{cases}
+\]
+All other matrix factors have bounded operator norm. The number of words is
+absorbed in $C^n$. Terms with zero or one $X$ still obey page 9.
+Thus the terms of degree at least four sum to
+$O(L^5(\lambda^2+e^4))$, since $L(\lambda+e)=o(1)$.
+The cubic is odd in the ray sign and bounded by $O(L^4(\lambda+e^3))$.
+
+\newpage
+\heading{Closing the comparison of the two cones}
+\lead{Shifted probes}The radial factor on page 10 still costs $O(L^4\lambda^2)$
+at leading order. Indeed the normalized trace of the inverse precision
+has the same expansion. For its quadratic remainder use
+$\tr X^2/d=1/d$ and bounded resolvents on both sides of the two $X$ factors.
+Also $\tau(J_P^2)=1+O(L\lambda)$ by normalized Frobenius distance to the
+identity. For the frequency tail the rescaled matrix $LB/|v|$ on page 10
+has operator norm $O(L(\alpha+e))=o(1)$ and Frobenius norm at least $cL$.
+The tail is still exponentially small. Squaring the odd term on page 21
+and adding signs costs $O(L^8(\lambda^2+e^4))$ pointwise. The rescaled time
+interval has length $O(L)$, so the error in (13) is at most
+\[
+ O\big(L^{12}(\lambda^2+e^4)\big)
+   =O\big(dL^{14}/R+L^{12}q^2\eta^2\big).
+\]
+This changes the last deterministic error in (14) from $O(q^2\eta^2)$ to
+$O(L^{12}q^2\eta^2)$. Page 18 now gives $E_n(1)\lesssim
+dL^{91}+R_n L^{13}\eta^2$, whence $|v_i|=O(L^{-19})$ for $K'$ at late
+terminals reached before stopping. The initial unrestricted dimension is
+exactly $\mu$.
+
+\lead{Unshifted probes}Here $e\lesssim L\lambda$. In the word estimate
+on page 21 all degrees $n\ge5$ together cost $O(L^{10}\lambda^3)$.
+Retain the quartic as in (5). The odd and even bounds and the radial
+expansion on page 10 give the mean formula on page 12 with the harmless
+larger remainder $O(L^{30}\lambda^3)$. For $R>2d^2/L^{200}$ the relative
+change in $p$ is $O(L\lambda^2)$ by concentration, and $\lambda=O(L^{100}/\sqrt d)$.
+Hence the scalar test changes by less than any inverse power of $L$.
+Indeed $1/p,\|U\|_{\op}$ are polynomial in $L$ and each changed normalized
+trace has a factor $\|X-X_0\|_F$ by telescoping.
+
+For smaller $R$, (18) transfers $M,N$ from page 14 with error $O(e)$ by
+Frobenius Cauchy--Schwarz. The slope concentration there works unchanged
+for $K'$. Also $p\tau(|U|^3)\lesssim p+L^3\lambda^2$ by page 21.
+This controls both cubic traces in (9). The pure $U^4$ term vanishes by
+(7), so the integrated error is $O(1/(p^2 L^2))$ on good probes.
+
+\lead{Stop at the first gap of size $\eps d$}For $0<\eps\le1$ stop also
+at the first failed input. Both cones have the same mean loss up to errors
+with total $o(d)$ by the sums on pages 13 and 43. Their initial gap is at
+most one. Thus the expected stopped gap is $o(d)$, so by nonnegativity
+the chance of reaching $\eps d$ before a failed input is $o(1)$.
+The other failures have probability $o(1)$. This proves the cap removal
+used on page 6.
+
+\newpage
+
+\heading{One rotation for the middle of the process}
+We prove the middle estimate needed on pages 19 and 22. Put
+$d^2/L^{100}\le\ell\le d^2/4-d^2/L^{200}$,
+$\rho=2\sqrt{d^2/4-\ell}/d$, $\xi=2\sqrt\ell/d$.
+Thus $\rho^2+\xi^2=1$ and $p_*=\rho/2\ge L^{-100}$.
+For a unit direction $X$ write $U=\sqrt d X$, $V=G/\sqrt d$. Use
+$\calD(U,V;p_*)=\Lin W_a$ from page 12 with $t=s/p_*$.
+In particular $p_*$ is deterministic.
+
+\lead{Escape estimate}Pages 33--36 give the following estimate for the
+equations at each fixed $a$. Let $\mathcal B$ be a deterministic closed
+condition on $(G,X)$. Suppose for independent standard symmetric probes
+$G,H$, except with probability at most $200e^{-d/12500}$, all unit PSD
+$X$ with $\|X\|_{\op}\le10/\sqrt d$ satisfying $\mathcal B$ have
+$\sprod H X\le\sqrt\ell-d/L^{1100}$. Then, except on an exponentially
+small set of histories, the conditional probability over $G$ of such a
+direction in $K_\ell(a)$ is exponentially small. We now verify its hypothesis.
+
+\secname{Test the optimizer by an independent direction}
+Take $\mathcal B$ to be the intersection
+\[
+ \sprod G X\ge d\rho/2-\sqrt d\, L^{300},\qquad
+ |\calD(U,V;p_*)-D(a)|\ge L^{-4}. \tag{19}
+\]
+If the bound on $\sprod H X$ fails, the rotation
+\[
+ S=(\rho G+\xi H)/\sqrt d,\qquad T=(\xi G-\rho H)/\sqrt d
+\]
+gives independent scaled probes with $V=\rho S+\xi T$ and
+$\sprod{\sqrt d S}X\ge d/2-O(dL^{-1100})$ since
+$\rho(d\rho/2)+\xi\sqrt\ell=d/2$. Work on the event where
+$\|S\|_{\op},\|T\|_{\op}\le2$ and $\tau S_+^2=1/4+O(L^{-2000})$.
+Since $X$ is PSD, $\sprod{S_+}X\ge\sprod S X$, so
+\[
+ \|U-2S_+\|_F/\sqrt d=\|X-2S_+/\sqrt d\|_F=O(L^{-550}).
+\]
+For fixed $V$ the change in $\calD$ is $O(L^{-550}p_*^{-5})$.
+Indeed every changed term contains at least one $U$, leaving at most
+five powers of $1/p_*$. Telescope the products using normalized Frobenius
+distance and the operator norm bounds. The finite functional $\Lin$ costs
+a constant. The resulting $O(L^{-50})$ suffices. Thus we need just the
+value at $2S_+$, for which the next page proves the required probability
+bound. The two tests in (19) use $G$ alone, before seeing $H$ or the rows.
+
+\newpage
+\heading{Why the rotation angle disappears}
+For $U=2S_+$, $t=s/p_*$ and $V=\rho S+\xi T$, put
+\[
+ C=zU-tV=A-vT,\qquad A=2zS_+-2sS,\qquad v=t\xi .
+\]
+Let $m_k=\tau(A^k)$. Conditionally on $S$, to leading order the four
+normalized traces of $C$ are
+\[
+ m_1,\quad m_2+v^2/2,\quad m_3+3v^2m_1/2,\quad
+ m_4+v^2(2m_2+m_1^2)+v^4/2 .
+\]
+Indeed odd occurrences of $T$ average to zero, $\E T^2=(d+1)I/(2d)$,
+and $\E TAT=(A+(\tr A)I)/(2d)$. Four cyclic terms with adjacent $T$'s
+give $2m_2$ and two alternating ones give $m_1^2$. Wick pairing gives
+$\E\tau T^4=1/2+O(1/d)$.
+
+\lead{Cancellation}Put $u=t^2-v^2=t^2\rho^2=4s^2$. Substitution in
+the expressions on page 7 gives the leading terms
+\[
+ \frac{P_a}{\sqrt2}\ \leadsto\ \frac{a-u}2 m_1+\frac{m_3}3,\qquad
+ R\ \leadsto\ \frac{m_4}2-u\left(m_2+\frac{m_1^2}2\right)+\frac{u^2}4 .
+\]
+Thus averaging the four traces over $T$ simply replaces $C$ by $A$ and
+every explicit $t^2$ by $u$. This identity for the leading moments
+holds for any $A$ independent of $T$.
+
+For the variance-$1/2$ semicircle, its positive half has first four
+moments $b,1/4,4b/5,1/4$ without renormalizing the mass.
+On the two halves $A$ multiplies the eigenvalue by $2(z-s)$ or $-2s$.
+Hence the leading moments are
+\[
+ 2bz,\quad (z-s)^2+s^2,\quad
+ \tfrac{32b}{5}((z-s)^3+s^3),\quad 4((z-s)^4+s^4).
+\]
+Substitution gives exactly $W_a=z^2 F_a(z,s)$ from page 7. Its integral
+is $D(a)$ by page 11.
+
+\lead{Accuracy}On the operator norm balls, each fixed normalized trace
+coefficient before multiplying by powers of $t$ is $O(1/d)$-Lipschitz
+in the standard probes. Use telescoping and nonexpansiveness of the PSD
+projection. Extension and Gaussian concentration give errors $O(L^{-2000})$
+about the conditional means for $T$ and the semicircle values for $S$
+with the exception allowed on page 23. The mean accuracy for $S$ also
+follows from page 28, since any power of $d^{-1}$ suffices. The norm
+tails are at most $4e^{-d/10}$ by Gaussian comparison and concentration.
+On this event we may square the cubic, with total coefficient error
+$O(L^{-2000}p_*^{-6})$.
+This excludes (19) when the independent pairing is too large.
+
+Finally the width band and probe concentration imply
+$|p-p_*|=O(L^{170}/d)$, so the actual optimizer passes the first test
+and changing $p_*$ to $p$ costs $O(L^{170}p_*^{-7}/d)$.
+A union bound over the prefixes gives the scalar hypothesis on page 12
+with $B_\ell=L^{-3}$ before stopping.
+
+\newpage
+\heading{One comparison for both signs of support}
+We turn to the last $r$ equations. A useful way to compare the effects of
+two random matrices on a set is to compare their spectra after removing
+the scalar part. No regularity of the set beyond compactness is needed.
+
+Take a deterministic signed unit vector $w\in\R^r$ and fresh rows $g_i$.
+Use local notation on pages 25--30,
+\[
+ \alpha_i=w_i^2,\quad \beta_i=\sqrt d\,w_i,\quad b=\max_i|\beta_i|,
+ \qquad q=\sum_i\alpha_i\beta_i,\qquad p=\sum_i\alpha_i\beta_i^2 .
+\]
+Thus $q^2\le p\le b^2$. Suppose $b$ is smaller than an absolute constant.
+Let $H=\sqrt{2/d}\,G$ with $G$ standard symmetric as on page 2. Define
+\[
+ A=\frac1{\sqrt2}\sum_i w_i(g_i g_i^\top-I),\quad B=\sqrt{d/2}\, f(H),
+ \qquad f(x)=x+\frac q3(x^2-1)+\frac p4(x^3-2x).
+\]
+For a compact set $0\in T\subset\Ball$, put $m_T(D)=\E h_T(D^\circ)$ with
+$D^\circ=D-(\tau D)I$. We claim
+\[
+ \boxed{|m_T(A)-m_T(B)|\le C(bp+q^2+d^{-1/400})\,m_T(B)+O(d^{-2}).}
+ \tag{20}
+\]
+Replacing $w$ by $-w$ reverses the skew correction $q$. The constants are
+uniform in $w,T$. For instance if $b\le L^{-490}$, $|q|+p\le L^{-980}$
+and $m_T(B)\le3\sqrt r$, the error is $O(\sqrt d/L^{970})$.
+
+\secname{Why an absolute spectral error works at every rank}
+Put $X=\sqrt{2/d}\,A$. Pages 26--28 compare the ordered eigenvalues of
+$X$ and $f(H)$ to within $\eps=C(bp+q^2+d^{-1/300})$ except with
+probability $O(d^{-30})$. We may take the matrices independent.
+Centering costs a factor two. Write $S_k$ for the sum of the $k$ largest
+centered eigenvalues. Since the full sum is zero,
+\[
+ |S_k(X)-S_k(f(H))|\le 2\eps\min(k,d-k).
+\]
+On the same event, fixed positive fractions of the spectrum of $H$ lie
+above $1$ and below $-1$. On $[-3,3]$ we have $f'=1+O(b)$. Hence at least
+one of these groups lies a constant distance from the mean of $f(H)$.
+At the corresponding rank $S_k(f(H))\gtrsim d$, and by concavity
+$S_k(f(H))\gtrsim\min(k,d-k)$ everywhere.
+
+Thus the centered spectrum of $X$ lies between the two dilations
+$1\pm C\eps$ of the reference spectrum in majorization order. Apply the
+comparison on page 15 to $F=h_T$ in both directions. Take means and
+restore the common scale. Orthogonal invariance gives (20), since
+$\E(\|A\|_F^2+\|B\|_F^2)=O(d^2)$ pays for all exceptional events.
+
+\newpage
+\heading{The law of the signed sum}
+Here is the deterministic law we will compare with $X$. It is convenient
+to allow any probability weights $\alpha_i$ with $|\beta_i|\le b$, including
+all $\beta_i=0$ for the variance-one semicircle. Set
+\[
+ K(m)=\frac1m+\sum_i\frac{\alpha_i m}{1-\beta_i m},\qquad
+ F(m)=\sum_i\frac{\alpha_i |m|^2}{|1-\beta_i m|^2}.
+\]
+We look for an inverse $m(z)$ in the lower half-plane for $\Im z>0$.
+Since $\Im K(m)=(-\Im m)(1-F(m))/|m|^2$, the relevant boundary has
+$F=1$. On each ray $m=R e^{-\ii\theta}$, $u=\cos\theta$, $0\le\theta\le\pi$,
+$F$ is strictly increasing for $0<R\le2$. Write $R(u)=1+O(b)$ for the
+unique radius there with $F=1$ and $x(u)=K(R(u)e^{-\ii\theta})$.
+
+\lead{Invert inside the arc}For $m,n$ strictly inside the lower half-disk
+bounded by this arc and the real axis,
+\[
+ K(m)-K(n)=\frac{n-m}{mn}
+ \left(1-\sum_i\frac{\alpha_i mn}{(1-\beta_i m)(1-\beta_i n)}\right).
+ \tag{21}
+\]
+The sum has modulus at most $\sqrt{F(m)F(n)}<1$. The map is one-to-one
+and onto the upper half-plane. Its image is open and relatively closed
+since the boundary maps to the real line or infinity. On the two real
+segments $K'<0$ and the arc maps increasingly in $u$, as checked below.
+Thus the inverse extends continuously to the boundary from above.
+Reflect across the exterior intervals. The jump across $[x(-1),x(1)]$
+and $m(z)\sim1/z$ at infinity give, by Cauchy's formula,
+\[
+ m(z)=\int\frac{\mu(dt)}{z-t},\qquad
+ \frac{d\mu}{dt}(x(u))=\frac{R(u)\sqrt{1-u^2}}{\pi}.
+\]
+This is a probability density supported on that interval.
+
+\secname{Two terms determine the change in law}
+Expand $R^{-2}=\sum_i\alpha_i/(1-2\beta_i R u+\beta_i^2R^2)$, then
+take real parts in $K$. With $e=bp+q^2$ this gives
+\[
+ \begin{aligned}
+ R(u)&=1-qu-\tfrac p2(4u^2-1)+O(e),\\
+ x(u)&=2u+q(2u^2-1)+p(4u^3-3u)+O(e).
+ \end{aligned}
+\]
+The errors hold in $C^1[-1,1]$. Indeed the denominators stay away from
+zero, the radial derivative in the defining equation stays away from
+zero, and $\sum\alpha_i|\beta_i|^k\le b^{k-2}p$ for $k\ge3$.
+Products of correction terms cost $O(e)$.
+In particular $x'=2+O(b)$. Relative to $\nu(du)=2\sqrt{1-u^2}\,du/\pi$
+the density pulled back by $x$ is
+$R x'/2=1+qu+p(4u^2-1)+O(e)$.
+
+\newpage
+\heading{Matching quantiles, including the edges}
+\lead{Transport the mass}Correct the density on page 26 by moving $u$ to
+\[
+ y(u)=u+(1-u^2)(q/3+pu).
+\]
+This increasing map fixes both endpoints. Pulling $\mu$ back by $x\circ y$
+now gives density relative to $\nu$ equal to
+\[
+ \frac{R(y)x'(y)}2\,y'\sqrt{\frac{1-y^2}{1-u^2}}=1+O(e).
+\]
+Indeed the last two factors give $1-qu-p(4u^2-1)+O(e)$ uniformly up to
+the endpoints. The error in cumulative mass is therefore at most $Ce$
+times the smaller tail mass. This moves every quantile by $O(e)$ in $u$.
+For the distribution function $J$ of $\nu$, the inverse as a function of
+$\log(J/(1-J))$ has bounded derivative $J(1-J)/J'$. Apply this bound and
+use that $x\circ y$ is Lipschitz. Finally
+\[
+ x(y(u))=f(2u)+O(e).
+\]
+Thus $f$ transports the semicircle quantiles to those of $\mu$ with
+uniform error $O(e)$. It remains to locate the random spectra.
+
+\secname{A signed Gaussian comparison excludes outliers}
+Let $P$ have rows $g_i^\top$. Omit zero weights. Split $z$ into $z_+,z_-$
+by the signs of $\beta_i$ and put $v_i=\beta_i z_i$. Completing squares gives
+\[
+ d\lambda_{\max}(X)+\sum_i\beta_i
+ =\sup_{\|s\|=1,z_+}\inf_{z_-}
+ \left(2v^\top Ps-\sum_i\beta_i z_i^2\right).
+\]
+Add $2Z\|v\|$ for an independent standard normal $Z$, costing at most a
+factor two in the upper tail by conditioning on $Z\ge0$. Gordon's Gaussian
+comparison on page 34 bounds the tail after replacing the Gaussian part
+by $2v^\top h+2\|v\| k^\top s$ for independent standard vectors $h,k$.
+Indeed the original augmented covariance minus the replacement is
+$4(1-s^\top s')(\|v\|\|v'\|-v^\top v')\ge0$, zero within each fixed
+maximizing index. Use finite nets on balls, then remove the $z_-$ cutoff
+first by uniform coercivity on bounded outer sets, then the $z_+$ cutoff.
+
+With $R_+=R(1)$, bound $2\|v\|\|k\|$ by
+$R_+\|v\|^2+\|k\|^2/R_+$. Optimizing the separate squares gives at most
+\[
+ \|k\|^2/R_++\sum_i\beta_i h_i^2/(1-R_+\beta_i).
+\]
+Subtract $\sum\beta_i$ and divide by $d$. The mean is $K(R_+)=x(1)$.
+Since $\sum\beta_i^2=d$, Gaussian quadratic form tails give an upper error
+$d^{-1/4}$ except with probability $O(d^{-40})$. Negate the weights for
+the other edge. For $H$ the same errors at $\pm2$ follow by comparing
+$s^\top Hs$ to $2k^\top s/\sqrt d$ in mean and using concentration.
+
+\newpage
+\heading{From the resolvent to every ordered eigenvalue}
+We need only a small power of $d$ in accuracy. Put $\gamma=d^{-1/100}$,
+$z=x+\ii y$, $|x|\le5$, $\gamma\le y\le8$ and
+$\widehat m=\tau((zI-X)^{-1})$. Recall that
+$X=d^{-1}\sum_i\beta_i(g_i g_i^\top-I)$. Delete just the random term,
+\[
+ X_i=X-\beta_i g_i g_i^\top/d,\qquad
+ t_i=g_i^\top(zI-X_i)^{-1}g_i/d .
+\]
+Except with probability $O(d^{-40})$, uniformly in this rectangle and $i$,
+$|t_i-\widehat m|\le d^{-1/3}$. Indeed conditional on $X_i$ the real
+and imaginary parts concentrate about their normalized traces by the
+Gaussian quadratic form bound at operator norm $1/\gamma$. A rank-one
+change costs $O(1/(d\gamma))$ in normalized trace by interlacing.
+Use a $d^{-3}$ mesh and derivative bounds $O(\gamma^{-2})$ on the event
+$\max_i\|g_i\|^2\le2d$.
+
+\lead{The approximate equation}The rank-one inverse formula gives
+\[
+ z\widehat m=1+\frac1d\sum_i\beta_i
+ \left(\frac{t_i}{1-\beta_i t_i}-\widehat m\right).
+\]
+Whenever $1/20\le|\widehat m|\le2$, replacing $t_i$ by $\widehat m$ gives
+$z=K(\widehat m)+O(d^{-1/4})$, since $\sum|\beta_i|/d\le\sqrt{r/d}$
+is polylogarithmic. For $H$ the conclusion holds with $K(m)=1/m+m$.
+Indeed Gaussian integration by parts for $D=(zI-H)^{-1}$ gives
+$z\E\tau D=1+\E[(\tau D)^2]+d^{-1}\E\tau D^2$.
+Use concentration of $\tau D$ with Lipschitz constant $O(1/(d\gamma^2))$
+on the same mesh.
+
+\lead{Stability}Both spectra lie in $[-3,3]$ on the edge event. At $y=8$
+this puts $|\widehat m|$ between $1/16$ and $1/8$ by the imaginary part
+and the norm bound. There is no first exit as $y$ decreases. On the small
+circle $|K|>10$, on the large one $\Im K\le0$. Throughout,
+$1-F(\widehat m)\gtrsim\gamma$ by the imaginary part of $K$.
+Equation (21) thus gives $|\widehat m-m(z)|=O(d^{-1/4}/\gamma)$.
+
+\lead{Remove the smoothing}Integrate the negative imaginary parts divided
+by $\pi$ at height $\gamma$ from $-4$ to a variable endpoint. This compares
+distribution functions convolved with a Cauchy kernel, up to $O(\gamma)$
+from the omitted tail. Shifting the endpoint by $\pm\sqrt\gamma$ costs
+$O(\sqrt\gamma)$ for the bounded limiting density, and the kernel mass
+outside this shift is $O(\sqrt\gamma)$. Hence the unsmoothed distribution
+functions differ by $O(\sqrt\gamma)$. An interval of length $t$ inside the
+limiting support has mass at least $ct^{3/2}$ by page 26. Thus each ordered
+eigenvalue is within $O(\gamma^{1/3})$ of its deterministic quantile,
+using page 27 for any part beyond the edges. This proves (20).
+
+\newpage
+\heading{The same two slopes suffice for the last block}
+Condition on the old data. Take $K=K_j$ or $K=U_j(4+x)$ for a fixed
+$|x|\le1$. Put $h=d/r$, $\delta=\delta(K)\sim r$ by pages 18 and 22.
+Choose a unit $S\in K_j$ from the same data and put
+\[
+ T=\{0\}\cup\{X-S:X\in K,\ \|X\|_F=1\}.
+\]
+\lead{Trace localization}Apply page 36 to the convex cone of PSD
+matrices with $|g_i^\top Xg_i-\tr X|\le 10\tr X/d$ for $i\le j$.
+With high probability all its unit directions have $\tr X/\sqrt d$ within
+$L^{-8000}$ of $\beta=4\sqrt2/(3\pi)$. This gives the scale
+on page 6 by rescaling. Apply it also to the normalized midpoint of $X,S$.
+By linearity of trace $\|(X+S)/2\|_F\ge1-O(L^{-8000})$.
+Thus $\|X-S\|_F=O(L^{-4000})$ by the parallelogram law, covering both radii.
+
+\lead{Restore the scalar and the reference}We have
+\[
+ m_T(B)=\E h_{K\cap\Ball}(B)+O(1).
+\]
+Indeed $\E|\tr B|/\sqrt d+\E|\sprod S B|=O(1)$.
+The mean of $B$ is a scalar multiple of $I$ of size $O(1/\sqrt d)$
+since $\E H^2=(1+1/d)I$. Each unit pairing has bounded variance by Gaussian
+Poincar\'e, since the derivative in $G$ is bounded by $C(1+\|H\|_{\op}^2)$
+in Frobenius operator norm. Apply this also to $I/\sqrt d$. Taking the
+positive part accounts for the added zero on both sides.
+
+\secname{A lower bound and a matching upper bound}
+In the notation of page 14,
+\[
+ B=G+\sqrt d\left(\tfrac{\sqrt2 q}{3} B_2+\tfrac p2 B_3\right).
+\]
+Keeping the maximizing direction for $G$ and using the slope estimates
+on pages 18 and 22 gives
+\[
+ m_T(B)\ge\sqrt\delta\big(1-O(L^{-19})(|q|+p)\big)-O(1).
+ \tag{22}
+\]
+Here $\E\sqrt{Q_K(G)}=\sqrt\delta+O(1)$ by concentration.
+
+For $|q|+p=O(h)$ we also need an upper bound. Use the pure Gaussian
+components $T_i$ from page 16 and an independent standard probe $G'$.
+Those shifted estimates with $\eta=L^{-32}$ give, for either sign,
+\[
+ \E Q_K(G+G'\pm\eta T_i(G'))\le 2\delta+O(\delta L^{-51}).
+\]
+Given $(G+G')/\sqrt2$, regression and Jensen give after rescaling
+$\E Q_K(G\pm\eta 2^{-(i+1)/2}T_i(G))\le\delta+O(\delta L^{-51})$.
+The desired pair of coefficients is a convex combination of zero and
+these four axis points with total weight $O(h/\eta)$ away from zero.
+Interpolate the expected energy, then take a square root. Restoring
+$\sqrt d B_i$ costs $O(1)$ in expected support by page 16. Together with
+(22) this gives
+\[
+ m_T(B)=\sqrt\delta\big(1+O(hL^{-19})\big)+O(1).
+ \tag{23}
+\]
+
+\newpage
+\heading{Two applications of the comparison}
+The same matrix $A$ from page 25 appears in both arguments. Its scalar
+part costs $O(1)$ in expected support, since $\E(\tr A)^2=d$.
+
+\secname{A deterministic choice of weights}
+In the notation of page 5 take $w=-y$. Thus $b\le8a$, $q=-p(y)$ and
+$p=q(y)$. The matrix $Ay$ of page 3 is the $A$ of page 25 plus a scalar
+shift of Frobenius norm $O(\sqrt{r/d})$ by Cauchy--Schwarz.
+Use (20) and (22) for the translated unit directions of $K_j$, of radius
+at most $L^{-3500}$ by page 29. We obtain
+\[
+ \calH(y,0)\ge\sqrt D\left[1-C\left(bp+q^2+d^{-1/400}
+                 +L^{-19}(|q|+p)\right)\right]-O(1+\sqrt{r/d}).
+\]
+Since $a$ is fixed, eventually $L^{-19}\le a$ and the additive cost and
+the power saving fit in $O(h^2\sqrt D)$. This proves the hypothesis on
+page 5 with an absolute $K_0$. All estimates are for a deterministic
+choice in the conditional expectation. Page 3 handles the adaptive choice.
+
+\secname{An independent random choice of weights}
+Take $K=U_j(4+x)$ and $T=T_x$ from page 6. Its radius is at most
+$\rho=L^{-3000}$. Draw an independent standard vector $u\in\R^r$ and put
+$w=-u/\|u\|$. With probability tending to one
+\[
+ b\le L^{-490},\qquad p\le4h,\qquad |q|\le h.
+\]
+Indeed use Gaussian maxima and the laws of large numbers for the second
+and fourth moments, and $\sum u_i^3=O_{\Pp}(\sqrt r)$.
+Thus $bp+q^2+d^{-1/400}=o(h)$. By (20) and (23), conditionally on
+such weights, $\E h_T(A)=\sqrt\delta+o(d/\sqrt r)$.
+On the design event of page 3 this support is
+$O(\rho b\sqrt{r/d})$-Lipschitz in the rows, so extension and Gaussian
+concentration give the same estimate in probability. As
+$\|u\|=\sqrt r+O_{\Pp}(1)$, we conclude
+\[
+ h_T\left(-\sum_i u_i B_i\right)=\sqrt{r\delta}+o_{\Pp}(d)
+\]
+where $B_i$ are the fresh row matrices of page 6. The Gaussian comparison
+on page 42 transfers this to $u_i=t_i$
+since $\rho r=o(d)$. By (15) and cap removal,
+$\delta=r+d(Z-4x^2/(9\pi^2))+o_{\Pp}(d)$.
+Expanding the square root for tight $Z$ gives exactly the score on page 6.
+
+\newpage
+
+\heading{Gaussian traces and the starting cone}
+We now prove the probabilistic estimates used above. Begin with the
+Gaussian estimates for the one-row expansion and the initial law. Let
+$H=\sqrt{2/d}\,G$. Its entries have covariance
+$(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/d$ for pairs $ij,kl$.
+As on page 27, Gaussian comparison gives $\E\lambda_{\max}(H)\le2$.
+Concentration and symmetry give
+$\Pp(\|H\|_{\op}>2+s)\le2e^{-ds^2/4}$.
+In particular $(\E\|H\|_{\op}^k)^{1/k}\le3$ for $1\le k\le 2L$
+for large $d$.
+
+\secname{All the powers needed in the determinant}
+Put $a_n=\E\tau H^n$. Pair the first factor of $H^{n+1}$ in expectation
+with each of the others. Differentiating a matrix power at a given
+position splits the word there. The two covariance contractions give
+\[
+ a_{n+1}=\sum_{j=0}^{n-1}\E[(\tau H^j)(\tau H^{n-1-j})]
+                   +\frac n d a_{n-1}.
+\]
+For instance the first contraction makes two traces, while transposing
+one piece and joining it to the other gives a single trace.
+Gaussian Poincar\'e bounds $\Var(\tau H^j)$ by $2j^2 a_{2j-2}/d^2$ for
+$j\ge1$. The variance-one semicircle moments $m_j$ satisfy the same
+recursion with products $m_jm_{n-1-j}$ and no final term.
+It follows by induction that $|a_n-m_n|\le16^n/d$ for $n\le L$.
+Indeed the errors in the products of means sum to at most
+$2\sum_{j<n}16^j3^{n-1-j}/d$, and the covariances cost
+$O(n^3 3^n/d^2)$. The initial values are $1,0$.
+
+On $\|H\|_{\op}\le3$ the function $\tr H^n$ is
+$\sqrt2 n3^{n-1}$-Lipschitz in $G$. Extend as on page 3. The mean changes
+by exponentially little by the moment bounds. Allow $L$ times this
+Lipschitz constant for each $n\le L$. For $n>L$ the norm bound alone
+suffices. This proves the pure half of (3) with $C_0=64$ outside a set of
+probability $O(d^{-30})$. Fixed normalized powers converge in mean as well.
+
+\secname{Why the cap has negligible initial cost}
+Let $Q=\|G_+\|_F^2$. By symmetry $\E Q=\mu$. Since $\sqrt Q$ is
+1-Lipschitz, $\E\sqrt Q\ge\sqrt{\mu-1}$. Except with probability
+$O(e^{-cd})$, $Q\ge0.24d^2$ and $\|G\|_{\op}\le1.5\sqrt d$. Then
+\[
+ d\|G_+\|_{\op}/\tr G_+\le d\|G\|_{\op}^2/Q<10 .
+\]
+The two projections agree on this event. The difference in expected
+energies is exponentially small by Cauchy--Schwarz, as used on page 18.
+
+\newpage
+\heading{The starting fluctuation from a single overlap}
+Put $F=(\|G_+\|_F^2-\mu)/d$, $\phi(u)=\E e^{\ii uF}$. For an independent
+copy $G'$ write $G_t=tG+\sqrt{1-t^2}\,G'$ and $Y=\sqrt{2/d}\,G_t$.
+Differentiate $\E[e^{\ii uF(G)}F(G_t)]$ in $t$ and integrate from zero
+to one. Gaussian integration by parts in $G,G'$ cancels the derivatives
+hitting the second factor twice. Using $\nabla F=2G_+/d$ gives
+\[
+ \phi'(u)=-u\int_0^1\E\left[e^{\ii uF}\,2\tau(H_+Y_+)\right]dt .
+\]
+The gradient is Lipschitz, so smooth approximation justifies the calculation.
+
+\secname{Diagonalize the overlap by polynomials}
+Define the semicircle orthonormal polynomials $P_j$ by
+$\sum P_j(x)z^j=(1-xz+z^2)^{-1}$, so
+$P_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta$. For formal variables
+$z,w$ let
+\[
+ R=(I-zH+z^2 I)^{-1},\quad S=(I-wY+w^2 I)^{-1},\quad C=\E\tau(RS).
+\]
+Multiply by the denominator of $R$ and apply the rule on page 31 to
+$\E\tau(HRS)$. Differentiating $R$ inserts $zR(dH)R$, and differentiating
+$S$ inserts $wS(dY)S$ with correlation $t$. Thus coefficientwise
+\[
+ (1+z^2)C=\E\tau S+z^2\E[(\tau R)\tau(RS)]
+             +tzw\E[\tau(RS)(\tau S)]+O(d^{-1}).
+\]
+The single-trace contractions cost $O(d^{-1})$ by the fixed norm moments.
+Every fixed normalized trace word has variance $O(d^{-2})$ by the same
+gradient estimate as on page 31. The marginal series have mean tending
+to 1 by orthogonality. Hence $C\to(1-tzw)^{-1}$ coefficientwise and
+$\tau(P_j(H)P_k(Y))\to\ind_{j=k}t^j$ in mean square.
+
+\lead{Integrate}For the semicircle coefficients $c_j$ of $x_+$, integration
+on $[0,\pi/2]$ gives
+\[
+ c_1=1/2,\qquad c_{2k+1}=0\ (k\ge1),\qquad
+ c_{2k}=\frac{4(-1)^{k+1}}{\pi(2k-1)(2k+3)} .
+\]
+Thus $\tau(H_+Y_+)\to\sum_j c_j^2t^j$ in mean. Indeed use fixed polynomial
+partial sums, then trace Cauchy--Schwarz and semicircle convergence with
+moments to bound the error by their limiting $L^2$ error, uniformly in $t$.
+The even terms $2c_{2k}^2/(2k+1)$ telescope as $T_{k-1}-T_k$ with
+$T_k=4/(\pi^2(2k+1)^2(2k+3)^2)$. Consequently
+$\phi'(u)=-u(1/4+4/\pi^2)\phi(u)+o(1)$ uniformly on bounded intervals.
+Since $\phi(0)=1$ this proves the initial Gaussian law.
+
+\newpage
+\heading{One comparison for two orders of play}
+Let $A_i=(g_i g_i^\top-I)/\sqrt2$, $i\le n\le d^2$, and let $\Gamma_i$
+be independent standard symmetric Gaussians. Write
+$(AX)_i=\sprod{A_i}X$, and similarly for $\Gamma$. Two questions recur.
+Can every matrix in a set be detected by some row combination?
+Can every row combination be detected by some matrix?
+They give the same payoff with the players interchanged.
+
+Let $\mathcal X,\mathcal Y$ be compact subsets of the respective unit
+balls, with $\|X\|_{\op}\le K/\sqrt d$ and $\|y\|_\infty\le b$.
+Take $V(A)$ to be either $\min_X\max_y$ or $\min_y\max_X$ of
+$y\cdot(AX+z)$ for a fixed vector $z$. For finite sets with product
+cardinality $N$, and any $\lambda>0$,
+\[
+ \boxed{|\E V(A)-\E V(\Gamma)|\le
+ C\left(\frac{\log N}{\lambda}+
+       \frac{\lambda^2 K^3 b}{\sqrt d}\right).} \tag{24}
+\]
+
+\lead{Smooth both extrema}Use $\lambda^{-1}\log\sum e^{\lambda f}$
+for maxima and its signed version for minima. The total error is at most
+$\log N/\lambda$. Call the result $F$, a function of the coordinates
+$u_{iX}=\sprod{A_i}X$. Let $\pi$ be the outer exponential weights times
+the conditional inner weights on pairs. With subscripts for derivatives,
+\[
+ \sum_{X,Y,Z}|F_{iX,iY,iZ}|\le C\lambda^2 \E_\pi |y_i|^3 .
+\]
+Indeed for one smooth extremum applied to functions $f$, the third
+derivative is the mean third derivative, three signed $\lambda$ times
+covariances of first and second derivatives, and $\lambda^2$ times the
+third centered moment of first derivatives. Apply the triangle inequality
+in entrywise $\ell^1$. Inner derivatives of orders $k=1,2,3$ have mass
+at most $C\lambda^{k-1}$ times the inner mean of $|y_i|^k$, since each
+payoff has one derivative of size $|y_i|$. H\"older gives the displayed
+bound after the outer operation. Summing over $i$ costs $C\lambda^2 b$,
+since the same $\pi$ works for all rows and $\sum_i|y_i|^3\le b$.
+
+\lead{Interpolate all rows at once}Evaluate at $\sqrt t A+\sqrt{1-t}\,\Gamma$.
+Gaussian integration by parts twice in $g_i$ gives for the derivative
+of the expectation
+\[
+ \sqrt{t/2}\sum_{i,X,Y,Z}\E[F_{iX,iY,iZ}\,g_i^\top Y X Zg_i].
+\]
+Indeed $\E[(g_ag_b-\delta_{ab})f]=\E\partial_{ab}f$. The second derivative
+of a measurement produces the covariance $\tr(XY)$, which cancels the
+$\Gamma$ term. The two first derivatives give the displayed contraction.
+Use $\E\max_i\|g_i\|^2=O(d)$ and the three operator bounds to get (24).
+
+\newpage
+\heading{The Gaussian game and its fluctuations}
+We record the other tools needed to use (24). Nets of mesh $d^{-5}$ in
+the two unit balls have $\log N=O(d^2 L)$, choosing centers in the sets.
+Their effect on either value is $o(1)$ in mean whenever $\E\|z\|=O(d^2)$.
+Indeed the payoff error is at most the mesh times twice the Frobenius norm
+of the measurement array plus the mesh times $\|z\|$. One can condition
+on independent offsets throughout (24) and then average.
+
+\secname{The Gaussian comparison}
+Write the minimizing vector as $u$ and the maximizing one as $v$, in
+Euclidean coordinates. We allow a fixed continuous additive payoff.
+Adding $Z\|u\|\|v\|$ to $v^\top\Gamma u$ for an independent standard
+normal $Z$ changes the mean value by at most $\E|Z|$. The augmented
+minimum of maxima dominates in law the same game with Gaussian part
+\[
+ \|u\|\,g\cdot v+\|v\|\,h\cdot u
+\]
+for independent standard $g,h$. The covariance of the augmented array
+minus that of this array is
+\[
+ (\|u\|\|u'\|-u\cdot u')(\|v\|\|v'\|-v\cdot v')\ge0 .
+\]
+It vanishes within each minimizing index. To see the comparison directly,
+smooth the event that every row maximum exceeds its threshold. Multiply
+smooth increasing approximations of the indicators, one per row, using
+smooth maxima. Mixed derivatives across different rows are nonnegative.
+Along a Gaussian covariance interpolation the derivative of the mean
+is half the covariance difference contracted with the expected Hessian,
+by integration by parts. Pass to limits first at continuity points, then
+by monotonicity, and use nets for compact sets. Negating gives the reversed
+order for a maximum of minima as on page 27.
+
+\secname{Concentration for the original rows}
+Let $P$ have rows $g_i^\top$. On $\|P\|_{\op}\le C\sqrt n$, $n\ge d$,
+the value is $O(b\sqrt n)$-Lipschitz in $P$. Indeed the derivative of a
+payoff is $\sqrt2\diag(y)PX$, of norm at most $C b\sqrt n$.
+Alternatively, on $\max_i\|g_i\|\le2\sqrt d$ its norm is at most $CK$
+by summing squares over the rows. The extrema preserve either bound.
+These convex restrictions fail with probabilities $e^{-cn}$ and
+$O(ne^{-cd})$ respectively. Extend as on page 3, subtracting the value at
+zero first to make the exponentially small mean error uniform in $z$.
+For a family of tests, each Gaussian concentration tail is charged to
+its own extension, and the common restriction is paid for just once.
+
+\newpage
+\heading{Escape for any set of unit matrices}
+For a nonempty compact set $\mathcal S$ of symmetric Frobenius-unit matrices
+write $w(\mathcal S)=\E\sup_{X\in\mathcal S}\sprod G X$. Fix $k\ge1$ and
+$d^2/L^{200}\le n\le d^2$. For some $c>0$ and all sufficiently large $d$,
+\[
+ w(\mathcal S)\le\sqrt n-dL^{-k}\quad\Longrightarrow\quad
+ \Pp\left(\inf_{X\in\mathcal S}\|AX\|_2\le d L^{-k}/4\right)
+ \le \exp(-c d^2 L^{-2k-6}). \tag{25}
+\]
+There is no sign or operator norm restriction on $\mathcal S$.
+
+\secname{First keep the large eigenvectors fixed}
+Fix a symmetric $T$ of Frobenius norm at most one. Let $\mathcal B$ be
+a compact family of symmetric matrices supported on $\ker T$, with
+\[
+ \|B\|_{\op}\le K/\sqrt d,\quad
+ \left|\|B\|_F-q\right|\le d^{-3},\qquad
+ q=\sqrt{1-\|T\|_F^2},\qquad K=L^{k+10}.
+\]
+Assume $\|B\|_F\le1$. Test these matrices by
+\[
+ V=\min_{B\in\mathcal B}\ \max_{\|y\|=1,\ \|y\|_\infty\le L^3/\sqrt n}
+      y\cdot A(T+B).
+\]
+The offset $z=AT$ is independent of the entire array $(AB)_{B\in\mathcal B}$
+because the row coordinates used are orthogonal. Apply (24) conditionally
+with $\lambda=dL^{k+4}$. By page 34 the cost including nets is
+$O(dL^{-k-3})+O(\sqrt d\,L^{5k+141})=o(dL^{-k})$.
+The Gaussian game has mean at least
+\[
+ \E\max_y y\cdot(z+qg)-w(\mathcal B)-O(1)
+\]
+by page 34 with $u=B$, $v=y$. Replacing $\|B\|_F$ by $q$ costs at most
+$d^{-3}\E\|g\|$ and the infimum of the other Gaussian term has mean
+$-w(\mathcal B)$.
+
+The entries of $z+qg$ are independent, centered, have variance one and
+uniform exponential tails by diagonalizing $T$. Their Euclidean norm is
+within $O(1)$ of $\sqrt n$ in mean absolute deviation by the fourth moment
+bound. Except with probability $O(1/n)$ the norm exceeds $\sqrt n/2$
+and the largest entry in absolute value is at most $L^3/2$. The normalized
+vector is then an allowed $y$. Cauchy--Schwarz pays $O(1)$ on the excluded
+event. Consequently $\E V\ge\sqrt n-w(\mathcal B)-o(dL^{-k})$.
+The first concentration bound on page 34 applies to $T+B$ with at most
+a constant change, regardless of $\|T\|_{\op}$.
+
+\newpage
+\heading{Removing the restriction on eigenvectors}
+For each $X\in\mathcal S$ take its eigenvectors with eigenvalue of absolute
+value at least $K/\sqrt d$, allowing ties at the cutoff to go either
+way. There are at most $d/K^2$. Group the
+matrices by their count and by a $d^{-8}$ net of the ordered frame and
+the corresponding eigenvalues in Euclidean distance on all entries.
+Use closed balls, allowing overlaps. The log number of groups is
+$O(d^2L/K^2)$ by volume comparison. Frames can be ordered with either
+choice of signs.
+
+For each group use the large part $T$ of a representative, with frame
+projection $P_0$. Write any member as $T'+B'$ using its own frame and put
+$B=(I-P_0)B'(I-P_0)$. Then
+\[
+ \|T'-T\|_F+\|B'-B\|_F=O(d^{-8}).
+\]
+Indeed the frame projections differ by at most twice the distance of the
+frames, and the same product estimate applies with diagonal eigenvalues.
+Compression preserves the operator bound, and
+$|\|B\|_F-q|=O(d^{-4})$ follows by comparing squared norms of $T,T'$
+and taking a square root. Thus $w(\mathcal B)\le w(\mathcal S)+O(d^{-7})$
+by $\E\|G\|_F\le d$, since the fixed translation pairs to zero in mean.
+
+Page 35 gives $\E V\ge(1-o(1))dL^{-k}$. With Lipschitz constant $O(L^3)$,
+the chance of falling below $dL^{-k}/2$ is at most
+$2\exp(-c d^2 L^{-2k-6})$ on the design event. This pays for every group
+since $K=L^{k+10}$. On that event $\|A\|_{F\to2}=O(n)$ by bounding the
+diagonal of $PXP^\top$ in Euclidean norm by $\|P\|_{\op}^2\|X\|_F$. The rounding cost is $o(1)$.
+This proves (25), including the design failure $e^{-cn}$ whenever
+$dL^{-k}\le\sqrt n$, as required by the width hypothesis.
+
+\secname{The two uses of escape}
+On page 23, except for $O(e^{-cd})$ of the first probes, the conditional
+chance of the indicated bound for the second probe is at least $1/2$
+by Markov. The supremum is 1-Lipschitz in the second probe. Thus its mean
+is at most $\sqrt\ell-dL^{-1100}+O(1)$. Apply (25) with $k=1101$ to the
+closed set of candidates if nonempty. The row equations give
+$\|AX\|_2=O(\sqrt d)$. Integrate over the first probe and apply Markov
+over histories to get the conditional claim.
+
+At $n=j$ take all PSD unit $X$ with
+$|\tr X/\sqrt d-4\sqrt2/(3\pi)|\ge L^{-8000}$.
+By the same distance calculation as on page 23, a pairing
+$\sprod G X\ge d/2-dL^{-17000}$ forces
+$\|X-2G_+/d\|_F=O(L^{-8500})$ on the spectral event of page 24 with
+accuracy $L^{-18000}$. This contradicts the trace deviation. Thus the
+width is at most $\sqrt j-dL^{-17001}$, since $\sqrt j=d/2+O(L^{1000})$.
+Apply (25) to get page 29, as every allowed near-fit has residual
+$O(\sqrt d)$.
+
+\newpage
+\heading{What a few coordinate blocks can detect}
+For the last block we still have to control which separators can occur.
+The same deterministic inequality will bound their large coordinates and
+allow exact correction of a sparse set of equations. Use the full sample
+$m=d^2/4+O(d)$ and split the first $3s$ coordinates into three equal
+blocks, $s=\lfloor d/3\rfloor$. Write $A,B,C$ for the three independent
+$s\times m$ Gaussian data matrices with columns $a_i,b_i,c_i$. Write
+$\|\cdot\|_*$ for the sum of singular values. For $v\in\R^m$ put
+\[
+ M_{AB}(v)=A\diag(v) B^\top,\qquad
+ N(v)=\|M_{AB}(v)\|_*+\|M_{AC}(v)\|_*+\|M_{BC}(v)\|_* .
+\]
+We prove that with high probability every $v$ splits over disjoint
+coordinates as $v=h+t$ with
+\[
+ \boxed{\|h\|_1\le C_1 L N(v)/d,\qquad
+        \|t\|_2\le C_1 N(v)/d^{3/2}.} \tag{26}
+\]
+
+\lead{Upper bound}Simultaneously $N(v)\lesssim d^{3/2}\|v\|_2$.
+For a fixed unit $v$, condition on $A$ with column norms $O(\sqrt d)$.
+The expected first norm is at most $\sqrt s$ times the root mean square
+Frobenius norm, hence $O(d^{3/2})$. As a function of $B$ it is
+$\|A\diag(v)\|_F$-Lipschitz by nuclear norm duality. A large constant
+in the bound pays for a $1/2$-net of size $5^m$. Extend by subadditivity
+and repeat for the other pairs.
+
+\lead{Sparse lower bound}If $v$ is supported on at most $50dL$ indices,
+then $N(v)\gtrsim d\|v\|_1/L$. Normalize $\|v\|_1=1$. With high probability
+all column lengths are comparable to $\sqrt d$, all inner products
+between distinct columns in one block are $O(\sqrt d\,L)$, and all such
+submatrices $A_I$ have norm $O(\sqrt d\,L)$ by a union bound.
+The largest $\lceil L^8\rceil$ entries form a set $J$ on which both
+column matrices have least singular value $\gtrsim\sqrt d$ by diagonal
+dominance. Hence their contribution has nuclear norm at least
+$cd\|v_J\|_1$, by multiplying by left inverses. The remaining contribution
+is at most $Cd\|v_{J^c}\|_1$, settling small tail mass.
+
+Otherwise, condition on $A,B_J$ for fixed $v$. The tail has law
+$DZ$ with $D^2=A_{J^c}\diag(v_{J^c}^2)A_{J^c}^\top$ and $Z$ standard
+Gaussian. By symmetry a shift only increases the expected norm, which is
+at least $c\sqrt d\,\tr D$ by testing against $Z/\|Z\|_{\op}$, since
+$\E[ZZ^\top/\|Z\|_{\op}]\suc c\sqrt d\,I$ by invariance and norm concentration.
+Also $\tr D=\|A_{J^c}\diag(v_{J^c})\|_*\gtrsim\sqrt d/L$ by testing against
+columns $\operatorname{sign}(v_i)a_i/\|A_I\|_{\op}$, $I=\operatorname{supp}v$.
+The Lipschitz constant in $Z$ is $\|D\|_F=O(\sqrt d/L^4)$.
+Thus the lower tail $e^{-cdL^6}$ pays for $\ell^1$ nets of mesh $d^{-2}$
+over all supports, of log size $O(dL^2)$. Extend by the upper bound.
+
+\newpage
+\heading{Three blocks give more constraints than weights}
+Call a unit vector $t$ light if $\|t\|_\infty\le1/\sqrt{8d}$. We claim
+that with high probability $N(h+t)\gtrsim d^{3/2}$ for all such $t$ and
+all $h$ on at most $50dL$ disjoint coordinates with $\|h\|_1\le d^{2/3}$.
+
+\lead{Volume}An $s\times s$ nuclear norm ball of radius $\eps d^{3/2}$
+has volume at most $(C\eps)^{s^2}$. Indeed average rotations of the unit
+ball in the $s^2$-dimensional ambient space by Minkowski addition.
+Brunn--Minkowski ensures volume can only increase. The average is a
+Euclidean ball of radius $\E\|Z\|_{\op}/\E\|Z\|_F=O(1/\sqrt s)$ by
+averaging the support function. Now scale and use the Euclidean unit
+ball volume bound $(C/s)^{s^2}$.
+
+\lead{Density}Fix $h,t$ and condition on the columns supporting $h$, so
+they only translate the three balls. For $U=A$ or the vertical stack
+$[A;B]$, let $S_U=U\diag(t^2)U^\top$. In both cases
+$\E(\det S_U)^{-s}\le C^{d^2}$. Indeed $(\det S)^{-s}$ is convex on
+positive definite matrices. The weights $t_i^2$ are convex combinations
+of uniform weights on $8d$ indices by the extreme points of the capped
+simplex. For each such choice, orthogonalizing the Gaussian rows gives
+a product of independent $\chi^2_{8d-j+1}/(8d)$ variables in the determinant.
+Use $\E(\chi^2_\nu)^{-s}=\prod_{i=1}^s(\nu-2i)^{-1}$.
+
+Given $A,B$, the two blocks involving $C$ have $s$ independent Gaussian
+columns of covariance $S_{[A;B]}$. Thus their chance of hitting the two
+balls is at most $(C\eps)^{2s^2}(\det S_{[A;B]})^{-s/2}$. Multiply by the
+indicator for $AB$ and take expectations by Cauchy--Schwarz. Conditioning
+on $A$ alone gives probability at most $C^{d^2}\eps^{s^2}$ for $AB$ by
+the same argument. We obtain
+\[
+ \Pp\{N(h+t)\le\eps d^{3/2}\}\le C^{d^2}\eps^{5s^2/2}.
+\]
+Since $5s^2/2>m+cd^2$, nets of mesh $c'\eps$ in Euclidean norm cost
+at most $(C/\eps)^m e^{O(dL^2)}$ including all heads. Use the upper bound
+on page 37 to extend, taking $\eps$ a sufficiently small constant.
+
+\lead{Finish (26)}Remove the largest coefficient until the normalized
+remainder is light or $50dL$ removals have occurred. Each removal reduces
+its squared norm by a factor at most $1-1/(8d)$. Thus on reaching the limit
+$\|t\|_2\le d^{-3}\|v\|_2$. If $\|h\|_1>d^{2/3}\|t\|_2$, the sparse lower
+bound dominates the upper bound for $t$ and gives (26). Otherwise apply
+the light estimate after rescaling, then use $N(h)\le N(v)+N(t)$ and the
+sparse bound. A zero remainder needs only the sparse bound.
+
+\newpage
+\heading{One inequality for separators and corrections}
+For $v\in\R^m$ let $D(v)=\sum_i v_i(g_i g_i^\top-I)$. Each of the three
+rectangular blocks in (26) is a compression of $D(v)$. In particular for
+every $u\in\R^m$,
+\[
+ |v\cdot u|\le C N(v)\left(\frac L d\|u\|_\infty+
+                  \frac{\|u\|_2}{d^{3/2}}\right).
+ \tag{27}
+\]
+We will use the off-diagonal blocks to avoid any correction to the trace.
+
+\secname{First use. Spread of a strict separator}
+For trace-one $X$ in the capped PSD slice $0\preceq X\preceq10I/d$ put
+$e_i(X)=g_i^\top Xg_i-1+4/d$ for all $m$ rows. Suppose
+$\|v\|_1=1$ and $v\cdot e(X)>0$ on the entire slice. Test at
+$X=(I-U)/d$ where $U$ has an operator contraction in one off-diagonal block,
+its transpose opposite, and zeros elsewhere. This is admissible and yields
+\[
+ 2\|M_{AB}(v)\|_*\le\sqrt d\,v\cdot z+4,\qquad
+ z_i=(\|g_i\|^2-d)/\sqrt d ,
+\]
+and similarly for each pair. With high probability $\|z\|_\infty\le L$
+and $\|z\ind_{|z|>M}\|_2\le\eta d$ for an arbitrarily small fixed $\eta$
+by taking $M$ large. Use the chi-square tail and uniform fourth moments.
+On $|z|\le M$ use $\|v\|_1=1$. Apply (27) to the rest and absorb
+$O(\eta+L^2/\sqrt d)N(v)$ to get $N(v)=O(\sqrt d)$ uniformly.
+
+For $J=\{i:|v_i|>d^{-3/2}L^{-4}\}$, (27) tested on the signs on $J$
+gives $\|v_J\|_1\lesssim L/\sqrt d+\sqrt{|J|}/d$. Substitute
+$|J|\le d^{3/2}L^4\|v_J\|_1$, then test (27) on $v_{J^c}$ to get
+\[
+ \|v_J\|_1\lesssim L^4/\sqrt d,\qquad \|v_{J^c}\|_2\lesssim 1/d .
+ \tag{28}
+\]
+
+\secname{Second use. Correcting a prescribed set of rows}
+Let $|H|\le dL^{20002}$. For any target $u$ on $H$ there is a symmetric
+traceless $\Delta$ satisfying
+\[
+ g_i^\top\Delta g_i=u_i\ (i\in H),\qquad
+ \|\Delta\|_{\op}\le C(L/d+\sqrt{|H|}/d^{3/2})\|u\|_\infty .
+\]
+Indeed sums of the three off-diagonal tests $U$ above have norm at most
+three. Their image under the displayed map has support $2N(v)$ for $v$
+supported on $H$. Now use (27) and separation as on page 1.
+
+\newpage
+\heading{An exceptional tail leaves a width gap}
+Fix $H$ as on page 39. Write $\mathcal X_H$ for capped PSD unit directions
+satisfying $g_i^\top Xg_i=(1-4/d)\tr X$ on $H$. Let $\mathcal Y_H$ consist
+of unit vectors supported off $H$ satisfying
+\[
+ \|y\|_\infty\le 1/(\sqrt d\,L^{10000}),\qquad
+ \sum_{|y_i|\ge L^{100}/d} y_i^2\ge L^{-2200}.
+\]
+We prove that with high probability, simultaneously for all such $H,y$,
+some trace-one capped $X$ has $e_H(X)=0$ and $y\cdot e(X)\le0$.
+
+\lead{Width of the matrices}With high probability for the full sample, all
+$\mathcal X_H$ have width at least $d/2-o(d L^{-2200})$. For a standard
+probe $G$, let $P=G_+/\|G_+\|_F$. Put $t=L^{10006}/d$. Except with
+probability $O(d^{-20})$, $P$ is capped,
+$\|G_+\|_F\ge d/2-L^2$, $\|G\|_F\le2d$ and every homogeneous residual of
+$P+2tI$ has size at most $L^2$. Use page 31 and conditional quadratic
+form tails given $G$, since the trial has bounded Frobenius norm.
+By Markov the conditional failure over $G$ is at most $d^{-8}$ with
+high probability over the sample. On this event and (27), correct on
+each $H$ by $\Delta$ of operator norm at most $t$. The matrix $2tI+\Delta$
+is PSD and capped. After normalizing, the change from $P$ is $O(t\sqrt d)$
+in Frobenius norm. Pair with $G$ and average, paying for failed probes
+by Cauchy--Schwarz. This proves the width bound for every $H$.
+
+\lead{Width of the weights}For a standard vector $g$ put $k=\sqrt m$.
+On $I=\{i:|y_i|\ge L^{100}/d\}$,
+$k^2\|y_I\|^2\le2\|g-ky\|^2+2\|g_I\|^2$.
+Entries of $g_I$ below $L^{100}/8$ in absolute value contribute at most
+$k^2\|y_I\|^2/8$ to $\|g_I\|^2$ for large $d$. The rest cost $o(1)$ in
+expectation even over all indices. Complete the square in
+$g\cdot y=(k^2+\|g\|^2-\|g-ky\|^2)/(2k)$ to obtain
+$w(\mathcal Y_H)\le d/2-cdL^{-2200}$ when nonempty.
+
+\lead{Compare}For each fixed $H$, condition only on its rows. The width of
+$\mathcal X_H$ depends only on them. Use $A$ from page 33 off $H$.
+For a head satisfying the first width bound, page 34 gives a Gaussian
+mean at least $w(\mathcal X_H)-w(\mathcal Y_H)-O(1)\ge cdL^{-2200}$
+for $\min_y\max_X(-y\cdot AX)$ on these sets.
+Apply (24) with $K=10$, $\lambda=dL^{3000}$. The errors are
+$O(dL^{-2999}+dL^{-4000})$. The second concentration bound on page 34
+costs $2e^{-cd^2/L^{4400}}$ per head, paying for $e^{O(dL^{20003})}$ choices.
+Pay the row norm failure once. Restoring $4\tr X/d$ costs $O(\sqrt d)$.
+The positive margin survives. Rescale the witness to trace one.
+
+\newpage
+\heading{From a full separator to the last block}
+We now obtain the regular weights used on page 5. A separator after fixing
+the first $j$ equations implies there is no capped fit at level four on
+the full sample. Thus some $v$ as on page 39 strictly separates on the full
+trace-one slice. Work on (28) and the event on page 40.
+
+\secname{Rule out a heavy tail}
+Enlarge $J$ in (28) to $H=\{i:|v_i|>d^{-3/2}L^{-10000}\}$. Then
+$|J|=O(dL^8)$ and $|H\setminus J|=O(dL^{20000})$ by (28), so
+$|H|\le dL^{20002}$. Cauchy--Schwarz gives
+$\|v_H\|_1=O(L^{10000}/\sqrt d)$. Put $p=\|v_{H^c}\|_2$. For large $d$,
+\[
+ 1/d\le(1-o(1))/\sqrt m\le p\le C/d .
+\]
+The unit vector $y=v_{H^c}/p$, extended by zero, obeys the required maximum
+bound on page 40. Its squared mass on $|y_i|\ge L^{100}/d$ must be below
+$L^{-2200}$, since otherwise the witness on that page would violate strict
+separation. For $B=r/d$ and any fixed $a>0$, $mpL^{100}/d=o(\sqrt B)$.
+Consequently
+\[
+ \sum_{m|v_i|>a\sqrt B}|v_i|
+ \le\|v_H\|_1+\frac{pd}{L^{100}}\sum_{|y_i|\ge L^{100}/d}y_i^2
+ =o\big(1/(B(\log B)^{3/2})\big).
+\]
+
+\secname{Reserve the rows after choosing the separator}
+Fix the sample and $v$. Choose a uniform $r$-subset $I$ and take
+$w_i=mv_i/\sqrt r$ on $I$. It separates on the slice with $e_{I^c}(X)=0$.
+The population $b_i=m|v_i|\ind_{i\notin J}$ has mean $1-o(1)$, bounded
+second moment and maximum at most $\sqrt d/L^4$. The variance of a sample
+mean without replacement is at most the population second moment divided
+by $r$. Apply this to $b$ and $b^2$, getting $O(1/r)$ and $O(d/(rL^8))$.
+Thus $\|w_{I\setminus J}\|_1/\sqrt r\to1$ in probability and
+$\|w_{I\setminus J}\|_2$ is bounded by a fixed constant with high probability.
+
+Also $\E\|w_{I\cap J}\|_1=\sqrt r\|v_J\|_1=o(B)$, and the expected mass
+on $|w_i|>a/\sqrt d$, divided by $\sqrt r$, equals the tail sum above.
+Markov and $B=o(\sqrt r)$ give all three bounds on page 5 with high
+probability. Finally, permute the full sample uniformly, moving the weights
+with their rows. On every good sample the fraction of permutations admitting
+a last-block separator but no regular one is $o(1)$ uniformly.
+Permutation invariance therefore gives the assertion in the original order.
+
+\newpage
+\heading{A Gaussian comparison for dependent weights}
+Condition on the first block. Fix a symmetric $S$ with $\|S\|_F=1$ and
+$\|S\|_{\op}\le 10/\sqrt d$. For $r\ge d$ take independent standard Gaussian
+pairs $(w_i,g_i)\in\R\times\R^d$ with independent coordinates. Set
+\[
+ A_i=(g_ig_i^\top-I)/\sqrt2,\quad t_i=\langle S,A_i\rangle_F,\quad
+ X=-\sum_i w_i A_i,\quad Y=-\sum_i t_i A_i .
+\]
+In $Y$, each weight depends on its own matrix. The following comparison is useful
+when testing these matrices against a set of small radius.
+
+\lead{Claim}For every Lipschitz function $f$ on symmetric matrices,
+$|\E f(Y)-\E f(X)|\le C r\,\Lip(f)$, using Frobenius distance.
+
+\lead{Proof}Put $c=\cos\theta$, $s=\sin\theta$ and $M_\theta=cX+sY$.
+On each pair, suppressing its index, use the vector field
+$V=(t,-wSg/\sqrt2)$. Its divergence is $-w\tr S/\sqrt2=(w,g)\cdot V$.
+Thus Gaussian integration by parts gives $\E D_V(f\circ M_\theta)=0$,
+where $V$ now acts on all pairs. It suffices to work with smooth Lipschitz
+$f$ by convolution. The functions grow at most polynomially, so integration
+by parts and differentiation under the expectation are valid.
+
+Write $B=(Sgg^\top+gg^\top S)/2$. Since $D_Vt=-w\|Sg\|^2$ and $D_VA=-wB$,
+the derivative of $\E f(M_\theta)$ has absolute value at most
+$\Lip(f)\,\E\|\sum_i R_i\|_F$, where the summands in
+$\partial_\theta M_\theta-D_VM_\theta$ are
+\[
+ R_i=s w_i(1-\|Sg_i\|^2)A_i-(cw_i+st_i)w_i B_i.
+\]
+The subtraction cancels the leading term and centers the coefficient of
+$A_i$. Indeed averaging in $w_i$ gives $-cB_i$ and $\E R_i=-cS$.
+
+\secname{The sum gains a square root}
+For the Frobenius norm in $L^p$ we have
+\[
+ \|1-\|Sg\|^2\|_{L^4}=O(d^{-1/2}),\quad
+ \|A\|_{L^4}=O(d),\quad
+ \|B\|_{L^4}=O(\sqrt d),\quad \|t\|_{L^4}=O(1).
+\]
+For the first and last estimates diagonalize and expand the fourth moment
+of a sum of independent centered squares. It is bounded by a constant
+times the square of the variance. The two variances are
+$2\tr S^4\le200/d$ and $1$. For the middle bounds use
+$\|A\|_F\le\|g\|^2+\sqrt d$, $\|B\|_F\le\|Sg\|\|g\|$ and the cap on $S$.
+Thus $\E\|R_i\|_F^2=O(d)$ by independence of $w_i$ and Cauchy--Schwarz.
+The rows are independent, so
+\[
+ \E\left\|\sum_i R_i\right\|_F\le r+O(\sqrt{rd})=O(r).
+\]
+Integrate the derivative from zero to $\pi/2$ to prove the claim.
+
+\lead{Application to page 30}If $T$ has radius $\rho$ about zero take
+$f=\min(1,|h_T-b|/(\eps d))$ with $b=\sqrt{r\delta}$.
+Its Lipschitz constant is at most $\rho/(\eps d)$. The expectation at $X$
+tends to zero by the independent calculation and boundedness. So does
+the expectation at $Y$ since $\rho r=o(d)$. The comparison holds given
+the first block and is uniform in the center $b$, so we can average over
+that block before taking limits.
+
+\newpage
+
+\heading{How the pieces give the CLT}
+Write $N_d$ for the longest fitting prefix of $d(d+1)/2$ independent Gaussian
+points, allowing singular positive semidefinite fits. Rescaling every point
+by $1/\sqrt d$ changes only the scale of the fitting matrix. Put
+\[
+ \kappa=D(4)/2=\frac{352}{225\pi^2},\qquad
+ \sigma^2=\frac4{\pi^2}-\frac14,\qquad
+ m=\mu-\kappa d+xd+o(d).
+\]
+Here $D(4)$ denotes the drift on page 7. The early and late parts of the
+proof meet in the statistic $Z=(\delta(K_j)-r)/d$ from page 2.
+
+\secname{From a single cut to the fluctuation law}
+For $a=4$, stop at the first failed width or trace estimate. The stopping
+probability before $j$ is $o(1)$ and before stopping
+$\delta_\ell\ge(m-\ell)/2$. On the first $\lfloor d^2/L^{100}\rfloor$
+rows $p$ is bounded below, so $B_\ell=L^{14}$ suffices by page 7.
+For $R>2d^2/L^{200}$ thereafter, pages 23--24 give $B_\ell=L^{-3}$
+using the escape estimate. For smaller $R$, pages 13--18 give the scalar bound
+$B_\ell=O(d^2/(L^{10}\delta_\ell))$. Consequently
+\[
+ \sum_{\ell<j}\frac{B_\ell}{d^2}
+ =O(L^{-86}+L^{-3}+L^{-9}),\qquad
+ \sum_{\ell<j}\frac{L^{20}}{d}\lambda_\ell^3
+ =O(L^{20}\sqrt{d/r})=o(1).
+\]
+Let $M$ be the multiplier in (4) at level four. For fixed $u$,
+$|M|=1+O_u(d^{-2})$. Telescope the increments
+$M^{j-1-\ell}(\psi_{\ell+1}-M\psi_\ell)$ up to stopping, taking conditional
+expectations. The summed errors vanish, and bounded weights charge early
+stopping only once. Thus $\E\psi_j=M^j\psi_0+o(1)$.
+
+Initially $(Q_{K_0}-\mu)/d$ has Gaussian limit of variance $\sigma^2+1/2$
+by the PSD projection calculation on pages 31--32.
+Since $j/d^2\to1/4$ and
+$\log M=-\ii u/d+(u^2-2\ii uD(4))/d^2+O_u(d^{-3})$,
+centering at $r$ leaves mean $-x$ and cancels the extra variance $1/2$.
+Therefore $(Q_{K_j}-r)/d\Rightarrow\normal(-x,\sigma^2)$.
+As $r=o(d^2)$ and $Q_{K_j}/d^2\le\|G\|_F^2/d^2$ is uniformly integrable,
+$\E\delta(K_j)=o(d^2)$. Gaussian Poincar\'e gives
+$\Var_G Q_{K_j}\le4\delta(K_j)$, so $Z$ has the same limit.
+
+\secname{From the sign to the last fitting prefix}
+By pages 5 and 6 the probability of a fit is sandwiched
+between $\Pp(Z\ge\eps)-o(1)$ and $\Pp(Z\ge-\eps)+o(1)$. First let $d$
+grow and then send $\eps$ to zero. This gives $\Pp(N_d\ge m)\to\Phi(-x/\sigma)$.
+Complementing at $m=\lfloor\mu-\kappa d+xd\rfloor+1$ yields
+\[
+ \boxed{\displaystyle \frac{N_d-(\mu-\kappa d)}{d}\Rightarrow\normal(0,\sigma^2).}
+\]
+\end{document}

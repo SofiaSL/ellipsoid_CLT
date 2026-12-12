@@ -1,0 +1,347 @@
+\subsection{One new equation at any fixed trace level}\label{p7}
+We now turn to the law of $Z$. A uniform calculation at level $a$ explains
+both the displacement at $a=4$ and the quadratic penalty on \S\ref{p6}.
+Freeze a cone $K$ after a prefix and fix $|a-4|\le1$. Let $G$ be the standard
+symmetric Gaussian and $g$ an independent standard vector. Write
+\[
+ c=1-a/d,\quad A=(gg^\top-cI)/\sqrt2,\quad W=\Pi_KG,\quad
+ Q=\|W\|_F^2,\quad \delta=\E Q,\quad \psi=\E e^{\ii u Q/d}.
+\]
+Use a closed convex cone $K$, assume $\delta\ge dL^{126}$ and fix a real $u$. Put
+$\alpha=d^{-1/2}$, $\lambda=\sqrt{d/\delta}$, $T=dL/\sqrt\delta$,
+$p=\sqrt Q/d$, $U=W/(p\sqrt d)$ when $p>0$, $V=G/\sqrt d$ and $\tau=\tr/d$.
+Thus $\tau U^2=1$ and $\tau(UV)=p$.
+
+\secname{Inputs from the geometry of the prefix}
+On an event $E$ of probe probability at least $1-3d^{-18}$, assume
+$|\sqrt Q-\sqrt\delta|\le L+10$, $\|U\|_{\op}\le10$, $\|V\|_{\op}\le2$.
+For $H=\sqrt2 V$, let $m_n$ be the moments of the variance-one semicircle
+law. We use the following trace bounds for some fixed $C_0$ and all $n\ge1$,
+\begin{equation}\label{eq3}
+ |\tr H^n-dm_n|\le C_0^n L,\qquad
+ |\tau(UH^n)-\tau(U)\tau(H^n)|\le C_0^n p.
+\end{equation}
+For $0\le t\le T$, $z=1+\ii v$, $|v|\le L$, let $s=tp$, $C=zU-tV$ and set
+\[
+ P_a=\sqrt2\big[(a/2-t^2/2)\tau C+\tau(C^3)/3\big],\quad
+ R_0=\tau(C^4)/2-t^2\tau(C^2)+t^4/4,\quad R=R_0-t^2(\tau C)^2/2 .
+\]
+The model-specific input is the error $B_\ell$ in
+\[
+ |R+P_a^2/2-z^2F_a(z,s)|\le B_\ell,\qquad
+ F_a(z,s)=2(z-2s)^2-8b^2s^2+
+ b^2\big(a+\tfrac{32}{15}z^2-\tfrac{32}{5}zs+\tfrac{12}{5}s^2\big)^2 ,
+\]
+where $b=2\sqrt2/(3\pi)$. All powers here are ordinary complex powers.
+
+\lead{Conditional comparison}Writing $\chi_A=\E_{A,G}\exp(\ii u Q_{K\cap A^\perp}(G)/d)$
+and $D(a)=b^2(88/25+(a-4)^2)$, we will show
+\begin{equation}\label{eq4}
+ \chi_A=\psi\left(1-\frac{\ii u}{d}+\frac{u^2}{2d^2}
+                  -\frac{2\ii u D(a)}{d^2}\right)
+ +O_u\left(\frac{B_\ell}{d^2}+\frac{L^{20}\lambda^3}{d}\right).
+\end{equation}
+\S\ref{p12} weakens the polynomial input to a single scalar test and gives the
+corresponding mean loss of statistical dimension.
+The two trace bounds allow large $t$ by canceling entire families of terms
+in a log determinant. We give details since a direct Taylor bound in operator
+norm would lose a factor of $d$ near the end of the process.
+
+\subsection{An exact transform and its small parameters}\label{p8}
+By \eqref{eq1}, cutting by $A$ minimizes $Q_K$ along $G+\R A$. The gradient is $2W$.
+On each ray $G-\nu tA/d$, $\nu=\pm1$, integrate the derivative of
+$e^{\ii u Q_K/d}$ while the energy is decreasing. Convexity permits only
+one decreasing ray. Translating back to $G$ after cutting the integral at
+$T$ gives
+\[
+ \chi_A=\psi-\frac{2\ii u}d\E_G[e^{\ii u Q/d} J(G)]
+       +\text{error from rays still decreasing at }T ,
+\]
+\[
+ J(G)=\int_0^T\sum_{\nu=\pm1}\E_g
+ \big[(\nu\sprod A W/d)_+\,e^{-\nu t\sprod A G/d-t^2\|A\|_F^2/(2d^2)}\big]\,dt .
+\]
+The error has modulus at most twice the probability of such rays. \S\ref{p10}
+bounds it. On $E$ factor out $p$ and use $ds=p\,dt$. Inverting the positive
+part puts the following transform over $z^2$ on the line $\Re z=1$,
+with integration measure $dv/(2\pi)$. The transform is
+\[
+ M_\nu(z,t)=\E_g\exp\left\{\frac{\nu\alpha}{\sqrt2}
+   (g^\top Cg-c\tr C)-\frac{t^2}{4d^2}(N^2-2cN+dc^2)\right\},\quad N=g^\top g.
+\]
+The identity $x_+=(2\pi)^{-1}\int e^{(1+\ii v)x}(1+\ii v)^{-2}\,dv$
+and absolute integrability justify this step.
+
+\secname{Keep the radial square}
+Put $\theta=t\alpha$, $P=I-\nu\sqrt2\alpha C+\theta^2 I$ and
+$\Gamma=t^2((d+c)^2-dc^2)/(4d^2)$. Completing the square gives the exact formula
+\[
+ M_\nu=Z_\nu\,\E_P e^{-t^2(N-d-c)^2/(4d^2)},\qquad
+ Z_\nu=e^{\Gamma-\nu c\alpha\tr C/\sqrt2}\det(P)^{-1/2}.
+\]
+Here $\E_P$ denotes normalized Gaussian integration with precision $P$.
+Its real part is positive definite, and the determinant branch is continued
+from the identity. Bounds on absolute errors will use the \emph{real} tilt.
+Write $\Delta=\tau(V^2)-(d+1)/(2d)$, so $|\Delta|=O(L/d)$ by \eqref{eq3}.
+On $E$ we have $Tp=(1+o(1))L$, $|\theta|\le L\lambda$ and
+$\alpha\le\lambda$ since $\delta\le d(d+1)/2$.
+
+\lead{Expansion to prove}Uniformly on the central rectangle,
+\begin{equation}\label{eq5}
+ M_\nu=e^{z^2/2-zs}
+ \left[1+\nu\alpha P_a+\tfrac12t^2\Delta+
+             \alpha^2(R+P_a^2/2)\right]+O(L^{16}\lambda^3).
+\end{equation}
+The same estimate holds at the real point $z=20$ for sufficiently large $d$.
+In the next step we bound the coefficients of the logarithm before taking
+the exponential. This order matters because the real exponential would
+otherwise magnify a poor bound on the pure powers of $G$.
+
+\subsection{Count occurrences of the projected matrix}\label{p9}
+Write $\zeta=\alpha z$ and consider the analytic function
+\[
+ f(\theta,\zeta)=-\tfrac12\tr\log(I+\nu\theta H+\theta^2I-\nu\sqrt2\zeta U).
+\]
+It is $O(d)$ on a fixed small bidisc by the operator norm bounds. The following
+three estimates explain why the expansion can be uniform in the width.
+
+\lead{No $U$}At $\zeta=0$ the coefficient of $\theta^n$ is
+$(-\nu)^n\tr T_n(H/2)/n$, by the generating function for Chebyshev
+polynomials of the first kind. For $n\ge3$ it is $O(C_1^n L)$.
+Indeed $T_n=(U_n-U_{n-2})/2$ for $n\ge2$, where $U_n$ denotes the
+second-kind polynomial. The semicircle mean of $U_n(x/2)$ vanishes for
+$n\ge1$. The sum of absolute coefficients grows at most exponentially by the three-term
+recurrence, so \eqref{eq3} applies term by term. Throughout this page $U$ is a
+matrix, and $U_n$ with a subscript is a polynomial.
+
+\lead{One $U$}Differentiation in $\zeta$ at zero gives
+\[
+ \partial_\zeta f(\theta,0)=\frac{\nu}{\sqrt2}
+   \sum_{n\ge0}(-\nu\theta)^n\tr\big(U\,U_n(H/2)\big).
+\]
+For $n\ge1$ the trace is $O(C_2^n dp)$ by \eqref{eq3}, since $L/d=O(p)$.
+This is where the directional trace bound enters.
+
+\lead{Two or more $U$'s}Cauchy's coefficient bound on the bidisc gives
+$O(d C_3^n)$ for each coefficient of total degree $n$. Now $d|\zeta|^2=O(L^2)$
+and $dp|\zeta|=O(L/\lambda)$. Consequently the three contributions at total
+degree $n\ge3$ are bounded, with an enlarged exponential constant, by
+\[
+ C_4^n\big[L(L\lambda)^n+(L/\lambda)(L\lambda)^{n-1}
+                       +L^2(L\lambda)^{n-2}\big].
+\]
+Their sum for $n\ge5$ is $O(L^6\lambda^3)$. At degrees three and four we
+get $O(L^4\lambda)$ and $O(L^5\lambda^2)$, respectively.
+
+\secname{Collecting the four low degrees}
+In $\frac12\sum_{n\ge1}\tr(\nu\sqrt2\alpha C-\theta^2I)^n/n$, retain total
+degree at most four, counting $\theta^2$ twice. The terms are
+\[
+ \nu\alpha\tr C/\sqrt2-t^2/2+\tau(C^2)/2
+ +\nu\sqrt2\alpha(\tau(C^3)/3-t^2\tau C/2)+\alpha^2R_0 .
+\]
+Using $\Gamma=t^2/4+t^2/(4d)+O(t^2/d^2)$, we obtain
+\begin{equation}\label{eq6}
+ \log Z_\nu=z^2/2-zs+\nu\alpha P_a+t^2\Delta/2+\theta^2/2+
+                      \alpha^2R_0+O(L^6\lambda^3).
+\end{equation}
+In particular $Z_\nu$ is bounded in modulus, also for the real tilt.
+
+\subsection{The radial correction and the tails}\label{p10}
+Put $J_P=P^{-1}$. The same generating function gives
+$\tau(I+\nu\theta H+\theta^2 I)^{-1}=1+O(L|\theta|/d)$ by \eqref{eq3}.
+Expanding once in $\zeta$ gives
+\[
+ \tau J_P=1+\nu\sqrt2\alpha\tau C+O(L^2\alpha\lambda),
+ \qquad \tau(J_P^2)=1+O(L\lambda).
+\]
+Indeed the linear term is $\nu\sqrt2\zeta(\tau U+O(|\theta|))$,
+the remainder is $O(|\zeta|^2)$, and $\tau V=O(L/d)$. In particular
+$|\tau C|=O(L)$. Gaussian differentiation, valid also for the complex tilt,
+gives
+\[
+ \E_P(N-d-c)^2=2\tr(J_P^2)+(\tr J_P-d-c)^2
+                 =2d[1+(\tau C)^2+O(L^3\lambda)] .
+\]
+Under the real tilt $N-d-c$ has fourth moment $O(d^2L^4)$ by diagonalization,
+since $J_{\Re P}$ is bounded and its trace differs from $d+c$ by $O(\sqrt d L)$.
+Using $|e^{-x}-1+x|\le x^2/2$ for $x\ge0$ in the unnormalized integral
+therefore gives
+\[
+ M_\nu=Z_\nu\left[1-\tfrac12\theta^2(1+(\tau C)^2)\right]+O(L^8\lambda^3).
+\]
+This cancels $\theta^2/2$ in \eqref{eq6}. Expanding the remaining exponential proves
+\eqref{eq5}, since $|\alpha P_a|=O(L^4\lambda)$ and the even corrections are
+$O(L^5\lambda^2)$. The odd term cancels on adding the signs.
+
+\secname{Large frequencies and long rays}
+For $|v|>L$ represent the radial square by
+$\E_\xi \exp(\ii\xi t(N-d-c)/(\sqrt2 d))$ with $\xi$ standard normal.
+Relative to the real tilt the modulus of the Gaussian integral is
+$\det(I+B^2)^{-1/4}$, where
+\[
+ B=(\Re P)^{-1/2}\sqrt2\alpha(\nu vU+\xi\theta I)(\Re P)^{-1/2}.
+\]
+When $|\xi|\le L$, the matrix $LB/|v|$ has Frobenius norm at least $c_1 L$
+and operator norm $O(L/\sqrt d)$. This follows from $\|U\|_F=\sqrt d$
+and $|\theta|=o(1)$. Shrinking the eigenvalues to this scale only increases
+the determinant factor, which is then at most $e^{-c_2L^2}$. The Gaussian
+tail of $\xi$ gives the same order. The Fourier weight $|z|^{-2}$ is integrable.
+
+For a ray still decreasing at $T$, translation gives the same integral as
+for $M_\nu$ with an indicator $\ind_{\{\nu\sprod A W>0\}}$ in place of the
+linear tilt in $U$. On $E$ this indicator is bounded by the tilt at
+$z=20$. Formula \eqref{eq6} and the real radial factor bound the integral by
+$O(e^{-20Tp})=O(d^{-10})$. We control $E^c$ next.
+
+\subsection{Integrating the signed expansion}\label{p11}
+\lead{Exceptional probes}For either sign let $Y(G)$ be the average over $g$
+of the translating density in $J$, restricted to $N\le2d$. Using an independent
+copy $g'$ and integrating over $G$,
+\[
+ \E Y^2=\E_{g,g'}\ind_{\{N,N'\le2d\}}e^{t^2\sprod A{A'}/d^2}=O(1).
+\]
+Indeed $2\sprod A{A'}\le(g^\top g')^2+dc^2$ and conditionally on $g$ the
+inner product has variance $N$. Here $t^2/d=o(1)$. Thus the boundary cost on
+$E^c$ is $O(d^{-9})$. Since $|\sprod A W|/d\lesssim\|G\|_F$ on this truncation,
+H\"older bounds the contribution to $\E[1_{E^c}J]$ by
+$O(Td\,\Pp(E^c)^{1/4})=O(d^{-3})$. For $N>2d$, undo the translation.
+The resulting Gaussian moments grow only polynomially in $N,d$ and the
+chi-square tail is exponential.
+
+\lead{The three integrals}For a standard normal $Z_0$ put $k(s)=\E(Z_0-s)_+$.
+Inverting \eqref{eq5} and adding both signs gives on $E$
+\[
+ J(G)=\frac12+\frac{\Delta}{8p^2}+\frac{D(a)}{d}
+                 +O(B_\ell/d+L^{20}\lambda^3).
+\]
+Indeed $2\int_0^\infty k(s)\,ds=1/2$ and $\int_0^\infty s^2k(s)\,ds=1/8$
+by integration of the positive part. The polynomial error costs $O(B_\ell/d)$
+by the integrable weight $e^{-s-v^2/2}/|z|^2$. The error in \eqref{eq5} is integrated
+over $0\le s\le Tp\le2L$. Extending the Gaussian terms in $v$ is exponentially
+accurate in $L^2$. For the polynomial integral cancel $z^2$ and shift to
+$z=s+\ii v$, giving a Gaussian tail also in $s$. Joint sign symmetry gives
+\[
+ D(a)=\E F_a(S+\ii V_0,S)=b^2\big(88/25+(a-4)^2\big)
+\]
+for independent standard normals $S,V_0$. The quadratic inside the square
+after subtracting $a$ is $(-28S^2-32\ii SV_0-32V_0^2)/15$.
+Its mean is $-4$ and its centered second moment is $288/25$.
+
+\lead{The signed average}Write $n=d(d+1)/2$. Then $\Delta/p^2=(\|G\|_F^2-n)/Q$.
+Apply Gaussian integration by parts to $f(q)=e^{\ii uq/d}/q$ with a smooth
+cutoff below $\delta/2$, equal to one above $3\delta/4$. Homogeneity gives
+$\E[(\|G\|_F^2-n)f(Q)]=2\E[Q f'(Q)]$. The cutoff equals one on $E$ and
+its derivative is $O(1/\delta)$. Cauchy--Schwarz on $E^c$ therefore gives
+\[
+ \E[\ind_E e^{\ii uQ/d}\Delta/p^2]=(2\ii u/d)\psi+O_u(1/\delta).
+\]
+Thus the averaged $J$ with its phase has main term
+$\psi(1/2+D(a)/d+\ii u/(4d))$. Multiplying by $-2\ii u/d$ proves \eqref{eq4}.
+In particular $1/\delta=\lambda^2/d\le\lambda^3$.
+
+\subsection{A single scalar test for all mixed traces}\label{p12}
+Only the integral of the correction polynomial enters the law. This gives a
+weaker hypothesis for \eqref{eq4}, and also yields the drift of the statistical
+dimension from the same calculation.
+
+\secname{Evaluate once, before estimating coefficients}
+For a polynomial $W$ in $z,s$ with even total parity, define
+\[
+ \Lin W=2\int_0^\infty \int_{\R}
+ \frac{e^{z^2/2-zs}}{z^2}W(z,s)\,\frac{dv}{2\pi}\,ds,\qquad z=1+\ii v .
+\]
+In particular the polynomial need not be divisible by $z^2$. With
+$q=(k-j+2)/2$ an integer,
+\begin{equation}\label{eq7}
+ \boxed{\Lin(z^j s^k)=
+ \begin{cases}k!/(2^q q!),&q\ge0,\\ 0,&q<0.\end{cases}}
+\end{equation}
+Indeed the integral is $2\int_0^\infty s^k(-\partial_s)^j k_0(s)\,ds$,
+where $k_0(s)=\E(Z_0-s)_+$ for standard normal $Z_0$.
+For $j\le k$ integrate by parts $j$ times and use
+$2\int_0^\infty s^m k_0(s)\,ds=\E Z_0^{m+2}/((m+1)(m+2))$ for even $m$.
+For $j>k$, integrate by parts $k$ times. The result is
+$-2k!\,k_0^{(j-k-1)}(0)$ since $j-k$ is even. The identity
+$k_0(s)-k_0(-s)=-s$ gives $k!$ for $j=k+2$ and zero thereafter.
+
+\secname{The weaker hypothesis}
+For each good probe form $W_a(z,s)=R+P_a^2/2$ with $t=s/p$. In place of
+the polynomial approximation on \S\ref{p7} it suffices to assume
+\[
+ \left|\E\left[\ind_E e^{\ii u Q/d}
+       \big(\Lin W_a-D(a)\big)\right]\right|\le B_\ell .
+\]
+To see this, keep $W_a$ in \eqref{eq5} until integration. Its coefficients grow at most
+polynomially in $d$ by the bounds on $U,V,1/p$. By the derivative formula
+above each monomial has a Gaussian tail in $s$, so extending the central
+rectangle costs less than any inverse power of $d$. The rest of \S\ref{p11}
+applies unchanged. In particular the $z^4\tau(U^4)$ term and the square
+$z^6(\tau(U^3))^2$ vanish exactly. This does not eliminate every mixed trace.
+
+\lead{Mean loss}Use the scalar hypothesis at $u=0$, and integrate the
+derivative of $Q_K$ itself along
+the same two rays. The truncated mean loss equals $2\E J$. The missed loss is
+at most $Q$ on the exceptional rays, hence is $O(d^2d^{-4})$ by
+Cauchy--Schwarz and the boundary estimate. We obtain
+\[
+ \delta(K)-\E_A\delta(K\cap A^\perp)
+ =1+2D(a)/d+O(B_\ell/d+L^{20}\lambda^3).
+\]
+This gives the mean input to a coupling. The variance of a difference on
+the same cloud still needs a separate estimate.
+
+\subsection{Which traces can matter near the end?}\label{p13}
+The difficulty is that $t=s/p$ grows as the cone gets smaller. There is a
+short way to identify every potentially large term. Use the first few
+semicircle orthogonal polynomials for $V$, whose limiting variance is $1/2$.
+Set
+\[
+ H_2=\frac{\tau(U(V^2-I/2))}{p},\qquad
+ H_3=\frac{\tau(U(V^3-V))}{p},\qquad M=\tau(U^2 V),
+\]
+\[
+ N=2\tau(U^2 V^2)+\tau(UVUV)-1-(\tau U)^2/2.
+\]
+These four statistics are bounded on $E$ by \eqref{eq3} and the operator norm bounds.
+In particular $\tau(UV)=p$. Define the scalar
+\begin{equation}\label{eq8}
+ \boxed{\displaystyle J_*=N-\tfrac32 H_3+3(H_2-M)^2-M^2.}
+\end{equation}
+We claim that for $h=ap\tau U/2$,
+\begin{equation}\label{eq9}
+ \begin{split}
+ p^2\Lin W_a={}&J_*+h^2+2h(H_2-M)\\
+ &+\tfrac{4p}{3}\tau(U^3)H_2-2p\tau(U^3V)
+   +O\big(L/(dp^2)\big).
+ \end{split}
+\end{equation}
+
+\lead{Proof}All errors here are coefficientwise for polynomials of bounded
+degree. The first four pure moments of $V$ are $0,1/2,0,1/2$ up to $O(L/d)$.
+On substituting $t=s/p$ this gives
+\[
+ \begin{split}
+ pP_a/\sqrt2&=hz+\tfrac p3\tau(U^3)z^3-Mz^2s+H_2zs^2+O(L/(dp^2)),\\
+ p^2R&=\tfrac{p^2}2\tau(U^4)z^4-2p\tau(U^3V)z^3s+
+ Nz^2s^2-2H_3zs^3+O(L/(dp^2)).
+ \end{split}
+\]
+Cyclicity gives four words of type $U^2V^2$ and two of type $UVUV$.
+The pure $s^4$ coefficient uses $\tau(V^4)/2-\tau(V^2)+1/4=O(L/d)$.
+Since $dp^2\asymp\delta/d\ge L^{126}$, squaring the first line preserves
+the error order. Now use \eqref{eq7}. For example, $\Lin$ takes $z^4s^2,z^3s^3,z^2s^4$
+to $2,3,3$, giving $2M^2-6MH_2+3H_2^2$. This proves \eqref{eq9}.
+
+\secname{How much accuracy the last cuts require}
+For the last prefixes with $p\le 2L^{-80}$, \eqref{eq9} gives
+$p^2(\Lin W_a-D(a))=J_*+O(L^{-80})$. Even $|J_*|\le L^{-2}$ would suffice.
+Indeed the accumulated cost in \eqref{eq4} would be at most
+\[
+ O\left(L^{-2}\sum_{\ell<j}\delta_\ell^{-1}\right)=O(L^{-1})
+ \quad\text{when }\delta_\ell\ge(m-\ell)/2.
+\]
+The weaker bound
+$|\E[\ind_E e^{\ii uQ/d}J_*/p^2]|\lesssim d^2/(L^2\delta)$ also suffices.
+The next page reduces this problem to the same two geometric quantities
+used in the final block.

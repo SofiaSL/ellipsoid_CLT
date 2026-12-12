@@ -1,34 +1,77 @@
 import solution
-import proof.all
+import Lean.Util.CollectAxioms
+import Lean.DeclarationRange
 
 /-!
-# Axiom audit
+# Axiom and dependency audit for the ellipsoid CLT
 
-Checks that every declaration of the project that is reachable from the CLT or
-from `proof.all` depends on no axiom beyond
-`propext`, `Classical.choice` and `Quot.sound`. In particular no `sorry` (`sorryAx`) and no
-`native_decide` (`Lean.ofReduceBool`) is allowed.
-
-Run with `lake env lean scripts/check_axioms.lean`. The command fails (non-zero exit status) on
-the first violation.
+Check declarations by source module, including private lemmas, instances and
+lemmas in Mathlib namespaces. Trace the public statement through Lean's proof
+terms to check that it still uses the simplified arguments.
 -/
 
 open Lean Elab Command
+open EllipsoidFitting.CriticalCLT
 
 run_cmd do
-  let env ← getEnv
+  let env := (← getEnv).setExporting false
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
-  for name in [``EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT,
-      ``EllipsoidFittingChallenge.ellipsoid_threshold_CLT] do
-    unless env.contains name do
-      throwError "Missing CLT declaration {name}"
+  let isLocal := fun (name : Name) => match env.getModuleIdxFor? name with
+    | some i => [`Ellipsoid, `main, `solution].contains env.header.moduleNames[i.toNat]!.getRoot
+    | none => false
   let mut checked : Nat := 0
+  for mod in env.header.moduleNames do
+    if [`roadmap, `proof, `model, `graph, `linalg, `quantitative, `random_matrix,
+        `tighter, `definitions].contains mod.getRoot then
+      throwError "Archived module {mod} in the public CLT"
   for (name, _) in env.constants.toList do
-    let userName := (privateToUserName? name).getD name
-    if (`EllipsoidFitting).isPrefixOf userName || (`EllipsoidFittingChallenge).isPrefixOf userName then
-      let axioms ← Lean.collectAxioms name
-      for axiomName in axioms do
+    if isLocal name then
+      for axiomName in ← Lean.collectAxioms name do
         unless allowed.contains axiomName do
           throwError "{name} depends on disallowed axiom {axiomName}"
       checked := checked + 1
-  logInfo m!"Audited {checked} project declarations: only propext, Classical.choice, Quot.sound."
+  let mut pending := [``EllipsoidFittingChallenge.ellipsoid_threshold_CLT]
+  let mut visited : NameSet := {}
+  -- Overlapping declaration ranges count once, including mutual definitions.
+  let mut lines : Std.HashSet (Name × Nat) := {}
+  while let name :: rest := pending do
+    pending := rest
+    if visited.contains name || !isLocal name then continue
+    visited := visited.insert name
+    let some decl := env.find? name | throwError "Cannot read {name}"
+    if let some r ← findDeclarationRanges? name then
+      let some idx := env.getModuleIdxFor? name | throwError "No source module for {name}"
+      let mod := env.header.moduleNames[idx.toNat]!
+      for i in [r.range.pos.line:r.range.endPos.line + 1] do
+        lines := lines.insert (mod, i)
+    pending := decl.getUsedConstantsAsSet.toList ++ pending
+  for name in [``ellipsoid_threshold_CLT, ``fit_limit_of_pilot, ``Offset.ScoreTest.excludes,
+      ``RowVariation.monomial_weight, ``GOE.Mixed.scalar_exact, ``Level.scalarGap_trace,
+      ``Level.invert_window, ``Level.weightedMean_scalar, ``Level.weightedMean_bound,
+      ``Level.late_scalar, ``Level.Free.late_scalar, ``PilotWidth.Late.Control.scalar_bound,
+      ``Offset.adequate_loss_tail, ``Offset.RowTest.compare, ``Offset.Gibbs.moment_bounds,
+      ``Spectral.Transport.Coupled.inward,
+      ``Separator.Soft.smooth_comparison, ``Separator.Soft.game_derivatives, ``Separator.Soft.pay_rows,
+      ``Level.Joint.close, ``Spectral.binMean_jensen, ``Spectral.support_fine,
+      ``Offset.Score.drift_cost_all_sizes] do
+    unless visited.contains name do throwError "CLT proof does not use {name}"
+  -- Each branch must use the common theorem. Merely importing it is insufficient.
+  for (roots, shared) in [
+      ([``Level.Joint.capControl, ``Level.Joint.freeControl], [``Level.window_of_control, ``Level.invert_window]),
+      ([``Offset.quadratic_rows, ``Separator.Soft.transfer], [``Offset.Lift.compare, ``Offset.Gibbs.moment_bounds]),
+      ([``pilotCompletion, ``Offset.Score.signed_width], [``Spectral.support_comparison, ``Spectral.Transport.Coupled.inward])] do
+    for root in roots do
+      unless visited.contains root do throwError "CLT proof does not use {root}"
+      let mut todo := [root]
+      let mut seen : NameSet := {}
+      while let n :: rest := todo do
+        todo := rest
+        if seen.contains n || !visited.contains n then continue
+        seen := seen.insert n
+        let some decl := env.find? n | throwError "Cannot read {n}"
+        todo := decl.getUsedConstantsAsSet.toList ++ todo
+      for name in shared do
+        unless seen.contains name do throwError "{root} does not use {name}"
+  logInfo m!"Audited {checked} declarations. Only propext, Classical.choice and Quot.sound are used."
+  logInfo m!"The CLT uses all checked simplifications and reaches {visited.toList.length} project declarations."
+  logInfo m!"The reached declarations cover {lines.size} distinct lines of project source."

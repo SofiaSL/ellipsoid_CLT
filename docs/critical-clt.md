@@ -1,9 +1,9 @@
 # Proof guide for the Gaussian ellipsoid CLT
 
-[Statement](results.md) · [Solution](../solution.lean) · [Proof outline](proof-outline.pdf) · [Proof map](../blueprint/index.html)
+[Statement](results.md) · [Solution](../solution.lean) · [Proof outline](proof-outline.pdf) · [Proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
 
 The random variable $N_d$ counts the longest fitting prefix. The proof of
-[`ellipsoid_threshold_CLT`](../roadmap/ellipsoid_clt.lean) obtains its Gaussian
+[`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
 law by calculating $\Pr(N_d\ge m)$ for integer schedules
 $m=c_d+xd+o(d)$, where
 
@@ -46,16 +46,16 @@ first $j$ rows with the number of equations still to be imposed.
 
 ## Where the two constants come from
 
-The [initial projection](../roadmap/ellipsoid_clt_goe_limit.lean) contributes
+The [initial projection](../Ellipsoid/CLT/goe_limit.lean) contributes
 a variance parameter $4/\pi^2+1/4$ after normalization by $d$.
-[Gaussian interpolation](../roadmap/ellipsoid_clt_gaussian_covariance.lean)
+[Gaussian interpolation](../Ellipsoid/CLT/gaussian_covariance.lean)
 expresses the characteristic-function derivative in terms of gradient
-overlaps. [Mixed trace moments](../roadmap/ellipsoid_clt_goe_words.lean) and
-a [Chebyshev expansion](../roadmap/ellipsoid_clt_goe_chebyshev.lean)
+overlaps. [Mixed trace moments](../Ellipsoid/CLT/goe_words.lean) and
+a [Chebyshev expansion](../Ellipsoid/CLT/goe_chebyshev.lean)
 evaluate the resulting integral.
 
 A fresh row cuts the cone by a hyperplane. The
-[paired Fourier expansion](../roadmap/ellipsoid_clt_fourier_correction.lean)
+[paired Fourier expansion](../Ellipsoid/CLT/fourier_correction.lean)
 gives the drift
 $$
 D(a)=\left(\frac{2\sqrt2}{3\pi}\right)^2
@@ -65,8 +65,8 @@ The minimum is at $a=4$. Since $j/d^2\to1/4$, the accumulated displacement
 in units of $d$ is $2D(4)j/d^2\to352/(225\pi^2)$. The quadratic term
 in the log characteristic function subtracts $1/2$ from the initial
 variance parameter, giving $\sigma^2$.
-[Stopping and summation](../roadmap/ellipsoid_clt_summation.lean) control the
-total error. [Conditional concentration](../roadmap/ellipsoid_clt_pilot_concentration.lean)
+[Stopping and summation](../Ellipsoid/CLT/summation.lean) control the
+total error. [Conditional concentration](../Ellipsoid/CLT/pilot_concentration.lean)
 allows $Q_{K_j}$ to be replaced by $\delta(K_j)$ on this scale.
 The resulting `pilotLaw` gives $Z_d\Rightarrow\mathcal N(-x,\sigma^2)$.
 
@@ -77,17 +77,17 @@ For every fixed $\varepsilon>0$, two error probabilities vanish.
 - **Completion on a surplus.** When $Z_d\ge\varepsilon$, failure to
   complete a capped fit has vanishing joint probability. A strict
   separator would contradict the support estimate for the last block.
-  See [`pilotCompletion`](../roadmap/ellipsoid_clt_rank_one_lower.lean).
+  See [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean).
 - **Exclusion on a deficit.** When $Z_d<-\varepsilon$, the probability
   of an unrestricted fit on that event vanishes. The proof couples levels
   on the same sample, controls the change in statistical dimension when
   the cap is removed and tests the last block in both directions.
-  See [`pilotExclusion`](../roadmap/ellipsoid_clt_rank_one_upper.lean).
+  See [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean).
 
 Consequently the fitting probability lies between
 $\Pr(Z_d\ge\varepsilon)-o(1)$ and $\Pr(Z_d\ge-\varepsilon)+o(1)$.
 Taking the limit and then sending $\varepsilon$ to zero gives
-$\Phi(-x/\sigma)$. The [integer cutoff](../roadmap/ellipsoid_clt.lean)
+$\Phi(-x/\sigma)$. The [integer cutoff](../Ellipsoid/CLT.lean)
 converts these tails to weak convergence.
 
 [Detailed Lean dependencies](overview.md) ·

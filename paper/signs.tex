@@ -1,0 +1,182 @@
+\subsection{A uniform bound for random support functions}\label{p3}
+For this argument the origin of the test set is irrelevant. Condition on the
+old points. Take any compact $T$ containing zero in the Frobenius ball of radius
+$\rho=L^{-3500}$, and relabel the fresh rows $1,\ldots,r$. Put
+\[
+ A_i=((1-4/d)I-g_i g_i^\top)/\sqrt2,\qquad
+ A y=\sum_i y_i A_i,\qquad F(y)=h_T(A y).
+\]
+Here $Ay$ denotes a linear combination of matrices. Introduce just one mean
+function, using an independent copy $A'$,
+\[
+ \calH(y,M)=\E h_T(A'y+M).
+\]
+It is convex in both arguments jointly, symmetric under permutations of
+$y$, and $\rho$-Lipschitz in $M$. These properties will let us handle a
+large random shift without bounding its Frobenius norm.
+
+\lead{Proposition}Put $h=d/r$. Suppose $\calH(y,0)\ge\sqrt D\, b(y)$ for
+unit $y$ satisfying $\sqrt d\|y\|_\infty\le8a$, where $0<a\le1/8$, $D\le2r$,
+and $b$ is uniformly bounded and Lipschitz on this part of the sphere.
+With probability $1-o(1)$, simultaneously for all disjointly supported $y,v$
+with $\|y\|_2=1$, $\sqrt d\|y\|_\infty\le4a$ and $\|v\|_1\le\sqrt r$,
+\begin{equation}\label{eq2}
+ \boxed{F(y+v)\ge\sqrt D\, b(y)-\|v\|_1-o(h\sqrt r).}
+\end{equation}
+The estimates are uniform for fixed bounds on $b$ and its Lipschitz constant.
+
+\secname{Step 1. Freeze the shift before concentrating}
+Round each coordinate of the pair toward zero to mesh $d^{-5}$, giving
+$(u,z)$. There are $\exp(O(rL))$ possible pairs. When the data matrix with
+columns $g_i$ has operator norm at most $C\sqrt r$, every $\|A_i\|_F=O(r)$.
+The rounding then costs $O(\rho r^2d^{-5})=o(1)$ in support. The design
+event fails with probability at most $e^{-cr}$ by the Gaussian matrix norm
+bound. We pay for this event once.
+
+For a fixed rounded pair condition on the rows supporting $z$. The other
+rows are fresh, and $M=Az$ is fixed. As a function of their data matrix
+$P$, the score $h_T(Au+M)$ on $\|P\|_{\op}\le C\sqrt r$ has Lipschitz
+constant $O(\rho\sqrt{r/d})$. Indeed, subtract two copies of
+$P\diag(u)P^\top$ and use $\|u\|_\infty\le1/\sqrt d$.
+
+Extend from this ball with the same Lipschitz constant. The mean changes by
+$o(1)$ uniformly in the shift. To see this, subtract the value at $P=0$.
+The extension then grows at most linearly in $\|P\|_F$, the original at most
+quadratically, and the discarded event has exponentially small probability.
+
+\subsection{A small list of supporting functionals}\label{p4}
+Gaussian concentration now bounds the probability of a shortfall greater than
+$t+1$ below $\calH(u,Az)$ \emph{on the design event} by
+$\exp(-ct^2d/(\rho^2 r))$. This bound holds after averaging over the frozen
+rows. With $t=\sqrt r/L^{1500}$ the exponent is of order $dL^{4000}$, much
+larger than $rL$. Thus all grid pairs satisfy
+\[
+ F(u+z)\ge\calH(u,Az)-t-1 .
+\]
+The conditional extension is applied for each fixed pair. We make no assumption
+that the light and heavy sets of an adaptively chosen vector are independent.
+
+\secname{Step 2. Average neighboring ranks}
+Sort $u$ and divide the sorted list into $k=\lceil L^{3200}\rceil$ consecutive
+blocks of sizes differing by at most one. Replace each entry by its block
+average and undo the sorting, obtaining $\bar u$. For example, averaging $(1,3,7,9)$ in pairs gives
+$(2,2,8,8)$. This is the average of the original vector and the vector with
+both pairs reversed. In general, average over all within-block permutations. Hence for \emph{every} fixed shift, convexity and symmetry give
+$\calH(u,M)\ge\calH(\bar u,M)$. It is harmless that averaging can change the
+zero entries. The random variables in the mean are now independent copies.
+
+The block ranges sum to at most $8a/\sqrt d$. Each block has at most $2r/k$
+entries for large $d$, so
+\[
+ \|\bar u-u\|_2^2\le\frac{2r}{k}(8a/\sqrt d)^2
+ =O(L^{-2200})=o(h^2).
+\]
+Thus $\|\bar u-y\|_2=o(h)$ and $\sqrt d\|\bar u/\|\bar u\|_2\|_\infty\le8a$.
+Homogeneity and the Lipschitz hypothesis give
+$\calH(\bar u,0)\ge\sqrt D\,b(y)-o(h\sqrt r)$.
+
+\secname{Step 3. Count profiles instead of data-dependent optimizers}
+Up to permutation, $\bar u$ is determined by $k$ integer block sums in mesh
+units. Each has polynomially many possibilities. For each of at most
+$\exp(O(kL))$ profiles, choose a subgradient $P$ at zero of $M\mapsto
+\calH(\bar u,M)$. Then $\|P\|_F\le\rho$. For each fixed $P$,
+$\Pp(|\sprod P{A_i}|>1)\le 2e^{-c/\rho}$ by the Gaussian quadratic form tail
+bound, since $\|P\|_{\op}\le\rho$ and the mean is $O(\rho/\sqrt d)$.
+As $kL=O(L^{3201})$, all pairings are bounded by one simultaneously with
+probability tending to one. Consequently
+\[
+ \calH(\bar u,Az)\ge\calH(\bar u,0)+\sprod P{Az}
+ \ge\calH(\bar u,0)-\|z\|_1 .
+\]
+Now $\|z\|_1\le\|v\|_1$ and $t+1=o(h\sqrt r)$. This proves \eqref{eq2}.\hfill$\square$
+
+\subsection{Completing a fit on a surplus}\label{p5}
+Return to the cone $K_j$ on $Z\ge\eps$. Choose a unit reference $S\in K_j$
+using the first block and set
+\[
+ T=\{X-S:X\in K_j,\ \|X\|_F=1\}.
+\]
+Here $\sprod X{Aw}=-w\cdot e(0,X)/\sqrt2$ for trace-one $X$.
+\S\S\ref{p25}--\ref{p30} give the radius and mean bounds on \S\ref{p3} with
+\[
+ b(y)=1-K_0\{2a(|p(y)|+3q(y))+p(y)^2+h^2\},\quad
+ p(y)=\sqrt d\sum_i y_i^3,\quad q(y)=d\sum_i y_i^4 .
+\]
+Here $K_0$ is independent of sufficiently small fixed $a$. On the indicated
+flat part of the sphere, $|p|\le8a$, $q\le64a^2$ and the gradient norms of
+$p,q$ are bounded by $24a,256a^2$, also on chords. Thus \eqref{eq2} applies. We may
+work on $D\le2r$ by tightness of $Z$.
+
+\lead{Regular weights}Write $B=r/d=1/h$. The separator reduction gives
+$\|w\|_1/\sqrt r\in[1/2,2]$, some $J$ with $\|w_J\|_1\le B$ and
+$\|w_{J^c}\|_2\le C$, and
+$\|v\|_1\le h\sqrt r/(\log B)^{3/2}$ for $v_i=w_i\ind_{\{|w_i|>a/\sqrt d\}}$.
+Put $n=\|w-v\|_2\ge1/4$ eventually and $y=(w-v)/n$. Apply \eqref{eq2} to $y,v/n$.
+
+\lead{The reference cost}Put $\xi_i=-\sprod S{A_i}$ and $x=\xi/\|\xi\|_2$.
+With probability tending to one,
+\[
+ \|\xi\|_2/\sqrt r=1+o(h),\quad \sqrt d\|x\|_\infty=o(1),\quad
+ |p(x)|=o(h),\quad q(x)=O(h),\quad |v\cdot\xi|=o(h\sqrt r).
+\]
+Indeed $\|S\|_{\op}\le10/\sqrt d$ by the cap. The centered quadratic form
+has variance one, third moment $O(d^{-1/2})$ and uniformly bounded moments
+of each fixed order. The mean is $O(d^{-1/2})$. Sample moments therefore
+have errors $O_{\Pp}(r^{-1/2})$. The quadratic form tail bound gives
+$\max_i|\xi_i|=O(L)$ and $\sum_i\xi_i^2\ind_{\{|\xi_i|>\log B\}}=o_{\Pp}(rh^2)$.
+For the last estimate in the display, pay $O(BL)$ on $J$, use Cauchy--Schwarz
+on the large values off $J$, and pay $\|v\|_1\log B$ elsewhere.
+
+\lead{The gap}Put $e=\|y-x\|_2^2$. Cauchy--Schwarz gives
+$|p(y)-p(x)|\lesssim\sqrt{e(q(x)+q(y))}$, and expansion gives
+$q(y)\lesssim q(x)+a^2e$. Thus $1-b(y)\lesssim K_0 a(h+e)$.
+The maximum of $\sprod X{Aw}$ on the unit directions, divided by $n\sqrt r$,
+is at least $\sqrt{D/r}\,b(y)-x\cdot y-o(h)$. Indeed that maximum before
+division equals $F(w)-w\cdot\xi$. Since $x\cdot y=1-e/2$
+and $\sqrt{D/r}\ge1+\eps h/3$, choosing $a$ sufficiently small makes this
+positive. Rescaling to trace one contradicts strict separation.
+
+\subsection{One direction excludes all trace levels}\label{p6}
+For the unrestricted problem we need a single direction with negative support.
+Here is a useful fact about any concave function, including those taking the
+value $-\infty$ outside their domain.
+
+\lead{Three evaluations}Suppose $f(0)=z+O(\eta)$ and
+$f(\pm s)=z-cs^2+O(\eta)$ with errors at most $\eta$, $c,s>0$ and
+$2\eta<cs^2$. Then
+\[
+ f(0)\le\sup_x f(x)\le z+cs^2+3\eta .
+\]
+Outside $[-s,s]$, the secant slopes from zero force $f$ below the nearer
+endpoint. For $0\le x\le s$ the slope from $0$ to $x$ is at most the slope
+from $-s$ to $0$, giving $f(x)\le f(0)+(x/s)(f(0)-f(-s))$. Reflect for
+negative $x$. In particular, if $f_d(x)=z_d-cx^2+o_{\Pp}\eqref{eq1}$ for each fixed
+$|x|\le1$, then $\sup_x f_d(x)=z_d+o_{\Pp}\eqref{eq1}$ by taking $s$ small and
+then $d$ large. No uniform limit theorem in $x$ is required.
+
+\secname{Why the same direction works at every level}
+Choose a unit $S\in K_j$ from the old data, which is possible
+with high probability since $Z$ is tight and $r/d\to\infty$. For the fresh rows write
+$B_i=(g_i g_i^\top-I)/\sqrt2$, $t_i=\sprod S{B_i}$,
+$Y=-\sum_i t_i B_i$. Choose $w_i=-\sqrt{2/d}\,\beta t_i$ where $\beta$
+is the limiting trace normalization $4\sqrt2/(3\pi)$. Direct substitution gives for $X\in C_x$ and $U=X/\|X\|_F$,
+\[
+ w\cdot e(x,X)=\beta\sqrt d\|X\|_F\,
+ \frac{2}{d}\left(\sprod{U-S}Y-\sum_i t_i^2\right)
+ -\sqrt{2/d}\,\beta\,\frac{4+x}{d}\sum_i t_i .
+\]
+By the trace estimate on \S\ref{p29}, for each fixed
+$|x|\le1$, the factor $\beta\sqrt d\|X\|_F$ is $1+o_{\Pp}\eqref{eq1}$ uniformly
+on the slice. For $T_x=\{0\}\cup\{X/\|X\|_F-S:X\in C_x\}$ the radius
+is at most $L^{-3000}$. The coupling and cap removal on \S\S\ref{p19}--\ref{p22} and
+the support comparison on \S\S\ref{p25}--\ref{p30} then give
+\[
+ h_{T_x}(Y)= r+\frac d2\left(Z-\frac{4x^2}{9\pi^2}\right)+o_{\Pp}(d).
+\]
+The right side is positive with high probability, so the adjoined zero can
+be dropped. As $\sum_i t_i^2=r+O_{\Pp}(\sqrt r)$ and
+$\sum_i t_i=O_{\Pp}(\sqrt r)$, the supremum score is
+$f_w(x)=Z-4x^2/(9\pi^2)+o_{\Pp}\eqref{eq1}$. Indeed the supremum of the bracket after scaling by $2/d$ is tight.
+Multiplication by a uniformly positive factor $1+o_{\Pp}\eqref{eq1}$ changes this
+supremum by $o_{\Pp}\eqref{eq1}$, for either sign. The three evaluations now exclude a fit on $Z\le-\eps$, up to
+an event of vanishing probability.

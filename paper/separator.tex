@@ -1,0 +1,224 @@
+\subsection{What a few coordinate blocks can detect}\label{p37}
+For the last block we still have to control which separators can occur.
+The same deterministic inequality will bound their large coordinates and
+allow exact correction of a sparse set of equations. Use the full sample
+$m=d^2/4+O(d)$ and split the first $3s$ coordinates into three equal
+blocks, $s=\lfloor d/3\rfloor$. Write $A,B,C$ for the three independent
+$s\times m$ Gaussian data matrices with columns $a_i,b_i,c_i$. Write
+$\|\cdot\|_*$ for the sum of singular values. For $v\in\R^m$ put
+\[
+ M_{AB}(v)=A\diag(v) B^\top,\qquad
+ N(v)=\|M_{AB}(v)\|_*+\|M_{AC}(v)\|_*+\|M_{BC}(v)\|_* .
+\]
+We prove that with high probability every $v$ splits over disjoint
+coordinates as $v=h+t$ with
+\begin{equation}\label{eq26}
+ \boxed{\|h\|_1\le C_1 L N(v)/d,\qquad
+        \|t\|_2\le C_1 N(v)/d^{3/2}.}
+\end{equation}
+
+\lead{Upper bound}Simultaneously $N(v)\lesssim d^{3/2}\|v\|_2$.
+For a fixed unit $v$, condition on $A$ with column norms $O(\sqrt d)$.
+The expected first norm is at most $\sqrt s$ times the root mean square
+Frobenius norm, hence $O(d^{3/2})$. As a function of $B$ it is
+$\|A\diag(v)\|_F$-Lipschitz by nuclear norm duality. A large constant
+in the bound pays for a $1/2$-net of size $5^m$. Extend by subadditivity
+and repeat for the other pairs.
+
+\lead{Sparse lower bound}If $v$ is supported on at most $50dL$ indices,
+then $N(v)\gtrsim d\|v\|_1/L$. Normalize $\|v\|_1=1$. With high probability
+all column lengths are comparable to $\sqrt d$, all inner products
+between distinct columns in one block are $O(\sqrt d\,L)$, and all such
+submatrices $A_I$ have norm $O(\sqrt d\,L)$ by a union bound.
+The largest $\lceil L^8\rceil$ entries form a set $J$ on which both
+column matrices have least singular value $\gtrsim\sqrt d$ by diagonal
+dominance. Hence their contribution has nuclear norm at least
+$cd\|v_J\|_1$, by multiplying by left inverses. The remaining contribution
+is at most $Cd\|v_{J^c}\|_1$, settling small tail mass.
+
+Otherwise, condition on $A,B_J$ for fixed $v$. The tail has law
+$DZ$ with $D^2=A_{J^c}\diag(v_{J^c}^2)A_{J^c}^\top$ and $Z$ standard
+Gaussian. By symmetry a shift only increases the expected norm, which is
+at least $c\sqrt d\,\tr D$ by testing against $Z/\|Z\|_{\op}$, since
+$\E[ZZ^\top/\|Z\|_{\op}]\suc c\sqrt d\,I$ by invariance and norm concentration.
+Also $\tr D=\|A_{J^c}\diag(v_{J^c})\|_*\gtrsim\sqrt d/L$ by testing against
+columns $\operatorname{sign}(v_i)a_i/\|A_I\|_{\op}$, $I=\operatorname{supp}v$.
+The Lipschitz constant in $Z$ is $\|D\|_F=O(\sqrt d/L^4)$.
+Thus the lower tail $e^{-cdL^6}$ pays for $\ell^1$ nets of mesh $d^{-2}$
+over all supports, of log size $O(dL^2)$. Extend by the upper bound.
+
+\subsection{Three blocks give more constraints than weights}\label{p38}
+Call a unit vector $t$ light if $\|t\|_\infty\le1/\sqrt{8d}$. We claim
+that with high probability $N(h+t)\gtrsim d^{3/2}$ for all such $t$ and
+all $h$ on at most $50dL$ disjoint coordinates with $\|h\|_1\le d^{2/3}$.
+
+\lead{Volume}An $s\times s$ nuclear norm ball of radius $\eps d^{3/2}$
+has volume at most $(C\eps)^{s^2}$. Indeed average rotations of the unit
+ball in the $s^2$-dimensional ambient space by Minkowski addition.
+Brunn--Minkowski ensures volume can only increase. The average is a
+Euclidean ball of radius $\E\|Z\|_{\op}/\E\|Z\|_F=O(1/\sqrt s)$ by
+averaging the support function. Now scale and use the Euclidean unit
+ball volume bound $(C/s)^{s^2}$.
+
+\lead{Density}Fix $h,t$ and condition on the columns supporting $h$, so
+they only translate the three balls. For $U=A$ or the vertical stack
+$[A;B]$, let $S_U=U\diag(t^2)U^\top$. In both cases
+$\E(\det S_U)^{-s}\le C^{d^2}$. Indeed $(\det S)^{-s}$ is convex on
+positive definite matrices. The weights $t_i^2$ are convex combinations
+of uniform weights on $8d$ indices by the extreme points of the capped
+simplex. For each such choice, orthogonalizing the Gaussian rows gives
+a product of independent $\chi^2_{8d-j+1}/(8d)$ variables in the determinant.
+Use $\E(\chi^2_\nu)^{-s}=\prod_{i=1}^s(\nu-2i)^{-1}$.
+
+Given $A,B$, the two blocks involving $C$ have $s$ independent Gaussian
+columns of covariance $S_{[A;B]}$. Thus their chance of hitting the two
+balls is at most $(C\eps)^{2s^2}(\det S_{[A;B]})^{-s/2}$. Multiply by the
+indicator for $AB$ and take expectations by Cauchy--Schwarz. Conditioning
+on $A$ alone gives probability at most $C^{d^2}\eps^{s^2}$ for $AB$ by
+the same argument. We obtain
+\[
+ \Pp\{N(h+t)\le\eps d^{3/2}\}\le C^{d^2}\eps^{5s^2/2}.
+\]
+Since $5s^2/2>m+cd^2$, nets of mesh $c'\eps$ in Euclidean norm cost
+at most $(C/\eps)^m e^{O(dL^2)}$ including all heads. Use the upper bound
+on \S\ref{p37} to extend, taking $\eps$ a sufficiently small constant.
+
+\lead{Finish \eqref{eq26}}Remove the largest coefficient until the normalized
+remainder is light or $50dL$ removals have occurred. Each removal reduces
+its squared norm by a factor at most $1-1/(8d)$. Thus on reaching the limit
+$\|t\|_2\le d^{-3}\|v\|_2$. If $\|h\|_1>d^{2/3}\|t\|_2$, the sparse lower
+bound dominates the upper bound for $t$ and gives \eqref{eq26}. Otherwise apply
+the light estimate after rescaling, then use $N(h)\le N(v)+N(t)$ and the
+sparse bound. A zero remainder needs only the sparse bound.
+
+\subsection{One inequality for separators and corrections}\label{p39}
+For $v\in\R^m$ let $D(v)=\sum_i v_i(g_i g_i^\top-I)$. Each of the three
+rectangular blocks in \eqref{eq26} is a compression of $D(v)$. In particular for
+every $u\in\R^m$,
+\begin{equation}\label{eq27}
+ |v\cdot u|\le C N(v)\left(\frac L d\|u\|_\infty+
+                  \frac{\|u\|_2}{d^{3/2}}\right).
+\end{equation}
+We will use the off-diagonal blocks to avoid any correction to the trace.
+
+\secname{First use. Spread of a strict separator}
+For trace-one $X$ in the capped PSD slice $0\preceq X\preceq10I/d$ put
+$e_i(X)=g_i^\top Xg_i-1+4/d$ for all $m$ rows. Suppose
+$\|v\|_1=1$ and $v\cdot e(X)>0$ on the entire slice. Test at
+$X=(I-U)/d$ where $U$ has an operator contraction in one off-diagonal block,
+its transpose opposite, and zeros elsewhere. This is admissible and yields
+\[
+ 2\|M_{AB}(v)\|_*\le\sqrt d\,v\cdot z+4,\qquad
+ z_i=(\|g_i\|^2-d)/\sqrt d ,
+\]
+and similarly for each pair. With high probability $\|z\|_\infty\le L$
+and $\|z\ind_{|z|>M}\|_2\le\eta d$ for an arbitrarily small fixed $\eta$
+by taking $M$ large. Use the chi-square tail and uniform fourth moments.
+On $|z|\le M$ use $\|v\|_1=1$. Apply \eqref{eq27} to the rest and absorb
+$O(\eta+L^2/\sqrt d)N(v)$ to get $N(v)=O(\sqrt d)$ uniformly.
+
+For $J=\{i:|v_i|>d^{-3/2}L^{-4}\}$, \eqref{eq27} tested on the signs on $J$
+gives $\|v_J\|_1\lesssim L/\sqrt d+\sqrt{|J|}/d$. Substitute
+$|J|\le d^{3/2}L^4\|v_J\|_1$, then test \eqref{eq27} on $v_{J^c}$ to get
+\begin{equation}\label{eq28}
+ \|v_J\|_1\lesssim L^4/\sqrt d,\qquad \|v_{J^c}\|_2\lesssim 1/d .
+\end{equation}
+
+\secname{Second use. Correcting a prescribed set of rows}
+Let $|H|\le dL^{20002}$. For any target $u$ on $H$ there is a symmetric
+traceless $\Delta$ satisfying
+\[
+ g_i^\top\Delta g_i=u_i\ (i\in H),\qquad
+ \|\Delta\|_{\op}\le C(L/d+\sqrt{|H|}/d^{3/2})\|u\|_\infty .
+\]
+Indeed sums of the three off-diagonal tests $U$ above have norm at most
+three. Their image under the displayed map has support $2N(v)$ for $v$
+supported on $H$. Now use \eqref{eq27} and separation as on \S\ref{p1}.
+
+\subsection{An exceptional tail leaves a width gap}\label{p40}
+Fix $H$ as on \S\ref{p39}. Write $\mathcal X_H$ for capped PSD unit directions
+satisfying $g_i^\top Xg_i=(1-4/d)\tr X$ on $H$. Let $\mathcal Y_H$ consist
+of unit vectors supported off $H$ satisfying
+\[
+ \|y\|_\infty\le 1/(\sqrt d\,L^{10000}),\qquad
+ \sum_{|y_i|\ge L^{100}/d} y_i^2\ge L^{-2200}.
+\]
+We prove that with high probability, simultaneously for all such $H,y$,
+some trace-one capped $X$ has $e_H(X)=0$ and $y\cdot e(X)\le0$.
+
+\lead{Width of the matrices}With high probability for the full sample, all
+$\mathcal X_H$ have width at least $d/2-o(d L^{-2200})$. For a standard
+probe $G$, let $P=G_+/\|G_+\|_F$. Put $t=L^{10006}/d$. Except with
+probability $O(d^{-20})$, $P$ is capped,
+$\|G_+\|_F\ge d/2-L^2$, $\|G\|_F\le2d$ and every homogeneous residual of
+$P+2tI$ has size at most $L^2$. Use \S\ref{p31} and conditional quadratic
+form tails given $G$, since the trial has bounded Frobenius norm.
+By Markov the conditional failure over $G$ is at most $d^{-8}$ with
+high probability over the sample. On this event and \eqref{eq27}, correct on
+each $H$ by $\Delta$ of operator norm at most $t$. The matrix $2tI+\Delta$
+is PSD and capped. After normalizing, the change from $P$ is $O(t\sqrt d)$
+in Frobenius norm. Pair with $G$ and average, paying for failed probes
+by Cauchy--Schwarz. This proves the width bound for every $H$.
+
+\lead{Width of the weights}For a standard vector $g$ put $k=\sqrt m$.
+On $I=\{i:|y_i|\ge L^{100}/d\}$,
+$k^2\|y_I\|^2\le2\|g-ky\|^2+2\|g_I\|^2$.
+Entries of $g_I$ below $L^{100}/8$ in absolute value contribute at most
+$k^2\|y_I\|^2/8$ to $\|g_I\|^2$ for large $d$. The rest cost $o(1)$ in
+expectation even over all indices. Complete the square in
+$g\cdot y=(k^2+\|g\|^2-\|g-ky\|^2)/(2k)$ to obtain
+$w(\mathcal Y_H)\le d/2-cdL^{-2200}$ when nonempty.
+
+\lead{Compare}For each fixed $H$, condition only on its rows. The width of
+$\mathcal X_H$ depends only on them. Use $A$ from \S\ref{p33} off $H$.
+For a head satisfying the first width bound, \S\ref{p34} gives a Gaussian
+mean at least $w(\mathcal X_H)-w(\mathcal Y_H)-O(1)\ge cdL^{-2200}$
+for $\min_y\max_X(-y\cdot AX)$ on these sets.
+Apply \eqref{eq24} with $K=10$, $\lambda=dL^{3000}$. The errors are
+$O(dL^{-2999}+dL^{-4000})$. The second concentration bound on \S\ref{p34}
+costs $2e^{-cd^2/L^{4400}}$ per head, paying for $e^{O(dL^{20003})}$ choices.
+Pay the row norm failure once. Restoring $4\tr X/d$ costs $O(\sqrt d)$.
+The positive margin survives. Rescale the witness to trace one.
+
+\subsection{From a full separator to the last block}\label{p41}
+We now obtain the regular weights used on \S\ref{p5}. A separator after fixing
+the first $j$ equations implies there is no capped fit at level four on
+the full sample. Thus some $v$ as on \S\ref{p39} strictly separates on the full
+trace-one slice. Work on \eqref{eq28} and the event on \S\ref{p40}.
+
+\secname{Rule out a heavy tail}
+Enlarge $J$ in \eqref{eq28} to $H=\{i:|v_i|>d^{-3/2}L^{-10000}\}$. Then
+$|J|=O(dL^8)$ and $|H\setminus J|=O(dL^{20000})$ by \eqref{eq28}, so
+$|H|\le dL^{20002}$. Cauchy--Schwarz gives
+$\|v_H\|_1=O(L^{10000}/\sqrt d)$. Put $p=\|v_{H^c}\|_2$. For large $d$,
+\[
+ 1/d\le(1-o(1))/\sqrt m\le p\le C/d .
+\]
+The unit vector $y=v_{H^c}/p$, extended by zero, obeys the required maximum
+bound on \S\ref{p40}. Its squared mass on $|y_i|\ge L^{100}/d$ must be below
+$L^{-2200}$, since otherwise the witness on that page would violate strict
+separation. For $B=r/d$ and any fixed $a>0$, $mpL^{100}/d=o(\sqrt B)$.
+Consequently
+\[
+ \sum_{m|v_i|>a\sqrt B}|v_i|
+ \le\|v_H\|_1+\frac{pd}{L^{100}}\sum_{|y_i|\ge L^{100}/d}y_i^2
+ =o\big(1/(B(\log B)^{3/2})\big).
+\]
+
+\secname{Reserve the rows after choosing the separator}
+Fix the sample and $v$. Choose a uniform $r$-subset $I$ and take
+$w_i=mv_i/\sqrt r$ on $I$. It separates on the slice with $e_{I^c}(X)=0$.
+The population $b_i=m|v_i|\ind_{i\notin J}$ has mean $1-o(1)$, bounded
+second moment and maximum at most $\sqrt d/L^4$. The variance of a sample
+mean without replacement is at most the population second moment divided
+by $r$. Apply this to $b$ and $b^2$, getting $O(1/r)$ and $O(d/(rL^8))$.
+Thus $\|w_{I\setminus J}\|_1/\sqrt r\to1$ in probability and
+$\|w_{I\setminus J}\|_2$ is bounded by a fixed constant with high probability.
+
+Also $\E\|w_{I\cap J}\|_1=\sqrt r\|v_J\|_1=o(B)$, and the expected mass
+on $|w_i|>a/\sqrt d$, divided by $\sqrt r$, equals the tail sum above.
+Markov and $B=o(\sqrt r)$ give all three bounds on \S\ref{p5} with high
+probability. Finally, permute the full sample uniformly, moving the weights
+with their rows. On every good sample the fraction of permutations admitting
+a last-block separator but no regular one is $o(1)$ uniformly.
+Permutation invariance therefore gives the assertion in the original order.
