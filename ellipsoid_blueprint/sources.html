@@ -20,32 +20,35 @@ back to the estimates used in the proof.
 |---|---|---|
 | Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation. |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
-| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the pilot law, completion and exclusion. |
-| Pilot fluctuations | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first block. |
-| Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus. |
-| Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit. |
+| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Proposition 1.2). |
+| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $j$ rows (Proposition 7.2). |
+| Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.7). |
+| Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.10). |
 
 ## How the reductions fit together
 
-The [manuscript](../research/manuscript/sections.pdf) gives a mathematical
-route through the argument. The [TeX](../research/manuscript/sections.tex)
+The [machinascript](../research/manuscript/machinascript.pdf) gives the
+mathematical proof. The [TeX](../research/manuscript/machinascript.tex)
 and [symbolic checks](../research/manuscript/check_sections.py) accompany it.
-The page numbers below refer to that draft. The links identify the Lean
-results used in the proof and the hypotheses under which they apply.
+The section and result numbers below refer to it. Each subsection of its
+Sections 2–7 corresponds to one page of the earlier
+[43-page draft](../research/manuscript/sections.pdf), and equations (1)–(28)
+keep their numbers. The links identify the
+Lean results used in the proof and the hypotheses under which they apply.
 
-| Pages | Reduction used by the Lean proof |
+| Machinascript | Reduction used by the Lean proof |
 |---|---|
-| 3–5 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
-| 6 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
-| 7–11 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [pilot](../Ellipsoid/CLT/row_comparison.lean) uses the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
-| 12–13 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
-| 19–20 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
-| 21–22 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
-| 25–30 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
-| 33–36 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [pilot](../Ellipsoid/CLT/offset_pilot.lean) uses $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$. |
-| 33, 40 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
-| 42 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
-| 43 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
+| §2.3–2.5, Proposition 2.4 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
+| §2.6, Lemma 2.8 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
+| §3.1–3.5, Lemmas 3.1–3.9 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
+| §3.6–3.7, Lemmas 3.11–3.12 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
+| §4.5–4.6, Lemma 4.12 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
+| §4.7–4.8, Proposition 4.15 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
+| §5.1–5.6, Proposition 5.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
+| §6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$. |
+| §6.3, §6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
+| §6.12, Lemma 6.31 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
+| §7.1, Proposition 7.2 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
 
 ## What cancels in the row calculation
 
@@ -57,13 +60,13 @@ and zero otherwise. In particular $z^4$ and $z^6$ have zero weight.
 This removes the fourth projection moment and the square of the third
 projection moment from the full integral.
 
-[Equation (9)](../Ellipsoid/CLT/mixed_scalar.lean) is exact in Lean.
+[Equation (9)](../Ellipsoid/CLT/mixed_scalar.lean) of Lemma 3.12 is exact in Lean.
 It keeps the deviations of the probe moments from the semicircle values.
 On the event defined by `ContourData`, the [frequency tail](../Ellipsoid/CLT/fourier_frequency.lean),
 [ray tail](../Ellipsoid/CLT/fourier_tail.lean) and
 [coefficient bounds](../Ellipsoid/CLT/mixed_envelope.lean) give
 $$
-\left|\mathrm{scalarGap}-\frac{\mathcal L W_a-D(a)}{d}\right|\le d^{-4}
+\left|\mathrm{scalarGap}-\frac{\mathcal L W_a-\mathfrak d(a)}{d}\right|\le d^{-4}
 $$
 for $d\ge 10^6$ and $|a|+4\le\log d$. The event also requires
 $\log d\ge 64000$.
@@ -93,7 +96,7 @@ $w_{ij}=y_{ij}\cdot z$ incorporates a fixed shift $z$.
 
 For nonempty finite strategy sets with $N$ pairs, at most $d^2$ rows,
 symmetric matrices of operator norm at most $K/\sqrt d$, and
-$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, equation (24) becomes
+$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, equation (24) of Section 6.3 becomes
 $$
 |\mathbb E V(A)-\mathbb E V(\Gamma)|\le
 \frac{\log N}{\beta}+5952\,\frac{\beta^2 b K^3}{\sqrt d},\qquad \beta&gt;0.
@@ -135,7 +138,7 @@ The current solution has 62,152 lines under `Ellipsoid/CLT.lean` and
 late polynomial calculations. The general integral, tail estimates and
 finite game add more source lines than those deletions save.
 
-## Pilot fluctuations
+## The law of the dimension surplus
 
 The [initial energy CLT](../Ellipsoid/CLT/goe_limit.lean) uses
 [Gaussian interpolation](../Ellipsoid/CLT/gaussian_covariance.lean)
@@ -146,12 +149,12 @@ determine the drift per row. The proof controls the accumulated errors by
 [stopping](../Ellipsoid/CLT/adaptive.lean) and
 [summation](../Ellipsoid/CLT/summation.lean).
 [Concentration](../Ellipsoid/CLT/pilot_concentration.lean)
-transfers the resulting law to statistical dimension.
+transfers the resulting law to statistical dimension, as in Proposition 7.2.
 
 ## Completing a fit
 
 A [separator](../Ellipsoid/CLT/separator_complete.lean) for failure
-would yield weights on the reserved rows. A
+would yield weights on the reserved rows (Proposition 6.28). A
 [Gaussian comparison](../Ellipsoid/CLT/separator_primal_width.lean),
 [transfer to rank-one samples](../Ellipsoid/CLT/separator_transfer.lean)
 and [sampling](../Ellipsoid/CLT/sampling.lean) control those weights.
@@ -161,11 +164,12 @@ then produces a witness incompatible with separation.
 ## Excluding a fit
 
 The [coupling](../Ellipsoid/CLT/joint_coupling.lean) compares the
-dimensions of two sections of the same cloud. The
+dimensions of two sections at different trace levels on the same sample
+(Proposition 4.11). The
 [stopping argument](../Ellipsoid/CLT/joint_stop.lean) charges a
 failed history only once. Applied to the nonnegative increase in dimension
 when the cap is removed, it gives
-[`Level.Joint.uncap`](../Ellipsoid/CLT/joint_uncap.lean).
+[`Level.Joint.uncap`](../Ellipsoid/CLT/joint_uncap.lean) (Proposition 4.15).
 [Shifted Gaussian energies](../Ellipsoid/CLT/level_free_simultaneous.lean)
 bound the support of the unrestricted section. The
 [score estimate](../Ellipsoid/CLT/score_reduction.lean) and
@@ -263,8 +267,22 @@ and axioms in `audit.json`. It also builds `replay.zip` with the standalone
 Lean tree and manuscript. The second command checks the report against
 the current checkout and regenerates the static pages.
 
+Each card cites a numbered result of the
+[machinascript](../research/manuscript/machinascript.pdf) through the
+`manuscript` field of `catalog.json` (a LaTeX label, its printed number and
+its page). Compile the machinascript first:
+
+```bash
+(cd research/manuscript &amp;&amp; latexmk -pdf machinascript.tex)
+```
+
+The blueprint build copies `machinascript.pdf` and, when
+`machinascript.aux` is present, rejects any card whose number or page no
+longer matches the compiled manuscript. After renumbering the machinascript,
+update those fields in the catalog.
+
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
-For static hosting, keep `index.html`, `sources.html`, `sections.pdf`,
+For static hosting, keep `index.html`, `sources.html`, `machinascript.pdf`,
 `audit.json` and `replay.zip` together under `/blog/ellipsoid_blueprint/`.
 The HTML pages embed their styles and scripts. Use `--no-package` for local
 checks that skip updating the download.
@@ -360,7 +378,7 @@ def package_replay(report, clt):
              "scripts/build.py", "scripts/prune_lake_setup_json.py", "scripts/check_file.py",
              "scripts/module_index.py", "docs/overview.md", "docs/module-index.md", "docs/results.md",
              "docs/critical-window.md", "docs/proof-outline.pdf", "docs/proof-outline.tex",
-             "research/manuscript/sections.pdf", "research/manuscript/sections.tex",
+             "research/manuscript/machinascript.pdf", "research/manuscript/machinascript.tex",
              "research/manuscript/check_sections.py", "readme.md"]
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
         "catalog.json", "audit.json", "build.py", "style.css", "navigation.js"

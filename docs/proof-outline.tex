@@ -23,6 +23,8 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\Law}{\mathcal N}
 \newcommand{\Fit}{\mathcal A}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\ddrift}{\mathfrak d}
 \begin{document}
 
 \heading{A central limit theorem for Gaussian ellipsoid fitting}
@@ -35,8 +37,8 @@ The empty prefix always fits. Singular matrices are allowed.
 \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
 \term{Theorem} As $d\to\infty$,
 \[
- \frac{N_d-c_d}{d}\ \Longrightarrow\ \Law(0,\sigma^2),
- \qquad c_d=\frac{d(d+1)}4-\frac{352}{225\pi^2}\,d,
+ \frac{N_d-\mu_d}{d}\ \Longrightarrow\ \Law(0,\sigma^2),
+ \qquad \mu_d=\frac{d(d+1)}4-\kappa d,\quad \kappa=\frac{352}{225\pi^2},
  \qquad \sigma^2=\frac4{\pi^2}-\frac14 .
 \]
 \end{minipage}}\endgroup
@@ -45,7 +47,7 @@ The empty prefix always fits. Singular matrices are allowed.
 $\Phi$ for the standard normal distribution function. Restricting a witness
 to a shorter prefix gives $\Pp(\Fit_m)=\Pp(N_d\ge m)$. The identity extends
 to $m>n$, since more than $n$ Gaussian equations in the $n$ symmetric
-entries are almost surely inconsistent. Thus, if $(m-c_d)/d\to x\in\R$,
+entries are almost surely inconsistent. Thus, if $(m-\mu_d)/d\to x\in\R$,
 continuity of the limiting law gives
 \[
                   \Pp(\Fit_m)\longrightarrow \Phi(-x/\sigma).
@@ -54,20 +56,21 @@ If the displacement tends to $-\infty$ or $+\infty$, the probability tends
 to $1$ or $0$, respectively. This follows by comparison with fixed $x$ and
 then taking the appropriate Gaussian tail.
 
-\term{Proof strategy} We prove the finite-$x$ probability formula first.
-Conversely, for any fixed $x$, the distribution function of $(N_d-c_d)/d$
-at $x$ is eventually $1-\Pp(\Fit_{\lfloor c_d+xd\rfloor+1})$.
+\term{Proof strategy} Numbered results refer to the machinascript in
+\texttt{research/manuscript}, whose notation we follow. We prove the finite-$x$ probability formula first.
+Conversely, for any fixed $x$, the distribution function of $(N_d-\mu_d)/d$
+at $x$ is eventually $1-\Pp(\Fit_{\lfloor \mu_d+xd\rfloor+1})$.
 The extra point accounts for equality at an integer. The formula therefore
 gives the theorem by Gaussian symmetry.
 
 Set $g_i=\sqrt d\,v_i$. This change of scale is absorbed into the fitting
 matrix. For a real level $a$, define the cone of partial solutions
 \[
- U_l(a)=\{X\succeq0:\ g_i^\top Xg_i=(1-a/d)\tr X\text{ for }i\le l\},
- \qquad K_l(a)=U_l(a)\cap\{dX\preceq10(\tr X)I_d\}.
+ \calU_\ell(a)=\{X\succeq0:\ g_i^\top Xg_i=(1-a/d)\tr X\text{ for }i\le\ell\},
+ \qquad K_\ell(a)=\calU_\ell(a)\cap\{dX\preceq10(\tr X)I_d\}.
 \]
 Any nonzero member of $K_m(4)$ gives a fit for $d>4$ by rescaling.
-An unrestricted fit, after trace normalization, belongs to $U_m(a)$
+An unrestricted fit, after trace normalization, belongs to $\calU_m(a)$
 for some $a$. We must control all possible levels at once.
 
 \term{A scalar measure of the remaining freedom} Reserve
@@ -87,20 +90,20 @@ through the identity
 \]
 For this reason the last $r$ equations can be compared with the statistical
 dimension remaining after the first $j$ equations. We call $K_j(4)$ the
-pilot cone. We will see that $Z_d$ converges to $\Law(-x,\sigma^2)$ and that its sign
+exposed cone. We will see that $Z_d$ converges to $\Law(-x,\sigma^2)$ and that its sign
 decides fitting up to a vanishing probability of error.
 
 \newpage
 \heading{Tracking the first \(\boldsymbol{j}\) rows}
-Write $\mu=d(d+1)/4$ and abbreviate $K_l=K_l(4)$. The two constants in the
+Write $\delta_d=d(d+1)/4$ and abbreviate $K_\ell=K_\ell(4)$. The two constants in the
 theorem come from the initial projection and the cumulative effect of the cuts.
 
-\term{Initial energy} Projection onto the positive semidefinite cone replaces
+\term{Initial energy, Proposition 6.3} Projection onto the positive semidefinite cone replaces
 each negative eigenvalue of $G$ by zero. By symmetry,
-$\E\|G_+\|_F^2=\mu$. A spectral norm and trace estimate puts $G_+$ in $K_0$
+$\E\|G_+\|_F^2=\delta_d$. A spectral norm and trace estimate puts $G_+$ in $K_0$
 except with exponentially small probability. Gaussian interpolation gives
 \[
- \E \exp\!\left(iu\,\frac{Q_{K_0}(G)-\mu}{d}\right)
+ \E \exp\!\left(iu\,\frac{Q_{K_0}(G)-\delta_d}{d}\right)
  \longrightarrow \exp\!\left(-\tfrac12(\sigma^2+\tfrac12)u^2\right).
 \]
 Indeed, the gradient for the uncapped statistic is $2G_+/d$. Interpolation
@@ -113,7 +116,7 @@ Chebyshev polynomials of the second kind for the semicircle law on $[-2,2]$.
 Integrating over $0\le t\le1$ gives $2\sum_k b_k^2/(k+1)=4/\pi^2+1/4$,
 the variance parameter in the Gaussian characteristic function.
 
-\term{One more row} For a fresh row $A=(gg^\top-(1-4/d)I_d)/\sqrt2$,
+\term{One more row, Lemma 3.1} For a fresh row $A=(gg^\top-(1-4/d)I_d)/\sqrt2$,
 cone polarity gives the exact identity
 \[
  Q_{K\cap A^\perp}(G)=\inf_{T\in\R} Q_K(G+TA/d).
@@ -126,13 +129,13 @@ the positive part of the resulting scalar quadratic form. Adding the two
 signs cancels the odd correction. With $b=2\sqrt2/(3\pi)$, the surviving
 term at level $a$ gives the drift
 \[
- D(a)=b^2\bigl(88/25+(a-4)^2\bigr).
+ \ddrift(a)=b^2\bigl(88/25+(a-4)^2\bigr)=\frac{8}{9\pi^2}\bigl(88/25+(a-4)^2\bigr).
 \]
 In the bulk, substitution of the mixed trace moments reduces the inversion
 to Gaussian Hermite moments. The quartic and squared cubic contributions
 in units of $b^2$ are $-8$ and $a^2-8a+688/25$, respectively.
 
-\term{Summing the cuts} Let $\psi_l=\E_G e^{iuQ_{K_l}(G)/d}$. The Gaussian
+\term{Summing the cuts, Proposition 7.2} Let $\psi_\ell=\E_G e^{iuQ_{K_\ell}(G)/d}$. The Gaussian
 comparison cut and the rank-one correction give
 \[
  \E\psi_j=\left(\sqrt{1-2iu/d}-2iuD(4)/d^2\right)^j\psi_0+o(1).
@@ -146,8 +149,8 @@ and the probability of stopping early tends to zero.
 The logarithm of the multiplier is $-iu/d+(u^2-2iuD(4))/d^2+O_u(d^{-3})$.
 Since $j/d^2\to1/4$ and $j+r=m$, the real quadratic term contributes $+u^2/4$.
 This cancels the extra $1/2$ in the initial variance parameter. Centering
-the final energy at $r$ leaves mean $(\mu-m)/d-D(4)/2\to-x$, since
-$D(4)/2=352/(225\pi^2)$.
+the final energy at $r$ leaves mean $(\delta_d-m)/d-\ddrift(4)/2\to-x$, since
+$\ddrift(4)/2=\kappa$.
 The conditional variance of $Q_{K_j}$ is $O(\delta(K_j))$ by Gaussian
 concentration. Width control gives $\delta(K_j)=o_{\Pp}(d^2)$, so replacing
 the energy by its conditional mean costs $o_{\Pp}(d)$. This proves the
@@ -160,7 +163,7 @@ projection length is of order $d/\sqrt r$, since
 $\sqrt{r+\eps d}-\sqrt r\sim\eps d/(2\sqrt r)$.
 The comparison estimates for the remaining equations must resolve this gap.
 
-\term{Surplus} Suppose $Z_d\ge\eps$. Map the trace-one slice of $K_j(4)$
+\term{Surplus, Proposition 2.7} Suppose $Z_d\ge\eps$. Map the trace-one slice of $K_j(4)$
 to its vector of residuals on the last $r$ rows. The image is compact and
 convex. If zero is missing, a linear functional is strictly positive on
 the entire image. A Gaussian min--max comparison and a bound on the mass
@@ -168,7 +171,7 @@ of large separator coordinates allow one to restrict to regular weights.
 A permutation estimate controls the mass that lands in the last block,
 outside an event of vanishing probability.
 
-The unit directions of the pilot cone have small diameter. Comparing the
+The unit directions of the exposed cone have small diameter. Comparing the
 weighted rank-one sum to a Gaussian matrix gives a support gain governed
 by $\sqrt{\delta(K_j(4))}$ against a residual cost near $\sqrt r$.
 The comparison uses ordered eigenvalue estimates and the two polynomial
@@ -177,11 +180,11 @@ concentration, permutation averaging and rounding. The surplus forces a
 negative score somewhere for every regular separator, so
 $\Pp(Z_d\ge\eps,\Fit_m^c)\to0$.
 
-\term{Deficit} The same exposed rows give a coupling across levels. For
+\term{Deficit, Proposition 2.10} The same exposed rows give a coupling across levels. For
 each fixed $|h|\le1$ the proof obtains
 \[
- \frac{\delta(U_j(4+h))-\delta(K_j(4))}{d}
-      =-\frac{D(4+h)-D(4)}2+o_{\Pp}(1)
+ \frac{\delta(\calU_j(4+h))-\delta(K_j(4))}{d}
+      =-\frac{\ddrift(4+h)-\ddrift(4)}2+o_{\Pp}(1)
       =-\frac{4h^2}{9\pi^2}+o_{\Pp}(1).
 \]
 The centered difference between the two capped dimensions is controlled
@@ -190,14 +193,14 @@ the cap costs $o_{\Pp}(d)$ because the dimension gap is nonnegative and
 its stopped expected increase has a summable upper bound.
 
 Put $q=-Z_d\ge\eps$. Choose a small signed $s$ with $0<|s|\le1/2$ and
-$c=4s^2/(9\pi^2)\le\eps/400$. For trace-one $X\in U_j(4+h)$ write
+$c=4s^2/(9\pi^2)\le\eps/400$. For trace-one $X\in \calU_j(4+h)$ write
 \[
  S(h,X)=\sum_{i=j+1}^{m}w_i\bigl(g_i^\top Xg_i-1+(4+h)/d\bigr).
 \]
 The last-block comparison now tests the residual direction of a reference
-pilot witness. Gaussian integration by parts accounts for its dependence
+witness for the exposed rows. Gaussian integration by parts accounts for its dependence
 on the last rows. The width penalties above and uniform trace localization
-give weights $w$ and a trace-one witness $Y\in U_j(4-s)$ such that, except on an event of
+give weights $w$ and a trace-one witness $Y\in \calU_j(4-s)$ such that, except on an event of
 vanishing probability,
 \[
  S(-s,Y)\ge -q-3c/2,\qquad S(0,X)\le -q+c/2,\qquad S(2s,X)\le -q-7c/2 .
@@ -209,7 +212,7 @@ most $2/3$, contradicting the first upper bound by affinity. If $h/s>2$,
 mix to reach $2s$. Even weight one on $Y$ beats the second upper bound.
 Using both signs gives $\Pp(Z_d\le-\eps,\Fit_m)\to0$.
 
-\term{Conclusion} The fitting probability lies between $\Pp(Z_d\ge\eps)-o(1)$
+\term{Conclusion, Theorem 1.1} The fitting probability lies between $\Pp(Z_d\ge\eps)-o(1)$
 and $\Pp(Z_d>-\eps)+o(1)$. Sending $\eps$ to zero yields $\Phi(-x/\sigma)$
 and hence the stated central limit theorem.
 

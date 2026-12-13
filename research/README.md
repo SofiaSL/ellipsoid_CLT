@@ -1,7 +1,10 @@
 # Ellipsoid CLT research
 
 The [CLT guide](../docs/critical-clt.md) and [Lean statement](../challenge.lean)
-give the current result. The [notes archive](notes/) preserves earlier manuscripts,
+give the current result. The [machinascript](manuscript/machinascript.pdf)
+([TeX](manuscript/machinascript.tex)) is the full proof; the docs and the
+blueprint cite its numbered results. The [43-page draft](manuscript/sections.pdf)
+it revises stays alongside. The [notes archive](notes/) preserves earlier manuscripts,
 experiments and working hypotheses in their historical context.
 
 ## Reproduce the numerical evidence

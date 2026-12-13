@@ -15,7 +15,10 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 STANDARD = {"Classical.choice", "propext", "Quot.sound"}
-MANUSCRIPT = "sections.pdf"
+MANUSCRIPT = "machinascript.pdf"
+MANUSCRIPT_SOURCE = ROOT / "research/manuscript/machinascript.tex"
+REF_KINDS = {"thm": "Theorem", "prop": "Proposition", "lem": "Lemma", "cor": "Corollary",
+             "sec": "Section", "eq": "Equation"}
 GUIDES = {
     "docs/overview.md": "Proof guide",
     "docs/building.md": "Build instructions",
@@ -125,6 +128,46 @@ def status(entry, record):
     return "checked", "Checked definition" if entry["kind"] == "Definition" else "Kernel checked"
 
 
+def manuscript_labels():
+    """Map each label of the machinascript to its number and page, read from the LaTeX aux file.
+
+    The aux file is a build product. Without it, only the existence of each label is checked.
+    """
+    labels = set(re.findall(r"\\label\{([^}]*)\}", MANUSCRIPT_SOURCE.read_text(encoding="utf-8")))
+    aux = MANUSCRIPT_SOURCE.with_suffix(".aux")
+    resolved = {}
+    if aux.exists():
+        for match in re.finditer(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}\{([^}]*)\}",
+                                 aux.read_text(encoding="utf-8", errors="replace")):
+            resolved[match.group(1)] = (match.group(2), int(match.group(3)))
+    return labels, resolved
+
+
+MANUSCRIPT_LABELS = None
+
+
+def manuscript_reference(entry):
+    global MANUSCRIPT_LABELS
+    if MANUSCRIPT_LABELS is None:
+        MANUSCRIPT_LABELS = manuscript_labels()
+    labels, resolved = MANUSCRIPT_LABELS
+    item = entry.get("manuscript") or {}
+    label, ref, page = item.get("label"), item.get("ref"), item.get("page")
+    name = entry["name"]
+    if label not in labels:
+        raise ValueError(f"Unknown manuscript label {label!r} for {name}")
+    if type(page) is not int or page < 1 or not isinstance(ref, str):
+        raise ValueError(f"Invalid manuscript reference for {name}")
+    kind = REF_KINDS[label.split(":", 1)[0]]
+    if label in resolved:
+        number, actual = resolved[label]
+        expected = f"{kind} ({number})" if kind == "Equation" else f"{kind} {number}"
+        if (ref, page) != (expected, actual):
+            raise ValueError(f"Stale manuscript reference for {name}: catalog has {ref}, p. {page}; "
+                             f"the manuscript has {expected}, p. {actual}")
+    return ref, page
+
+
 def render_entry(entry, record, lookup, number):
     state, label = status(entry, record)
     start, end, code = declaration_source(entry, record)
@@ -141,15 +184,13 @@ def render_entry(entry, record, lookup, number):
         axiom_text = '<p>The current source snapshot has no replay result for this declaration.</p>'
         deps, kernel_type = "", ""
     note = "Reading the definition" if entry["kind"] == "Definition" else "Proof outline"
-    page = entry["manuscriptPage"]
-    if type(page) is not int or page < 1:
-        raise ValueError(f"Invalid manuscript page for {name}")
+    ref, page = manuscript_reference(entry)
     return f'''<article class="theorem" id="{tag_id(entry)}">
 <div class="card-heading"><h3><span class="num">{number}</span> {escape(entry["title"])}</h3>
 <span class="state {state}">{escape(label)}</span></div>
 <p>{markup(entry["description"])}</p>
 <details><summary>{note}</summary><p>{markup(entry["proof"])}</p>
-<p><a href="{MANUSCRIPT}#page={page}">Related discussion in the manuscript, p. {page}</a></p></details>
+<p><a href="{MANUSCRIPT}#page={page}">Manuscript, {escape(ref)} (p. {page})</a></p></details>
 <details class="formal"><summary>Inspect the Lean declaration</summary>
 <p><code class="fullname">{name}</code></p>{axiom_text}{deps}{kernel_type}
 <details><summary>Lean source · {escape(entry["file"])}, lines {start}–{end}</summary>
@@ -350,10 +391,10 @@ def render(catalog, audit, digest, require_complete):
 <div class="layout"><aside><a class="home" href="#top">Ellipsoid fitting</a>
 <nav aria-label="Contents">{nav}</nav></aside>
 <main id="top" data-theorem="{escape(main)}"><header><p class="eyebrow">Lean proof blueprint</p><h1>A central limit theorem for Gaussian ellipsoid fitting</h1>
-<p class="intro">How far along an ordered Gaussian sample can we go before a single centered ellipsoid no longer fits every point? Write <i>M</i> for the longest fitting prefix length in dimension <i>d</i>.</p>
+<p class="intro">How far along an ordered Gaussian sample can we go before a single centered ellipsoid no longer fits every point? Write <i>N<sub>d</sub></i> for the longest fitting prefix length in dimension <i>d</i>.</p>
 <div class="formula" aria-label="Limiting distribution">
-<div>(<i>M</i> − <i>c</i>) / <i>d</i> &nbsp;⇒&nbsp; 𝒩(0, 4/π² − 1/4)</div>
-<div><i>c</i> = <i>d</i>(<i>d</i> + 1)/4 − 352<i>d</i>/(225π²)</div></div>
+<div>(<i>N<sub>d</sub></i> − <i>μ<sub>d</sub></i>) / <i>d</i> &nbsp;⇒&nbsp; 𝒩(0, <i>σ</i>²)</div>
+<div><i>μ<sub>d</sub></i> = <i>d</i>(<i>d</i> + 1)/4 − <i>κd</i>, &nbsp; <i>κ</i> = 352/(225π²), &nbsp; <i>σ</i>² = 4/π² − 1/4</div></div>
 <p><a href="#{tag_id(lookup[main])}">Read the theorem</a> · <a href="#dependencies">Explore its proof</a> · <a href="{MANUSCRIPT}">Manuscript (PDF)</a></p>
 <div class="summary"><span>{len(chapters)} chapters · {len(entries)} selected declarations</span><span>{count}</span></div>
 </header><nav class="mobile" aria-label="Chapter list"><details><summary>Chapters and dependencies</summary>{nav}</details></nav>
@@ -361,8 +402,8 @@ def render(catalog, audit, digest, require_complete):
 <section class="chapter" id="dependencies"><h2>Dependency graph</h2>{graph_html}</section>
 <section class="chapter" id="sources"><h2>Sources and replay</h2>
 <p>The main declaration is <a href="{source_url(lookup[main]['file'])}"><code class="fullname">{escape(main)}</code></a>.
-Each card includes the Lean source and links to the corresponding discussion in the manuscript.
-The <a href="{source_url('docs/overview.md')}">proof guide</a> describes where the formal argument differs from the draft.</p>
+Each card includes the Lean source and links to the numbered result of the <a href="{MANUSCRIPT}">manuscript</a> that it formalizes or supports.
+The <a href="{source_url('docs/overview.md')}">proof guide</a> describes where the formal argument differs from the manuscript.</p>
 <p>This page uses <code>{escape(toolchain)}</code>. Run <code>python3 scripts/replay_blueprint.py --clt --no-package</code> from the repository root to check the solution and regenerate this page.
 The generator reads Lean source files and any matching replay report. Without a report it labels declarations as awaiting replay.</p>
 <p>A kernel check label requires a matching audit entry whose axiom set is contained in
@@ -399,7 +440,7 @@ def main():
     catalog = load_catalog()
     page = render(catalog, audit, digest, args.require_complete)
     sources = render_sources(catalog)
-    publish(MANUSCRIPT, (ROOT / "research/manuscript" / MANUSCRIPT).read_bytes())
+    publish(MANUSCRIPT, MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes())
     publish("sources.html", sources.encode("utf-8"))
     publish("index.html", page.encode("utf-8"))
 

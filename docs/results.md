@@ -22,6 +22,14 @@ $$
 \mathcal N\!\left(0,\frac4{\pi^2}-\frac14\right).
 $$
 
+In the notation of the [machinascript](../research/manuscript/machinascript.pdf),
+the center is $\mu_d=\delta_d-\kappa d$ with $\delta_d=d(d+1)/4$ and
+$\kappa=352/(225\pi^2)$, and the variance is $\sigma^2=4/\pi^2-1/4$.
+Its Theorem 1.1 states the equivalent form
+$(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$. The machinascript
+works with standard Gaussian points $g_i=\sqrt d\,v_i$ and a fitting matrix
+$X=\Lambda/d$; the two scalings have the same prefix events.
+
 In Lean the comparator checks `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`.
 Its terms have the following meanings.
 

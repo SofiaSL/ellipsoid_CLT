@@ -31,15 +31,18 @@ The default build uses the files under [Ellipsoid](Ellipsoid/). Start at
 [the final step](Ellipsoid/CLT.lean) and follow the argument back through
 [the fitting profile](Ellipsoid/CLT/rank_one_upper.lean).
 [The proof guide](docs/overview.md) connects the main reductions to the
-[43-page manuscript](research/manuscript/sections.pdf).
+[73-page machinascript](research/manuscript/machinascript.pdf), whose numbered
+results the [proof map](https://sofia.lc/blog/ellipsoid_blueprint/) cites card by card.
 The earlier development remains available in the checkout for comparison.
 
 ## Reading off fitting probabilities
 
-Write $c_d$ for the center in the formula and $\sigma^2=4/\pi^2-1/4$.
+Write $\mu_d=\delta_d-\kappa d$ for the center in the formula, where $\delta_d=d(d+1)/4$
+and $\kappa=352/(225\pi^2)$, and $\sigma^2=4/\pi^2-1/4$. The machinascript states the
+same theorem as $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$.
 The probability that $m$ points fit is exactly $\Pr(N_d\ge m)$.
-So if $(m-c_d)/d\to x$, this probability tends to $\Phi(-x/\sigma)$,
-where $\Phi$ is the standard normal CDF. In particular, rounding $c_d$
+So if $(m-\mu_d)/d\to x$, this probability tends to $\Phi(-x/\sigma)$,
+where $\Phi$ is the standard normal CDF. In particular, rounding $\mu_d$
 to the nearest integer gives limiting probability $1/2$. If the normalized
 offset tends to $-\infty$ or $+\infty$, the probability tends to $1$ or $0$,
 respectively. [Derivation](docs/critical-window.md)
@@ -60,11 +63,13 @@ requirements, the standalone comparator and the proof map.
 
 ## Follow the argument
 
-The proof reserves a final block of points. The constraints from the earlier
-points define a cone of possible fits. Its statistical dimension predicts
-whether a fit survives the final block. Tracking that dimension gives the
+The proof reserves the last $r$ points and exposes the first $j$. The constraints
+from the exposed points define a cone of possible fits. Its statistical dimension,
+compared with $r$, gives the dimension surplus $Z_d$, whose sign predicts
+whether a fit survives the reserved block. Tracking that dimension gives the
 centering correction and the Gaussian fluctuations.
 
+- [Machinascript](research/manuscript/machinascript.pdf) gives the full proof with [LaTeX source](research/manuscript/machinascript.tex).
 - [Proof guide](docs/critical-clt.md) explains how the estimates fit together.
 - [Proof outline](docs/proof-outline.pdf) gives a three-page account with [LaTeX source](docs/proof-outline.tex).
 - [Module index](docs/module-index.md) links the Lean files used by the proof.

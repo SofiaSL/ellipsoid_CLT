@@ -87,8 +87,22 @@ and axioms in `audit.json`. It also builds `replay.zip` with the standalone
 Lean tree and manuscript. The second command checks the report against
 the current checkout and regenerates the static pages.
 
+Each card cites a numbered result of the
+[machinascript](../research/manuscript/machinascript.pdf) through the
+`manuscript` field of `catalog.json` (a LaTeX label, its printed number and
+its page). Compile the machinascript first:
+
+```bash
+(cd research/manuscript && latexmk -pdf machinascript.tex)
+```
+
+The blueprint build copies `machinascript.pdf` and, when
+`machinascript.aux` is present, rejects any card whose number or page no
+longer matches the compiled manuscript. After renumbering the machinascript,
+update those fields in the catalog.
+
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
-For static hosting, keep `index.html`, `sources.html`, `sections.pdf`,
+For static hosting, keep `index.html`, `sources.html`, `machinascript.pdf`,
 `audit.json` and `replay.zip` together under `/blog/ellipsoid_blueprint/`.
 The HTML pages embed their styles and scripts. Use `--no-package` for local
 checks that skip updating the download.

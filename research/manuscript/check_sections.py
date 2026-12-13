@@ -1,4 +1,4 @@
-"""Check selected algebraic identities on pages 8–43 of sections.pdf.
+"""Check selected algebraic identities in Sections 2.3–7.1 of machinascript.pdf.
 
 Run with Python and SymPy. This tests the algebra after applying (7). The
 analytic justification of that rule and all probability estimates are separate.
