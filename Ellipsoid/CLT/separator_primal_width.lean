@@ -1,3 +1,4 @@
+import Ellipsoid.CLT.separator_gaussian_net
 import Ellipsoid.CLT.separator_probe
 import Ellipsoid.CLT.separator_width
 
@@ -25,9 +26,7 @@ theorem compact_headSphere (v : Fin m → Fin d → ℝ) (H : Finset (Fin m)) :
     rw [Metric.mem_sphere,dist_zero_right]
     exact hx.1
 
-private lemma norm_crude {D x : ℝ} (hD : 0 < D) : x ≤ x^2/D + D := by
-  rw [div_add' _ _ _ hD.ne',le_div_iff₀ hD]
-  nlinarith only [sq_nonneg (x-D),sq_nonneg x,sq_nonneg D]
+open private norm_crude from Ellipsoid.CLT.separator_gaussian_net
 
 private theorem integrate_support (hd : 50 ≤ d) {T : Set (MatE d)}
     (hT : ∀ x ∈ T, ‖x‖ ≤ 1) {E : Set (MatE d)} (hE : MeasurableSet E)

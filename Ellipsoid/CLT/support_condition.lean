@@ -14,7 +14,6 @@ noncomputable section
 open Real MeasureTheory ProbabilityTheory Matrix Filter Finset
 namespace EllipsoidFitting.CriticalCLT.Spectral
 open TighterWindow Separator
-open private redraw_preserving from Ellipsoid.CLT.separator_heads
 
 variable {d m : ℕ} {s : Finset (Fin m)} {T : Set (MatE d)}
     {w z : Fin m → ℝ} {R D t : ℝ}

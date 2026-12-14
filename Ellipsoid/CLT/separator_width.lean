@@ -62,32 +62,6 @@ theorem exceptional_pointwise (hd : 0 < d) (hp : 0 < log d)
 
 private def moment26 := ∫ x : ℝ, |x|^26 ∂gaussianReal 0 1
 
-private theorem coord_moment (m : ℕ) {f : ℝ → ℝ} (hf : Integrable f (gaussianReal 0 1)) :
-    Integrable (fun g => ∑ i, f (g i)) (stdGaussianOn (Fin m)) ∧
-    (∫ g, ∑ i, f (g i) ∂stdGaussianOn (Fin m)) = m * ∫ x, f x ∂gaussianReal 0 1 := by
-  have hi (i : Fin m) : Integrable (fun g => f (g i)) (stdGaussianOn (Fin m)) :=
-    integrable_comp_eval (μ := fun _ : Fin m => gaussianReal 0 1) hf
-  refine ⟨integrable_finsetSum _ fun i _ => hi i, ?_⟩
-  rw [integral_finsetSum _ fun i _ => hi i]
-  unfold stdGaussianOn
-  simp_rw [integral_comp_eval (μ := fun _ : Fin m => gaussianReal 0 1) hf.aestronglyMeasurable]
-  simp
-
-private lemma coord_integrable (k : ℕ) : Integrable (fun x : ℝ => |x| ^ k) (gaussianReal 0 1) := by
-  simpa only [Real.norm_eq_abs,id_eq] using
-    (memLp_id_gaussianReal (μ := 0) (v := 1) k).integrable_norm_pow'
-
-private theorem coord_sq (m : ℕ) :
-    Integrable (@sqSum m) (stdGaussianOn (Fin m)) ∧
-    (∫ g, sqSum g ∂stdGaussianOn (Fin m)) = m := by
-  have hs : Integrable (fun x : ℝ => x ^ 2) (gaussianReal 0 1) := by
-    simpa [norm_pow] using (memLp_id_gaussianReal (μ := 0) (v := 1) 2).integrable_norm_pow'
-  have he : (∫ x : ℝ, x ^ 2 ∂gaussianReal 0 1) = 1 := by
-    simpa only [variance_eq_integral measurable_id'.aemeasurable, integral_id_gaussianReal,
-      sub_zero, NNReal.coe_one] using (variance_fun_id_gaussianReal (μ := 0) (v := 1))
-  refine ⟨(coord_moment m hs).1, (coord_moment m hs).2.trans ?_⟩
-  rw [he,mul_one]
-
 private theorem coord_full (m : ℕ) :
     Integrable (fun g => ∑ i, |g i|^26) (stdGaussianOn (Fin m)) ∧
     (∫ g, ∑ i, |g i|^26 ∂stdGaussianOn (Fin m)) = m * moment26 := by

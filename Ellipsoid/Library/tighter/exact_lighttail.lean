@@ -3,7 +3,7 @@ import Ellipsoid.Library.linalg.psd
 import Ellipsoid.Library.tighter.exact_sparse
 import Ellipsoid.Library.tighter.lower_hw
 
-/-! # KS Proposition 3.4: net and union-bound reduction (worker A11) -/
+/-! # Euclidean nets, support counts and the common row norm event -/
 
 open MeasureTheory Filter Topology Matrix Finset
 open scoped ENNReal
@@ -36,7 +36,7 @@ theorem nucGe_zero (A : Mat d) : NucGe A 0 := by
 theorem exists_nucLe_of_not_nucGe {A : Mat d} {s : ℝ} (h : ¬ NucGe A s) :
     ∃ s' < s, NucLe A s' := by
   unfold NucGe at h
-  push_neg at h
+  push Not at h
   obtain ⟨s', hs', h⟩ := h
   exact ⟨s', hs', fun Δ hΔ => (h Δ hΔ).le⟩
 
@@ -111,7 +111,7 @@ theorem normBad_le :
   have hsub : {v : Fin m → Fin d → ℝ | ¬ NormGood v} ⊆
       ⋃ i, (fun v : Fin m → Fin d → ℝ => v i) ⁻¹' {x | ¬ x ⬝ᵥ x ≤ 2 * d} := by
     intro v hv
-    simp only [NormGood, not_forall, Set.mem_setOf_eq] at hv
+    simp only [NormGood, not_forall, Set.mem_ofPred_eq] at hv
     obtain ⟨i, hi⟩ := hv
     exact Set.mem_iUnion.mpr ⟨i, hi⟩
   refine (measure_mono hsub).trans ((measure_iUnion_fintype_le _ _).trans ?_)
@@ -122,7 +122,7 @@ theorem normBad_le :
     exact (measurePreserving_eval (μ := fun _ : Fin m => stdGaussianPoint d) i).measure_preimage
       measurableSet_normBad_point.nullMeasurableSet
   simp only [hp, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  exact mul_le_mul_of_nonneg_left stdGaussianPoint_normBad_le zero_le'
+  exact mul_le_mul_of_nonneg_left stdGaussianPoint_normBad_le zero_le
 
 theorem dist_toLp_eq_l2 {n : ℕ} (x y : Fin n → ℝ) :
     dist (WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n)) (WithLp.toLp 2 y) = l2 (x - y) := by
@@ -146,7 +146,7 @@ theorem card_le_of_isSepIn {n : ℕ} {S : Set (Fin n → ℝ)} (hS : ∀ x ∈ S
     have : F.card ≤ 1 := Finset.card_le_one.mpr fun a _ b _ => Subsingleton.elim a b
     simp only [pow_zero]; exact_mod_cast this
   set E := EuclideanSpace ℝ (Fin n)
-  haveI : Nontrivial E :=
+  have : Nontrivial E :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; exact hn)
   set μ := (volume : Measure E)
   let e : (Fin n → ℝ) → E := fun x => WithLp.toLp 2 x
@@ -176,7 +176,7 @@ theorem card_le_of_isSepIn {n : ℕ} {S : Set (Fin n → ℝ)} (hS : ∀ x ∈ S
   have h1 := measure_mono (μ := μ) hsub
   rw [measure_biUnion_finset hdisj (fun _ _ => measurableSet_ball)] at h1
   simp only [Measure.addHaar_ball μ _ (by positivity : (0 : ℝ) ≤ δ / 2),
-    Measure.addHaar_ball μ _ (by positivity : (0 : ℝ) ≤ 1 + δ / 2), finrank_euclideanSpace_fin,
+    Measure.addHaar_ball μ _ (by positivity : (0 : ℝ) ≤ 1 + δ / 2),
     Finset.sum_const, nsmul_eq_mul] at h1
   have hB0 : μ (Metric.ball 0 1) ≠ 0 := (Metric.measure_ball_pos μ 0 one_pos).ne'
   have hBt : μ (Metric.ball 0 1) ≠ ⊤ := measure_ball_lt_top.ne
@@ -206,7 +206,7 @@ theorem exists_l2_net {n : ℕ} (S : Set (Fin n → ℝ)) (hS : ∀ x ∈ S, sqS
   obtain ⟨F, hF, hFk⟩ := Nat.findGreatest_spec (P := P) (Nat.zero_le B) hP0
   refine ⟨F, hF.1, card_le_of_isSepIn hS hδ hF, fun x hx => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hxF : x ∉ F := fun h => by have := hcon x h; simp [l2, sqSum] at this; linarith
   have hF' : IsSepIn S δ (insert x F) := by
     refine ⟨?_, fun a ha b hb hab => ?_⟩
@@ -223,91 +223,6 @@ theorem exists_l2_net {n : ℕ} (S : Set (Fin n → ℝ)) (hS : ∀ x ∈ S, sqS
   have := Nat.le_findGreatest (P := P) (hcardB _ hF') ⟨_, hF', rfl⟩
   rw [Finset.card_insert_of_notMem hxF, ← hFk] at this
   omega
-
-theorem abs_round_le_of_abs_le {x : ℝ} {N : ℕ} (h : |x| ≤ N) : |round x| ≤ (N : ℤ) := by
-  have h1 := abs_sub_round x
-  have h2 : |((round x : ℤ) : ℝ)| < N + 1 := by
-    have : |((round x : ℤ) : ℝ)| ≤ |x| + |x - round x| := by
-      have := abs_sub_abs_le_abs_sub ((round x : ℤ) : ℝ) x
-      rw [abs_sub_comm] at this; linarith
-    linarith
-  have h3 : ((|round x| : ℤ) : ℝ) < ((N + 1 : ℤ) : ℝ) := by push_cast; exact h2
-  have := Int.cast_lt.mp h3
-  omega
-
-/-- **Grid net of heads.** For `|I| ≤ k`, `R ≥ 0`, `r > 0`, the vectors supported on `I` with
-`‖h‖₁ ≤ R` have an `ℓ₁`-net of radius `r` of size `≤ (2N+1)^k`, `N = ⌈R (k+1)/r⌉₊`, made of
-vectors supported on `I`. -/
-theorem exists_l1_grid_net {n : ℕ} (I : Finset (Fin n)) {R r : ℝ} (hR : 0 ≤ R) (hr : 0 < r)
-    (k : ℕ) (hk : I.card ≤ k) :
-    ∃ F : Finset (Fin n → ℝ), (∀ y ∈ F, ∀ i, i ∉ I → y i = 0) ∧
-      F.card ≤ (2 * ⌈R * (k + 1) / r⌉₊ + 1) ^ k ∧
-      ∀ h : Fin n → ℝ, (∀ i, i ∉ I → h i = 0) → l1 h ≤ R → ∃ y ∈ F, l1 (h - y) ≤ r := by
-  classical
-  set N := ⌈R * (k + 1) / r⌉₊
-  set ε : ℝ := r / (k + 1)
-  have hε : 0 < ε := by positivity
-  let T : Fin n → Finset ℤ := fun i => if i ∈ I then Finset.Icc (-(N : ℤ)) N else {0}
-  let f : (Fin n → ℤ) → (Fin n → ℝ) := fun z i => ε * z i
-  refine ⟨(Fintype.piFinset T).image f, ?_, ?_, ?_⟩
-  · intro y hy i hi
-    obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hy
-    have := Fintype.mem_piFinset.mp hz i
-    simp only [T, hi, if_false, Finset.mem_singleton] at this
-    simp [f, this]
-  · refine Finset.card_image_le.trans ?_
-    rw [Fintype.card_piFinset]
-    have hT : ∀ i, (T i).card = if i ∈ I then 2 * N + 1 else 1 := by
-      intro i
-      by_cases hi : i ∈ I
-      · simp only [T, hi, if_true, Int.card_Icc]; omega
-      · simp [T, hi]
-    simp only [hT]
-    rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
-    have : (Finset.univ.filter fun i => i ∈ I) = I := by ext; simp
-    rw [this]
-    exact Nat.pow_le_pow_right (by omega) hk
-  · intro h hh hl1
-    let z : Fin n → ℤ := fun i => if i ∈ I then round (h i / ε) else 0
-    refine ⟨f z, Finset.mem_image.mpr ⟨z, Fintype.mem_piFinset.mpr fun i => ?_, rfl⟩, ?_⟩
-    · by_cases hi : i ∈ I
-      · simp only [T, z, hi, if_true, Finset.mem_Icc]
-        have hb : |h i / ε| ≤ N := by
-          rw [abs_div, abs_of_pos hε, div_le_iff₀ hε]
-          have h1 : |h i| ≤ R := by
-            have := Finset.single_le_sum (f := fun j => |h j|) (fun j _ => abs_nonneg _)
-              (Finset.mem_univ i)
-            exact this.trans hl1
-          have h2 : R ≤ N * ε := by
-            have := Nat.le_ceil (R * (k + 1) / r)
-            simp only [ε]
-            rw [div_le_iff₀ hr] at this
-            rw [mul_div_assoc', le_div_iff₀ (by positivity)]
-            linarith
-          linarith
-        exact abs_le.mp (abs_round_le_of_abs_le hb)
-      · simp [T, z, hi]
-    · have hpt : ∀ i, |h i - f z i| ≤ if i ∈ I then ε / 2 else 0 := by
-        intro i
-        by_cases hi : i ∈ I
-        · simp only [f, z, hi, if_true]
-          have := abs_sub_round (h i / ε)
-          have e : h i - ε * ((round (h i / ε) : ℤ) : ℝ) = ε * (h i / ε - round (h i / ε)) := by
-            field_simp
-          rw [e, abs_mul, abs_of_pos hε]
-          nlinarith
-        · simp [f, z, hi, hh i hi]
-      calc l1 (h - f z) = ∑ i, |h i - f z i| := rfl
-        _ ≤ ∑ i, (if i ∈ I then ε / 2 else 0) := Finset.sum_le_sum fun i _ => hpt i
-        _ = I.card * (ε / 2) := by
-            rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
-            rw [Finset.filter_mem_eq_inter, Finset.univ_inter]
-        _ ≤ r := by
-            have hk' : (I.card : ℝ) ≤ k := by exact_mod_cast hk
-            have hq : 0 < ε := hε
-            have e : ((k : ℝ) + 1) * ε = r := by simp only [ε]; field_simp
-            have hc0 : (0 : ℝ) ≤ I.card := Nat.cast_nonneg _
-            nlinarith
 
 theorem card_filter_card_le (n k : ℕ) :
     (Finset.univ.filter fun I : Finset (Fin n) => I.card ≤ k).card ≤ (k + 1) * (n + 1) ^ k := by
@@ -335,180 +250,5 @@ def lightSphere (K : ℝ) (d : ℕ) (I : Finset (Fin m)) : Set (Fin m → ℝ) :
 theorem nucGe_of_l2_eq_zero {A : Mat d} {γ : ℝ} {t : Fin m → ℝ} (ht : l2 t = 0) :
     NucGe A (γ * d * l2 t) := by
   rw [ht, mul_zero]; exact nucGe_zero A
-
-/-- **Deterministic net reduction (KS Section 3.5).** On `UpperGood Cu` and `NormGood`, a
-violation of `LightTailGood K γ C0` produces a support `I` and net points `h₀ ∈ Hnet I`,
-`t₀ ∈ Tnet I` with `‖L*(h₀ + t₀)‖_* ≤ 2γd`. -/
-theorem lightTail_net_cover (hd : 0 < d) {K γ C0 Cu : ℝ} (hγ : 0 < γ) (hCu : 0 < Cu)
-    (Tnet Hnet : Finset (Fin m) → Finset (Fin m → ℝ))
-    (hT : ∀ I, ∀ t ∈ lightSphere K d I, ∃ t₀ ∈ Tnet I, l2 (t - t₀) ≤ γ / (2 * Cu))
-    (hH : ∀ I : Finset (Fin m), (I.card : ℝ) ≤ C0 * d * Real.log d →
-      ∀ h : Fin m → ℝ, (∀ i, i ∉ I → h i = 0) → l1 h ≤ (d : ℝ) ^ (2 / 3 : ℝ) →
-      ∃ h₀ ∈ Hnet I, l1 (h - h₀) ≤ γ * Real.sqrt d / 6)
-    {v : Fin m → Fin d → ℝ} (hU : UpperGood Cu v) (hN : NormGood v)
-    (hL : ¬ LightTailGood K γ C0 v) :
-    ∃ I : Finset (Fin m), (I.card : ℝ) ≤ C0 * d * Real.log d ∧
-      ∃ h₀ ∈ Hnet I, ∃ t₀ ∈ Tnet I, NucLe (adjMap v (h₀ + t₀)) (2 * γ * d) := by
-  unfold LightTailGood at hL
-  push_neg at hL
-  obtain ⟨I, hI, h, t, hh, ht, hlight, hl1, hng⟩ := hL
-  refine ⟨I, hI, ?_⟩
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  have hl2pos : 0 < l2 t := by
-    rcases (l2_nonneg t).eq_or_lt with h0 | h0
-    · exact absurd (nucGe_of_l2_eq_zero h0.symm) hng
-    · exact h0
-  obtain ⟨s', hs', hle⟩ := exists_nucLe_of_not_nucGe hng
-  set c := (l2 t)⁻¹ with hc
-  have hc0 : 0 < c := inv_pos.mpr hl2pos
-  have hsq : sqSum t = l2 t ^ 2 := (Real.sq_sqrt (sqSum_nonneg t)).symm
-  -- normalized tail and head
-  have ht' : c • t ∈ lightSphere K d I := by
-    refine ⟨fun i hi => by simp [ht i hi], fun i => ?_, ?_⟩
-    · rw [sqSum_smul, Pi.smul_apply, smul_eq_mul, mul_pow, mul_div_assoc]
-      exact mul_le_mul_of_nonneg_left (hlight i) (sq_nonneg c)
-    · rw [sqSum_smul, hsq, hc, ← mul_pow, inv_mul_cancel₀ hl2pos.ne', one_pow]
-  have hh' : ∀ i, i ∉ I → (c • h) i = 0 := fun i hi => by simp [hh i hi]
-  have hl1' : l1 (c • h) ≤ (d : ℝ) ^ (2 / 3 : ℝ) := by
-    rw [l1_smul hc0.le]
-    calc c * l1 h ≤ c * ((d : ℝ) ^ (2 / 3 : ℝ) * l2 t) := mul_le_mul_of_nonneg_left hl1 hc0.le
-      _ = _ := by rw [hc]; field_simp
-  obtain ⟨t₀, ht₀, hdt⟩ := hT I _ ht'
-  obtain ⟨h₀, hh₀, hdh⟩ := hH I hI _ hh' hl1'
-  refine ⟨h₀, hh₀, t₀, ht₀, ?_⟩
-  -- the three pieces
-  have e : adjMap v (h₀ + t₀) =
-      c • adjMap v (h + t) + adjMap v (h₀ - c • h) + adjMap v (t₀ - c • t) := by
-    rw [← adjMap_smul, ← adjMap_add, ← adjMap_add]
-    congr 1; funext i; simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
-  have p1 : NucLe (c • adjMap v (h + t)) (c * s') := nucLe_smul hc0.le hle
-  have p2 : NucLe (adjMap v (h₀ - c • h)) (3 * Real.sqrt d * (γ * Real.sqrt d / 6)) := by
-    refine nucLe_mono (nucLe_adjMap_l1 hd hN _) ?_
-    rw [← l1_neg, neg_sub]
-    exact mul_le_mul_of_nonneg_left hdh (by positivity)
-  have p3 : NucLe (adjMap v (t₀ - c • t)) (Cu * d * (γ / (2 * Cu))) := by
-    refine nucLe_mono (hU _) ?_
-    rw [← l2_neg, neg_sub]
-    exact mul_le_mul_of_nonneg_left hdt (by positivity)
-  rw [e]
-  refine nucLe_mono (nucLe_add (nucLe_add p1 p2) p3) ?_
-  have hsd : Real.sqrt d * Real.sqrt d = d := Real.mul_self_sqrt hd0.le
-  have hcs : c * s' < γ * d := by
-    calc c * s' < c * (γ * d * l2 t) := mul_lt_mul_of_pos_left hs' hc0
-      _ = γ * d := by rw [hc]; field_simp
-  have e2 : 3 * Real.sqrt d * (γ * Real.sqrt d / 6) = γ * d / 2 := by
-    rw [show 3 * Real.sqrt d * (γ * Real.sqrt d / 6) = γ * (Real.sqrt d * Real.sqrt d) / 2 by ring,
-      hsd]
-  have e3 : Cu * d * (γ / (2 * Cu)) = γ * d / 2 := by field_simp
-  rw [e2, e3]
-  linarith
-
-/-- Grid-net size parameter for the heads. -/
-noncomputable def headN (γ C0 : ℝ) (d : ℕ) : ℕ :=
-  ⌈(d : ℝ) ^ (2 / 3 : ℝ) * (⌊C0 * d * Real.log d⌋₊ + 1) / (γ * Real.sqrt d / 6)⌉₊
-
-/-- **Per-`d` union bound for KS Proposition 3.4.** For any event `G` and any bound `p` on
-`P(G ∩ {‖L*(h+t)‖_* ≤ 2γd})` over admissible fixed pairs, the light-tail failure probability is
-at most `P(¬ UpperGood) + P(¬ NormGood) + P(Gᶜ) + |supports| · |head net| · |tail net| · p`. -/
-theorem lightTailBad_le (hd : 0 < d) {K γ C0 Cu : ℝ} (hγ : 0 < γ) (hCu : 0 < Cu)
-    (G : Set (Fin m → Fin d → ℝ)) (p : ℝ≥0∞)
-    (hp : ∀ I : Finset (Fin m), (I.card : ℝ) ≤ C0 * d * Real.log d →
-      ∀ h t : Fin m → ℝ, (∀ i, i ∉ I → h i = 0) → (∀ i, i ∈ I → t i = 0) →
-        IsLight K d t → sqSum t = 1 →
-        stdGaussianSample d m (G ∩ {v | NucLe (adjMap v (h + t)) (2 * γ * d)}) ≤ p) :
-    stdGaussianSample d m {v | ¬ LightTailGood K γ C0 v} ≤
-      stdGaussianSample d m {v | ¬ UpperGood Cu v} + stdGaussianSample d m {v | ¬ NormGood v} +
-        stdGaussianSample d m Gᶜ +
-        (((⌊C0 * d * Real.log d⌋₊ + 1) * (m + 1) ^ ⌊C0 * d * Real.log d⌋₊ *
-          (2 * headN γ C0 d + 1) ^ ⌊C0 * d * Real.log d⌋₊ *
-          ⌊(1 + 2 / (γ / (2 * Cu))) ^ m⌋₊ : ℕ) : ℝ≥0∞) * p := by
-  classical
-  set k := ⌊C0 * d * Real.log d⌋₊
-  set δ := γ / (2 * Cu)
-  have hδ : 0 < δ := by positivity
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  have hr : 0 < γ * Real.sqrt d / 6 := by have := Real.sqrt_pos.mpr hd0; positivity
-  -- nets
-  have hTex : ∀ I : Finset (Fin m), ∃ F : Finset (Fin m → ℝ), (↑F ⊆ lightSphere K d I) ∧
-      (F.card : ℝ) ≤ (1 + 2 / δ) ^ m ∧ ∀ x ∈ lightSphere K d I, ∃ y ∈ F, l2 (x - y) ≤ δ :=
-    fun I => exists_l2_net _ (fun x (hx : x ∈ lightSphere K d I) => hx.2.2.le) hδ
-  choose Tnet hT1 hT2 hT3 using hTex
-  have hHex : ∀ I : Finset (Fin m), ∃ F : Finset (Fin m → ℝ),
-      (∀ y ∈ F, ∀ i, i ∉ I → y i = 0) ∧ F.card ≤ (2 * headN γ C0 d + 1) ^ k ∧
-      ((I.card : ℝ) ≤ C0 * d * Real.log d →
-        ∀ h : Fin m → ℝ, (∀ i, i ∉ I → h i = 0) → l1 h ≤ (d : ℝ) ^ (2 / 3 : ℝ) →
-          ∃ y ∈ F, l1 (h - y) ≤ γ * Real.sqrt d / 6) := by
-    intro I
-    by_cases hI : I.card ≤ k
-    · obtain ⟨F, h1, h2, h3⟩ := exists_l1_grid_net I (R := (d : ℝ) ^ (2 / 3 : ℝ))
-        (by positivity) hr k hI
-      exact ⟨F, h1, h2, fun _ => h3⟩
-    · refine ⟨∅, by simp, by simp, fun hc => absurd (Nat.le_floor hc) hI⟩
-  choose Hnet hH1 hH2 hH3 using hHex
-  set S := Finset.univ.filter fun I : Finset (Fin m) => (I.card : ℝ) ≤ C0 * d * Real.log d
-  -- covering of the bad event
-  have hsub : {v : Fin m → Fin d → ℝ | ¬ LightTailGood K γ C0 v} ⊆
-      (({v | ¬ UpperGood Cu v} ∪ {v | ¬ NormGood v}) ∪ Gᶜ) ∪
-        ⋃ I ∈ S, ⋃ h₀ ∈ Hnet I, ⋃ t₀ ∈ Tnet I,
-          (G ∩ {v | NucLe (adjMap v (h₀ + t₀)) (2 * γ * d)}) := by
-    intro v hv
-    by_cases hU : UpperGood Cu v
-    · by_cases hN : NormGood v
-      · by_cases hG : v ∈ G
-        · right
-          obtain ⟨I, hI, h₀, hh₀, t₀, ht₀, hle⟩ :=
-            lightTail_net_cover hd hγ hCu Tnet Hnet hT3 hH3 hU hN hv
-          simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
-          exact ⟨I, by simp [S, hI], h₀, hh₀, t₀, ht₀, hG, hle⟩
-        · left; right; exact hG
-      · left; left; right; exact hN
-    · left; left; left; exact hU
-  -- the sum
-  have hsum : stdGaussianSample d m (⋃ I ∈ S, ⋃ h₀ ∈ Hnet I, ⋃ t₀ ∈ Tnet I,
-      (G ∩ {v | NucLe (adjMap v (h₀ + t₀)) (2 * γ * d)})) ≤
-      ((S.card * ((2 * headN γ C0 d + 1) ^ k * ⌊(1 + 2 / δ) ^ m⌋₊) : ℕ) : ℝ≥0∞) * p := by
-    refine (measure_biUnion_finset_le _ _).trans ?_
-    have hI : ∀ I ∈ S, stdGaussianSample d m (⋃ h₀ ∈ Hnet I, ⋃ t₀ ∈ Tnet I,
-        (G ∩ {v | NucLe (adjMap v (h₀ + t₀)) (2 * γ * d)})) ≤
-        (((2 * headN γ C0 d + 1) ^ k * ⌊(1 + 2 / δ) ^ m⌋₊ : ℕ) : ℝ≥0∞) * p := by
-      intro I hIS
-      have hIc : (I.card : ℝ) ≤ C0 * d * Real.log d := by simpa [S] using hIS
-      refine (measure_biUnion_finset_le _ _).trans ?_
-      have h1 : ∀ h₀ ∈ Hnet I, stdGaussianSample d m (⋃ t₀ ∈ Tnet I,
-          (G ∩ {v | NucLe (adjMap v (h₀ + t₀)) (2 * γ * d)})) ≤ ((Tnet I).card : ℝ≥0∞) * p := by
-        intro h₀ hh₀
-        refine (measure_biUnion_finset_le _ _).trans ?_
-        have h2 : ∀ t₀ ∈ Tnet I, stdGaussianSample d m
-            (G ∩ {v | NucLe (adjMap v (h₀ + t₀)) (2 * γ * d)}) ≤ p := by
-          intro t₀ ht₀
-          have ht := hT1 I ht₀
-          exact hp I hIc h₀ t₀ (hH1 I h₀ hh₀) ht.1 ht.2.1 ht.2.2
-        refine (Finset.sum_le_sum h2).trans ?_
-        rw [Finset.sum_const, nsmul_eq_mul]
-      refine (Finset.sum_le_sum h1).trans ?_
-      rw [Finset.sum_const, nsmul_eq_mul, ← mul_assoc]
-      refine mul_le_mul_of_nonneg_right ?_ zero_le'
-      have hTc : (Tnet I).card ≤ ⌊(1 + 2 / δ) ^ m⌋₊ := Nat.le_floor (hT2 I)
-      have hHc := hH2 I
-      rw [← Nat.cast_mul]
-      exact_mod_cast Nat.mul_le_mul hHc hTc
-    refine (Finset.sum_le_sum hI).trans ?_
-    rw [Finset.sum_const, nsmul_eq_mul, ← mul_assoc]
-    refine mul_le_mul_of_nonneg_right ?_ zero_le'
-    push_cast; exact le_rfl
-  have hScard : S.card ≤ (k + 1) * (m + 1) ^ k := by
-    refine le_trans (Finset.card_le_card ?_) (card_filter_card_le m k)
-    intro I hI
-    simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hI ⊢
-    exact Nat.le_floor hI
-  refine (measure_mono hsub).trans ((measure_union_le _ _).trans (add_le_add
-    ((measure_union_le _ _).trans (add_le_add (measure_union_le _ _) le_rfl))
-    (hsum.trans (mul_le_mul_of_nonneg_right ?_ zero_le'))))
-  have : S.card * ((2 * headN γ C0 d + 1) ^ k * ⌊(1 + 2 / δ) ^ m⌋₊) ≤
-      (k + 1) * (m + 1) ^ k * (2 * headN γ C0 d + 1) ^ k * ⌊(1 + 2 / δ) ^ m⌋₊ := by
-    rw [mul_assoc ((k + 1) * (m + 1) ^ k), mul_assoc (k + 1)]
-    rw [← mul_assoc (k + 1)]
-    exact Nat.mul_le_mul_right _ hScard
-  exact_mod_cast this
 
 end EllipsoidFitting.TighterWindow

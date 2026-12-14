@@ -13,7 +13,7 @@ modules in that proof. See the [proof map](https://sofia.lc/blog/ellipsoid_bluep
 
 ## CLT proof
 
-382 modules and 62,082 source lines.
+390 modules and 62,996 source lines.
 
 - [`adaptive`](../Ellipsoid/CLT/adaptive.lean) — From cumulative row comparisons in probability to the stopped pilot CLT
 - [`capped`](../Ellipsoid/CLT/capped.lean) — A restricted fitting event for the critical window
@@ -167,6 +167,13 @@ modules in that proof. See the [proof map](https://sofia.lc/blog/ellipsoid_bluep
 - [`level_shift_step`](../Ellipsoid/CLT/level_shift_step.lean) — Fixed-level transport of shifted widths
 - [`level_transfer`](../Ellipsoid/CLT/level_transfer.lean) — Scalar comparison of the tilted transforms at two levels
 - [`level_velocity`](../Ellipsoid/CLT/level_velocity.lean) — Translated projection velocity at a fixed level
+- [`light_certificate`](../Ellipsoid/CLT/light_certificate.lean) — Turning a win on a light-tail net into a nuclear norm certificate
+- [`light_condition`](../Ellipsoid/CLT/light_condition.lean) — Conditioning on a prescribed head in the light-tail game
+- [`light_frozen`](../Ellipsoid/CLT/light_frozen.lean) — Detection with the head held fixed
+- [`light_game`](../Ellipsoid/CLT/light_game.lean) — The Gaussian game for a light tail
+- [`light_uniform`](../Ellipsoid/CLT/light_uniform.lean) — Uniform detection of diffuse tails
+- [`light_width`](../Ellipsoid/CLT/light_width.lean) — Width after imposing the head equations
+- [`light_width_base`](../Ellipsoid/CLT/light_width_base.lean) — Symmetric test matrices after imposing the head equations
 - [`majorization`](../Ellipsoid/CLT/majorization.lean) — Comparing centered spectra by partial sums
 - [`mixed_blend`](../Ellipsoid/CLT/mixed_blend.lean) — Noncommutative expansion in cyclic words
 - [`mixed_cancellation`](../Ellipsoid/CLT/mixed_cancellation.lean) — Evaluation of the signed polynomial at the mixed limiting moments
@@ -318,6 +325,7 @@ modules in that proof. See the [proof map](https://sofia.lc/blog/ellipsoid_bluep
 - [`separator_actual_net`](../Ellipsoid/CLT/separator_actual_net.lean) — Recovering a nonpositive separator score from the finite game
 - [`separator_budget`](../Ellipsoid/CLT/separator_budget.lean) — Reduction of full-sample regularity to a single tail estimate
 - [`separator_clip`](../Ellipsoid/CLT/separator_clip.lean) — Lipschitz extensions of the centered row payoffs
+- [`separator_common`](../Ellipsoid/CLT/separator_common.lean) — Common estimates for the two separator games
 - [`separator_complete`](../Ellipsoid/CLT/separator_complete.lean) — Full-sample delocalization of separating certificates
 - [`separator_concentration`](../Ellipsoid/CLT/separator_concentration.lean) — Lower tails for smooth finite separator games
 - [`separator_correction`](../Ellipsoid/CLT/separator_correction.lean) — Correcting the sparse rows in the primal width test
@@ -400,7 +408,7 @@ modules in that proof. See the [proof map](https://sofia.lc/blog/ellipsoid_bluep
 
 ## Supporting library
 
-112 modules and 20,500 source lines.
+99 modules and 17,321 source lines.
 
 - [`definitions`](../Ellipsoid/Library/definitions.lean) — Definitions used in the main theorems
 - [`graph/gaussian/centered_quadratic_moment`](../Ellipsoid/Library/graph/gaussian/centered_quadratic_moment.lean) — Centered quadratic moment
@@ -451,24 +459,11 @@ modules in that proof. See the [proof map](https://sofia.lc/blog/ellipsoid_bluep
 - [`tighter/comparison_anchor`](../Ellipsoid/Library/tighter/comparison_anchor.lean) — Discharging `KSAnchorMean` (actual features) and the integrability side conditions
 - [`tighter/comparison_variance`](../Ellipsoid/Library/tighter/comparison_variance.lean) — KS (26), actual side: the variance of the barrier objective via Efron–Stein
 - [`tighter/efron_stein`](../Ellipsoid/Library/tighter/efron_stein.lean) — The Efron–Stein inequality for product measures
-- [`tighter/exact_covering`](../Ellipsoid/Library/tighter/exact_covering.lean) — KS Lemma 3.10: covering the nuclear ball by `‖·‖_{1,2}`-balls
-- [`tighter/exact_covering_final`](../Ellipsoid/Library/tighter/exact_covering_final.lean) — A12's `NucCoveringHyp` (KS Lemma 3.10) holds unconditionally
 - [`tighter/exact_covering_gauss`](../Ellipsoid/Library/tighter/exact_covering_gauss.lean) — Gaussian inputs for KS Lemma 3.10
-- [`tighter/exact_covering_opnorm`](../Ellipsoid/Library/tighter/exact_covering_opnorm.lean) — Rectangular operator norm: gauge properties and Gaussian median bound
-- [`tighter/exact_covering_sudakov`](../Ellipsoid/Library/tighter/exact_covering_sudakov.lean) — Dual Sudakov packing and the iterated covering of KS Lemma 3.10
-- [`tighter/exact_ks44fix_conditional`](../Ellipsoid/Library/tighter/exact_ks44fix_conditional.lean) — Corrected window theorems on KS (44) with `‖X_I‖_op ≤ C √d log d`
-- [`tighter/exact_lighttail`](../Ellipsoid/Library/tighter/exact_lighttail.lean) — KS Proposition 3.4: net and union-bound reduction
-- [`tighter/exact_lighttail_block`](../Ellipsoid/Library/tighter/exact_lighttail_block.lean) — Per-block small-ball bound (KS Lemma 3.14 with (60), Gaussian data)
-- [`tighter/exact_lighttail_conditional`](../Ellipsoid/Library/tighter/exact_lighttail_conditional.lean) — KS Proposition 3.4 from the fixed-pair small-ball bound
-- [`tighter/exact_lighttail_offdiag`](../Ellipsoid/Library/tighter/exact_lighttail_offdiag.lean) — KS (54)/(58): an off-diagonal block has nuclear norm at most half of the whole
-- [`tighter/exact_lighttail_rank`](../Ellipsoid/Library/tighter/exact_lighttail_rank.lean) — KS Lemma 3.12: effective rank of the light-tail covariance
-- [`tighter/exact_lighttail_smallball`](../Ellipsoid/Library/tighter/exact_lighttail_smallball.lean) — Gaussian small-ball bound for linear images (worker A03, KS Prop. 3.4 / Lemma 3.14 input)
-- [`tighter/exact_lighttail_uniform`](../Ellipsoid/Library/tighter/exact_lighttail_uniform.lean) — Uniform-in-`m` light-tail statement for A08's `KSLightTailUniform`
+- [`tighter/exact_ks44fix_conditional`](../Ellipsoid/Library/tighter/exact_ks44fix_conditional.lean) — Uniform sparse Gram and column bounds
+- [`tighter/exact_lighttail`](../Ellipsoid/Library/tighter/exact_lighttail.lean) — Euclidean nets, support counts and the common row norm event
 - [`tighter/exact_sparse`](../Ellipsoid/Library/tighter/exact_sparse.lean) — KS Proposition 3.3 (48): the sparse nuclear-norm lower bound from the a priori event (44)
 - [`tighter/exact_sparse_log2`](../Ellipsoid/Library/tighter/exact_sparse_log2.lean) — KS (44) ⇒ (48) with the correct `X_I` bound `C² d (log d)²`
-- [`tighter/exact_tower`](../Ellipsoid/Library/tighter/exact_tower.lean) — Sequential block revealing: the abstract tower inequality (KS (61))
-- [`tighter/exact_tower_block`](../Ellipsoid/Library/tighter/exact_tower_block.lean) — One revealed block of KS Section 3.5 as a `blockProb` bound
-- [`tighter/exact_tower_conditional`](../Ellipsoid/Library/tighter/exact_tower_conditional.lean) — KS (61): the fixed-pair bound from the sequential block tower
 - [`tighter/exact_upper44_conditional`](../Ellipsoid/Library/tighter/exact_upper44_conditional.lean) — KS Proposition 3.1 (44) from ALPTJ Theorem 3.3 (conditional only on `ALPTJ33`)
 - [`tighter/exact_upper44_uniform_conditional`](../Ellipsoid/Library/tighter/exact_upper44_uniform_conditional.lean) — KS (44) uniform in `m ≤ 3d²/10` (conditional only on `ALPTJ33`)
 - [`tighter/exact_upper44b_conditional`](../Ellipsoid/Library/tighter/exact_upper44b_conditional.lean) — KS (44), with the `X_I` bound `C² d log² d`, from `ALPTJ33` (conditional only on ALPTJ Thm 3.3)
@@ -503,7 +498,7 @@ modules in that proof. See the [proof map](https://sofia.lc/blog/ellipsoid_bluep
 - [`tighter/gordon_stein`](../Ellipsoid/Library/tighter/gordon_stein.lean) — Gaussian integration by parts (Stein's identity)
 - [`tighter/ks_prop_2_16_inputs`](../Ellipsoid/Library/tighter/ks_prop_2_16_inputs.lean) — Inputs of KS Proposition 2.16
 - [`tighter/lower_duality`](../Ellipsoid/Library/tighter/lower_duality.lean) — KS Lemma 2.2 (duality for minimum-operator-norm interpolation), proved
-- [`tighter/lower_exactifier`](../Ellipsoid/Library/tighter/lower_exactifier.lean) — Decomposition of the KS exactifier hypothesis into KS Section 3 sub-lemmas
+- [`tighter/lower_exactifier`](../Ellipsoid/Library/tighter/lower_exactifier.lean) — Greedy head selection and the dual estimate for the full adjoint
 - [`tighter/lower_hw`](../Ellipsoid/Library/tighter/lower_hw.lean) — Discharging the leave-one-out Hanson–Wright hypothesis
 - [`tighter/model_bridge`](../Ellipsoid/Library/tighter/model_bridge.lean) — Model bridge: standard Gaussian points versus the repository model
 - [`tighter/parameters`](../Ellipsoid/Library/tighter/parameters.lean) — Scalar parameters of the tighter window

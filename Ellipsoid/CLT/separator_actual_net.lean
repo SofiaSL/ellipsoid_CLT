@@ -1,6 +1,6 @@
 import Ellipsoid.CLT.offset_spectral
 import Ellipsoid.CLT.residual
-import Ellipsoid.CLT.separator_gaussian_net
+import Ellipsoid.CLT.separator_primal_width
 
 /-! # Recovering a nonpositive separator score from the finite game -/
 
@@ -60,9 +60,6 @@ private theorem head_normalize {B : MatE d} (h : B ∈ headSphere v H) :
   have hn := normalize_slice v hu.psd hu.cap ht
   refine ⟨ht,hn.1,hn.2,fun r hr => ?_⟩
   rw [smul_mulVec,dotProduct_smul,smul_eq_mul,h.2.2 _ hr,mul_left_comm,inv_mul_cancel₀ ht.ne',mul_one]
-
-def rowScore (v : Fin m → Point d) (z : Fin m → ℝ) (B : MatE d) :=
-  ∑ r, z r * ⟪feature (v r),B⟫
 
 private theorem shifted_score {B : MatE d} (h : B ∈ headSphere v H) (z : Fin m → ℝ) :
     rowScore v (-z) B = (√2)⁻¹ * ((4*(toMat B).trace/d) * (∑ r, z r) -

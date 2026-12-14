@@ -43,7 +43,14 @@ p { margin: .65rem 0; }
 .lead { font-size: 1.02rem; margin: .6rem 0 1.5rem; }
 .theorem { padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); }
 .card-heading { display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-.num { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 450; margin-right: .24rem; }
+.num { display: block; width: fit-content; font-variant-numeric: tabular-nums; font-size: .86rem; font-weight: 580; margin-bottom: .35rem; }
+.num small { color: var(--muted); font-weight: 450; font-size: .8rem; }
+.index details { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.index ul { list-style: none; padding: 0; margin-bottom: .3rem; }
+.index li { margin: .75rem 0; font-size: .92rem; }
+.index-cards { border-left: 2px solid var(--rule); margin: .3rem 0 .8rem; padding-left: .85rem; font-size: .84rem; color: var(--muted); }
+.index label { font-size: .9rem; font-weight: 580; }
+#reference-search { display: block; width: min(100%, 30rem); padding: .45rem .65rem; margin: .35rem 0 1.25rem; border: 1px solid #8a9ca3; border-radius: .2rem; font: inherit; font-weight: normal; color: inherit; }
 .state { border-radius: .2rem; color: #455762; background: var(--pale); border: 1px solid #b2c2c8; font-size: .73rem; line-height: 1.5; padding: .05rem .45rem; }
 .checked { color: #25533b; border-color: #9db5a4; background: #edf4ec; }
 .open { color: #775023; border-color: #c6ad81; background: #fbf4e9; }
@@ -82,6 +89,7 @@ pre { margin: .7rem 0; background: #f4f7f7; border: 1px solid var(--rule); paddi
 .map-node.open, .map-key .open { --fill: #faf0dc; --outline: #a67a3b; }
 .map-node:hover rect, .map-node:focus rect { stroke-width: 3; }
 .map-node text { fill: #233944; font-size: 12px; font-weight: 600; }
+.map-node .map-ref { font-size: 11px; fill: var(--link); }
 .map-node .map-state { font-size: 10px; font-weight: 400; }
 .full-map.has-focus .edge:not(.related) { opacity: .10; }
 .full-map.has-focus .map-node:not(.related) { opacity: .32; }

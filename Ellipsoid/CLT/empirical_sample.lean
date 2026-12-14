@@ -8,7 +8,6 @@ open Real MeasureTheory ProbabilityTheory Filter Finset Matrix
 namespace EllipsoidFitting.CriticalCLT.Spectral
 namespace Green
 open TighterWindow Separator
-open private redraw_preserving from Ellipsoid.CLT.separator_heads
 variable {d m : ℕ} {w : Fin m → ℝ} {s : Finset (Fin m)} {η t : ℝ}
 
 theorem resample (d : ℕ) (i : Fin m) :

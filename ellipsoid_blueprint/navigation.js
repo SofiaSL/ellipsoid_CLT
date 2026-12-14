@@ -12,6 +12,33 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".chapter").forEach(section => observer.observe(section));
 }
 
+const search = document.getElementById("reference-search");
+if (search) {
+  search.parentElement.hidden = false;
+  const sections = Array.from(document.querySelectorAll("#manuscript details"));
+  let previouslyOpen;
+  const filter = () => {
+    const term = search.value.trim().toLowerCase();
+    if (term && !previouslyOpen) previouslyOpen = sections.filter(section => section.open);
+    let found = false;
+    for (const section of sections) {
+      let visible = false;
+      for (const row of section.querySelectorAll("li")) {
+        row.hidden = !row.querySelector("a").textContent.toLowerCase().includes(term);
+        visible ||= !row.hidden;
+      }
+      section.hidden = !visible;
+      if (term) section.open = visible;
+      else if (previouslyOpen) section.open = previouslyOpen.includes(section);
+      found ||= visible;
+    }
+    if (!term) previouslyOpen = null;
+    document.getElementById("reference-empty").hidden = found;
+  };
+  search.addEventListener("input", filter);
+  filter();
+}
+
 const packed = document.getElementById("graph-data");
 const fullMap = document.querySelector(".full-map");
 if (fullMap) {
@@ -68,7 +95,7 @@ if (packed) {
       group.label = n.chapter;
       selector.append(group);
     }
-    group.append(new Option(n.title, n.name));
+    group.append(new Option(n.ref + " · " + n.title, n.name));
   }
   function renderGraph() {
     const node = byName.get(selector.value);
@@ -94,7 +121,7 @@ if (packed) {
       }
       for (const other of list) {
         const element = document.createElement(selected ? "a" : "button");
-        element.textContent = other.title;
+        element.textContent = other.ref + " · " + other.title;
         element.title = other.name;
         if (selected) {
           element.href = "#" + other.id;

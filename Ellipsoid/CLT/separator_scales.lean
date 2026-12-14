@@ -9,8 +9,6 @@ namespace EllipsoidFitting.CriticalCLT.Separator
 
 variable {d m : ℕ}
 
-def deviation (d : ℕ) := (d:ℝ)/(log d ^ 2400)
-
 private theorem entropy_le (hd : 2 ≤ d) (hp : 6 ≤ log d) (q N : ℕ) (hq : q ≤ d^2)
     (hN : (N:ℝ) ≤ (1+2/(1/(d:ℝ)^4))^q) :
     log N / (d*log d^3000) ≤ deviation d := by

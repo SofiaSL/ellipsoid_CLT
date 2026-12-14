@@ -1,3 +1,4 @@
+import Ellipsoid.CLT.light_uniform
 import Ellipsoid.CLT.sampling
 import Ellipsoid.Library.tighter.alptj51_consumers_windows_conditional
 import Ellipsoid.Library.tighter.alptj_w3_final
@@ -31,12 +32,15 @@ theorem eventually_size {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
   nlinarith [mul_nonneg (sub_nonneg.mpr hd) hp.le]
 
 /-- Uniform control of every dual functional in the critical window, including those
-with nonzero component along the constant vector. -/
+with nonzero component along the constant vector. Paper: Corollary 6.19. -/
 theorem dualBound_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
     ∃ D : ℝ, 0 < D ∧
       Tendsto (fun d => stdGaussianSample d (n d) {v | ¬ DualBound v D}) atTop (𝓝 0) := by
   have hn' := eventually_size hn
-  obtain ⟨C,K,γ,hC,hK,hγ,hup,hlt⟩ := ksLightTailUniform_of_frob (ksFrobUpperHyp_of_alptj51c alptj51c)
+  obtain ⟨C,hC,hup⟩ := ksUpperUniform_of_frob (ksFrobUpperHyp_of_alptj51c alptj51c)
+  obtain ⟨K,hK,hlt⟩ := Light.uniform hC hup
+  let γ := (1/2000:ℝ)
+  have hγ : 0 < γ := by norm_num [γ]
   obtain ⟨C44,hC44,h44⟩ := ks44UniformLog2Hyp_of_alptj51c alptj51c (5*K) (by positivity)
   let c := 1 / (C44 ^ 2 + 2 * C44 ^ 3 * Real.sqrt (5 * K) + 2 * (5 * K))
   have hc : 0 < c := by unfold c; positivity
@@ -45,9 +49,9 @@ theorem dualBound_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalSc
   rw [add_zero, add_zero] at hsum
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
     (.of_forall fun _ => zero_le) ?_
-  filter_upwards [eventually_exact_conditions hK hc hC.le, eventually_eps_small C44,
+  filter_upwards [eventually_exact_conditions (C:=C) hK hc, eventually_eps_small C44,
     eventually_ge_atTop 1] with d hcond heps hd
-  obtain ⟨hd2,hKd,hlog,hk,hpow,h13,h13'⟩ := hcond
+  obtain ⟨hd2,hKd,hlog,hk,hpow,hscale,ha1⟩ := hcond
   have ha : 0 < strength d := by unfold strength; positivity
   have hsub : {v : Fin (n d) → Fin d → ℝ | ¬ DualBound v (Stretch.exConst C K γ C44)} ⊆
       ({v | ¬ UpperGood C v} ∪ {v | ¬ KS44GoodLog2 C44 (5 * K) v}) ∪
@@ -62,7 +66,7 @@ theorem dualBound_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalSc
     exact exact_core v _ hγ hc ha hC.le hbad.1.1
       (fun h hh => hS h (le_trans (by exact_mod_cast hh) hk))
       (fun I hI => hbad.2 I (le_trans (by exact_mod_cast hI) hk))
-      hd2 hKd hpow h13 h13' w hw z hz hB
+      hd2 hKd hpow hscale ha1 w hw z hz hB
   exact (measure_mono hsub).trans ((measure_union_le _ _).trans
     (add_le_add (measure_union_le _ _) le_rfl))
 
@@ -150,8 +154,6 @@ theorem exists_normalized {v : Fin m → Fin d → ℝ} (hd : 0 < d) (hf : ¬ Ca
     exact inv_mul_cancel₀ hp.ne'
   · simp only [lastScore, mul_assoc, ← Finset.mul_sum]
     exact mul_pos (inv_pos.mpr hp) (hy X hX ht)
-
-def radial (g : Fin d → ℝ) : ℝ := (g ⬝ᵥ g - (d:ℝ)) / √d
 
 private lemma score_identity (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ)
     (X : Mat d) (ht : 0 < X.trace) :

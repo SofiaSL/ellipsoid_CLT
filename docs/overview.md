@@ -7,7 +7,7 @@ back to the estimates used in the proof.
 
 | Step | Lean source | Role |
 |---|---|---|
-| Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation. |
+| Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
 | Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Proposition 1.2). |
 | Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $j$ rows (Proposition 7.2). |
@@ -19,25 +19,36 @@ back to the estimates used in the proof.
 The [machinascript](../research/manuscript/machinascript.pdf) gives the
 mathematical proof. The [TeX](../research/manuscript/machinascript.tex)
 and [symbolic checks](../research/manuscript/check_sections.py) accompany it.
-The section and result numbers below refer to it. Each subsection of its
-Sections 2–7 corresponds to one page of the earlier
-[43-page draft](../research/manuscript/sections.pdf), and equations (1)–(28)
-keep their numbers. The links identify the
-Lean results used in the proof and the hypotheses under which they apply.
+Section and result numbers below follow the machinascript. Each link
+identifies a Lean result used for the corresponding step. Several
+declarations can support one statement. Some prove a variant under
+different hypotheses.
+
+The machinascript’s $\kappa=352/(225\pi^2)$ and $\mu_d=\delta_d-\kappa d$
+are [`kappaT` and `sectionCenter`](../Ellipsoid/CLT/sections.lean) in Lean.
+The [auxiliary constants](../Ellipsoid/CLT/profile.lean) `kappa` and
+`center` use a different origin for the sample count.
+Lean’s `CriticalScale` takes $m=\mathrm{center}(d)-\alpha d+o(d)$.
+By `sectionCenter_eq`, $\mu_d=\mathrm{center}(d)+\mathrm{sectionShift}\cdot d$,
+so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
 
 | Machinascript | Reduction used by the Lean proof |
 |---|---|
-| §2.3–2.5, Proposition 2.4 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
+| §§2.3–2.5, Proposition 2.4 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
 | §2.6, Lemma 2.8 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
-| §3.1–3.5, Lemmas 3.1–3.9 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
-| §3.6–3.7, Lemmas 3.11–3.12 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
-| §4.5–4.6, Lemma 4.12 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
-| §4.7–4.8, Proposition 4.15 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
-| §5.1–5.6, Proposition 5.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
-| §6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$. |
-| §6.3, §6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
-| §6.12, Lemma 6.31 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
-| §7.1, Proposition 7.2 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
+| §§3.1–3.5, Lemma 3.1 and Proposition 3.4 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
+| §§3.6–3.7, Lemmas 3.11–3.12 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
+| §§4.5–4.6, Lemma 4.12 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
+| §§4.7–4.8, Proposition 4.15 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
+| §§5.1–5.6, Proposition 5.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
+| §§6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$. |
+| §§6.3, 6.8 and 6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
+| §§6.7–6.9, Proposition 6.16, Lemmas 6.17–6.18 and Corollary 6.19 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
+| §§6.9–6.10, Corollary 6.21 and Proposition 6.22 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
+| §6.11, Proposition 6.25 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
+| §6.12, Lemma 6.28 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
+| §7.1, Proposition 7.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
+| §1, Proposition 1.2 and Theorem 1.1 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
 
 ## What cancels in the row calculation
 
@@ -55,7 +66,7 @@ On the event defined by `ContourData`, the [frequency tail](../Ellipsoid/CLT/fou
 [ray tail](../Ellipsoid/CLT/fourier_tail.lean) and
 [coefficient bounds](../Ellipsoid/CLT/mixed_envelope.lean) give
 $$
-\left|\mathrm{scalarGap}-\frac{\mathcal L W_a-\mathfrak d(a)}{d}\right|\le d^{-4}
+\left|\mathrm{scalarGap}-\frac{\mathcal L W_a-\mathfrak b(a)}{d}\right|\le d^{-4}
 $$
 for $d\ge 10^6$ and $|a|+4\le\log d$. The event also requires
 $\log d\ge 64000$.
@@ -96,36 +107,82 @@ are controlled by averaging cubed coordinates over both players.
 [Summing over the rows](../Ellipsoid/CLT/game_rows.lean) then costs at
 most $b$ for the coordinate factor.
 
-The CLT separator uses the smooth comparison directly. The escape
-argument uses the same simultaneous interpolation with its shifted
-bounded loss and frame construction. Deriving the sharper logarithmic
-bounds of the manuscript from the reversed game remains separate work.
+The machinascript applies the same comparison to two different sets of
+tests. Lemma 6.18 uses off-diagonal matrices that annihilate the rows
+with the largest coefficients. Proposition 6.22 uses capped, positive
+semidefinite matrices that satisfy a prescribed set of equations.
+The first application gives the decomposition of Proposition 6.16. The
+second limits the concentration of squared mass among the remaining
+coefficients.
 
-## Scope of the Lean proof
+### How Lean uses the two games
 
-All three columns start at
-`EllipsoidFittingChallenge.ellipsoid_threshold_CLT` in `solution.lean`.
-They exclude Lean and Mathlib. The middle column records the standalone
-proof before the scalar and geometric changes.
+In the first game, let $g_i$ be the standard Gaussian rows. Lean uses
+the full centered adjoint
+$$
+A(w)=\frac{1}{\sqrt d}\sum_i w_i(g_i g_i^\top-I).
+$$
+Fix a head $H$ of at most $D_0d\log d$ rows for any fixed $D_0>0$.
+A [test matrix](../Ellipsoid/CLT/light_width_base.lean) $X$ has unit
+Frobenius norm, operator norm at most $10/\sqrt d$, and satisfies
+$g_i^\top Xg_i=\operatorname{tr}X$ for every $i\in H$. Thus
+$\langle A(h+t),X\rangle=\langle A(t),X\rangle$ for **any** choice
+of coefficients $h$ on $H$. Only the tail $t$ needs rounding.
 
-| Project source | Original at `4de4dfe` | Previous standalone | Current |
-|---|---:|---:|---:|
-| Imported modules, including the solution | 2,136 | 490 | 497 |
-| All lines in those modules | 743,640 | 81,846 | 82,727 |
-| Declarations reached through types and proof terms | 8,909 | 8,747 | 8,831 |
-| Distinct lines covered by those declarations | 68,058 | 66,805 | 67,271 |
+The [width of the tests](../Ellipsoid/CLT/light_width.lean) is at least
+$3d/5$ for large $d$. For $m\le 3d^2/10$, the [cost of the unit
+weights](../Ellipsoid/CLT/light_game.lean) is at most $11d/20$. The gap
+survives discretization and the [comparison with the head held fixed](../Ellipsoid/CLT/light_frozen.lean).
+[Conditioning](../Ellipsoid/CLT/light_condition.lean) and a
+[union over heads](../Ellipsoid/CLT/light_uniform.lean) give the
+[full-matrix version of Lemma 6.18](../Ellipsoid/CLT/light_certificate.lean).
+With high probability, simultaneously for all such $H,h$ and all $t$
+vanishing on $H$ with $\|t\|_\infty\le\|t\|_2/\sqrt{Kd}$,
+$$
+\|A(h+t)\|_*\ge d\|t\|_2/2000
+$$
+for a fixed sufficiently large $K$. Here $\|\cdot\|_*$ is the nuclear norm.
 
-Most of the drop from the original file count comes from isolating the
-needed lemmas from larger files. The last row counts each line in a
-declaration range once per file. It skips constants without a range
-and excludes surrounding context. The [audit](../scripts/check_axioms.lean)
-also checks which branches use the shared arguments.
+The [dual estimate](../Ellipsoid/CLT/separator_dual.lean) corresponding
+to Corollary 6.19 uses $(\log d)^4/\sqrt d$ for the sparse term. The
+machinascript uses $\log d/\sqrt d$ after the same normalization.
+Both rates suffice for [spread](../Ellipsoid/CLT/separator_spread.lean)
+and [sparse interpolation](../Ellipsoid/CLT/separator_correction.lean)
+(Proposition 6.20 and Corollary 6.21). The manuscript's off-diagonal
+tests have trace zero. Lean includes the trace in the equations.
 
-The current solution has 62,152 lines under `Ellipsoid/CLT.lean` and
-`Ellipsoid/CLT/`, 20,500 under `Ellipsoid/Library/`, and 75 in
-`main.lean` and `solution.lean`. The shared estimates remove separate
-late polynomial calculations. The general integral, tail estimates and
-finite game add more source lines than those deletions save.
+In the second game, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
+uses the corrected cone to rule out exceptional weights (Proposition 6.22).
+Both games invoke the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
+and [same concentration inequality](../Ellipsoid/CLT/separator_concentration.lean).
+The [escape argument](../Ellipsoid/CLT/offset_loss.lean) also uses the
+simultaneous interpolation, with a shifted bounded loss and a frame.
+
+## Size of the Lean proof
+
+The counts start at `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`
+in `solution.lean`. They exclude Lean and Mathlib. The [module index](module-index.md)
+also lists the challenge, which compiles separately.
+
+| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator games |
+|---|---:|---:|---:|---:|
+| Imported modules, including the solution | 2,136 | 490 | 497 | 492 |
+| All lines in those modules | 743,640 | 81,846 | 82,727 | 80,462 |
+| Declarations reached through types and proof terms | 8,909 | 8,747 | 8,831 | 8,575 |
+| Distinct lines covered by those declarations | 68,058 | 66,805 | 67,271 | 65,070 |
+
+The first standalone proof isolated the needed lemmas from larger files.
+Sharing the Gaussian comparison between Lemma 6.18 and Proposition 6.22
+removed the separate six-block proof, including its covering and small-ball
+estimates. This reduced the imported source by 2,265 lines relative to
+`ca22fb7`. The active proof has 63,066 lines in `Ellipsoid/CLT.lean` and
+`Ellipsoid/CLT/`, 17,321 in `Ellipsoid/Library/`, and 75 in `main.lean`
+and `solution.lean`.
+
+The [audit](../scripts/check_axioms.lean) checks from the proof terms
+that both games use the common estimates. The last row counts each line
+in a declaration range once per file. It skips constants without a range
+and excludes surrounding context.
 
 ## The law of the dimension surplus
 
@@ -143,7 +200,7 @@ transfers the resulting law to statistical dimension, as in Proposition 7.2.
 ## Completing a fit
 
 A [separator](../Ellipsoid/CLT/separator_complete.lean) for failure
-would yield weights on the reserved rows (Proposition 6.28). A
+would yield weights on the reserved rows (Proposition 6.25). A
 [Gaussian comparison](../Ellipsoid/CLT/separator_primal_width.lean),
 [transfer to rank-one samples](../Ellipsoid/CLT/separator_transfer.lean)
 and [sampling](../Ellipsoid/CLT/sampling.lean) control those weights.
@@ -164,6 +221,14 @@ bound the support of the unrestricted section. The
 [score estimate](../Ellipsoid/CLT/score_reduction.lean) and
 [directional test](../Ellipsoid/CLT/offset_directional.lean)
 apply to every possible fitting witness.
+
+Lemma 2.8 bounds a concave support function at all trace levels from
+its values at offsets $-s,0,s$. Lean uses the same geometry with different
+offsets. For either sign of $s$, `ScoreTest.excludes` takes a witness at
+$-s$ and upper bounds at $0$ and $2s$. A fit at offset $ts$ with $t\ge0$
+has score zero. The segment joining it to the witness violates the bound
+at $0$ if $t\le2$ and the bound at $2s$ otherwise. Taking both signs
+of $s$ covers all possible traces, as required for Proposition 2.10.
 
 [Read the mathematical argument](critical-clt.md) ·
 [Inspect the dependency graph](https://sofia.lc/blog/ellipsoid_blueprint/) · [Verify locally](building.md)

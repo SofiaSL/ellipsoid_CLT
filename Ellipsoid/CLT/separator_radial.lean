@@ -10,21 +10,6 @@ open TighterWindow
 
 variable {d m : ℕ}
 
-theorem log_pow_div_sqrt (p : ℕ) :
-    Tendsto (fun d : ℕ => log d ^ p / √d) atTop (𝓝 0) := by
-  have h := (Real.tendsto_pow_log_div_mul_add_atTop 1 0 (2*p) one_ne_zero).comp
-    (tendsto_natCast_atTop_atTop (R := ℝ))
-  have hs := h.sqrt
-  rw [sqrt_zero] at hs
-  refine hs.congr' ?_
-  filter_upwards [eventually_ge_atTop 1] with d hd
-  have hl : 0 ≤ log d := log_nonneg (by exact_mod_cast hd)
-  simp only [Function.comp_apply, one_mul, add_zero, mul_comm 2 p, pow_mul]
-  rw [Real.sqrt_div (by positivity), Real.sqrt_sq (by positivity)]
-
-private lemma radial_eq (g : Fin d → ℝ) :
-    radial g = (chiSq d g - d) / √d := by simp [radial, dotProduct, chiSq, sq]
-
 private lemma radial_fourth (hd : 0 < d) :
     Integrable (fun g => radial g ^ 4) (stdGaussianPoint d) ∧
     (∫ g, radial g ^ 4 ∂stdGaussianPoint d) ≤ 60 := by
@@ -112,63 +97,6 @@ private lemma radial_excess_bound (hd : 0 < d) (hm : (m:ℝ) ≤ (d:ℝ)^2)
     unfold b
     field_simp
     ring
-
-private lemma one_radius_bound (hd : 1 ≤ d) (hl : 64 ≤ log d)
-    (hs : 4 * log d / √d ≤ 1) :
-    stdGaussianPoint d {g | log d < |radial g|} ≤ ENNReal.ofReal (2 / (d:ℝ)^4) := by
-  let θ := 4 * log d / √d
-  have hp : (0:ℝ) < d := by positivity
-  have hsqrt : 0 < √d := by positivity
-  have hθ : 0 < θ := by
-    unfold θ
-    have : 0 < log d := by linarith
-    positivity
-  have h := prob_chiSq_fine hd hθ hs
-  refine le_trans (measure_mono ?_) (h.trans (ENNReal.ofReal_le_ofReal ?_))
-  · intro g hg
-    change log d < |radial g| at hg
-    rw [radial_eq, abs_div, abs_of_pos hsqrt, lt_div_iff₀ hsqrt] at hg
-    have he : θ * d / 4 = log d * √d := by
-      unfold θ
-      field_simp
-      rw [sq_sqrt hp.le]
-    rw [Set.mem_ofPred_eq, he]
-    exact hg.le
-  · have he : θ^2 * d / 256 = log d ^2 / 16 := by
-      unfold θ
-      rw [div_pow, sq_sqrt hp.le]
-      field_simp
-      ring
-    rw [he]
-    have h : -(log d ^2 / 16) ≤ -(4 * log d) := by nlinarith
-    refine (mul_le_mul_of_nonneg_left (exp_le_exp.mpr h) (by norm_num : (0:ℝ) ≤ 2)).trans_eq ?_
-    rw [exp_neg, show 4 * log d = (↑(4:ℕ):ℝ) * log d by norm_num,
-      exp_nat_mul, exp_log hp, div_eq_mul_inv]
-
-private lemma radial_max_bound (hd : 1 ≤ d) (hl : 64 ≤ log d)
-    (hs : 4 * log d / √d ≤ 1) (hm : (m:ℝ) ≤ (d:ℝ)^2) :
-    stdGaussianSample d m {v | ¬ ∀ i, |radial (v i)| ≤ log d} ≤
-      ENNReal.ofReal (2 / (d:ℝ)^2) := by
-  let S := {g : Fin d → ℝ | log d < |radial g|}
-  have hS : MeasurableSet S := measurableSet_lt measurable_const
-    (show Measurable (@radial d) by unfold radial dotProduct; fun_prop).abs
-  have hsub : {v : Fin m → Fin d → ℝ | ¬ ∀ i, |radial (v i)| ≤ log d} ⊆
-      ⋃ i, (fun v : Fin m → Fin d → ℝ => v i) ⁻¹' S := by
-    intro v hv
-    obtain ⟨i,hi⟩ := not_forall.mp hv
-    exact Set.mem_iUnion.mpr ⟨i,not_le.mp hi⟩
-  refine (measure_mono hsub).trans ((measure_iUnion_fintype_le _ _).trans ?_)
-  have h (i : Fin m) : stdGaussianSample d m ((fun v => v i) ⁻¹' S) =
-      stdGaussianPoint d S :=
-    (measurePreserving_eval (fun _ : Fin m => stdGaussianPoint d) i).measure_preimage
-      hS.nullMeasurableSet
-  simp only [h, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  refine (mul_le_mul_right (one_radius_bound hd hl hs) (m:ℝ≥0∞)).trans ?_
-  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
-  apply ENNReal.ofReal_le_ofReal
-  refine (mul_le_mul_of_nonneg_right hm (show 0 ≤ 2/(d:ℝ)^4 by positivity)).trans_eq ?_
-  have hne : (d:ℝ) ≠ 0 := by positivity
-  field_simp
 
 /-- Every normalized strict separator satisfies the same dual bound. -/
 def PairingBound (v : Fin m → Fin d → ℝ) (C : ℝ) : Prop :=

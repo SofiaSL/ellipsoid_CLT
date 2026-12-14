@@ -3,7 +3,7 @@
 How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
 This repository proves the limiting distribution of that number in Lean 4.
 
-[Challenge](challenge.lean) · [Solution](solution.lean) · [Proof outline (PDF)](docs/proof-outline.pdf) · [Interactive proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
+[Challenge](challenge.lean) · [Solution](solution.lean) · [Machinascript (PDF)](research/manuscript/machinascript.pdf) · [Interactive proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
 
 ## The theorem
 
@@ -30,9 +30,10 @@ prefix, the center and the variance. The solution applies the
 The default build uses the files under [Ellipsoid](Ellipsoid/). Start at
 [the final step](Ellipsoid/CLT.lean) and follow the argument back through
 [the fitting profile](Ellipsoid/CLT/rank_one_upper.lean).
-[The proof guide](docs/overview.md) connects the main reductions to the
-[73-page machinascript](research/manuscript/machinascript.pdf), whose numbered
-results the [proof map](https://sofia.lc/blog/ellipsoid_blueprint/) cites card by card.
+The [Lean dependency guide](docs/overview.md) explains how the formal proof
+corresponds to the [machinascript](research/manuscript/machinascript.pdf).
+The [proof map](https://sofia.lc/blog/ellipsoid_blueprint/) uses the
+machinascript’s statement numbers to connect Lean declarations to the proof.
 The earlier development remains available in the checkout for comparison.
 
 ## Reading off fitting probabilities
@@ -71,7 +72,7 @@ centering correction and the Gaussian fluctuations.
 
 - [Machinascript](research/manuscript/machinascript.pdf) gives the full proof with [LaTeX source](research/manuscript/machinascript.tex).
 - [Proof guide](docs/critical-clt.md) explains how the estimates fit together.
-- [Proof outline](docs/proof-outline.pdf) gives a three-page account with [LaTeX source](docs/proof-outline.tex).
+- [Lean dependency guide](docs/overview.md) explains where the formal argument takes a different route.
 - [Module index](docs/module-index.md) links the Lean files used by the proof.
 
 ## Credit

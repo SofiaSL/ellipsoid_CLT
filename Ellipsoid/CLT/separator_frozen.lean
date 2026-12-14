@@ -10,9 +10,6 @@ open Offset TighterWindow
 
 variable {d m : ℕ} {v x : Fin m → Point d} {H : Finset (Fin m)}
 
-def redraw (H : Finset (Fin m)) (v x : Fin m → Point d) (r : Fin m) :=
-  if r ∈ H then v r else x r
-
 theorem headSphere_redraw (H : Finset (Fin m)) (v x : Fin m → Point d) :
     headSphere (redraw H v x) H = headSphere v H := by
   ext B

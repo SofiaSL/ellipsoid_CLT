@@ -50,7 +50,9 @@ def source_digest(clt=False):
 
 
 def load_catalog():
-    return json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
+    catalog = json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
+    check_manuscript(catalog)
+    return catalog
 
 
 def declaration_source(entry, record=None):
@@ -82,7 +84,7 @@ def declaration_source(entry, record=None):
 def markup(text):
     safe = escape(text)
     safe = re.sub(r"\^\(([^()<>]+)\)", r"<sup>\1</sup>", safe)
-    safe = re.sub(r"(μ|I)_([A-Za-z]+)", r"\1<sub>\2</sub>", safe)
+    safe = re.sub(r"(μ|I|n|N|Z|δ)_([A-Za-z]+)", r"\1<sub>\2</sub>", safe)
     return safe
 
 
@@ -128,47 +130,123 @@ def status(entry, record):
     return "checked", "Checked definition" if entry["kind"] == "Definition" else "Kernel checked"
 
 
-def manuscript_labels():
-    """Map each label of the machinascript to its number and page, read from the LaTeX aux file.
+def manuscript_digests():
+    tex = MANUSCRIPT_SOURCE.read_bytes().replace(b"\r\n", b"\n")
+    pdf = MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes()
+    return {"sourceDigest": hashlib.sha256(tex).hexdigest(),
+            "pdfDigest": hashlib.sha256(pdf).hexdigest()}
 
-    The aux file is a build product. Without it, only the existence of each label is checked.
-    """
+
+def manuscript_index(aux):
+    """Read the numbered statements, their pages and their sections from the compiled manuscript."""
+    if aux.with_suffix(".pdf").read_bytes() != MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes():
+        raise ValueError("The PDF next to the .aux differs from the manuscript PDF.")
     labels = set(re.findall(r"\\label\{([^}]*)\}", MANUSCRIPT_SOURCE.read_text(encoding="utf-8")))
+    # Explicitly tagged equations have an extra brace around their number.
+    pattern = r"^\\newlabel\{([^}]+)\}\{\{\{?([^{}]+)\}?\}\{(\d+)\}\{(.*)\}\{([^{}]+)\}\{\}\}$"
+    refs = {}
+    for match in re.finditer(pattern, aux.read_text(encoding="utf-8"), re.MULTILINE):
+        label, number, page, title, anchor = match.groups()
+        if label not in labels:
+            raise ValueError(f"Unexpected compiled label {label!r}. Recompile the manuscript.")
+        if label in refs:
+            raise ValueError(f"Duplicate manuscript label {label!r}")
+        kind = REF_KINDS[label.split(":", 1)[0]]
+        if kind in {"Theorem", "Corollary", "Proposition", "Lemma"} and anchor != f"{kind.lower()}.{number}":
+            raise ValueError(f"Statement type or number disagrees with {label!r} in the compiled manuscript.")
+        if anchor.startswith("appendix."):
+            kind = "Appendix"
+        ref = f"Equation ({number})" if kind == "Equation" else f"{kind} {number}"
+        item = {"ref": ref, "page": int(page)}
+        if not anchor.startswith(("AMS.", "equation.", "subsection.")):
+            # A few appendix headings include citations or TeX accents.
+            title = re.sub(r";\s*\\cite\s*\{[^}]+\}", "", title)
+            item["title"] = title.replace(r"\'e", "é").replace("--", "–")
+        refs[label] = item
+    if labels != refs.keys():
+        missing = sorted(labels - refs.keys())
+        raise ValueError(f"Unresolved manuscript labels {missing}. Recompile the manuscript.")
+    return {**manuscript_digests(), "references": refs}
+
+
+def sync_manuscript(aux):
+    catalog = json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
+    index = manuscript_index(aux)
+    catalog["manuscriptIndex"] = index
+    for chapter in catalog["chapters"]:
+        for entry in chapter["declarations"]:
+            label = entry["manuscript"]["label"]
+            if label not in index["references"]:
+                raise ValueError(f"Unknown manuscript label {label!r} for {entry['name']}")
+            item = index["references"][label]
+            entry["manuscript"] = {"label": label, "ref": item["ref"], "page": item["page"]}
+    publish("catalog.json", (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode())
+    print("Synchronized the manuscript index and card references. Replay the blueprint to refresh the audit.")
+
+
+def check_manuscript(catalog):
+    """The replay archive has the TeX and PDF but does not require a local LaTeX installation."""
+    index = catalog.get("manuscriptIndex", {})
+    fix = "Compile the manuscript and run python3 ellipsoid_blueprint/build.py --sync-manuscript."
+    if any(index.get(k) != v for k, v in manuscript_digests().items()):
+        raise ValueError(f"The manuscript source or PDF has changed. {fix}")
     aux = MANUSCRIPT_SOURCE.with_suffix(".aux")
-    resolved = {}
-    if aux.exists():
-        for match in re.finditer(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}\{([^}]*)\}",
-                                 aux.read_text(encoding="utf-8", errors="replace")):
-            resolved[match.group(1)] = (match.group(2), int(match.group(3)))
-    return labels, resolved
-
-
-MANUSCRIPT_LABELS = None
+    if aux.exists() and manuscript_index(aux) != index:
+        raise ValueError(f"The manuscript index differs from the compiled labels. {fix}")
+    for chapter in catalog["chapters"]:
+        for entry in chapter["declarations"]:
+            item = entry["manuscript"]
+            resolved = index["references"].get(item["label"])
+            if not resolved or any(item.get(key) != resolved[key] for key in ("ref", "page")):
+                raise ValueError(f"Stale manuscript reference for {entry['name']}. {fix}")
 
 
 def manuscript_reference(entry):
-    global MANUSCRIPT_LABELS
-    if MANUSCRIPT_LABELS is None:
-        MANUSCRIPT_LABELS = manuscript_labels()
-    labels, resolved = MANUSCRIPT_LABELS
-    item = entry.get("manuscript") or {}
-    label, ref, page = item.get("label"), item.get("ref"), item.get("page")
-    name = entry["name"]
-    if label not in labels:
-        raise ValueError(f"Unknown manuscript label {label!r} for {name}")
-    if type(page) is not int or page < 1 or not isinstance(ref, str):
-        raise ValueError(f"Invalid manuscript reference for {name}")
-    kind = REF_KINDS[label.split(":", 1)[0]]
-    if label in resolved:
-        number, actual = resolved[label]
-        expected = f"{kind} ({number})" if kind == "Equation" else f"{kind} {number}"
-        if (ref, page) != (expected, actual):
-            raise ValueError(f"Stale manuscript reference for {name}: catalog has {ref}, p. {page}; "
-                             f"the manuscript has {expected}, p. {actual}")
-    return ref, page
+    return entry["manuscript"]["ref"], entry["manuscript"]["page"]
 
 
-def render_entry(entry, record, lookup, number):
+def card_title(entry):
+    return escape(f'{entry["manuscript"]["ref"]} · {entry["title"]}')
+
+
+def render_index(catalog):
+    """Keep every manuscript statement visible, independently of the selection for Lean replay."""
+    cards = {}
+    for chapter in catalog["chapters"]:
+        for entry in chapter["declarations"]:
+            label = entry["manuscript"]["label"]
+            cards.setdefault(label, []).append(f'<a href="#{tag_id(entry)}">{escape(entry["title"])}</a>')
+    groups = []
+    count = linked = 0
+    for label, item in catalog["manuscriptIndex"]["references"].items():
+        ref, page = escape(item["ref"]), item["page"]
+        title = escape(item.get("title", ""))
+        if label.startswith("sec:") and title:
+            groups.append((f"{ref} · {title}", []))
+            continue
+        if not title and label not in cards:
+            continue
+        if title:
+            count += 1
+            linked += int(label in cards)
+        lean = ""
+        if label in cards:
+            lean = '<div class="index-cards">Lean · ' + " · ".join(cards[label]) + '</div>'
+        caption = f" · {title}" if title else ""
+        groups[-1][1].append(f'<li><a href="{MANUSCRIPT}#page={page}"><strong>{ref}</strong>'
+                             f'{caption} (p. {page})</a>{lean}</li>')
+    sections = "".join(f'<details><summary>{title}</summary><ul>{"".join(rows)}</ul></details>'
+                       for title, rows in groups)
+    return f"""<section id="manuscript" class="chapter index"><h2>Manuscript index</h2>
+<p>Each of the {count} numbered statements links to its page in the PDF. This guide lists selected
+Lean declarations under {linked} of them and under the equations used for definitions. Statements
+without a card can still occur in the formal proof.</p>
+<label for="reference-search" hidden>Find a statement by number or title
+<input id="reference-search" type="search" placeholder="Lemma 6.18" autocomplete="off"></label>
+<p id="reference-empty" hidden role="status">No matching statement.</p>{sections}</section>"""
+
+
+def render_entry(entry, record, lookup):
     state, label = status(entry, record)
     start, end, code = declaration_source(entry, record)
     name = escape(entry["name"])
@@ -186,11 +264,10 @@ def render_entry(entry, record, lookup, number):
     note = "Reading the definition" if entry["kind"] == "Definition" else "Proof outline"
     ref, page = manuscript_reference(entry)
     return f'''<article class="theorem" id="{tag_id(entry)}">
-<div class="card-heading"><h3><span class="num">{number}</span> {escape(entry["title"])}</h3>
+<div class="card-heading"><h3><a class="num" href="{MANUSCRIPT}#page={page}">{escape(ref)} <small>(p. {page})</small></a> {escape(entry["title"])}</h3>
 <span class="state {state}">{escape(label)}</span></div>
 <p>{markup(entry["description"])}</p>
-<details><summary>{note}</summary><p>{markup(entry["proof"])}</p>
-<p><a href="{MANUSCRIPT}#page={page}">Manuscript, {escape(ref)} (p. {page})</a></p></details>
+<details><summary>{note}</summary><p>{markup(entry["proof"])}</p></details>
 <details class="formal"><summary>Inspect the Lean declaration</summary>
 <p><code class="fullname">{name}</code></p>{axiom_text}{deps}{kernel_type}
 <details><summary>Lean source · {escape(entry["file"])}, lines {start}–{end}</summary>
@@ -199,7 +276,7 @@ def render_entry(entry, record, lookup, number):
 
 
 def filtered_links(record, lookup):
-    return [f'<a href="#{tag_id(lookup[n])}">{escape(lookup[n]["title"])}</a>'
+    return [f'<a href="#{tag_id(lookup[n])}">{card_title(lookup[n])}</a>'
             for n in record["dependencies"] if n in lookup]
 
 
@@ -220,7 +297,7 @@ def diagram_positions(nodes):
             users = uses[name]
             return (sum(positions[n][1] for n in users) / len(users) if users else 0, order[name])
         for j, name in enumerate(sorted(layer, key=key)):
-            positions[name] = (22 + depth * 269, 42 + j * 106)
+            positions[name] = (22 + depth * 269, 42 + j * 126)
         remaining.difference_update(layer)
         depth += 1
     return positions
@@ -229,7 +306,7 @@ def diagram_positions(nodes):
 def full_diagram(nodes):
     positions = diagram_positions(nodes)
     width = max(x for x, _ in positions.values()) + 226
-    height = max(y for _, y in positions.values()) + 105
+    height = max(y for _, y in positions.values()) + 125
     by_name = {n["name"]: n for n in nodes}
     shown = {n["state"] for n in nodes}
     legend_names = {"checked": "Checked result", "definition": "Checked definition",
@@ -246,12 +323,12 @@ def full_diagram(nodes):
                 # Route edges that span several columns above the intervening cards.
                 rail = 8 + (detour % 5) * 6
                 detour += 1
-                path = (f"M {start} {dy+41} H {start-18} V {rail} "
-                        f"H {end+18} V {y+41} H {end}")
+                path = (f"M {start} {dy+51} H {start-18} V {rail} "
+                        f"H {end+18} V {y+51} H {end}")
             else:
                 bend = (start - end) * .55
-                path = (f"M {start} {dy+41} C {start-bend} {dy+41}, "
-                        f"{end+bend} {y+41}, {end} {y+41}")
+                path = (f"M {start} {dy+51} C {start-bend} {dy+51}, "
+                        f"{end+bend} {y+51}, {end} {y+51}")
             edges.append(f'<path class="edge" data-from="{by_name[dep]["id"]}" data-to="{n["id"]}" '
                          f'd="{path}" marker-end="url(#graph-arrow)"/>')
         lines = textwrap.wrap(n["title"], width=27, break_long_words=False)
@@ -259,10 +336,11 @@ def full_diagram(nodes):
                          for i, line in enumerate(lines))
         state_text = "Additional axiom" if n["state"] == "open" else n["label"]
         boxes.append(f'<a class="map-node {n["state"]}" data-node="{n["id"]}" href="#{n["id"]}" '
-                     f'transform="translate({x} {y})"><title>{escape(n["name"])} — {escape(n["label"])}</title>'
-                     '<rect width="205" height="82" rx="6"/>'
-                     f'<text class="map-title" y="{25 if len(lines)<3 else 17}">{tspans}</text>'
-                     f'<text class="map-state" x="11" y="71">{escape(state_text)}</text></a>')
+                     f'transform="translate({x} {y})"><title>{escape(n["name"])} — {escape(n["ref"])} — {escape(n["label"])}</title>'
+                     '<rect width="205" height="102" rx="6"/>'
+                     f'<text class="map-ref" x="11" y="18">{escape(n["ref"])}</text>'
+                     f'<text class="map-title" y="{45 if len(lines)<3 else 37}">{tspans}</text>'
+                     f'<text class="map-state" x="11" y="91">{escape(state_text)}</text></a>')
     return f'''<div class="map-toolbar"><strong>All selected declarations</strong>
 <div class="map-zoom" hidden><button type="button" data-zoom="out" aria-label="Zoom out">−</button>
 <button type="button" data-zoom="reset">100%</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button>
@@ -303,8 +381,9 @@ def graph(chapters, lookup, records):
             if state == "pending":
                 label = e["kind"]
             data.append({"name": e["name"], "title": e["title"], "id": tag_id(e),
-                         "chapter": c["title"], "needs": children, "state": state, "label": label})
-            table.append(f'<li><a href="#{tag_id(e)}">{escape(e["title"])}</a> — ' +
+                         "chapter": c["title"], "ref": e["manuscript"]["ref"], "needs": children,
+                         "state": state, "label": label})
+            table.append(f'<li><a href="#{tag_id(e)}">{card_title(e)}</a> — ' +
                          (", ".join(filtered_links(row, lookup)) or "no selected prerequisite") + '</li>')
     packed = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     return f'''<p>{explanation}</p>{full_diagram(data)}
@@ -312,6 +391,19 @@ def graph(chapters, lookup, records):
 <select id="target"></select><div id="neighbours" aria-live="polite"></div></div>
 <details><summary>All selected dependency edges</summary><ul class="edges">{"".join(table)}</ul></details>
 <script type="application/json" id="graph-data">{packed}</script>'''
+
+
+def check_reachability(main, rows, field):
+    reachable, todo = set(), [main]
+    while todo:
+        name = todo.pop()
+        if name not in rows:
+            raise ValueError(f"Missing declaration in the proof map: {name}")
+        if name not in reachable:
+            reachable.add(name)
+            todo.extend(rows[name][field])
+    if reachable != rows.keys():
+        raise ValueError(f"Unconnected proof steps: {sorted(rows.keys() - reachable)}")
 
 
 def render(catalog, audit, digest, require_complete):
@@ -323,16 +415,7 @@ def render(catalog, audit, digest, require_complete):
     main = catalog["main"]
     if [e["name"] for e in entries if e["kind"] == "Main theorem"] != [main]:
         raise ValueError("The catalog must designate one main theorem")
-    reachable, todo = set(), [main]
-    while todo:
-        name = todo.pop()
-        if name not in lookup:
-            raise ValueError(f"Missing declaration in the proof map: {name}")
-        if name not in reachable:
-            reachable.add(name)
-            todo.extend(lookup[name]["needs"])
-    if reachable != lookup.keys():
-        raise ValueError(f"Unconnected proof steps: {sorted(lookup.keys() - reachable)}")
+    check_reachability(main, lookup, "needs")
     if audit and audit.get("sourceDigest") != digest:
         raise ValueError("Audit and current source digests differ. Replay the sources before rebuilding.")
     catalog_digest = hashlib.sha256((HERE/"catalog.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
@@ -349,16 +432,20 @@ def render(catalog, audit, digest, require_complete):
             raise ValueError("Audit row is missing its kernel axiom or dependency list")
     if (audit or require_complete) and records.keys() != lookup.keys():
         raise ValueError("A complete replay of every catalog declaration is required")
-    links = [(c["id"], c["title"]) for c in chapters] + [("dependencies", "Dependency graph"), ("sources", "Sources and replay")]
+    if require_complete:
+        check_reachability(main, records, "dependencies")
+    links = [(c["id"], c["title"]) for c in chapters] + [
+        ("dependencies", "Dependency graph"), ("manuscript", "Manuscript index"), ("sources", "Sources and replay")
+    ]
     nav = "".join(f'<a href="#{key}">{escape(title)}</a>' for key, title in links)
     blocks = []
     for i, c in enumerate(chapters):
-        cards = "".join(render_entry(e, records.get(e["name"]), lookup, f"{i+1}.{j+1}")
-                        for j, e in enumerate(c["declarations"]))
+        cards = "".join(render_entry(e, records.get(e["name"]), lookup)
+                        for e in c["declarations"])
         prev = f'<a href="#{chapters[i-1]["id"]}">← Previous chapter</a>' if i else ""
         nxt = links[i+1][0]
         blocks.append(f'''<section class="chapter" id="{c["id"]}">
-<h2>{i+1} {escape(c["title"])}</h2><p class="lead">{markup(c["lead"])}</p>{cards}
+<h2>{escape(c["title"])}</h2><p class="lead">{markup(c["lead"])}</p>{cards}
 <nav class="pager" aria-label="Chapter navigation">{prev}<a href="#top">Blueprint</a>
 <a href="#{nxt}">{'Next chapter' if i+1 < len(chapters) else 'Dependency graph'} →</a></nav></section>''')
     states = Counter(status(e, records.get(e["name"]))[0] for e in entries)
@@ -395,11 +482,15 @@ def render(catalog, audit, digest, require_complete):
 <div class="formula" aria-label="Limiting distribution">
 <div>(<i>N<sub>d</sub></i> − <i>μ<sub>d</sub></i>) / <i>d</i> &nbsp;⇒&nbsp; 𝒩(0, <i>σ</i>²)</div>
 <div><i>μ<sub>d</sub></i> = <i>d</i>(<i>d</i> + 1)/4 − <i>κd</i>, &nbsp; <i>κ</i> = 352/(225π²), &nbsp; <i>σ</i>² = 4/π² − 1/4</div></div>
-<p><a href="#{tag_id(lookup[main])}">Read the theorem</a> · <a href="#dependencies">Explore its proof</a> · <a href="{MANUSCRIPT}">Manuscript (PDF)</a></p>
+<p><a href="#{tag_id(lookup[main])}">Read the theorem</a> · <a href="#dependencies">Explore its proof</a> · <a href="#manuscript">Statement index</a> · <a href="{MANUSCRIPT}">Manuscript (PDF)</a></p>
+<p>Card numbers link to the corresponding statement or equation in the manuscript. Several Lean
+declarations can support one statement. The chapter order follows the Lean proof, and a kernel check
+applies to the displayed Lean declaration. The proof notes explain differences in formulation.</p>
 <div class="summary"><span>{len(chapters)} chapters · {len(entries)} selected declarations</span><span>{count}</span></div>
 </header><nav class="mobile" aria-label="Chapter list"><details><summary>Chapters and dependencies</summary>{nav}</details></nav>
 {"".join(blocks)}
 <section class="chapter" id="dependencies"><h2>Dependency graph</h2>{graph_html}</section>
+{render_index(catalog)}
 <section class="chapter" id="sources"><h2>Sources and replay</h2>
 <p>The main declaration is <a href="{source_url(lookup[main]['file'])}"><code class="fullname">{escape(main)}</code></a>.
 Each card includes the Lean source and links to the numbered result of the <a href="{MANUSCRIPT}">manuscript</a> that it formalizes or supports.
@@ -430,7 +521,13 @@ def main():
     parser.add_argument("--digest", action="store_true", help="print the digest used by the replay report")
     parser.add_argument("--require-complete", action="store_true",
                         help="require matching audit rows for all catalog entries")
+    parser.add_argument("--sync-manuscript", nargs="?", type=Path, metavar="AUX",
+                        const=MANUSCRIPT_SOURCE.with_suffix(".aux"),
+                        help="update the catalog from the matching LaTeX .aux file before replay")
     args = parser.parse_args()
+    if args.sync_manuscript:
+        sync_manuscript(args.sync_manuscript)
+        return
     path = HERE/"audit.json"
     audit = json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else {}
     digest = source_digest(clt=audit.get("cltOnly", False))

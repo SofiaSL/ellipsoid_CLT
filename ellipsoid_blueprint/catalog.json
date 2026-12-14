@@ -41,9 +41,9 @@
           "proof": "The manuscript uses standard Gaussian vectors gᵢ. Lean takes vᵢ = gᵢ/√d. If X fits the gᵢ, then Λ = dX fits the vᵢ. This correspondence preserves every prefix event in positive dimension.",
           "needs": [],
           "manuscript": {
-            "label": "eq:fit",
-            "ref": "Equation (1.1)",
-            "page": 1
+            "label": "thm:main",
+            "ref": "Theorem 1.1",
+            "page": 2
           }
         },
         {
@@ -69,8 +69,8 @@
           "proof": "Only the prefixes of length at most n_d enter the definition of N_d. For each fixed x the integer just above μ_d + dx is at most n_d for all sufficiently large d.",
           "needs": [],
           "manuscript": {
-            "label": "eq:constants",
-            "ref": "Equation (1.2)",
+            "label": "thm:main",
+            "ref": "Theorem 1.1",
             "page": 2
           }
         },
@@ -137,7 +137,7 @@
           "title": "The displacement coefficient",
           "kind": "Definition",
           "description": "The coefficient of the linear displacement is κ = 352/(225π²).",
-          "proof": "At level four the angular correction accumulates over about d²/4 rows.",
+          "proof": "Lean names this coefficient kappaT. Its auxiliary kappa belongs to a different centering. At level four the angular correction accumulates over about d²/4 rows.",
           "needs": [],
           "manuscript": {
             "label": "eq:constants",
@@ -150,12 +150,12 @@
           "file": "Ellipsoid/CLT/coefficient.lean",
           "title": "Why half the drift appears",
           "kind": "Proof step",
-          "description": "At trace level four the drift 𝔡(4) satisfies 𝔡(4)/2 = 352/(225π²).",
-          "proof": "Each row contributes a correction of 2𝔡(4)/d to the loss. The number j of exposed rows divided by d² tends to 1/4. On the scale d the accumulated correction is therefore 𝔡(4)/2. The Lean identity evaluates this constant.",
+          "description": "At trace level four the drift 𝔟(4) satisfies 𝔟(4)/2 = 352/(225π²).",
+          "proof": "Each row contributes a correction of 2𝔟(4)/d to the loss. The number j of exposed rows divided by d² tends to 1/4. On the scale d the accumulated correction is therefore 𝔟(4)/2. The Lean identity evaluates this constant.",
           "manuscript": {
-            "label": "sec:p43",
-            "ref": "Section 7.1",
-            "page": 63
+            "label": "prop:surplus-clt",
+            "ref": "Proposition 7.2",
+            "page": 69
           },
           "needs": [
             "EllipsoidFitting.CriticalCLT.kappaT"
@@ -167,7 +167,7 @@
           "title": "Center of the fluctuation",
           "kind": "Definition",
           "description": "The center is μ_d = δ_d − κd, where δ_d = d(d + 1)/4 is the initial statistical dimension and κ = 352/(225π²).",
-          "proof": "The first term is half the dimension of the real symmetric matrix space. The expression is evaluated in the reals.",
+          "proof": "Lean calls this quantity sectionCenter. The proof also uses an auxiliary center and proves that adding d times sectionShift gives sectionCenter.",
           "needs": [
             "EllipsoidFitting.CriticalCLT.kappaT"
           ],
@@ -226,7 +226,7 @@
           "manuscript": {
             "label": "lem:integrated-correction",
             "ref": "Lemma 3.9",
-            "page": 18
+            "page": 20
           }
         },
         {
@@ -240,7 +240,7 @@
           "manuscript": {
             "label": "lem:monomial-functional",
             "ref": "Lemma 3.11",
-            "page": 19
+            "page": 21
           }
         },
         {
@@ -256,7 +256,7 @@
           "manuscript": {
             "label": "lem:mixed-trace-identity",
             "ref": "Lemma 3.12",
-            "page": 21
+            "page": 23
           }
         },
         {
@@ -264,12 +264,12 @@
           "file": "Ellipsoid/CLT/level_profile.lean",
           "title": "The drift at any trace level",
           "kind": "Proof step",
-          "description": "At level a the integral of the limiting angular correction over the positive ray equals 𝔡(a).",
+          "description": "At trace level a the limiting angular correction integrates to 𝔟(a) = 8((a − 4)² + 88/25)/(9π²) on the positive ray.",
           "proof": "Expand the signed polynomial into a finite sum. Each term gives an integrable Gaussian mode. Evaluate the sum with both rays included in the normalization.",
           "manuscript": {
-            "label": "lem:one-cut",
-            "ref": "Lemma 3.1",
-            "page": 13
+            "label": "lem:integrated-correction",
+            "ref": "Lemma 3.9",
+            "page": 20
           },
           "needs": [
             "EllipsoidFitting.CriticalCLT.RowVariation.monomial_weight"
@@ -289,7 +289,7 @@
           "manuscript": {
             "label": "lem:transform-tails",
             "ref": "Lemma 3.7",
-            "page": 17
+            "page": 19
           }
         },
         {
@@ -297,12 +297,12 @@
           "file": "Ellipsoid/CLT/late_scalar.lean",
           "title": "The small radius estimate",
           "kind": "Proof step",
-          "description": "Write r = √δ/d for a cone of statistical dimension δ. When r is small and the probe radius lies between r/2 and 2r, the normalized correction differs from 𝔡(a) by at most 1/((log d)¹⁸ r²) under the trace bounds.",
+          "description": "Write r = √δ/d for a cone of statistical dimension δ. When r is small and the probe radius lies between r/2 and 2r, the normalized correction differs from 𝔟(a) by at most 1/((log d)¹⁸ r²) under the trace bounds.",
           "proof": "Rescale the probe and projection separately. The two traces with three projection factors enter multiplied by the radius scale. Bound those products, the lower moments and the pure probe errors in the signed formula. The fourth projection moment has already canceled.",
           "manuscript": {
             "label": "cor:late-scalar-error",
             "ref": "Corollary 3.13",
-            "page": 21
+            "page": 23
           },
           "needs": []
         },
@@ -320,7 +320,7 @@
           "manuscript": {
             "label": "cor:late-scalar-error",
             "ref": "Corollary 3.13",
-            "page": 21
+            "page": 23
           }
         },
         {
@@ -329,11 +329,11 @@
           "title": "Late rows with a cap",
           "kind": "Proof step",
           "description": "On a typical history of the exposed rows the capped cone satisfies the finite window estimate with error parameter d²/((log d)¹⁸ δ).",
-          "proof": "The operator norm cap bounds the projected direction. Remove the exceptional probes for the width and mixed traces, check the radius bounds and apply the common scalar estimate.",
+          "proof": "The cap bounds the direction of the projection. Control the radius and mixed traces, then apply the scalar estimate. This supplies the late range of the one-cut error bound in the manuscript.",
           "manuscript": {
-            "label": "cor:small-slopes",
-            "ref": "Corollary 4.10",
-            "page": 29
+            "label": "cor:verified-cut-inputs",
+            "ref": "Corollary 4.21",
+            "page": 40
           },
           "needs": [
             "EllipsoidFitting.CriticalCLT.Level.window_of_control"
@@ -347,9 +347,9 @@
           "description": "The unrestricted cone satisfies the same estimate when the dimension and mixed traces stay in the prescribed ranges.",
           "proof": "Project one Gaussian probe onto both cones. Closeness of the two projections transfers the required radius-weighted moments from the capped direction. Apply the same finite window estimate to the unrestricted projection.",
           "manuscript": {
-            "label": "prop:cap-removal",
-            "ref": "Proposition 4.15",
-            "page": 31
+            "label": "lem:unrestricted-transfer",
+            "ref": "Lemma 4.18",
+            "page": 35
           },
           "needs": [
             "EllipsoidFitting.CriticalCLT.Level.window_of_control"
@@ -369,7 +369,7 @@
           "manuscript": {
             "label": "lem:one-cut",
             "ref": "Lemma 3.1",
-            "page": 13
+            "page": 15
           }
         }
       ]
@@ -392,7 +392,7 @@
           "manuscript": {
             "label": "prop:initial-fluctuation",
             "ref": "Proposition 6.3",
-            "page": 48
+            "page": 51
           }
         },
         {
@@ -401,7 +401,7 @@
           "title": "One new row",
           "kind": "Proof step",
           "description": "The row estimate controls how the projection energy changes as the exposed constraints arrive.",
-          "proof": "Use the general fixed-level estimates at level four. Combine the average row estimate with separate bounds in the early, middle and late ranges.",
+          "proof": "Use the conditional row estimate at level four. Combine bounds for the early, middle and late ranges, and sum the resulting errors along the exposed rows.",
           "needs": [
             "EllipsoidFitting.CriticalCLT.Level.late_scalar",
             "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar",
@@ -410,9 +410,9 @@
             "EllipsoidFitting.CriticalCLT.Offset.adequate_loss_tail"
           ],
           "manuscript": {
-            "label": "lem:one-cut",
-            "ref": "Lemma 3.1",
-            "page": 13
+            "label": "cor:verified-cut-inputs",
+            "ref": "Corollary 4.21",
+            "page": 40
           }
         },
         {
@@ -420,8 +420,8 @@
           "file": "Ellipsoid/CLT/rank_one_lower.lean",
           "title": "Distribution of the surplus",
           "kind": "Proof step",
-          "description": "The dimension surplus Z_d, the normalized difference between the statistical dimension after the exposed rows and the reserved row count, has a Gaussian limit along the sample sizes used in the proof.",
-          "proof": "Telescope the one-row estimates up to the first failed bound. The accumulated drift supplies the centering shift, and the multiplier cancels the extra 1/2 in the initial variance. Gaussian concentration makes the difference between the final projection energy and its conditional mean negligible on scale d.",
+          "description": "For m = μ_d + xd + o(d), the surplus Z_d = (δ(K_j) − r)/d has a Gaussian limit of mean −x and variance σ².",
+          "proof": "Lean states the limit for every upper tail. Its parameter α uses the auxiliary center, so x = −(α + sectionShift). Stop when a bound fails and telescope the conditional characteristic functions. Their multiplier cancels 1/2 of the initial variance.",
           "needs": [
             "EllipsoidFitting.CriticalCLT.angularDrift_half",
             "EllipsoidFitting.CriticalCLT.initialEnergyCLT",
@@ -430,7 +430,7 @@
           "manuscript": {
             "label": "prop:surplus-clt",
             "ref": "Proposition 7.2",
-            "page": 63
+            "page": 69
           }
         }
       ]
@@ -451,7 +451,7 @@
           "manuscript": {
             "label": "prop:rank-one-minimax-detail",
             "ref": "Proposition 6.7",
-            "page": 50
+            "page": 55
           }
         },
         {
@@ -464,7 +464,7 @@
           "manuscript": {
             "label": "lem:common-gibbs-third",
             "ref": "Lemma 6.6",
-            "page": 49
+            "page": 53
           },
           "needs": []
         },
@@ -482,7 +482,37 @@
           "manuscript": {
             "label": "prop:rank-one-minimax-detail",
             "ref": "Proposition 6.7",
-            "page": 50
+            "page": 55
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.Soft.netGame_mean",
+          "file": "Ellipsoid/CLT/separator_gaussian_net.lean",
+          "title": "Gaussian game on finite nets",
+          "kind": "Proof step",
+          "description": "For a finite set of unit weights and a net of unit matrices, a lower bound for the Gaussian min–max gives a lower bound for the mean of the smoothed game, up to the mesh and smoothing errors.",
+          "proof": "Write the Gaussian array in orthonormal coordinates, round the maximizing matrix and bound the two smooth extrema. In the light-tail game one first bounds the width of the finite test set itself. The mesh error in this step is then zero.",
+          "needs": [],
+          "manuscript": {
+            "label": "cor:gaussian-game",
+            "ref": "Corollary 6.10",
+            "page": 56
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.Soft.game_tail",
+          "file": "Ellipsoid/CLT/separator_concentration.lean",
+          "title": "Concentration of the game",
+          "kind": "Proof step",
+          "description": "On the event that every active row has bounded length, a finite smooth minimum of maxima is unlikely to fall well below its Gaussian comparison value.",
+          "proof": "Clip large rows, control the change in expectation, then use the smooth comparison and Gaussian concentration. The estimate is for the intersection with the common row event, so a union bound incurs the row failure probability only once.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.Soft.smooth_comparison"
+          ],
+          "manuscript": {
+            "label": "lem:game-concentration",
+            "ref": "Lemma 6.11",
+            "page": 57
           }
         },
         {
@@ -490,13 +520,13 @@
           "file": "Ellipsoid/CLT/offset_loss.lean",
           "title": "One escape bound at two radii",
           "kind": "Proof step",
-          "description": "A gap between Gaussian width and a reference radius makes a small residual unlikely.",
-          "proof": "Take radius d/2 for the exposed rows. With zero shift, use the square root of the row count for the bound on a general set of directions.",
+          "description": "For sets of unit directions the escape estimate bounds the probability of a small residual when the Gaussian width is below a reference radius.",
+          "proof": "Lean uses a bounded loss and a fixed shift. Take the radius d/2 for the exposed rows or the square root of the row count for a general set with zero shift. This gives the estimates used in the CLT with different logarithmic bounds from the manuscript.",
           "needs": [],
           "manuscript": {
             "label": "thm:rank-one-escape",
             "ref": "Theorem 6.12",
-            "page": 53
+            "page": 57
           }
         },
         {
@@ -505,12 +535,12 @@
           "title": "Comparing two invariant laws",
           "kind": "Proof step",
           "description": "Ordered partial sums of eigenvalues control the mean support. The same inequality works in either orientation.",
-          "proof": "Apply the inward spectral estimate on the coupled event. Control the contribution of the exceptional set by a second moment of the source support.",
+          "proof": "Average the support over rotations and compare the resulting symmetric convex functions using the ordering of eigenvalue sums. In Lean a coupling gives that order outside an exceptional event. Use a second moment to bound the cost of this event.",
           "needs": [],
           "manuscript": {
-            "label": "prop:spectral-support-comparison",
-            "ref": "Proposition 5.1",
-            "page": 38
+            "label": "lem:invariant-support-order",
+            "ref": "Lemma 4.2",
+            "page": 26
           }
         },
         {
@@ -518,16 +548,277 @@
           "file": "Ellipsoid/CLT/inward.lean",
           "title": "A lower bound for every shift",
           "kind": "Proof step",
-          "description": "For signed unit weights on the reserved block with small coordinates, the same spectral coupling gives a lower bound on mean support at every trace shift.",
+          "description": "For signed unit weights supported on the reserved rows, the spectral coupling and the small-coordinate bound yield a lower bound on mean support, uniform over trace shifts.",
           "proof": "On the coupling event, ordered eigenvalue sums give the comparison for each shift. Apply the invariant support inequality and use the exceptional probability to bound the error. This lower bound serves both completion and exclusion.",
           "manuscript": {
             "label": "prop:spectral-support-comparison",
             "ref": "Proposition 5.1",
-            "page": 38
+            "page": 41
           },
           "needs": [
             "EllipsoidFitting.CriticalCLT.Spectral.support_comparison"
           ]
+        }
+      ]
+    },
+    {
+      "id": "separators",
+      "title": "The separating weights",
+      "lead": "A strict separator gives positive weighted residual on every admissible matrix. Its large coefficients form the head. A tail t is light if its largest squared coordinate is at most ‖t‖₂²/(Kd) for a fixed K. Write gᵢ for the m standard Gaussian rows. Lean uses the full centered adjoint A(w) = ∑ᵢ wᵢ(gᵢgᵢᵀ − I)/√d. The manuscript restricts to three off-diagonal blocks of √d A(w). Both proofs use a Gaussian game to detect the tail, then a second game to rule out a tail that is too concentrated.",
+      "declarations": [
+        {
+          "name": "EllipsoidFitting.TighterWindow.ksUpperUniform_of_frob",
+          "file": "Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean",
+          "title": "A common upper bound",
+          "kind": "Proof step",
+          "description": "For m ≤ 3d²/10, the uniform Frobenius estimate gives a constant C such that, with high probability, ‖A(w)‖_* ≤ Cd‖w‖₂ for every w. The subscript * denotes the nuclear norm.",
+          "proof": "The nuclear norm is at most √d times the Frobenius norm. One event therefore controls the cost of rounding the tail for every choice of the head.",
+          "needs": [],
+          "manuscript": {
+            "label": "lem:block-bounds",
+            "ref": "Lemma 6.17",
+            "page": 61
+          }
+        },
+        {
+          "name": "EllipsoidFitting.TighterWindow.sparseGood_of_ks44GoodLog2",
+          "file": "Ellipsoid/Library/tighter/exact_sparse_log2.lean",
+          "title": "The sparse lower bound",
+          "kind": "Proof step",
+          "description": "Under the uniform Gram and column bounds, every h supported on at most Dd log d rows satisfies ‖A(h)‖_* ≥ c√d ‖h‖₁/(log d)⁴ for large d, with D fixed and c positive.",
+          "proof": "Restrict to the support of h. The Gram estimate controls the error in testing the signs of the coefficients. The column bound controls the operator norm of the test. The resulting full-matrix estimate loses four powers of log d. The manuscript loses one for the three blocks.",
+          "needs": [],
+          "manuscript": {
+            "label": "lem:block-bounds",
+            "ref": "Lemma 6.17",
+            "page": 61
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.Light.tests_width",
+          "file": "Ellipsoid/CLT/light_width.lean",
+          "title": "Width after the head equations",
+          "kind": "Proof step",
+          "description": "Impose zero pairing with each centered measurement in a head of at most d(log d)² rows. The symmetric unit test matrices of operator norm at most 10/√d retain Gaussian width at least 3d/5 for large d.",
+          "proof": "In the full symmetric space the head removes at most one dimension per row. Project away its span and take the symmetric part. Reflection preserves the Gaussian law and bounds the operator norm. The manuscript uses the three off-diagonal blocks instead, with a smaller width lower bound.",
+          "needs": [],
+          "manuscript": {
+            "label": "lem:block-light",
+            "ref": "Lemma 6.18",
+            "page": 61
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.Light.frozen_bound",
+          "file": "Ellipsoid/CLT/light_frozen.lean",
+          "title": "Comparison with the head fixed",
+          "kind": "Proof step",
+          "description": "Fix the rows on the head and suppose the test matrices have width at least 3d/5. For a mesh δ and a net of light unit weights of size at most (1 + 2/δ)ᵐ, the probability that all rows are short yet the game misses a net point is exponentially small over the remaining rows.",
+          "proof": "When m ≤ 3d²/10 the width of any set of unit weights is at most 11d/20. The matrix width exceeds this by at least d/20. A fixed mesh and a sufficiently small coordinate cutoff leave room for the comparison and concentration errors.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.Soft.netGame_mean",
+            "EllipsoidFitting.CriticalCLT.Separator.Soft.game_tail"
+          ],
+          "manuscript": {
+            "label": "lem:block-light",
+            "ref": "Lemma 6.18",
+            "page": 61
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.Light.certify",
+          "file": "Ellipsoid/CLT/light_certificate.lean",
+          "title": "Adding back an arbitrary head",
+          "kind": "Proof step",
+          "description": "Write h for arbitrary coefficients on the head and t for a tail supported off it. If the game succeeds on the net and the upper bound holds, the nuclear norm of A(h + t) is at least d‖t‖₂/2000 for every light tail.",
+          "proof": "Round the light weights and control the resulting error by the common upper bound. Every test pairs to zero with the head measurements. Nuclear and operator norm duality convert the surviving payoff into a lower bound.",
+          "needs": [],
+          "manuscript": {
+            "label": "lem:block-light",
+            "ref": "Lemma 6.18",
+            "page": 61
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.Light.uniform",
+          "file": "Ellipsoid/CLT/light_uniform.lean",
+          "title": "Uniform detection of light tails",
+          "kind": "Proof step",
+          "description": "Suppose m ≤ 3d²/10 and the uniform upper estimate holds with high probability. For a suitable K and any fixed D > 0, the nuclear norm bound then holds with high probability for every head of size at most Dd log d and every light tail, even when selected from the data.",
+          "proof": "The event that every net point has a successful test is closed. Integrate the failure estimate over the rows on the head, sum over supports, and count the common norm failures once. The proof uses the full symmetric space throughout.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.Light.tests_width",
+            "EllipsoidFitting.CriticalCLT.Separator.Light.frozen_bound",
+            "EllipsoidFitting.CriticalCLT.Separator.Light.certify"
+          ],
+          "manuscript": {
+            "label": "lem:block-light",
+            "ref": "Lemma 6.18",
+            "page": 61
+          }
+        },
+        {
+          "name": "EllipsoidFitting.TighterWindow.exact_core",
+          "file": "Ellipsoid/Library/tighter/lower_exactifier.lean",
+          "title": "Splitting off large weights",
+          "kind": "Proof step",
+          "description": "For ‖A(w)‖_* ≤ 1, split w into a sparse head h and a tail t. The proof bounds both the scaled ℓ₁ norm of h and d‖t‖₂, then uses these bounds directly to control the pairing of w with a test vector.",
+          "proof": "Remove a coordinate whenever it violates the lightness bound. If the remainder is light, its detection estimate controls its norm independently of the head. Otherwise repeated removal makes the remainder small enough to absorb into the sparse estimate. Lean combines the decomposition and the pairing in one theorem.",
+          "needs": [],
+          "manuscript": {
+            "label": "prop:block-decomposition",
+            "ref": "Proposition 6.16",
+            "page": 60
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.dualBound_high_probability",
+          "file": "Ellipsoid/CLT/separator_dual.lean",
+          "title": "Uniform dual bound",
+          "kind": "Proof step",
+          "description": "With high probability, every weight vector whose adjoint matrix has nuclear norm at most one obeys a common bound on its pairing with every test vector.",
+          "proof": "Lean tests the full adjoint matrix. Splitting off the large coordinates gives a term proportional to (log d)⁴/√d times the largest test coordinate and a term proportional to the Euclidean norm divided by d. In the manuscript, the sparse bound costs just one power of log d after accounting for the feature normalization.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.Light.uniform",
+            "EllipsoidFitting.TighterWindow.ksUpperUniform_of_frob",
+            "EllipsoidFitting.TighterWindow.sparseGood_of_ks44GoodLog2",
+            "EllipsoidFitting.TighterWindow.exact_core"
+          ],
+          "manuscript": {
+            "label": "cor:block-duality",
+            "ref": "Corollary 6.19",
+            "page": 62
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.spread_high_probability",
+          "file": "Ellipsoid/CLT/separator_spread.lean",
+          "title": "Spread of strict separators",
+          "kind": "Proof step",
+          "description": "Normalize the sum of the absolute weights to one. Above the cutoff 1/(d^(3/2) (log d)⁴), the total absolute weight is at most C(log d)⁴/√d. The remaining weights have Euclidean norm at most C/d.",
+          "proof": "Truncate the deviations of the squared row lengths. Apply the pairing estimate to the signs of the large coefficients and then to the vector of remaining coefficients. Both tests work simultaneously for all separators.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.dualBound_high_probability"
+          ],
+          "manuscript": {
+            "label": "prop:separator-spread",
+            "ref": "Proposition 6.20",
+            "page": 63
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.sparseInterpolation_high_probability",
+          "file": "Ellipsoid/CLT/separator_correction.lean",
+          "title": "Correcting a sparse set of rows",
+          "kind": "Proof step",
+          "description": "With probability tending to one, all error vectors supported on at most d(log d)^(20002) rows admit corrections on those rows. The operator norm of the correction is bounded by a vanishing multiple of the largest absolute error.",
+          "proof": "Apply convex separation to the dual pairing bound. The manuscript uses traceless corrections. Lean includes the trace term in the measurement, so its correction solves the shifted equations directly.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.dualBound_high_probability"
+          ],
+          "manuscript": {
+            "label": "cor:sparse-correction",
+            "ref": "Corollary 6.21",
+            "page": 63
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.primalWidth_high_probability",
+          "file": "Ellipsoid/CLT/separator_primal_width.lean",
+          "title": "Width after sparse correction",
+          "kind": "Proof step",
+          "description": "The set of capped unit matrices satisfying the prescribed equations has Gaussian width at least d/2 − d/(log d)^(2500), simultaneously over the allowed sparse sets.",
+          "proof": "Start from the normalized positive part of a Gaussian probe. Add a small multiple of the identity, apply the correction and normalize again. The perturbation costs little in the expected support.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.sparseInterpolation_high_probability"
+          ],
+          "manuscript": {
+            "label": "lem:head-constrained-width",
+            "ref": "Lemma 6.23",
+            "page": 64
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.exceptional_width",
+          "file": "Ellipsoid/CLT/separator_width.lean",
+          "title": "Width of exceptional weights",
+          "kind": "Proof step",
+          "description": "Unit vectors with too much squared mass on large coordinates have Gaussian width at most d/2 − d/(32(log d)^(2200)).",
+          "proof": "Separate the coordinates of the Gaussian probe above a threshold. For the remaining coordinates, having too much mass on a small set forces a loss in the inner product.",
+          "needs": [],
+          "manuscript": {
+            "label": "lem:exceptional-weight-width",
+            "ref": "Lemma 6.24",
+            "page": 64
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.frozen_bound",
+          "file": "Ellipsoid/CLT/separator_frozen.lean",
+          "title": "Exceptional tails on a fixed head",
+          "kind": "Proof step",
+          "description": "Fix the head rows. Given the Gaussian width gap and the bounds on the net errors, the probability of a failure of the margin test with all rows of bounded length is at most exp(−t²/3200), where t is the allowed deviation.",
+          "proof": "Freeze the constraints on the head and redraw all other rows. The exceptional directions vanish on the head. The same Gaussian game and concentration estimates used for Lemma 6.18 now apply to the capped cone and the exceptional directions.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.Soft.netGame_mean",
+            "EllipsoidFitting.CriticalCLT.Separator.Soft.game_tail"
+          ],
+          "manuscript": {
+            "label": "prop:exceptional-tail",
+            "ref": "Proposition 6.22",
+            "page": 64
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.marginEstimate",
+          "file": "Ellipsoid/CLT/separator_complete.lean",
+          "title": "Testing exceptional weights",
+          "kind": "Proof step",
+          "description": "For every allowed sparse set of rows and every exceptional unit vector off that set, some capped trace-one matrix solves the sparse equations and has nonpositive weighted residual.",
+          "proof": "The corrected matrix directions have greater width than the exceptional weights. Compare the Gaussian game with the rank-one measurements and control the failure probability over all allowed sparse sets.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.primalWidth_high_probability",
+            "EllipsoidFitting.CriticalCLT.Separator.exceptional_width",
+            "EllipsoidFitting.CriticalCLT.Separator.frozen_bound"
+          ],
+          "manuscript": {
+            "label": "prop:exceptional-tail",
+            "ref": "Proposition 6.22",
+            "page": 64
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.fullSeparatorEstimate",
+          "file": "Ellipsoid/CLT/separator_complete.lean",
+          "title": "A separator on the full sample",
+          "kind": "Proof step",
+          "description": "When the capped fit fails, with high probability there is a separator with negligible total weight above the heavy-coordinate threshold.",
+          "proof": "Split a normalized separator into its largest coordinates and a remainder. A remainder with exceptional mass would admit a matrix with nonpositive score, contradicting strict separation. Lean packages the resulting bounds for sampling a reserved block.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.spread_high_probability",
+            "EllipsoidFitting.CriticalCLT.Separator.marginEstimate"
+          ],
+          "manuscript": {
+            "label": "lem:separator-tail",
+            "ref": "Lemma 6.26",
+            "page": 65
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Separator.separatorSpread",
+          "file": "Ellipsoid/CLT/separator_complete.lean",
+          "title": "A regular separator on the last block",
+          "kind": "Proof step",
+          "description": "With probability tending to one, if a strict separator exists on the reserved block, one exists there with the required norm and tail bounds.",
+          "proof": "Use invariance under row permutations to sample the reserved indices from the full separator. Control the restricted mass, its squared norm and its heavy tail, then return to the original order.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.fullSeparatorEstimate"
+          ],
+          "manuscript": {
+            "label": "prop:regular-separator",
+            "ref": "Proposition 6.25",
+            "page": 65
+          }
         }
       ]
     },
@@ -542,11 +833,11 @@
           "title": "Averaging within bins",
           "kind": "Proof step",
           "description": "For a convex objective invariant under permutations, averaging the weights in each bin can only lower its value.",
-          "proof": "The averaging matrix is doubly stochastic. Birkhoff’s theorem writes it as a convex combination of permutations, so convexity gives the inequality.",
+          "proof": "The averaging matrix is doubly stochastic. Birkhoff’s theorem writes it as a convex combination of permutations, so convexity gives the inequality used in the proof of the uniform support bound.",
           "needs": [],
           "manuscript": {
-            "label": "sec:p4",
-            "ref": "Section 2.4",
+            "label": "prop:uniform-support",
+            "ref": "Proposition 2.4",
             "page": 9
           }
         },
@@ -561,7 +852,7 @@
           "manuscript": {
             "label": "prop:uniform-support",
             "ref": "Proposition 2.4",
-            "page": 8
+            "page": 9
           }
         },
         {
@@ -572,8 +863,8 @@
           "description": "For each fixed positive margin in units of d, the probability of a dimension surplus of that size together with failure of capped completion tends to zero.",
           "proof": "A separating direction would have to spread its mass across the reserved block. The support estimate rules out such a separator on a surplus.",
           "needs": [
+            "EllipsoidFitting.CriticalCLT.Separator.separatorSpread",
             "EllipsoidFitting.CriticalCLT.Offset.adequate_loss_tail",
-            "EllipsoidFitting.CriticalCLT.Separator.Soft.smooth_comparison",
             "EllipsoidFitting.CriticalCLT.Spectral.Transport.Coupled.inward",
             "EllipsoidFitting.CriticalCLT.Spectral.binMean_jensen",
             "EllipsoidFitting.CriticalCLT.Spectral.support_fine"
@@ -581,7 +872,7 @@
           "manuscript": {
             "label": "prop:surplus-fit",
             "ref": "Proposition 2.7",
-            "page": 10
+            "page": 12
           }
         }
       ]
@@ -596,13 +887,13 @@
           "file": "Ellipsoid/CLT/joint_distance.lean",
           "title": "Three widths control two projections",
           "kind": "Proof step",
-          "description": "Projections of the same Gaussian onto two nearby cones are close in squared distance.",
+          "description": "For two fixed trace levels in the middle range, the two projections of the same Gaussian probe are close under the width hypotheses.",
           "proof": "Rescale the endpoint projections to give them equal trace contributions. Their mixture belongs to the midpoint cone. A large separation would give a midpoint objective exceeding the width bound.",
           "needs": [],
           "manuscript": {
             "label": "cor:bulk-projection-proximity",
             "ref": "Corollary 4.13",
-            "page": 30
+            "page": 33
           }
         },
         {
@@ -623,7 +914,7 @@
           "manuscript": {
             "label": "prop:level-coupling",
             "ref": "Proposition 4.11",
-            "page": 29
+            "page": 32
           }
         },
         {
@@ -631,7 +922,7 @@
           "file": "Ellipsoid/CLT/rank_one_upper.lean",
           "title": "Removing the cap",
           "kind": "Proof step",
-          "description": "The increase in statistical dimension after removing the operator constraint is negligible on the scale d, uniformly over exposed prefixes.",
+          "description": "For each fixed level, the increase in statistical dimension after removing the operator cap is negligible on the scale d, uniformly over exposed prefixes.",
           "proof": "The gap is nonnegative, so the stopped process needs only a first moment bound.",
           "needs": [
             "EllipsoidFitting.CriticalCLT.Level.Free.late_scalar",
@@ -644,7 +935,7 @@
           "manuscript": {
             "label": "prop:cap-removal",
             "ref": "Proposition 4.15",
-            "page": 31
+            "page": 34
           }
         },
         {
@@ -653,7 +944,7 @@
           "title": "Unrestricted slice estimates",
           "kind": "Proof step",
           "description": "At each fixed level the proof controls the dimension and four shifted projection energies.",
-          "proof": "Combine the coupled drift and cap removal estimates with the dimension bounds along the history of the exposed rows.",
+          "proof": "Lean combines the estimates on unrestricted sections with the coupled drift and cap removal. The bound includes each of the two signs for the quadratic and cubic perturbations.",
           "needs": [
             "EllipsoidFitting.CriticalCLT.Level.Joint.transport_limit",
             "EllipsoidFitting.CriticalCLT.Level.Joint.uncap_limit"
@@ -661,7 +952,7 @@
           "manuscript": {
             "label": "lem:unrestricted-transfer",
             "ref": "Lemma 4.18",
-            "page": 32
+            "page": 35
           }
         },
         {
@@ -674,7 +965,7 @@
           "manuscript": {
             "label": "prop:spectral-support-comparison",
             "ref": "Proposition 5.1",
-            "page": 38
+            "page": 41
           },
           "needs": [
             "EllipsoidFitting.CriticalCLT.Spectral.Transport.Coupled.inward"
@@ -690,8 +981,24 @@
           "needs": [],
           "manuscript": {
             "label": "lem:dependent-weight-comparison",
-            "ref": "Lemma 6.31",
-            "page": 62
+            "ref": "Lemma 6.28",
+            "page": 67
+          }
+        },
+        {
+          "name": "EllipsoidFitting.CriticalCLT.Offset.Score.transfer",
+          "file": "Ellipsoid/CLT/score_transfer.lean",
+          "title": "Transferring a support estimate",
+          "kind": "Proof step",
+          "description": "A bound on the deviation probability for independent Gaussian weights gives a bound for weights computed from the same rows as the matrices.",
+          "proof": "Truncate the absolute difference from the proposed center. The radius of the test set bounds the Lipschitz constant. Multiplying it by the comparison cost keeps the change small on the scale of the score.",
+          "needs": [
+            "EllipsoidFitting.CriticalCLT.Offset.Score.drift_cost_all_sizes"
+          ],
+          "manuscript": {
+            "label": "cor:dependent-support-transfer",
+            "ref": "Corollary 6.29",
+            "page": 68
           }
         },
         {
@@ -699,18 +1006,18 @@
           "file": "Ellipsoid/CLT/rank_one_upper.lean",
           "title": "A common score at three levels",
           "kind": "Proof step",
-          "description": "The same vector of row weights tests three slices of the unrestricted cone.",
-          "proof": "The shifted energies control Gaussian supports. The support comparison and a conditional resampling argument transfer those bounds to the reserved rows. The surplus law bounds the probability of a large deficit.",
+          "description": "With a sufficient deficit, one vector of row weights tests the three slices needed for a fixed signed step s.",
+          "proof": "First transfer the independent Gaussian support estimate to weights that depend on their own rows. Evaluate the score at offsets −s, 0 and 2s, using a common test at all three levels. The sign of s may be chosen either way.",
           "needs": [
-            "EllipsoidFitting.CriticalCLT.Offset.Score.drift_cost_all_sizes",
+            "EllipsoidFitting.CriticalCLT.Offset.Score.transfer",
             "EllipsoidFitting.CriticalCLT.Offset.Score.signed_width",
             "EllipsoidFitting.CriticalCLT.Offset.freeEstimate",
             "EllipsoidFitting.CriticalCLT.pilotLaw"
           ],
           "manuscript": {
-            "label": "cor:dependent-support-transfer",
-            "ref": "Corollary 6.32",
-            "page": 62
+            "label": "cor:reserved-block-score",
+            "ref": "Corollary 5.13",
+            "page": 50
           }
         },
         {
@@ -719,12 +1026,12 @@
           "title": "A chord rules out a whole ray",
           "kind": "Proof step",
           "description": "A witness at the opposite level and two upper bounds on the score exclude a fit at every nonnegative multiple of the step.",
-          "proof": "A fit has score zero. Interpolate it with the witness at minus one step. If the fit lies within two steps, the chord is too high at zero. Farther out it is too high at two steps.",
+          "proof": "The manuscript bounds a concave function using offsets −s, 0 and s. Lean treats each ray separately at −s, 0 and 2s. A fit has score zero. Interpolate it with the witness at −s. The chord violates the bound at zero for a fit within two steps and at 2s for a more distant fit.",
           "needs": [],
           "manuscript": {
             "label": "lem:three-evaluations",
             "ref": "Lemma 2.8",
-            "page": 11
+            "page": 13
           }
         },
         {
@@ -742,7 +1049,7 @@
           "manuscript": {
             "label": "prop:deficit-fit",
             "ref": "Proposition 2.10",
-            "page": 12
+            "page": 13
           }
         }
       ]
@@ -767,7 +1074,7 @@
           "manuscript": {
             "label": "prop:inputs",
             "ref": "Proposition 1.2",
-            "page": 3
+            "page": 4
           }
         },
         {
@@ -775,8 +1082,8 @@
           "file": "Ellipsoid/CLT/rank_one_upper.lean",
           "title": "Matching the two probability bounds",
           "kind": "Proof step",
-          "description": "The limiting fitting probability for the rounded sample count follows from the surplus law.",
-          "proof": "Completion and exclusion control the two sides away from zero surplus. Shrinking the margin removes the remaining interval by continuity of the Gaussian law.",
+          "description": "For m = μ_d + xd + o(d), the probability of a fit tends to Φ(−x/σ), with Φ the standard normal distribution function.",
+          "proof": "Use the surplus law together with completion and exclusion. In the auxiliary centering of the Lean theorem the resulting probability is sectionProfile α, with x = −(α + sectionShift).",
           "needs": [
             "EllipsoidFitting.CriticalCLT.fit_limit_of_pilot",
             "EllipsoidFitting.CriticalCLT.pilotCompletion",
@@ -804,5 +1111,909 @@
         }
       ]
     }
-  ]
+  ],
+  "manuscriptIndex": {
+    "sourceDigest": "eb66297255afd4d2bc6bd7aaf903204d2e98cdcaf981aa91abc5af5ffe000c6f",
+    "pdfDigest": "79f24314d7ca21e1273773cc56b8e8d0a9ed908c105b470177ed2ded2c086969",
+    "references": {
+      "sec:introduction": {
+        "ref": "Section 1",
+        "page": 1,
+        "title": "Introduction"
+      },
+      "eq:fit": {
+        "ref": "Equation (1.1)",
+        "page": 1
+      },
+      "eq:constants": {
+        "ref": "Equation (1.2)",
+        "page": 2
+      },
+      "thm:main": {
+        "ref": "Theorem 1.1",
+        "page": 2,
+        "title": "Gaussian ellipsoid fitting fluctuation"
+      },
+      "eq:main": {
+        "ref": "Equation (1.3)",
+        "page": 2
+      },
+      "eq:surplus": {
+        "ref": "Equation (1.4)",
+        "page": 3
+      },
+      "prop:inputs": {
+        "ref": "Proposition 1.2",
+        "page": 4,
+        "title": "The three inputs to the final assembly"
+      },
+      "sec:notation": {
+        "ref": "Section 1.4",
+        "page": 5
+      },
+      "sec:geometry": {
+        "ref": "Section 2",
+        "page": 6,
+        "title": "Convex geometry and the final block"
+      },
+      "sec:p1": {
+        "ref": "Section 2.1",
+        "page": 7
+      },
+      "prop:support-duality": {
+        "ref": "Proposition 2.1",
+        "page": 7,
+        "title": "Constrained support duality"
+      },
+      "eq:original1": {
+        "ref": "Equation (1)",
+        "page": 7
+      },
+      "cor:cut-residual": {
+        "ref": "Corollary 2.2",
+        "page": 7,
+        "title": "A cut and a residual test"
+      },
+      "sec:p2": {
+        "ref": "Section 2.2",
+        "page": 8
+      },
+      "lem:residual-geometry": {
+        "ref": "Lemma 2.3",
+        "page": 8,
+        "title": "Residual geometry and the free trace level"
+      },
+      "sec:p3": {
+        "ref": "Section 2.3",
+        "page": 9
+      },
+      "prop:uniform-support": {
+        "ref": "Proposition 2.4",
+        "page": 9,
+        "title": "Uniform support bound for adaptive light and heavy weights"
+      },
+      "eq:original2": {
+        "ref": "Equation (2)",
+        "page": 10
+      },
+      "sec:p4": {
+        "ref": "Section 2.4",
+        "page": 10
+      },
+      "sec:p5": {
+        "ref": "Section 2.5",
+        "page": 11
+      },
+      "lem:reference-cost": {
+        "ref": "Lemma 2.5",
+        "page": 11,
+        "title": "Reference-vector moments and adaptive tail cost"
+      },
+      "lem:flat-moment-gap": {
+        "ref": "Lemma 2.6",
+        "page": 12,
+        "title": "Moment comparison for flat unit vectors"
+      },
+      "prop:surplus-fit": {
+        "ref": "Proposition 2.7",
+        "page": 12,
+        "title": "A dimension surplus permits a fit"
+      },
+      "sec:p6": {
+        "ref": "Section 2.6",
+        "page": 13
+      },
+      "lem:three-evaluations": {
+        "ref": "Lemma 2.8",
+        "page": 13,
+        "title": "Three evaluations of a concave function"
+      },
+      "lem:signed-supremum": {
+        "ref": "Lemma 2.9",
+        "page": 13,
+        "title": "A positive factor preserves a signed supremum"
+      },
+      "prop:deficit-fit": {
+        "ref": "Proposition 2.10",
+        "page": 13,
+        "title": "A dimension deficit excludes all trace levels"
+      },
+      "sec:single": {
+        "ref": "Section 3",
+        "page": 14,
+        "title": "The effect of one additional equation"
+      },
+      "sec:p7": {
+        "ref": "Section 3.1",
+        "page": 14
+      },
+      "eq:original3": {
+        "ref": "Equation (3)",
+        "page": 15
+      },
+      "lem:one-cut": {
+        "ref": "Lemma 3.1",
+        "page": 15,
+        "title": "One rank-one equation: reusable conditional form"
+      },
+      "eq:original4": {
+        "ref": "Equation (4)",
+        "page": 16
+      },
+      "sec:p8": {
+        "ref": "Section 3.2",
+        "page": 16
+      },
+      "lem:ray-transform": {
+        "ref": "Lemma 3.2",
+        "page": 16,
+        "title": "Ray integral for one equation"
+      },
+      "lem:radial-factorization": {
+        "ref": "Lemma 3.3",
+        "page": 17,
+        "title": "Exact radial factorization"
+      },
+      "prop:transform-expansion": {
+        "ref": "Proposition 3.4",
+        "page": 17,
+        "title": "Uniform transform expansion"
+      },
+      "eq:original5": {
+        "ref": "Equation (5)",
+        "page": 17
+      },
+      "sec:p9": {
+        "ref": "Section 3.3",
+        "page": 18
+      },
+      "lem:log-determinant": {
+        "ref": "Lemma 3.5",
+        "page": 18,
+        "title": "Log-determinant expansion by projected factors"
+      },
+      "eq:original6": {
+        "ref": "Equation (6)",
+        "page": 19
+      },
+      "sec:p10": {
+        "ref": "Section 3.4",
+        "page": 19
+      },
+      "lem:radial-correction": {
+        "ref": "Lemma 3.6",
+        "page": 19,
+        "title": "Radial correction"
+      },
+      "lem:transform-tails": {
+        "ref": "Lemma 3.7",
+        "page": 19,
+        "title": "Frequency and ray tails"
+      },
+      "sec:p11": {
+        "ref": "Section 3.5",
+        "page": 20
+      },
+      "lem:exceptional-probes": {
+        "ref": "Lemma 3.8",
+        "page": 20,
+        "title": "Exceptional-probe contributions"
+      },
+      "lem:integrated-correction": {
+        "ref": "Lemma 3.9",
+        "page": 20,
+        "title": "Integrated one-equation correction"
+      },
+      "lem:homogeneous-energy-ibp": {
+        "ref": "Lemma 3.10",
+        "page": 21,
+        "title": "Gaussian integration by parts for a homogeneous energy"
+      },
+      "sec:p12": {
+        "ref": "Section 3.6",
+        "page": 21
+      },
+      "lem:monomial-functional": {
+        "ref": "Lemma 3.11",
+        "page": 21,
+        "title": "The monomial integration functional"
+      },
+      "eq:original7": {
+        "ref": "Equation (7)",
+        "page": 21
+      },
+      "sec:p13": {
+        "ref": "Section 3.7",
+        "page": 23
+      },
+      "eq:original8": {
+        "ref": "Equation (8)",
+        "page": 23
+      },
+      "lem:mixed-trace-identity": {
+        "ref": "Lemma 3.12",
+        "page": 23,
+        "title": "Scalar mixed-trace identity"
+      },
+      "eq:original9": {
+        "ref": "Equation (9)",
+        "page": 23
+      },
+      "cor:late-scalar-error": {
+        "ref": "Corollary 3.13",
+        "page": 23,
+        "title": "A sufficient late scalar error"
+      },
+      "sec:p14": {
+        "ref": "Section 3.8",
+        "page": 24
+      },
+      "prop:slope-concentration": {
+        "ref": "Proposition 3.14",
+        "page": 24,
+        "title": "Slope concentration and uniform mixed traces"
+      },
+      "eq:original10": {
+        "ref": "Equation (10)",
+        "page": 24
+      },
+      "cor:coarse-row-loss": {
+        "ref": "Corollary 3.15",
+        "page": 25,
+        "title": "Coarse row loss without a scalar test"
+      },
+      "sec:random": {
+        "ref": "Section 4",
+        "page": 25,
+        "title": "Geometry of the random sections"
+      },
+      "sec:p15": {
+        "ref": "Section 4.1",
+        "page": 25
+      },
+      "lem:directional-traces": {
+        "ref": "Lemma 4.1",
+        "page": 26,
+        "title": "Uniform directional power tests"
+      },
+      "eq:original11": {
+        "ref": "Equation (11)",
+        "page": 26
+      },
+      "lem:invariant-support-order": {
+        "ref": "Lemma 4.2",
+        "page": 26,
+        "title": "Invariant support and spectral order"
+      },
+      "sec:p16": {
+        "ref": "Section 4.2",
+        "page": 26
+      },
+      "lem:hermite-regression": {
+        "ref": "Lemma 4.3",
+        "page": 27,
+        "title": "Polynomial Gaussian components and regression"
+      },
+      "lem:shifted-energy-band": {
+        "ref": "Lemma 4.4",
+        "page": 27,
+        "title": "Shifted energy and its Gaussian pairing"
+      },
+      "eq:original12": {
+        "ref": "Equation (12)",
+        "page": 27
+      },
+      "lem:shifted-cut": {
+        "ref": "Lemma 4.5",
+        "page": 27,
+        "title": "Shifted-probe cut loss"
+      },
+      "eq:original13": {
+        "ref": "Equation (13)",
+        "page": 28
+      },
+      "sec:p17": {
+        "ref": "Section 4.3",
+        "page": 28
+      },
+      "lem:energy-transport": {
+        "ref": "Lemma 4.6",
+        "page": 29,
+        "title": "One-step perturbation transport"
+      },
+      "eq:original14": {
+        "ref": "Equation (14)",
+        "page": 30
+      },
+      "sec:p18": {
+        "ref": "Section 4.4",
+        "page": 30
+      },
+      "prop:width-band": {
+        "ref": "Proposition 4.7",
+        "page": 30,
+        "title": "The coarse width band"
+      },
+      "lem:backward-path": {
+        "ref": "Lemma 4.8",
+        "page": 30,
+        "title": "The deterministic backward perturbation path"
+      },
+      "prop:shifted-energy-transport": {
+        "ref": "Proposition 4.9",
+        "page": 31,
+        "title": "Simultaneous shifted-energy bounds"
+      },
+      "cor:small-slopes": {
+        "ref": "Corollary 4.10",
+        "page": 31,
+        "title": "Small slopes of the late random sections"
+      },
+      "sec:p19": {
+        "ref": "Section 4.5",
+        "page": 32
+      },
+      "prop:level-coupling": {
+        "ref": "Proposition 4.11",
+        "page": 32,
+        "title": "Coupling of two fixed trace levels"
+      },
+      "eq:original15": {
+        "ref": "Equation (15)",
+        "page": 32
+      },
+      "lem:midpoint-projection": {
+        "ref": "Lemma 4.12",
+        "page": 32,
+        "title": "Midpoint gain for cone projections"
+      },
+      "eq:original16": {
+        "ref": "Equation (16)",
+        "page": 32
+      },
+      "cor:bulk-projection-proximity": {
+        "ref": "Corollary 4.13",
+        "page": 33,
+        "title": "Close projections in the bulk"
+      },
+      "eq:original17": {
+        "ref": "Equation (17)",
+        "page": 33
+      },
+      "sec:p20": {
+        "ref": "Section 4.6",
+        "page": 33
+      },
+      "lem:coupled-row-loss": {
+        "ref": "Lemma 4.14",
+        "page": 33,
+        "title": "Coupled row losses"
+      },
+      "sec:p21": {
+        "ref": "Section 4.7",
+        "page": 34
+      },
+      "prop:cap-removal": {
+        "ref": "Proposition 4.15",
+        "page": 34,
+        "title": "Removal of the operator cap"
+      },
+      "lem:nearby-capped-witness": {
+        "ref": "Lemma 4.16",
+        "page": 34,
+        "title": "A nearby capped direction"
+      },
+      "eq:original18": {
+        "ref": "Equation (18)",
+        "page": 34
+      },
+      "lem:schatten-word-control": {
+        "ref": "Lemma 4.17",
+        "page": 35,
+        "title": "Schatten control from a nearby capped direction"
+      },
+      "sec:p22": {
+        "ref": "Section 4.8",
+        "page": 35
+      },
+      "lem:unrestricted-transfer": {
+        "ref": "Lemma 4.18",
+        "page": 35,
+        "title": "Transferred mean inputs for the unrestricted cone"
+      },
+      "sec:p23": {
+        "ref": "Section 4.9",
+        "page": 38
+      },
+      "prop:middle-scalar-test": {
+        "ref": "Proposition 4.19",
+        "page": 38,
+        "title": "The scalar test in the middle range"
+      },
+      "eq:original19": {
+        "ref": "Equation (19)",
+        "page": 39
+      },
+      "sec:p24": {
+        "ref": "Section 4.10",
+        "page": 39
+      },
+      "lem:rotated-traces": {
+        "ref": "Lemma 4.20",
+        "page": 39,
+        "title": "Rotation cancellation and its quantitative error"
+      },
+      "cor:verified-cut-inputs": {
+        "ref": "Corollary 4.21",
+        "page": 40,
+        "title": "Verified one-cut inputs and their summability"
+      },
+      "sec:spectral": {
+        "ref": "Section 5",
+        "page": 41,
+        "title": "Spectral comparison for the reserved equations"
+      },
+      "sec:p25": {
+        "ref": "Section 5.1",
+        "page": 41
+      },
+      "prop:spectral-support-comparison": {
+        "ref": "Proposition 5.1",
+        "page": 41,
+        "title": "Signed spectral support comparison"
+      },
+      "eq:original20": {
+        "ref": "Equation (20)",
+        "page": 41
+      },
+      "sec:p26": {
+        "ref": "Section 5.2",
+        "page": 42
+      },
+      "lem:signed-law": {
+        "ref": "Lemma 5.2",
+        "page": 42,
+        "title": "The deterministic law of a signed sum"
+      },
+      "eq:original21": {
+        "ref": "Equation (21)",
+        "page": 43
+      },
+      "lem:signed-law-expansion": {
+        "ref": "Lemma 5.3",
+        "page": 43,
+        "title": "Expansion of the signed law"
+      },
+      "sec:p27": {
+        "ref": "Section 5.3",
+        "page": 44
+      },
+      "lem:quantile-transport": {
+        "ref": "Lemma 5.4",
+        "page": 44,
+        "title": "Uniform transport of deterministic quantiles"
+      },
+      "lem:signed-spectral-edges": {
+        "ref": "Lemma 5.5",
+        "page": 44,
+        "title": "Edges of the signed rank-one spectrum"
+      },
+      "sec:p28": {
+        "ref": "Section 5.4",
+        "page": 46
+      },
+      "prop:resolvent-control": {
+        "ref": "Proposition 5.6",
+        "page": 46,
+        "title": "Uniform resolvent control"
+      },
+      "cor:quantile-control": {
+        "ref": "Corollary 5.7",
+        "page": 47,
+        "title": "Every ordered eigenvalue is localized"
+      },
+      "sec:p29": {
+        "ref": "Section 5.5",
+        "page": 47
+      },
+      "lem:trace-localization": {
+        "ref": "Lemma 5.8",
+        "page": 48,
+        "title": "Trace localization of near-fits"
+      },
+      "cor:direction-diameter": {
+        "ref": "Corollary 5.9",
+        "page": 48,
+        "title": "Small diameter of normalized directions"
+      },
+      "lem:shifted-support": {
+        "ref": "Lemma 5.10",
+        "page": 48,
+        "title": "Mean support from the two spectral slopes"
+      },
+      "eq:original22": {
+        "ref": "Equation (22)",
+        "page": 48
+      },
+      "eq:original23": {
+        "ref": "Equation (23)",
+        "page": 49
+      },
+      "sec:p30": {
+        "ref": "Section 5.6",
+        "page": 49
+      },
+      "cor:deterministic-weight-mean": {
+        "ref": "Corollary 5.11",
+        "page": 49,
+        "title": "Mean profile for every deterministic flat weight"
+      },
+      "lem:independent-random-support": {
+        "ref": "Lemma 5.12",
+        "page": 49,
+        "title": "Support with independent Gaussian weights"
+      },
+      "cor:reserved-block-score": {
+        "ref": "Corollary 5.13",
+        "page": 50,
+        "title": "The dependent reserved-block score"
+      },
+      "sec:probability": {
+        "ref": "Section 6",
+        "page": 50,
+        "title": "Probabilistic ingredients"
+      },
+      "sec:p31": {
+        "ref": "Section 6.1",
+        "page": 50
+      },
+      "lem:gaussian-traces": {
+        "ref": "Lemma 6.1",
+        "page": 50,
+        "title": "Pure Gaussian trace bounds"
+      },
+      "lem:initial-cap": {
+        "ref": "Lemma 6.2",
+        "page": 51,
+        "title": "PSD baseline and negligible initial cap"
+      },
+      "sec:p32": {
+        "ref": "Section 6.2",
+        "page": 51
+      },
+      "prop:initial-fluctuation": {
+        "ref": "Proposition 6.3",
+        "page": 51,
+        "title": "Starting positive-part fluctuation"
+      },
+      "lem:semicircle-overlap": {
+        "ref": "Lemma 6.4",
+        "page": 52,
+        "title": "Correlated semicircle overlap"
+      },
+      "lem:positive-part-coefficients": {
+        "ref": "Lemma 6.5",
+        "page": 53,
+        "title": "Positive-part coefficients and integrated variance"
+      },
+      "sec:p33": {
+        "ref": "Section 6.3",
+        "page": 53
+      },
+      "eq:original24": {
+        "ref": "Equation (24)",
+        "page": 53
+      },
+      "lem:common-gibbs-third": {
+        "ref": "Lemma 6.6",
+        "page": 53,
+        "title": "A common-weight bound for nested smooth extrema"
+      },
+      "prop:rank-one-minimax-detail": {
+        "ref": "Proposition 6.7",
+        "page": 55,
+        "title": "Rank-one to Gaussian comparison for both orders"
+      },
+      "sec:p34": {
+        "ref": "Section 6.4",
+        "page": 55
+      },
+      "cor:compact-rank-one-comparison": {
+        "ref": "Corollary 6.8",
+        "page": 55,
+        "title": "Compact rank-one comparison and independent offsets"
+      },
+      "lem:gaussian-array-comparison-detail": {
+        "ref": "Lemma 6.9",
+        "page": 56,
+        "title": "Finite Gaussian comparison and its compact-set extension"
+      },
+      "cor:gaussian-game": {
+        "ref": "Corollary 6.10",
+        "page": 56,
+        "title": "The auxiliary bilinear Gaussian game"
+      },
+      "lem:game-concentration": {
+        "ref": "Lemma 6.11",
+        "page": 57,
+        "title": "Concentration of a rank-one game"
+      },
+      "sec:p35": {
+        "ref": "Section 6.5",
+        "page": 57
+      },
+      "thm:rank-one-escape": {
+        "ref": "Theorem 6.12",
+        "page": 57,
+        "title": "Escape for arbitrary compact sets of unit matrices"
+      },
+      "eq:original25": {
+        "ref": "Equation (25)",
+        "page": 57
+      },
+      "lem:fixed-head-escape": {
+        "ref": "Lemma 6.13",
+        "page": 58,
+        "title": "Escape with a fixed spectral head"
+      },
+      "sec:p36": {
+        "ref": "Section 6.6",
+        "page": 58
+      },
+      "lem:spectral-grouping": {
+        "ref": "Lemma 6.14",
+        "page": 58,
+        "title": "Compact spectral groups with a fixed head"
+      },
+      "cor:history-escape": {
+        "ref": "Corollary 6.15",
+        "page": 60,
+        "title": "Escape for a probe-dependent candidate set"
+      },
+      "sec:p37": {
+        "ref": "Section 6.7",
+        "page": 60
+      },
+      "prop:block-decomposition": {
+        "ref": "Proposition 6.16",
+        "page": 60,
+        "title": "Three-block head–tail decomposition"
+      },
+      "eq:original26": {
+        "ref": "Equation (26)",
+        "page": 60
+      },
+      "lem:block-bounds": {
+        "ref": "Lemma 6.17",
+        "page": 61,
+        "title": "Uniform upper and sparse lower block bounds"
+      },
+      "sec:p38": {
+        "ref": "Section 6.8",
+        "page": 61
+      },
+      "lem:block-light": {
+        "ref": "Lemma 6.18",
+        "page": 61,
+        "title": "Uniform detection after imposing the head equations"
+      },
+      "sec:p39": {
+        "ref": "Section 6.9",
+        "page": 62
+      },
+      "cor:block-duality": {
+        "ref": "Corollary 6.19",
+        "page": 62,
+        "title": "Block duality"
+      },
+      "eq:original27": {
+        "ref": "Equation (27)",
+        "page": 62
+      },
+      "prop:separator-spread": {
+        "ref": "Proposition 6.20",
+        "page": 63,
+        "title": "Spread of every strict separator"
+      },
+      "eq:original28": {
+        "ref": "Equation (28)",
+        "page": 63
+      },
+      "cor:sparse-correction": {
+        "ref": "Corollary 6.21",
+        "page": 63,
+        "title": "Exact traceless correction on a prescribed head"
+      },
+      "sec:p40": {
+        "ref": "Section 6.10",
+        "page": 64
+      },
+      "prop:exceptional-tail": {
+        "ref": "Proposition 6.22",
+        "page": 64,
+        "title": "A witness against every exceptional tail"
+      },
+      "lem:head-constrained-width": {
+        "ref": "Lemma 6.23",
+        "page": 64,
+        "title": "Width after sparse exact correction"
+      },
+      "lem:exceptional-weight-width": {
+        "ref": "Lemma 6.24",
+        "page": 64,
+        "title": "A width gap for exceptional weight tails"
+      },
+      "sec:p41": {
+        "ref": "Section 6.11",
+        "page": 65
+      },
+      "prop:regular-separator": {
+        "ref": "Proposition 6.25",
+        "page": 65,
+        "title": "A regular last-block separator"
+      },
+      "lem:separator-tail": {
+        "ref": "Lemma 6.26",
+        "page": 65,
+        "title": "Full separators have negligible heavy tails"
+      },
+      "lem:measurable-separator": {
+        "ref": "Lemma 6.27",
+        "page": 66,
+        "title": "Measurable selection of a strict separator"
+      },
+      "sec:p42": {
+        "ref": "Section 6.12",
+        "page": 67
+      },
+      "lem:dependent-weight-comparison": {
+        "ref": "Lemma 6.28",
+        "page": 67,
+        "title": "Comparison with row-dependent weights"
+      },
+      "cor:dependent-support-transfer": {
+        "ref": "Corollary 6.29",
+        "page": 68,
+        "title": "Transfer of support concentration to dependent weights"
+      },
+      "sec:assembly": {
+        "ref": "Section 7",
+        "page": 68,
+        "title": "Assembly of the fluctuation theorem"
+      },
+      "sec:p43": {
+        "ref": "Section 7.1",
+        "page": 68
+      },
+      "lem:stopped-cf-recursion": {
+        "ref": "Lemma 7.1",
+        "page": 68,
+        "title": "A stopped characteristic-function iteration"
+      },
+      "prop:surplus-clt": {
+        "ref": "Proposition 7.2",
+        "page": 69,
+        "title": "The dimension-surplus fluctuation"
+      },
+      "sec:standard": {
+        "ref": "Appendix A",
+        "page": 71,
+        "title": "Standard analytic tools and their conventions"
+      },
+      "sec:matrix-standard": {
+        "ref": "Section A.1",
+        "page": 71
+      },
+      "lem:schatten": {
+        "ref": "Lemma A.1",
+        "page": 71,
+        "title": "Schatten inequalities"
+      },
+      "lem:gaussian-ibp": {
+        "ref": "Lemma A.2",
+        "page": 71,
+        "title": "Gaussian integration by parts"
+      },
+      "prop:gaussian-functional-inequalities": {
+        "ref": "Proposition A.3",
+        "page": 72,
+        "title": "Gaussian Poincaré inequality and concentration"
+      },
+      "eq:poincare": {
+        "ref": "Equation (A.1)",
+        "page": 72
+      },
+      "eq:gaussian-concentration": {
+        "ref": "Equation (A.2)",
+        "page": 72
+      },
+      "lem:lipschitz-extension": {
+        "ref": "Lemma A.4",
+        "page": 72,
+        "title": "Lipschitz extension and exceptional-set mean error"
+      },
+      "cor:projection-concentration": {
+        "ref": "Corollary A.5",
+        "page": 73,
+        "title": "Projection identities and Gaussian concentration"
+      },
+      "lem:quadratic-forms": {
+        "ref": "Lemma A.6",
+        "page": 73,
+        "title": "Gaussian quadratic-form moments and tails"
+      },
+      "eq:quadratic-tail": {
+        "ref": "Equation (A.3)",
+        "page": 74
+      },
+      "lem:euclidean-nets": {
+        "ref": "Lemma A.7",
+        "page": 74,
+        "title": "Euclidean nets"
+      },
+      "cor:gaussian-design-bounds": {
+        "ref": "Corollary A.8",
+        "page": 74,
+        "title": "Rectangular Gaussian design bounds"
+      },
+      "lem:gaussian-increment-comparison": {
+        "ref": "Lemma A.9",
+        "page": 75,
+        "title": "Gaussian increment comparison"
+      },
+      "cor:goe-norm": {
+        "ref": "Corollary A.10",
+        "page": 75,
+        "title": "Symmetric Gaussian norm bound"
+      },
+      "lem:sudakov": {
+        "ref": "Lemma A.11",
+        "page": 75,
+        "title": "Sudakov's entropy bound"
+      },
+      "eq:sudakov": {
+        "ref": "Equation (A.4)",
+        "page": 75
+      },
+      "lem:majorization": {
+        "ref": "Lemma A.12",
+        "page": 76,
+        "title": "Majorization and symmetric convex functions"
+      },
+      "lem:martingale-maximal": {
+        "ref": "Lemma A.13",
+        "page": 76,
+        "title": "Martingale square function and maximal bound"
+      },
+      "lem:freedman": {
+        "ref": "Lemma A.14",
+        "page": 76,
+        "title": "One-sided Freedman bound"
+      },
+      "eq:freedman": {
+        "ref": "Equation (A.5)",
+        "page": 77
+      }
+    }
+  }
 }

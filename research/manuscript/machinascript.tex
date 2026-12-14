@@ -4358,12 +4358,12 @@ splits over disjoint coordinates as $v=h+t$ with
 \end{proposition}
 
 \begin{lemma}[Uniform upper and sparse lower block bounds]\label{lem:block-bounds}
-In the setting of Proposition~\ref{prop:block-decomposition}, with
-probability $1-o(1)$, simultaneously for all $v$,
+In the setting of Proposition~\ref{prop:block-decomposition}, fix any
+$D_0>0$. With probability $1-o(1)$, simultaneously for all $v$,
 \[
  N(v)\le Cd^{3/2}\|v\|_2,
  \qquad N(v)\ge cd\|v\|_1/L
- \quad\text{if }|\operatorname{supp}v|\le50dL.
+ \quad\text{if }|\operatorname{supp}v|\le D_0dL.
 \]
 \end{lemma}
 \begin{proof}
@@ -4373,7 +4373,10 @@ Frobenius norm, hence $O(d^{3/2})$. As a function of $B$ it is
 $\|A\diag(v)\|_F$-Lipschitz by Lemma~\ref{lem:schatten}. Proposition~\ref{prop:gaussian-functional-inequalities}, with a large constant in the bound, pays for a $1/2$-net of size $5^m$ from Lemma~\ref{lem:euclidean-nets}. Extend by subadditivity
 and repeat for the other pairs.
 
-\lead{Sparse lower bound}If $v$ is supported on at most $50dL$ indices,
+The upper constant is independent of $D_0$. The sparse lower constant
+may depend on $D_0$.
+
+\lead{Sparse lower bound}If $v$ is supported on at most $D_0dL$ indices,
 then $N(v)\gtrsim d\|v\|_1/L$. Normalize $\|v\|_1=1$. With high probability
 all column lengths are comparable to $\sqrt d$, all inner products
 between distinct columns in one block are $O(\sqrt d\,L)$, and all such
@@ -4400,100 +4403,90 @@ over all supports, of log size $O(dL^2)$. Extend by the upper bound.
 
 
 
-\subsection{Three blocks give more constraints than weights}\label{sec:p38}
+\subsection{A Gaussian game detects a diffuse tail}\label{sec:p38}
 
-Call a unit vector $t$ light if $\|t\|_\infty\le1/\sqrt{8d}$.
-\begin{lemma}[Uniform detection of a light tail with a sparse head]\label{lem:block-light}
-In the setting of Proposition~\ref{prop:block-decomposition}, with
-probability $1-o(1)$, $N(h+t)\ge cd^{3/2}$ simultaneously for every light
-unit vector $t$ and every disjointly supported $h$ with
-$|\operatorname{supp}h|\le50dL$ and $\|h\|_1\le d^{2/3}$.
-\end{lemma}
+The three off-diagonal blocks provide $3s^2$ free entries
+in a symmetric test matrix. Since $\sqrt{3s^2}-\sqrt m$ is of order $d$,
+we can spend one linear constraint on each large coefficient and retain
+a positive gap in the comparison of Section~\ref{sec:p34}.
 
-\begin{lemma}[Volume of a nuclear-norm ball]\label{lem:nuclear-ball-volume}
-For $s=\lfloor d/3\rfloor$ and every $\varepsilon>0$, the $s^2$-dimensional
-Lebesgue volume in $\mathbb R^{s\times s}$ of the nuclear-norm ball of
-radius $\varepsilon d^{3/2}$ is at most $(C\varepsilon)^{s^2}$.
-\end{lemma}
-\begin{proof}
-Average rotated copies of the unit nuclear-norm ball in the $s^2$-dimensional ambient
-space by forming weighted sums of their points, with nonnegative weights
-summing to one. This operation is Minkowski averaging.
-Corollary~\ref{cor:rotation-volume} ensures that such averaging can only
-increase volume. Averaging the support function gives a Euclidean ball of
-radius $\E\|Z\|_{\op}/\E\|Z\|_F=O(1/\sqrt s)$, where $Z$ is an
-$s\times s$ standard Gaussian matrix. Now scale and use the Euclidean unit
-ball volume bound $(C/s)^{s^2}$.
-\end{proof}
-
-\begin{lemma}[Inverse Gram moment for light weights]\label{lem:inverse-gram-moment}
-Let $t\in\mathbb R^m$ satisfy $\|t\|_2=1$,
-$\|t\|_\infty\le1/\sqrt{8d}$, and let $U$ be a
-$k\times m$ standard Gaussian matrix with $k=s$ or $k=2s$,
-$s=\lfloor d/3\rfloor$. Then $S_U=U\operatorname{diag}(t^2)U^{\mathsf T}$
-is positive definite almost surely and
-$\mathbb E(\det S_U)^{-s}\le C^{d^2}$.
-\end{lemma}
-\begin{proof}
-Indeed the function $S\mapsto(\det S)^{-s}$ is convex on
-positive definite matrices. The weights $t_i^2$ are nonnegative, sum to one, and are each at most
-$1/(8d)$. The extreme points of this constrained probability simplex
-are the uniform weights on $8d$ indices, so every allowed weight vector
-is a convex combination of them. For each such choice, orthogonalizing the Gaussian rows gives
-a product of independent $\chi^2_{8d-j+1}/(8d)$ variables in the determinant.
-Use $\E(\chi^2_\nu)^{-s}=\prod_{i=1}^s(\nu-2i)^{-1}$.
-Here $\nu\ge8d-2s+1>2s$, so every inverse moment used is finite.
-\end{proof}
-For one fixed weight vector, we bound the probability that all three
-blocks have very small nuclear norm. This is the small-ball estimate;
-its exponent will then allow a finite-net union bound over all weights.
-
-\begin{lemma}[Fixed light-tail small-ball bound]\label{lem:block-small-ball}
-Use $N$ and $s$ from Proposition~\ref{prop:block-decomposition}.
-For any deterministic light unit $t$ and deterministic $h$ with disjoint
-support, and any $\varepsilon>0$,
+\begin{lemma}[Uniform detection after imposing the head equations]\label{lem:block-light}
+There are constants $a,c>0$ such that for every fixed $D_0>0$,
+with probability $1-o(1)$, simultaneously for all $H\subseteq\{1,\ldots,m\}$
+of size at most $D_0dL$,
 \[
- \mathbb P\{N(h+t)\le\varepsilon d^{3/2}\}
-       \le C^{d^2}\varepsilon^{5s^2/2}.
+ N(h+y)\ge cd^{3/2}
+ \quad\text{if }\operatorname{supp}h\subseteq H,\quad
+ y_H=0,\quad\|y\|_2=1,\quad\|y\|_\infty\le a/\sqrt d .
 \]
-There is no bound on the size of $h$ in this fixed-vector assertion.
+There is no size constraint on the values of $h$.
 \end{lemma}
 \begin{proof}
-Condition on the columns supporting $h$; they only translate the three
-nuclear balls. Apply Lemmas~\ref{lem:nuclear-ball-volume} and
-\ref{lem:inverse-gram-moment} to the remaining Gaussian columns.
+Fix $H$ and condition on its rows only. In the space of real symmetric
+matrices supported on the three off-diagonal block pairs and their
+transposes, impose $g_i^\top Xg_i=0$ for $i\in H$. Denote the resulting
+subspace by $V$. For a fixed large constant $K$, let $\mathcal X$ be
+the Frobenius unit sphere in $V$ restricted to $\|X\|_{\op}\le K/\sqrt d$.
+Let $\mathcal Y$ be the set of $y$ in the statement on the remaining rows.
 
-Write $[A;B]$ for the vertical stack of the two data matrices, and
-use $S_U=U\operatorname{diag}(t^2)U^{\mathsf T}$ from
-Lemma~\ref{lem:inverse-gram-moment}.
-Given $A,B$, the two blocks involving $C$ have $s$ independent Gaussian
-columns of covariance $S_{[A;B]}$. Thus their chance of hitting the two
-balls is at most $(C\eps)^{2s^2}(\det S_{[A;B]})^{-s/2}$. Multiply by the
-indicator for $AB$ and take expectations by Cauchy--Schwarz. Conditioning
-on $A$ alone gives probability at most $C^{d^2}\eps^{s^2}$ for $AB$ by
-the same argument. We obtain
+\lead{Width left after the constraints}
+For a standard symmetric Gaussian $G$, its orthogonal projection $P_VG$
+has squared Frobenius norm distributed as a chi-square with
+$\dim V\ge3s^2-|H|$ degrees of freedom. For each unit vector $u$,
+$u^\top P_VG u$ has variance $\|P_V(uu^\top)\|_F^2\le1$.
+A $1/4$-net therefore bounds $\|P_VG\|_{\op}$ by $C\sqrt d$
+with probability $1-o(1)$, uniformly in the head data. On the same
+event $\|P_VG\|_F\ge d/\sqrt3-o(d)$, so its normalization belongs
+to $\mathcal X$ for $K$ large. By symmetry of $\mathcal X$,
+$w(\mathcal X)\ge d/\sqrt3-o(d)$. Also $w(\mathcal Y)\le\sqrt m$.
+
+\lead{A constant mesh}
+Choose Euclidean $\varepsilon$-nets inside the two sets, with log
+product cardinality at most $C_\varepsilon d^2$. Minimize over the
+$y$-net and maximize over the $X$-net the payoff
 \[
- \Pp\{N(h+t)\le\eps d^{3/2}\}\le C^{d^2}\eps^{5s^2/2}.
+ F(y,X)=\frac1{\sqrt2}\sum_{i\notin H}y_i g_i^\top Xg_i .
 \]
-\end{proof}
-\begin{proof}[Proof of Lemma~\ref{lem:block-light}]
-Use Lemma~\ref{lem:block-small-ball} for each net point.
-Since $5s^2/2>m+cd^2$, nets of mesh $c'\eps$ in Euclidean norm cost
-at most $(C/\eps)^m e^{O(dL^2)}$ including all heads. Use the upper bound in Lemma~\ref{lem:block-bounds} to extend, taking $\eps$ a sufficiently small constant.
+Every $X$ is traceless. By Corollary~\ref{cor:gaussian-game}, the
+Gaussian version has mean at least
+$(1/\sqrt3-1/2-O(\varepsilon)-o(1))d$, since the $X$-net loses at
+most $\varepsilon\E\|G\|_F$ in width. Proposition~\ref{prop:rank-one-minimax-detail}
+with $\lambda=Rd$ bounds the difference of means by
+$C(C_\varepsilon/R+R^2K^3a)d$. Choose $\varepsilon$ small, then $R$
+large, then $a$ small. The mean is at least $2c_0d$ for a fixed
+$c_0>0$ depending only on the original width gap.
+
+\lead{Uniformity}
+On the common event of the upper bound $N(v)\le C_0d^{3/2}\|v\|_2$
+in Lemma~\ref{lem:block-bounds}, rounding $y$ costs at most
+$\sqrt2 K C_0\varepsilon d$ by nuclear norm duality. Indeed each of
+the three blocks of $X$ has operator norm at most $K/\sqrt d$.
+Choose $\varepsilon$ above so this loss is at most $c_0d/2$.
+Enlarging the maximizing set costs nothing. By the second Lipschitz
+bound and the extension argument in Lemma~\ref{lem:game-concentration},
+the conditional probability of a net value below $c_0d$ with all
+remaining row norms at most $2\sqrt d$ is at most $2e^{-c_K d^2}$.
+This suffices for a union over $\exp(O_{D_0}(dL^2))$ heads. Add the probabilities that the upper bound or the row norm bound fails
+only once, after the union bound.
+The full-set event is measurable by compactness, and the nets may be
+chosen separately for each fixed head realization. Finally, inserting
+$h$ leaves the payoff unchanged by the constraints defining $V$,
+and its absolute value is bounded by $\sqrt2 K N(h+y)/\sqrt d$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:block-decomposition}]
-Use Lemmas~\ref{lem:block-bounds} and~\ref{lem:block-light}. Remove the coefficient of largest absolute value until the normalized
-remainder is light or $50dL$ removals have occurred. Each removal reduces
-its squared norm by a factor at most $1-1/(8d)$. Thus on reaching the limit
-$\|t\|_2\le d^{-3}\|v\|_2$. If $\|h\|_1>d^{2/3}\|t\|_2$, the sparse lower
-bound dominates the upper bound for $t$ and gives \eqref{eq:original26}. Otherwise apply
-the light estimate after rescaling, then use $N(h)\le N(v)+N(t)$ and the
-sparse bound. A zero remainder needs only the sparse bound.
+With $a$ from Lemma~\ref{lem:block-light}, choose $D_0>8/a^2$. Remove the largest remaining coefficient until the
+remainder $t$ vanishes, satisfies $\|t\|_\infty\le a\|t\|_2/\sqrt d$,
+or $\lfloor D_0dL\rfloor$ removals have occurred. Put $h=v-t$.
+In the second case Lemma~\ref{lem:block-light} gives
+$\|t\|_2\lesssim N(v)/d^{3/2}$. Now use
+$N(h)\le N(v)+N(t)$ and both bounds in Lemma~\ref{lem:block-bounds}.
+If the cutoff is reached, the squared norm has decreased at every step
+by a factor at most $1-a^2/d$, so $\|t\|_2\le d^{-3}\|v\|_2$.
+Then $N(t)\le Cd^{-3/2}\|v\|_2=o(N(h))$ for nonzero $v$ by the
+sparse bound. This gives both estimates in \eqref{eq:original26}
+also in this case. A zero remainder needs only the sparse bound.
 \end{proof}
-
-
-
 
 \subsection{One inequality for separators and corrections}\label{sec:p39}
 
@@ -5106,10 +5099,10 @@ They specify the normalizations, tail scales, and conditional forms used
 throughout the paper. General background for Gaussian concentration and
 Gaussian widths is \cite{Vershynin18}; quadratic-form concentration in
 greater generality is treated in \cite{RV13}. The Gaussian and martingale
-versions needed here are proved below. The Schatten and Brunn--Minkowski
-inequalities are stated as classical inputs with their sources.
+versions needed here are proved below. We state the classical Schatten
+inequalities with their source.
 
-\subsection{Matrix norms and convex-volume comparison}\label{sec:matrix-standard}
+\subsection{Matrix norms}\label{sec:matrix-standard}
 
 \begin{lemma}[Schatten inequalities; \cite{Bhatia97}]\label{lem:schatten}
 Let $A_1,\ldots,A_k$ be compatible real or complex matrices whose product is square,
@@ -5137,41 +5130,6 @@ thin singular-value decomposition $A=U\Sigma V^{\mathsf T}$: every diagonal
 entry of $U^{\mathsf T}BV$ has absolute value at most one, giving the
 upper bound, and the partial isometry $UV^{\mathsf T}$ attains it.
 Factors controlled only in operator norm use $p_i=\infty$.
-
-\begin{theorem}[Brunn--Minkowski; \cite{Gardner02}]\label{thm:brunn-minkowski}
-Let $N\ge1$, let $A,B\subset\mathbb R^N$ be nonempty compact convex sets,
-and let $0\le t\le1$. With $\operatorname{vol}_N$ denoting Lebesgue volume,
-\[
- \operatorname{vol}_N((1-t)A+tB)^{1/N}
- \ge(1-t)\operatorname{vol}_N(A)^{1/N}
-       +t\operatorname{vol}_N(B)^{1/N}.
-\]
-\end{theorem}
-
-\begin{corollary}[Volume controlled by mean support]\label{cor:rotation-volume}
-Let $N\ge1$, let $A\subset\mathbb R^N$ be a nonempty compact convex set, and let $\mathbb B_N$
-be the Euclidean unit ball. Define $\bar h_A$ as the uniform spherical
-average of its support function $h_A$. Then $\bar h_A\ge0$
-and
-\[
- \operatorname{vol}_N(A)\le
-       \operatorname{vol}_N(\mathbb B_N)\,\bar h_A^N.
-\]
-\end{corollary}
-
-\begin{proof}
-A finite Minkowski average consists of all weighted sums of points
-chosen from the respective sets, with nonnegative weights summing to one.
-Theorem~\ref{thm:brunn-minkowski} shows that such an average of rotated
-copies of $A$ has volume at least that of $A$. Average over
-the orthogonal group with its uniform probability measure. Continuity
-of $h_A$ and compactness allow approximation of this average uniformly
-in the direction by finite weighted averages. Thus the corresponding
-convex bodies converge in Hausdorff distance, and their volumes converge.
-The averaged support function is constant on the sphere, with value
-$\bar h_A$, so the limit is the Euclidean ball of that radius.
-Finally $h_A(u)+h_A(-u)\ge0$, which proves $\bar h_A\ge0$.
-\end{proof}
 
 \subsection{Gaussian calculus, concentration, and extension}
 
@@ -5616,12 +5574,6 @@ research machinascript, 2 October 2026.
 R. Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics, vol.~169,
 Springer, New York, 1997.
 \href{https://doi.org/10.1007/978-1-4612-0653-8}{doi:10.1007/978-1-4612-0653-8}.
-
-\bibitem{Gardner02}
-R. J. Gardner, \emph{The Brunn--Minkowski inequality},
-Bulletin of the American Mathematical Society \textbf{39} (2002), no.~3,
-355--405.
-\href{https://doi.org/10.1090/S0273-0979-02-00941-2}{doi:10.1090/S0273-0979-02-00941-2}.
 
 \bibitem{KS26}
 F. Koehler and Y. Sohn, \emph{Universality and sharp thresholds for ellipsoid fitting},

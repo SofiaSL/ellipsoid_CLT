@@ -53,7 +53,9 @@ predicate, Gaussian law and solution axioms. The [axiom audit](../scripts/check_
 checks all declarations from the solution and its project imports, including
 private declarations. It rejects imports from the earlier proof and checks
 that the CLT depends on the midpoint, score, averaging and final probability
-arguments. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+arguments. It also checks that the light-tail bound of Lemma 6.18 and
+the exceptional-weight bound of Proposition 6.22 both use the same
+Gaussian game estimate and concentration inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The active source tree consists of the public pair, [main](../main.lean)
 and [Ellipsoid](../Ellipsoid/). The CLT-specific modules are in
@@ -87,19 +89,28 @@ and axioms in `audit.json`. It also builds `replay.zip` with the standalone
 Lean tree and manuscript. The second command checks the report against
 the current checkout and regenerates the static pages.
 
-Each card cites a numbered result of the
-[machinascript](../research/manuscript/machinascript.pdf) through the
-`manuscript` field of `catalog.json` (a LaTeX label, its printed number and
-its page). Compile the machinascript first:
+Each card cites a statement or equation of the
+[machinascript](../research/manuscript/machinascript.pdf) by its printed
+number and links to its PDF page. The searchable index includes statements
+without a dedicated Lean card. Cards can share a number when several
+Lean declarations support the same statement. A replay of the checked-in
+sources and PDF needs no LaTeX installation.
+
+After editing the manuscript, compile it and synchronize the
+catalog before replaying the Lean declarations.
 
 ```bash
 (cd research/manuscript && latexmk -pdf machinascript.tex)
+python3 ellipsoid_blueprint/build.py --sync-manuscript
+python3 scripts/replay_blueprint.py --clt
 ```
 
-The blueprint build copies `machinascript.pdf` and, when
-`machinascript.aux` is present, rejects any card whose number or page no
-longer matches the compiled manuscript. After renumbering the machinascript,
-update those fields in the catalog.
+The sync step reads `machinascript.aux`, looks up the LaTeX label on
+each card and updates the printed number and page in `catalog.json`.
+When a statement moves or changes meaning, check its mathematical
+correspondence to the Lean declaration and update the label if needed.
+The catalog records hashes of the source and PDF so a later build can
+detect a stale pairing even without the auxiliary file.
 
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
 For static hosting, keep `index.html`, `sources.html`, `machinascript.pdf`,

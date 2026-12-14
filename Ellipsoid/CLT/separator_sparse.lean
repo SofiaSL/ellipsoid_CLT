@@ -164,15 +164,6 @@ theorem Spread.decomposed {C : ℝ} (hd : 0 < d) (hp : 2 ≤ log d) (hC : 0 < C)
     field_simp
     linarith only [hr]
 
-theorem eventually_log_gap (A : ℝ) (k q : ℕ) :
-    ∀ᶠ d : ℕ in atTop, A * log d ^ k / √d ≤ 1 / log d ^ q := by
-  have ht := (log_pow_div_sqrt (k+q)).const_mul A
-  rw [mul_zero] at ht
-  filter_upwards [ht.eventually_lt_const zero_lt_one, eventually_ratio_large] with d hh hd
-  have hp : 0 < log d := by linarith only [hd.2.1]
-  rw [le_div_iff₀ (by positivity),div_mul_eq_mul_div,mul_assoc,← pow_add,mul_div_assoc]
-  exact hh.le
-
 /-- The sparse decomposition holds for all normalized separators in the same sample. -/
 theorem decomposition_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
     ∃ C : ℝ, 0 < C ∧ Tendsto

@@ -3,7 +3,7 @@ import Ellipsoid.Library.tighter.exactification
 import Ellipsoid.Library.tighter.model_bridge
 import Ellipsoid.Library.tighter.rate_asymptotics
 
-/-! # Decomposition of the KS exactifier hypothesis into KS Section 3 sub-lemmas (worker A03) -/
+/-! # Greedy head selection and the dual estimate for the full adjoint -/
 
 open MeasureTheory Filter Topology Matrix
 open scoped ENNReal BigOperators
@@ -156,11 +156,12 @@ def SparseGood (c C0 : ℝ) (v : Fin m → Fin d → ℝ) : Prop :=
   ∀ h : Fin m → ℝ, (suppCard h : ℝ) ≤ C0 * d * Real.log d →
     NucGe (adjMap v h) (c * (Real.sqrt d / Real.log d ^ 4) * l1 h)
 
-/-- KS Proposition 3.4 good event. -/
+/-- A light tail remains visible after adding arbitrary coefficients on a
+sparse head. Paper: Lemma 6.18, using the full centered adjoint. -/
 def LightTailGood (K γ C0 : ℝ) (v : Fin m → Fin d → ℝ) : Prop :=
   ∀ I : Finset (Fin m), (I.card : ℝ) ≤ C0 * d * Real.log d →
     ∀ h t : Fin m → ℝ, (∀ i, i ∉ I → h i = 0) → (∀ i, i ∈ I → t i = 0) → IsLight K d t →
-      l1 h ≤ (d : ℝ) ^ (2 / 3 : ℝ) * l2 t → NucGe (adjMap v (h + t)) (γ * d * l2 t)
+      NucGe (adjMap v (h + t)) (γ * d * l2 t)
 
 theorem sum_mul_le_l2_mul_l2 (x y : Fin m → ℝ) : ∑ i, x i * y i ≤ l2 x * l2 y := by
   unfold l2 sqSum
@@ -176,16 +177,18 @@ theorem sum_mul_le_l1_mul {x y : Fin m → ℝ} {B : ℝ} (hB : ∀ i, |y i| ≤
     _ = |x i| * |y i| := abs_mul _ _
     _ ≤ |x i| * B := mul_le_mul_of_nonneg_left (hB i) (abs_nonneg _)
 
-/-- **KS Theorem 2.3 + Theorem 1.9 deduction, deterministic.** -/
+/-- The head and tail estimates imply the uniform pairing bound. Lean uses
+the full centered matrix and the logarithmic sparse estimate from KS.
+Paper: Proposition 6.16 and Corollary 6.19. -/
 theorem exact_core (v : Fin m → Fin d → ℝ) {K γ c C a : ℝ} (k : ℕ) (hγ : 0 < γ) (hc : 0 < c)
     (ha : 0 < a) (hC : 0 ≤ C)
     (hup : ∀ z : Fin m → ℝ, NucLe (adjMap v z) (C * d * l2 z))
     (hsp : ∀ h : Fin m → ℝ, suppCard h ≤ k → NucGe (adjMap v h) (c * a * l1 h))
     (hlt : ∀ I : Finset (Fin m), I.card ≤ k → ∀ h t : Fin m → ℝ, (∀ i, i ∉ I → h i = 0) →
-      (∀ i, i ∈ I → t i = 0) → IsLight K d t → l1 h ≤ (d : ℝ) ^ (2 / 3 : ℝ) * l2 t →
+      (∀ i, i ∈ I → t i = 0) → IsLight K d t →
       NucGe (adjMap v (h + t)) (γ * d * l2 t))
     (hd2 : (2 : ℝ) ≤ d) (hKd : 1 ≤ K * d) (hpow : (1 - 1 / (K * d)) ^ k ≤ 1 / (d : ℝ) ^ 4)
-    (h13 : C * (d : ℝ) ^ (1 / 3 : ℝ) ≤ c / 2 * a) (h13' : (d : ℝ) ^ (1 / 3 : ℝ) ≤ a)
+    (hscale : C ≤ c / 2 * a) (ha1 : 1 ≤ a)
     (x : Fin m → ℝ) (hx : NucLe (adjMap v x) 1) (y : Fin m → ℝ) {B : ℝ}
     (hB : ∀ i, |y i| ≤ B) (hB0 : 0 ≤ B) :
     ∑ i, x i * y i ≤ max ((1 + C / γ) / c) (max (1 / γ) (2 / c)) * (B / a + l2 y / d) := by
@@ -209,8 +212,8 @@ theorem exact_core (v : Fin m → Fin d → ℝ) {K γ c C a : ℝ} (k : ℕ) (h
   have hs2' := le_of_nucGe_nucLe hs2 hx
   -- the two cases
   have hbound : a * l1 h ≤ Kc ∧ d * l2 t ≤ Kc := by
-    by_cases hA : IsLight K d t ∧ l1 h ≤ (d : ℝ) ^ (2 / 3 : ℝ) * l2 t
-    · have hs1 := le_of_nucGe_nucLe (by rw [← hht]; exact hlt I hI h t hh0 ht0 hA.1 hA.2) hx
+    rcases hsh with hA | hsm
+    · have hs1 := le_of_nucGe_nucLe (by rw [← hht]; exact hlt I hI h t hh0 ht0 hA) hx
       have e1 : d * l2 t ≤ 1 / γ := by
         rw [le_div_iff₀ hγ]; nlinarith
       have e2 : a * l1 h ≤ (1 + C / γ) / c := by
@@ -223,58 +226,37 @@ theorem exact_core (v : Fin m → Fin d → ℝ) {K γ c C a : ℝ} (k : ℕ) (h
         nlinarith
       exact ⟨e2.trans (le_max_left _ _),
         e1.trans ((le_max_left _ _).trans (le_max_right _ _))⟩
-    · -- case B: d ‖t‖₂ ≤ d^(1/3) ‖h‖₁
-      have hd13 : (1 : ℝ) ≤ (d : ℝ) ^ (1 / 3 : ℝ) :=
-        Real.one_le_rpow (by linarith) (by norm_num)
-      have hsplit : (d : ℝ) = (d : ℝ) ^ (1 / 3 : ℝ) * (d : ℝ) ^ (2 / 3 : ℝ) := by
-        rw [← Real.rpow_add hd0]; norm_num
-      have hB' : d * l2 t ≤ (d : ℝ) ^ (1 / 3 : ℝ) * l1 h := by
-        rcases not_and_or.mp hA with hnl | hbig
-        · -- not light: small tail
-          rcases hsh with hl | hsm
-          · exact absurd hl hnl
-          have hsq := sqSum_onI_add_offI I x
-          have hd4 : (16 : ℝ) ≤ (d : ℝ) ^ 4 := by
-            have : (2 : ℝ) ^ 4 ≤ (d : ℝ) ^ 4 := pow_le_pow_left₀ (by norm_num) hd2 4
-            norm_num at this; linarith
-          have hd4p : (0 : ℝ) < (d : ℝ) ^ 4 := by positivity
-          have hT : sqSum t ≤ (sqSum h + sqSum t) / (d : ℝ) ^ 4 := by
-            have := hsm.trans (mul_le_mul_of_nonneg_right hpow (sqSum_nonneg x))
-            rw [hsq] at this
-            calc sqSum t ≤ 1 / (d : ℝ) ^ 4 * (sqSum h + sqSum t) := this
-              _ = _ := by ring
-          have hT2 : (d : ℝ) ^ 2 * sqSum t ≤ sqSum h := by
-            rw [le_div_iff₀ hd4p] at hT
-            have hSt := sqSum_nonneg t
-            have hSh := sqSum_nonneg h
-            have hdd : (d : ℝ) ^ 4 = (d : ℝ) ^ 2 * (d : ℝ) ^ 2 := by ring
-            have hd2' : (4 : ℝ) ≤ (d : ℝ) ^ 2 := by nlinarith
-            nlinarith
-          have hl1sq := sqSum_le_l1_sq h
-          have key : (d * l2 t) ^ 2 ≤ ((d : ℝ) ^ (1 / 3 : ℝ) * l1 h) ^ 2 := by
-            rw [mul_pow, mul_pow, l2, Real.sq_sqrt (sqSum_nonneg _)]
-            have : l1 h ^ 2 ≤ ((d : ℝ) ^ (1 / 3 : ℝ)) ^ 2 * l1 h ^ 2 := by
-              have : (1 : ℝ) ≤ ((d : ℝ) ^ (1 / 3 : ℝ)) ^ 2 := by nlinarith
-              nlinarith [sq_nonneg (l1 h)]
-            linarith
-          exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp key
-        · rw [not_le] at hbig
-          have e : (d : ℝ) * l2 t = (d : ℝ) ^ (1 / 3 : ℝ) * ((d : ℝ) ^ (2 / 3 : ℝ) * l2 t) := by
-            rw [← mul_assoc, ← hsplit]
-          rw [e]
-          exact mul_le_mul_of_nonneg_left hbig.le (by positivity)
-      have hCt : C * d * l2 t ≤ C * (d : ℝ) ^ (1 / 3 : ℝ) * l1 h := by
-        have := mul_le_mul_of_nonneg_left hB' hC
-        calc C * d * l2 t = C * (d * l2 t) := by ring
-          _ ≤ C * ((d : ℝ) ^ (1 / 3 : ℝ) * l1 h) := this
-          _ = _ := by ring
+    · -- At the cutoff, the squared mass of the tail is at most d⁻⁴ of the total.
+      have hB' : d * l2 t ≤ l1 h := by
+        have hsq := sqSum_onI_add_offI I x
+        have hd4 : (16 : ℝ) ≤ (d : ℝ) ^ 4 := by
+          have : (2 : ℝ) ^ 4 ≤ (d : ℝ) ^ 4 := pow_le_pow_left₀ (by norm_num) hd2 4
+          norm_num at this; linarith
+        have hd4p : (0 : ℝ) < (d : ℝ) ^ 4 := by positivity
+        have hT : sqSum t ≤ (sqSum h + sqSum t) / (d : ℝ) ^ 4 := by
+          have := hsm.trans (mul_le_mul_of_nonneg_right hpow (sqSum_nonneg x))
+          rw [hsq] at this
+          calc sqSum t ≤ 1 / (d : ℝ) ^ 4 * (sqSum h + sqSum t) := this
+            _ = _ := by ring
+        have hT2 : (d : ℝ) ^ 2 * sqSum t ≤ sqSum h := by
+          rw [le_div_iff₀ hd4p] at hT
+          have hSt := sqSum_nonneg t
+          have hSh := sqSum_nonneg h
+          have hdd : (d : ℝ) ^ 4 = (d : ℝ) ^ 2 * (d : ℝ) ^ 2 := by ring
+          have hd2' : (4 : ℝ) ≤ (d : ℝ) ^ 2 := by nlinarith
+          nlinarith
+        apply le_of_sq_le_sq _ hl1
+        rw [mul_pow, l2, Real.sq_sqrt (sqSum_nonneg _)]
+        exact hT2.trans (sqSum_le_l1_sq h)
+      have hCt : C * d * l2 t ≤ c / 2 * a * l1 h := by
+        rw [mul_assoc C]
+        exact (mul_le_mul_of_nonneg_left hB' hC).trans
+          (mul_le_mul_of_nonneg_right hscale hl1)
       have hah : a * l1 h ≤ 2 / c := by
         rw [le_div_iff₀ hc]
-        have : C * (d : ℝ) ^ (1 / 3 : ℝ) * l1 h ≤ c / 2 * a * l1 h :=
-          mul_le_mul_of_nonneg_right h13 hl1
-        nlinarith
+        linarith only [hs2', hCt]
       have hdt : d * l2 t ≤ 2 / c :=
-        hB'.trans ((mul_le_mul_of_nonneg_right h13' hl1).trans hah)
+        hB'.trans ((le_mul_of_one_le_left hl1 ha1).trans hah)
       exact ⟨hah.trans ((le_max_right _ _).trans (le_max_right _ _)),
         hdt.trans ((le_max_right _ _).trans (le_max_right _ _))⟩
   -- final estimate
@@ -301,32 +283,30 @@ theorem one_le_log_of_three_le {x : ℝ} (hx : 3 ≤ x) : 1 ≤ Real.log x := by
   rw [Real.le_log_iff_exp_le (by linarith)]
   linarith
 
-theorem eventually_log_pow_le (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ d : ℕ in atTop, Real.log d ^ 4 ≤ ε * (d : ℝ) ^ (1 / 6 : ℝ) := by
-  have h := (tendsto_logScale_rpow_div_rpow (a := 1 / 6) (by norm_num) 4).eventually_le_const hε
-  filter_upwards [h, eventually_ge_atTop 1] with d hd hd1
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd1
-  have hpos : 0 < (d : ℝ) ^ (1 / 6 : ℝ) := Real.rpow_pos_of_pos hd0 _
-  rw [div_le_iff₀ hpos] at hd
-  have hlog : 0 ≤ Real.log d := Real.log_nonneg (by exact_mod_cast hd1)
-  have hle : Real.log d ≤ logScale d := by rw [logScale_eq_one_add hd1]; linarith
-  have : Real.log d ^ 4 ≤ logScale d ^ (4 : ℝ) := by
-    rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    exact pow_le_pow_left₀ hlog hle 4
-  linarith
-
 /-- The eventual scalar conditions of `exact_core` for `k = ⌈4 K d log d⌉₊`,
 `a = √d/(log d)⁴`. -/
-theorem eventually_exact_conditions {K c C : ℝ} (hK : 0 < K) (hc : 0 < c) (hC : 0 ≤ C) :
+theorem eventually_exact_conditions {K c C : ℝ} (hK : 0 < K) (hc : 0 < c) :
     ∀ᶠ d : ℕ in atTop, (2 : ℝ) ≤ d ∧ 1 ≤ K * d ∧ 0 < Real.log d ∧
       ((⌈4 * K * d * Real.log d⌉₊ : ℕ) : ℝ) ≤ 5 * K * d * Real.log d ∧
       (1 - 1 / (K * d)) ^ ⌈4 * K * d * Real.log d⌉₊ ≤ 1 / (d : ℝ) ^ 4 ∧
-      C * (d : ℝ) ^ (1 / 3 : ℝ) ≤ c / 2 * (Real.sqrt d / Real.log d ^ 4) ∧
-      (d : ℝ) ^ (1 / 3 : ℝ) ≤ Real.sqrt d / Real.log d ^ 4 := by
+      C ≤ c / 2 * (Real.sqrt d / Real.log d ^ 4) ∧
+      1 ≤ Real.sqrt d / Real.log d ^ 4 := by
+  have hl : Tendsto (fun d : ℕ => (Real.log d)^4 / Real.sqrt d) atTop (𝓝 0) := by
+    have h := (Real.tendsto_pow_log_div_mul_add_atTop 1 0 8 one_ne_zero).comp
+      (tendsto_natCast_atTop_atTop (R := ℝ))
+    have hs := h.sqrt
+    rw [Real.sqrt_zero] at hs
+    refine hs.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with d hd
+    simp only [Function.comp_apply, one_mul, add_zero]
+    rw [Real.sqrt_div (by positivity), show 8 = 4 * (2 : ℕ) by decide,
+      pow_mul, Real.sqrt_sq (by positivity)]
   have hKe : ∀ᶠ d : ℕ in atTop, (1 / K + 3 : ℝ) ≤ d :=
     tendsto_natCast_atTop_atTop.eventually_ge_atTop _
-  filter_upwards [hKe, eventually_log_pow_le (c / (2 * (C + 1))) (by positivity),
-    eventually_log_pow_le 1 one_pos] with d hd h1 h2
+  have hm := (hl.const_mul C)
+  rw [mul_zero] at hm
+  filter_upwards [hKe, hm.eventually_le_const (half_pos hc), hl.eventually_le_const one_pos]
+    with d hd h1 h2
   have hd3 : (3 : ℝ) ≤ d := by have : 0 < 1 / K := by positivity
                                linarith
   have hd0 : (0 : ℝ) < d := by linarith
@@ -337,9 +317,6 @@ theorem eventually_exact_conditions {K c C : ℝ} (hK : 0 < K) (hc : 0 < c) (hC 
   have hlog : 0 < Real.log d := by linarith
   have hKdl : 1 ≤ K * d * Real.log d := by nlinarith
   have hl4 : 0 < Real.log d ^ 4 := by positivity
-  have hsq : Real.sqrt d = (d : ℝ) ^ (1 / 3 : ℝ) * (d : ℝ) ^ (1 / 6 : ℝ) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_add hd0]; norm_num
-  have h13pos : 0 < (d : ℝ) ^ (1 / 3 : ℝ) := Real.rpow_pos_of_pos hd0 _
   refine ⟨by linarith, hKd, hlog, ?_, ?_, ?_, ?_⟩
   · have := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ 4 * K * d * Real.log d by positivity)
     nlinarith
@@ -359,17 +336,9 @@ theorem eventually_exact_conditions {K c C : ℝ} (hK : 0 < K) (hc : 0 < c) (hC 
       _ = 1 / (d : ℝ) ^ 4 := by
           rw [Real.exp_neg, show 4 * Real.log d = ((4 : ℕ) : ℝ) * Real.log d by norm_num,
             Real.exp_nat_mul, Real.exp_log hd0]; simp
-  · rw [mul_div_assoc', le_div_iff₀ hl4]
-    have : C * (d : ℝ) ^ (1 / 3 : ℝ) * Real.log d ^ 4 ≤
-        (C + 1) * (d : ℝ) ^ (1 / 3 : ℝ) * (c / (2 * (C + 1)) * (d : ℝ) ^ (1 / 6 : ℝ)) := by
-      have e1 : C * (d : ℝ) ^ (1 / 3 : ℝ) ≤ (C + 1) * (d : ℝ) ^ (1 / 3 : ℝ) := by nlinarith
-      exact mul_le_mul e1 h1 hl4.le (by positivity)
-    have e2 : (C + 1) * (d : ℝ) ^ (1 / 3 : ℝ) * (c / (2 * (C + 1)) * (d : ℝ) ^ (1 / 6 : ℝ)) =
-        c / 2 * Real.sqrt d := by
-      rw [hsq]; field_simp
-    linarith
-  · rw [le_div_iff₀ hl4, hsq]
-    have := mul_le_mul_of_nonneg_left h2 h13pos.le
-    linarith
+  · rw [← mul_div_assoc, div_le_iff₀ (by positivity)] at h1
+    rwa [← mul_div_assoc, le_div_iff₀ hl4]
+  · rw [div_le_iff₀ (by positivity), one_mul] at h2
+    rwa [le_div_iff₀ hl4, one_mul]
 
 end EllipsoidFitting.TighterWindow

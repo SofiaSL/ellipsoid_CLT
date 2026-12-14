@@ -1,5 +1,6 @@
 import Ellipsoid.CLT.separator_concentration
-import Ellipsoid.CLT.separator_primal_width
+import Ellipsoid.Library.tighter.gaussian_width_fit
+import Ellipsoid.Library.tighter.gordon_escape_bridge
 
 /-! # Finite approximation of the Gaussian min-max -/
 
@@ -9,11 +10,14 @@ open scoped RealInnerProductSpace
 namespace EllipsoidFitting.CriticalCLT.Separator.Soft
 open Offset TighterWindow
 open private smooth_le le_smooth from Ellipsoid.CLT.offset_smoothing
-open private norm_crude from Ellipsoid.CLT.separator_primal_width
 open private integral_pull from Ellipsoid.CLT.offset_rank_one
 open private integrable_pull from Ellipsoid.CLT.separator_transfer
 
 variable {d m : ℕ}
+
+private lemma norm_crude {D x : ℝ} (hD : 0 < D) : x ≤ x^2/D + D := by
+  rw [div_add' _ _ _ hD.ne',le_div_iff₀ hD]
+  nlinarith only [sq_nonneg (x-D),sq_nonneg x,sq_nonneg D]
 
 def normSum (b : Fin m → MatE d) := ∑ r, ‖b r‖
 

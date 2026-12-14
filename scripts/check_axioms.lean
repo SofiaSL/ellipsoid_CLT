@@ -51,12 +51,18 @@ run_cmd do
       ``Level.late_scalar, ``Level.Free.late_scalar, ``PilotWidth.Late.Control.scalar_bound,
       ``Offset.adequate_loss_tail, ``Offset.RowTest.compare, ``Offset.Gibbs.moment_bounds,
       ``Spectral.Transport.Coupled.inward,
+      ``Separator.Light.tests_width, ``Separator.Light.frozen_bound, ``Separator.Light.condition_bound,
+      ``Separator.Light.certify, ``Separator.Light.uniform, ``Separator.marginEstimate,
       ``Separator.Soft.smooth_comparison, ``Separator.Soft.game_derivatives, ``Separator.Soft.pay_rows,
       ``Level.Joint.close, ``Spectral.binMean_jensen, ``Spectral.support_fine,
       ``Offset.Score.drift_cost_all_sizes] do
     unless visited.contains name do throwError "CLT proof does not use {name}"
   -- Each branch must use the common theorem. Merely importing it is insufficient.
   for (roots, shared) in [
+      -- Check each conditional game before the second argument imports
+      -- the first via the dual bound and the corrected cone's width.
+      ([``Separator.Light.frozen_bound, ``Separator.frozen_bound],
+        [``Separator.Soft.game_tail, ``Separator.Soft.netGame_mean]),
       ([``Level.Joint.capControl, ``Level.Joint.freeControl], [``Level.window_of_control, ``Level.invert_window]),
       ([``Offset.quadratic_rows, ``Separator.Soft.transfer], [``Offset.Lift.compare, ``Offset.Gibbs.moment_bounds]),
       ([``pilotCompletion, ``Offset.Score.signed_width], [``Spectral.support_comparison, ``Spectral.Transport.Coupled.inward])] do

@@ -50,23 +50,6 @@ private theorem reject_measurable (H : Finset (Fin m)) :
   simp only [Soft.Regular,Set.ofPred_forall]
   exact MeasurableSet.iInter fun _ => measurableSet_le (by fun_prop) measurable_const
 
-private theorem redraw_preserving (H : Finset (Fin m)) :
-    let μ := iid (stdGaussianPi d) m
-    MeasurePreserving (fun p => redraw H p.1 p.2) (μ.prod μ) μ := by
-  let ν := stdGaussianPi d
-  let g (r : Fin m) : Point d × Point d → Point d := if r ∈ H then Prod.fst else Prod.snd
-  have hg (r : Fin m) : MeasurePreserving (g r) (ν.prod ν) ν := by
-    unfold g
-    split
-    · exact measurePreserving_fst
-    · exact measurePreserving_snd
-  have hp := (measurePreserving_arrowProdEquivProdArrow _ _ (Fin m)
-    (fun _ => ν) (fun _ => ν)).symm _
-  have ht := (measurePreserving_pi _ _ hg).comp hp
-  convert ht using 1
-  funext p r
-  by_cases h : r ∈ H <;> simp only [redraw,g,Function.comp_apply,h,ite_true,ite_false] <;> rfl
-
 theorem head_bound {δ β L t : ℝ} (hs : NetScales d m δ β L t)
     (H : Finset (Fin m)) (hH : (H.card:ℝ) ≤ d * log d ^ 20002) :
     (iid (stdGaussianPi d) m).real ({v | GaussianGap v} ∩ reject H) ≤
@@ -107,8 +90,6 @@ theorem head_bound {δ β L t : ℝ} (hs : NetScales d m δ β L t)
           exact iff_false_intro fun h => hv h.1
         simpa [he] using (exp_pos (-t^2/(2*40^2))).le
     _ = _ := by simp [p]
-
-def headCount (d : ℕ) := ⌊(d:ℝ) * log d ^ 20002⌋₊
 
 theorem margin_bound {δ β L t : ℝ} (hs : NetScales d m δ β L t) :
     let μ := iid (stdGaussianPi d) m

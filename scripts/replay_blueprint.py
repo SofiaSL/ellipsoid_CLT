@@ -79,7 +79,7 @@ def package_replay(report, clt):
              "scripts/check_axioms.lean", "scripts/check_main_statements.lean", "scripts/check_kernel.lean",
              "scripts/build.py", "scripts/prune_lake_setup_json.py", "scripts/check_file.py",
              "scripts/module_index.py", "docs/overview.md", "docs/module-index.md", "docs/results.md",
-             "docs/critical-window.md", "docs/proof-outline.pdf", "docs/proof-outline.tex",
+             "docs/critical-window.md", "docs/signed-angular-sections.md",
              "research/manuscript/machinascript.pdf", "research/manuscript/machinascript.tex",
              "research/manuscript/check_sections.py", "readme.md"]
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
