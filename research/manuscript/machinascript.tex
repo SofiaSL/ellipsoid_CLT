@@ -49,7 +49,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\Fil}{\mathcal F}
-\newcommand{\ddrift}{\mathfrak d}
+\newcommand{\ddrift}{\mathfrak b}
 \title{Sections, support functions, and the Gaussian ellipsoid fitting transition}
 \author{}
 \date{Revised research machinascript}
@@ -66,25 +66,37 @@ We prove the central limit theorem
  \ \Longrightarrow\ \mathcal N\!\left(\frac14-\frac{352}{225\pi^2},
                                       \frac4{\pi^2}-\frac14\right).
 \]
-Here the initial statistical dimension is $\delta_d=d(d+1)/4$, while the
-centering for the equivalent zero-mean form is
-$\mu_d=\delta_d-352d/(225\pi^2)$. Subtracting $d^2/4$ as displayed retains
-the limiting mean $1/4-352/(225\pi^2)$.
-The organizing object is the support function of a convex set after linear
-constraints have been imposed. A sequential argument tracks the statistical
-dimension, the expected squared length of a Gaussian projection, of the
-remaining positive semidefinite cone. A one-equation expansion produces the
-order-$d$ displacement, while a separate argument shows that the sign of the
-remaining dimension surplus determines whether the reserved equations can be
-fitted. The latter argument uses spectral comparison for signed rank-one sums,
-control of large coordinates in a separating vector, and concavity in the
-unknown trace level. The one-equation correction yields the shift $352d/(225\pi^2)$; a Gaussian positive-part fluctuation and the accumulated cut multiplier yield the variance $4/\pi^2-1/4$. The geometric reductions and probability estimates are proved in the forms required for the final assembly.
+We set aside a final block of equations and impose the earlier equations
+one at a time. Fixing their common quadratic value to
+$(1-4/d)\operatorname{tr}X$ makes these constraints homogeneous, so their
+positive semidefinite solutions form a decreasing sequence of cones. We measure each
+cone by its statistical dimension: the expected squared Frobenius norm of
+the projection onto it of an independent standard Gaussian in the space
+of symmetric matrices with the Frobenius inner product.
+The difference between the dimension remaining after the earlier equations
+and the number of equations set aside is the dimension surplus. We show
+that, away from zero on the scale $d$, its positive and negative signs imply
+fitting and nonfitting, respectively, with probability tending to one.
+This step uses convex separation, comparison of eigenvalues of weighted
+sums of the matrices $g_i g_i^{\mathsf T}$, and concavity to control all
+possible traces of a fitting matrix.
+
+The initial statistical dimension is $\delta_d=d(d+1)/4$. The expansion
+for one additional equation yields the centering
+$\mu_d=\delta_d-352d/(225\pi^2)$ for the equivalent zero-mean CLT.
+Subtracting $d^2/4$ retains the displayed limiting mean.
+Initially, projection replaces the negative eigenvalues of the Gaussian
+matrix by zero. Its centered squared Frobenius norm divided by $d$
+converges to a Gaussian with variance $1/4+4/\pi^2$.
+Iterating the characteristic-function calculation
+for the earlier equations reduces this variance by $1/2$, giving
+$4/\pi^2-1/4$.
 \end{abstract}
 
 \section{Introduction}\label{sec:introduction}
 
-A centered ellipsoid is described by a positive definite quadratic form.
-Allowing positive semidefinite forms includes singular limits of ellipsoids.
+We consider origin-centered, possibly degenerate ellipsoids. Fitting
+matrices are positive semidefinite (PSD) throughout.
 Given points $g_1,\ldots,g_n\in\mathbb R^d$, the fitting problem asks whether
 there is a real symmetric matrix $X\succeq0$ such that
 \begin{equation}\label{eq:fit}
@@ -92,8 +104,7 @@ there is a real symmetric matrix $X\succeq0$ such that
 \end{equation}
 The matrix is common to all the equations. The right-hand side fixes its
 scale: replacing $1$ by any fixed positive constant gives the same
-feasibility event. We use the semidefinite convention throughout; a claim
-about a strictly positive definite fit would be a different statement.
+feasibility event.
 
 There are $d(d+1)/2$ independent entries in a real symmetric matrix,
 but positivity is a substantial additional restriction.
@@ -117,6 +128,8 @@ fluctuations then matter.
 
 For each $d$, let $g_1,\ldots,g_{n_d}$ be independent random vectors with law
 $\mathcal N(0,I_d)$, where $n_d=d(d+1)/2$ and $I_d$ is the identity matrix.
+We call each $g_i$ a sample row, since $g_i^{\mathsf T}$ is a row of the
+data matrix; a prefix of length $\ell$ consists of the first $\ell$ rows.
 Set
 \[
  N_d=\max\big\{0\le n\le n_d:\text{\eqref{eq:fit} has a solution}
@@ -132,7 +145,7 @@ $\{N_d\ge n\}$ is exactly the fitting event for the first $n$ rows. Define
 \end{equation}
 
 \begin{theorem}[Gaussian ellipsoid fitting fluctuation]\label{thm:main}
-With the semidefinite fitting convention above,
+With the notation above,
 \begin{equation}\label{eq:main}
  \frac1d\left(N_d-\frac{d^2}{4}\right)
        \ \Longrightarrow\ \mathcal N\!\left(\frac14-\frac{352}{225\pi^2},
@@ -147,20 +160,15 @@ $m_d=\mu_d+xd+o(d)$,
 where $\Phi(t)=(2\pi)^{-1/2}\int_{-\infty}^t e^{-s^2/2}\,ds$.
 \end{theorem}
 
-The proof is assembled in Section~\ref{sec:assembly}. The two deterministic
-quantities have different roles: $\delta_d=d(d+1)/4$ is the statistical
-dimension of the positive semidefinite cone before any equations are imposed,
-whereas $\mu_d=\delta_d-\kappa d$ is the centering sequence for the
-equivalent zero-mean CLT used in the proof. Since
-$\mu_d=d^2/4+(1/4-\kappa)d$, the normalization in \eqref{eq:main} has
-limiting mean $1/4-\kappa$. This notation does
-not assert that $\mu_d=\mathbb EN_d$; convergence in distribution alone
-would not establish that expectation identity. The shift
-$\kappa d$ comes from a second-order calculation for a single rank-one
-constraint, accumulated over approximately $d^2/4$ constraints. The variance
-comes from a Gaussian matrix positive-part fluctuation, after subtracting
-the noise consumed by those constraints. Neither the shift nor the variance
-follows just from the first-order threshold results.
+The proof is assembled in Section~\ref{sec:assembly}. The constants have
+distinct roles: $\delta_d$ is the geometric baseline, and
+$\mu_d=\delta_d-\kappa d$ is the centering sequence for the equivalent
+zero-mean CLT used in the proof. Since $\mu_d=d^2/4+(1/4-\kappa)d$,
+the normalization in \eqref{eq:main} has limiting mean $1/4-\kappa$.
+This notation does not assert that $\mu_d=\mathbb EN_d$; convergence in
+distribution alone would not establish that expectation identity.
+We next describe the geometric quantity that produces the baseline,
+the correction, and the variance.
 
 \subsection{The geometric quantity that carries the proof}
 
@@ -174,31 +182,60 @@ its nearest point to $G$, and define
 \[
  Q_K(G)=\|\Pi_KG\|_F^2,\qquad \delta(K)=\mathbb E_G Q_K(G).
 \]
-The expectation is over a fresh Gaussian probe, independent of the sample.
-Thus $\delta(K)$ remains random if $K$ depends on sample rows. The quantity
-$\delta(K)$ is called the \emph{statistical dimension}; it equals ordinary
-dimension on linear subspaces. This framework and its relation to conic
-phase transitions are developed in \cite{ALMT14,MT14}. Here the constraint
-normals are rank-one matrices, so an additional comparison argument is
-required.
+The auxiliary matrix $G$, drawn independently of the sample to measure
+the size of $K$, will be called a \emph{Gaussian probe}. The expectation
+holds $K$ fixed, so $\delta(K)$ remains random when $K$ depends on sample
+rows. We call $Q_K(G)$ the projection energy and $\delta(K)$ the
+\emph{statistical dimension}; the latter equals ordinary dimension on
+linear subspaces. Before any equations are imposed, projection onto the
+positive semidefinite cone $\mathbb S_+^d=\{X\in\mathbb S^d:X\succeq0\}$
+replaces each negative eigenvalue of $G$ by zero. Writing the resulting matrix as $G_+$ gives
+$\delta(\mathbb S_+^d)=\mathbb E\|G_+\|_F^2=\delta_d$.
+This framework and its relation to conic phase transitions are developed
+in \cite{ALMT14,MT14}. Each fitting equation is linear in $X$, with
+coefficient matrix $g_i g_i^{\mathsf T}$ of rank one. Comparisons adapted
+to these coefficients are needed to connect statistical dimension with
+the fitting event.
 
-Put $L=\log d$, $r=\lfloor dL^{1000}\rfloor$, and $j=m_d-r$. All assertions
-are asymptotic as $d\to\infty$; in particular $j\ge d$ eventually, despite
-the deliberately large logarithmic exponent. Expose the first $j$ rows and
-reserve the remaining $r$ rows. For a real trace parameter $a$, define
+For a candidate sample size $m_d$, set $L=\log d$,
+$r=\lfloor dL^{1000}\rfloor$, and $j=m_d-r$.
+We first use the equations with $i\le j$ and set aside the final equations
+$g_i^{\mathsf T}Xg_i=1$ for $j<i\le m_d$.
+We call these final $r$ equations the \emph{reserved block}. Keeping this
+block unused while processing the first $j$ rows preserves its independence
+of the resulting set of candidate matrices. All assertions are asymptotic
+as $d\to\infty$; in particular $j\ge d$ eventually, despite the deliberately
+large logarithmic exponent.
+
+To obtain cones, fix the common quadratic value divided by
+$\operatorname{tr}X$ and write that ratio as $1-a/d$. The equations then
+become homogeneous in $X$. For $a<d$, any nonzero PSD solution rescales to a
+fit with right-hand side one and trace $(1-a/d)^{-1}$; this is why we
+call $a$ a \emph{trace level}. Define
 \begin{align*}
  \mathcal U_\ell(a)&=\{X\succeq0:g_i^{\mathsf T}Xg_i=(1-a/d)\operatorname{tr}X,
                                   \ 1\le i\le\ell\},\\
  K_\ell(a)&=\{X\in \mathcal U_\ell(a):dX\preceq10(\operatorname{tr}X)I_d\}.
 \end{align*}
-The spectral cap is a convex auxiliary restriction. Write $K_\ell=K_\ell(4)$, $D_\ell(a)=\delta(K_\ell(a))$, and $D_\ell=D_\ell(4)$
-and
+The extra inequality bounds the largest eigenvalue by ten times the
+average eigenvalue. We call it the \emph{spectral cap}; $K_\ell(a)$ is
+called the capped cone, and $\mathcal U_\ell(a)$ the unrestricted cone.
+The cap controls directions
+whose mass is concentrated in a few eigenvalues; later we show that
+removing it changes statistical dimension by only $o_{\mathbb P}(d)$.
+Imposing one more homogeneous equation intersects a cone with a
+hyperplane through zero; we call this operation a \emph{cut}.
+
+Write $K_\ell=K_\ell(4)$, $D_\ell(a)=\delta(K_\ell(a))$, and
+$D_\ell=D_\ell(4)$. The difference between the statistical dimension
+remaining after the first $j$ equations and the number $r$ still to be
+imposed, divided by $d$, is
 \begin{equation}\label{eq:surplus}
  Z_d=\frac{\delta(K_j)-r}{d}.
 \end{equation}
-One fresh equation costs approximately one unit of statistical dimension.
-Consequently $Z_d$ measures the surplus left after accounting for the
-reserved equations. It is measurable with respect to the exposed rows.
+We call $Z_d$ the \emph{dimension surplus}. One fresh equation costs
+approximately one unit of statistical dimension, which motivates this
+comparison. The statistic depends only on the first $j$ rows.
 
 The proof has two logically distinct tasks. First, it identifies the law of
 $Z_d$. Second, it connects its sign to exact feasibility. The second task is
@@ -227,64 +264,110 @@ The proof of the first is independent of the two feasibility implications.
 
 \subsection{What the proof does}
 
-The unifying identity is a dual formula for the support function of an
-affine section. It has three uses. For a new homogeneous equation, it turns
-projection onto the smaller cone into minimization along a line in the
-Gaussian probe. For the final block, it turns failure of exact fitting into
-a separating vector of residual weights. For the trace parameter, it makes
-the optimal residual score a concave function, so three fixed trace levels
-control a level selected after all the data are observed.
+For a compact set of matrices, its \emph{support function} is the maximum
+of a linear functional over that set. Imposing linear equations intersects
+the set with an affine subspace, producing an \emph{affine section}.
+A dual formula for its support function has three uses here. First, a cut
+turns projection onto the smaller cone into minimization along a line in
+the Gaussian probe. Second, for the reserved block, consider the residual
+of each equation, its left-hand side minus its target. If no candidate
+has all residuals zero, convex separation supplies weights for which the
+weighted residuals have the same strict sign for every candidate. We call
+such weights a \emph{separator}. Third, maximizing a fixed weighted residual
+over candidates gives a concave function of the trace level. Three fixed
+levels can therefore control a level selected after observing all the data.
 
-The sequential calculation retains terms through order $d^{-2}$ in a
-characteristic function. A determinant expansion is organized by the number
-of occurrences of the projected matrix. Semicircle identities cancel terms
-that would otherwise grow when the remaining cone becomes narrow. The
-surviving scalar drift is
+The sequential calculation expands the characteristic function of the
+projection energy through order $d^{-2}$ for each new equation. The
+expansion is expressed using a determinant, and its terms are grouped by
+the number of factors involving the projected matrix. The limiting
+eigenvalue distribution of a scaled symmetric Gaussian matrix is the
+semicircle distribution. Identities for its moments cancel terms that
+would otherwise grow as the remaining statistical dimension shrinks.
+The surviving scalar drift is
 \[
  \ddrift(a)=\frac{8}{9\pi^2}\left(\frac{88}{25}+(a-4)^2\right).
 \]
+This is the drift function in the unrestricted mean-loss formula of
+Lemma~\ref{lem:unrestricted-transfer}: conditional on the exposed rows,
+one fresh equation costs $1+2\ddrift(a)/d$ units of statistical dimension,
+up to errors whose absolute values sum to $o(d)$ along the evolution
+used in Proposition~\ref{prop:cap-removal}. That argument stops adding rows
+at the first failure of its stated estimates and shows that such an early
+stop has probability tending to zero. Thus the function records the
+order-$d^{-1}$ mean correction at the cumulative precision needed for the
+CLT. Its displayed formula is calculated in
+Lemma~\ref{lem:integrated-correction}.
 Its minimum at $a=4$ explains both the selected trace level and the quadratic
-penalty for nearby levels. Controlling the errors requires a coarse width
-band first, then two refined spectral slopes. This order avoids assuming
-the final fluctuation law while proving its hypotheses.
+penalty for nearby levels. We first keep the remaining statistical dimension
+within a broad deterministic band. We then perturb the Gaussian probe by
+two matrix polynomials and bound the coefficients of a supporting plane
+to the expected support function. These two coefficients, called slopes,
+measure the first-order changes witnessed by the original maximizing
+direction. This order proves the hypotheses of the fluctuation argument
+without assuming its conclusion.
 
-The final block is treated by support functions of a small set of normalized
-feasible directions. A signed weighted sum of rank-one matrices has a
-spectral law close to a polynomial deformation of the semicircle. Two
-coefficients in that deformation test the same slopes used in the sequential
-argument. A uniform estimate then handles a separator whose weights were
-chosen from the data. On the opposite side, Gaussian integration by parts
-compares independent weights with weights depending on their own rows.
+For the final block, we divide each nonzero feasible matrix by its Frobenius norm
+and translate these unit directions by one feasible reference direction.
+The resulting small set is tested by weighted sums of the centered matrices
+$g_i g_i^{\mathsf T}-I_d$, with weights of either sign. We compare their
+eigenvalues with those obtained by applying a small quadratic and cubic
+polynomial correction to Gaussian eigenvalues. The two corrections use
+the same supporting-plane slopes as the sequential argument. Uniform
+estimates handle separating weights chosen from the data; on the deficit
+side, Gaussian integration by parts compares independent weights with
+weights depending on their own rows.
 
-The coarse rank-one comparison, sparse correction, and head--tail
-organization are related to the threshold arguments in \cite{MW26}; the
-relevant estimates are proved here in the forms used. Gordon's comparison
-principle \cite{Gordon85} supplies the Gaussian minimax step. No citation to
-these works is intended as an external proof of \eqref{eq:main}.
+The centered squared norm $(\|G_+\|_F^2-\delta_d)/d$ converges to a Gaussian
+with variance $1/4+4/\pi^2$. Iterating the one-cut
+characteristic-function formula contributes a factor that cancels $1/2$
+of this variance. This calculation accounts for dependence between the
+projection energy and its subsequent losses; it does not model each cut
+as an independent subtraction.
+
+Several auxiliary arguments split large weight coordinates from small ones
+and correct the equations exactly on a small index set. These techniques
+and the comparison of rank-one measurements with Gaussian measurements
+are related to the threshold arguments in \cite{MW26}; the needed forms
+are proved here. Gordon's comparison principle \cite{Gordon85} compares
+the Gaussian minimum-of-maxima objectives that arise from these tests.
+No citation to these works is intended as an external proof of \eqref{eq:main}.
 
 \subsection{Notation and reading conventions}\label{sec:notation}
 
 All cones contain zero. The polar cone is
 $K^\circ=\{Y:\langle Y,X\rangle\le0\text{ for all }X\in K\}$.
-Whenever a normalized projected direction is used, it is set equal to zero
-on the zero-projection event; good probe events in the proof have strictly
-positive projection. The closed unit ball in the current Euclidean space
+A normalized projected direction is the projection divided by its
+Frobenius norm. It is set equal to zero when the projection is zero;
+the events on which our projection estimates hold have strictly positive
+projection. The closed unit ball in the current Euclidean space
 is $\mathbb B$. For a nonempty compact set $T$, its support function is
 $h_T(A)=\sup_{X\in T}\langle A,X\rangle$; convexity of $T$ is unnecessary
-for this definition. For a symmetric matrix $A$, $A_+$ is obtained by
-replacing each negative eigenvalue by zero, and
-$A^\circ=A-(\operatorname{tr}A/d)I_d$. We use
+for this definition. Its Gaussian width is $w(T)=\mathbb E_G h_T(G)$,
+where $G$ is standard Gaussian in the ambient Euclidean space; for a
+sample-dependent set the expectation holds that set fixed.
+For a symmetric matrix $A$, write
+$A^\perp=\{X\in\mathbb S^d:\langle A,X\rangle=0\}$.
+Its positive part $A_+$ is obtained by replacing each negative eigenvalue
+by zero, and $A^\circ=A-(\operatorname{tr}A/d)I_d$ is its traceless part.
+We use
 $\tau(A)=\operatorname{tr}(A)/d$, $\|A\|_{\mathrm{op}}$ for the largest
 absolute eigenvalue, and $\|A\|_* $ for the sum of its singular values.
-For $p\ge1$, $\|A\|_{S_p}=(\operatorname{tr}|A|^p)^{1/p}$.
+For $p\ge1$, $\|A\|_{S_p}=(\operatorname{tr}|A|^p)^{1/p}$, where
+$|A|$ is obtained from $A$ by replacing each eigenvalue by its absolute
+value.
 The notation $A\preceq B$ means that $B-A$ is positive semidefinite.
 
 The sample filtration is $\Fil_\ell=\sigma(g_1,\ldots,g_\ell)$.
 Conditional expectations $\mathbb E_\ell$ condition on $\Fil_\ell$.
 An expectation with a subscript, such as $\mathbb E_G$, integrates only the
-indicated independent variables. A \emph{probe event} concerns auxiliary
-Gaussian matrices with the sample history held fixed; a \emph{history event}
-concerns the sample rows. These two probabilities are not interchangeable.
+indicated independent variables. The \emph{history} at step $\ell$ is the collection of the first $\ell$
+sample rows. A \emph{probe event} concerns the auxiliary Gaussian matrices
+with this history fixed; a \emph{history event} concerns the sample rows.
+A good event is the event on which the estimates specified in that argument
+hold. When an argument stops at their first failure, an allowed or permitted
+history is one reached before that stop, and survival means that the stop
+has not yet occurred. Probe and history probabilities are not interchangeable.
 Every statement qualified by ``with high probability'' means probability
 $1-o(1)$ as $d\to\infty$.
 
@@ -294,13 +377,16 @@ The notation $a_d\lesssim b_d$ means $|a_d|\le Cb_d$;
 $a_d\asymp b_d$ means both inequalities hold. The symbols
 $O_{\mathbb P}(b_d)$ and $o_{\mathbb P}(b_d)$ mean boundedness in probability
 and convergence to zero in probability after division by $b_d$.
-The projection-size parameter $p=\sqrt{Q}/d$ is local to the one-equation
-calculation. The signed-weight moments are denoted by $\omega_3$ and
+The projection-size parameter $p=\sqrt{Q}/d$, with $Q=Q_K(G)$, is local to
+the one-equation calculation. The signed-weight moments are denoted by $\omega_3$ and
 $\omega_4$, and their maximum-coordinate parameter by $b_w$.
-The expected shifted energy is $\mathcal E_\ell(q)$; the unrestricted cone
-is $\mathcal U_\ell(a)$. The polynomial perturbations are
-$\mathcal P_2,\mathcal P_3$, while fresh centered row matrices are written
-$A_i$ or $B_i$ and defined at their use. The global surplus is always
+The expected shifted energy $\mathcal E_\ell(q)$ is the expected squared
+projection length when a specified perturbation is added to the probe;
+its formula is given in Lemma~\ref{lem:shifted-energy-band}.
+The unrestricted cone is $\mathcal U_\ell(a)$. The polynomial perturbations
+$\mathcal P_2=V^2-I_d/2$ and $\mathcal P_3=V^3-V$ use the scaled probe
+$V=G/\sqrt d$. Fresh row matrices are written $A_i$ or $B_i$;
+their centering and sign are specified at each use. The global surplus is always
 $Z_d$, and the drift function is always $\ddrift$.
 All complex matrix powers below are ordinary algebraic powers; logarithms
 and square roots of determinants are taken by continuation from the identity.
@@ -353,9 +439,15 @@ Deficit exclusion\newline Proposition~\ref{prop:deficit-fit}
 \end{center}
 
 \section{Convex geometry and the final block}\label{sec:geometry}
-The common geometric operation is to maximize a linear functional after imposing linear equations. We first prove the underlying duality identity, then explain how it turns the sign of a remaining statistical dimension into existence or nonexistence of a fit. The probabilistic estimates invoked in the two sign arguments are proved later; their precise dependencies are collected in the introduction.
+The common geometric operation is to maximize a linear functional after imposing linear equations. We first prove the underlying duality identity, then explain how the sign of the dimension surplus---the remaining statistical dimension minus the number of reserved equations---determines fitting or nonfitting away from zero on the scale $d$, with probability tending to one. The probabilistic estimates invoked in the two sign arguments are proved later; their precise dependencies are collected in the introduction.
 
 \subsection{Support functions of affine sections}\label{sec:p1}
+
+We maximize a linear objective subject to equations $Mx=b$.
+The dual formula adds a weighted sum of those equations to the objective,
+maximizes over the original compact set, and then minimizes over the
+weights. This recovers the constrained value even when the minimizing
+weights exist only as a limit.
 
 \begin{proposition}[Constrained support duality]\label{prop:support-duality}
 Let $C$ be a nonempty compact convex subset of a finite-dimensional Euclidean
@@ -446,6 +538,9 @@ Let $g_i$ be independent standard Gaussians in $\R^d$. A fit is a positive
 semidefinite matrix giving the same positive quadratic form value on every
 point, up to rescaling. Put $\delta_d=d(d+1)/4$, $m=\delta_d+O(d)$, $L=\log d$,
 $r=\lfloor dL^{1000}\rfloor$ and $j=m-r$. Expose $j$ points and reserve $r$.
+When treating the reserved block as a fresh array, we reindex its rows
+as $g_1,\ldots,g_r$; residual coordinates in the full sample keep indices
+$j+1,\ldots,m$.
 Define
 \[
  \mathcal U_\ell(a)=\{X\suc0:g_i^\top Xg_i=(1-a/d)\tr X,\ i\le\ell\},
@@ -468,6 +563,12 @@ Let $C_x=\{X\in \mathcal U_j(4+x):\tr X=1\}$. Set
  e_i(x,X)=g_i^\top Xg_i-1+(4+x)/d,\quad i>j,\qquad
  f_w(x)=\sup_{X\in C_x}w\cdot e(x,X).
 \]
+The matrix $X\in C_x$ already satisfies the first-block equations and
+has trace one. Thus $e(x,X)=(e_i(x,X))_{i=j+1}^m\in\mathbb R^r$ records
+the errors in the remaining equations at the same common value.
+For weights $w\in\mathbb R^r$, $f_w(x)$ is the largest weighted error
+among these candidates. A strict separator is a choice of weights making
+this weighted error have one strict sign throughout the residual set.
 \begin{lemma}[Residual geometry and the free trace level]\label{lem:residual-geometry}
 Let $g_1,\ldots,g_m\in\mathbb R^d$, and suppose the first $j$ rows span
 $\mathbb R^d$. For the trace-one sections $C_x$, residual map $e$, and
@@ -497,8 +598,11 @@ with its trace level determined by an old equation.
 \lead{Surplus}Proposition~\ref{prop:surplus-fit} works on $Z_d\ge\varepsilon$ with the smaller residual set at $x=0$
 under the cap. Failure gives a separator with $w\cdot e(0,X)>0$ on this
 slice. Proposition~\ref{prop:regular-separator}
-supplies such a $w$ with regular weights outside an event of probability
-$o(1)$. Proposition~\ref{prop:surplus-fit} finds a witness with $-w\cdot e(0,X)>0$, a contradiction.
+supplies such a $w$, normalized to total absolute mass of order
+$\sqrt r$, whose large coordinates have controlled total
+absolute mass and whose remaining coordinates have controlled Euclidean
+norm; these are the regular weights used below. Its exceptional event
+has probability $o(1)$. Proposition~\ref{prop:surplus-fit} finds a witness with $-w\cdot e(0,X)>0$, a contradiction.
 
 \lead{Deficit}Proposition~\ref{prop:deficit-fit} keeps, on $Z_d\le-\varepsilon$, the whole set $\calR$. A single vector
 $w$ with $\sup_x f_w(x)<0$ suffices. Concavity lets us use estimates at just
@@ -521,11 +625,22 @@ direction that depends arbitrarily on the data.
 
 \subsection{A uniform bound for random support functions}\label{sec:p3}
 
+The weights may be chosen after observing the fresh rows; we call this an
+adaptive choice. Split such a vector into a part with small individual
+coordinates and the remaining part. We call these the light and heavy
+parts, respectively. The proposition controls the heavy part by its total
+absolute mass. It starts from a lower bound on the mean support for each
+fixed light vector and makes that bound uniform over the adaptive choices.
+The independent-copy expectation $\mathcal H$ below is this deterministic
+benchmark, including a possible fixed matrix shift.
+
 \begin{proposition}[Uniform support bound for adaptive light and heavy weights]
 \label{prop:uniform-support}
 Let $L=\log d$, $r=\lfloor dL^{1000}\rfloor$, $\rho=L^{-3500}$,
 $h=d/r$, and let $T\subset\mathbb S^d$ be compact with
-$0\in T\subset\rho\mathbb B$. For independent standard Gaussian rows set
+$0\in T\subset\rho\mathbb B$. For independent
+$g_1,\ldots,g_r\sim\mathcal N(0,I_d)$, $y\in\mathbb R^r$, and
+$M\in\mathbb S^d$, set
 \[
  A_i=((1-4/d)I_d-g_ig_i^{\mathsf T})/\sqrt2,\quad
  Ay=\sum_i y_iA_i,\quad F(y)=h_T(Ay),\quad
@@ -554,8 +669,10 @@ without bounding its Frobenius norm.
 Round each coordinate of the pair toward zero to mesh $d^{-5}$, giving
 $(u,z)$. There are $\exp(O(rL))$ possible pairs. When the data matrix with
 columns $g_i$ has operator norm at most $C\sqrt r$, every $\|A_i\|_F=O(r)$.
-The rounding then costs $O(\rho r^2d^{-5})=o(1)$ in support. The design
-event fails with probability at most $e^{-cr}$ by Corollary~\ref{cor:gaussian-design-bounds}. We pay for this event once.
+The rounding then costs $O(\rho r^2d^{-5})=o(1)$ in support.
+We call this data-matrix norm bound the design event. It fails with
+probability at most $e^{-cr}$ by Corollary~\ref{cor:gaussian-design-bounds};
+its failure probability is included only once in the uniform estimate.
 
 For a fixed rounded pair condition on the rows supporting $z$. The other
 rows are fresh, and $M=Az$ is fixed. As a function of their data matrix
@@ -573,6 +690,8 @@ quadratically, and the discarded event has exponentially small probability.
 
 \subsection{A small list of supporting functionals}\label{sec:p4}
 
+We continue the proof of Proposition~\ref{prop:uniform-support}, with
+$u,z$ the rounded light and heavy vectors from Step~1.
 Proposition~\ref{prop:gaussian-functional-inequalities} now bounds the probability of a shortfall greater than
 $t+1$ below $\calH(u,Az)$ \emph{on the design event} by
 $\exp(-ct^2d/(\rho^2 r))$. This bound holds after averaging over the frozen
@@ -607,7 +726,9 @@ $\calH(\bar u,0)\ge\sqrt D\,b(y)-o(h\sqrt r)$.
 Up to permutation, $\bar u$ is determined by $k$ integer block sums in mesh
 units. Each has polynomially many possibilities. For each of at most
 $\exp(O(kL))$ profiles, choose a subgradient $P$ at zero of $M\mapsto
-\calH(\bar u,M)$. Then $\|P\|_F\le\rho$. For each fixed $P$,
+\calH(\bar u,M)$: this is a matrix giving the affine lower bound
+$\calH(\bar u,M)\ge\calH(\bar u,0)+\langle P,M\rangle$.
+Then $\|P\|_F\le\rho$. For each fixed $P$,
 $\Pp(|\sprod P{A_i}|>1)\le 2e^{-c/\rho}$ by Lemma~\ref{lem:quadratic-forms}, since $\|P\|_{\op}\le\rho$ and the mean is $O(\rho/\sqrt d)$.
 As $kL=O(L^{3201})$, all pairings are bounded by one simultaneously with
 probability tending to one. Consequently
@@ -622,6 +743,13 @@ Now $\|z\|_1\le\|v\|_1$ and $t+1=o(h\sqrt r)$. This proves the proposition.
 
 
 \subsection{Completing a fit on a surplus}\label{sec:p5}
+
+The surplus argument chooses a Frobenius-unit matrix $S$ satisfying the
+earlier equations, using only those rows. Its measurements on the fresh
+rows form the vector $\xi$ below. Comparing a candidate separator with
+this reference vector will produce a matrix with the opposite residual
+sign. We call a unit weight vector flat when its largest coordinate in absolute
+value is bounded by the stated small multiple of $d^{-1/2}$.
 
 \begin{lemma}[Reference-vector moments and adaptive tail cost]\label{lem:reference-cost}
 Let $S\in\mathbb S^d$ be fixed with $\|S\|_F=1$ and
@@ -651,6 +779,8 @@ on the large values off $J$, and pay $\|v\|_1\log B$ elsewhere.
 \end{proof}
 
 \begin{lemma}[Moment comparison for flat unit vectors]\label{lem:flat-moment-gap}
+Use $h=d/r$ and the moment functions $\omega_3,\omega_4$ from
+Lemma~\ref{lem:reference-cost}, and fix $K_0>0$.
 Let $x,y\in\mathbb R^r$ be unit vectors with
 $\sqrt d\max(\|x\|_\infty,\|y\|_\infty)\le8a$, and put
 $e=\|x-y\|_2^2$. Then
@@ -694,6 +824,9 @@ coordinate, and uniqueness determines the minimizer. Set
 \[
  T=\{X-S:X\in K_j,\ \|X\|_F=1\}.
 \]
+Write $D=\delta(K_j)$ and $h=d/r$. Use the array $A_i$, the linear
+combination $Aw=\sum_iw_iA_i$, and $F(w)=h_T(Aw)$ from
+Proposition~\ref{prop:uniform-support}, for this set $T$ and the fresh rows.
 Here $\sprod X{Aw}=-w\cdot e(0,X)/\sqrt2$ for trace-one $X$.
 Corollaries~\ref{cor:direction-diameter} and~\ref{cor:deterministic-weight-mean} give the radius and mean hypotheses of Proposition~\ref{prop:uniform-support} with
 \[
@@ -830,19 +963,29 @@ This proves the deficit assertion of Proposition~\ref{prop:inputs}.
 \end{proof}
 
 \section{The effect of one additional equation}\label{sec:single}
-This section derives the characteristic-function multiplier for one rank-one equation. The cone is held fixed while a Gaussian probe and one fresh sample row are averaged. The assumptions on mixed traces are stated explicitly before the calculation. Their verification for the random cones is a separate task in Section~\ref{sec:random}.
+For a fixed cone, we compare the characteristic function of its projection
+energy with that after intersection with the hyperplane supplied by one
+fresh sample row. The multiplier is the factor relating those two
+characteristic functions, up to a controlled error. It describes their
+joint dependence, without asserting that the energy loss is independent
+of the original energy. The calculation uses traces of products of the
+probe matrix and the projected matrix, called mixed traces. Their
+verification for the random cones is a separate task in
+Section~\ref{sec:random}.
 
 \subsection{One new equation at any fixed trace level}\label{sec:p7}
 
 We now turn to the law of $Z_d$. A uniform calculation at level $a$ explains
 both the displacement at $a=4$ and the quadratic penalty in Proposition~\ref{prop:deficit-fit}.
-Freeze a cone $K$ after a prefix and fix $|a-4|\le1$. Let $G$ be the standard
-symmetric Gaussian and $g$ an independent standard vector. Write
+Condition on a prefix, so its closed convex cone $K$ is fixed, and fix
+$|a-4|\le1$ and a real characteristic-function argument $u$.
+Let $G$ be the standard symmetric Gaussian and $g$ an independent standard
+vector. Write
 \[
  c=1-a/d,\quad A=(gg^\top-cI)/\sqrt2,\quad W=\Pi_KG,\quad
  Q=\|W\|_F^2,\quad \delta=\E Q,\quad \psi=\E e^{\ii u Q/d}.
 \]
-Use a closed convex cone $K$, assume $\delta\ge dL^{126}$ and fix a real $u$. Put
+Assume $\delta\ge dL^{126}$. Put
 $\alpha=d^{-1/2}$, $\lambda=\sqrt{d/\delta}$, $T=dL/\sqrt\delta$,
 $p=\sqrt Q/d$, $U=W/(p\sqrt d)$ when $p>0$, $V=G/\sqrt d$ and $\tau=\tr/d$.
 Thus $\tau U^2=1$ and $\tau(UV)=p$.
@@ -851,12 +994,18 @@ Thus $\tau U^2=1$ and $\tau(UV)=p$.
 On an event $E$ of probe probability at least $1-3d^{-18}$, assume
 $|\sqrt Q-\sqrt\delta|\le L+10$, $\|U\|_{\op}\le10$, $\|V\|_{\op}\le2$.
 For $H=\sqrt2 V$, let $m_n$ be the moments of the variance-one semicircle
-law, whose density is $(2\pi)^{-1}\sqrt{4-t^2}\,\mathbf1_{[-2,2]}(t)$. We use the following trace bounds for some fixed $C_0$ and all $n\ge1$,
+law, whose density is $(2\pi)^{-1}\sqrt{4-t^2}\,\mathbf1_{[-2,2]}(t)$.
+The first bound below controls pure traces, the spectral moments of $H$
+alone. The second controls directional traces, which also contain the
+projected direction $U$. We use these bounds for some fixed $C_0$ and
+all $n\ge1$,
 \[
  |\tr H^n-dm_n|\le C_0^n L,\qquad
  |\tau(UH^n)-\tau(U)\tau(H^n)|\le C_0^n p. \label{eq:original3}\tag{3}
 \]
-For $0\le t\le T$, $z=1+\ii v$, $|v|\le L$, let $s=tp$, $C=zU-tV$ and set
+The transform calculation below collects its correction terms into the
+following polynomials. For $0\le t\le T$, $z=1+\ii v$, $|v|\le L$,
+let $s=tp$, $C=zU-tV$ and set
 \[
  P_a=\sqrt2\big[(a/2-t^2/2)\tau C+\tau(C^3)/3\big],\quad
  R_0=\tau(C^4)/2-t^2\tau(C^2)+t^4/4,\quad R=R_0-t^2(\tau C)^2/2 .
@@ -869,8 +1018,11 @@ The model-specific input is the error $B_\ell$ in
 \]
 where $b=2\sqrt2/(3\pi)$. All powers here are ordinary complex powers.
 
-For its reusable form, let $\mathcal L$ be the linear functional on
-polynomials of even total degree defined on a monomial $z^j s^k$ by
+Only one numerical functional of this correction polynomial survives
+the integration used to compute the row loss. Controlling that number
+is the scalar test in the next lemma. For its reusable form, let
+$\mathcal L$ be the linear functional on polynomials of even total degree
+defined on a monomial $z^j s^k$ by
 $\mathcal L(z^j s^k)=k!/(2^q q!)$ when $q=(k-j+2)/2$ is a nonnegative
 integer, and by zero when $q<0$. Its integral representation and proof are
 given in Lemma~\ref{lem:monomial-functional}. In the lemma, $W_a$ means $R+P_a^2/2$
@@ -894,7 +1046,7 @@ $1-3d^{-18}$ satisfies all the following:
 $\|V\|_{\mathrm{op}}\le2$;
 \item the pure and directional trace estimates \eqref{eq:original3} hold
 with one fixed constant $C_0$, independent of $d$;
-\item with $W_a=R+P_a^2/2$ and the monomial functional $\mathcal L$ defined
+\item with $W_a=R+P_a^2/2$ after substituting $t=s/p$, and with the monomial functional $\mathcal L$ defined
 above and in Lemma~\ref{lem:monomial-functional}, there are deterministic
 nonnegative bounds $B_u,B_0$ such that
 \[
@@ -924,12 +1076,15 @@ functions of the old rows, chosen before seeing the new row.
 \end{lemma}
 
 The proof occupies Sections~\ref{sec:p8}--\ref{sec:p12}.
-The stronger pointwise polynomial estimate stated above is a convenient
-sufficient hypothesis for the scalar estimate; the scalar formulation is
-what the late part of the process actually uses. The second-moment estimate
-does not follow by differentiating a characteristic-function asymptotic;
-it follows from the truncated-loss bound and the moment estimate for the
-missed rays, as detailed at the end of Section~\ref{sec:p12}.
+The stronger pointwise polynomial estimate stated above implies the scalar
+estimate, while the late part of the process needs only the latter.
+For the moment bounds, the cut identity minimizes $Q_K$ along the line
+$G+\mathbb R A$. We follow its two half-lines $G\pm tA/d$, called rays,
+only up to the finite cutoff $T$. The decrease seen by then is the
+truncated loss; a missed ray is one still decreasing at $T$.
+Bounds on this truncated loss and on the contribution beyond $T$ prove
+the second-moment assertion separately from the characteristic-function
+asymptotic, as detailed at the end of Section~\ref{sec:p12}.
 
 
 
@@ -951,10 +1106,18 @@ norm would lose a factor of $d$ near the end of the process.
 
 \subsection{An exact transform and its small parameters}\label{sec:p8}
 
+Throughout the transform calculation retain $c=1-a/d$,
+$\alpha=d^{-1/2}$, and $C=zU-tV$ from the one-equation setup.
+The transform is integrated along the line $z=1+\mathrm iv$;
+$v$ is the Fourier frequency. The \emph{central rectangle}
+$0\le t\le T$, $|v|\le L$ is the region where we expand it uniformly.
+The positive-part inversion below is the integral formula for
+$x_+=\max(x,0)$, applied to the decreasing speed along a ray.
+
 \begin{lemma}[Ray integral for one equation]\label{lem:ray-transform}
 Use the Gaussian normalization, geometric hypotheses, and notation
-$A,W,Q,p,T=dL/\sqrt\delta$ of Lemma~\ref{lem:one-cut}; the scalar-test
-hypothesis is not required. Define
+$A,Q,p$ of Lemma~\ref{lem:one-cut}; the scalar-test hypothesis is not
+required. Put $W=\Pi_KG$ and $T=dL/\sqrt\delta$, and define
 \[
  J(G)=\int_0^T\sum_{\nu=\pm1}\mathbb E_g
  \left[\left(\nu\langle A,W\rangle/d\right)_+
@@ -981,8 +1144,10 @@ $T$ gives
  J(G)=\int_0^T\sum_{\nu=\pm1}\E_g
  \big[(\nu\sprod A W/d)_+\,e^{-\nu t\sprod A G/d-t^2\|A\|_F^2/(2d^2)}\big]\,dt .
 \]
-The error has modulus at most twice the probability of such rays. Lemma~\ref{lem:transform-tails}
-bounds it. On $E$ factor out $p$ and use $ds=p\,dt$. Inverting the positive
+The exponential factor in $J$ is the ratio of Gaussian densities produced
+by translating the probe back to $G$; we call it the translating density.
+The error has modulus at most twice the probability of such rays.
+Lemma~\ref{lem:transform-tails} bounds it. On $E$ factor out $p$ and use $ds=p\,dt$. Inverting the positive
 part puts the following transform over $z^2$ on the line $\Re z=1$,
 with integration measure $dv/(2\pi)$. The transform is
 \[
@@ -992,6 +1157,14 @@ with integration measure $dv/(2\pi)$. The transform is
 The identity $x_+=(2\pi)^{-1}\int e^{(1+\ii v)x}(1+\ii v)^{-2}\,dv$
 and absolute integrability justify this step.
 \end{proof}
+
+The part of the exponent depending only on $N=\|g\|_2^2$ is radial,
+because it depends on the length of $g$ rather than its direction.
+Multiplying the Gaussian density by the quadratic exponential changes
+its quadratic coefficient from $I$ to $P$; this reweighting is the tilt.
+For real positive definite $P$, the new Gaussian covariance is $P^{-1}$,
+so $P$ is called its precision matrix. We also use the corresponding
+normalized complex integral, which need not be a probability expectation.
 
 \begin{lemma}[Exact radial factorization]\label{lem:radial-factorization}
 For the transform $M_\nu$ in Lemma~\ref{lem:ray-transform}, work on $E$ and put $\theta=t\alpha$, $P=I-\nu\sqrt2\alpha C+\theta^2 I$ and
@@ -1015,9 +1188,9 @@ terms in $M_\nu$. The bounds on $U,V$ and $L\lambda=o(1)$ give
 $\operatorname{Re}P\succeq I/2$. The Gaussian integral then gives the
 determinant and normalized precision-$P$ expectation.
 \end{proof}
-Here $\E_P$ denotes normalized Gaussian integration with precision $P$.
-Its real part is positive definite, and the determinant branch is continued
-from the identity. Bounds on absolute errors will use the \emph{real} tilt.
+For absolute-value bounds we use the real Gaussian law with precision
+$\operatorname{Re}P$, called the real tilt; it controls the modulus of
+the complex integrand. The determinant branch is continued from the identity.
 Write $\Delta=\tau(V^2)-(d+1)/(2d)$, so $|\Delta|=O(L/d)$ by \eqref{eq:original3}.
 On $E$ we have $Tp=(1+o(1))L$, $|\theta|\le L\lambda$ and
 $\alpha\le\lambda$ since $\delta\le d(d+1)/2$.
@@ -1045,12 +1218,16 @@ otherwise magnify a poor bound on the pure powers of $G$.
 
 \subsection{Count occurrences of the projected matrix}\label{sec:p9}
 
+Recall $H=\sqrt2 V$ and $\theta=t\alpha$.
 Write $\zeta=\alpha z$ and consider the analytic function
 \[
  f(\theta,\zeta)=-\tfrac12\tr\log(I+\nu\theta H+\theta^2I-\nu\sqrt2\zeta U).
 \]
 It is $O(d)$ on a fixed small bidisc by the operator norm bounds. The following
-three estimates explain why the expansion can be uniform in the width.
+three estimates explain why the expansion remains uniform as the
+statistical dimension decreases. In this expansion a matrix word means
+an ordered product of matrix factors; their order matters before taking
+the trace.
 
 We use the Chebyshev polynomials $T_n$ and $U_n$, defined by
 $T_0(x)=1$, $T_1(x)=x$, $U_0(x)=1$, $U_1(x)=2x$, and the recurrence
@@ -1195,7 +1372,7 @@ for $M_\nu$ with an indicator $\ind_{\{\nu\sprod A W>0\}}$ in place of the
 linear tilt in $U$. On $E$ this indicator is bounded by the tilt at a fixed positive real
 $z_0$. Choose $z_0$ sufficiently large that $z_0Tp\ge20L$ throughout
 the relevant good event. The comparability $Tp\asymp L$ permits this
-choice uniformly; for shifted probes use $Tp'$ in place of $Tp$.
+choice uniformly.
 Lemma~\ref{lem:log-determinant} and the real radial factor of Lemma~\ref{lem:radial-correction} then bound the
 integral by $O(e^{-z_0Tp})=O(d^{-10})$. Lemma~\ref{lem:exceptional-probes} bounds the translated probability on
 $E^c$ by $O(d^{-9})$, proving the stated joint tail bound.
@@ -1208,9 +1385,12 @@ $E^c$ by $O(d^{-9})$, proving the stated joint tail bound.
 
 \begin{lemma}[Exceptional-probe contributions]\label{lem:exceptional-probes}
 Under the geometric hypotheses of Lemma~\ref{lem:one-cut}, for either sign
-and $0\le t\le T$, let $Y(G)$ be the average over $g$
-of the translating density in $J$, restricted to $N\le2d$. Then $\mathbb EY^2=O(1)$, the translated boundary probability on $E^c$
-is $O(d^{-9})$, and $\mathbb E[\mathbf1_{E^c}J]=O(d^{-3})$.
+and $0\le t\le T$, use $J$ from Lemma~\ref{lem:ray-transform} and
+$N=\|g\|_2^2$. Let $Y(G)$ be the average over $g$
+of the translating density in $J$, restricted to $N\le2d$.
+Then $\mathbb EY^2=O(1)$, the translated probability on $E^c$ of a ray
+still decreasing at its cutoff is $O(d^{-9})$, and
+$\mathbb E[\mathbf1_{E^c}J]=O(d^{-3})$.
 The part with $N>2d$ is exponentially small up to polynomial factors.
 \end{lemma}
 \begin{proof}
@@ -1235,6 +1415,8 @@ with error $B_\ell$. On the good probe event,
  J(G)=\frac12+\frac{\Delta}{8p^2}+\frac{\ddrift(a)}d
           +O(B_\ell/d+L^{20}\lambda^3).
 \]
+Here $J$ is the ray integral of Lemma~\ref{lem:ray-transform}, and
+$\Delta=\tau(V^2)-(d+1)/(2d)$ is the centered Gaussian energy trace.
 \end{lemma}
 \begin{proof}
 For a standard normal $Z_0$ put $k(s)=\E(Z_0-s)_+$.
@@ -1264,7 +1446,8 @@ a standard Gaussian $G$ in that space, $Q=\|\Pi_KG\|^2$ and any smooth $f$ for w
 \[
  \mathbb E[(\|G\|^2-n)f(Q)]=2\mathbb E[Qf'(Q)].
 \]
-Under the geometric hypotheses of Lemma~\ref{lem:one-cut}, this implies
+Under the geometric hypotheses of Lemma~\ref{lem:one-cut}, with
+$\Delta=\tau(V^2)-(d+1)/(2d)$, this implies
 \[
  \mathbb E[\mathbf1_Ee^{\mathrm iuQ/d}\Delta/p^2]
        =(2\mathrm iu/d)\psi+O_u(1/\delta).
@@ -1449,7 +1632,8 @@ to $2,3,3$, giving $2M^2-6MH_2+3H_2^2$. This proves \eqref{eq:original9}.
 Under Lemma~\ref{lem:mixed-trace-identity}, if $p\le2L^{-80}$ and
 $|J_*|\le L^{-2}$, then
 $|\mathcal LW_a-\ddrift(a)|\le C/(p^2L^2)$ on the good probe event.
-For a sequence with $D_\ell\ge(m-\ell)/2$ and
+For successive prefix cones at the fixed trace level $a$, write
+$D_\ell=\delta(K_\ell(a))$. If $D_\ell\ge(m-\ell)/2$ and
 $j=m-\lfloor dL^{1000}\rfloor$, the resulting total characteristic-function
 error is $O(L^{-1})$.
 \end{corollary}
@@ -1474,6 +1658,12 @@ used in the final block.
 
 \subsection{One width function for two parts of the proof}\label{sec:p14}
 
+Retain $Q,U,V$ and $\delta=\delta(K)$ from Lemma~\ref{lem:one-cut}.
+We now vary the Gaussian probe by two matrix polynomials and measure the
+expected maximal pairing with unit directions in $K$. Keeping the original
+maximizing direction gives an affine lower bound as a function of the two
+perturbation coefficients. The coefficients of that supporting plane are
+the two slopes used below; no differentiability assumption is needed.
 We can go further for any cone with the cap $dX\preceq10(\operatorname{tr}X)I_d$. Suppose
 $p_0=\sqrt\delta/d\le L^{-80}$ and $\delta\ge dL^{126}$. Write
 $\mathcal P_2=V^2-I/2$, $\mathcal P_3=V^3-V$. Consider one convex function on the plane,
@@ -1589,7 +1779,14 @@ $L^{10}d/\delta$ because $\delta\le d(d+1)/2$.
 \end{proof}
 
 \section{Geometry of the random sections}\label{sec:random}
-The one-equation calculation is useful only if its hypotheses persist over almost $d^2/4$ cuts. We first establish a broad width band without using the refined drift. We then control two spectral slopes, compare nearby trace levels using the same rows, and remove the artificial cap. The middle and late parts of the process require different estimates, but both feed the same scalar test.
+The one-equation calculation is useful only if its hypotheses persist
+over almost $d^2/4$ cuts. We first bound the statistical dimension after
+$\ell$ equations near the baseline $\delta_d-\ell$; this coarse interval
+is called the width band. We then bound the supporting-plane slopes
+defined in Proposition~\ref{prop:slope-concentration} by varying the probe,
+compare nearby trace levels using the same rows, and remove the artificial
+cap. Different portions of the process need different estimates, but all
+control the same integrated correction in the one-cut formula.
 
 \subsection{Uniform tests from an ordinary Gaussian width}\label{sec:p15}
 
@@ -1618,10 +1815,11 @@ $U=\sqrt d X$ with $p\asymp\sqrt\delta/d$.
 
 \end{lemma}
 \begin{lemma}[Invariant support and spectral order]\label{lem:invariant-support-order}
-For the support function $F$ of a nonempty compact set, average
-$F(O\diag(x)O^\top)$ over a Haar orthogonal $O$ and call the result
+Let $F=h_T$ for a nonempty compact set $T\subset\mathbb S^d$.
+For $x\in\mathbb R^d$, average $F(O\diag(x)O^\top)$ over a uniformly
+distributed orthogonal matrix $O$ (Haar measure), and call the result
 $\bar F(x)$. This is symmetric, convex and positively homogeneous. For
-centered lists $x,y$, write $S_k$ for the sum of the largest $k$ entries.
+centered lists $x,y\in\mathbb R^d$, write $S_k$ for the sum of the largest $k$ entries.
 If $S_k(x)\le c S_k(y)$ for every $k$ and $c\ge0$, then
 $\bar F(x)\le c\bar F(y)$. Also, if $\|x\|_\infty\le M$, then
 $S_k(x)\le M\min(k,d-k)$. If $S_j(y)\ge ad$ for one rank $j$ and $a>0$,
@@ -1660,10 +1858,18 @@ The norm failure is paid once. The pure trace half of
 
 \subsection{The same cut with a shifted probe}\label{sec:p16}
 
-Gaussian polynomials decompose orthogonally in $L^2$ into homogeneous
-Hermite degrees: degree $i$ is spanned by products of one-dimensional
-Hermite polynomials whose total degree is $i$. This decomposition, rather
-than ordinary monomial degree, is meant by ``Gaussian degree'' below.
+To control the two slopes, we change the probe distribution by adding an
+independent Gaussian matrix together with a small polynomial perturbation.
+We then track the expected squared projection length for this modified
+probe. The useful polynomial components are those whose conditional means
+under Gaussian averaging are particularly simple.
+
+The one-dimensional Hermite polynomials are the orthogonal polynomials
+for the standard normal law. Products of these polynomials decompose
+Gaussian polynomials orthogonally in $L^2$: the component of Gaussian
+degree $i$ is spanned by products whose total Hermite degree is $i$.
+This orthogonal degree, rather than ordinary monomial degree, is meant
+by ``Gaussian degree'' below.
 Let $H$ be an independent copy of $G$. For $i=2,3$ let $T_i(H)$ be the
 component of $\sqrt d\,\mathcal P_i(H)$ of Gaussian degree $i$, where the polynomials
 in Proposition~\ref{prop:slope-concentration} now use $V=H/\sqrt d$. Explicitly,
@@ -1676,13 +1882,15 @@ The displayed $T_i(H)$ is the homogeneous Gaussian-degree-$i$ component
 of $\sqrt d\,\mathcal P_i(H)$, for $i=2,3$.
 Its omitted component has Frobenius second moment $O(1)$, while
 $\mathbb E\|T_i(H)\|_F^2=O(d^2)$. For independent standard symmetric
-$G,H$ and $G_q=(G+qH)/\sqrt{1+q^2}$,
+$G,H$ and $G_q=(G+qH)/\sqrt{1+q^2}$, $q\in\mathbb R$,
 \[
  \mathbb E[T_i(H)\mid G_q]=(q/\sqrt{1+q^2})^i T_i(G_q).
 \]
 \end{lemma}
 \begin{proof}
-Indeed the three contractions of $V^3$ give two copies of $\E[V^2]V$
+Contracting two Gaussian factors means replacing them by their
+covariance; a Wick expansion sums the products of such pairwise
+covariances. The three contractions of $V^3$ give two copies of $\E[V^2]V$
 and $(V+(\tr V)I)/(2d)$. Thus the omitted parts have bounded Frobenius
 second moment. The point of the choice is exact Gaussian regression.
 For $G_q=(G+qH)/\sqrt{1+q^2}$,
@@ -1701,8 +1909,11 @@ Write $W=\Pi_K(G+q Z')$ and $B=\sprod W G$. \begin{lemma}[Shifted energy and its
 Fix a capped prefix cone $K=K_\ell(a)$ with
 $|\delta(K)-R|\le dL^{70}$ and $R=\delta_d-\ell\ge dL^{900}$.
 For fixed $q\in[0,1]$, $i\in\{2,3\}$, and $\sigma\in\{-1,1\}$,
-use the independent probes, $\eta=L^{-32}$, $Z'$, $F(q)$, and $B$ defined
-above. Except with conditional probe probability $O(d^{-18})$, one has
+use the independent probes and $\eta=L^{-32}$ above, with
+$Z'=H+\sigma\eta T_i(H)$,
+$F(q)=Q_K(G+qZ')$, $\mathcal E_\ell(q)=\mathbb E_{G,H}F(q)$, and
+$B=\langle\Pi_K(G+qZ'),G\rangle$.
+Except with conditional probe probability $O(d^{-18})$, one has
 \[
  \sqrt{F(q)/R}=\sqrt{1+q^2}+O(L/\sqrt R+dL^{70}/R+q\eta),
  \qquad cR\le B\le CR. \label{eq:original12}\tag{12}
@@ -1721,8 +1932,9 @@ The two secants give the asserted bounds.
 Assume the prefix and perturbation hypotheses of
 Lemma~\ref{lem:shifted-energy-band}.
 The sample history is fixed, $K=K_\ell(a)$ is fixed, and all expectations
-below are conditional on that history. The probes $G,H$ and the new row $g$
-are independent. For
+below are conditional on that history. Write $\delta=\delta(K)$.
+The probes $G,H$ are standard symmetric Gaussians and the new row
+$g\sim\mathcal N(0,I_d)$ is independent of them and of the history. For
 \[
  A=(gg^{\mathsf T}-(1-a/d)I_d)/\sqrt2,\qquad
  T=dL/\sqrt\delta,
@@ -1732,11 +1944,13 @@ define the nonnegative truncated loss
  Y(q)=\mathbb E_{G,H}\left[
  Q_K(G+qZ')-\min_{|t|\le T}Q_K(G+qZ'+tA/d)\right].
 \]
-It is a random variable of the new row $g$. Minimizing over the entire line
-would give the new cone, so
-$\mathcal E_{\ell+1}(q)\le \mathcal E_\ell(q)-Y(q)$.
+It is a random variable of the new row $g$. Write
+$\mathcal E_{\ell+1}(q)=\mathbb E_{G,H}Q_{K\cap A^\perp}(G+qZ')$,
+with that new row held fixed. Minimizing over the entire line gives this
+new cone, so $\mathcal E_{\ell+1}(q)\le \mathcal E_\ell(q)-Y(q)$.
 The following estimate will be used only for fixed $q\in[0,1]$ and,
-later, along finitely many deterministic backward paths:
+later, along finitely many deterministic sequences of parameter values
+chosen recursively from a terminal value:
 \begin{equation}\label{eq:original13}\tag{13}
  \mathbb E_A Y(q)\ge
  \mathbb E_{G,H}[\mathbf1_E F(q)/B]-CL^{10}d/R,
@@ -1751,6 +1965,12 @@ The quotient is used only on $E$, where $cR\le B\le CR$.
 \end{lemma}
 
 \subsection{A scalar inequality transports the perturbation}\label{sec:p17}
+
+The next inequality bounds the energy of the new cone at a perturbation
+parameter $q$ by the old cone's energy at a slightly smaller parameter.
+We call this transport of the perturbation. Choosing the parameter values
+backwards from a fixed terminal value will make these arguments match
+when the inequality is iterated.
 
 \begin{proof}[Proof of Lemma~\ref{lem:shifted-cut}]
 Put $W=\Pi_K(G+qZ')$. Convexity along a line implies that the energy can
@@ -1807,7 +2027,9 @@ $0\le t\le T$. This estimate uses the pure and directional trace bounds,
 not the refined scalar mixed-trace approximation.
 The determinant estimate in Lemma~\ref{lem:transform-tails} bounds the omitted
 frequencies by $e^{-cL^2}$, and $Tp'\ge cL$ bounds the omitted Gaussian
-integral in $s$ by the same order. The factor in the positive-part inversion
+integral in $s$ by the same order. For the missed-ray estimate, use the
+same positive real tilt with $z_0Tp'\ge20L$, choosing the fixed $z_0$
+large enough from this comparability. The factor in the positive-part inversion
 is $p$, whereas $dt=ds/p'$, so their ratio must be retained. The length of
 the central $s$ interval and the integrable factor $|1+\mathrm iv|^{-2}$
 give the uniform estimate
@@ -1823,8 +2045,10 @@ assertion of \eqref{eq:original13}.
 \end{proof}
 
 \begin{lemma}[One-step perturbation transport]\label{lem:energy-transport}
-Under Lemma~\ref{lem:shifted-cut}, set $c_q=1+q^2$, $q_-=q-qc_q/(2R)$, and
-$E_\ell(q)=\mathcal E_\ell(q)-R(1+q^2)$.
+Under Lemma~\ref{lem:shifted-cut}, set $R_k=\delta_d-k$,
+$E_k(q)=\mathcal E_k(q)-R_k(1+q^2)$ for $k=\ell,\ell+1$, and
+$c_q=1+q^2$, $q_-=q-qc_q/(2R)$, where $R=R_\ell$.
+In particular the next energy is centered at $(R-1)(1+q^2)$.
 Then
 \[
  E_{\ell+1}(q)\le(1+q^2/R)E_\ell(q_-)
@@ -1882,8 +2106,9 @@ needed for the one-sided martingale estimate in the next subsection.
 \subsection{The two slopes for random sections}\label{sec:p18}
 
 \begin{proposition}[The coarse width band]\label{prop:width-band}
-For each fixed $a\in[3,5]$, for prefixes $0\le\ell\le j$ with
-$R_j=\delta_d-j\ge dL^{900}$,
+For each fixed $a\in[3,5]$, write $R_\ell=\delta_d-\ell$ and
+$D_\ell(a)=\delta(K_\ell(a))$. For prefixes $0\le\ell\le j$ with
+$R_j\ge dL^{900}$,
 \[
  \mathbb P\!\left\{\max_{\ell\le j}
  |D_\ell(a)-R_\ell|>dL^{70}\right\}=O(L^{-138}).
@@ -1961,7 +2186,9 @@ $\sum_{\ell<n}q_{\ell+1}^2/R_\ell
 \end{proof}
 
 \begin{proposition}[Simultaneous shifted-energy bounds]\label{prop:shifted-energy-transport}
-Fix $a\in[3,5]$. With probability $1-o(1)$ over the rows, simultaneously
+Fix $a\in[3,5]$, and use the centered energies $E_n(q)$ of
+Lemma~\ref{lem:energy-transport}, with $\eta=L^{-32}$.
+With probability $1-o(1)$ over the rows, simultaneously
 for all $n\le j$ with $dL^{900}\le R_n\le2d^2/L^{200}$, both
 $i=2,3$, and both signs $\sigma$, one has the width band of
 Proposition~\ref{prop:width-band} and
@@ -2010,6 +2237,8 @@ $|v_2|+|v_3|\le CL^{-31}$ at every stated terminal prefix, for the fixed
 level $a$.
 \end{corollary}
 \begin{proof}
+At the fixed level $a$, abbreviate $K=K_n(a)$ and
+$\delta=D_n=\delta(K_n(a))$, and put $Q=Q_K(G)$.
 Convexity of the energy and Gaussian regression give
 \[
  \mathcal E_n(1)\ge2D_n+
@@ -2037,8 +2266,10 @@ $|v_2|+|v_3|=O(L^{-31})$ simultaneously at the stated late prefixes.
 
 \subsection{Why nearby levels fluctuate together}\label{sec:p19}
 
-Fix $a=4+x$, $|x|\le1$. The cones at levels $a$ and 4 see the same rows.
-Write $D_\ell(b)=\delta(K_\ell(b))$.
+Work with $m=\delta_d+O(d)$ and $j=m-\lfloor dL^{1000}\rfloor$.
+Fix $a=4+x$, $|x|\le1$, where $x$ here is a trace-level offset.
+The cones at levels $a$ and $4$ see the same rows.
+Write $D_\ell(b)=\delta(K_\ell(b))$ and $R=R_\ell=\delta_d-\ell$.
 \begin{proposition}[Coupling of two fixed trace levels]\label{prop:level-coupling}
 For the critical first-block length $j=m-\lfloor dL^{1000}\rfloor$ and
 any fixed $a=4+x$, $|x|\le1$, one has
@@ -2076,6 +2307,10 @@ This uses the same mixing of trace-one witnesses as in Lemma~\ref{lem:residual-g
 The quadratic objective now gives a quantitative gain.
 \end{proof}
 
+For this comparison, call the part of the sequential process with
+$R=\delta_d-\ell\ge d^2/L^4$ its bulk. There the remaining dimension
+is large enough to compare the two projections directly.
+
 \begin{corollary}[Close projections in the bulk]\label{cor:bulk-projection-proximity}
 Suppose the three cones at $a,4,(a+4)/2$ have widths in the band of
 Proposition~\ref{prop:width-band}, and $R\ge d^2/L^4$. For a common fresh
@@ -2098,7 +2333,8 @@ The two traces are therefore comparable. By Lemma~\ref{lem:midpoint-projection},
 This argument requires no simultaneous optimization over all real levels.
 \end{proof}
 
-\lead{What remains}A row loss is a change in energy. Separate bounds on
+\lead{What remains}A row loss is a change in expected projection energy,
+that is, in statistical dimension. Separate bounds on
 the two energies have far too much error to subtract. We compare the
 speeds along the two rays from Lemma~\ref{lem:ray-transform}, then integrate the difference.
 The next subsection shows how the random row saves an extra factor in \eqref{eq:original17}.
@@ -2111,13 +2347,15 @@ The next subsection shows how the random row saves an extra factor in \eqref{eq:
 \begin{lemma}[Coupled row losses]\label{lem:coupled-row-loss}
 Fix $a\in[3,5]$ and an old history for which the three bands in
 Corollary~\ref{cor:bulk-projection-proximity} and the endpoint one-cut
-hypotheses hold. Use the same new row for the cones at $a$ and $4$.
-If $R\ge d^2/L^4$, their full dimension losses satisfy
+hypotheses hold. Use the same new row for the cones at $a$ and $4$, and
+write $Y_\ell(c)=D_\ell(c)-D_{\ell+1}(c)$ for $c=a,4$.
+If $R=\delta_d-\ell\ge d^2/L^4$, these full dimension losses satisfy
 \[
  \mathbb E_\ell|Y_\ell(a)-Y_\ell(4)|^2\le CL^8/\sqrt d.
 \]
 Outside the bulk the bound is $CL^2$. Each full loss differs from its
-ray-truncated loss, at a cutoff at least $dL/\sqrt{D_\ell}$, by a random
+ray-truncated loss, at a cutoff at least $dL/\sqrt{D_\ell(c)}$ for the
+corresponding level $c$, by a random
 variable of conditional second moment $O(d^{-1/2})$.
 \end{lemma}
 \begin{proof}
@@ -2179,8 +2417,17 @@ It remains to pass from capped cones to the full slices used in Proposition~\ref
 
 \subsection{Removing the cap with the same estimates}\label{sec:p21}
 
+We now compare the cones with and without the eigenvalue cap. The target
+is that their statistical dimensions differ by $o(d)$, negligible on the
+CLT scale; the sets themselves need not coincide. A projection onto the
+unrestricted cone will be close to a capped direction. This proximity
+supplies the trace-moment bounds that the cap previously gave directly.
+
+Retain the critical prefix regime $m=\delta_d+O(d)$,
+$r=\lfloor dL^{1000}\rfloor$, $j=m-r$, and $R=R_\ell=\delta_d-\ell$.
 Let $K=K_\ell(a)\subset K'=\mathcal U_\ell(a)$ be the capped and unrestricted
-cones defined above. Put $g_\ell=\delta(K')-\delta(K)\ge0$.
+cones. Put $\Delta_\ell=\delta(K')-\delta(K)\ge0$ for their scalar
+statistical-dimension gap.
 \begin{proposition}[Removal of the operator cap]\label{prop:cap-removal}
 For every fixed $a\in[3,5]$ and critical first-block length $j$,
 \[
@@ -2188,13 +2435,13 @@ For every fixed $a\in[3,5]$ and critical first-block length $j$,
                             \delta(K_\ell(a))\big]=o_{\mathbb P}(d).
 \]
 \end{proposition} Work while the capped band holds
-and $g_\ell\le d$. Write $\lambda=\sqrt{d/\delta(K')}\asymp\sqrt{d/R}$,
+and $\Delta_\ell\le d$. Write $\lambda=\sqrt{d/\delta(K')}\asymp\sqrt{d/R}$,
 which is $O(L^{-450})$. The support estimate of Lemma~\ref{lem:directional-traces} applies to both cones.
 
 \begin{lemma}[A nearby capped direction]\label{lem:nearby-capped-witness}
 Let $K=K_\ell(a)\subset K'=\mathcal U_\ell(a)$. Assume
 $|\delta(K)-R|\le dL^{70}$, $0\le\delta(K')-\delta(K)\le d$,
-and $R\ge dL^{900}$. Use $\lambda=\sqrt{d/\delta(K')}$ and the fixed
+and $R=\delta_d-\ell\ge dL^{900}$. Use $\lambda=\sqrt{d/\delta(K')}$ and the fixed
 shifted-probe parameters of Lemma~\ref{lem:shifted-energy-band}.
 For the shifted probe $A'=G+qZ'$ in Lemma~\ref{lem:shifted-energy-band} let $X$ be its normalized
 projection on $K'$ and let $X_0$ be the normalized projection of $G+qH$
@@ -2213,13 +2460,16 @@ $h/2$ to get \eqref{eq:original18}. This works also at $q=0$.
 \end{proof}
 
 \begin{lemma}[Schatten control from a nearby capped direction]\label{lem:schatten-word-control}
-Let $\|X\|_F=\|X_0\|_F=1$, $\|X_0\|_{\mathrm{op}}\le10\alpha$,
+Let $X,X_0\in\mathbb S^d$ satisfy
+$\|X\|_F=\|X_0\|_F=1$, $\|X_0\|_{\mathrm{op}}\le10\alpha$,
 $\alpha=d^{-1/2}$, and $\|X-X_0\|_F\le e$. Then
 \[
  \operatorname{tr}|X|^3\le C(\alpha+e^3),\qquad
  \operatorname{tr}|X|^4\le C(\alpha^2+e^4).
 \]
-In the transform expansion with $|z|\le2L$, $|\theta|\le L\lambda$,
+In the log-determinant expansion of Lemma~\ref{lem:log-determinant},
+write $\alpha U=X$ and let $\lambda>0$ be the expansion scale.
+With $|z|\le2L$, $|\theta|\le L\lambda$,
 and all remaining matrix factors bounded in operator norm, a degree-$n$
 word with $m\ge2$ factors $X$ has absolute trace at most
 $(CL)^n\lambda^{n-m}$ times $1$ for $m=2$, $\alpha+e^3$ for $m=3$,
@@ -2262,9 +2512,27 @@ The cubic is odd in the ray sign and bounded by $O(L^4(\lambda+e^3))$.
 
 \begin{lemma}[Transferred mean inputs for the unrestricted cone]
 \label{lem:unrestricted-transfer}
-Fix $a\in[3,5]$ and stop at the first failed capped input or at the first
-prefix with $\delta(\mathcal U_\ell(a))-D_\ell(a)>d$. On each permitted
-old history the following hold, with $\lambda=\sqrt{d/\delta(\mathcal U_\ell(a))}$.
+Fix $a\in[3,5]$ in the critical prefix regime above. Stop at the first
+failed capped estimate from Corollary~\ref{cor:verified-cut-inputs} at
+characteristic-function parameter $u=0$ or from
+Proposition~\ref{prop:shifted-energy-transport}, or at the first prefix
+with $\delta(\mathcal U_\ell(a))-D_\ell(a)>d$.
+Fix a permitted history of the first $\ell$ rows. Put
+$K'=\mathcal U_\ell(a)$, $\delta=\delta(K')$, $R_k=\delta_d-k$,
+$R=R_\ell$, and $\lambda=\sqrt{d/\delta}$. For a fresh
+$g\sim\mathcal N(0,I_d)$, independent of $\Fil_\ell$ and of the probes, set
+\[
+ A=\frac{gg^{\mathsf T}-(1-a/d)I_d}{\sqrt2},
+ \qquad A^\perp=\{X\in\mathbb S^d:\langle A,X\rangle=0\}.
+\]
+The expectation $\mathbb E_A$ integrates this fresh row only, with the old
+history fixed. For shifted probes use a fixed $q\in[0,1]$, $\eta=L^{-32}$, and
+the centered energy $E_n(q)$ of Lemma~\ref{lem:energy-transport}, now for
+$\mathcal U_n(a)$; the slopes $v_i$ are defined as in
+Proposition~\ref{prop:slope-concentration} for that unrestricted cone.
+For the unshifted standard symmetric probe $G$, independent of the rows,
+put $p=\sqrt{Q_{K'}(G)}/d$ and use the scalar-test bound $B_0$ at $u=0$
+from Lemma~\ref{lem:one-cut}. Then the following hold.
 \begin{enumerate}
 \item The shifted loss and transport inequalities of
 Lemmas~\ref{lem:shifted-cut} and~\ref{lem:energy-transport} hold with errors
@@ -2279,8 +2547,9 @@ $|v_2|+|v_3|=O(L^{-19})$ at all allowed terminals before the stop.
  =1+2\ddrift(a)/d+O(B_0/d+L^{30}\lambda^3).
 \]
 Its scalar error $B_0$ transfers from the capped
-cone in the early and middle ranges up to $CL^{1500}/\sqrt d$.
-In the late range the pointwise scalar-functional error is at most
+cone in the early and middle ranges of
+Corollary~\ref{cor:verified-cut-inputs} up to $CL^{1500}/\sqrt d$.
+In its late range the pointwise scalar-functional error is at most
 $C/(p^2L^2)$ on the common good probe event, so one may take
 $B_0\le Cd^2/(\delta(K')L^2)$.
 \item The absolute conditional-mean errors, summed through $j$, are
@@ -2289,10 +2558,15 @@ bounded by $C[dL^{-86}+dL^{-3}+dL^{-1}+L^{30}d^{3/2}/\sqrt r]=o(d)$.
 Only the mean formula is asserted for the unrestricted cone.
 \end{lemma}
 \begin{proof}
+Use $X,X_0,e$ from Lemma~\ref{lem:nearby-capped-witness}: $X$ is the
+normalized unrestricted shifted projection, and $X_0$ is its nearby
+capped direction. Write $\alpha=d^{-1/2}$ and $U=\sqrt dX$.
+The inverse tilted precision is $J_P=P^{-1}$ from
+Lemma~\ref{lem:radial-correction}.
 \lead{Shifted probes}The radial factor in Lemma~\ref{lem:radial-correction} still costs $O(L^4\lambda^2)$
 at leading order. Indeed the normalized trace of the inverse precision
 has the same expansion. For its quadratic remainder use
-$\tr X^2/d=1/d$ and bounded resolvents on both sides of the two $X$ factors.
+$\tr X^2/d=1/d$ and bounded inverse matrices on both sides of the two $X$ factors.
 Also $\tau(J_P^2)=1+O(L\lambda)$ by normalized Frobenius distance to the
 identity. For the frequency tail the rescaled matrix $LB/|v|$ in the proof of Lemma~\ref{lem:transform-tails}
 has operator norm $O(L(\alpha+e))=o(1)$ and Frobenius norm at least $cL$.
@@ -2309,15 +2583,15 @@ dL^{91}+R_n L^{13}\eta^2$, whence $|v_i|=O(L^{-19})$ for $K'$ at late
 terminals reached before stopping. The initial unrestricted dimension is
 exactly $\delta_d$.
 
-\lead{Unshifted probes}Here $e\lesssim L\lambda$. In the word estimate
+\lead{Unshifted probes}Set $q=0$, so $X,X_0$ are the normalized
+projections of the same $G$, and $e\lesssim L\lambda$. In the word estimate
 in Lemma~\ref{lem:schatten-word-control} all degrees $n\ge5$ together cost $O(L^{10}\lambda^3)$.
 Retain the quartic as in \eqref{eq:original5}. The odd and even bounds and the radial
 expansion in Lemma~\ref{lem:radial-correction} give the mean formula of Lemma~\ref{lem:one-cut} with the harmless
 larger remainder $O(L^{30}\lambda^3)$. \lead{The scalar test in the middle range}
 Here and below only the unshifted \emph{mean} formula is needed for cap
 removal, so the scalar test is used at characteristic-function parameter
-$u=0$. Let $X$ and $X_0$ be the unit directions of the unrestricted and
-capped projections of the same $G$. On the common good probe event,
+$u=0$. On the common good probe event,
 Lemma~\ref{lem:nearby-capped-witness}, in the form \eqref{eq:original18} at $q=0$, gives
 $\|X-X_0\|_F\le CL\lambda$. If $R>2d^2/L^{200}$, then
 \[
@@ -2404,28 +2678,28 @@ these mean estimates by the bounds in Lemmas~\ref{lem:transform-tails}, \ref{lem
 Use Lemma~\ref{lem:unrestricted-transfer} for the permitted old histories.
 \lead{The stopped nonnegative gap}
 Fix $\varepsilon\in(0,1]$. Define $\tau$ to be the first prefix $\ell\le j$
-where $g_\ell\ge\varepsilon d$ or one of the allowed history estimates
+where $\Delta_\ell\ge\varepsilon d$ or one of the allowed history estimates
 fails, and put $\tau=j$ if neither occurs earlier. All these events are
 measurable with respect to $\Fil_\ell$. Up to this time,
 \[
- g_{\ell+1}-g_\ell=Y_\ell-Y'_\ell.
+ \Delta_{\ell+1}-\Delta_\ell=Y_\ell-Y'_\ell.
 \]
 The preceding deterministic error bounds dominate the absolute conditional
 expectation of this increment on $\{\ell<\tau\}$. Taking expectations and
 telescoping the stopped process therefore gives
 \[
- \mathbb E g_\tau
- =g_0+\sum_{\ell<j}\mathbb E\left[
+ \mathbb E \Delta_\tau
+ =\Delta_0+\sum_{\ell<j}\mathbb E\left[
        \mathbf1_{\{\ell<\tau\}}\mathbb E_\ell
                       (Y_\ell-Y'_\ell)\right]=o(d).
 \]
-The initial gap $g_0$ is exponentially small by Lemma~\ref{lem:initial-cap}.
-There is no assumption that $g_\ell$ is monotone. The only property needed
-at the stopping time is $g_\tau\ge0$, which follows from inclusion of the
+The initial gap $\Delta_0$ is exponentially small by Lemma~\ref{lem:initial-cap}.
+There is no assumption that $\Delta_\ell$ is monotone. The only property needed
+at the stopping time is $\Delta_\tau\ge0$, which follows from inclusion of the
 cones for every history. Consequently
 \[
- \mathbb P\{g_\tau\ge\varepsilon d\}
-       \le\mathbb E g_\tau/(\varepsilon d)=o(1).
+ \mathbb P\{\Delta_\tau\ge\varepsilon d\}
+       \le\mathbb E \Delta_\tau/(\varepsilon d)=o(1).
 \]
 The capped width-band failures have probability $o(1)$ by
 Proposition~\ref{prop:width-band}. The shifted estimates for the unrestricted cone
@@ -2434,7 +2708,7 @@ martingale bounds and finite unions give probability $o(1)$ for their
 failure before the stop. The middle-range inputs are transferred from the
 capped estimates as above. Thus the chance of any other failed input is
 $o(1)$. On the complement, the first gap crossing cannot occur, proving
-$\max_{\ell\le j}g_\ell=o_{\mathbb P}(d)$.
+$\max_{\ell\le j}\Delta_\ell=o_{\mathbb P}(d)$.
 This argument is applied separately to each of the finitely many fixed
 levels required by the deficit proof; no uniform statement over all real
 trace levels is being assumed.
@@ -2444,8 +2718,10 @@ trace levels is being assumed.
 \subsection{One rotation for the middle of the process}\label{sec:p23}
 
 \begin{proposition}[The scalar test in the middle range]\label{prop:middle-scalar-test}
-For each fixed $a\in[3,5]$, with row probability $1-o(1)$, every prefix
-$d^2/L^{100}\le\ell\le d^2/4-d^2/L^{200}$ in the width band satisfies
+For each fixed $a\in[3,5]$, with row probability $1-o(1)$, every capped
+prefix cone $K_\ell(a)$ with
+$d^2/L^{100}\le\ell\le d^2/4-d^2/L^{200}$ in the width band of
+Proposition~\ref{prop:width-band} satisfies
 the scalar hypothesis of Lemma~\ref{lem:one-cut} with $B_u,B_0\le CL^{-3}$,
 for each fixed real $u$. All good-probe exceptions have the probabilities
 required in that lemma.
@@ -2459,8 +2735,10 @@ For a unit direction $X$ write $U=\sqrt d X$, $V=G/\sqrt d$. Use
 $\calD(U,V;p_*)=\Lin W_a$ from Lemma~\ref{lem:monomial-functional} with $t=s/p_*$.
 In particular $p_*$ is deterministic.
 
-\lead{Escape estimate}Corollary~\ref{cor:history-escape} gives the following estimate for the
-equations at each fixed $a$. Let $\mathcal B$ be a deterministic closed
+\lead{Escape estimate}An escape estimate rules out feasible unit matrices
+in a candidate set when its pairings with an independent Gaussian probe
+are too small for the number of equations imposed. Corollary~\ref{cor:history-escape}
+gives the following version at each fixed $a$. Let $\mathcal B$ be a deterministic closed
 condition on $(G,X)$. Suppose for independent standard symmetric probes
 $G,H$, except with probability at most $200e^{-d/12500}$, all unit PSD
 $X$ with $\|X\|_{\op}\le10/\sqrt d$ satisfying $\mathcal B$ have
@@ -2504,11 +2782,13 @@ in Lemma~\ref{lem:rotated-traces}; we finish after proving that lemma.
 \subsection{Why the rotation angle disappears}\label{sec:p24}
 
 \begin{lemma}[Rotation cancellation and its quantitative error]\label{lem:rotated-traces}
-Let $S,T$ be independent standard symmetric Gaussians divided by $\sqrt d$,
-let $\rho^2+\xi^2=1$, $p_*=\rho/2\ge L^{-100}$, and
+Fix $a\in[3,5]$. Let $S,T$ be independent standard symmetric Gaussians
+divided by $\sqrt d$, let $\rho^2+\xi^2=1$,
+$p_*=\rho/2\ge L^{-100}$, and
 $V=\rho S+\xi T$, $U=2S_+$. With the polynomials of
 Lemma~\ref{lem:one-cut} and $t=s/p_*$, the limiting mixed-trace polynomial
-is $W_a=z^2F_a(z,s)$. On the operator-norm event the actual coefficients
+is $W_a=z^2F_a(z,s)$. On
+$\{\|S\|_{\mathrm{op}}\le2,\ \|T\|_{\mathrm{op}}\le2\}$ the actual coefficients
 differ by $O(L^{-2000}p_*^{-6})$, except on probability
 $200e^{-d/12500}$ for sufficiently large $d$. Consequently
 $|\mathcal LW_a-\ddrift(a)|=O(L^{-2000}p_*^{-6})$ there.
@@ -2539,8 +2819,9 @@ Thus averaging the four traces over $T$ simply replaces $C$ by $A$ and
 every explicit $t^2$ by $u$. This identity for the leading moments
 holds for any $A$ independent of $T$.
 
-For the variance-$1/2$ semicircle, its positive half has first four
-moments $b,1/4,4b/5,1/4$ without renormalizing the mass.
+For the variance-$1/2$ semicircle, put $b=2\sqrt2/(3\pi)$.
+Its positive half has first four moments $b,1/4,4b/5,1/4$ without
+renormalizing the mass.
 On the two halves $A$ multiplies the eigenvalue by $2(z-s)$ or $-2s$.
 Hence the leading moments are
 \[
@@ -2620,7 +2901,20 @@ conditional means in Lemma~\ref{lem:one-cut}.
 
 
 \section{Spectral comparison for the reserved equations}\label{sec:spectral}
-The final equations are combined with signed weights. Their normal is a signed Wishart sum, rather than an orthogonally invariant Gaussian matrix. We construct its deterministic spectral law, compare its quantiles with a polynomial deformation of the semicircle law, and transfer the comparison to support functions by majorization. The two slopes controlled by Corollary~\ref{cor:small-slopes} and Lemma~\ref{lem:unrestricted-transfer} measure the first corrections.
+Combining the final equations with weights of either sign leads to a
+weighted sum of $g_i g_i^{\mathsf T}-I_d$. Each summand is a rank-one
+outer product with its mean $I_d$ subtracted; the sum is called a signed
+Wishart sum. We approximate its empirical eigenvalue
+distribution by a deterministic probability measure, its comparison
+spectral law. We then match locations having the same cumulative
+probability---the quantiles---with those of the semicircle law after a
+small polynomial change of the eigenvalue variable. The comparison also
+controls the spectral edges, the smallest and largest eigenvalues and
+the endpoints of the comparison law's support. Finally, inequalities for the
+partial sums of ordered eigenvalues, called majorization inequalities,
+transfer this comparison to support functions. The two slopes controlled
+by Corollary~\ref{cor:small-slopes} and Lemma~\ref{lem:unrestricted-transfer}
+measure the first polynomial corrections.
 
 \subsection{One comparison for both signs of support}\label{sec:p25}
 
@@ -2630,7 +2924,8 @@ the scalar part. No regularity of the set beyond compactness is needed.
 
 \begin{proposition}[Signed spectral support comparison]\label{prop:spectral-support-comparison}
 Let $d\le r\le dL^C$ for a fixed exponent $C$.
-Take a deterministic signed unit vector $w\in\R^r$ and fresh rows $g_i$.
+Take a deterministic signed unit vector $w\in\R^r$ and independent
+fresh rows $g_1,\ldots,g_r\sim\mathcal N(0,I_d)$.
 Use local notation in Sections~\ref{sec:p25}--\ref{sec:p30},
 \[
  \alpha_i=w_i^2,\quad \beta_i=\sqrt d\,w_i,\quad b_w=\max_i|\beta_i|,
@@ -2661,7 +2956,7 @@ $d\le r\le dL^C$ with any fixed exponent $C$; its constants may depend on
 that exponent. The vector $w\in\mathbb R^r$ is deterministic, has
 $\|w\|_2=1$, and obeys $\sqrt d\|w\|_\infty\le b_0$ for a sufficiently
 small absolute constant $b_0$ (one may take $b_0=1/100$ throughout the
-inverse-map and resolvent arguments). Consequently
+spectral estimates below). Consequently
 \[
  \sum_i\alpha_i=1,\qquad \sum_i\beta_i^2=d,
  \qquad \alpha_i=\beta_i^2/d.
@@ -2702,9 +2997,16 @@ $\E(\|A\|_F^2+\|B\|_F^2)=O(d^2)$ pays for all exceptional events.
 
 \subsection{The law of the signed sum}\label{sec:p26}
 
-Here is the deterministic law we will compare with $X$. It is convenient
-to allow any probability weights $\alpha_i$ with $|\beta_i|\le b_w$, including
-all $\beta_i=0$ for the variance-one semicircle. Set
+Write $X=\sqrt{2/d}\,A$ for the normalized signed sum in
+Proposition~\ref{prop:spectral-support-comparison}.
+Here is its deterministic comparison law. We describe a probability
+measure $\mu$ by its Stieltjes transform
+$m(z)=\int(z-t)^{-1}\mu(dt)$ for $\operatorname{Im}z>0$.
+The function $K$ below inverts that relation, expressing $z$ in terms of
+$m$; the equation $F(m)=1$ identifies the boundary giving the density.
+It is convenient to allow any probability weights $\alpha_i$, with
+$b_w=\max_i|\beta_i|$; all $\beta_i=0$ gives the variance-one semicircle.
+Define
 \[
  K(m)=\frac1m+\sum_i\frac{\alpha_i m}{1-\beta_i m},\qquad
  F(m)=\sum_i\frac{\alpha_i |m|^2}{|1-\beta_i m|^2}.
@@ -2782,7 +3084,7 @@ The density is nonnegative, and $m(z)\sim1/z$ shows that its total mass is
 one. Lemma~\ref{lem:signed-law-expansion} also shows that the density is uniformly bounded
 and comparable to the square root of distance to the nearer endpoint.
 This establishes every property of the deterministic law used in the
-resolvent and quantile arguments.
+random-eigenvalue and quantile estimates.
 \end{proof}
 
 \begin{lemma}[Expansion of the signed law]\label{lem:signed-law-expansion}
@@ -2862,7 +3164,8 @@ uniform error $O(e)$. It remains to locate the random spectra.
 
 \begin{lemma}[Edges of the signed rank-one spectrum]\label{lem:signed-spectral-edges}
 Under the rank-one weight assumptions of
-Proposition~\ref{prop:spectral-support-comparison}, put $X=\sqrt{2/d}\,A$.
+Proposition~\ref{prop:spectral-support-comparison}, put $X=\sqrt{2/d}\,A$,
+and use the support endpoints $x(-1),x(1)$ of Lemma~\ref{lem:signed-law}.
 With probability $1-O(d^{-40})$,
 \[
  \lambda_{\max}(X)\le x(1)+d^{-1/4},\qquad
@@ -2889,8 +3192,11 @@ The subscripts on $z$ indicate the positive and negative coefficients.
 For each fixed $s$, the maximizing or minimizing coordinate is
 $z_i=g_i\cdot s$, according to the sign of $\beta_i$.
 
-First restrict $\|z_+\|_2\le R$ and $\|z_-\|_2\le Q$. Apply Lemma~\ref{lem:gaussian-array-comparison-detail} to the
-augmented Gaussian process
+First restrict $\|z_+\|_2\le R$ and $\|z_-\|_2\le Q$.
+The outer maximum and inner minimum now range over compact sets.
+Lemma~\ref{lem:gaussian-array-comparison-detail} compares their values
+after replacing one Gaussian array by another with the prescribed
+covariance ordering. Apply it to the augmented Gaussian process
 $2v^{\mathsf T}Ps+2Z\|v\|_2$ and the auxiliary process
 $2v\cdot h+2\|v\|_2k\cdot s$. Their covariance difference is
 \[
@@ -2944,10 +3250,18 @@ the other edge. For $H$ the same errors at $\pm2$ follow from Corollary~\ref{cor
 
 \subsection{From the resolvent to every ordered eigenvalue}\label{sec:p28}
 
+The resolvent of a symmetric matrix $X$ at a nonreal $z$ is the inverse
+$(zI-X)^{-1}$. Its normalized trace is the average of
+$(z-\lambda)^{-1}$ over the eigenvalues $\lambda$ of $X$, hence is the
+Stieltjes transform of its empirical eigenvalue distribution. Controlling
+this trace lets us recover the cumulative eigenvalue counts and then
+each ordered eigenvalue.
+
 \begin{proposition}[Uniform resolvent control]\label{prop:resolvent-control}
 Under the hypotheses and notation of
 Proposition~\ref{prop:spectral-support-comparison}, set
-$\gamma=d^{-1/100}$, $\widehat m(z)=d^{-1}\operatorname{tr}(zI-X)^{-1}$,
+$X=\sqrt{2/d}\,A$, $\gamma=d^{-1/100}$, and
+$\widehat m(z)=d^{-1}\operatorname{tr}(zI-X)^{-1}$,
 and let $m(z)$ be the transform of Lemma~\ref{lem:signed-law}.
 With probability $1-O(d^{-30})$, uniformly for $|\operatorname{Re}z|\le5$
 and $\gamma\le\operatorname{Im}z\le8$,
@@ -2968,6 +3282,9 @@ $X=d^{-1}\sum_i\beta_i(g_i g_i^\top-I)$. Delete just the random term,
  X_i=X-\beta_i g_i g_i^\top/d,\qquad
  t_i=g_i^\top(zI-X_i)^{-1}g_i/d .
 \]
+Removing this one random rank-one term makes $X_i$ independent of
+$g_i$. This is the leave-one-out step: it permits a conditional
+quadratic-form estimate for $t_i$.
 Except with probability $O(d^{-40})$, uniformly in this rectangle and $i$,
 $|t_i-\widehat m|\le d^{-1/3}$. Indeed conditional on $X_i$ the real
 and imaginary parts concentrate about their normalized traces by the
@@ -3077,9 +3394,14 @@ Choose a unit $S\in K_j$ from the same data and put
 \[
  T=\{0\}\cup\{X-S:X\in K,\ \|X\|_F=1\}.
 \]
+The next statement controls matrices whose quadratic values are close
+to their trace on every earlier row. We call these near-fits; their
+allowed error is specified in the statement. The resulting trace bound
+also forces their unit directions to lie close together.
+
 \begin{lemma}[Trace localization of near-fits]\label{lem:trace-localization}
-Let $j=m-\lfloor dL^{1000}\rfloor$ at the critical sample count.
-With probability $1-o(1)$, every PSD unit matrix satisfying $|g_i^\top Xg_i-\tr X|\le10\tr X/d$ for $i\le j$ has
+Let $m=\delta_d+O(d)$ and $j=m-\lfloor dL^{1000}\rfloor$.
+With probability $1-o(1)$, every PSD Frobenius-unit matrix satisfying $|g_i^\top Xg_i-\tr X|\le10\tr X/d$ for $i\le j$ has
 $|\tr X/\sqrt d-\beta|\le L^{-8000}$, where
 $\beta=4\sqrt2/(3\pi)$.
 \end{lemma}
@@ -3090,8 +3412,10 @@ that near-fit cone have pairwise Frobenius distance $O(L^{-4000})$.
 In particular this holds for the union of the unit directions of $K_j$
 and any fixed $\mathcal U_j(4+x)$, $|x|\le1$.
 \end{corollary}
-\begin{proof} This gives the scale
-in Proposition~\ref{prop:deficit-fit} by rescaling. Apply it also to the normalized midpoint of $X,S$.
+\begin{proof}
+Let $X,S$ be two such unit directions. Their normalized midpoint obeys
+the same homogeneous near-fit inequalities, so
+Lemma~\ref{lem:trace-localization} applies to all three directions.
 By linearity of trace $\|(X+S)/2\|_F\ge1-O(L^{-8000})$.
 Thus $\|X-S\|_F=O(L^{-4000})$ by the parallelogram law, covering both radii.
 \end{proof}
@@ -3101,7 +3425,8 @@ Condition on an old history satisfying Proposition~\ref{prop:width-band},
 Proposition~\ref{prop:cap-removal}, Corollary~\ref{cor:small-slopes}, and
 the unrestricted shifted bounds in Lemma~\ref{lem:unrestricted-transfer}.
 Let $K,T,S,h,\delta$ be as defined above, and $B$ be the polynomial
-Gaussian perturbation from Proposition~\ref{prop:spectral-support-comparison}.
+Gaussian perturbation from Proposition~\ref{prop:spectral-support-comparison},
+with $m_T(B)=\mathbb E_G h_T(B^\circ)$ over its fresh Gaussian probe.
 For $|\omega_3|+\omega_4\le b_0$ one has
 \[
  m_T(B)=\mathbb E h_{K\cap\Ball}(B)+O(1),\qquad
@@ -3158,15 +3483,26 @@ $\sqrt d \mathcal P_i$ costs $O(1)$ in expected support by Lemma~\ref{lem:hermit
 
 \subsection{Two applications of the comparison}\label{sec:p30}
 
-The same matrix $A$ from Proposition~\ref{prop:spectral-support-comparison} appears in both arguments. Its scalar
-part costs $O(1)$ in expected support, since $\E(\tr A)^2=d$.
+The same signed sum $A$ from
+Proposition~\ref{prop:spectral-support-comparison} appears in both arguments.
+Its scalar part costs $O(1)$ in expected support, since $\E(\tr A)^2=d$.
+For the fresh rows $g_1,\ldots,g_r$, the two applications use
+\[
+ A_i=\frac{(1-4/d)I_d-g_ig_i^{\mathsf T}}{\sqrt2}
+ \quad\text{for the surplus},\qquad
+ B_i=\frac{g_ig_i^{\mathsf T}-I_d}{\sqrt2}
+ \quad\text{for the deficit}.
+\]
+These are the conventions in Proposition~\ref{prop:uniform-support} and
+the proof of Proposition~\ref{prop:deficit-fit}, respectively.
 
 \begin{corollary}[Mean profile for every deterministic flat weight]
 \label{cor:deterministic-weight-mean}
 Under the old-history hypotheses of Lemma~\ref{lem:shifted-support}, let
 $y\in\mathbb R^r$ be a deterministic unit vector with
 $\sqrt d\|y\|_\infty\le8a$, where $a>0$ is a sufficiently small fixed
-constant. Choose a capped unit reference $S\in K_j$ from the old data,
+constant used as a weight threshold; the trace level here remains $4$.
+Choose a capped unit reference $S\in K_j$ from the old data,
 set $T=\{X-S:X\in K_j,\ \|X\|_F=1\}$, and let
 $\mathcal H(y,0)=\mathbb E h_T(\sum_i y_iA_i)$ for the independent fresh
 matrices $A_i$ of Proposition~\ref{prop:uniform-support}.
@@ -3194,9 +3530,14 @@ choice in the conditional expectation. Proposition~\ref{prop:uniform-support} ha
 
 \begin{lemma}[Support with independent Gaussian weights]\label{lem:independent-random-support}
 Condition on an old history as in Lemma~\ref{lem:shifted-support} and
-Corollary~\ref{cor:direction-diameter}. Fix $|x|\le1$, take
-$K=\mathcal U_j(4+x)$ and $T=T_x$ from the deficit construction, and let
-$u\sim\mathcal N(0,I_r)$ be independent of the fresh rows and old data.
+Corollary~\ref{cor:direction-diameter}. Fix $|x|\le1$, take $K=\mathcal U_j(4+x)$ and a capped unit reference
+$S\in K_j$ selected from the old data, and put
+\[
+ T=T_x=\{0\}\cup\{X-S:X\in K,\ \|X\|_F=1\}.
+\]
+This is the translated set of unit directions used in the proof of
+Proposition~\ref{prop:deficit-fit}. Let $u\sim\mathcal N(0,I_r)$ be
+independent of the fresh rows and old data, and use $B_i$ defined above.
 Then
 \[
  h_T\!\left(-\sum_{i=1}^r u_i B_i\right)=\sqrt{r\delta(K)}+o_{\mathbb P}(d).
@@ -3224,8 +3565,9 @@ $\|u\|=\sqrt r+O_{\Pp}(1)$, we conclude
 where $B_i$ are the fresh row matrices of the deficit construction.
 \end{proof}
 \begin{corollary}[The dependent reserved-block score]\label{cor:reserved-block-score}
-At each fixed $|x|\le1$, under the same old-history hypotheses, choose the
-same measurable capped unit reference $S\in K_j$ and put
+At each fixed $|x|\le1$, use the old-history hypotheses, $T_x$, $B_i$,
+and measurable capped unit reference $S\in K_j$ of
+Lemma~\ref{lem:independent-random-support}, and put
 $t_i=\langle S,(g_ig_i^{\mathsf T}-I)/\sqrt2\rangle$.
 Then
 \[
@@ -3239,8 +3581,9 @@ continuously varying $x$ is asserted.
 \end{corollary}
 \begin{proof}
 Corollary~\ref{cor:dependent-support-transfer} applies to
-Lemma~\ref{lem:independent-random-support}, since $\rho r=o(d)$. By Propositions~\ref{prop:level-coupling} and~\ref{prop:cap-removal},
-$\delta=r+d(Z_d-4x^2/(9\pi^2))+o_{\Pp}(d)$.
+Lemma~\ref{lem:independent-random-support}, since the radius bound gives
+$L^{-3000}r=o(d)$. By Propositions~\ref{prop:level-coupling} and~\ref{prop:cap-removal},
+$\delta(\mathcal U_j(4+x))=r+d(Z_d-4x^2/(9\pi^2))+o_{\Pp}(d)$.
 Expanding the square root for tight $Z_d$ gives exactly the score in Proposition~\ref{prop:deficit-fit}.
 \end{proof}
 
@@ -3325,6 +3668,10 @@ energies is exponentially small by Cauchy--Schwarz, as used in Proposition~\ref{
 
 \subsection{The starting fluctuation from a single overlap}\label{sec:p32}
 
+The calculation compares two correlated Gaussian matrices. Their overlap
+is the normalized Frobenius inner product of their positive parts.
+Its limiting value determines the covariance in the initial fluctuation.
+
 \begin{proposition}[Starting positive-part fluctuation]\label{prop:initial-fluctuation}
 For standard symmetric $G$,
 \[
@@ -3335,7 +3682,8 @@ The same conclusion holds with $Q_{K_0}(G)$ in place of $\|G_+\|_F^2$.
 \end{proposition}
 \begin{proof}
 Put $F=(\|G_+\|_F^2-\delta_d)/d$, $\phi(u)=\E e^{\ii uF}$. For an independent
-copy $G'$ write $G_t=tG+\sqrt{1-t^2}\,G'$ and $Y=\sqrt{2/d}\,G_t$.
+copy $G'$ write $G_t=tG+\sqrt{1-t^2}\,G'$,
+$H=\sqrt{2/d}\,G$, and $Y=\sqrt{2/d}\,G_t$.
 Differentiate $\E[e^{\ii uF(G)}F(G_t)]$ in $t$ and integrate from zero
 to one. Lemma~\ref{lem:gaussian-ibp}, applied in $G,G'$, cancels the derivatives
 hitting the second factor twice. Using $\nabla F=2G_+/d$ gives
@@ -3349,8 +3697,14 @@ will then be completed by its integrated covariance.
 \end{proof}
 \secname{Diagonalize the overlap by polynomials}
 Define the semicircle orthonormal polynomials $P_j$ by
-$\sum P_j(x)z^j=(1-xz+z^2)^{-1}$, so
-$P_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta$.
+\[
+ \sum_{j\ge0}P_j(x)z^j=(1-xz+z^2)^{-1}.
+\]
+Equivalently, $P_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta$.
+The coefficients of $x_+$ in this orthonormal expansion are
+\[
+ c_j=\frac1{2\pi}\int_{-2}^2 x_+P_j(x)\sqrt{4-x^2}\,dx,\qquad j\ge0.
+\]
 \begin{lemma}[Correlated semicircle overlap]\label{lem:semicircle-overlap}
 Let $G_t=tG+\sqrt{1-t^2}G'$ for independent standard symmetric probes,
 $0\le t\le1$, and put $H=\sqrt{2/d}G$, $Y=\sqrt{2/d}G_t$.
@@ -3421,17 +3775,23 @@ Lemma~\ref{lem:initial-cap} transfers it to the capped initial cone.
 
 \subsection{One comparison for two orders of play}\label{sec:p33}
 
-Let $A_i=(g_i g_i^\top-I)/\sqrt2$, $i\le n\le d^2$, and let $\Gamma_i$
-be independent standard symmetric Gaussians. Write
+For independent $g_i\sim\mathcal N(0,I_d)$, let
+$A_i=(g_i g_i^\top-I)/\sqrt2$, $i\le n\le d^2$, and let $\Gamma_i$
+be independent standard symmetric Gaussians, independent of the rows. Write
 $(AX)_i=\sprod{A_i}X$, and similarly for $\Gamma$. Two questions recur.
 Can every matrix in a set be detected by some row combination?
 Can every row combination be detected by some matrix?
-They give the same payoff with the players interchanged.
+These questions optimize the same scalar expression over the two choices,
+a matrix $X$ and a weight vector $y$, in opposite orders. We call that
+expression the payoff, the choices the players, and the resulting
+minimum of maxima the game value. This is only terminology for the
+displayed optimization problems.
 
 Let $\mathcal X,\mathcal Y$ be compact subsets of the respective unit
 balls, with $\|X\|_{\op}\le K/\sqrt d$ and $\|y\|_\infty\le b$.
 Take $V(A)$ to be either $\min_X\max_y$ or $\min_y\max_X$ of
-$y\cdot(AX+z)$ for a fixed vector $z$. For finite sets with product
+$y\cdot(AX+z)$ for a fixed vector $z$, the additive offset in the
+measurement vector. For finite sets with product
 cardinality $N$, and any $\lambda>0$,
 \[
  \boxed{|\E V(A)-\E V(\Gamma)|\le
@@ -3439,8 +3799,12 @@ cardinality $N$, and any $\lambda>0$,
        \frac{\lambda^2 K^3 b}{\sqrt d}\right).} \label{eq:original24}\tag{24}
 \]
 
-% Independent derivation supplied by root to the writer and editor.
-% The writer may rename labels and notation when integrating this text.
+To differentiate these optimization values, replace each maximum by
+log-sum-exp and each minimum by its negative counterpart. Their
+derivatives are averages with normalized exponential probabilities,
+often called Gibbs weights. The key estimate uses one such probability
+distribution from the full payoff array for every row simultaneously.
+
 \begin{lemma}[A common-weight bound for nested smooth extrema]
 \label{lem:common-gibbs-third}
 Let $\mathcal X\subset\mathbb S^d$ and $\mathcal Y\subset\mathbb R^n$
@@ -3536,7 +3900,8 @@ $\|X\|_{\mathrm{op}}\le K/\sqrt d$ for every $X\in\mathcal X$, and that
 $n\le d^2$. Let $g_i$ be independent standard Gaussian vectors and let
 $\Gamma_i$ be independent standard Gaussians in $\mathbb S^d$, independent
 of the $g_i$. Put $A_i=(g_ig_i^{\mathsf T}-I_d)/\sqrt2$.
-For either order of the two extrema, let $V(A)$ be its value at
+For either order of the two extrema, let $V(A)$ be the unsmoothed value
+of the payoffs in Lemma~\ref{lem:common-gibbs-third} at
 $u_{iX}=\langle A_i,X\rangle$, and define $V(\Gamma)$ in the same way.
 Writing $N=|\mathcal X||\mathcal Y|$, one has
 \[
@@ -3596,7 +3961,9 @@ Integrating and restoring the two smoothing errors proves the claim.
 Let $\mathcal X\subset\mathbb S^d$, $\mathcal Y\subset\mathbb R^n$ be nonempty
 compact subsets of their unit balls, $n\le d^2$, with
 $\|X\|_{\mathrm{op}}\le K/\sqrt d$ and $\|y\|_\infty\le b$.
-For either order of extrema of $y\cdot(AX+z)$, if $z$ is deterministic
+Use the measurement arrays $A,\Gamma$ of
+Proposition~\ref{prop:rank-one-minimax-detail}, and fix $\lambda>0$.
+For either order of extrema of $y\cdot(AX+z)$, if $z\in\mathbb R^n$ is deterministic
 or independent of the measurement array and $\mathbb E\|z\|_2=O(d^2)$,
 \[
  |\mathbb EV(A)-\mathbb EV(\Gamma)|
@@ -3704,7 +4071,8 @@ removing it changes its expectation by at most $\mathbb E|Z|$.
 \begin{lemma}[Concentration of a rank-one game]\label{lem:game-concentration}
 Use the compact unit sets and fixed offset of
 Corollary~\ref{cor:compact-rank-one-comparison}, with $d\le n\le d^2$.
-Either order of extrema is $Cb\sqrt n$-Lipschitz on
+Let $V=V(A)$ be either order of extrema of its payoff.
+This value is $Cb\sqrt n$-Lipschitz on
 $\{\|P\|_{\mathrm{op}}\le C\sqrt n\}$, where $P$ has rows $g_i^{\mathsf T}$,
 and is $CK$-Lipschitz on $\{\max_i\|g_i\|_2\le2\sqrt d\}$.
 For either positive Lipschitz constant $L_V$ and every $t>0$, the game satisfies
@@ -3736,10 +4104,15 @@ its own extension, and the common restriction is paid for just once.
 
 \subsection{Escape for any set of unit matrices}\label{sec:p35}
 
+Here escape means that no matrix in a candidate set has all its centered
+measurements close to zero. The theorem makes this quantitative: if the
+set has Gaussian width below the scale $\sqrt n$ of $n$ measurements,
+then every measurement vector $AX$ has a definite Euclidean norm.
+
 \begin{theorem}[Escape for arbitrary compact sets of unit matrices]\label{thm:rank-one-escape}
-Let $(AX)_i=\langle(g_ig_i^{\mathsf T}-I)/\sqrt2,X\rangle$ for independent
-standard Gaussian rows.
-For a nonempty compact set $\mathcal S$ of symmetric Frobenius-unit matrices
+Let $(AX)_i=\langle(g_ig_i^{\mathsf T}-I_d)/\sqrt2,X\rangle$,
+$i=1,\ldots,n$, for independent $g_i\sim\mathcal N(0,I_d)$.
+For a deterministic nonempty compact set $\mathcal S$ of symmetric Frobenius-unit matrices
 write $w(\mathcal S)=\E\sup_{X\in\mathcal S}\sprod G X$. Fix $k\ge1$ and
 $d^2/L^{200}\le n\le d^2$. For some $c>0$ and all sufficiently large $d$,
 \[
@@ -3750,10 +4123,18 @@ $d^2/L^{200}\le n\le d^2$. For some $c>0$ and all sufficiently large $d$,
 There is no sign or operator norm restriction on $\mathcal S$.
 \end{theorem}
 
+To remove an operator-norm restriction, split a matrix according to its
+eigenvalues. The spectral head $T$ carries those of potentially large
+absolute value and their eigenvectors; the remaining spectral part $B$ has
+small operator norm and acts on the orthogonal complement. This split
+concerns eigenvalues of matrices, whereas the coordinate heads used for
+separators concern entries of weight vectors. First keep $T$ fixed.
+
 \begin{lemma}[Escape with a fixed spectral head]\label{lem:fixed-head-escape}
 Use the row regime and fixed exponent $k$ of Theorem~\ref{thm:rank-one-escape}.
 Fix a symmetric $T$ of Frobenius norm at most one. Let $\mathcal B$ be
-a nonempty compact family of symmetric matrices supported on $\ker T$, with
+a nonempty compact family of symmetric matrices supported on $\ker T$
+(that is, $BT=TB=0$), with
 \[
  \|B\|_{\op}\le K/\sqrt d,\quad
  \left|\|B\|_F-q\right|\le d^{-3},\qquad
@@ -3776,7 +4157,8 @@ The offset $z=AT$ is independent of the entire array $(AB)_{B\in\mathcal B}$
 because the row coordinates used are orthogonal. Apply Proposition~\ref{prop:rank-one-minimax-detail}, in the form \eqref{eq:original24}, conditionally
 with $\lambda=dL^{k+4}$. By Corollary~\ref{cor:compact-rank-one-comparison} the cost including nets is
 $O(dL^{-k-3})+O(\sqrt d\,L^{5k+141})=o(dL^{-k})$.
-The Gaussian game has mean at least
+For an auxiliary $g\sim\mathcal N(0,I_n)$ independent of $z$, the
+Gaussian game has mean at least
 \[
  \E\max_y y\cdot(z+qg)-w(\mathcal B)-O(1)
 \]
@@ -3800,6 +4182,14 @@ a constant change, regardless of $\|T\|_{\op}$.
 
 \subsection{Removing the restriction on eigenvectors}\label{sec:p36}
 
+To handle all possible spectral heads, retain each matrix together with
+a choice of eigenvectors and eigenvalues for the part with large absolute
+eigenvalues.
+This larger space of triples is the lift. Group nearby eigenvector and
+eigenvalue choices so that one fixed approximate head works for each
+group. Keeping the triples, rather than choosing eigenvectors as a
+function of the matrix, preserves compactness at repeated eigenvalues.
+
 \begin{lemma}[Compact spectral groups with a fixed head]\label{lem:spectral-grouping}
 Let $\mathcal S$ be a nonempty compact family of Frobenius-unit symmetric
 matrices, and $1<K\le\sqrt d$. With $\epsilon_d=d^{-8}$ it can be covered
@@ -3812,8 +4202,11 @@ such that every represented $X$ has a $B\in\mathcal B$ with
  \quad |\|B\|_F-\sqrt{1-\|T\|_F^2}|\le d^{-3}.
 \]
 Moreover $w(\mathcal B)\le w(\mathcal S)+O(d^{-7})$.
-On a common design event with $\|A\|_{F\to2}=O(n)$, the replacement costs
-$O(n\epsilon_d)$ in every unit-weight payoff.
+For the $n$-row measurement map and regime of
+Theorem~\ref{thm:rank-one-escape}, on a common design event with
+$\|A\|_{F\to2}=O(n)$, the replacement costs $O(n\epsilon_d)$ in every
+unit-weight payoff. Here $\|A\|_{F\to2}$ is its operator norm from
+Frobenius to Euclidean norm.
 \end{lemma}
 \begin{proof}
 Let $\mathcal S$ be a compact set of symmetric Frobenius-unit matrices.
@@ -3829,8 +4222,9 @@ $\lambda\in\mathbb R^{k_{\mathrm{rank}}}$, and
 \]
 For $k_{\mathrm{rank}}=0$ use the empty frame. These are closed bounded conditions, hence
 the set of triples is compact. Every $X$ belongs to at least one such
-set, by assigning its eigenvalues above the threshold to the frame;
-eigenvalues at the threshold may be assigned to either part. The bound
+set, by assigning eigenvalues with absolute value above the threshold to
+the frame; those at the threshold in absolute value may be assigned to
+either part. The bound
 on $k_{\mathrm{rank}}$ follows from the sum of the squared eigenvalues.
 
 Cover the frame and eigenvalue coordinates by closed balls of radius
@@ -3901,8 +4295,8 @@ $dL^{-k}\le\sqrt n$, as required by the width hypothesis.
 Fix $a\in[3,5]$ and $d^2/L^{100}\le\ell\le d^2/4-d^2/L^{200}$.
 Let $\mathcal B$ be a deterministic closed condition on $(G,X)$, with
 $X\succeq0$, $\|X\|_F=1$, $\|X\|_{\mathrm{op}}\le10/\sqrt d$.
-Suppose for independent standard symmetric $G,H$, except with probability
-$200e^{-d/12500}$, every candidate satisfies
+Suppose for independent standard symmetric $G,H$, also independent of
+the sample rows, except with probability $200e^{-d/12500}$, every candidate satisfies
 $\langle H,X\rangle\le\sqrt\ell-dL^{-1100}$.
 Then, except on a set of row histories of probability $O(e^{-cd})$, the
 conditional probability over the independent $G$ that such a candidate
@@ -3946,6 +4340,14 @@ $\|\cdot\|_*$ for the sum of singular values. For $v\in\R^m$ put
  M_{AB}(v)=A\diag(v) B^\top,\qquad
  N(v)=\|M_{AB}(v)\|_*+\|M_{AC}(v)\|_*+\|M_{BC}(v)\|_* .
 \]
+The three matrices in $N(v)$ are off-diagonal blocks of the weighted
+measurement matrix $\sum_i v_i(g_i g_i^{\mathsf T}-I_d)$.
+Thus $N(v)$ measures how strongly these blocks detect the weights $v$.
+The decomposition below splits off a coordinate head $h$, consisting of
+the successively largest entries in absolute value, and leaves a spread-out remainder $t$,
+called the tail. Its bounds will limit a separator's large-coordinate
+mass and provide corrections that leave the trace unchanged.
+
 \begin{proposition}[Three-block head--tail decomposition]\label{prop:block-decomposition}
 For $m=d^2/4+O(d)$, with probability $1-o(1)$, every $v\in\mathbb R^m$
 splits over disjoint coordinates as $v=h+t$ with
@@ -3983,8 +4385,9 @@ $cd\|v_J\|_1$, by multiplying by left inverses. The remaining contribution
 is at most $Cd\|v_{J^c}\|_1$, settling small tail mass.
 
 Otherwise, condition on $A,B_J$ for fixed $v$. The tail has law
-$DZ$ with $D^2=A_{J^c}\diag(v_{J^c}^2)A_{J^c}^\top$ and $Z$ standard
-Gaussian. By symmetry a shift only increases the expected norm, which is
+$DZ$, where $D$ is the positive semidefinite square root of
+$A_{J^c}\diag(v_{J^c}^2)A_{J^c}^\top$ and $Z$ is an independent
+$s\times s$ matrix with iid $\mathcal N(0,1)$ entries. By symmetry a shift only increases the expected norm, which is
 at least $c\sqrt d\,\tr D$ by testing against $Z/\|Z\|_{\op}$, since
 $\E[ZZ^\top/\|Z\|_{\op}]\suc c\sqrt d\,I$ by invariance and norm concentration.
 Also $\tr D=\|A_{J^c}\diag(v_{J^c})\|_*\gtrsim\sqrt d/L$ by testing against
@@ -4009,12 +4412,13 @@ $|\operatorname{supp}h|\le50dL$ and $\|h\|_1\le d^{2/3}$.
 
 \begin{lemma}[Volume of a nuclear-norm ball]\label{lem:nuclear-ball-volume}
 For $s=\lfloor d/3\rfloor$ and every $\varepsilon>0$, the $s^2$-dimensional
-Lebesgue volume of the nuclear-norm ball of radius $\varepsilon d^{3/2}$
-is at most $(C\varepsilon)^{s^2}$.
+Lebesgue volume in $\mathbb R^{s\times s}$ of the nuclear-norm ball of
+radius $\varepsilon d^{3/2}$ is at most $(C\varepsilon)^{s^2}$.
 \end{lemma}
 \begin{proof}
-Indeed average rotations of the unit
-ball in the $s^2$-dimensional ambient space by Minkowski addition.
+Average rotated copies of the unit nuclear-norm ball in the $s^2$-dimensional ambient
+space by forming weighted sums of their points, with nonnegative weights
+summing to one. This operation is Minkowski averaging.
 Corollary~\ref{cor:rotation-volume} ensures that such averaging can only
 increase volume. Averaging the support function gives a Euclidean ball of
 radius $\E\|Z\|_{\op}/\E\|Z\|_F=O(1/\sqrt s)$, where $Z$ is an
@@ -4023,23 +4427,31 @@ ball volume bound $(C/s)^{s^2}$.
 \end{proof}
 
 \begin{lemma}[Inverse Gram moment for light weights]\label{lem:inverse-gram-moment}
-Let $\|t\|_2=1$, $\|t\|_\infty\le1/\sqrt{8d}$, and let $U$ be a
+Let $t\in\mathbb R^m$ satisfy $\|t\|_2=1$,
+$\|t\|_\infty\le1/\sqrt{8d}$, and let $U$ be a
 $k\times m$ standard Gaussian matrix with $k=s$ or $k=2s$,
 $s=\lfloor d/3\rfloor$. Then $S_U=U\operatorname{diag}(t^2)U^{\mathsf T}$
 is positive definite almost surely and
 $\mathbb E(\det S_U)^{-s}\le C^{d^2}$.
 \end{lemma}
 \begin{proof}
-Indeed $(\det S)^{-s}$ is convex on
-positive definite matrices. The weights $t_i^2$ are convex combinations
-of uniform weights on $8d$ indices by the extreme points of the capped
-simplex. For each such choice, orthogonalizing the Gaussian rows gives
+Indeed the function $S\mapsto(\det S)^{-s}$ is convex on
+positive definite matrices. The weights $t_i^2$ are nonnegative, sum to one, and are each at most
+$1/(8d)$. The extreme points of this constrained probability simplex
+are the uniform weights on $8d$ indices, so every allowed weight vector
+is a convex combination of them. For each such choice, orthogonalizing the Gaussian rows gives
 a product of independent $\chi^2_{8d-j+1}/(8d)$ variables in the determinant.
 Use $\E(\chi^2_\nu)^{-s}=\prod_{i=1}^s(\nu-2i)^{-1}$.
 Here $\nu\ge8d-2s+1>2s$, so every inverse moment used is finite.
 \end{proof}
+For one fixed weight vector, we bound the probability that all three
+blocks have very small nuclear norm. This is the small-ball estimate;
+its exponent will then allow a finite-net union bound over all weights.
+
 \begin{lemma}[Fixed light-tail small-ball bound]\label{lem:block-small-ball}
-For any deterministic light unit $t$, disjointly supported $h$, and $\varepsilon>0$,
+Use $N$ and $s$ from Proposition~\ref{prop:block-decomposition}.
+For any deterministic light unit $t$ and deterministic $h$ with disjoint
+support, and any $\varepsilon>0$,
 \[
  \mathbb P\{N(h+t)\le\varepsilon d^{3/2}\}
        \le C^{d^2}\varepsilon^{5s^2/2}.
@@ -4051,6 +4463,9 @@ Condition on the columns supporting $h$; they only translate the three
 nuclear balls. Apply Lemmas~\ref{lem:nuclear-ball-volume} and
 \ref{lem:inverse-gram-moment} to the remaining Gaussian columns.
 
+Write $[A;B]$ for the vertical stack of the two data matrices, and
+use $S_U=U\operatorname{diag}(t^2)U^{\mathsf T}$ from
+Lemma~\ref{lem:inverse-gram-moment}.
 Given $A,B$, the two blocks involving $C$ have $s$ independent Gaussian
 columns of covariance $S_{[A;B]}$. Thus their chance of hitting the two
 balls is at most $(C\eps)^{2s^2}(\det S_{[A;B]})^{-s/2}$. Multiply by the
@@ -4068,7 +4483,7 @@ at most $(C/\eps)^m e^{O(dL^2)}$ including all heads. Use the upper bound in Lem
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:block-decomposition}]
-Use Lemmas~\ref{lem:block-bounds} and~\ref{lem:block-light}. Remove the largest coefficient until the normalized
+Use Lemmas~\ref{lem:block-bounds} and~\ref{lem:block-light}. Remove the coefficient of largest absolute value until the normalized
 remainder is light or $50dL$ removals have occurred. Each removal reduces
 its squared norm by a factor at most $1-1/(8d)$. Thus on reaching the limit
 $\|t\|_2\le d^{-3}\|v\|_2$. If $\|h\|_1>d^{2/3}\|t\|_2$, the sparse lower
@@ -4099,6 +4514,14 @@ $|t\cdot u|\le\|t\|_2\|u\|_2$ to the decomposition in
 Proposition~\ref{prop:block-decomposition}.
 \end{proof}
 We will use the off-diagonal blocks to avoid any correction to the trace.
+Throughout the full-sample separator arguments, on the trace-one capped
+slice $0\preceq X\preceq10I_d/d$, write
+\[
+ e_i(X)=g_i^{\mathsf T}Xg_i-1+4/d,\qquad
+ e(X)=(e_i(X))_{i=1}^m.
+\]
+We choose the sign of a strict separator $v$ so that $v\cdot e(X)>0$
+on this entire slice.
 
 \begin{proposition}[Spread of every strict separator]\label{prop:separator-spread}
 For $m=d^2/4+O(d)$, with probability $1-o(1)$, every $\ell^1$-unit
@@ -4113,11 +4536,11 @@ $J=\{i:|v_i|>d^{-3/2}L^{-4}\}$,
 All constants and the good event are simultaneous over separators.
 \end{proposition}
 \begin{proof}
-For trace-one $X$ in the capped PSD slice $0\preceq X\preceq10I/d$ put
-$e_i(X)=g_i^\top Xg_i-1+4/d$ for all $m$ rows. Suppose
-$\|v\|_1=1$ and $v\cdot e(X)>0$ on the entire slice. Test at
-$X=(I-U)/d$ where $U$ has an operator contraction in one off-diagonal block,
-its transpose opposite, and zeros elsewhere. This is admissible and yields
+Suppose $\|v\|_1=1$ and $v\cdot e(X)>0$ on the entire trace-one
+capped slice defined above. Test at
+$X=(I-U)/d$ where one off-diagonal block of $U$ is a matrix of operator
+norm at most one, the opposite block is its transpose, and all other
+blocks are zero. This is admissible and yields
 \[
  2\|M_{AB}(v)\|_*\le\sqrt d\,v\cdot z+4,\qquad
  z_i=(\|g_i\|^2-d)/\sqrt d ,
@@ -4137,9 +4560,16 @@ $|J|\le d^{3/2}L^4\|v_J\|_1$, then test \eqref{eq:original27} on $v_{J^c}$ to ge
 \]
 \end{proof}
 
+For a prescribed small index set $H$, a sparse correction means a
+matrix perturbation that corrects the equations on those indices exactly.
+It need not be sparse as a matrix. Using only off-diagonal blocks makes
+the perturbation traceless, as required when the common value is
+parametrized by the trace.
+
 \begin{corollary}[Exact traceless correction on a prescribed head]\label{cor:sparse-correction}
 On the event of Corollary~\ref{cor:block-duality},
-let $|H|\le dL^{20002}$. For any target $u$ on $H$ there is a symmetric
+let $H\subset\{1,\ldots,m\}$ satisfy $|H|\le dL^{20002}$.
+For any target $u\in\mathbb R^H$ there is a symmetric
 traceless $\Delta$ satisfying
 \[
  g_i^\top\Delta g_i=u_i\ (i\in H),\qquad
@@ -4157,9 +4587,18 @@ supported on $H$. Now use \eqref{eq:original27} and separation as in Proposition
 
 \subsection{An exceptional tail leaves a width gap}\label{sec:p40}
 
-Fix $H$ as in Corollary~\ref{cor:sparse-correction}. Write $\mathcal X_H$ for capped PSD unit directions
-satisfying $g_i^\top Xg_i=(1-4/d)\tr X$ on $H$. Let $\mathcal Y_H$ consist
-of unit vectors supported off $H$ satisfying
+After correcting the equations on a small coordinate head $H$, consider
+weights on its complement. An exceptional tail has small individual
+coordinates but still places a specified nonnegligible squared mass on
+moderately large coordinates. We will construct a matrix whose residual
+sign rules out every such tail of a separator.
+
+Fix $H\subset\{1,\ldots,m\}$ as in Corollary~\ref{cor:sparse-correction},
+and recall $e_i(X)=g_i^{\mathsf T}Xg_i-1+4/d$ on trace-one matrices.
+Write $e_H(X)=(e_i(X))_{i\in H}$ for the residual coordinates on $H$.
+Write $\mathcal X_H$ for capped PSD Frobenius-unit directions satisfying
+$g_i^\top Xg_i=(1-4/d)\tr X$ on $H$. Let $\mathcal Y_H\subset\mathbb R^m$
+consist of unit vectors supported off $H$ satisfying
 \[
  \|y\|_\infty\le 1/(\sqrt d\,L^{10000}),\qquad
  \sum_{|y_i|\ge L^{100}/d} y_i^2\ge L^{-2200}.
@@ -4170,6 +4609,12 @@ $H$ with $|H|\le dL^{20002}$ and every $y\in\mathcal Y_H$, there exists
 a trace-one capped PSD matrix $X$ such that $e_H(X)=0$ and
 $y\cdot e(X)\le0$.
 \end{proposition}
+
+The next two estimates compare the Gaussian width of candidate matrices
+with that of exceptional weight tails. Correcting a small set of equations
+barely reduces the first width, while the required coordinate mass lowers
+the second. Their positive difference supplies the margin in the
+minimum-of-maxima comparison used to find a residual witness.
 
 \begin{lemma}[Width after sparse exact correction]\label{lem:head-constrained-width}
 With probability $1-o(1)$ over the full sample,
@@ -4223,9 +4668,16 @@ The positive margin survives. Rescale the witness to trace one.
 
 \subsection{From a full separator to the last block}\label{sec:p41}
 
+We now pass from weights separating the full residual set to weights on
+the reserved block. The bounds below define the needed regularity:
+normalization at scale $\sqrt r$, control of the total absolute mass on
+large coordinates, and a Euclidean bound on the remainder. They permit
+the uniform support estimate in the surplus argument even though the
+weights were chosen from all the data.
+
 \begin{proposition}[A regular last-block separator]\label{prop:regular-separator}
-For a critical sample count $m$, reserve length $r=\lfloor dL^{1000}\rfloor$,
-and any sufficiently small fixed $a>0$, failure of a capped fit at level
+Let $m=\mu_d+O(d)$, $r=\lfloor dL^{1000}\rfloor$, and $j=m-r$.
+For any sufficiently small fixed weight threshold $a>0$, failure of a capped fit at level
 $4$ on the full sample implies, outside an event of probability $o(1)$,
 a strict separator $w\in\mathbb R^r$ on the last-block residuals of
 old-row feasible capped trace-one matrices with these properties. Writing $B=r/d$,
@@ -4233,12 +4685,14 @@ old-row feasible capped trace-one matrices with these properties. Writing $B=r/d
  \frac{\|w\|_1}{\sqrt r}\in[1/2,2],\qquad
  \|w_J\|_1\le B,\qquad \|w_{J^c}\|_2\le C
 \]
-for some $J$, and, for $v_i=w_i\mathbf1_{\{|w_i|>a/\sqrt d\}}$,
+for some subset $J$ of the $r$ reserved coordinates, and, for
+$v_i=w_i\mathbf1_{\{|w_i|>a/\sqrt d\}}$,
 \[
  \|v\|_1\le\frac{\sqrt r}{B(\log B)^{3/2}}.
 \]
-The conclusion is valid for the original row order. It does not assume
-independence of the selected coordinates or weights.
+The parameter $a$ here controls weight truncation; the trace level is
+fixed at $4$. The conclusion is valid for the original row order. It does
+not assume independence of the selected coordinates or weights.
 \end{proposition}
 We now obtain the regular weights used in Proposition~\ref{prop:surplus-fit}. A separator after fixing
 the first $j$ equations implies there is no capped fit at level four on
@@ -4311,7 +4765,8 @@ one. Thus their little-oh terms can be bounded by one deterministic
 sequence tending to zero, independent of the chosen sample and separator.
 Let $I$ be a uniform subset of $r$ indices, independent of this fixed
 sample, and put $w_i=mv_i/\sqrt r$ for $i\in I$.
-For every $X$ whose old residuals vanish,
+For trace-one $X$, recall $e_i(X)=g_i^{\mathsf T}Xg_i-1+4/d$.
+For every such capped PSD matrix $X$ whose residuals off $I$ vanish,
 \[
  \sum_{i\in I}w_i e_i(X)
  =\frac m{\sqrt r}\sum_{i=1}^m v_i e_i(X)>0.
@@ -4319,6 +4774,8 @@ For every $X$ whose old residuals vanish,
 This identity explains the relation between the full-sample separator and
 the last-block separator; they have different dimensions.
 
+Use the full-sample head
+$J=\{i:|v_i|>d^{-3/2}L^{-4}\}$ from Proposition~\ref{prop:separator-spread}.
 For $b_i=m|v_i|\mathbf1_{i\notin J}$, the population mean is $1-o(1)$,
 the population second moment is bounded, and
 $\max b_i\le C\sqrt d/L^4$. Sampling without replacement has no larger
@@ -4377,15 +4834,18 @@ $|\E f(Y)-\E f(X)|\le C r\,\Lip(f)$, using Frobenius distance.
 
 \end{lemma}
 \begin{proof}
-Put $c=\cos\theta$, $s=\sin\theta$ and $M_\theta=cX+sY$.
+For $0\le\theta\le\pi/2$, put $c=\cos\theta$, $s=\sin\theta$,
+and $M_\theta=cX+sY$.
 On each pair, suppressing its index, use the vector field
 $V=(t,-wSg/\sqrt2)$. Its divergence is $-w\tr S/\sqrt2=(w,g)\cdot V$.
 Thus Lemma~\ref{lem:gaussian-ibp} gives $\E D_V(f\circ M_\theta)=0$,
-where $V$ now acts on all pairs. It suffices to work with smooth Lipschitz
+where $V$ now acts on all row pairs and $D_V=V\cdot\nabla$ denotes the
+directional derivative in those $(w_i,g_i)$ coordinates. It suffices to work with smooth Lipschitz
 $f$ by convolution. The functions grow at most polynomially, so integration
 by parts and differentiation under the expectation are valid.
 
-Write $B=(Sgg^\top+gg^\top S)/2$. Since $D_Vt=-w\|Sg\|^2$ and $D_VA=-wB$,
+Write $B_i=(Sg_ig_i^\top+g_ig_i^\top S)/2$, using $B$ when the row
+index is suppressed. Since $D_Vt=-w\|Sg\|^2$ and $D_VA=-wB$,
 the derivative of $\E f(M_\theta)$ has absolute value at most
 $\Lip(f)\,\E\|\sum_i R_i\|_F$, where the summands in
 $\partial_\theta M_\theta-D_VM_\theta$ are
@@ -4445,7 +4905,10 @@ $\mu_d=\delta_d-\kappa d$, and the limiting variance.
 
 \subsection{How the pieces give the CLT}\label{sec:p43}
 Fix $x\in\mathbb R$ and an integer sequence
-$m=\mu_d+xd+o(d)$. Recall
+$m=\mu_d+xd+o(d)$. Recall the reserve length
+$r=\lfloor d(\log d)^{1000}\rfloor$ and the level-$4$ prefix cones
+$K_\ell=K_\ell(4)$, with $D_\ell=\delta(K_\ell)$ and
+$Q_{K_\ell}(G)=\|\Pi_{K_\ell}G\|_F^2$. The constants are
 \[
  \kappa=\ddrift(4)/2=\frac{352}{225\pi^2},\qquad
  \sigma^2=\frac4{\pi^2}-\frac14,\qquad j=m-r.
@@ -4486,6 +4949,8 @@ charges the early-stop event only once.
 
 \begin{proposition}[The dimension-surplus fluctuation]\label{prop:surplus-clt}
 At $m=\mu_d+xd+o(d)$ for fixed $x\in\mathbb R$, with $j=m-r$,
+use $K_j=K_j(4)$, $D_j=\delta(K_j)$, and $Z_d$ from \eqref{eq:surplus}.
+Then
 \[
  \frac{Q_{K_j}(G)-r}{d}\Longrightarrow\mathcal N(-x,\sigma^2),\qquad
  Z_d=\frac{D_j-r}{d}\Longrightarrow\mathcal N(-x,\sigma^2).
@@ -4579,6 +5044,10 @@ $e^{-\mathrm iux-\sigma^2u^2/2}$, proving
 \]
 
 \secname{Removing the Gaussian probe}
+The statistic $Q_{K_j}(G)$ still contains the randomness of the auxiliary
+probe. Its expectation given the sample is $\delta(K_j)$, which depends
+only on the sample and defines the surplus used to decide fitting.
+We show that their difference is negligible after division by $d$.
 Because $r/d^2\to0$, the preceding tightness gives
 $Q_{K_j}(G)/d^2\to0$ in probability under the joint sample-and-probe law.
 For every sample, $0\le Q_{K_j}(G)\le\|G\|_F^2$.
@@ -4645,7 +5114,10 @@ inequalities are stated as classical inputs with their sources.
 \begin{lemma}[Schatten inequalities; \cite{Bhatia97}]\label{lem:schatten}
 Let $A_1,\ldots,A_k$ be compatible real or complex matrices whose product is square,
 and let $p_i\in[1,\infty]$ satisfy $\sum_i1/p_i=1$, with $1/\infty=0$.
-All Schatten norms here are defined from singular values. Then
+If the singular values of $A$ are $s_j$, its Schatten norm is
+$\|A\|_{S_p}=(\sum_j s_j^p)^{1/p}$ for finite $p$ and
+$\|A\|_{S_\infty}=\max_j s_j=\|A\|_{\mathrm{op}}$.
+In particular the nuclear norm is their sum. Then
 \[
  |\operatorname{tr}(A_1\cdots A_k)|
  \le\|A_1\cdots A_k\|_{S_1}
@@ -4688,8 +5160,10 @@ and
 \end{corollary}
 
 \begin{proof}
-Theorem~\ref{thm:brunn-minkowski} shows that a finite Minkowski average
-of rotated copies of $A$ has volume at least that of $A$. Average over
+A finite Minkowski average consists of all weighted sums of points
+chosen from the respective sets, with nonnegative weights summing to one.
+Theorem~\ref{thm:brunn-minkowski} shows that such an average of rotated
+copies of $A$ has volume at least that of $A$. Average over
 the orthogonal group with its uniform probability measure. Continuity
 of $h_A$ and compactness allow approximation of this average uniformly
 in the direction by finite weighted averages. Thus the corresponding
@@ -4906,8 +5380,9 @@ and imaginary parts.
 
 \begin{lemma}[Euclidean nets]\label{lem:euclidean-nets}
 Let $T$ be a nonempty compact subset of the unit ball of $\mathbb R^k$,
-and let $\eta>0$. There is an $\eta$-net for $T$, with centers in $T$,
-of cardinality at most $(1+2/\eta)^k$.
+and let $\eta>0$. An $\eta$-net is a finite set such that every point of
+$T$ lies within distance $\eta$ of one of its points. There is such a net with centers
+in $T$ and cardinality at most $(1+2/\eta)^k$.
 \end{lemma}
 
 \begin{proof}
@@ -4966,7 +5441,7 @@ suprema. The individual variances need not be equal.
 
 \begin{proof}
 For the finite case, use independent realizations of the two families
-and interpolate their covariance matrices. The smooth maximum
+and interpolate their covariance matrices. For $\lambda>0$, the smooth maximum
 $F_\lambda(z)=\lambda^{-1}\log\sum_i e^{\lambda z_i}$ has a Hessian
 with zero row sums and nonpositive off-diagonal entries. Let $C$ be
 the covariance matrix of $B$ minus that of $A$. The increment assumption
@@ -5111,6 +5586,8 @@ it holds for a predictably stopped sequence with the same bounds.
 \end{lemma}
 
 \begin{proof}
+Here $\mathbb E_{k-1}$ abbreviates conditional expectation given
+$\mathcal F_{k-1}$ in this lemma.
 For $0<s<3/b$ and
 $x\le b$,
 $e^{sx}\le1+sx+s^2x^2/[2(1-sb/3)]$.
