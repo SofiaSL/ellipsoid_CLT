@@ -85,6 +85,8 @@ def package_replay(report, clt):
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
         "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js"
     ))
+    files.extend(path.relative_to(ROOT).as_posix() for path in sorted((BLUEPRINT / "fonts").iterdir())
+                 if path.suffix == ".woff2" or path.name == "OFL.txt")
     directories = ["Ellipsoid"]
     if not clt:
         directories.extend(ARCHIVE_DIRS)

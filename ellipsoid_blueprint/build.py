@@ -1,6 +1,7 @@
 """Build the self-contained site for the Gaussian ellipsoid CLT."""
 
 import argparse
+import base64
 from collections import Counter
 import hashlib
 from graphlib import TopologicalSorter
@@ -95,6 +96,18 @@ def source_url(path):
     return "sources.html#" + quote(path)
 
 
+def stylesheet():
+    """Embed the site typefaces and license so both pages work offline."""
+    css = (HERE / "style.css").read_text(encoding="utf-8")
+    fonts = HERE / "fonts"
+    for name in re.findall(r'url\("fonts/([^/"]+\.woff2)"\)', css):
+        font = fonts / name
+        encoded = base64.b64encode(font.read_bytes()).decode("ascii")
+        css = css.replace(f'url("fonts/{font.name}")', f'url("data:font/woff2;base64,{encoded}")')
+    license_text = (fonts / "OFL.txt").read_text(encoding="utf-8")
+    return f"/*\n{license_text}*/\n{css}"
+
+
 def render_sources(catalog, paper):
     """Keep the exact source files readable without a checkout or a running server."""
     lean_files = {entry["name"]: entry["file"] for entry in catalog["declarations"]}
@@ -117,13 +130,7 @@ def render_sources(catalog, paper):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Source files · Gaussian ellipsoid fitting</title>
-<style>
-body {{ margin: 1.5rem auto; max-width: 76rem; padding: 0 1rem; color: #1c2830; font: 1rem/1.6 system-ui, sans-serif; }}
-a {{ color: #165c73; }} h2, li {{ overflow-wrap: anywhere; }}
-pre {{ background: #f4f7f7; padding: 1rem; overflow: auto; font-size: .92rem; }}
-section {{ display: none; scroll-margin-top: 6rem; }}
-section:target {{ display: block; }} section:target ~ nav {{ display: none; }}
-</style></head><body>
+<style>{stylesheet()}</style></head><body class="source-files">
 <header><a href="index.html">← Paper blueprint</a> · <a href="sources.html">All source files</a></header>
 {''.join(sections)}
 <nav><h1>Source files</h1><ul>{''.join(links)}</ul></nav></body></html>
@@ -336,8 +343,14 @@ def prepare_paper(paper, catalog):
     return sections, nodes
 
 
+def pdf_destination(fragment):
+    """Reuse one PDF tab for page numbers, subsection headings and the notation index."""
+    return (f'href="{MANUSCRIPT}#{escape(fragment)}" target="ellipsoid-machinascript" '
+            'title="Open in the machinascript tab"')
+
+
 def pdf(page, caption=None):
-    return (f'<a class="pdf" href="{MANUSCRIPT}#page={page}">'
+    return (f'<a class="pdf" {pdf_destination(f"page={page}")}>'
             f'{escape(caption or f"PDF · p. {page}")} <span aria-hidden="true">↗</span></a>')
 
 
@@ -396,7 +409,7 @@ def directory(sections, nodes, leads, lookup):
                 terms = " ".join([node["summary"], node["idea"], *node["lean"],
                                   *(lookup[name]["title"] for name in node["lean"]), *node.get("sources", [])])
                 rows.append(f'<li data-terms="{escape(terms)}">{paper_link(node)}{pdf(node["page"], "p. "+str(node["page"]))}</li>')
-            heading = (f'<a href="{MANUSCRIPT}#{part["target"]}">{part["number"]} &nbsp;'
+            heading = (f'<a {pdf_destination(part["target"])}>{part["number"]} &nbsp;'
                        f'{escape(part["title"])} <span aria-hidden="true">↗</span></a>')
             parts.append(f'<div class="part" id="part-{part["number"]}" tabindex="-1"><h3>{heading}</h3><ul>{"".join(rows)}</ul></div>')
         blocks.append(f'''<section class="chapter" id="{sec["id"]}">
@@ -521,26 +534,35 @@ def render(catalog, paper, audit, digest, require_complete):
         views.append(result_view(node, nodes, lookup, ordered[i-1] if i else None,
                                  ordered[i+1] if i+1 < len(ordered) else None))
     declarations = "".join(lean_view(e, records.get(name), reverse[name]) for name, e in lookup.items())
-    css = (HERE/"style.css").read_text(encoding="utf-8")
     js = (HERE/"navigation.js").read_text(encoding="utf-8")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://sofia.lc/blog/ellipsoid_blueprint/">
 <meta name="description" content="Follow the central limit theorem for ellipsoid fitting through the results of the machinascript, with links to the Lean proof.">
-<title>Central limit theorem for ellipsoid fitting</title><style>{css}</style></head>
+<title>Central limit theorem for ellipsoid fitting</title><style>{stylesheet()}</style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="layout"><aside>
 <div class="brand"><a href="#dependencies">
-<svg width="40" height="36" viewBox="0 0 44 40" aria-hidden="true">
-<g transform="translate(22 20) rotate(-32)" stroke="currentColor" fill="none" stroke-width="1.5">
-<ellipse rx="21" ry="13"/><ellipse rx="21" ry="5"/><ellipse rx="9" ry="13"/></g></svg>
+<svg width="44" height="40" viewBox="0 0 46 42" aria-hidden="true">
+<g transform="translate(23 21) rotate(-30)" stroke="currentColor" fill="none">
+  <ellipse rx="20" ry="13.5" stroke-width="1.55"/>
+  <ellipse rx="8.2" ry="13.5" stroke-width="1.3"/>
+  <path d="M0 -18V18" stroke-width="1.2"/>
+  <g fill="currentColor" stroke="none">
+    <circle cy="-18" r="1.55"/><circle cy="18" r="1.55"/><circle r="2.45"/>
+  </g>
+  <g transform="rotate(9)">
+    <path d="M-19.5 0a19.5 6.2 0 0 1 39 0" stroke-width="1.15"/>
+    <path d="M-19.5 0a19.5 7.25 0 0 0 39 0a19.5 4.9 0 0 1 -39 0Z" fill="var(--paper)" stroke-width="1.05"/>
+  </g>
+</g></svg>
 Ellipsoid fitting</a><button id="menu" aria-controls="contents" aria-expanded="false" hidden>Contents</button></div>
 <nav id="contents" aria-label="Blueprint">
 <a href="#dependencies">Dependency graph</a>
 <a href="#manuscript">Statement index <kbd hidden>/</kbd></a>
 <span class="nav-title">Machinascript</span>{nav}
 <span class="nav-title">Resources</span>
-<a href="{MANUSCRIPT}#nameddest=notation-index">Notation index ↗</a>
+<a {pdf_destination("nameddest=notation-index")}>Notation index ↗</a>
 <a href="#sources">Lean and replay</a></nav></aside>
 <main id="main" tabindex="-1">{overview(nodes)}{directory(sections, nodes, paper["sections"], lookup)}
 {"".join(views)}{replay_view(catalog, records, toolchain, audit, digest)}{declarations}</main>

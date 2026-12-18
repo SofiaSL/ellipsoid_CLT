@@ -6,8 +6,17 @@ const views = Array.from(main.querySelectorAll(".view"));
 const chapters = Array.from(main.querySelectorAll(".chapter"));
 const links = Array.from(byId("contents").querySelectorAll('a[href^="#"]'));
 const search = byId("reference-search");
-const mobile = window.matchMedia("(max-width: 850px)");
+const mobile = window.matchMedia("(max-width: 940px)");
 const title = document.title;
+
+// Chromium's PDF viewer can ignore fragment changes in a reused tab. Only
+// force a new document there, so Safari and Firefox keep the loaded PDF.
+if (navigator.userAgent.includes("Chrome/")) {
+  for (const link of document.querySelectorAll('a[target="ellipsoid-machinascript"]')) {
+    link.search = link.hash.slice(1);
+  }
+}
+
 const searchRows = new Map();
 for (const section of chapters) {
   for (const part of section.querySelectorAll(".part")) {
