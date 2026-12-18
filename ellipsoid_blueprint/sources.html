@@ -312,6 +312,8 @@ summary { padding: .45rem 0 }
 }
 @media (max-width: 700px) {
   .line, .pdf, .pager { font-size: .84rem }
+  .line .pdf { padding-block: .25rem 1rem; margin-block: -.25rem -1rem }
+  .part li .pdf { padding: .75rem .35rem }
   .line { align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem }
   .line h2 { font-size: 1.29rem }
   .formula { font-size: clamp(.86rem,4.65vw,1.35rem); margin: .1rem auto 1.15rem; padding-block: 1rem }
@@ -890,7 +892,9 @@ distributing a fresh archive. The checked-in paper and PDF need no LaTeX
 installation for replay.
 
 After editing the manuscript, compile it and synchronize the printed
-numbers, titles, pages and file hashes in `paper.json`.
+numbers, titles, pages and file hashes in `paper.json`. The sync step uses
+Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
+follow named PDF destinations. Ordinary builds use the saved numbers.
 
 ```bash
 (cd research/manuscript &amp;&amp; latexmk -pdf machinascript.tex)

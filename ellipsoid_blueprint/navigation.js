@@ -9,10 +9,21 @@ const search = byId("reference-search");
 const mobile = window.matchMedia("(max-width: 940px)");
 const title = document.title;
 
-// Chromium's PDF viewer can ignore fragment changes in a reused tab. Only
-// force a new document there, so Safari and Firefox keep the loaded PDF.
-if (navigator.userAgent.includes("Chrome/")) {
-  for (const link of document.querySelectorAll('a[target="ellipsoid-machinascript"]')) {
+const agent = navigator.userAgent;
+const iPhone = /iPhone|iPod/.test(agent);
+// Safari 26 can still identify its system as iOS 18. Use Safari's version.
+const safariVersion = Number(agent.match(/Version\/(\d+)/)?.[1]);
+for (const link of document.querySelectorAll('a[target="ellipsoid-machinascript"]')) {
+  if (iPhone) {
+    // Use normal navigation so Back returns to the blueprint after each tap.
+    link.removeAttribute("target");
+    link.title = "Open the machinascript";
+    if (safariVersion < 26) {
+      // WKPDFView understands #page40 but neither #page=40 nor #nameddest.
+      link.hash = "page" + (link.dataset.page || link.hash.slice("#page=".length));
+    }
+  } else if (agent.includes("Chrome/")) {
+    // Chromium can ignore fragment changes in a reused PDF tab.
     link.search = link.hash.slice(1);
   }
 }
@@ -36,6 +47,8 @@ function toggleMenu(open) {
 }
 
 function filterIndex() {
+  // WebKit can reset the field on Back while retaining the filtered list.
+  if (iPhone) search.defaultValue = search.value;
   const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
   for (const section of chapters) {

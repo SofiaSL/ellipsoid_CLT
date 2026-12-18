@@ -119,7 +119,9 @@ distributing a fresh archive. The checked-in paper and PDF need no LaTeX
 installation for replay.
 
 After editing the manuscript, compile it and synchronize the printed
-numbers, titles, pages and file hashes in `paper.json`.
+numbers, titles, pages and file hashes in `paper.json`. The sync step uses
+Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
+follow named PDF destinations. Ordinary builds use the saved numbers.
 
 ```bash
 (cd research/manuscript && latexmk -pdf machinascript.tex)

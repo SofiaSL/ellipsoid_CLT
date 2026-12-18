@@ -9,6 +9,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 from urllib.parse import quote
 
@@ -184,10 +185,28 @@ def manuscript_index(aux):
     return {**manuscript_digests(), "references": refs}
 
 
+def named_pages(refs):
+    """Resolve the PDF bookmarks that have no numbered label in the manuscript."""
+    sections, _ = outline(refs)
+    names = {"notation-index"}
+    for section in sections.values():
+        for part in section["parts"]:
+            if part["target"].startswith("nameddest="):
+                names.add(part["target"].removeprefix("nameddest="))
+    listing = subprocess.check_output(
+        ["pdfinfo", "-dests", MANUSCRIPT_SOURCE.with_suffix(".pdf")], text=True)
+    pages = {name: int(page) for page, name in re.findall(r'^[ \t]*(\d+)[ \t]+\[.*\][ \t]+"([^"]+)"', listing, re.M)
+             if name in names}
+    if names != pages.keys():
+        raise ValueError(f"Missing PDF destinations: {sorted(names - pages.keys())}")
+    return pages
+
+
 def sync_manuscript(aux):
     paper = json.loads((HERE / "paper.json").read_text(encoding="utf-8"))
     index = manuscript_index(aux)
     paper["manuscriptIndex"] = index
+    paper["namedPages"] = named_pages(index["references"])
     prepare_paper(paper, load_catalog())
     publish("paper.json", (json.dumps(paper, indent=2, ensure_ascii=False) + "\n").encode())
     print("Synchronized manuscript labels and pages. Rebuild the blueprint to refresh the HTML.")
@@ -343,9 +362,13 @@ def prepare_paper(paper, catalog):
     return sections, nodes
 
 
-def pdf_destination(fragment):
-    """Reuse one PDF tab for page numbers, subsection headings and the notation index."""
-    return (f'href="{MANUSCRIPT}#{escape(fragment)}" target="ellipsoid-machinascript" '
+def pdf_destination(fragment, named_pages=None):
+    """Provide the page behind a bookmark for PDF viewers that only accept numbers."""
+    fallback = ""
+    if fragment.startswith("nameddest="):
+        page = named_pages[fragment.removeprefix("nameddest=")]
+        fallback = f' data-page="{int(page)}"'
+    return (f'href="{MANUSCRIPT}#{escape(fragment)}"{fallback} target="ellipsoid-machinascript" '
             'title="Open in the machinascript tab"')
 
 
@@ -395,10 +418,10 @@ def path_links(nodes, keys):
     return '<span class="path">' + '<span aria-hidden="true">→</span>'.join(links) + '</span>'
 
 
-def directory(sections, nodes, leads, lookup):
+def directory(sections, nodes, paper, lookup):
     blocks = []
     for sec in sections.values():
-        guide = leads[sec["id"]]
+        guide = paper["sections"][sec["id"]]
         paths = "".join(f'<li>{escape(label)}{path_links(nodes, keys)}</li>'
                         for label, keys in guide["paths"].items())
         parts = []
@@ -409,7 +432,7 @@ def directory(sections, nodes, leads, lookup):
                 terms = " ".join([node["summary"], node["idea"], *node["lean"],
                                   *(lookup[name]["title"] for name in node["lean"]), *node.get("sources", [])])
                 rows.append(f'<li data-terms="{escape(terms)}">{paper_link(node)}{pdf(node["page"], "p. "+str(node["page"]))}</li>')
-            heading = (f'<a {pdf_destination(part["target"])}>{part["number"]} &nbsp;'
+            heading = (f'<a {pdf_destination(part["target"], paper["namedPages"])}>{part["number"]} &nbsp;'
                        f'{escape(part["title"])} <span aria-hidden="true">↗</span></a>')
             parts.append(f'<div class="part" id="part-{part["number"]}" tabindex="-1"><h3>{heading}</h3><ul>{"".join(rows)}</ul></div>')
         blocks.append(f'''<section class="chapter" id="{sec["id"]}">
@@ -562,9 +585,9 @@ Ellipsoid fitting</a><button id="menu" aria-controls="contents" aria-expanded="f
 <a href="#manuscript">Statement index <kbd hidden>/</kbd></a>
 <span class="nav-title">Machinascript</span>{nav}
 <span class="nav-title">Resources</span>
-<a {pdf_destination("nameddest=notation-index")}>Notation index ↗</a>
+<a {pdf_destination("nameddest=notation-index", paper["namedPages"])}>Notation index ↗</a>
 <a href="#sources">Lean and replay</a></nav></aside>
-<main id="main" tabindex="-1">{overview(nodes)}{directory(sections, nodes, paper["sections"], lookup)}
+<main id="main" tabindex="-1">{overview(nodes)}{directory(sections, nodes, paper, lookup)}
 {"".join(views)}{replay_view(catalog, records, toolchain, audit, digest)}{declarations}</main>
 </div><script>{js}</script></body></html>
 '''
