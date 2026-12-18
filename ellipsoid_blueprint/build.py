@@ -3,12 +3,12 @@
 import argparse
 from collections import Counter
 import hashlib
+from graphlib import TopologicalSorter
 from html import escape
 import json
 from pathlib import Path
 import re
 import tempfile
-import textwrap
 from urllib.parse import quote
 
 
@@ -20,7 +20,8 @@ MANUSCRIPT_SOURCE = ROOT / "research/manuscript/machinascript.tex"
 REF_KINDS = {"thm": "Theorem", "prop": "Proposition", "lem": "Lemma", "cor": "Corollary",
              "sec": "Section", "eq": "Equation"}
 GUIDES = {
-    "docs/overview.md": "Proof guide",
+    "docs/critical-clt.md": "Proof guide",
+    "docs/overview.md": "Lean dependency guide",
     "docs/building.md": "Build instructions",
     "scripts/replay_blueprint.py": "Replay script",
     "scripts/blueprint_audit.lean": "Lean audit",
@@ -50,9 +51,7 @@ def source_digest(clt=False):
 
 
 def load_catalog():
-    catalog = json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
-    check_manuscript(catalog)
-    return catalog
+    return json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
 
 
 def declaration_source(entry, record=None):
@@ -84,8 +83,8 @@ def declaration_source(entry, record=None):
 def markup(text):
     safe = escape(text)
     safe = re.sub(r"\^\(([^()<>]+)\)", r"<sup>\1</sup>", safe)
-    safe = re.sub(r"(μ|I|n|N|Z|δ)_([A-Za-z]+)", r"\1<sub>\2</sub>", safe)
-    return safe
+    safe = re.sub(r"\b(μ|I|n|N|Z|δ|F|b|p)_([A-Za-z]+|\*)", r"\1<sub>\2</sub>", safe)
+    return safe.replace("Dₘ₀", "D<sub>m<sub>0</sub></sub>")
 
 
 def tag_id(entry):
@@ -96,15 +95,24 @@ def source_url(path):
     return "sources.html#" + quote(path)
 
 
-def render_sources(catalog):
+def render_sources(catalog, paper):
     """Keep the exact source files readable without a checkout or a running server."""
-    files = {e["file"] for c in catalog["chapters"] for e in c["declarations"]}
+    lean_files = {entry["name"]: entry["file"] for entry in catalog["declarations"]}
+    refs = paper["manuscriptIndex"]["references"]
+    related = {}
+    for key, row in paper["statements"].items():
+        paths = {lean_files[name] for name in row["lean"]}
+        for path in paths.union(row.get("sources", [])):
+            link = f'<a href="index.html#{key}">{escape(refs[key]["ref"])}</a>'
+            related.setdefault(path, []).append(link)
     links, sections = [], []
-    for path in [*GUIDES, *sorted(files)]:
+    for path in [*GUIDES, *sorted(related)]:
         label = escape(GUIDES.get(path, path))
         links.append(f'<li><a href="{source_url(path)}">{label}</a></li>')
         body = escape((ROOT / path).read_text(encoding="utf-8"), quote=False)
-        sections.append(f'<section id="{escape(path)}"><h2>{escape(path)}</h2>'
+        back = " · ".join(related.get(path, []))
+        paper_links = f'<p>Related paper results &nbsp; {back}</p>' if back else ""
+        sections.append(f'<section id="{escape(path)}"><h2>{escape(path)}</h2>{paper_links}'
                         f'<pre><code>{body}</code></pre></section>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -116,7 +124,7 @@ pre {{ background: #f4f7f7; padding: 1rem; overflow: auto; font-size: .92rem; }}
 section {{ display: none; scroll-margin-top: 6rem; }}
 section:target {{ display: block; }} section:target ~ nav {{ display: none; }}
 </style></head><body>
-<header><a href="index.html">← CLT blueprint</a> · <a href="sources.html">All source files</a></header>
+<header><a href="index.html">← Paper blueprint</a> · <a href="sources.html">All source files</a></header>
 {''.join(sections)}
 <nav><h1>Source files</h1><ul>{''.join(links)}</ul></nav></body></html>
 '''
@@ -170,227 +178,23 @@ def manuscript_index(aux):
 
 
 def sync_manuscript(aux):
-    catalog = json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
+    paper = json.loads((HERE / "paper.json").read_text(encoding="utf-8"))
     index = manuscript_index(aux)
-    catalog["manuscriptIndex"] = index
-    for chapter in catalog["chapters"]:
-        for entry in chapter["declarations"]:
-            label = entry["manuscript"]["label"]
-            if label not in index["references"]:
-                raise ValueError(f"Unknown manuscript label {label!r} for {entry['name']}")
-            item = index["references"][label]
-            entry["manuscript"] = {"label": label, "ref": item["ref"], "page": item["page"]}
-    publish("catalog.json", (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode())
-    print("Synchronized the manuscript index and card references. Replay the blueprint to refresh the audit.")
+    paper["manuscriptIndex"] = index
+    prepare_paper(paper, load_catalog())
+    publish("paper.json", (json.dumps(paper, indent=2, ensure_ascii=False) + "\n").encode())
+    print("Synchronized manuscript labels and pages. Rebuild the blueprint to refresh the HTML.")
 
 
-def check_manuscript(catalog):
+def check_manuscript(paper):
     """The replay archive has the TeX and PDF but does not require a local LaTeX installation."""
-    index = catalog.get("manuscriptIndex", {})
+    index = paper.get("manuscriptIndex", {})
     fix = "Compile the manuscript and run python3 ellipsoid_blueprint/build.py --sync-manuscript."
     if any(index.get(k) != v for k, v in manuscript_digests().items()):
         raise ValueError(f"The manuscript source or PDF has changed. {fix}")
     aux = MANUSCRIPT_SOURCE.with_suffix(".aux")
     if aux.exists() and manuscript_index(aux) != index:
         raise ValueError(f"The manuscript index differs from the compiled labels. {fix}")
-    for chapter in catalog["chapters"]:
-        for entry in chapter["declarations"]:
-            item = entry["manuscript"]
-            resolved = index["references"].get(item["label"])
-            if not resolved or any(item.get(key) != resolved[key] for key in ("ref", "page")):
-                raise ValueError(f"Stale manuscript reference for {entry['name']}. {fix}")
-
-
-def manuscript_reference(entry):
-    return entry["manuscript"]["ref"], entry["manuscript"]["page"]
-
-
-def card_title(entry):
-    return escape(f'{entry["manuscript"]["ref"]} · {entry["title"]}')
-
-
-def render_index(catalog):
-    """Keep every manuscript statement visible, independently of the selection for Lean replay."""
-    cards = {}
-    for chapter in catalog["chapters"]:
-        for entry in chapter["declarations"]:
-            label = entry["manuscript"]["label"]
-            cards.setdefault(label, []).append(f'<a href="#{tag_id(entry)}">{escape(entry["title"])}</a>')
-    groups = []
-    count = linked = 0
-    for label, item in catalog["manuscriptIndex"]["references"].items():
-        ref, page = escape(item["ref"]), item["page"]
-        title = escape(item.get("title", ""))
-        if label.startswith("sec:") and title:
-            groups.append((f"{ref} · {title}", []))
-            continue
-        if not title and label not in cards:
-            continue
-        if title:
-            count += 1
-            linked += int(label in cards)
-        lean = ""
-        if label in cards:
-            lean = '<div class="index-cards">Lean · ' + " · ".join(cards[label]) + '</div>'
-        caption = f" · {title}" if title else ""
-        groups[-1][1].append(f'<li><a href="{MANUSCRIPT}#page={page}"><strong>{ref}</strong>'
-                             f'{caption} (p. {page})</a>{lean}</li>')
-    sections = "".join(f'<details><summary>{title}</summary><ul>{"".join(rows)}</ul></details>'
-                       for title, rows in groups)
-    return f"""<section id="manuscript" class="chapter index"><h2>Manuscript index</h2>
-<p>Each of the {count} numbered statements links to its page in the PDF. This guide lists selected
-Lean declarations under {linked} of them and under the equations used for definitions. Statements
-without a card can still occur in the formal proof.</p>
-<label for="reference-search" hidden>Find a statement by number or title
-<input id="reference-search" type="search" placeholder="Lemma 6.18" autocomplete="off"></label>
-<p id="reference-empty" hidden role="status">No matching statement.</p>{sections}</section>"""
-
-
-def render_entry(entry, record, lookup):
-    state, label = status(entry, record)
-    start, end, code = declaration_source(entry, record)
-    name = escape(entry["name"])
-    if record is not None:
-        axes = ", ".join(sorted(record["axioms"])) or "none"
-        axiom_text = f'<p>Kernel axioms used — <code>{escape(axes)}</code>.</p>'
-        direct = filtered_links(record, lookup)
-        deps = ("<p>Selected dependencies " + " · ".join(direct) + ".</p>" if direct else
-                "<p>No selected prerequisite for this declaration.</p>")
-        kernel_type = (f'<details><summary>Elaborated type</summary><pre><code>{escape(record["type"])}</code>'
-                       '</pre></details>' if record.get("type") else "")
-    else:
-        axiom_text = '<p>The current source snapshot has no replay result for this declaration.</p>'
-        deps, kernel_type = "", ""
-    note = "Reading the definition" if entry["kind"] == "Definition" else "Proof outline"
-    ref, page = manuscript_reference(entry)
-    return f'''<article class="theorem" id="{tag_id(entry)}">
-<div class="card-heading"><h3><a class="num" href="{MANUSCRIPT}#page={page}">{escape(ref)} <small>(p. {page})</small></a> {escape(entry["title"])}</h3>
-<span class="state {state}">{escape(label)}</span></div>
-<p>{markup(entry["description"])}</p>
-<details><summary>{note}</summary><p>{markup(entry["proof"])}</p></details>
-<details class="formal"><summary>Inspect the Lean declaration</summary>
-<p><code class="fullname">{name}</code></p>{axiom_text}{deps}{kernel_type}
-<details><summary>Lean source · {escape(entry["file"])}, lines {start}–{end}</summary>
-<pre><code>{escape(code)}</code></pre></details>
-<a href="{source_url(entry['file'])}">Open the source file</a></details></article>'''
-
-
-def filtered_links(record, lookup):
-    return [f'<a href="#{tag_id(lookup[n])}">{card_title(lookup[n])}</a>'
-            for n in record["dependencies"] if n in lookup]
-
-
-def diagram_positions(nodes):
-    """Keep the theorem at the left, with its supporting branches to the right."""
-    order = {node["name"]: i for i, node in enumerate(nodes)}
-    uses = {name: [] for name in order}
-    for node in nodes:
-        for name in node["needs"]:
-            uses[name].append(node["name"])
-    positions, remaining = {}, set(order)
-    depth = 0
-    while remaining:
-        layer = [name for name in remaining if remaining.isdisjoint(uses[name])]
-        if not layer:
-            raise ValueError("Cycle in the selected dependencies")
-        def key(name):
-            users = uses[name]
-            return (sum(positions[n][1] for n in users) / len(users) if users else 0, order[name])
-        for j, name in enumerate(sorted(layer, key=key)):
-            positions[name] = (22 + depth * 269, 42 + j * 126)
-        remaining.difference_update(layer)
-        depth += 1
-    return positions
-
-
-def full_diagram(nodes):
-    positions = diagram_positions(nodes)
-    width = max(x for x, _ in positions.values()) + 226
-    height = max(y for _, y in positions.values()) + 125
-    by_name = {n["name"]: n for n in nodes}
-    shown = {n["state"] for n in nodes}
-    legend_names = {"checked": "Checked result", "definition": "Checked definition",
-                    "open": "Additional axiom", "pending": "Awaiting replay"}
-    legend = "".join(f'<span class="{key}">{label}</span>' for key, label in legend_names.items() if key in shown)
-    edges, boxes = [], []
-    detour = 0
-    for n in nodes:
-        x, y = positions[n["name"]]
-        for dep in n["needs"]:
-            dx, dy = positions[dep]
-            start, end = dx - 1, x + 209
-            if dx - x > 269:
-                # Route edges that span several columns above the intervening cards.
-                rail = 8 + (detour % 5) * 6
-                detour += 1
-                path = (f"M {start} {dy+51} H {start-18} V {rail} "
-                        f"H {end+18} V {y+51} H {end}")
-            else:
-                bend = (start - end) * .55
-                path = (f"M {start} {dy+51} C {start-bend} {dy+51}, "
-                        f"{end+bend} {y+51}, {end} {y+51}")
-            edges.append(f'<path class="edge" data-from="{by_name[dep]["id"]}" data-to="{n["id"]}" '
-                         f'd="{path}" marker-end="url(#graph-arrow)"/>')
-        lines = textwrap.wrap(n["title"], width=27, break_long_words=False)
-        tspans = "".join(f'<tspan x="11" dy="{0 if i == 0 else 15}">{escape(line)}</tspan>'
-                         for i, line in enumerate(lines))
-        state_text = "Additional axiom" if n["state"] == "open" else n["label"]
-        boxes.append(f'<a class="map-node {n["state"]}" data-node="{n["id"]}" href="#{n["id"]}" '
-                     f'transform="translate({x} {y})"><title>{escape(n["name"])} — {escape(n["ref"])} — {escape(n["label"])}</title>'
-                     '<rect width="205" height="102" rx="6"/>'
-                     f'<text class="map-ref" x="11" y="18">{escape(n["ref"])}</text>'
-                     f'<text class="map-title" y="{45 if len(lines)<3 else 37}">{tspans}</text>'
-                     f'<text class="map-state" x="11" y="91">{escape(state_text)}</text></a>')
-    return f'''<div class="map-toolbar"><strong>All selected declarations</strong>
-<div class="map-zoom" hidden><button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-<button type="button" data-zoom="reset">100%</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-<button type="button" data-zoom="fit">Fit width</button></div></div>
-<p class="map-hint">Start with the theorem on the left. Follow its branches to the right to inspect prerequisites. Select a card to see the Lean source.</p>
-<div class="map-key" aria-label="Diagram legend">{legend}</div>
-<div class="map-scroll" tabindex="0" role="region" aria-label="Scrollable dependency diagram">
-<svg class="full-map" width="{width}" height="{height}" viewBox="0 0 {width} {height}" aria-labelledby="map-title">
-<title id="map-title">Prerequisites lead to the declarations that use them</title><defs>
-<marker id="graph-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-<path d="M0,0 L8,3 L0,6 Z" fill="#59727e"/></marker></defs>
-{''.join(edges)}{''.join(boxes)}</svg></div>'''
-
-
-def graph(chapters, lookup, records):
-    if records:
-        explanation = ("An arrow runs from a prerequisite to a result that uses it. The graph retains selected "
-                       "declarations and removes edges already represented by a longer selected path. Other lemmas "
-                       "used in a proof remain available in its Lean source.")
-        graph_rows = records
-    else:
-        explanation = ("This guide groups the proof steps by their role in the theorem. "
-                       "Arrows point from a supporting declaration to the step it helps prove. "
-                       "Some arrows span omitted lemmas. A matching replay replaces these editorial "
-                       "links with dependencies extracted from the Lean environment.")
-        graph_rows = {name: {"dependencies": entry["needs"]} for name, entry in lookup.items()}
-    data = []
-    table = []
-    for c in chapters:
-        for e in c["declarations"]:
-            if e["name"] not in graph_rows:
-                continue
-            row = graph_rows[e["name"]]
-            children = [n for n in row["dependencies"] if n in graph_rows]
-            state, label = status(e, records.get(e["name"]))
-            if state == "checked" and e["kind"] in {"Definition"}:
-                state = "definition"
-            if state == "pending":
-                label = e["kind"]
-            data.append({"name": e["name"], "title": e["title"], "id": tag_id(e),
-                         "chapter": c["title"], "ref": e["manuscript"]["ref"], "needs": children,
-                         "state": state, "label": label})
-            table.append(f'<li><a href="#{tag_id(e)}">{card_title(e)}</a> — ' +
-                         (", ".join(filtered_links(row, lookup)) or "no selected prerequisite") + '</li>')
-    packed = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    return f'''<p>{explanation}</p>{full_diagram(data)}
-<div id="explorer" hidden><label for="target">Explore a declaration</label>
-<select id="target"></select><div id="neighbours" aria-live="polite"></div></div>
-<details><summary>All selected dependency edges</summary><ul class="edges">{"".join(table)}</ul></details>
-<script type="application/json" id="graph-data">{packed}</script>'''
 
 
 def check_reachability(main, rows, field):
@@ -398,7 +202,7 @@ def check_reachability(main, rows, field):
     while todo:
         name = todo.pop()
         if name not in rows:
-            raise ValueError(f"Missing declaration in the proof map: {name}")
+            raise ValueError(f"Missing item in dependency graph: {name}")
         if name not in reachable:
             reachable.add(name)
             todo.extend(rows[name][field])
@@ -406,16 +210,14 @@ def check_reachability(main, rows, field):
         raise ValueError(f"Unconnected proof steps: {sorted(rows.keys() - reachable)}")
 
 
-def render(catalog, audit, digest, require_complete):
-    chapters = catalog["chapters"]
-    entries = [e for c in chapters for e in c["declarations"]]
+def check_replay(catalog, audit, digest, require_complete):
+    entries = catalog["declarations"]
     lookup = {e["name"]: e for e in entries}
     if len(lookup) != len(entries):
         raise ValueError("Duplicate Lean declaration in catalog")
     main = catalog["main"]
     if [e["name"] for e in entries if e["kind"] == "Main theorem"] != [main]:
         raise ValueError("The catalog must designate one main theorem")
-    check_reachability(main, lookup, "needs")
     if audit and audit.get("sourceDigest") != digest:
         raise ValueError("Audit and current source digests differ. Replay the sources before rebuilding.")
     catalog_digest = hashlib.sha256((HERE/"catalog.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
@@ -434,74 +236,315 @@ def render(catalog, audit, digest, require_complete):
         raise ValueError("A complete replay of every catalog declaration is required")
     if require_complete:
         check_reachability(main, records, "dependencies")
-    links = [(c["id"], c["title"]) for c in chapters] + [
-        ("dependencies", "Dependency graph"), ("manuscript", "Manuscript index"), ("sources", "Sources and replay")
-    ]
-    nav = "".join(f'<a href="#{key}">{escape(title)}</a>' for key, title in links)
+    return lookup, records, toolchain
+
+
+# A deliberately small view of the dependency graph. Every edge in this
+# projection is also checked against the corresponding paper statement.
+BRANCHES = {
+    "prop:surplus-clt": ("The surplus law", [
+        ("lem:one-cut", "One more equation"),
+        ("cor:verified-cut-inputs", "Summing the cut errors"),
+        ("prop:initial-fluctuation", "Initial fluctuation"),
+    ]),
+    "prop:surplus-fit": ("Completing a fit", [
+        ("prop:uniform-support", "Uniform support"),
+        ("cor:deterministic-weight-mean", "Mean support bound"),
+        ("prop:regular-separator", "Regular separators"),
+    ]),
+    "prop:deficit-fit": ("Excluding a fit", [
+        ("prop:level-coupling", "Nearby trace levels"),
+        ("prop:cap-removal", "Removing the cap"),
+        ("cor:reserved-block-score", "One score for all levels"),
+    ]),
+}
+
+
+def outline(refs):
+    """Use actual TeX order, including proof-only and unlabelled subsections."""
+    sections, order = {}, {}
+    for line in MANUSCRIPT_SOURCE.read_text(encoding="utf-8").splitlines():
+        match = re.fullmatch(r"\\(sub)?section\{(.+?)\}(?:\\label\{([^}]+)\})?", line)
+        if match:
+            sub, heading, key = match.groups()
+            if not sub:
+                section = sections[key] = {**refs[key], "parts": [], "id": key}
+                section_no = section["ref"].split()[-1]
+                continue
+            number = f'{section_no}.{len(section["parts"]) + 1}'
+            heading = re.sub(r"~\\ref\{([^}]+)\}", lambda m: " " + refs[m[1]]["ref"].split()[-1], heading)
+            part = {"number": number, "title": heading, "labels": [],
+                    "target": f'page={refs[key]["page"]}' if key else f'nameddest=subsection.{number}'}
+            section["parts"].append(part)
+        for label in re.findall(r"\\label\{((?:thm|lem|cor|prop):[^}]+)\}", line):
+            if not refs[label]["ref"].split()[-1].startswith(section_no + "."):
+                raise ValueError(f"Section mismatch for {label}")
+            order[label] = (section, part)
+            part["labels"].append(label)
+    return sections, order
+
+
+def prepare_paper(paper, catalog):
+    refs = paper["manuscriptIndex"]["references"]
+    sections, order = outline(refs)
+    entries = paper["statements"]
+    declarations = {e["name"] for e in catalog["declarations"]}
+    for expected, actual in [(sections.keys(), paper["sections"].keys()), (order.keys(), entries.keys())]:
+        if expected != actual:
+            raise ValueError(f"Update paper.json for manuscript labels {sorted(expected ^ actual)}")
+    nodes = {}
+    linked = set()
+    for key, (sec, part) in order.items():
+        row = entries[key]
+        if not row["summary"].strip() or not row["idea"].strip():
+            raise ValueError(f"Missing explanation for {key}")
+        for field, valid in (("needs", entries), ("lean", declarations)):
+            items = row[field]
+            if len(set(items)) != len(items) or any(v not in valid for v in items):
+                raise ValueError(f"Invalid or repeated {field} for {key}: {items}")
+        for path in row.get("sources", []):
+            if (not path.startswith("Ellipsoid/") or not path.endswith(".lean") or
+                    ".." in Path(path).parts or not (ROOT / path).is_file()):
+                raise ValueError(f"Invalid Lean source for {key}: {path}")
+        linked.update(row["lean"])
+        nodes[key] = {**refs[key], **row, "id": key, "section": sec, "part": part, "users": []}
+    if linked != declarations:
+        raise ValueError(f"Missing paper links for {sorted(declarations - linked)}")
+    for node in nodes.values():
+        for dep in node["needs"]:
+            nodes[dep]["users"].append(node["id"])
+    # The direction of a citation matters, especially for proofs resumed later.
+    # These edges are independent of the kernel's reduction of Lean dependencies.
+    topo = list(TopologicalSorter({k: n["needs"] for k, n in nodes.items()}).static_order())
+    # A short route to the theorem keeps readers oriented even deep in a proof.
+    for key in reversed(topo):
+        users = nodes[key]["users"]
+        onward = min((nodes[u]["route"] for u in users), key=len, default=[])
+        nodes[key]["route"] = [key, *onward]
+    for sec in sections:
+        for title, path in paper["sections"][sec]["paths"].items():
+            if len(path) < 2 or not any(nodes[k]["section"]["id"] == sec for k in path):
+                raise ValueError(f"Invalid paper path in {sec}: {title}")
+            for dep, user in zip(path, path[1:]):
+                if dep not in nodes[user]["needs"]:
+                    raise ValueError(f"No paper edge from {dep} to {user} in {title}")
+    check_reachability("thm:main", nodes, "needs")
+    for parent, children in [("thm:main", ["prop:inputs"]), ("prop:inputs", BRANCHES),
+                             *((k, [label for label, _ in rows]) for k, (_, rows) in BRANCHES.items())]:
+        if not set(children).issubset(nodes[parent]["needs"]):
+            raise ValueError(f"Overview disagrees with paper prerequisites for {parent}")
+    return sections, nodes
+
+
+def pdf(page, caption=None):
+    return (f'<a class="pdf" href="{MANUSCRIPT}#page={page}">'
+            f'{escape(caption or f"PDF · p. {page}")} <span aria-hidden="true">↗</span></a>')
+
+
+def paper_link(node, caption=None, cls="result"):
+    return (f'<a class="{cls}" href="#{node["id"]}"><span class="ref">{escape(node["ref"])}</span>'
+            f'<span>{escape(caption or node["title"])}</span></a>')
+
+
+def overview(nodes):
+    def branch(label, caption, rows):
+        leaves = "".join(f'<li>{paper_link(nodes[k], text, "leaf")}</li>' for k, text in rows)
+        return f'<div class="branch">{paper_link(nodes[label], caption, "fork")}<ul>{leaves}</ul></div>'
+
+    branches = "".join(branch(label, *data) for label, data in BRANCHES.items())
+    return f'''<section class="view home" id="dependencies">
+<div class="line"><span class="eyebrow">Proof blueprint</span>{pdf(1, "Machinascript · PDF")}</div>
+<h1>Central limit theorem for ellipsoid fitting</h1>
+<p class="intro">How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
+Let <i>N<sub>d</sub></i> be the longest prefix that admits a positive semidefinite fit in dimension <i>d</i>.</p>
+<div class="formula" aria-label="Limiting law of the longest fitting prefix">
+<math display="block"><mfrac><mrow><msub><mi>N</mi><mi>d</mi></msub><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn></mrow><mi>d</mi></mfrac>
+<mo>⟹</mo><mi mathvariant="script">𝒩</mi><mo>(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo>
+<mfrac><mn>352</mn><mrow><mn>225</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo>
+<mfrac><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>)</mo></math></div>
+<div class="line"><h2>Dependency graph</h2><a href="#manuscript">All {len(nodes)} results →</a></div>
+<p class="hint">Start with the theorem and follow its inputs downward. Select any result to see its proof idea, prerequisites and uses.</p>
+<div class="tree" aria-label="Main arguments in the paper">
+{paper_link(nodes["thm:main"], "Ellipsoid fitting CLT", "root")}
+{paper_link(nodes["prop:inputs"], "Three inputs to the proof", "hub")}
+<div class="branches">{branches}</div></div>
+<p class="caption">The proof reserves a final block of equations. The first branch measures how much dimension is left. The other two show why a surplus permits a fit and a deficit rules one out.</p>
+<a href="#sec:introduction" class="next">Read from Section 1 →</a></section>'''
+
+
+def path_links(nodes, keys):
+    links = []
+    for key in keys:
+        node = nodes[key]
+        title = escape(f'{node["ref"]} · {node["title"]}')
+        number = node["ref"].split()[-1]
+        links.append(f'<a href="#{key}" title="{title}" aria-label="{title}">{number}</a>')
+    return '<span class="path">' + '<span aria-hidden="true">→</span>'.join(links) + '</span>'
+
+
+def directory(sections, nodes, leads, lookup):
     blocks = []
-    for i, c in enumerate(chapters):
-        cards = "".join(render_entry(e, records.get(e["name"]), lookup)
-                        for e in c["declarations"])
-        prev = f'<a href="#{chapters[i-1]["id"]}">← Previous chapter</a>' if i else ""
-        nxt = links[i+1][0]
-        blocks.append(f'''<section class="chapter" id="{c["id"]}">
-<h2>{escape(c["title"])}</h2><p class="lead">{markup(c["lead"])}</p>{cards}
-<nav class="pager" aria-label="Chapter navigation">{prev}<a href="#top">Blueprint</a>
-<a href="#{nxt}">{'Next chapter' if i+1 < len(chapters) else 'Dependency graph'} →</a></nav></section>''')
+    for sec in sections.values():
+        guide = leads[sec["id"]]
+        paths = "".join(f'<li>{escape(label)}{path_links(nodes, keys)}</li>'
+                        for label, keys in guide["paths"].items())
+        parts = []
+        for part in sec["parts"]:
+            rows = []
+            for key in part["labels"]:
+                node = nodes[key]
+                terms = " ".join([node["summary"], node["idea"], *node["lean"],
+                                  *(lookup[name]["title"] for name in node["lean"]), *node.get("sources", [])])
+                rows.append(f'<li data-terms="{escape(terms)}">{paper_link(node)}{pdf(node["page"], "p. "+str(node["page"]))}</li>')
+            heading = (f'<a href="{MANUSCRIPT}#{part["target"]}">{part["number"]} &nbsp;'
+                       f'{escape(part["title"])} <span aria-hidden="true">↗</span></a>')
+            parts.append(f'<div class="part" id="part-{part["number"]}" tabindex="-1"><h3>{heading}</h3><ul>{"".join(rows)}</ul></div>')
+        blocks.append(f'''<section class="chapter" id="{sec["id"]}">
+<div class="line"><span class="eyebrow">{sec["ref"]}</span>{pdf(sec["page"])}</div>
+<h2>{escape(sec["title"])}</h2><p>{markup(guide["lead"])}</p>
+<div class="routes"><h3>Proof paths</h3><p>Each arrow points to a result that uses the preceding one.</p>
+<ul>{paths}</ul></div>{"".join(parts)}</section>''')
+    return f'''<section id="manuscript" class="view">
+<div id="find"><h1>Statement index</h1>
+<p>Browse the {len(nodes)} results in paper order. Subsection headings open the PDF, including arguments that continue an earlier proof.</p>
+<label for="reference-search" hidden>Search by number, title, idea or Lean name
+<input id="reference-search" type="search" autocomplete="off" placeholder="Try 4.18, cap removal or pilotLaw"></label>
+<p id="matches" role="status" aria-live="polite"></p></div>
+{"".join(blocks)}</section>'''
+
+
+def lean_link(entry):
+    return (f'<a href="#{tag_id(entry)}"><span>{escape(entry["title"])}</span>'
+            f'<code>{escape(entry["name"])}</code></a>')
+
+
+def result_view(node, nodes, lookup, previous, following):
+    sec, part = node["section"], node["part"]
+
+    def neighbors(heading, ids, empty):
+        items = "".join(f'<li>{paper_link(nodes[key])}</li>' for key in ids)
+        body = f'<ul>{items}</ul>' if ids else f'<p class="empty">{empty}</p>'
+        return f'<div><h3>{heading} <span>{len(ids)}</span></h3>{body}</div>'
+
+    route = ""
+    if len(node["route"]) > 2:
+        route = f'<div class="route">One path to the theorem {path_links(nodes, node["route"])}</div>'
+    edges = neighbors("Uses", node["needs"], "No prerequisites in this selection.")
+    edges += neighbors("Used by", node["users"], "No further use in this selection.")
+    attached = "".join(f'<li>{lean_link(lookup[name])}<a class="file" href="{source_url(lookup[name]["file"])}">File ↗</a></li>'
+                       for name in node["lean"])
+    files = "".join(f'<li><a href="{source_url(p)}"><code>{escape(p)}</code> ↗</a></li>'
+                    for p in node.get("sources", []))
+    formal = ""
+    if attached or files:
+        decl = f'<ul class="links">{attached}</ul>' if attached else ""
+        sources = f'<h4>Related source files</h4><ul>{files}</ul>' if files else ""
+        note = node.get("formalNote", "These links identify related steps in the formal proof. A Lean result may use different hypotheses or support several parts of the paper.")
+        formal = f'''<details class="formal"><summary>Lean connections</summary>
+<p>{markup(note)}</p>
+{decl}{sources}</details>'''
+    prev = f'<a href="#{previous["id"]}">← {previous["ref"]}</a>' if previous else '<span></span>'
+    nxt = f'<a href="#{following["id"]}">{following["ref"]} →</a>' if following else ''
+    return f'''<article class="view statement" id="{node["id"]}" data-section="{sec["id"]}">
+<div class="line"><a class="crumb" href="#part-{part["number"]}">← {part["number"]} &nbsp; {escape(part["title"])}</a>{pdf(node["page"])}</div>
+<div class="focus"><span class="eyebrow">{escape(node["ref"])}</span>
+<h1>{escape(node["title"])}</h1><p>{markup(node["summary"])}</p>
+<p class="idea"><strong>Proof idea</strong> {markup(node["idea"])}</p></div>
+{formal}
+<section class="local"><div class="line"><h2>Dependencies</h2><a href="#dependencies">Overview ↗</a></div>
+{route}<div class="edges">{edges}</div></section>
+<nav class="pager" aria-label="Paper order">{prev}<a href="#{sec["id"]}">{sec["ref"]}</a>{nxt}</nav>
+</article>'''
+
+
+def lean_view(entry, record, linked):
+    state, label = status(entry, record)
+    start, end, code = declaration_source(entry, record)
+    proof = "Definition" if entry["kind"] == "Definition" else "Formal argument"
+    evidence = ""
+    if record:
+        axes = ", ".join(sorted(record["axioms"])) or "none"
+        evidence = f'<p>Kernel axioms used — <code>{escape(axes)}</code>.</p>'
+        if record.get("type"):
+            evidence += f'<details><summary>Elaborated type</summary><pre><code>{escape(record["type"])}</code></pre></details>'
+    refs = "".join(f'<li>{paper_link(node)}</li>' for node in linked)
+    return f'''<article class="view lean" id="{tag_id(entry)}">
+<div class="line"><a href="#sources">← Lean and replay</a><span class="state {state}">{escape(label)}</span></div>
+<h1>{escape(entry["title"])}</h1><code class="fullname">{escape(entry["name"])}</code>
+<p>{markup(entry["description"])}</p><p class="idea"><strong>{proof}</strong> {markup(entry["proof"])}</p>
+<h2>In the paper</h2><ul class="backlinks">{refs}</ul>
+<h2>Lean declaration</h2>{evidence}
+<p><a href="{source_url(entry['file'])}">{escape(entry["file"])} ↗</a> &nbsp; Lines {start}–{end}</p>
+<pre tabindex="0"><code>{escape(code)}</code></pre></article>'''
+
+
+def replay_view(catalog, records, toolchain, audit, digest):
+    entries = catalog["declarations"]
     states = Counter(status(e, records.get(e["name"]))[0] for e in entries)
     count = " · ".join(f"{states[key]} {title}" for key, title in
                        [("checked", "kernel checked"), ("open", "with additional axioms"),
                         ("pending", "awaiting replay")] if states[key])
-    graph_html = graph(chapters, lookup, records)
-    report = '<a href="audit.json">Machine-readable replay report</a>.' if audit else ""
-    if (HERE/"replay.zip").is_file():
-        report += ' <a href="replay.zip" download>Download the Lean replay archive</a>.'
+    report = '<a href="audit.json">Lean audit and dependencies</a>' if audit else ""
+    if (HERE / "replay.zip").is_file():
+        report += ' <a href="replay.zip" download>Download replay archive ↓</a>'
     snapshot = ""
     if audit:
-        scope = (f'The replay of the {escape(audit["scope"])} inspected {audit["projectDeclarations"]:,} declarations in '
-                 f'{audit["projectModules"]:,} project modules. '
-                 f'{audit["dependentDeclarations"]:,} declarations depend on axioms beyond '
-                 '<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. '
-                 f'{len(audit["directAdmissions"]):,} introduce or use such an axiom directly.')
-        snapshot = (f'<p>{scope}</p><p>The replay digest covers the audited source tree, the toolchain and dependency '
-                    f'configuration, and the audit scripts. <code class="digest">{digest}</code>.</p>')
+        snapshot = (f'<p>The replay of the {escape(audit["scope"])} inspected {audit["projectDeclarations"]:,} declarations in '
+                    f'{audit["projectModules"]:,} project modules. '
+                    f'{audit["dependentDeclarations"]:,} declarations depend on additional axioms. '
+                    f'{len(audit["directAdmissions"]):,} introduce or use one directly.</p>'
+                    f'<details><summary>Source digest</summary><code>{digest}</code></details>')
+    guides = " ".join(f'<a href="{source_url(path)}">{label}</a>' for path, label in GUIDES.items())
+    rows = "".join(f'<li>{lean_link(e)}</li>' for e in sorted(entries, key=lambda x: x["title"]))
+    return f'''<section class="view" id="sources">
+<div class="line"><span class="eyebrow">Formal proof</span><a href="sources.html">Source files ↗</a></div>
+<h1>Lean and replay</h1>
+<p>The graph follows the paper. The Lean proof sometimes takes a different route. Each link below shows the Lean declaration, its source and the paper results it supports.</p>
+<p>The main declaration is <code>{escape(catalog["main"])}</code>. Kernel checks apply to individual Lean declarations. They allow only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+{snapshot}
+<p>Using <code>{escape(toolchain)}</code>, run <code>python3 scripts/replay_blueprint.py --clt</code> from the repository root to verify the solution and rebuild the blueprint.</p>
+<nav class="tools">{report} {guides}</nav>
+<h2>Selected declarations</h2><p>{count}</p><ul class="links">{rows}</ul></section>'''
+
+
+def render(catalog, paper, audit, digest, require_complete):
+    lookup, records, toolchain = check_replay(catalog, audit, digest, require_complete)
+    sections, nodes = prepare_paper(paper, catalog)
+    nav = "".join(f'<a href="#{sec["id"]}"><b>{sec["ref"].split()[-1]}</b>'
+                  f'<span>{escape(sec["title"])}</span></a>' for sec in sections.values())
+    reverse = {name: [] for name in lookup}
+    ordered = list(nodes.values())
+    views = []
+    for i, node in enumerate(ordered):
+        for name in node["lean"]:
+            reverse[name].append(node)
+        views.append(result_view(node, nodes, lookup, ordered[i-1] if i else None,
+                                 ordered[i+1] if i+1 < len(ordered) else None))
+    declarations = "".join(lean_view(e, records.get(name), reverse[name]) for name, e in lookup.items())
     css = (HERE/"style.css").read_text(encoding="utf-8")
     js = (HERE/"navigation.js").read_text(encoding="utf-8")
-    guide_links = " · ".join(f'<a href="{source_url(path)}">{label}</a>'
-                             for path, label in GUIDES.items() if path != "docs/overview.md")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://sofia.lc/blog/ellipsoid_blueprint/">
-<meta name="description" content="The central limit theorem for the longest fitting prefix of a Gaussian sample, with an interactive guide to the Lean proof.">
-<title>A central limit theorem for Gaussian ellipsoid fitting</title><style>{css}</style></head><body>
-<a class="skip" href="#top">Skip to the blueprint</a>
-<div class="layout"><aside><a class="home" href="#top">Ellipsoid fitting</a>
-<nav aria-label="Contents">{nav}</nav></aside>
-<main id="top" data-theorem="{escape(main)}"><header><p class="eyebrow">Lean proof blueprint</p><h1>A central limit theorem for Gaussian ellipsoid fitting</h1>
-<p class="intro">How far along an ordered Gaussian sample can we go before a single centered ellipsoid no longer fits every point? Write <i>N<sub>d</sub></i> for the longest fitting prefix length in dimension <i>d</i>.</p>
-<div class="formula" aria-label="Limiting distribution">
-<div>(<i>N<sub>d</sub></i> − <i>μ<sub>d</sub></i>) / <i>d</i> &nbsp;⇒&nbsp; 𝒩(0, <i>σ</i>²)</div>
-<div><i>μ<sub>d</sub></i> = <i>d</i>(<i>d</i> + 1)/4 − <i>κd</i>, &nbsp; <i>κ</i> = 352/(225π²), &nbsp; <i>σ</i>² = 4/π² − 1/4</div></div>
-<p><a href="#{tag_id(lookup[main])}">Read the theorem</a> · <a href="#dependencies">Explore its proof</a> · <a href="#manuscript">Statement index</a> · <a href="{MANUSCRIPT}">Manuscript (PDF)</a></p>
-<p>Card numbers link to the corresponding statement or equation in the manuscript. Several Lean
-declarations can support one statement. The chapter order follows the Lean proof, and a kernel check
-applies to the displayed Lean declaration. The proof notes explain differences in formulation.</p>
-<div class="summary"><span>{len(chapters)} chapters · {len(entries)} selected declarations</span><span>{count}</span></div>
-</header><nav class="mobile" aria-label="Chapter list"><details><summary>Chapters and dependencies</summary>{nav}</details></nav>
-{"".join(blocks)}
-<section class="chapter" id="dependencies"><h2>Dependency graph</h2>{graph_html}</section>
-{render_index(catalog)}
-<section class="chapter" id="sources"><h2>Sources and replay</h2>
-<p>The main declaration is <a href="{source_url(lookup[main]['file'])}"><code class="fullname">{escape(main)}</code></a>.
-Each card includes the Lean source and links to the numbered result of the <a href="{MANUSCRIPT}">manuscript</a> that it formalizes or supports.
-The <a href="{source_url('docs/overview.md')}">proof guide</a> describes where the formal argument differs from the manuscript.</p>
-<p>This page uses <code>{escape(toolchain)}</code>. Run <code>python3 scripts/replay_blueprint.py --clt --no-package</code> from the repository root to check the solution and regenerate this page.
-The generator reads Lean source files and any matching replay report. Without a report it labels declarations as awaiting replay.</p>
-<p>A kernel check label requires a matching audit entry whose axiom set is contained in
-<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
-Expand a declaration to inspect the available evidence.
-{guide_links}. {report}</p>{snapshot}
-</section></main></div><script>{js}</script></body></html>
+<meta name="description" content="Follow the central limit theorem for ellipsoid fitting through the results of the machinascript, with links to the Lean proof.">
+<title>Central limit theorem for ellipsoid fitting</title><style>{css}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="layout"><aside>
+<div class="brand"><a href="#dependencies">
+<svg width="40" height="36" viewBox="0 0 44 40" aria-hidden="true">
+<g transform="translate(22 20) rotate(-32)" stroke="currentColor" fill="none" stroke-width="1.5">
+<ellipse rx="21" ry="13"/><ellipse rx="21" ry="5"/><ellipse rx="9" ry="13"/></g></svg>
+Ellipsoid fitting</a><button id="menu" aria-controls="contents" aria-expanded="false" hidden>Contents</button></div>
+<nav id="contents" aria-label="Blueprint">
+<a href="#dependencies">Dependency graph</a>
+<a href="#manuscript">Statement index <kbd hidden>/</kbd></a>
+<span class="nav-title">Machinascript</span>{nav}
+<span class="nav-title">Resources</span>
+<a href="{MANUSCRIPT}#nameddest=notation-index">Notation index ↗</a>
+<a href="#sources">Lean and replay</a></nav></aside>
+<main id="main" tabindex="-1">{overview(nodes)}{directory(sections, nodes, paper["sections"], lookup)}
+{"".join(views)}{replay_view(catalog, records, toolchain, audit, digest)}{declarations}</main>
+</div><script>{js}</script></body></html>
 '''
 
 
@@ -523,7 +566,7 @@ def main():
                         help="require matching audit rows for all catalog entries")
     parser.add_argument("--sync-manuscript", nargs="?", type=Path, metavar="AUX",
                         const=MANUSCRIPT_SOURCE.with_suffix(".aux"),
-                        help="update the catalog from the matching LaTeX .aux file before replay")
+                        help="refresh the paper index from the matching LaTeX .aux file")
     args = parser.parse_args()
     if args.sync_manuscript:
         sync_manuscript(args.sync_manuscript)
@@ -535,8 +578,10 @@ def main():
         print(digest)
         return
     catalog = load_catalog()
-    page = render(catalog, audit, digest, args.require_complete)
-    sources = render_sources(catalog)
+    paper = json.loads((HERE / "paper.json").read_text(encoding="utf-8"))
+    check_manuscript(paper)
+    page = render(catalog, paper, audit, digest, args.require_complete)
+    sources = render_sources(catalog, paper)
     publish(MANUSCRIPT, MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes())
     publish("sources.html", sources.encode("utf-8"))
     publish("index.html", page.encode("utf-8"))

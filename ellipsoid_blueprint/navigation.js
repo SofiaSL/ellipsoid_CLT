@@ -1,147 +1,123 @@
-const navLinks = Array.from(document.querySelectorAll("aside nav a"));
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      for (const link of navLinks) {
-        if (link.hash === "#" + entry.target.id) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      }
+// Normal fragment links work without JavaScript. With it, show one argument at
+// a time, retaining a stable address for every result and Lean declaration.
+const byId = id => document.getElementById(id);
+const main = byId("main");
+const views = Array.from(main.querySelectorAll(".view"));
+const chapters = Array.from(main.querySelectorAll(".chapter"));
+const links = Array.from(byId("contents").querySelectorAll('a[href^="#"]'));
+const search = byId("reference-search");
+const mobile = window.matchMedia("(max-width: 850px)");
+const title = document.title;
+const searchRows = new Map();
+for (const section of chapters) {
+  for (const part of section.querySelectorAll(".part")) {
+    const heading = section.querySelector("h2").textContent + " " + part.querySelector("h3").textContent;
+    for (const item of part.querySelectorAll("li")) {
+      const result = Array.from(item.querySelectorAll(".result span"), s => s.textContent).join(" ");
+      searchRows.set(item, (heading + " " + result + " " + item.dataset.terms).toLowerCase());
     }
-  }, {rootMargin: "0px 0px -70% 0px"});
-  document.querySelectorAll(".chapter").forEach(section => observer.observe(section));
-}
-
-const search = document.getElementById("reference-search");
-if (search) {
-  search.parentElement.hidden = false;
-  const sections = Array.from(document.querySelectorAll("#manuscript details"));
-  let previouslyOpen;
-  const filter = () => {
-    const term = search.value.trim().toLowerCase();
-    if (term && !previouslyOpen) previouslyOpen = sections.filter(section => section.open);
-    let found = false;
-    for (const section of sections) {
-      let visible = false;
-      for (const row of section.querySelectorAll("li")) {
-        row.hidden = !row.querySelector("a").textContent.toLowerCase().includes(term);
-        visible ||= !row.hidden;
-      }
-      section.hidden = !visible;
-      if (term) section.open = visible;
-      else if (previouslyOpen) section.open = previouslyOpen.includes(section);
-      found ||= visible;
-    }
-    if (!term) previouslyOpen = null;
-    document.getElementById("reference-empty").hidden = found;
-  };
-  search.addEventListener("input", filter);
-  filter();
-}
-
-const packed = document.getElementById("graph-data");
-const fullMap = document.querySelector(".full-map");
-if (fullMap) {
-  const view = fullMap.parentElement;
-  const {width, height} = fullMap.viewBox.baseVal;
-  let scale = 1;
-  document.querySelector(".map-zoom").hidden = false;
-  for (const button of document.querySelectorAll("[data-zoom]")) {
-    button.addEventListener("click", () => {
-      const mode = button.dataset.zoom;
-      scale = mode === "fit" ? Math.min(1, view.clientWidth / width) :
-              mode === "reset" ? 1 : Math.min(2, Math.max(.15, scale * (mode === "in" ? 1.25 : .8)));
-      fullMap.setAttribute("width", width * scale);
-      fullMap.setAttribute("height", height * scale);
-    });
-  }
-  const boxes = Array.from(fullMap.querySelectorAll(".map-node"));
-  const edges = Array.from(fullMap.querySelectorAll(".edge"));
-  function highlight(id) {
-    fullMap.classList.toggle("has-focus", Boolean(id));
-    const adjacent = new Set([id]);
-    for (const edge of edges) {
-      const on = id && (edge.dataset.from === id || edge.dataset.to === id);
-      edge.classList.toggle("related", Boolean(on));
-      if (on) {
-        adjacent.add(edge.dataset.from);
-        adjacent.add(edge.dataset.to);
-      }
-    }
-    for (const box of boxes) box.classList.toggle("related", adjacent.has(box.dataset.node));
-  }
-  for (const box of boxes) {
-    box.addEventListener("mouseenter", () => highlight(box.dataset.node));
-    box.addEventListener("mouseleave", () => highlight(null));
-    box.addEventListener("focus", () => highlight(box.dataset.node));
-    box.addEventListener("blur", () => highlight(null));
-    box.addEventListener("click", () => {
-      const article = document.getElementById(box.dataset.node);
-      article.querySelector("details.formal").open = true;
-      article.querySelector("details.formal details:last-of-type").open = true;
-    });
   }
 }
+const menu = byId("menu");
 
-if (packed) {
-  const nodes = JSON.parse(packed.textContent);
-  const byName = new Map(nodes.map(n => [n.name, n]));
-  const selector = document.getElementById("target");
-  const diagram = document.getElementById("neighbours");
-  for (const n of nodes) {
-    let group = Array.from(selector.children).find(g => g.label === n.chapter);
-    if (!group) {
-      group = document.createElement("optgroup");
-      group.label = n.chapter;
-      selector.append(group);
-    }
-    group.append(new Option(n.ref + " · " + n.title, n.name));
-  }
-  function renderGraph() {
-    const node = byName.get(selector.value);
-    if (!node) return;
-    diagram.replaceChildren();
-    const prerequisites = node.needs.map(name => byName.get(name));
-    const users = nodes.filter(other => other.needs.includes(node.name));
-    for (const [title, list, selected] of [
-      ["Prerequisites →", prerequisites, false],
-      ["Selected declaration", [node], true],
-      ["→ Used by", users, false]
-    ]) {
-      const col = document.createElement("div");
-      col.className = "column";
-      const heading = document.createElement("span");
-      heading.textContent = title;
-      col.append(heading);
-      if (!list.length) {
-        const empty = document.createElement("span");
-        empty.className = "empty";
-        empty.textContent = "None in this selection";
-        col.append(empty);
-      }
-      for (const other of list) {
-        const element = document.createElement(selected ? "a" : "button");
-        element.textContent = other.ref + " · " + other.title;
-        element.title = other.name;
-        if (selected) {
-          element.href = "#" + other.id;
-          element.className = "selected";
-        } else {
-          element.type = "button";
-          element.addEventListener("click", () => {
-            selector.value = other.name;
-            renderGraph();
-            selector.focus();
-          });
+function toggleMenu(open) {
+  menu.hidden = !mobile.matches;
+  byId("contents").hidden = mobile.matches && !open;
+  menu.setAttribute("aria-expanded", String(open));
+}
+
+function filterIndex() {
+  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const section of chapters) {
+    let sectionCount = 0;
+    for (const part of section.querySelectorAll(".part")) {
+      let found = false;
+      for (const item of part.querySelectorAll("li")) {
+        const text = searchRows.get(item);
+        item.hidden = !terms.every(word => /^(?:[1-7]|a)\.\d+$/.test(word)
+          ? item.querySelector(".ref").textContent.toLowerCase().endsWith(" " + word)
+          : text.includes(word));
+        if (!item.hidden) {
+          found = true;
+          sectionCount++;
         }
-        col.append(element);
       }
-      diagram.append(col);
+      part.hidden = terms.length > 0 && !found;
+    }
+    section.hidden = terms.length > 0 && !sectionCount;
+    count += sectionCount;
+  }
+  byId("matches").textContent = terms.length ? (count ? count + (count === 1 ? " result" : " results") :
+    "No matching statement. Try another number or a shorter phrase.") : "";
+}
+
+function navigate() {
+  const target = byId(location.hash.slice(1));
+  const part = target?.classList.contains("part");
+  const chapter = target?.closest(".chapter");
+  const view = chapter ? byId("manuscript") :
+    target?.classList.contains("view") ? target : byId("dependencies");
+  const current = chapter ? chapter.id : view.dataset.section ||
+    (view.classList.contains("lean") ? "sources" : view.id);
+  for (const item of views) item.hidden = item !== view;
+  for (const link of links) {
+    if (link.hash === "#" + current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  if (view.id === "manuscript") {
+    byId("find").hidden = Boolean(chapter);
+    if (chapter) {
+      for (const section of chapters) section.hidden = section !== chapter;
+      for (const item of chapter.querySelectorAll(".part,li")) item.hidden = false;
+    } else {
+      filterIndex();
     }
   }
-  const mainName = document.getElementById("top").dataset.theorem;
-  selector.value = byName.has(mainName) ? mainName : nodes[0].name;
-  selector.addEventListener("change", renderGraph);
-  renderGraph();
-  document.getElementById("explorer").hidden = false;
+  toggleMenu(false);
+  const heading = chapter ? chapter.querySelector("h2") : view.querySelector("h1");
+  document.title = view.id === "dependencies" ? title : heading.textContent + " · Ellipsoid fitting";
+  if (part) {
+    target.scrollIntoView();
+    target.focus({preventScroll: true});
+    return;
+  }
+  window.scrollTo(0, 0);
+  if (view.id === "manuscript" && !chapter) search.focus({preventScroll: true});
+  else main.focus({preventScroll: true});
 }
+
+menu.addEventListener("click", () => toggleMenu(byId("contents").hidden));
+mobile.addEventListener("change", () => toggleMenu(false));
+search.parentElement.hidden = false;
+byId("contents").querySelector("kbd").hidden = false;
+search.addEventListener("input", filterIndex);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    if (document.activeElement === search) {
+      search.value = "";
+      filterIndex();
+    } else if (mobile.matches && !byId("contents").hidden) {
+      toggleMenu(false);
+      menu.focus();
+    }
+  }
+  if (event.key !== "/" || event.altKey || event.ctrlKey || event.metaKey ||
+      document.activeElement === search) return;
+  event.preventDefault();
+  if (location.hash !== "#manuscript") location.hash = "manuscript";
+  else search.focus();
+});
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash && link.hash !== "#main") {
+    event.preventDefault();
+    navigate();
+  }
+  if (link?.hash === "#main") {
+    event.preventDefault();
+    main.focus();
+  }
+});
+window.addEventListener("hashchange", navigate);
+navigate();

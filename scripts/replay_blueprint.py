@@ -83,7 +83,7 @@ def package_replay(report, clt):
              "research/manuscript/machinascript.pdf", "research/manuscript/machinascript.tex",
              "research/manuscript/check_sections.py", "readme.md"]
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
-        "catalog.json", "audit.json", "build.py", "style.css", "navigation.js"
+        "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js"
     ))
     directories = ["Ellipsoid"]
     if not clt:
@@ -102,6 +102,7 @@ def package_replay(report, clt):
         "on an axiom beyond propext, Classical.choice and Quot.sound. During development, "
         "the --draft option also renders a blueprint with open estimates. The declaration "
         f"table and the reduced dependency graph are recorded in {BLUEPRINT.name}/audit.json. "
+        f"The blueprint follows the manuscript dependencies in {BLUEPRINT.name}/paper.json. "
         f"Open {BLUEPRINT.name}/index.html after the replay.\n\n"
         f"Source digest: {report['sourceDigest']}\n"
         f"Project declarations depending on further axioms: {report['dependentDeclarations']}\n"
@@ -154,7 +155,7 @@ def main():
     renderer = runpy.run_path(str(BLUEPRINT / "build.py"))
     digest = renderer["source_digest"](clt=args.clt)
     catalog = renderer["load_catalog"]()
-    entries = [entry for chapter in catalog["chapters"] for entry in chapter["declarations"]]
+    entries = catalog["declarations"]
     names = [entry["name"] for entry in entries]
     if not names or len(names) != len(set(names)):
         raise ValueError("The blueprint needs distinct, fully qualified declaration names.")

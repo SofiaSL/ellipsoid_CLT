@@ -10,7 +10,7 @@ back to the estimates used in the proof.
 | Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
 | Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Proposition 1.2). |
-| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $j$ rows (Proposition 7.2). |
+| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 7.2). |
 | Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.7). |
 | Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.10). |
 
@@ -41,7 +41,7 @@ so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
 | §§4.5–4.6, Lemma 4.12 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
 | §§4.7–4.8, Proposition 4.15 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
 | §§5.1–5.6, Proposition 5.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
-| §§6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$. |
+| §§6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$ for $j$ equations in Lean. |
 | §§6.3, 6.8 and 6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
 | §§6.7–6.9, Proposition 6.16, Lemmas 6.17–6.18 and Corollary 6.19 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
 | §§6.9–6.10, Corollary 6.21 and Proposition 6.22 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
@@ -53,8 +53,9 @@ so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
 ## What cancels in the row calculation
 
 Write $p$ for the length of the projection divided by $d$ and $s=pt$.
-The polynomial correction is $W_a=R+P_a^2/2$. Its signed integral
-$\mathcal L W_a$ has a simple rule on monomials. For $j+k$ even and
+The polynomial correction is $\mathcal W_a(z,s)=P_4+P_{3,a}^2/2$ after
+substituting $t=s/p$. Its signed integral $\mathcal L\mathcal W_a$
+has a simple rule on monomials. For $j+k$ even and
 $q=(k-j+2)/2$, the value on $z^j s^k$ is $k!/(2^q q!)$ for $q\ge 0$
 and zero otherwise. In particular $z^4$ and $z^6$ have zero weight.
 This removes the fourth projection moment and the square of the third
@@ -66,7 +67,7 @@ On the event defined by `ContourData`, the [frequency tail](../Ellipsoid/CLT/fou
 [ray tail](../Ellipsoid/CLT/fourier_tail.lean) and
 [coefficient bounds](../Ellipsoid/CLT/mixed_envelope.lean) give
 $$
-\left|\mathrm{scalarGap}-\frac{\mathcal L W_a-\mathfrak b(a)}{d}\right|\le d^{-4}
+\left|\mathrm{scalarGap}-\frac{\mathcal L\mathcal W_a-\mathfrak d(a)}{d}\right|\le d^{-4}
 $$
 for $d\ge 10^6$ and $|a|+4\le\log d$. The event also requires
 $\log d\ge 64000$.
@@ -85,22 +86,26 @@ on the fourth direction moment appears in `Control`.
 
 The [finite comparison](../Ellipsoid/CLT/separator_transfer.lean)
 takes a pair of strategies $(i,j)$ to a matrix $X_{ij}$, a vector
-$y_{ij}$ and a constant $w_{ij}$. Its payoff against the row array $B$ is
+$y_{ij}$ and a constant $w_{ij}$. Its payoff against a measurement map
+$\mathcal B$ with rows $B_r$ is
 $$
 w_{ij}+\sum_r y_{ij,r}\langle B_r,X_{ij}\rangle.
 $$
-Let $V(B)$ be the minimum over $i$ of the maximum over $j$. To minimize
+Let $\mathsf v(\mathcal B)$ be the minimum over $i$ of the maximum over $j$. To minimize
 over matrices, choose $X_{ij}=X_i$ and $y_{ij}=y_j$. To minimize over
 vectors, choose $X_{ij}=X_j$ and $y_{ij}=y_i$. In either case
-$w_{ij}=y_{ij}\cdot z$ incorporates a fixed shift $z$.
+$w_{ij}=y_{ij}\cdot\eta$ incorporates a fixed shift $\eta$.
 
 For nonempty finite strategy sets with $N$ pairs, at most $d^2$ rows,
-symmetric matrices of operator norm at most $K/\sqrt d$, and
+symmetric matrices of operator norm at most $\Lambda/\sqrt d$, and
 $\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, equation (24) of Section 6.3 becomes
 $$
-|\mathbb E V(A)-\mathbb E V(\Gamma)|\le
-\frac{\log N}{\beta}+5952\,\frac{\beta^2 b K^3}{\sqrt d},\qquad \beta>0.
+|\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|\le
+\frac{\log N}{\lambda}+5952\,\frac{\lambda^2 b\Lambda^3}{\sqrt d},\qquad \lambda>0.
 $$
+Here $\mathcal A$ uses centered rank-one rows and $\mathcal G$ uses Gaussian
+rows. Lean’s [`finite_comparison`](../Ellipsoid/CLT/separator_transfer.lean)
+uses $K,\varepsilon,\beta$ for $\Lambda,b,\lambda$, respectively.
 The [one-sided smoothing inequalities](../Ellipsoid/CLT/game_discrete.lean)
 charge the entropy term once. The [third derivatives](../Ellipsoid/CLT/game_derivatives.lean)
 are controlled by averaging cubed coordinates over both players.

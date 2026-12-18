@@ -89,15 +89,37 @@ and axioms in `audit.json`. It also builds `replay.zip` with the standalone
 Lean tree and manuscript. The second command checks the report against
 the current checkout and regenerates the static pages.
 
-Each card cites a statement or equation of the
-[machinascript](../research/manuscript/machinascript.pdf) by its printed
-number and links to its PDF page. The searchable index includes statements
-without a dedicated Lean card. Cards can share a number when several
-Lean declarations support the same statement. A replay of the checked-in
-sources and PDF needs no LaTeX installation.
+### Editing the paper graph
 
-After editing the manuscript, compile it and synchronize the
-catalog before replaying the Lean declarations.
+The blueprint follows the [machinascript](../research/manuscript/machinascript.pdf).
+Each numbered theorem, proposition, lemma and corollary has one entry in
+[paper.json](../ellipsoid_blueprint/paper.json), keyed by its LaTeX label.
+Section headings and statement order come from the manuscript. The section
+notes include selected proof paths. An arrow along a path leads from a
+prerequisite to a result that uses it.
+
+- Write the result in `summary` and its proof idea in `idea`.
+- Put the mathematical inputs of the proof in `needs`, including
+  those used when a proof resumes later. The renderer derives the reverse
+  links and a path back to the theorem. An explanatory reference to a later
+  application belongs in the prose.
+- List related declaration names in `lean` and additional file
+  paths in `sources`. Use `formalNote` to explain a
+  difference in formulation or proof. A declaration can support several
+  results and a result can link to several declarations.
+- Add each selected declaration once to [catalog.json](../ellipsoid_blueprint/catalog.json).
+  The Lean replay checks this catalog and records the formal dependency graph
+  separately in `audit.json`. Kernel status applies to declarations.
+
+Run `python3 ellipsoid_blueprint/build.py --require-complete`
+to preview changes to the paper graph using an existing replay. The build
+checks the paper labels, dependency cycles, paths, reachability and links.
+Replay after changing the Lean catalog or audited sources, and before
+distributing a fresh archive. The checked-in paper and PDF need no LaTeX
+installation for replay.
+
+After editing the manuscript, compile it and synchronize the printed
+numbers, titles, pages and file hashes in `paper.json`.
 
 ```bash
 (cd research/manuscript && latexmk -pdf machinascript.tex)
@@ -105,12 +127,9 @@ python3 ellipsoid_blueprint/build.py --sync-manuscript
 python3 scripts/replay_blueprint.py --clt
 ```
 
-The sync step reads `machinascript.aux`, looks up the LaTeX label on
-each card and updates the printed number and page in `catalog.json`.
-When a statement moves or changes meaning, check its mathematical
-correspondence to the Lean declaration and update the label if needed.
-The catalog records hashes of the source and PDF so a later build can
-detect a stale pairing even without the auxiliary file.
+The sync step reads `machinascript.aux` and preserves the curated
+dependencies. When the mathematical content changes, review the affected
+entries, paths and Lean links.
 
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
 For static hosting, keep `index.html`, `sources.html`, `machinascript.pdf`,
