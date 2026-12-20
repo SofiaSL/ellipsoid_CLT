@@ -365,6 +365,9 @@ def prepare_paper(paper, catalog):
             items = row[field]
             if len(set(items)) != len(items) or any(v not in valid for v in items):
                 raise ValueError(f"Invalid or repeated {field} for {key}: {items}")
+        for title, url in row.get("references", {}).items():
+            if not title.strip() or not url.startswith("https://"):
+                raise ValueError(f"Invalid reference for {key}: {title}")
         for path in row.get("sources", []):
             if (not path.startswith("Ellipsoid/") or not path.endswith(".lean") or
                     ".." in Path(path).parts or not (ROOT / path).is_file()):
@@ -487,7 +490,7 @@ def directory(sections, nodes, paper, lookup):
             rows = []
             for key in part["labels"]:
                 node = nodes[key]
-                terms = " ".join([node["summary"], node["idea"], *node["lean"],
+                terms = " ".join([node["summary"], node["idea"], *node.get("references", {}), *node["lean"],
                                   *(lookup[name]["title"] for name in node["lean"]), *node.get("sources", [])])
                 rows.append(f'<li data-terms="{escape(terms)}">{paper_link(node)}{pdf(node["page"], "p. "+str(node["page"]))}</li>')
             heading = (f'<a {pdf_destination(part["target"], paper["namedPages"])}>{part["number"]} &nbsp;'
@@ -540,6 +543,11 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
 {decl}{sources}</details>'''
     prev = f'<a href="#{previous["id"]}">← {previous["ref"]}</a>' if previous else '<span></span>'
     nxt = f'<a href="#{following["id"]}">{following["ref"]} →</a>' if following else ''
+    references = ""
+    if node.get("references"):
+        links = " · ".join(f'<a href="{escape(url)}">{escape(title)}</a>'
+                           for title, url in node["references"].items())
+        references = f'<p class="idea"><strong>References</strong> {links}</p>'
     proof_link = ""
     if "proof" in node:
         name = node["proof"]["destination"]
@@ -549,7 +557,7 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
 <div class="line"><a class="crumb" href="#part-{part["number"]}">← {part["number"]} &nbsp; {escape(part["title"])}</a>{pdf(node["page"])}</div>
 <div class="focus"><span class="eyebrow">{escape(node["ref"])}</span>
 <h1>{escape(node["title"])}</h1><p>{markup(node["summary"])}</p>
-<p class="idea"><strong>Proof idea</strong> {markup(node["idea"])}{proof_link}</p></div>
+<p class="idea"><strong>{"Application" if references else "Proof idea"}</strong> {markup(node["idea"])}{proof_link}</p>{references}</div>
 {formal}
 <section class="local"><div class="line"><h2>Dependencies</h2><a href="#dependencies">Overview ↗</a></div>
 {route}<div class="edges">{edges}</div></section>

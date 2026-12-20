@@ -99,7 +99,9 @@ Section headings and statement order come from the manuscript. The section
 notes include selected proof paths. An arrow along a path leads from a
 prerequisite to a result that uses it.
 
-- Write the result in `summary` and its proof idea in `idea`.
+- Write the result in `summary` and its proof idea in `idea`. For a
+  result cited from the literature, use `idea` to explain the application
+  and map source titles to HTTPS links in `references`.
 - Put the mathematical inputs of the proof in `needs`, including
   those used when a proof resumes later. The renderer derives the reverse
   links and a path to the CLT or one of the extension theorems. An explanatory reference to a later

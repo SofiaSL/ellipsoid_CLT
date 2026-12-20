@@ -167,7 +167,7 @@
       "title": "Late rows without a cap",
       "kind": "Proof step",
       "description": "The unrestricted cone satisfies the same estimate when the dimension and mixed traces stay in the prescribed ranges.",
-      "proof": "Project one Gaussian probe onto both cones. Closeness of the two projections transfers the required radius-weighted moments from the capped direction. Apply the same finite window estimate to the unrestricted projection."
+      "proof": "Project one GOE probe onto both cones. Closeness of the two projections transfers the required radius-weighted moments from the capped direction. Apply the same finite window estimate to the unrestricted projection."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar",
@@ -183,7 +183,7 @@
       "title": "Initial projection energy",
       "kind": "Proof step",
       "description": "The starting projection energy, centered at d(d + 1)/4 and divided by d, converges in law to a centered Gaussian with variance σ² + 1/2, where σ² = 4/π² − 1/4.",
-      "proof": "The proof evaluates the gradient overlap for correlated Gaussian matrices and transfers the fluctuation estimate to the capped cone."
+      "proof": "The proof evaluates the gradient overlap for correlated GOE matrices and transfers the fluctuation estimate to the capped cone."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.pilotStep",
@@ -206,7 +206,7 @@
       "file": "Ellipsoid/CLT/offset_rank_one.lean",
       "title": "Interpolating all rows at once",
       "kind": "Proof step",
-      "description": "A common two-sided bound compares Gaussian rows with rank-one rows for smooth statistics.",
+      "description": "A common two-sided bound compares GOE and rank-one measurements for smooth statistics.",
       "proof": "Apply Gaussian integration by parts to each partial derivative. Sum the derivative bounds before taking expectation. The escape loss and the separator game supply different weights for the same comparison."
     },
     {
@@ -351,7 +351,7 @@
       "title": "Width after sparse correction",
       "kind": "Proof step",
       "description": "The set of capped unit matrices satisfying the prescribed equations has Gaussian width at least d/2 − d/(log d)^(2500), simultaneously over the allowed sparse sets.",
-      "proof": "Start from the normalized positive part of a Gaussian probe. Add a small multiple of the identity, apply the correction and normalize again. The perturbation costs little in the expected support."
+      "proof": "Start from the normalized positive part of a GOE probe. Add a small multiple of the identity, apply the correction and normalize again. The perturbation costs little in the expected support."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Separator.exceptional_width",
@@ -359,7 +359,7 @@
       "title": "Width of exceptional weights",
       "kind": "Proof step",
       "description": "Unit vectors with too much squared mass on large coordinates have Gaussian width at most d/2 − d/(32(log d)^(2200)).",
-      "proof": "Separate the coordinates of the Gaussian probe above a threshold. For the remaining coordinates, having too much mass on a small set forces a loss in the inner product."
+      "proof": "Separate the coordinates of the Gaussian vector above a threshold. For the remaining coordinates, having too much mass on a small set forces a loss in the inner product."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Separator.frozen_bound",
@@ -422,7 +422,7 @@
       "file": "Ellipsoid/CLT/joint_distance.lean",
       "title": "Three widths control two projections",
       "kind": "Proof step",
-      "description": "For two fixed trace levels in the middle range, the two projections of the same Gaussian probe are close under the width hypotheses.",
+      "description": "For two fixed trace levels in the middle range, the two projections of the same GOE probe are close under the width hypotheses.",
       "proof": "Rescale the endpoint projections to give them equal trace contributions. Their mixture belongs to the midpoint cone. A large separation would give a midpoint objective exceeding the width bound."
     },
     {

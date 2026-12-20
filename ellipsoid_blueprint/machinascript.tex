@@ -26,6 +26,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\op}{\mathrm{op}}
+\newcommand{\GOE}{\mathrm{GOE}}
 \newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\ind}{\mathbf{1}}
@@ -357,16 +358,19 @@ define next.
 
 Let $\mathbb S^d$ be the Euclidean space of real symmetric $d\times d$
 matrices with inner product $\langle A,B\rangle=\operatorname{tr}(AB)$ and
-norm $\|A\|_F=\sqrt{\operatorname{tr}(A^2)}$. Its standard Gaussian $G$ has
-independent entries on and above the diagonal, with $G_{ii}\sim\mathcal N(0,1)$
-and $G_{ij}\sim\mathcal N(0,1/2)$ for $i<j$.
+norm $\|A\|_F=\sqrt{\operatorname{tr}(A^2)}$. We use the \emph{Gaussian orthogonal
+ensemble} (GOE) in the Frobenius normalization. For $G\sim\GOE_d$ the
+entries on and above the diagonal are independent, with
+$G_{ii}\sim\mathcal N(0,1)$ and $G_{ij}\sim\mathcal N(0,1/2)$ for $i<j$.
+Equivalently, the coordinates of $G$ in any orthonormal basis of
+$\mathbb S^d$ are independent standard normals.
 For a nonempty closed convex cone $K\subset\mathbb S^d$, let $\Pi_KG$ be
 its nearest point to $G$, and define
 \[
  Q_K(G)=\|\Pi_KG\|_F^2,\qquad \delta(K)=\mathbb E_G Q_K(G).
 \]
 The auxiliary matrix $G$, drawn independently of the sample to measure
-the size of $K$, will be called a \emph{Gaussian probe}. The expectation
+the size of $K$, will be called a \emph{GOE probe}. The expectation
 holds $K$ fixed, so $\delta(K)$ remains random when $K$ depends on sample
 rows. We call $Q_K(G)$ the projection energy and $\delta(K)$ the
 \emph{statistical dimension}; the latter equals ordinary dimension on
@@ -403,7 +407,7 @@ call $a$ a \emph{trace level}. Define
 The extra inequality bounds the largest eigenvalue by ten times the
 average eigenvalue. We call it the \emph{spectral cap}, $K_\ell(a)$ the
 capped cone, and $\widehat K_\ell(a)$ the unrestricted cone.
-Ten leaves slack in the initial Gaussian estimate of
+Ten leaves slack in the initial GOE estimate of
 Lemma~\ref{lem:initial-cap}. The cap then controls directions concentrated
 in a few eigenvalues. Removing it at the end changes statistical dimension
 by only $o_{\mathbb P}(d)$.
@@ -473,7 +477,7 @@ of a linear functional over that set. Imposing linear equations intersects
 the set with an affine subspace, producing an \emph{affine section}.
 A dual formula for its support function has three uses here. First, a cut
 turns projection onto the smaller cone into minimization along a line in
-the Gaussian probe. Second, for the reserved block, consider the residual
+the GOE probe. Second, for the reserved block, consider the residual
 of each equation, its left-hand side minus its target. If no candidate
 has all residuals zero, convex separation supplies weights for which the
 weighted residuals have the same strict sign for every candidate. We call
@@ -485,7 +489,7 @@ The sequential calculation expands the characteristic function of the
 projection energy through order $d^{-2}$ for each new equation. The
 expansion is expressed using a determinant, and its terms are grouped by
 the number of factors involving the projected matrix. The limiting
-eigenvalue distribution of a scaled symmetric Gaussian matrix is the
+eigenvalue distribution of $G/\sqrt d$ for $G\sim\GOE_d$ is the
 semicircle distribution. Identities for its moments cancel terms that
 would otherwise grow as the remaining statistical dimension shrinks.
 The surviving scalar drift is
@@ -503,7 +507,7 @@ time. Proposition~\ref{prop:cap-removal} shows that the comparison survives
 through the first $m_0$ rows with probability tending to one.
 The drift has its minimum at $a=4$. This explains both the selected trace level and the quadratic
 penalty for nearby levels. We first keep the remaining statistical dimension
-within a broad deterministic band. We then perturb the Gaussian probe by
+within a broad deterministic band. We then perturb the GOE probe by
 two matrix polynomials and bound the coefficients of a supporting plane
 to the expected support function. These two coefficients, called slopes,
 measure the first-order changes witnessed by the original maximizing
@@ -514,7 +518,7 @@ For the final block, we divide each nonzero feasible matrix by its Frobenius nor
 and translate these unit directions by one feasible reference direction.
 The resulting small set is tested by weighted sums of the centered matrices
 $g_i g_i^\top-I_d$, with weights of either sign. We interpolate between
-each such sum and a Gaussian probe. Integration by parts identifies
+each such sum and a GOE probe. Integration by parts identifies
 a quadratic and a cubic correction to the probe. Their effect on expected
 support is controlled by the two slopes from the sequential argument.
 Concentration makes the comparison uniform over small weight coordinates,
@@ -531,7 +535,7 @@ as an independent subtraction.
 
 Several auxiliary arguments split large weight coordinates from small ones
 and correct the equations exactly on a small index set. These techniques
-and the comparison of rank-one measurements with Gaussian measurements
+and the comparison of rank-one measurements with GOE measurements
 are related to the threshold arguments in \cite{MW26}; the needed forms
 are proved here. Gordon's comparison principle \cite{Gordon85} compares
 the Gaussian minimum-of-maxima objectives that arise from these tests.
@@ -548,8 +552,9 @@ projection. The closed unit ball in the current Euclidean space
 is $\mathbb B$. For a nonempty compact set $T$, its support function is
 $h_T(A)=\sup_{X\in T}\langle A,X\rangle$; convexity of $T$ is unnecessary
 for this definition. Its Gaussian width is $w(T)=\mathbb E_G h_T(G)$,
-where $G$ is standard Gaussian in the ambient Euclidean space; for a
-sample-dependent set the expectation holds that set fixed.
+where $G$ is standard Gaussian in the ambient Euclidean space.
+In $\mathbb S^d$ this means $G\sim\GOE_d$. For a sample-dependent set
+the expectation holds that set fixed.
 For a symmetric matrix $A$, write
 $A^\perp=\{X\in\mathbb S^d:\langle A,X\rangle=0\}$.
 Its positive part $A_+$ is obtained by replacing each negative eigenvalue
@@ -566,7 +571,7 @@ The sample filtration is $\Fil_\ell=\sigma(g_1,\ldots,g_\ell)$.
 Conditional expectations $\mathbb E_\ell$ condition on $\Fil_\ell$.
 An expectation with a subscript, such as $\mathbb E_G$, integrates only the
 indicated independent variables. The \emph{history} at step $\ell$ is the collection of the first $\ell$
-sample rows. A \emph{probe event} concerns the auxiliary Gaussian matrices
+sample rows. A \emph{probe event} concerns the auxiliary GOE matrices
 with this history fixed; a \emph{history event} concerns the sample rows.
 A good event is the event on which the estimates specified in that argument
 hold. When an argument stops at their first failure, an allowed or permitted
@@ -646,7 +651,7 @@ $m,m_0,r,h$ & Sample size, exposed count, reserved count, and relative scale $d/
 $K_\ell(a),\widehat K_\ell(a)$ & Capped and unrestricted cones at level $a=4+\theta$\\
 $D_\ell(a),\widehat D_\ell(a),R_\ell$ & Their statistical dimensions and the reference value $\delta_d-\ell$\\
 $Z_d,\ddrift(a)$ & Dimension surplus at level $4$ and the correction in the mean cost $1+2\ddrift(a)/d$ of a cut\\
-$G,V,H$ & Standard symmetric probe and its two normalizations $V=G/\sqrt d$, $H=\sqrt2\,V$\\
+$G,V,H$ & GOE probe and its two normalizations $V=G/\sqrt d$, $H=\sqrt2\,V$\\
 $W,Q,p,U$ & Projection $\Pi_KG$, energy $\|W\|_F^2$, size $\sqrt Q/d$, and direction $W/(p\sqrt d)$ on $Q>0$\\
 $w,b_w,\omega_3,\omega_4$ & Weights, largest scaled coordinate $\sqrt d\|w\|_\infty$, and scaled third and fourth moments\\
 $S,\beta_\star$ & Reference direction and limiting normalized trace $4\sqrt2/(3\pi)$ of feasible unit directions\\
@@ -794,8 +799,7 @@ random number, known before seeing the last block, is
 \[
  Z_d=\frac{D_{m_0}-r}{d},\qquad \delta(K)=\E_G Q_K(G),
 \]
-where $G$ is a standard Gaussian in the space of real symmetric matrices
-with Frobenius inner product. Write $D=D_{m_0}=\delta(K_{m_0})$. The interpretation of
+where $G\sim\GOE_d$. Write $D=D_{m_0}=\delta(K_{m_0})$. The interpretation of
 $Z_d$ is that a new equation typically uses one unit of statistical dimension.
 The $r$ remaining equations test whether the first block has left enough.
 
@@ -932,9 +936,9 @@ Round $y,v$ toward zero on a grid of mesh $d^{-5}$ to obtain
 $y_0,v_0$. There are $\exp(O(r\log d))$ possible pairs. When the data matrix with
 rows $g_i^\top$ has operator norm at most $C\sqrt r$, every $\|C_i\|_F=O(r)$.
 The rounding then costs $O(\rho r^2d^{-5})=o(1)$ in support.
-We call this data-matrix norm bound the design event. It fails with
-probability at most $e^{-cr}$ by Corollary~\ref{cor:gaussian-design-bounds};
-its failure probability is included only once in the uniform estimate.
+This design event fails with probability at most $e^{-cr}$ by the
+Gaussian matrix norm bound \cite[Theorem~2.13]{DS01}, since $r\ge d$.
+We count this failure only once.
 
 For a fixed rounded pair condition on the rows supporting $v_0$. The other
 rows are fresh, and $M=\mathcal C v_0$ is fixed. Let $P$ be the $r\times d$ matrix
@@ -943,10 +947,11 @@ As a function of $P$, the score $h_T(\mathcal C y_0+M)$ on $\|P\|_{\op}\le C\sqr
 constant $O(\rho\sqrt{r/d})$. Indeed, subtract two copies of
 $P^\top\diag(y_0)P$ and use $\|y_0\|_\infty\le1/\sqrt d$.
 
-Use Lemma~\ref{lem:lipschitz-extension} to extend from this ball with the same Lipschitz constant. The mean changes by
-$o(1)$ uniformly in the shift. To see this, subtract the value at $P=0$.
-The extension then grows at most linearly in $\|P\|_F$, the original at most
-quadratically, and the discarded event has exponentially small probability.
+McShane's theorem \cite[Theorem~1]{McShane34} extends the score from
+this ball with the same Lipschitz constant. Subtract its value at $P=0$.
+The extension then grows at most linearly in $\|P\|_F$ and the original
+at most quadratically, uniformly in the shift. Cauchy--Schwarz on the
+exceptional event gives a mean error of $o(1)$.
 
 By Proposition~\ref{prop:gaussian-functional-inequalities}, the probability
 on the design event of a deviation greater than $t+1$ from
@@ -1283,8 +1288,7 @@ We now turn to the law of $Z_d$. A uniform calculation at level $a$ explains
 both the displacement at $a=4$ and the quadratic penalty in Proposition~\ref{prop:deficit-fit}.
 Condition on the rows already exposed, so the remaining cone $K$ is fixed.
 Fix $|a-4|\le1$ and a real characteristic-function argument $u$.
-Let $G$ be the standard symmetric Gaussian and $g$ an independent standard
-vector. Write
+Let $G\sim\GOE_d$ and $g\sim\mathcal N(0,I_d)$ be independent. Write
 \[
  c(a)=1-a/d,\quad A=A(a)=(gg^\top-c(a) I)/\sqrt2,\quad W=\Pi_KG,
 \]
@@ -1347,8 +1351,8 @@ the mean loss.
 \begin{lemma}[Conditional estimates for one rank-one equation]\label{lem:one-cut}
 Fix a real characteristic-function argument $u$ and a trace parameter
 $a\in[3,5]$. Let $K\subset\mathbb S^d$ be a fixed closed convex cone and
-$\delta=\delta(K)>0$. Let $G$ be standard Gaussian in
-$\mathbb S^d$, let $g\sim\mathcal N(0,I_d)$ be independent, and set
+$\delta=\delta(K)>0$. Let $G\sim\GOE_d$ and $g\sim\mathcal N(0,I_d)$ be independent,
+and set
 \[
  A=A(a)=(gg^\top-c(a) I_d)/\sqrt2,\quad
  Q=Q_K(G),\quad \psi(u)=\mathbb E_Ge^{\ii uQ/d},\quad
@@ -1423,7 +1427,7 @@ The positive-part inversion below is the integral formula for
 $x_+=\max(x,0)$, applied to the decreasing speed along a ray.
 
 \begin{lemma}[Ray integral for one equation]\label{lem:ray-transform}
-Use the Gaussian normalization, geometric hypotheses, and notation
+Use the distributions, geometric hypotheses, and notation
 $A,Q,p$ of Lemma~\ref{lem:one-cut}. Only hypotheses (1) and (2) are
 required. Put $W=\Pi_KG$ and $T=d(\log d)/\sqrt\delta$, and define
 \[
@@ -1720,7 +1724,7 @@ Assume the hypotheses of Lemma~\ref{lem:one-cut}. On the good probe event,
           +O(B_{\rm pol}/d+(\log d)^{13}\lambda^3).
 \]
 Here $J$ is the ray integral of Lemma~\ref{lem:ray-transform}, and
-$\Delta=\tau(V^2)-(d+1)/(2d)$ is the centered Gaussian energy trace.
+$\Delta=\tau(V^2)-(d+1)/(2d)$ is the centered GOE energy trace.
 \end{lemma}
 \begin{proof}
 For a standard normal $Z_0$ put $k_0(s)=\E(Z_0-s)_+$.
@@ -1777,8 +1781,8 @@ $\Delta=\tau(V^2)-(d+1)/(2d)$, this implies
 \]
 \end{lemma}
 \begin{proof}
-Apply Lemma~\ref{lem:gaussian-ibp} to $G_i f(Q)$ in coordinate $i$
-and sum, using $G\cdot\nabla Q=2Q$.
+Apply Gaussian integration by parts \cite[Lemma~6.10]{vH16} to
+$G_i f(Q)$ in coordinate $i$ and sum, using $G\cdot\nabla Q=2Q$.
 For $n=\dim\mathbb S^d=2\delta_d$ we have $\Delta/p^2=(\|G\|_F^2-n)/Q$.
 Apply Gaussian integration by parts to $f(q)=e^{\ii uq/d}/q$ with a smooth
 cutoff below $\delta/2$, equal to one above $3\delta/4$. Homogeneity gives
@@ -1913,7 +1917,7 @@ $\sqrt d\,(\log d)^{13}\int_r^\infty t^{-3/2}\,dt$.
 \subsection{One width function for two parts of the proof}\label{sec:p14}
 
 Retain $Q,U,V$ and $\delta=\delta(K)$ from Lemma~\ref{lem:one-cut}.
-We now vary the Gaussian probe by two matrix polynomials and measure the
+We now vary the GOE probe by two matrix polynomials and measure the
 expected maximal pairing with unit directions in $K$. Keeping the original
 maximizing direction gives an affine lower bound as a function of the two
 perturbation coefficients. The coefficients of that supporting plane are
@@ -1963,9 +1967,9 @@ The excluded set has exponentially small probability by Corollaries~\ref{cor:goe
 Use a Lipschitz extension anchored at any point $G_\star$ of this good
 set. The operator bound gives $\|G_\star\|_F\le2d$, and Frobenius
 Cauchy--Schwarz bounds $|\tau(U\mathcal P_i)(G_\star)|$ by a constant.
-The general extension bound in Lemma~\ref{lem:lipschitz-extension} therefore
-has polynomial growth even though this good set excludes zero. Its mean
-differs negligibly from the original mean. Proposition~\ref{prop:gaussian-functional-inequalities} then gives error $O((\log d)/\sqrt\delta)$ about that mean. Divide by $p=p_0+O((\log d)/d)$ to get error $O(d(\log d)/\delta)$,
+Thus the extension has polynomial second moment even though the set
+excludes zero. Cauchy--Schwarz on the excluded set gives a negligible
+change of mean. Proposition~\ref{prop:gaussian-functional-inequalities} then gives error $O((\log d)/\sqrt\delta)$ about that mean. Divide by $p=p_0+O((\log d)/d)$ to get error $O(d(\log d)/\delta)$,
 using also $|\E\tau(U \mathcal P_i)|=O(1)$. This is $o((\log d)^{-2})$ by hypothesis.
 
 \lead{Two uniform traces}Let $X$ range over all elements of $K$ with
@@ -1973,8 +1977,8 @@ $\tau X^2=1$. For fixed $X$ substitute $X$ for $U$ in $M_1,M_2$. Their means
 are $0,3/(2d)$ by $\E VXV=(X+(\tr X)I)/(2d)$. On the same operator norm
 ball both are $O(1/d)$-Lipschitz in $G$ and $O(1)$-Lipschitz in
 $X/\sqrt d$, since $\|X\|_{\op}\le10$. The Gaussian width of these unit
-directions is at most $\sqrt\delta$ by Corollary~\ref{cor:cut-residual}. Lemma~\ref{lem:sudakov} gives
-a net of mesh $\epsilon=(\log d)^{-2}$ and log size $O(\delta/\epsilon^2)$.
+directions is at most $\sqrt\delta$ by Corollary~\ref{cor:cut-residual}. Sudakov's minoration
+\cite[Corollary~7.4.3]{Vershynin18} gives a net of mesh $\epsilon=(\log d)^{-2}$ and log size $O(\delta/\epsilon^2)$.
 The assumption $p_0=o(\epsilon^2)$ gives $\delta/\epsilon^2=o(d^2\epsilon^2)$,
 so the extended Gaussian tails $2e^{-c d^2\epsilon^2}$ pay for the entire net.
 Charge the norm failure once.
@@ -2065,7 +2069,7 @@ supply the drifts for both comparisons.
 
 \lead{Order of proof}Sections~\ref{sec:p15}--\ref{sec:p18} bound the
 deviation of the dimension from $\delta_d-\ell$ after $\ell$ cuts and
-control the response to two perturbations of the Gaussian probe. These estimates handle the late cuts, when the
+control the response to two perturbations of the GOE probe. These estimates handle the late cuts, when the
 cone is narrowest. Sections~\ref{sec:p19}--\ref{sec:p22} prove the two
 comparisons using the mean estimates of Corollary~\ref{cor:verified-cut-inputs}.
 Readers who want to check those estimates first can go directly from
@@ -2123,8 +2127,7 @@ depend on how the random cuts formed the cone.
 \secname{A comparison for any fixed cone in the width band}
 \begin{lemma}[Uniform directional power tests]\label{lem:directional-traces}
 Let $K\subset\mathbb S^d$ be a fixed closed convex cone with
-$\delta=\delta(K)\ge d$. For a fresh standard symmetric Gaussian
-$G$, put $V=G/\sqrt d$. Except on an event of probability $O(d^{-18})$,
+$\delta=\delta(K)\ge d$. For a fresh $G\sim\GOE_d$, put $V=G/\sqrt d$. Except on an event of probability $O(d^{-18})$,
 simultaneously for every integer $n\ge1$ and every $X\in K$ with
 $\|X\|_F=1$, one has
 \[
@@ -2153,7 +2156,7 @@ In particular for any centered $y$ and $H=\sqrt{2/d}\,G$,
 \]
 \end{lemma}
 \begin{proof}
-By Lemma~\ref{lem:majorization}, $y$ lies in the convex hull of
+By Rado's theorem \cite[Theorem~II.1.10]{Bhatia97}, $y$ lies in the convex hull of
 permutations of $cy'$. This gives the comparison of the two averages.
 If $\|y\|_\infty\le C_0$ then $S_k(y)\le C_0\min(k,d-k)$ by centering.
 If $S_{k_0}(y')\ge c_0d$, concavity gives the lower bound for all $k$.
@@ -2191,7 +2194,7 @@ The norm failure is paid once. The pure trace half of
 \subsection{The same cut with a shifted probe}\label{sec:p16}
 
 To control the two slopes, we change the probe distribution by adding an
-independent Gaussian matrix together with a small polynomial perturbation.
+independent GOE matrix together with a small polynomial perturbation.
 We then track the expected squared projection length for this modified
 probe. The useful polynomial components are those whose conditional means
 under Gaussian averaging are particularly simple.
@@ -2214,7 +2217,7 @@ evaluated at $V=G/\sqrt d$. Explicitly,
 The displayed $T_i(G)$ is the homogeneous Gaussian-degree-$i$ component
 of $\sqrt d\,\mathcal P_i(G)$, for $i=2,3$.
 Its omitted component has Frobenius second moment $O(1)$, while
-$\mathbb E\|T_i(G)\|_F^2=O(d^2)$. For independent standard symmetric
+$\mathbb E\|T_i(G)\|_F^2=O(d^2)$. For independent GOE matrices
 $G,G'$ and $G_q=(G+qG')/\sqrt{1+q^2}$, $q\in\mathbb R$,
 \[
  \mathbb E[T_i(G')\mid G_q]=(q/\sqrt{1+q^2})^i T_i(G_q).
@@ -2246,10 +2249,10 @@ We suppress the fixed test index $i$ in $G'_\varsigma$ and the dependence
 of $W,\Lambda$ on $q$. For $K=K_\ell(a)$ write
 $\mathcal E_\ell(q)=\E_{G,G'}F(q)$.
 
-\begin{lemma}[Shifted energy and its Gaussian pairing]\label{lem:shifted-energy-band}
+\begin{lemma}[Shifted energy and its pairing with the GOE probe]\label{lem:shifted-energy-band}
 Fix a capped cone $K=K_\ell(a)$ in the width band, so
 $|\delta(K)-R|\le d/\eta$ and $R=\delta_d-\ell\ge r/2$.
-Use the independent probes $G,G'$ and the fixed parameters above.
+Use the independent GOE probes $G,G'$ and the fixed parameters above.
 Except with conditional probe probability $O(d^{-18})$, one has
 \[
  \sqrt{F(q)/R}=\sqrt{1+q^2}+O\!\left(\frac{\log d}{\sqrt R}+\frac d{\eta R}+q\eta\right),
@@ -2273,7 +2276,7 @@ Assume the cone and perturbation hypotheses of
 Lemma~\ref{lem:shifted-energy-band}.
 The sample history is fixed, $K=K_\ell(a)$ is fixed, and all expectations
 below are conditional on that history. Write $\delta=\delta(K)$.
-The probes $G,G'$ are standard symmetric Gaussians and the new row
+The probes $G,G'$ are independent GOE matrices and the new row
 $g\sim\mathcal N(0,I_d)$ is independent of them and of the history. For
 \[
  A=A(a)=(gg^\top-c(a) I_d)/\sqrt2,\qquad
@@ -2714,7 +2717,7 @@ in the next concentration estimate.
 \begin{corollary}[Close projections in the bulk]\label{cor:bulk-projection-proximity}
 Suppose the three cones at $a,4,(a+4)/2$ have widths in the band of
 Proposition~\ref{prop:width-band} at a bulk step. For a common fresh
-Gaussian probe, outside probability $O(e^{-c T_*^2(\log d)^2})$,
+GOE probe, outside probability $O(e^{-c T_*^2(\log d)^2})$,
 \[
  \|\Pi_{K_\ell(a)}G-\Pi_{K_\ell(4)}G\|_F
  =O(\sqrt d\,\operatorname{poly}(\log d)).
@@ -2920,8 +2923,8 @@ would be too large. Instead, the Schatten norms satisfy
 Use the triangle inequality, $\|X\|_{\op}\le10\alpha$ and
 $\|\widehat X-X\|_{S_p}\le\|\widehat X-X\|_F$ for $p\ge2$.
 In a word with $k$ factors $\widehat X$ and $n-k$ powers of $t_0$,
-Lemma~\ref{lem:schatten} bounds its trace including scalar factors, for $|z|\le2\log d$,
-by $(C\log d)^n\lambda^{n-k}$ times
+Schatten H\"older \cite[Corollary~IV.2.6 and (IV.43)]{Bhatia97}
+bounds the trace, including scalar factors, for $|z|\le2\log d$ by $(C\log d)^n\lambda^{n-k}$ times
 \[
  \begin{cases}
   1 & k=2,\\
@@ -3216,7 +3219,7 @@ first $d^2\eta$ cuts because they form a vanishing fraction of the total.
 At the other end, $R_\ell\le 2d^2\eta^2$ ensures $p=O(\eta)$ on the
 good probe event, so Corollary~\ref{cor:small-slopes} applies.
 In between we compare the projected direction with the positive part
-of a rotated Gaussian matrix. The angle depends on the number of rows already exposed,
+of a rotated GOE matrix. The angle depends on the number of rows already exposed,
 but the correction polynomial will be the same at every angle.
 
 \begin{proposition}[The coefficient bound in the middle range]\label{prop:middle-coefficient-test}
@@ -3243,7 +3246,7 @@ Lemma~\ref{lem:one-cut}, evaluated with $t=s/p_*$.
 Here the size $p_*$ is deterministic.
 
 \lead{Escape estimate}An escape estimate rules out feasible unit matrices
-in a candidate set when its pairings with an independent Gaussian probe
+in a candidate set when its pairings with an independent GOE probe
 are too small for the number of equations imposed. We use a gap $d\gamma$
 with $\gamma^{-1}=O(\operatorname{poly}(\log d))$. Choose $\gamma>0$ so that
 \[
@@ -3255,7 +3258,7 @@ between directions. Five is the largest power of $1/p_*$ multiplying a
 change of direction in the degree-six polynomial below.
 
 Let $\mathcal B$ be a deterministic closed condition on $(G,X)$.
-Suppose that for independent standard symmetric probes $G,G'$, except
+Suppose that for independent GOE probes $G,G'$, except
 with probability $O(e^{-cd})$, all unit PSD matrices $X$ with
 $\|X\|_{\op}\le10/\sqrt d$ satisfying $\mathcal B$ have
 $\sprod{G'}X\le\sqrt\ell-d\gamma$. Since $d\gamma\le d\sqrt\eta\le\sqrt\ell$,
@@ -3297,8 +3300,8 @@ in Lemma~\ref{lem:rotated-traces}. We finish after proving that lemma.
 \subsection{Why the rotation angle disappears}\label{sec:p24}
 
 \begin{lemma}[Rotation cancellation and its quantitative error]\label{lem:rotated-traces}
-Fix $a\in[3,5]$. Let $V_1,V_2$ be independent standard symmetric Gaussians
-divided by $\sqrt d$, let $\rho_\parallel^2+\rho_\perp^2=1$,
+Fix $a\in[3,5]$. Let $\sqrt d\,V_1,\sqrt d\,V_2$ be independent GOE matrices.
+Take $\rho_\parallel^2+\rho_\perp^2=1$,
 $p_*=\rho_\parallel/2>0$, $V=\rho_\parallel V_1+\rho_\perp V_2$ and $U=2(V_1)_+$.
 For the polynomials of Lemma~\ref{lem:one-cut} with $t=s/p_*$,
 the semicircle calculation gives $\mathcal W_a=z^2F_a(z,s)$.
@@ -3360,9 +3363,9 @@ is $\ddrift(a)$ by Lemma~\ref{lem:integrated-correction}.
 
 \lead{Accuracy}On the operator norm balls, each fixed normalized trace
 coefficient before multiplying by powers of $t$ is $O(1/d)$-Lipschitz
-in the standard probes. Use telescoping and nonexpansiveness of the PSD
-projection. Lemma~\ref{lem:lipschitz-extension} and
-Proposition~\ref{prop:gaussian-functional-inequalities} bound deviations
+in the GOE matrices $\sqrt d\,V_1,\sqrt d\,V_2$. Use telescoping and nonexpansiveness of the PSD
+projection. Apply Proposition~\ref{prop:gaussian-functional-inequalities}
+to the McShane extensions to bound deviations
 of size $\epsilon$ from the conditional means for $V_2$ and the means for
 $V_1$ by $O(e^{-c d^2\epsilon^2})$. The operator norm tails cost
 $O(e^{-cd})$ by Corollary~\ref{cor:goe-norm}. The means for $V_1$ agree
@@ -3469,16 +3472,16 @@ each cone to the two spectral perturbations. We turn to that comparison next.
 The last block tests the old cone with a weighted sum of the matrices
 $A_i=(g_i g_i^\top-I_d)/\sqrt2$. Either sign is allowed on each row.
 We first fix the weights and compare the expected support with its value
-at a Gaussian probe. Two corrections matter at the accuracy of the CLT.
+at a GOE probe. Two corrections matter at the accuracy of the CLT.
 They are the quadratic and cubic perturbations whose slopes we controlled
 in Section~\ref{sec:random}.
 
-We find the corrections by following a path from the Gaussian probe to
+We find the corrections by following a path from the GOE probe to
 the weighted sum. When differentiating an expected support along the path,
 we only need the conditional mean of the derivative of the matrix given
 its current value. Gaussian integration by parts computes that conditional
 mean to the required order. Near the end of the path, where little of the
-Gaussian probe remains, convexity gives a direct bound.
+GOE probe remains, convexity gives a direct bound.
 
 \subsection{One comparison for both signs of support}\label{sec:p25}
 
@@ -3492,7 +3495,7 @@ Gaussian rows $g_1,\ldots,g_r$ in $\R^d$. Put
 Thus $\omega_2=1$, $\omega_3=\sqrt d\sum_i w_i^3$ and
 $\omega_4=d\sum_i w_i^4$, with $\omega_3^2\le\omega_4\le b_w^2$.
 Suppose $b_w\le B$ and $d^{-1}\le B\le b_0$ for a sufficiently small
-absolute constant $b_0$. For an independent standard symmetric probe $G$ put
+absolute constant $b_0$. For an independent GOE probe $G$ put
 \[
  H=\sqrt{2/d}\,G,\qquad
  p_w(x)=x+\tfrac{\omega_3}3(x^2-1)+\tfrac{\omega_4}4(x^3-2x),
@@ -3566,8 +3569,8 @@ First, $W_j=O_{L^p}(B^{j-1})$ for $j\in[4]$.
 For a fixed unit $u$, $u^\top W_j u$ is a centered sum of independent
 squares with coefficients $\beta_i^j/d$. Their squared sum is at most
 $B^{2j-2}/d$ and their largest absolute value is at most $B^j/d$.
-Use Lemma~\ref{lem:quadratic-forms} and a $1/4$-net of the unit sphere
-from Lemma~\ref{lem:euclidean-nets}. For $v>0$ this gives
+Use Lemma~\ref{lem:quadratic-forms} on a $1/4$-net of the unit sphere
+of size at most $9^d$ \cite[Proposition~4.2.12]{Vershynin18}. For $v>0$ this gives
 \[
  \Pp\{\|W_j\|_{\op}>vB^{j-1}\}
  \le 2\cdot9^d\exp[-c_1 d\min(v^2,v/B)].
@@ -3601,7 +3604,7 @@ of $g_i g_i^\top E_a$. Summing and multiplying on the right by $M$ yields
  \E[\phi(H_t)W_j M]
  =\frac{2s}{d}\sum_a\E[(\partial_a\phi)(H_t)R_{j+1}E_a M].
 \]
-Apply Lemma~\ref{lem:gaussian-ibp} again, this time to the coordinate
+Integrate by parts again, this time in the coordinate
 $\sprod H{E_a}$ of variance $2/d$. The derivative of $\phi(H_t)$ in
 this coordinate is $c(\partial_a\phi)(H_t)$. The other derivative hits
 only $M$, giving \eqref{eq:original21}.
@@ -3653,7 +3656,7 @@ bound there gives $f=0$ everywhere. Otherwise divide $f$ by $\bar h_T(H)$
 and smooth by convolution with a smooth compactly supported probability
 density. Keep the name $f$ for this approximation. It is convex and
 $\|\nabla f\|_*\le C$ by operator norm Lipschitz continuity and nuclear
-norm duality. All bounds below are independent of the smoothing scale.
+norm duality \cite[Proposition~IV.2.11]{Bhatia97}. All bounds below are independent of the smoothing scale.
 For fixed scale the derivatives needed for integration by parts are
 bounded, so polynomial moments justify differentiation under the expectation.
 
@@ -3692,7 +3695,7 @@ for the trace of a linear operator and set
 \]
 Convexity gives $J\succeq0$. The operator $\mathcal B_R$ has norm at
 most $\|R\|_{\op}$ and is positive semidefinite if $R\succeq0$.
-Integration by parts in the Gaussian probe and in the rows gives
+Integration by parts in the GOE probe and in the rows gives
 \[
  \E\sprod{\nabla f(H_t)}H=c\E\operatorname{Tr}J,\qquad
  \E\sprod{\nabla f(H_t)}{W_1}=s\E\operatorname{Tr}(J\mathcal B_{R_2}).
@@ -3730,13 +3733,13 @@ Let the smoothing scale tend to zero, restore $\bar h_T(H)$ and
 multiply by $\sqrt{d/2}$. This proves \eqref{eq:original20}.
 \end{proof}
 
-\subsection{Moments on the two halves of the Gaussian spectrum}\label{sec:p28}
+\subsection{Moments on the two halves of the GOE spectrum}\label{sec:p28}
 
 Two parts of the proof use moments on the positive and negative halves
 of the spectrum. Lemma~\ref{lem:rotated-traces} needs these means to
 accuracy better than any fixed inverse power of $\log d$. The proof of
 Lemma~\ref{lem:trace-localization} also needs a probability bound.
-We give both estimates using the Gaussian probe alone.
+We give both estimates using the GOE probe alone.
 
 \begin{corollary}[Fixed moments on either half of the spectrum]\label{cor:quantile-control}
 Let $H=\sqrt{2/d}\,G$ and let $\nu_{\rm sc}$ be the variance-one
@@ -3753,12 +3756,12 @@ Use $z=x+\ii y$, $y=d^{-1/8}$ and write
 $R=(zI_d-H)^{-1}$, $q=\E\tau(R)$.
 Differentiating the inverse gives $\partial_a R=R E_a R$ in
 the orthonormal basis of Section~\ref{sec:p26}.
-Apply Lemma~\ref{lem:gaussian-ibp} to $zR=I_d+HR$ and use the
+Use Gaussian integration by parts in $zR=I_d+HR$ and use the
 same contraction formula to get
 \[
  zq=1+\E[(\tau R)^2]+\frac1d\E\tau(R^2).
 \]
-The last term is $O(d^{-1}y^{-2})$. In the standard probe $G$ the
+The last term is $O(d^{-1}y^{-2})$. In the GOE probe $G$ the
 real and imaginary parts of $\tau R$ are $O(d^{-1}y^{-2})$-Lipschitz,
 since $\|R^2\|_F\le\sqrt d/y^2$. Thus
 Proposition~\ref{prop:gaussian-functional-inequalities} gives
@@ -3780,9 +3783,8 @@ extension of $u$ from $[-3,3]$. The change in its expectation is
 exponentially small by Corollary~\ref{cor:goe-norm}. On $\|H\|_{\op}\le3$,
 nonexpansiveness of positive-part projection and telescoping powers
 give Lipschitz constant $O_k(1/d)$ for $G\mapsto\tau(u(H))$.
-Lemma~\ref{lem:lipschitz-extension} and
-Proposition~\ref{prop:gaussian-functional-inequalities} give the
-stated deviation bound, including the norm failure.
+Apply Proposition~\ref{prop:gaussian-functional-inequalities}
+to the McShane extension and add the norm failure probability.
 \end{proof}
 
 \subsection{The same two slopes suffice for the last block}\label{sec:p29}
@@ -3847,9 +3849,10 @@ Corollary~\ref{cor:small-slopes}, and, for an unrestricted cone,
 the bounds of Lemma~\ref{lem:unrestricted-transfer}(i) with
 $\widehat D_{m_0}(4+\theta)-D_{m_0}(4+\theta)\le d$ as permitted by
 Proposition~\ref{prop:cap-removal}.
-Let $K,T,S,h,\delta$ be as defined above, and $G_w$ be the polynomial
-Gaussian perturbation from Proposition~\ref{prop:spectral-support-comparison},
-with $\bar h_T(G_w)=\mathbb E_G h_T(G_w^\circ)$ over its fresh Gaussian probe.
+Let $K,T,S,h,\delta$ be as defined above. For a fresh GOE probe $G$,
+let $G_w$ be its polynomial perturbation from
+Proposition~\ref{prop:spectral-support-comparison} and put
+$\bar h_T(G_w)=\mathbb E_G h_T(G_w^\circ)$.
 For $|\omega_3|+\omega_4\le b_0$ one has
 \[
  \bar h_T(G_w)\ge\sqrt\delta
@@ -3901,7 +3904,7 @@ for $i=2,3$ and both signs
  \E Q_K(G+G'\pm\eta T_i(G'))\le
  2\delta+O\!\left(\frac{\delta\eta}{(\log d)^2}\right).
 \]
-Here $G'$ is an independent standard probe and $T_i$ are the Gaussian
+Here $G'$ is an independent GOE probe and $T_i$ are the Gaussian
 components of Lemma~\ref{lem:hermite-regression}. Condition on $(G+G')/\sqrt2$.
 By regression, Jensen's inequality and homogeneity,
 \[
@@ -4036,18 +4039,18 @@ about $r$ is $O_{\Pp}(d^2/(r\eta^2))=O_{\Pp}(d\eta)=o_{\Pp}(d)$.
 \end{proof}
 
 \section{Probabilistic ingredients}\label{sec:probability}
-We first prove the Gaussian positive-part fluctuation. We then compare
-rank-one measurements with Gaussian measurements in two orders of
+We first prove the fluctuation law for the positive part of a GOE matrix. We then compare
+rank-one measurements with GOE measurements in two orders of
 optimization. One order gives an escape estimate for sets of matrices.
 The other rules out separators with too much mass on large coordinates.
 A single off-diagonal block supplies the sparse corrections used in this
-last argument. Section~\ref{sec:standard} gives the concentration estimates
+last argument. Appendix~\ref{sec:standard} collects the Gaussian estimates
 used throughout.
 
-\subsection{Gaussian traces and the starting cone}\label{sec:p31}
+\subsection{GOE traces and the starting cone}\label{sec:p31}
 
-\begin{lemma}[Pure Gaussian trace bounds]\label{lem:gaussian-traces}
-Let $H=\sqrt2\,V=\sqrt{2/d}\,G$ for standard symmetric $G$, and let $m_n^{\rm sc}$ be the
+\begin{lemma}[Pure GOE trace bounds]\label{lem:gaussian-traces}
+Let $H=\sqrt2\,V=\sqrt{2/d}\,G$ for $G\sim\GOE_d$, and let $m_n^{\rm sc}$ be the
 variance-one semicircle moments. There is an absolute $C$ such that
 for all sufficiently large $d$, except with probability $O(d^{-18})$,
 simultaneously for every integer $n\ge1$,
@@ -4059,7 +4062,7 @@ $\tau H^n\to m_n^{\rm sc}$ in mean and in probability.
 \end{lemma}
 \begin{proof}
 We now prove the probabilistic estimates used above. Begin with the
-Gaussian estimates for the one-row expansion and the initial law. Let
+GOE estimates for the one-row expansion and the initial law. Let
 $H=\sqrt{2/d}\,G$. Its entries have covariance
 $(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/d$ for pairs $ij,kl$.
 Corollary~\ref{cor:goe-norm} gives $\E\lambda_{\max}(H)\le2$.
@@ -4089,8 +4092,8 @@ $n3^{n-1}/d$. The geometric sum and the two remaining errors together
 are bounded by $C^{n+1}/d$ upon choosing $C$ large compared with $3$.
 
 On $\|H\|_{\op}\le3$ the function $\tr H^n$ is
-$\sqrt2 n3^{n-1}$-Lipschitz in $G$. Extend by Lemma~\ref{lem:lipschitz-extension}. The mean changes
-by exponentially little by the moment bounds. Allow $\log d$ times this
+$\sqrt2 n3^{n-1}$-Lipschitz in $G$. For the McShane extension the moment bounds
+give an exponentially small change of mean. Allow $\log d$ times this
 Lipschitz constant for each $n\le\log d$. For $n>\log d$ use
 $|\tr H^n-dm_n^{\rm sc}|\le2d\,3^n$ and $d<e^n$. Increasing $C$ gives the
 pure trace estimate in \eqref{eq:original3} outside an event of
@@ -4098,7 +4101,7 @@ probability $O(d^{-18})$. Fixed normalized powers converge in mean as well.
 \end{proof}
 
 \begin{lemma}[PSD baseline and negligible initial cap]\label{lem:initial-cap}
-For standard symmetric $G$, $\Pi_{\mathbb S_+^d}G=G_+$ and
+For $G\sim\GOE_d$, $\Pi_{\mathbb S_+^d}G=G_+$ and
 $\delta(\mathbb S_+^d)=\mathbb E\|G_+\|_F^2=\delta_d=d(d+1)/4$.
 For the initial capped cone $K_0$, the two projections agree except with
 probability $O(e^{-cd})$, and
@@ -4126,12 +4129,12 @@ energies is exponentially small by Cauchy--Schwarz, as used in Proposition~\ref{
 
 \subsection{The starting fluctuation from a single overlap}\label{sec:p32}
 
-The calculation compares two correlated Gaussian matrices. Their overlap
+The calculation compares two correlated GOE matrices. Their overlap
 is the normalized Frobenius inner product of their positive parts.
 Its limiting value determines the covariance in the initial fluctuation.
 
 \begin{proposition}[Starting positive-part fluctuation]\label{prop:initial-fluctuation}
-For standard symmetric $G$,
+For $G\sim\GOE_d$,
 \[
  \frac{\|G_+\|_F^2-\delta_d}{d}
  \Longrightarrow\mathcal N\left(0,\frac14+\frac4{\pi^2}\right).
@@ -4143,7 +4146,7 @@ Put $\widetilde Q=(\|G_+\|_F^2-\delta_d)/d$, $\phi_0(u)=\E e^{\ii u\widetilde Q}
 copy $G'$ write $G(t)=tG+\sqrt{1-t^2}\,G'$,
 $H=\sqrt{2/d}\,G$, and $H(t)=\sqrt{2/d}\,G(t)$.
 Differentiate $\E[e^{\ii u\widetilde Q(G)}\widetilde Q(G(t))]$ in $t$ and integrate from zero
-to one. Lemma~\ref{lem:gaussian-ibp}, applied in $G,G'$, cancels the derivatives
+to one. Gaussian integration by parts in $G,G'$ cancels the derivatives
 hitting the second factor twice. Using $\nabla \widetilde Q=2G_+/d$ gives
 \[
  \phi_0'(u)=-u\int_0^1\E\left[e^{\ii u\widetilde Q}\,2\tau(H_+H(t)_+)\right]dt .
@@ -4165,8 +4168,8 @@ The coefficients of $\lambda_+$ in this orthonormal expansion are
  \gamma_j=\frac1{2\pi}\int_{-2}^2 \lambda_+P_j^{\rm sc}(\lambda)\sqrt{4-\lambda^2}\,d\lambda,\qquad j\ge0.
 \]
 \begin{lemma}[Correlated semicircle overlap]\label{lem:semicircle-overlap}
-Let $G(t)=tG+\sqrt{1-t^2}G'$ for independent standard symmetric probes,
-$0\le t\le1$, and put $H=\sqrt{2/d}G$, $H(t)=\sqrt{2/d}G(t)$.
+For independent GOE probes $G,G'$ and $0\le t\le1$, set
+$G(t)=tG+\sqrt{1-t^2}G'$, $H=\sqrt{2/d}G$ and $H(t)=\sqrt{2/d}G(t)$.
 For each fixed pair $j,k$, the polynomials defined above satisfy
 \[
  \tau(P_j^{\rm sc}(H)P_k^{\rm sc}(H(t)))\longrightarrow\mathbf1_{\{j=k\}}t^j
@@ -4181,8 +4184,8 @@ $z,w$ let
 \[
  R=(I-zH+z^2 I)^{-1},\quad R_t=(I-wH(t)+w^2 I)^{-1},\quad \mathcal M_{\mathrm{sc}}=\E\tau(R R_t).
 \]
-Multiply by the denominator of $R$ and apply Lemma~\ref{lem:gaussian-ibp} as in the proof of Lemma~\ref{lem:gaussian-traces} to
-$\E\tau(HR R_t)$. Differentiating $R$ inserts $zR(dH)R$, and differentiating
+Multiply by the denominator of $R$ and integrate by parts in
+$\E\tau(HR R_t)$ as in Lemma~\ref{lem:gaussian-traces}. Differentiating $R$ inserts $zR(dH)R$, and differentiating
 $R_t$ inserts $wR_t(dH(t))R_t$ with correlation $t$. Thus coefficientwise
 \[
  (1+z^2)\mathcal M_{\mathrm{sc}}=\E\tau R_t+z^2\E[(\tau R)\tau(R R_t)]
@@ -4231,10 +4234,9 @@ Lemma~\ref{lem:initial-cap} transfers it to the capped initial cone.
 
 \subsection{One comparison for two orders of play}\label{sec:p33}
 
-For independent $g_i\sim\mathcal N(0,I_d)$, let
-$A_i=A_i(0)=(g_i g_i^\top-I_d)/\sqrt2$, $i\in[n]$ with $n\le d^2$, and let $\Gamma_i$
-be independent standard symmetric Gaussians, independent of the rows. Write
-the two measurement maps as
+For $n\le d^2$, take mutually independent $g_i\sim\mathcal N(0,I_d)$ and
+$\Gamma_i\sim\GOE_d$ for $i\in[n]$. Put $A_i=A_i(0)=(g_i g_i^\top-I_d)/\sqrt2$
+and write the two measurement maps as
 \[
  (\mathcal A X)_i=\langle A_i,X\rangle,\qquad
  (\mathcal G X)_i=\langle\Gamma_i,X\rangle .
@@ -4354,13 +4356,12 @@ Finally, the same $\pi_u$ works for every $i$, and hence
 \]
 \end{proof}
 
-\begin{proposition}[Rank-one to Gaussian comparison for both orders]
+\begin{proposition}[Rank-one to GOE comparison for both orders]
 \label{prop:rank-one-minimax-detail}
 In Lemma~\ref{lem:common-gibbs-third} assume also that
 $\|X\|_{\mathrm{op}}\le \Lambda/\sqrt d$ for every $X\in\mathcal X$, and that
-$n\le d^2$. Let $g_i$ be independent standard Gaussian vectors and let
-$\Gamma_i$ be independent standard Gaussians in $\mathbb S^d$, independent
-of the $g_i$. Use the maps $\mathcal A,\mathcal G$ above.
+$n\le d^2$. Take mutually independent $g_i\sim\mathcal N(0,I_d)$ and
+$\Gamma_i\sim\GOE_d$ for $i\in[n]$. Use the maps $\mathcal A,\mathcal G$ above.
 For either order of the two extrema, let $\mathsf v(\mathcal A)$ be the unsmoothed value
 of the payoffs in Lemma~\ref{lem:common-gibbs-third} at
 $u_{iX}=\langle A_i,X\rangle$, and define $\mathsf v(\mathcal G)$ in the same way.
@@ -4381,7 +4382,7 @@ $\log N/\lambda$. Interpolate all rows simultaneously by
  \qquad 0<t<1.
 \]
 Write subscripts for partial derivatives of $F$ at this array.
-Applying Lemma~\ref{lem:gaussian-ibp} twice in $g_i$ gives
+Integrating by parts twice in $g_i$ gives
 \[
  \mathbb E[\langle A_i,X\rangle F_{iX}]
  =\sqrt t\sum_Y\operatorname{tr}(XY)\mathbb EF_{iX,iY}
@@ -4438,7 +4439,8 @@ moment bound, and the unconditional moment assumption gives it after
 averaging.
 \end{corollary}
 \begin{proof}
-By Lemma~\ref{lem:euclidean-nets}, nets of mesh $d^{-5}$ in the two unit balls have $\log N=O(d^2 \log d)$, choosing centers in the sets.
+The volume bound \cite[Proposition~4.2.12]{Vershynin18} gives nets of mesh
+$d^{-5}$ with centers in the two sets and $\log N=O(d^2\log d)$.
 Their effect on either value is $o(1)$ in mean whenever $\E\|\boldsymbol\eta\|=O(d^2)$.
 Indeed the payoff error is at most the mesh times twice the Frobenius norm
 of the measurement array plus the mesh times $\|\boldsymbol\eta\|$. One can condition
@@ -4551,9 +4553,11 @@ the value is $O(b\sqrt n)$-Lipschitz in $P$. Indeed the derivative of a
 payoff is $\sqrt2\diag(y)PX$, of norm at most $C b\sqrt n$.
 Alternatively, on $\max_i\|g_i\|\le2\sqrt d$ its norm is at most $C\Lambda$
 by summing squares over the rows. The extrema preserve either bound.
-By Corollary~\ref{cor:gaussian-design-bounds}, these convex restrictions fail with probabilities $e^{-cn}$ and
-$O(ne^{-cd})$ respectively. Extend by Lemma~\ref{lem:lipschitz-extension}, subtracting the value at
-zero first to make the exponentially small mean error uniform in $\boldsymbol\eta$.
+The first restriction fails with probability at most $e^{-cn}$
+by \cite[Theorem~2.13]{DS01}. For the second, apply
+Proposition~\ref{prop:gaussian-functional-inequalities} to each row norm
+and sum the $n$ tails. Subtract the value at zero before taking the
+McShane extension so the mean error is uniform in $\boldsymbol\eta$.
 For a family of tests, each Gaussian concentration tail is charged to
 its own extension, and the common restriction is paid for just once.
 \end{proof}
@@ -4736,8 +4740,7 @@ $|\sqrt u-\sqrt v|\le\sqrt{|u-v|}$ for $u,v\ge0$ imply
 for all sufficiently large $d$. This establishes the norm tolerance even
 when $q$ is close to zero.
 
-Finally, if $G$ is a fresh standard symmetric Gaussian, the pointwise
-approximation gives
+Finally, for a fresh $G\sim\GOE_d$ the pointwise approximation gives
 \[
  \sup_{X_{\rm lo}\in\mathcal S_{\rm lo}}\langle G,X_{\rm lo}\rangle
  \le\sup_{X\in\mathcal S}\langle G,X\rangle
@@ -4777,8 +4780,8 @@ Fix $a\in[3,5]$ and take $\gamma$ as in Theorem~\ref{thm:rank-one-escape}
 with $d\gamma\le\sqrt\ell\le d$.
 Let $\mathcal S(G)$ consist of matrices $X\succeq0$ with $\|X\|_F=1$,
 $\|X\|_{\mathrm{op}}\le10/\sqrt d$ satisfying a deterministic closed
-condition on $(G,X)$. Suppose that for independent standard symmetric
-probes $G,G'$ independent of the rows, except with probability $O(e^{-cd})$,
+condition on $(G,X)$. Let $G,G'\sim\GOE_d$ be independent of each other
+and of the rows. Suppose that, except with probability $O(e^{-cd})$,
 every $X\in\mathcal S(G)$ satisfies $\langle G',X\rangle\le\sqrt\ell-d\gamma$.
 Then, except on a set of row histories of probability $O(e^{-c'd})$, the
 conditional probability over $G$ that such a candidate
@@ -4868,10 +4871,10 @@ $C_\times$, with probability $1-o(1)$, simultaneously for all $v\in\R^m$,
 For each fixed unit $v$, the conditional mean of $N_\times(v)$ is at most
 $\sqrt{d_\times}$ times the root mean square Frobenius norm of $M_{12}(v)$,
 hence $O(d^{3/2})$. As a function of $P_2$ it is
-$\|P_1^\top\diag(v)\|_F$-Lipschitz by Lemma~\ref{lem:schatten}, with
+$\|P_1^\top\diag(v)\|_F$-Lipschitz by Schatten H\"older, with
 this constant at most $C\sqrt d$. Gaussian concentration at a sufficiently
 large multiple of $d^{3/2}$ pays for a $1/2$-net of size at most $5^m$
-by Lemma~\ref{lem:euclidean-nets}. Subadditivity extends the bound to the sphere.
+by \cite[Corollary~4.2.13]{Vershynin18}. Subadditivity extends the bound to the sphere.
 
 \lead{Sparse lower bound}For a row set $I$ denote the corresponding
 submatrix by $P_{\alpha,I}$. With high probability both blocks have all
@@ -4924,8 +4927,8 @@ $2\exp(-cdk/(F_d L)^2)$ by
 Proposition~\ref{prop:gaussian-functional-inequalities}.
 No restriction on $P_{2,I}$ has been imposed in this calculation.
 Use $\ell^1$ nets of mesh $d^{-2}$ on the unit $\ell^1$ spheres of
-all supports of size at most $K_{\rm sp}$. The volume argument of
-Lemma~\ref{lem:euclidean-nets} gives total log cardinality
+all supports of size at most $K_{\rm sp}$. The volume bound in $\ell^1$, summed over
+supports, gives total log cardinality
 $O(K_{\rm sp}L)=o(dk/(F_d L)^2)$. After the union bound, the upper
 estimate in \eqref{eq:original26} bounds the rounding cost by
 $Cd^{3/2}d^{-2}$. Enlarging $C_\times$ proves the lower bound.
@@ -5006,7 +5009,7 @@ With probability $1-o(1)$ all these compact sets are nonempty and
 $w(\mathcal X_J)\ge d/2-o(dh^2)$ simultaneously.
 \end{lemma}
 \begin{proof}
-For an independent standard probe $G$ let $X_G=G_+/\|G_+\|_F$ when
+For an independent GOE probe $G$ let $X_G=G_+/\|G_+\|_F$ when
 $G_+\ne0$ and put $t=d^{-3/4}$. Except with probability $O(d^{-4})$,
 $X_G$ is defined and capped, $\|G_+\|_F\ge d/2-L^2$, $\|G\|_F\le2d$,
 and every homogeneous level-four residual of $X_G+2tI_d$ has absolute
@@ -5258,7 +5261,7 @@ $\Fil_\ell$-measurable conditional characteristic function
 \[
  \psi_\ell(u)=\mathbb E_G\exp\{\ii u Q_{K_\ell}(G)/d\}.
 \]
-The expectation integrates a fresh standard symmetric Gaussian probe only.
+The expectation is over a fresh GOE probe $G$ only.
 Take $\ell_{\rm stop}$ and $b_\ell$ from Corollary~\ref{cor:verified-cut-inputs}
 at level $4$. For $\ell<\ell_{\rm stop}$, Lemma~\ref{lem:one-cut} gives
 \[
@@ -5305,7 +5308,7 @@ $e^{\ii ux-\sigma^2u^2/2}$, proving
  (Q_{K_{m_0}}(G)-r)/d\Longrightarrow\mathcal N(x,\sigma^2).
 \]
 
-\secname{Removing the Gaussian probe}
+\secname{Removing the GOE probe}
 By \eqref{eq:coarse-surplus}, $D_{m_0}\le2r$ with probability $1-o(1)$.
 On those histories Corollary~\ref{cor:projection-concentration} gives
 \[
@@ -5694,6 +5697,7 @@ choosing the mesh small enough gives $f_m(u)<0$ wherever
 $z_m(u)<-\varepsilon$. This proves \eqref{eq:joint-signs}.
 \end{proof}
 
+\clearpage
 \subsection{From signs to random thresholds}\label{sec:p47}
 
 \begin{proof}[Proof of Theorem~\ref{thm:joint-thresholds}]
@@ -5734,408 +5738,68 @@ from Theorem~\ref{thm:main}. For independent random arrays, condition
 on the array and then average.
 \end{proof}
 
+\clearpage
 \appendix
-\section{Standard analytic tools and their conventions}\label{sec:standard}
+\section{Gaussian estimates}\label{sec:standard}
 
-The proofs use finite-dimensional separation and the numbered tools below.
-They specify the normalizations, tail scales, and conditional forms used
-throughout the paper. General background for Gaussian concentration and
-Gaussian widths is \cite{Vershynin18}; quadratic-form concentration in
-greater generality is treated in \cite{RV13}. We prove the Gaussian
-estimates needed here and state the classical Schatten
-inequalities with their source.
+Let $Z\sim\mathcal N(0,I_k)$. In an orthonormal basis of $\mathbb S^d$
+for the Frobenius inner product, this law gives $G\sim\GOE_d$.
+Each estimate holds conditionally on data independent of the Gaussian input.
 
-\subsection{Matrix norms}\label{sec:matrix-standard}
-
-\begin{lemma}[Schatten inequalities; \cite{Bhatia97}]\label{lem:schatten}
-Let $M_1,\ldots,M_k$ be compatible real or complex matrices whose product is square,
-and let $p_i\in[1,\infty]$ satisfy $\sum_i1/p_i=1$, with $1/\infty=0$.
-If the singular values of $M$ are $\sigma_j(M)$, its Schatten norm is
-$\|M\|_{S_p}=(\sum_j \sigma_j(M)^p)^{1/p}$ for finite $p$ and
-$\|M\|_{S_\infty}=\max_j \sigma_j(M)=\|M\|_{\mathrm{op}}$.
-In particular the nuclear norm is their sum. Then
-\[
- |\operatorname{tr}(M_1\cdots M_k)|
- \le\|M_1\cdots M_k\|_{S_1}
- \le\prod_i\|M_i\|_{S_{p_i}}.
-\]
-For every real matrix $M$, its nuclear norm satisfies
-\[
- \|M\|_{S_1}=\sup_{\|N\|_{\mathrm{op}}\le1}
-                   \operatorname{tr}(N^\top M),
-\]
-where $N$ has the same dimensions as $M$.
-\end{lemma}
-
-The product inequality is Schatten H\"older; see
-\cite[Chapter~IV]{Bhatia97}. The dual formula follows directly from a
-thin singular-value decomposition $M=U_M\Sigma_M V_M^\top$. Every diagonal
-entry of $U_M^\top NV_M$ has absolute value at most one, giving the
-upper bound, and the partial isometry $U_M V_M^\top$ attains it.
-Factors controlled only in operator norm use $p_i=\infty$.
-
-\subsection{Gaussian calculus, concentration, and extension}
-
-\begin{lemma}[Gaussian integration by parts]\label{lem:gaussian-ibp}
-Let $Z$ be a standard Gaussian vector in $\mathbb R^k$, and let
-$f:\mathbb R^k\to\mathbb C$ be twice continuously differentiable with
-polynomially bounded derivatives through order two. Then
-\[
- \mathbb E[Z_i f(Z)]=\mathbb E[\partial_i f(Z)],\qquad
- \mathbb E[(Z_iZ_j-\delta_{ij})f(Z)]
-       =\mathbb E[\partial_{ij}f(Z)],
-\]
-where $\delta_{ij}$ is the Kronecker delta. The first identity requires
-only one derivative. Both identities also hold under integrable
-domination that permits smooth cutoff approximation. They apply to
-Gaussian vectors in any finite-dimensional Euclidean space after an
-orthonormal basis is chosen.
-\end{lemma}
-
-\begin{proof}
-For real-valued $f$, integrate the derivative of
-$f(z)e^{-\|z\|^2/2}$ in the $i$th coordinate.
-Cutoffs justify the boundary limit under the stated growth condition.
-Applying the first identity twice gives the second. Dominated convergence
-gives the stated extension. Apply the identities to real and imaginary
-parts for complex-valued $f$. In particular, the formulas apply in
-$\mathbb S^d$ with its Frobenius inner product.
-\end{proof}
+\subsection{Concentration and projection}
 
 \begin{proposition}[Gaussian Poincar\'e inequality and concentration]
 \label{prop:gaussian-functional-inequalities}
-Let $Z$ be standard Gaussian in $\mathbb R^k$, and let
-$f:\mathbb R^k\to\mathbb R$. If $f$ is locally Lipschitz
-and $f,\|\nabla f\|$ are square-integrable for Gaussian measure, then
-\begin{equation}\label{eq:poincare}
- \operatorname{Var}f(Z)\le\mathbb E\|\nabla f(Z)\|^2.
-\end{equation}
-If $f$ is globally Lipschitz with constant $\Lip(f)>0$, then for every $t>0$,
-\begin{equation}\label{eq:gaussian-concentration}
- \mathbb P\{|f(Z)-\mathbb Ef(Z)|\ge t\}
-       \le2\exp\{-t^2/(2\Lip(f)^2)\}.
-\end{equation}
-Each of the two one-sided tail probabilities is bounded by
-$\exp\{-t^2/(2\Lip(f)^2)\}$.
+For a locally Lipschitz $f:\R^k\to\R$ with $f$ and $\|\nabla f\|$
+square-integrable under the Gaussian law,
+\[
+ \Var f(Z)\le\E\|\nabla f(Z)\|^2.
+\]
+If $f$ is $L$-Lipschitz with $L>0$, then for either sign and $t>0$,
+\[
+ \Pp\{\pm(f(Z)-\E f(Z))\ge t\}\le e^{-t^2/(2L^2)}.
+\]
 \end{proposition}
+See van Handel \cite[Corollary~2.27 and Theorem~3.25]{vH16}.
 
-\begin{proof}
-Define the Ornstein--Uhlenbeck averaging operator
-$P_t f(x)=\mathbb E f(e^{-t}x+\sqrt{1-e^{-2t}}Z)$.
-Its invariant measure is the standard Gaussian measure $\gamma$, its
-generator is $\Delta-x\cdot\nabla$, and
-$\nabla P_t f=e^{-t}P_t\nabla f$. These statements follow by differentiating
-the displayed formula and applying Lemma~\ref{lem:gaussian-ibp}.
-Differentiation of $\int(P_t f)^2\,d\gamma$ and integration from $0$ to
-$\infty$ give
+\begin{corollary}[Projection onto a cone]\label{cor:projection-concentration}
+For a closed convex cone $K$, the projection $\Pi_K$ is nonexpansive and
+$Q_K(x)=\|\Pi_Kx\|^2$ has gradient $2\Pi_Kx$. With $\delta=\E Q_K(Z)$,
 \[
- \operatorname{Var}_\gamma f
- =2\int_0^\infty\!\int\|\nabla P_t f\|^2\,d\gamma\,dt
- \le\int\|\nabla f\|^2\,d\gamma.
+ \Var Q_K(Z)\le4\delta,\qquad
+ \sqrt{(\delta-1)_+}\le\E\|\Pi_KZ\|\le\sqrt\delta .
 \]
-For positive smooth $\phi$, define
-$\operatorname{Ent}_\gamma(\phi)=\int \phi\log \phi\,d\gamma-
-(\int \phi\,d\gamma)\log(\int \phi\,d\gamma)$.
-The same calculation with $\phi\log \phi$ gives
-\[
- \operatorname{Ent}_\gamma(\phi)
- =\int_0^\infty\!\int
-       \frac{\|\nabla P_t \phi\|^2}{P_t \phi}\,d\gamma\,dt
- \le\frac12\int\frac{\|\nabla \phi\|^2}{\phi}\,d\gamma.
-\]
-The inequality uses Cauchy--Schwarz inside $P_t$ and invariance of $\gamma$.
-Apply it to $\phi=e^{sf}$, first for bounded smooth $f$. If
-$\Lambda(s)=\log\mathbb E e^{s(f-\mathbb Ef)}$, then
-$s\Lambda'(s)-\Lambda(s)\le s^2\Lip(f)^2/2$. Integrating
-$(\Lambda(s)/s)'$ gives $\Lambda(s)\le s^2\Lip(f)^2/2$.
-Chernoff's bound for $s=\pm t/\Lip(f)^2$ proves
-\eqref{eq:gaussian-concentration}. Truncation and convolution yield both
-statements in the stated generality.
-\end{proof}
-
-\begin{lemma}[Lipschitz extension and exceptional-set mean error]
-\label{lem:lipschitz-extension}
-Let $E\subset\mathbb R^k$ be a nonempty measurable set, and let
-$f:\mathbb R^k\to\mathbb R$ be measurable and Lipschitz on $E$ with constant $\Lip_E(f)$.
-Then
-\[
- \widetilde f(x)=\inf_{y\in E}\{f(y)+\Lip_E(f)\|x-y\|\}
-\]
-is a finite $\Lip_E(f)$-Lipschitz extension of $f|_E$. For every $x_0\in E$,
-\[
- |\widetilde f(x)-f(x_0)|\le \Lip_E(f)\|x-x_0\|,
- \qquad
- |\widetilde f(x)|\le |f(x_0)|+\Lip_E(f)\|x-x_0\|.
-\]
-For any random vector $Z$ for which the quantities below are finite,
-\[
- |\mathbb E\widetilde f(Z)-\mathbb Ef(Z)|
- \le\mathbb P\{Z\notin E\}^{1/2}
-       \big(\mathbb E(|\widetilde f(Z)|+|f(Z)|)^2\big)^{1/2}.
-\]
-\end{lemma}
-
-\begin{proof}
-The Lipschitz inequality on $E$ gives
-$f(y)+\Lip_E(f)\|x-y\|\ge f(x_0)-\Lip_E(f)\|x-x_0\|$ for every $y\in E$.
-The choice $y=x_0$ gives the matching finite upper bound. The triangle
-inequality proves that $\widetilde f$ is Lipschitz, and the defining
-Lipschitz inequality proves equality with $f$ on $E$. Anchoring at
-$x_0$ gives the two growth bounds. Since $f$ and $\widetilde f$ agree
-on $E$, Cauchy--Schwarz gives the expectation bound.
-\end{proof}
-
-In the applications of Lemma~\ref{lem:lipschitz-extension}, choose an
-anchor with controlled norm and value. On the operator-norm balls used
-for row-data concentration, zero is available; subtracting $f(0)$ makes
-the mean-error bound uniform in a fixed additive shift. The good set
-for slope concentration also requires a positive projection norm and
-excludes zero. It is nonempty, and its operator-norm bound gives
-$\|G_\star\|_F\le2d$ for any anchor $G_\star$ in it, while the normalized-trace
-function there is bounded by a constant. In both cases the original
-and extended functions have polynomial second moments and the excluded
-event has exponentially small probability. The mean error is therefore
-negligible. Proposition~\ref{prop:gaussian-functional-inequalities}
-applies to the extension, with the design failure charged separately.
-
-\begin{corollary}[Projection identities and Gaussian concentration]
-\label{cor:projection-concentration}
-Projection onto a nonempty closed convex subset of a Euclidean space is
-nonexpansive. If $K$ is a nonempty closed convex cone, then
-\[
- Q_K(x)=\|\Pi_Kx\|^2
-       =\max_{y\in K}\{2\langle x,y\rangle-\|y\|^2\}
-\]
-is continuously differentiable with gradient $2\Pi_Kx$.
-For a standard Gaussian $G$ and $\delta(K)=\mathbb E Q_K(G)$,
-\[
- \operatorname{Var}Q_K(G)\le4\delta(K),\qquad
- \operatorname{Var}\|\Pi_KG\|\le1,
-\]
-\[
- \sqrt{(\delta(K)-1)_+}\le\mathbb E\|\Pi_KG\|
-       \le\sqrt{\delta(K)}.
-\]
-Moreover $\|\Pi_KG\|$ satisfies \eqref{eq:gaussian-concentration} with
-Lipschitz constant one.
+For $x\mapsto\|\Pi_Kx\|$, Proposition~\ref{prop:gaussian-functional-inequalities}
+applies with $L=1$.
 \end{corollary}
+See \cite[(B.3) and Fact~C.3]{ALMT14} and
+\cite[(1.4) and the proof of Theorem~4.5]{MT14}. The lower bound uses
+$\delta-(\E\|\Pi_KZ\|)^2=\Var\|\Pi_KZ\|\le1$.
 
-\begin{proof}
-The variational inequalities for the projections of $x$ and $y$ give
-$\|\Pi_Kx-\Pi_Ky\|^2\le\langle x-y,\Pi_Kx-\Pi_Ky\rangle$;
-the same argument applies to a closed convex set. This proves
-nonexpansiveness. Taking the competitors zero and $2\Pi_Kx$ in the
-projection inequality gives $\langle x-\Pi_Kx,\Pi_Kx\rangle=0$.
-Completing the square then gives the displayed maximum formula. Comparing its
-maximizers at $x$ and $x+v$ bounds
-$Q_K(x+v)-Q_K(x)-2\langle\Pi_Kx,v\rangle$ between zero and
-$2\|v\|^2$, so the asserted gradient follows. It is continuous by
-nonexpansiveness. Apply Proposition~\ref{prop:gaussian-functional-inequalities}
-to $Q_K$ and to the one-Lipschitz function $\|\Pi_Kx\|$.
-Finally $\delta(K)=\operatorname{Var}\|\Pi_KG\|+
-(\mathbb E\|\Pi_KG\|)^2$ gives the lower bound, and Jensen gives
-the upper bound. These identities agree with the conic formulation in
-\cite{MT14}.
-\end{proof}
+\subsection{Quadratic forms and matrix norms}
 
-\subsection{Gaussian quadratic forms}
-
-\begin{lemma}[Gaussian quadratic-form moments and tails]\label{lem:quadratic-forms}
-Let $M$ be a fixed real symmetric $k\times k$ matrix with eigenvalues
-$\lambda_j$, and let $Z$ be standard Gaussian in $\mathbb R^k$.
-For real $s$ with $2|s|\|M\|_{\mathrm{op}}<1$,
+\begin{lemma}[Hanson--Wright inequality]\label{lem:quadratic-forms}
+For $0\ne M\in\mathbb S^k$ let $Y=Z^\top MZ-\tr M$.
+Then $\E Y^2=2\|M\|_F^2$ and, for $t>0$ and an absolute $c>0$,
 \[
- \mathbb E e^{s(Z^\top MZ-\operatorname{tr}M)}
- =\prod_j e^{-s\lambda_j}(1-2s\lambda_j)^{-1/2},
+ \Pp\{|Y|\ge t\}\le 2\exp\left[-c\min\left\{
+ \frac{t^2}{\|M\|_F^2},\frac{t}{\|M\|_{\op}}\right\}\right].
 \]
-\[
- \log\mathbb E e^{s(Z^\top MZ-\operatorname{tr}M)}
- \le\frac{s^2\|M\|_F^2}{1-2|s|\|M\|_{\mathrm{op}}}.
-\]
-There is an absolute $c>0$ such that, for $M\ne0$ and $t>0$,
-\begin{equation}\label{eq:quadratic-tail}
- \mathbb P\{|Z^\top MZ-\operatorname{tr}M|\ge t\}
- \le2\exp\left[-c\min\left\{
-  \frac{t^2}{\|M\|_F^2},\frac{t}{\|M\|_{\mathrm{op}}}\right\}\right].
-\end{equation}
-The variance is $2\|M\|_F^2$. All these statements hold conditionally
-when $M$ is determined by variables independent of $Z$.
 \end{lemma}
+The variance follows by diagonalization. For the tail see Rudelson and
+Vershynin \cite[Theorem~1.1]{RV13}. In particular $\|Y\|_{L^p}\le C_p\|M\|_F$
+for each fixed $p\ge1$.
 
-\begin{proof}
-Diagonalization and the one-dimensional Gaussian integral give the
-product formula. Expanding its logarithm gives the displayed bound.
-Chernoff's inequality with $|s|$ a sufficiently small constant times
-$\min(t/\|M\|_F^2,1/\|M\|_{\mathrm{op}})$, for each sign of $s$,
-proves \eqref{eq:quadratic-tail}. Differentiating the product formula
-at zero gives the variance. Conditioning leaves the same calculation
-with a deterministic matrix.
-\end{proof}
-
-Integration of \eqref{eq:quadratic-tail} controls every fixed moment.
-For $M=0$ the centered quadratic form vanishes. Complex quadratic forms
-are controlled by applying Lemma~\ref{lem:quadratic-forms} to their real
-and imaginary parts.
-
-\subsection{Nets, Gaussian width, and majorization}
-
-\begin{lemma}[Euclidean nets]\label{lem:euclidean-nets}
-Let $T$ be a nonempty compact subset of the unit ball of $\mathbb R^k$,
-and let $\epsilon>0$. An $\epsilon$-net is a finite set such that every point of
-$T$ lies within distance $\epsilon$ of one of its points. There is such a net with centers
-in $T$ and cardinality at most $(1+2/\epsilon)^k$.
-\end{lemma}
-
-\begin{proof}
-Choose a maximal set of points at pairwise distance greater than $\epsilon$.
-The open balls of radius $\epsilon/2$ around them are disjoint and lie in
-the ball of radius $1+\epsilon/2$. Comparing volumes gives the cardinality
-bound. Maximality makes the selected set an $\epsilon$-net.
-\end{proof}
-
-\begin{corollary}[Rectangular Gaussian design bounds]\label{cor:gaussian-design-bounds}
-Let $P\in\mathbb R^{n\times d}$ have independent standard Gaussian rows
-$g_i^\top$. There are absolute constants $c,C,C_0>0$ such that
+\begin{corollary}[GOE norm bound]\label{cor:goe-norm}
+For $G\sim\GOE_d$ and $H=\sqrt{2/d}\,G$,
 \[
- \mathbb P\{\|P\|_{\mathrm{op}}>C\sqrt n\}\le2e^{-cn}
-       \quad\text{if }n\ge d,
-\]
-and
-\[
- \mathbb P\left\{\max_{i\in[n]}\|g_i\|>2\sqrt d\right\}
-       \le2n e^{-cd}.
-\]
-If $n\ge C_0d$, the first bound holds with threshold $2\sqrt n$,
-after changing the absolute constant $c$.
-\end{corollary}
-
-\begin{proof}
-For each fixed unit vector $v$, $\|Pv\|^2$ has the law of a sum of
-$n$ independent squared standard Gaussians. Lemma~\ref{lem:quadratic-forms}
-therefore controls its upper tail. A $1/4$-net of the unit sphere with
-at most $9^d$ points is supplied by Lemma~\ref{lem:euclidean-nets}, and
-\[
- \|P\|_{\mathrm{op}}\le\frac43\max_{v\text{ in the net}}\|Pv\|.
-\]
-A union bound at a sufficiently large fixed multiple of $\sqrt n$
-proves the first claim for $n\ge d$. At threshold
-$\|Pv\|>3\sqrt n/2$, the tail is $2e^{-c_1 n}$ for an absolute
-$c_1>0$. Its union bound is at most $2e^{-c_1 n/2}$ once
-$n\ge C_0d$, which proves the threshold $2\sqrt n$.
-For each row, the same quadratic-form estimate at
-$\|g_i\|^2>4d$ gives $2e^{-cd}$, and a union bound proves the last
-row-norm assertion.
-\end{proof}
-
-\begin{lemma}[Gaussian increment comparison]\label{lem:gaussian-increment-comparison}
-Let $(X_i)_{i\in \mathcal I}$ and $(Y_i)_{i\in \mathcal I}$ be centered Gaussian families
-on the same nonempty finite index set. If
-\[
- \mathbb E(X_i-X_j)^2\le\mathbb E(Y_i-Y_j)^2
-       \qquad(i,j\in \mathcal I),
-\]
-then $\mathbb E\max_{i\in \mathcal I}X_i\le\mathbb E\max_{i\in \mathcal I}Y_i$.
-The same conclusion holds for suprema over a nonempty compact metric index set
-when both processes have continuous paths and integrable absolute
-suprema. The individual variances need not be equal.
-\end{lemma}
-
-\begin{proof}
-For the finite case, use independent realizations of the two families
-and interpolate their covariance matrices. For $\lambda>0$, the smooth maximum
-$F_\lambda(z)=\lambda^{-1}\log\sum_i e^{\lambda z_i}$ has a Hessian
-with zero row sums and nonpositive off-diagonal entries. Let $\Delta$ be
-the covariance matrix of $Y$ minus that of $X$. The increment assumption
-gives $\Delta_{ii}+\Delta_{jj}-2\Delta_{ij}\ge0$, so
-\[
- \sum_{ij}\Delta_{ij}\partial_{ij}F_\lambda
-       =-\frac12\sum_{ij}(\Delta_{ii}+\Delta_{jj}-2\Delta_{ij})\partial_{ij}F_\lambda\ge0.
-\]
-Gaussian integration by parts (Lemma~\ref{lem:gaussian-ibp}) identifies
-one half of this expected sum as the derivative of the interpolated
-expectation. Thus the expected smooth maximum increases. Its difference
-from the ordinary maximum is at most $\log|\mathcal I|/\lambda$, so sending
-$\lambda\to\infty$ proves the claim. Finite metric nets, continuity,
-and domination by the integrable absolute suprema prove the compact
-case.
-\end{proof}
-
-\begin{corollary}[Symmetric Gaussian norm bound]\label{cor:goe-norm}
-Let $G$ be standard Gaussian in $\mathbb S^d$ with its Frobenius inner
-product, and put $H=\sqrt{2/d}\,G$. Then
-\[
- \mathbb E\lambda_{\max}(H)\le2,
- \qquad
- \mathbb P\{\|H\|_{\mathrm{op}}>2+t\}
-       \le2e^{-dt^2/4}\quad(t>0).
+ \E\lambda_{\max}(H)\le2,\qquad
+ \Pp\{\|H\|_{\op}>2+t\}\le 2e^{-dt^2/4}\quad(t>0).
 \]
 \end{corollary}
-
-\begin{proof}
-Index the centered Gaussian processes $u^\top Hu$ and
-$2g\cdot u/\sqrt d$, where $g\sim\mathcal N(0,I_d)$, by the unit sphere.
-For unit $u,v$, their increment variances are respectively
-$4(1-(u\cdot v)^2)/d$ and $8(1-u\cdot v)/d$.
-The first is at most the second. Lemma~\ref{lem:gaussian-increment-comparison}
-and Jensen's inequality give
-$\mathbb E\lambda_{\max}(H)\le2\mathbb E\|g\|/\sqrt d\le2$.
-As a function of $G$, $\lambda_{\max}(H)$ is $\sqrt{2/d}$-Lipschitz.
-The one-sided bound in Proposition~\ref{prop:gaussian-functional-inequalities}
-therefore gives $\mathbb P\{\lambda_{\max}(H)>2+t\}\le e^{-dt^2/4}$.
-Apply the same estimate to $-H$ and take a union bound.
-\end{proof}
-
-For a nonempty compact set $T$ in a Euclidean space, write
-$w(T)=\mathbb E\sup_{t\in T}\langle Z,t\rangle$, where $Z$ is standard
-Gaussian in that space.
-
-\begin{lemma}[Sudakov's entropy bound]\label{lem:sudakov}
-Let $T$ be nonempty and compact, let $\epsilon>0$, and let $N\ge2$ points
-of $T$ have pairwise distance at least $\epsilon$. Then
-\begin{equation}\label{eq:sudakov}
- \log N\le C\big(w(T)/\epsilon\big)^2
-\end{equation}
-for an absolute constant $C$. In particular, the same bound holds
-for the cardinality of any maximal $\epsilon$-separated subset with at
-least two points.
-\end{lemma}
-
-\begin{proof}
-Let $x_1,\ldots,x_N$ be separated by $\epsilon$ and compare
-$\langle Z,x_i\rangle$ with $(\epsilon/\sqrt2)z_i$, where the $z_i$ are
-independent standard normals. Their increment variances are ordered,
-so Lemma~\ref{lem:gaussian-increment-comparison} gives
-\[
- w(T)\ge\frac\epsilon{\sqrt2}\mathbb E\max_{i\in[N]}z_i
-       \ge c\epsilon\sqrt{\log N}.
-\]
-The last estimate follows from independence and the elementary Gaussian
-lower tail bound, or by integrating the distribution function of the
-maximum. A maximal separated set is a net. This proves the stated
-entropy bound.
-\end{proof}
-
-\begin{lemma}[Majorization and symmetric convex functions]\label{lem:majorization}
-Let decreasing lists $x,y\in\mathbb R^d$ have equal total sum and satisfy
-$\sum_{i\in[k]}x_i\le\sum_{i\in[k]}y_i$ for every $k\in[d-1]$.
-Then $x$ lies in the convex hull of the coordinate permutations of $y$.
-Consequently $F(x)\le F(y)$ for every finite convex function $F$ on
-$\mathbb R^d$ invariant under coordinate permutations.
-\end{lemma}
-
-\begin{proof}
-Write $v^\downarrow$ for the decreasing rearrangement of any vector $v$.
-By summation by parts,
-\[
- v^\downarrow\cdot(y-x)=
- \sum_{k\in[d-1]}(v^\downarrow_k-v^\downarrow_{k+1})
-           \sum_{i\in[k]}(y_i-x_i)\ge0 .
-\]
-Hence $v\cdot x\le v^\downarrow\cdot x\le v^\downarrow\cdot y
-=\max_\pi v\cdot\pi y$ by the rearrangement inequality.
-Separation gives the convex hull assertion, and Jensen's inequality gives
-the bound on $F$.
-\end{proof}
+Davidson and Szarek \cite[Theorem~2.11]{DS01} use the normalization of
+$H$, with off-diagonal variance $1/d$. Apply their upper tail to both
+$H$ and $-H$.
 
 \clearpage
 
@@ -6164,8 +5828,9 @@ sample sizes below lie in this range with probability tending to one.
 
 \subsection{Within a linear number of rows of the threshold}\label{sec:spectrum-near}
 
-Take $m=N_d-\lfloor td\rfloor$ for fixed $t\ge0$. Let $V=G/\sqrt d$,
-$L=\log d$, and let $\nu$ be the variance-$1/2$ semicircle law. Put
+Take $m=N_d-\lfloor td\rfloor$ for fixed $t\ge0$. For $G\sim\GOE_d$
+put $V=G/\sqrt d$. Let $L=\log d$ and let $\nu$ be the variance-$1/2$
+semicircle law. Put
 \[
  \nu(dx)=\pi^{-1}\sqrt{(2-x^2)_+}\,dx,\qquad
  b_+=\int x_+\,\nu(dx)=\frac{2\sqrt2}{3\pi},\qquad
@@ -6290,9 +5955,9 @@ of two projections as we process the rows common to both systems.
 
 Return to $m=N_d-\lfloor td\rfloor$ until Section~\ref{sec:spectrum-first}.
 The following quantitative version of Corollary~\ref{cor:quantile-control} will also locate
-the edge of a constrained Gaussian projection.
+the edge of the projection of a GOE matrix onto a constrained cone.
 
-\begin{lemma}[Empirical distribution of the Gaussian probe]\label{lem:spectrum-sc}
+\begin{lemma}[Empirical distribution of the rescaled GOE probe]\label{lem:spectrum-sc}
 The distribution functions of $\E\mu_V$ and $\nu$ differ uniformly by
 $O(d^{-1/2}L)$. Except with probability $o(d^{-M})$ for every fixed $M$,
 \[
@@ -6453,8 +6118,8 @@ in Lemma~\ref{lem:common-gibbs-third} use only its $y$ coordinates, so the cost 
 \]
 The covariance check in Lemma~\ref{lem:gaussian-array-comparison-detail} and Corollary~\ref{cor:gaussian-game} likewise permits repeated labels.
 Both indices $X,y$ have unit norm, so the auxiliary scalar is common.
-Bounding a standard Gaussian vector's pairing with $y$ below by minus
-its norm gives the conditional mean lower bound
+The matrix term uses a GOE probe $G$. Bounding the pairing of a standard
+Gaussian vector with $y$ below by minus its norm gives the conditional mean lower bound
 \begin{equation}\label{eq:spectrum-aux}
  \E\inf_B\max_{X\in\mathcal X}\sprod X{B-H_J-G}-\sqrt n-o(d).
 \end{equation}
@@ -6588,7 +6253,7 @@ eigenspace from above since $d\xi_m=o_{\Pp}(1)$.
 \subsection{Restricting the spectrum near the threshold}\label{sec:spectrum-cones}
 
 The next comparison reduces the cost of the edge constraints to a
-calculation with one uncut Gaussian matrix. The hypothesis on
+calculation with one GOE matrix before any cuts. The hypothesis on
 $I_d+T$ allows the corrections for sparse equations in
 Section~\ref{sec:p39}.
 
@@ -6926,8 +6591,7 @@ Thus $\rho_u$ decreases continuously from $1/4$ to zero, and
 $\rho_u=1/4-t_2$ gives \eqref{eq:spectrum-inverse} and $u'(t_2)=1/\ell_u$.
 
 \lead{Projection}
-For a standard symmetric Gaussian $G$ in Frobenius coordinates put
-$V=G/\sqrt d$. Completing the square, or differentiating in $Y\succeq0$,
+For $G\sim\GOE_d$ put $V=G/\sqrt d$. Completing the square, or differentiating in $Y\succeq0$,
 gives
 \begin{align}
  \Pi_{\mathcal K_u}V&=(V-xI_d)_++\beta b_d I_d,\qquad
@@ -7198,7 +6862,7 @@ conditional on their common history. At row count $\ell$, write
  P_i(G)=\Pi_{K_\ell^i}G,\quad Q_i(G)=\|P_i(G)\|_F^2,\quad
  D_i=\E_G Q_i(G),\quad p_i=\sqrt{D_i}/d,\quad s=\ell/d^2 .
 \]
-Use independent probes $G,G'$ and $H=cG+\sqrt{1-c^2}G'$ for $0\le c\le1$.
+Use independent GOE probes $G,G'$ and $H=cG+\sqrt{1-c^2}G'$ for $0\le c\le1$.
 Define the conditional functions
 \[
  F_\ell(c)=d^{-2}\operatorname{Cov}_{G,G'}(Q_i(G),Q_j(H)),\qquad
@@ -7638,6 +7302,7 @@ then send that density to zero. With no equations the maximum is unbounded.
 
 \newpage
 \begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
 \addcontentsline{toc}{section}{\protect\numberline{}\refname}
 \bibitem{Arslan26}
 A. Arslan, \emph{The Strict Threshold for Gaussian Ellipsoid Fitting},
@@ -7666,6 +7331,12 @@ S. de la Cerda, A. Potechin, M. Tulsiani, and J. Xu,
 arXiv:2608.12415 (2026).
 \url{https://arxiv.org/abs/2608.12415}.
 
+\bibitem{DS01}
+K. R. Davidson and S. J. Szarek,
+\emph{Local operator theory, random matrices and Banach spaces},
+Handbook of the Geometry of Banach Spaces, vol.~1, 2001, 317--366.
+\href{https://doi.org/10.1016/S1874-5849(01)80010-3}{doi:10.1016/S1874-5849(01)80010-3}.
+
 \bibitem{Gordon85}
 Y. Gordon, \emph{Some inequalities for Gaussian processes and applications},
 Israel Journal of Mathematics \textbf{50} (1985), no.~4, 265--289.
@@ -7678,6 +7349,11 @@ Discrete \& Computational Geometry \textbf{51} (2014), no.~4, 926--963.
 \href{https://doi.org/10.1007/s00454-014-9595-4}{doi:10.1007/s00454-014-9595-4}.
 \url{https://arxiv.org/abs/1308.5265}.
 
+\bibitem{McShane34}
+E. J. McShane, \emph{Extension of range of functions},
+Bulletin of the American Mathematical Society \textbf{40} (1934), 837--842.
+\href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{doi:10.1090/S0002-9904-1934-05978-0}.
+
 \bibitem{MW26}
 T. Misiakiewicz and G. G. Wen,
 \emph{The sharp SAT/UNSAT phase transition in random ellipsoid fitting},
@@ -7689,6 +7365,11 @@ M. Rudelson and R. Vershynin,
 \emph{Hanson--Wright inequality and sub-gaussian concentration},
 Electronic Communications in Probability \textbf{18} (2013), no.~82, 1--9.
 \url{https://arxiv.org/abs/1306.2872}.
+
+\bibitem{vH16}
+R. van Handel, \emph{Probability in High Dimension}, APC 550 lecture notes,
+Princeton University, 21 December 2016.
+\url{https://web.math.princeton.edu/~rvan/APC550.pdf}.
 
 \bibitem{Vershynin18}
 R. Vershynin, \emph{High-Dimensional Probability: An Introduction with
@@ -7714,7 +7395,7 @@ conventions shared across the paper.
 \begingroup
 \small
 \setlength{\parskip}{0pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.11}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
 \toprule
 \textsf{\bfseries Symbols} & \textsf{\bfseries Meaning}\\
@@ -7741,7 +7422,7 @@ $x$, $m$ & Candidate count $m=d^2/4+(1/4-\kappa)d-xd+o(d)$. Positive $x$ means f
 $\mathcal N$, $\Phi$ & Gaussian law and standard normal distribution function. The limiting fitting probability is $\Phi(x/\sigma)$.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.1.2}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}1.2--1.3\quad Projection and cutting}}\\*
 $\mathbb S^d$, $\mathbb S_+^d$ & Real symmetric matrices and their positive semidefinite cone.\\
-$G$, $G'$ & Standard symmetric Gaussian probe and an independent copy. The diagonal variances are one and the off-diagonal variances are $1/2$.\\
+$\GOE_d$, $G$, $G'$ & Gaussian orthogonal ensemble and two independent draws. The diagonal variances are one and the off-diagonal variances are $1/2$.\\
 $K$, $\Pi_K$, $Q_K(G)$ & Closed convex cone, nearest-point projection, and projection energy $\Vert\Pi_K G\Vert_F^2$.\\
 $\delta(K)$ & Statistical dimension $\mathbb E_G Q_K(G)$ with the cone held fixed.\\
 $m_0$, $r$, $\ell$ & Exposed and reserved row counts, $m_0+r=m$, and number of equations already imposed $0\le\ell\le m_0$.\\
@@ -7847,7 +7528,7 @@ $y,y',O,\bar f$ & Lists of eigenvalues, a Haar orthogonal matrix, and the averag
 $S_k,\ k_0,\ c,\ C_0,\ c_0$ & Sum of the $k$ largest entries, one comparison rank, partial-sum comparison factor, bound on $\lVert y\rVert_\infty$, and lower bound on $S_{k_0}(y')/d$.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.4.2}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}4.2\quad The same cut with a shifted probe}}\\*
 $i,\ \mathcal P_i(G),\ T_i(G)$ & Degree $i=2,3$, probe polynomial evaluated using $V=G/\sqrt d$, and the degree-$i$ Hermite component of $\sqrt d\,\mathcal P_i(G)$.\\
-$G',\ q,\ G_q$ & Independent copy of $G$, scalar mixing parameter, and normalized Gaussian mixture $(G+qG')/\sqrt{1+q^2}$. The regression holds for real $q$. The perturbation uses $0\le q\le1$.\\
+$G',\ q,\ G_q$ & Independent copy of $G$, scalar mixing parameter, and GOE probe $(G+qG')/\sqrt{1+q^2}$. The regression holds for real $q$. The perturbation uses $0\le q\le1$.\\
 $Z$ & Symmetric test matrix in the Hermite generating function.\\
 $\varsigma,\ G'_\varsigma$ & Choice of sign and perturbed second probe $G'+\varsigma\eta T_i(G')$ for the fixed test $i$.\\
 $W,\ F(q),\ \Lambda$ & Projection $\Pi_K(G+qG'_\varsigma)$, squared length $\lVert W\rVert_F^2$, and pairing $\langle W,G\rangle$. All three depend on $q$.\\
@@ -7911,12 +7592,12 @@ $W_j,R_j$ & Weighted matrices $W_j=d^{-1}\sum_i\beta_i^j(g_i g_i^\top-I_d)$ and 
 $t,c,s$, $H_t,\dot H_t$, $[M]_t$ & Angle, cosine and sine, interpolated matrix $cH+sW_1$, its derivative and conditional expectation of $M$ given $H_t$.\\
 $O_{L^p}(a)$ & Matrix with operator norm bounded in $L^p$ by $C_p a$ for each fixed $p\ge1$.\\
 $E_a,\partial_a$, $\mathcal D,\mathcal L$ & Orthonormal basis of $\mathbb S^d$, derivative in direction $E_a$, and operators $\mathcal D(M)=(2/d)\sum_a E_a\partial_a M$, $\mathcal L(M)=HM-\mathcal D(M)$.\\
-$P_2,P_3$ & Local polynomials $\mathcal L(H)$ and $\mathcal L(P_2)$ in the Gaussian probe.\\
+$P_2,P_3$ & Local polynomials $\mathcal L(H)$ and $\mathcal L(P_2)$ in the GOE probe.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.5.3}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}5.3\quad Integrating the comparison}}\\*
 $U_t$, $c_0,t_0$ & Corrected path starting at $p_w(H)$, cutoff $c_0=B^{2/3}$ and angle $t_0=\arccos c_0$.\\
 $J,\mathcal B_R$, $\operatorname{Tr}$ & Scaled Hessian $(2/d)\nabla^2 f(H_t)$, operator $X\mapsto(XR+RX)/2$ and trace of a linear operator on $\mathbb S^d$.\\
 $\mathcal A,C_1$ & Event $\|W_2\|_{\op}\le C_1B$ and its absolute constant.\\
-\multicolumn{2}{@{}l}{\hyperlink{subsection.5.4}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}5.4\quad Moments on the two halves of the Gaussian spectrum}}\\*
+\multicolumn{2}{@{}l}{\hyperlink{subsection.5.4}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}5.4\quad Moments on the two halves of the GOE spectrum}}\\*
 $u,\nu_{\rm sc}$ & Power of the positive or negative part of a scalar, and variance-one semicircle law.\\
 $z=x+\ii y$, $R,q,m(z)$ & Spectral parameter with $y=d^{-1/8}$, resolvent $(zI_d-H)^{-1}$, its expected normalized trace and the corresponding semicircle transform.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.5.5}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}5.5\quad The same two slopes suffice for the last block}}\\*
@@ -7936,8 +7617,8 @@ $\widehat D_{m_0}(4+\theta)$ & Unrestricted dimension that determines the leadin
 
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{6. Probabilistic ingredients}{notation-6}\hyperlink{section.6}{\large\sffamily\bfseries\color{ink}6\quad Probabilistic ingredients}}\\*
-\multicolumn{2}{@{}l}{\hyperlink{subsection.6.1}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}6.1\quad Gaussian traces and the starting cone}}\\*
-$H=\sqrt{2}\,V=\sqrt{2/d}\,G$ & Rescaled Gaussian matrix whose limiting empirical law has variance one.\\
+\multicolumn{2}{@{}l}{\hyperlink{subsection.6.1}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}6.1\quad GOE traces and the starting cone}}\\*
+$H=\sqrt{2}\,V=\sqrt{2/d}\,G$ & Rescaled GOE matrix whose limiting empirical law has variance one.\\
 $i,j,k,l$, $\delta_{ik}$ & Entry indices and the Kronecker delta in the covariance of $H_{ij}$ and $H_{kl}$.\\
 $n,j,k$ & Powers in trace moments, the splitting index in the recursion and the order of a norm moment.\\
 $\bar m_n$, $m_n^{\mathrm{sc}}$ & Finite-dimensional mean $\mathbb E\tau H^n$ and the corresponding variance-one semicircle moment.\\
@@ -7953,14 +7634,14 @@ $z,w$, $R,R_t$ & Formal variables and matrix series $(I-zH+z^2 I)^{-1}$ and $(I-
 $\mathcal M_{\mathrm{sc}}$ & Expected normalized trace $\mathbb E\tau(RR_t)$ generating mixed moments in the polynomial basis.\\
 $dH,dH(t)$ & Matrix differentials used to differentiate the generating series.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.6.3}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}6.3\quad One comparison for two orders of play}}\\*
-$n,i$, $A_i=A_i(0)$, $\Gamma_i$ & Number of rows, row index, centered rank-one row and independent standard symmetric Gaussian row.\\
+$n,i$, $A_i=A_i(0)$, $\Gamma_i$ & Number of rows, row index, centered rank-one row and independent GOE matrix.\\
 $\mathcal A,\mathcal G$ & Maps sending $X$ to the vectors of Frobenius pairings with the $A_i$ or the $\Gamma_i$.\\
 $\mathcal X,\mathcal Y$, $X,Y,Z$, $y$ & Matrix and vector strategy sets, matrix indices in $\mathcal X$ and the weight vector in $\mathcal Y$.\\
 $\Lambda,b$ & Bounds $\sqrt d\,\Vert X\Vert_{\mathrm{op}}\le\Lambda$ and $\Vert y\Vert_\infty\le b$.\\
 $\boldsymbol\eta$, $\psi(X,y)$ & Additive measurement offset and general deterministic offset in the scalar payoff.\\
 $\mathsf v(\mathcal A),\mathsf v(\mathcal G)$ & Unsmoothed game values for the same choice of which variable is minimized first.\\
 $N,\lambda$ & Product of the two finite cardinalities and smoothing parameter for the extrema.\\
-$u=(u_{iX})$, $u(t)$ & Measurement array and its interpolation from Gaussian to rank-one measurements as $t$ goes from zero to one.\\
+$u=(u_{iX})$, $u(t)$ & Measurement array and its interpolation from GOE to rank-one measurements as $t$ goes from zero to one.\\
 $F(u)$, $F_{iX}$, $F_{iX,iY}$, $F_{iX,iY,iZ}$ & Smoothed game and its partial derivatives in array coordinates.\\
 $j,k$, $p_j$, $q_{k\mid j}$, $\pi_u$ & Outer and inner choices, outer and conditional inner probabilities, and joint Gibbs law formed using the full array.\\
 $f_j$, $s$ & Inner smooth extremum at choice $j$ and the sign of the outer smooth extremum.\\
@@ -8044,28 +7725,11 @@ $\rho$, $v$, $u'$ & Parameter grid mesh, nearest vertex and reflection $2v-u$ in
 $Z_\star$, $A$, $\varepsilon$ & Surplus $Z_d(n_\star)$, half-length of the interval for $t$ and margin for the sign tests.\\
 
 \noalign{\vskip 6pt}
-\multicolumn{2}{@{}l}{\pdfbookmark[2]{A. Standard analytic tools}{notation-A}\hyperlink{appendix.A}{\large\sffamily\bfseries\color{ink}A\quad Standard analytic tools}}\\*
-\multicolumn{2}{@{}l}{\hyperlink{subsection.A.1}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}A.1\quad Matrix norms}}\\*
-$M_i,p_i$, $k$ & Compatible matrix factors, their Schatten exponents and the number of factors.\\
-$M,N$, $\sigma_j(M)$ & Matrix, dual test matrix and singular values of $M$.\\
-$U_M,\Sigma_M,V_M$ & Left singular vectors, diagonal singular values and right singular vectors of the thin singular-value decomposition.\\
-\multicolumn{2}{@{}l}{\hyperlink{subsection.A.2}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}A.2--A.3\quad Gaussian calculus and quadratic forms}}\\*
-$Z$, $Z_i$, $k$, $\delta_{ij}$ & Standard Gaussian vector, its coordinates, dimension and the Kronecker delta.\\
-$f$, $\partial_i,\partial_{ij},\nabla,\Delta$ & Test function, first and second partial derivatives, gradient and Laplacian.\\
-$\gamma$, $P_t$, $\phi$ & Standard Gaussian measure, Ornstein--Uhlenbeck semigroup at time $t$, and a positive function in the entropy calculation.\\
-$\operatorname{Ent}_\gamma$, $\Lambda(s)$ & Entropy under $\gamma$ and the centered log moment generating function at parameter $s$.\\
-$\operatorname{Lip}(f)$, $\operatorname{Lip}_E(f)$ & Lipschitz bounds globally and on the good set $E$.\\
-$\widetilde f$, $x_0$, $G_\star$ & Extension of the restricted function, an anchor in $E$ and a matrix anchor used for the probe.\\
-$x,y,v$ & Projection inputs or variational competitors and the increment for differentiation.\\
-$M$, $\lambda_j$, $s,t$ & Symmetric coefficient of a quadratic form, eigenvalues, exponential parameter and deviation threshold.\\
-\multicolumn{2}{@{}l}{\hyperlink{subsection.A.4}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}A.4\quad Nets, width and majorization}}\\*
-$T$, $\epsilon$, $N$, $x_i$ & Set in a Euclidean ball, mesh or separation, packing size and packed points.\\
-$P$, $n,d$, $v$ & Gaussian design with $n$ rows and $d$ columns, and a unit vector in the design norm estimate.\\
-$\mathcal I$, $X_i,Y_i$, $\Delta$ & Index set, two centered Gaussian processes, and covariance of $Y$ minus covariance of $X$.\\
-$F_\lambda(z)$, $\lambda$ & Smooth maximum on a vector $z$ and its positive smoothing parameter.\\
-$u,v$, $g$, $H$ & Sphere indices, a standard Gaussian vector and the normalized symmetric probe for the operator norm bound.\\
-$Z$, $z_i$ & Standard Gaussian in the space of $T$ and independent scalar Gaussians for the separated-point comparison.\\
-$x,y$, $v^\downarrow$, $\pi$, $F$ & Decreasing lists, decreasing rearrangement of the test vector, permutation and symmetric convex function.\\
+\multicolumn{2}{@{}l}{\pdfbookmark[2]{A. Gaussian estimates}{notation-A}\hyperlink{appendix.A}{\large\sffamily\bfseries\color{ink}A\quad Gaussian estimates}}\\*
+$Z$, $L$, $t$ & Standard Gaussian vector, Lipschitz constant and deviation threshold.\\
+$K$, $Q_K$, $\delta$ & Closed convex cone, squared projection length and its Gaussian mean.\\
+$M$, $Y$ & Symmetric coefficient matrix and centered quadratic form $Z^\top MZ-\tr M$.\\
+$G$, $H$ & GOE probe and its rescaling $H=\sqrt{2/d}\,G$ with off-diagonal variance $1/d$.\\
 
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{B. Spectrum of ellipsoid fits}{notation-B}\hyperlink{appendix.B}{\large\sffamily\bfseries\color{ink}B\quad Spectrum of ellipsoid fits}}\\*

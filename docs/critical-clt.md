@@ -54,8 +54,10 @@ At level four write $K_\ell=K_\ell(4)$ and $D_\ell=D_\ell(4)$.
 For $d>4$ a [nonzero member of $K_m$](signed-angular-sections.md) gives a fit by
 rescaling. To exclude a fit we must allow every level and remove the cap.
 
-For an independent standard Gaussian matrix $G$ in the symmetric Frobenius
-space, put
+Independently of the sample, draw $G\sim\mathrm{GOE}_d$ from the Gaussian
+orthogonal ensemble. In the Frobenius normalization the entries on and
+above the diagonal are independent, with variance $1$ on the diagonal
+and $1/2$ above it. Put
 
 $$
 Q_K(G)=\|\Pi_K G\|_F^2,\qquad

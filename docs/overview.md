@@ -118,8 +118,9 @@ $$
 |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|\le
 \frac{\log N}{\lambda}+5952\,\frac{\lambda^2 b\Lambda^3}{\sqrt d},\qquad \lambda>0.
 $$
-Here $\mathcal A$ uses centered rank-one rows and $\mathcal G$ uses Gaussian
-rows. Lean’s [`finite_comparison`](../Ellipsoid/CLT/separator_transfer.lean)
+Here $\mathcal A$ uses centered rank-one rows and
+$(\mathcal G X)_i=\operatorname{tr}(\Gamma_i X)$ for independent
+[GOE matrices](critical-clt.md) $\Gamma_i$. Lean’s [`finite_comparison`](../Ellipsoid/CLT/separator_transfer.lean)
 uses $K,\varepsilon,\beta$ for $\Lambda,b,\lambda$, respectively.
 The [one-sided smoothing inequalities](../Ellipsoid/CLT/game_discrete.lean)
 charge the entropy term once. The [third derivatives](../Ellipsoid/CLT/game_derivatives.lean)

@@ -51,7 +51,7 @@
       }
     },
     "sec:single": {
-      "lead": "Each new equation reveals the next matryoshka doll inside the current cone. How much smaller is it? Comparing projection energies before and after the cut gives both the mean loss of statistical dimension and the change in the characteristic function.",
+      "lead": "Each new equation reveals the next matryoshka doll inside the current cone. How much smaller is it? Project the same GOE matrix G onto both cones and compare the energies. We use the Gaussian orthogonal ensemble with diagonal variance 1 and off-diagonal variance 1/2.",
       "paths": {
         "Expanding the transform": [
           "lem:ray-transform",
@@ -109,7 +109,7 @@
       }
     },
     "sec:spectral": {
-      "lead": "Interpolate the expected support of a signed sum directly with that of a Gaussian matrix. Two polynomial corrections account for the third and fourth moments of the weights. The resulting estimate controls both signs of the surplus.",
+      "lead": "Interpolate the expected support of a signed sum directly with that of a GOE matrix. Two polynomial corrections account for the third and fourth moments of the weights. The resulting estimate controls both signs of the surplus.",
       "paths": {
         "Comparing expected support": [
           "lem:signed-velocity",
@@ -138,7 +138,7 @@
       }
     },
     "sec:probability": {
-      "lead": "The Gaussian positive part supplies the initial fluctuation. Comparing games in both orders of play rules out narrow families of candidate fits and controls the large coordinates of separators.",
+      "lead": "The positive part of a GOE matrix supplies the initial fluctuation. Comparing games in both orders of play rules out narrow families of candidate fits and controls the large coordinates of separators.",
       "paths": {
         "Starting the fluctuation": [
           "lem:gaussian-traces",
@@ -177,7 +177,7 @@
       }
     },
     "sec:assembly": {
-      "lead": "Iterate the one-cut estimate until the reserved block. The accumulated drift gives the correction κd, and the variance drops by 1/2. Removing the auxiliary Gaussian probe proves the surplus law stated in Section 1.",
+      "lead": "Iterate the one-cut estimate until the reserved block. The accumulated drift gives the correction κd, and the variance drops by 1/2. Removing the auxiliary GOE probe proves the surplus law stated in Section 1.",
       "paths": {
         "Controlling the accumulated error": [
           "lem:one-cut",
@@ -226,24 +226,21 @@
       }
     },
     "sec:standard": {
-      "lead": "The appendix collects the normalization conventions and analytic estimates used throughout the proof. Follow a result to see which arguments use it.",
+      "lead": "These four Gaussian estimates use the normalizations of the paper. Each entry links to the proof in the literature and lists the results that use it.",
       "paths": {
-        "Projection concentration": [
-          "lem:gaussian-ibp",
+        "Removing the GOE probe": [
           "prop:gaussian-functional-inequalities",
           "cor:projection-concentration",
           "prop:surplus-clt"
         ],
-        "Matrix norm control": [
-          "lem:gaussian-ibp",
-          "lem:gaussian-increment-comparison",
+        "Bounding the cost of a reference direction": [
+          "lem:quadratic-forms",
+          "lem:reference-cost",
+          "prop:surplus-fit"
+        ],
+        "Controlling high moments": [
           "cor:goe-norm",
           "lem:gaussian-traces"
-        ],
-        "Controlling the design": [
-          "lem:euclidean-nets",
-          "cor:gaussian-design-bounds",
-          "prop:uniform-support"
         ]
       }
     },
@@ -369,14 +366,17 @@
       "summary": "For sets containing zero of radius at most h⁴, support differs from its fixed-weight mean by o(h√r) with high probability, uniformly over unit y with √d‖y‖∞ ≤ 1. In the level-four lower bound, a disjoint heavy part costs at most its absolute mass plus o(h√r).",
       "idea": "Concentrate the support on a net of light weights. For the lower bound, condition on the heavy rows and group neighboring sorted weights. One supporting functional for each grouped profile controls the shift.",
       "needs": [
-        "cor:gaussian-design-bounds",
-        "lem:lipschitz-extension",
         "prop:gaussian-functional-inequalities",
         "lem:quadratic-forms"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Spectral.binMean_jensen",
         "EllipsoidFitting.CriticalCLT.Spectral.support_fine"
+      ],
+      "sources": [
+        "Ellipsoid/CLT/support_extension.lean",
+        "Ellipsoid/CLT/support_design.lean",
+        "Ellipsoid/Library/tighter/chi_square_norm.lean"
       ]
     },
     "lem:reference-cost": {
@@ -461,7 +461,7 @@
     },
     "lem:ray-transform": {
       "summary": "The change in the characteristic function after one cut is a weighted integral along two rays, up to an error from rays still descending at the cutoff.",
-      "idea": "Minimize the projection energy along the row direction. Translating the Gaussian probe lets us invert the positive part of the speed by Fourier analysis.",
+      "idea": "Minimize the projection energy along the row direction. Translating the GOE probe lets us invert the positive part of the speed by Fourier analysis.",
       "needs": [
         "cor:cut-residual",
         "cor:projection-concentration"
@@ -567,14 +567,15 @@
       "summary": "For squared projection energy Q in dimension n, Gaussian integration by parts gives E[(‖G‖² − n)f(Q)] = 2E[Q f′(Q)].",
       "idea": "Apply the identity to the oscillating phase divided by Q, with a cutoff near zero. This turns the centered probe energy into the variance correction for one row.",
       "needs": [
-        "lem:gaussian-ibp",
         "cor:projection-concentration"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar"
       ],
       "sources": [
-        "Ellipsoid/CLT/row_radial_stein.lean"
+        "Ellipsoid/CLT/row_radial_stein.lean",
+        "Ellipsoid/Library/tighter/gordon_stein.lean",
+        "Ellipsoid/CLT/stein.lean"
       ]
     },
     "lem:mixed-trace-identity": {
@@ -603,9 +604,7 @@
       "idea": "Concentrate the projection-dependent traces using Lipschitz bounds. A covering estimate for all feasible directions controls the other two traces at once.",
       "needs": [
         "cor:projection-concentration",
-        "lem:lipschitz-extension",
         "prop:gaussian-functional-inequalities",
-        "lem:sudakov",
         "cor:goe-norm",
         "cor:cut-residual"
       ],
@@ -634,13 +633,12 @@
     },
     "lem:directional-traces": {
       "summary": "For a fixed cone with δ ≥ d, the pairing of √d times the centered power Vⁿ with any unit direction is at most Cⁿ√δ in absolute value, with high probability for all n ≥ 1.",
-      "idea": "Compare the rotation average with Gaussian support and concentrate the supremum over directions. The resulting bound allows the projected direction to depend on the probe.",
+      "idea": "Compare the rotation average with the expected support at a GOE matrix and concentrate the supremum over directions. The resulting bound allows the projected direction to depend on the probe.",
       "needs": [
         "lem:invariant-support-order",
         "cor:cut-residual",
         "lem:gaussian-traces",
-        "prop:gaussian-functional-inequalities",
-        "lem:lipschitz-extension"
+        "prop:gaussian-functional-inequalities"
       ],
       "lean": [],
       "sources": [
@@ -649,15 +647,17 @@
       ]
     },
     "lem:invariant-support-order": {
-      "summary": "For centered spectra, ordering sums of the largest eigenvalues orders the rotation averages of any support function. A bounded spectrum can thus be compared with a centered Gaussian spectrum.",
-      "idea": "Majorization gives the comparison. The second moment and operator norm bound the sum of positive Gaussian eigenvalues from below. Concavity extends this bound to every rank.",
+      "summary": "For centered spectra, ordering sums of the largest eigenvalues orders the rotation averages of any support function. A bounded spectrum can thus be compared with a centered GOE spectrum.",
+      "idea": "Rado’s theorem puts the smaller spectrum in the convex hull of permutations of the larger one. The second moment and operator norm bound the sum of positive GOE eigenvalues from below. Concavity extends this bound to every rank.",
       "needs": [
-        "lem:majorization",
         "lem:gaussian-traces",
         "cor:goe-norm"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Spectral.support_comparison"
+      ],
+      "sources": [
+        "Ellipsoid/CLT/majorization.lean"
       ]
     },
     "lem:hermite-regression": {
@@ -673,7 +673,7 @@
       ]
     },
     "lem:shifted-energy-band": {
-      "summary": "Inside the width band, the shifted energy is close to (1 + q²)R. Its projection has inner product comparable to R with the original Gaussian probe.",
+      "summary": "Inside the width band, the shifted energy is close to (1 + q²)R. Its projection has inner product comparable to R with the original GOE probe.",
       "idea": "Uniform directional tests bound the change in support. Vary the coefficient of the original probe and use two secant slopes to bound the inner product from both sides.",
       "needs": [
         "lem:directional-traces",
@@ -686,8 +686,8 @@
       ]
     },
     "lem:shifted-cut": {
-      "summary": "Up to a controlled error, the mean truncated loss is at least the good-event average of the shifted energy divided by its Gaussian pairing. The second moment is O((log d)²).",
-      "idea": "Translate only the original Gaussian probe. The change of variables in the ray integral now produces the ratio of the energy to the pairing.",
+      "summary": "Up to a controlled error, the mean truncated loss is at least the good-event average of the shifted energy divided by its pairing with the GOE probe. The second moment is O((log d)²).",
+      "idea": "Translate only the original GOE probe. The change of variables in the ray integral now produces the ratio of the energy to the pairing.",
       "needs": [
         "lem:shifted-energy-band",
         "lem:directional-traces",
@@ -801,7 +801,7 @@
       ]
     },
     "cor:bulk-projection-proximity": {
-      "summary": "In the bulk, the two projections of a common Gaussian probe are typically within O(√(d/η)) in Frobenius norm if both endpoints and the midpoint satisfy the width band.",
+      "summary": "In the bulk, the two projections of a common GOE probe are typically within O(√(d/η)) in Frobenius norm if both endpoints and the midpoint satisfy the width band.",
       "idea": "All three energies concentrate near the same reference dimension. The gain from mixing the endpoints therefore leaves little room for their projections to differ.",
       "needs": [
         "lem:midpoint-projection",
@@ -860,7 +860,6 @@
       "summary": "If a unit matrix lies within distance e of a capped direction, its third and fourth absolute trace moments are O(1/√d + e³) and O(1/d + e⁴).",
       "idea": "Use Schatten norms for the first few projected factors of each matrix product. This controls the log determinant even with a large top eigenvalue.",
       "needs": [
-        "lem:schatten",
         "lem:log-determinant"
       ],
       "lean": [],
@@ -904,14 +903,13 @@
       ]
     },
     "lem:rotated-traces": {
-      "summary": "For the positive part of a rotated Gaussian probe, the leading correction polynomial is z²Fₐ for every allowed angle. Each coefficient differs from its limit by O(ε/p_*⁶) outside an exponentially small event.",
+      "summary": "For the positive part of a rotated GOE probe, the leading correction polynomial is z²Fₐ for every allowed angle. Each coefficient differs from its limit by O(ε/p_*⁶) outside an exponentially small event.",
       "idea": "Average the first four traces over the independent component. The substitution t = s/p_* fixes the parallel component at 2s. Moments of the positive half of the semicircle determine the remaining coefficients.",
       "needs": [
         "lem:integrated-correction",
         "cor:quantile-control",
         "prop:gaussian-functional-inequalities",
-        "cor:goe-norm",
-        "lem:lipschitz-extension"
+        "cor:goe-norm"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Level.angularProfile_integral"
@@ -940,12 +938,11 @@
       ]
     },
     "prop:spectral-support-comparison": {
-      "summary": "For signed unit weights with √d‖w‖∞ ≤ B, a cubic polynomial of a Gaussian probe approximates the mean support of the traceless sum. The error is at most C(B⁷ᐟ³ + B log(1/B)|ω₃|) times the uncorrected Gaussian mean support.",
+      "summary": "For signed unit weights with √d‖w‖∞ ≤ B, a cubic polynomial of a GOE probe approximates the mean support of the traceless sum. The error is at most C(B⁷ᐟ³ + B log(1/B)|ω₃|) times the mean support at the original GOE probe.",
       "idea": "Average over rotations to control changes in support by the operator norm. Polynomial corrections cancel the leading conditional derivative until cos t = B²ᐟ³. Convexity controls the last part of the path.",
       "needs": [
         "lem:invariant-support-order",
-        "lem:signed-velocity",
-        "lem:gaussian-ibp"
+        "lem:signed-velocity"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Spectral.support_comparison",
@@ -972,9 +969,7 @@
       "idea": "Integrate by parts repeatedly in the Gaussian rows and the independent probe. Each extra power of a weight reduces the remainder. A net of quadratic forms gives the operator norm estimates.",
       "needs": [
         "lem:quadratic-forms",
-        "lem:euclidean-nets",
-        "cor:goe-norm",
-        "lem:gaussian-ibp"
+        "cor:goe-norm"
       ],
       "formalNote": "The related formal expansion obtains the polynomial corrections by spectral transport. The conditional derivative belongs to the interpolation proof in the manuscript."
     },
@@ -982,10 +977,8 @@
       "summary": "For either sign, each fixed positive moment of the positive part of ±H agrees with its semicircle value to order d⁻¹ᐟ¹⁶ in expectation and outside an event of exponentially small probability.",
       "idea": "Gaussian integration by parts and the Poincaré inequality control the resolvent at height d⁻¹ᐟ⁸. Remove the smoothing and use Gaussian concentration on a ball in operator norm.",
       "needs": [
-        "lem:gaussian-ibp",
         "prop:gaussian-functional-inequalities",
-        "cor:goe-norm",
-        "lem:lipschitz-extension"
+        "cor:goe-norm"
       ],
       "lean": [],
       "sources": [
@@ -1020,7 +1013,7 @@
       ]
     },
     "lem:shifted-support": {
-      "summary": "The two spectral slopes give a lower bound for the mean support of the corrected Gaussian probe. When both moment corrections are O(h), the mean agrees with √δ to relative error o(h).",
+      "summary": "The two spectral slopes give a lower bound for the mean support of the polynomial perturbation of the GOE probe. When both moment corrections are O(h), the mean agrees with √δ to relative error o(h).",
       "idea": "Keep the unperturbed maximizing direction for the lower bound. For the upper bound, Gaussian regression and convexity interpolate between the four signed perturbations.",
       "needs": [
         "prop:shifted-energy-transport",
@@ -1082,13 +1075,11 @@
       "formalNote": "The Lean proof starts with independent Gaussian weights and transfers the estimate by interpolation. Uniform concentration in the manuscript allows the weights to depend directly on their own rows."
     },
     "lem:gaussian-traces": {
-      "summary": "With high probability, the normalized trace of every power Hⁿ differs from the corresponding semicircle moment by at most Cⁿ log(d)/d.",
-      "idea": "Pairing Gaussian entries recovers the semicircle moment recursion. Concentration controls the first log d powers, and an operator norm bound controls the rest.",
+      "summary": "For H = √(2/d) G with G drawn from the GOE, the normalized trace of every power Hⁿ differs from the corresponding semicircle moment by at most Cⁿ log(d)/d with high probability.",
+      "idea": "Pairing GOE entries recovers the semicircle moment recursion. Concentration controls the first log d powers, and an operator norm bound controls the rest.",
       "needs": [
         "cor:goe-norm",
-        "lem:gaussian-ibp",
-        "prop:gaussian-functional-inequalities",
-        "lem:lipschitz-extension"
+        "prop:gaussian-functional-inequalities"
       ],
       "lean": [],
       "sources": [
@@ -1097,7 +1088,7 @@
       ]
     },
     "lem:initial-cap": {
-      "summary": "The PSD cone has statistical dimension d(d + 1)/4. The initial eigenvalue cap changes the Gaussian projection only with exponentially small probability.",
+      "summary": "The PSD cone has statistical dimension d(d + 1)/4. The initial eigenvalue cap changes the projection of a GOE matrix only with exponentially small probability.",
       "idea": "Projection keeps the positive eigenvalues of G. Concentration of their squared sum and a bound on the largest eigenvalue put this projection inside the cap.",
       "needs": [
         "cor:projection-concentration",
@@ -1113,9 +1104,8 @@
     },
     "prop:initial-fluctuation": {
       "summary": "Subtract d(d + 1)/4 from the initial projection energy and divide by d. With or without the cap, the limit is centered Gaussian with variance 1/4 + 4/π².",
-      "idea": "Interpolate between independent and identical Gaussian matrices. The overlap of their positive parts determines the differential equation for the characteristic function.",
+      "idea": "Interpolate between independent and identical GOE matrices. The overlap of their positive parts determines the differential equation for the characteristic function.",
       "needs": [
-        "lem:gaussian-ibp",
         "lem:semicircle-overlap",
         "lem:positive-part-coefficients",
         "lem:initial-cap"
@@ -1125,11 +1115,10 @@
       ]
     },
     "lem:semicircle-overlap": {
-      "summary": "For Gaussian matrices with correlation t, the limiting normalized overlap of degree-j and degree-k semicircle polynomials is tʲ if j = k and zero otherwise.",
+      "summary": "For two GOE matrices with correlation t, the limiting normalized overlap of degree-j and degree-k semicircle polynomials is tʲ if j = k and zero otherwise.",
       "idea": "Gaussian integration by parts gives the generating function for these overlaps. Polynomial approximation extends the formula to positive parts uniformly in t.",
       "needs": [
-        "lem:gaussian-traces",
-        "lem:gaussian-ibp"
+        "lem:gaussian-traces"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.initialEnergyCLT"
@@ -1165,11 +1154,10 @@
       ]
     },
     "prop:rank-one-minimax-detail": {
-      "summary": "For either order of play, replacing centered rank-one measurements by Gaussian ones changes the expected game value by at most C(log(N)/λ + λ²Λ³b/√d) for N strategy pairs.",
+      "summary": "For either order of play, replacing centered rank-one measurements by GOE measurements changes the expected game value by at most C(log(N)/λ + λ²Λ³b/√d) for N strategy pairs.",
       "idea": "Smooth the extrema and interpolate all rows at once. The covariance terms cancel, leaving third derivatives controlled by the common probability law.",
       "needs": [
-        "lem:common-gibbs-third",
-        "lem:gaussian-ibp"
+        "lem:common-gibbs-third"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Offset.Lift.compare",
@@ -1180,19 +1168,19 @@
       "summary": "The comparison extends to compact strategy sets with a fixed or independent offset. The smoothing cost is O(d² log(d)/λ).",
       "idea": "Condition on the offset and use fine finite nets in the two unit balls. A first-moment bound on the offset makes the rounding error vanish.",
       "needs": [
-        "prop:rank-one-minimax-detail",
-        "lem:euclidean-nets"
+        "prop:rank-one-minimax-detail"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Separator.Soft.smooth_comparison"
+      ],
+      "sources": [
+        "Ellipsoid/Library/tighter/exact_lighttail.lean"
       ]
     },
     "lem:gaussian-array-comparison-detail": {
       "summary": "For Gaussian arrays with matching covariances within each row, larger covariances between rows increase the minimum of row maxima in stochastic order.",
       "idea": "Smooth the row maxima and interpolate the covariances. Mixed derivatives across rows are nonnegative, and finite nets extend the result to continuous games on compact sets.",
-      "needs": [
-        "lem:gaussian-ibp"
-      ],
+      "needs": [],
       "lean": [],
       "sources": [
         "Ellipsoid/Library/tighter/gordon_minmax.lean"
@@ -1216,8 +1204,6 @@
       "summary": "A rank-one game concentrates about its mean on a scale of order b√n or Λ, set by the largest allowed weight b or the scaled operator norm bound Λ.",
       "idea": "Bound the payoff gradient on a common high-probability set and extend the game to a Lipschitz function. The cost of leaving that set is paid once across many games.",
       "needs": [
-        "cor:gaussian-design-bounds",
-        "lem:lipschitz-extension",
         "prop:gaussian-functional-inequalities"
       ],
       "lean": [
@@ -1230,8 +1216,7 @@
       "needs": [
         "lem:spectral-grouping",
         "lem:fixed-head-escape",
-        "lem:game-concentration",
-        "cor:gaussian-design-bounds"
+        "lem:game-concentration"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Offset.adequate_loss_tail"
@@ -1256,9 +1241,7 @@
     "lem:spectral-grouping": {
       "summary": "A compact family of unit matrices can be covered by groups with fixed approximate spectral heads. The remaining parts have small operator norm and almost no increase in width.",
       "idea": "Cover eigenvector frames and eigenvalue lists together. Keeping all admissible frames preserves compactness at repeated eigenvalues.",
-      "needs": [
-        "lem:euclidean-nets"
-      ],
+      "needs": [],
       "lean": [],
       "sources": [
         "Ellipsoid/CLT/offset_spectral.lean",
@@ -1266,7 +1249,7 @@
       ]
     },
     "cor:history-escape": {
-      "summary": "Suppose one Gaussian probe selects a family of candidates and another certifies a width gap. For most row histories, the probability that any candidate meets the fitted cone is exponentially small.",
+      "summary": "Suppose one GOE probe selects a family of candidates and another certifies a width gap. For most row histories, the probability that any candidate meets the fitted cone is exponentially small.",
       "idea": "Condition on the first probe and turn the second probe’s bound into a mean width estimate. Escape excludes any candidate satisfying all the row equations.",
       "needs": [
         "thm:rank-one-escape",
@@ -1281,9 +1264,7 @@
       "summary": "The nuclear norm of one off-diagonal block is at most Cd³ᐟ²‖v‖₂ for every v. On at most K_sp = ⌈10d F_d² log d⌉ coordinates it is at least d‖v‖₁/A×, where A× = C F_d log d and F_d = h⁻¹².",
       "idea": "Condition on one column block and apply Gaussian concentration on a net. For the sparse lower bound, isolate the largest weights and use either their row inner products or the conditional Gaussian norm of the remainder.",
       "needs": [
-        "lem:schatten",
         "prop:gaussian-functional-inequalities",
-        "lem:euclidean-nets",
         "lem:quadratic-forms"
       ],
       "lean": [
@@ -1308,8 +1289,7 @@
       "idea": "Test the separator on off-diagonal contractions to control its block norm. Repeatedly remove the largest entry. The remaining squared norm decreases geometrically, and the bound on the head mass forces the procedure to stop before the cutoff.",
       "needs": [
         "lem:block-bounds",
-        "lem:quadratic-forms",
-        "lem:schatten"
+        "lem:quadratic-forms"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Separator.spread_high_probability",
@@ -1324,7 +1304,7 @@
     },
     "lem:head-constrained-width": {
       "summary": "With high probability, capped unit directions satisfying any prescribed set of at most K_sp level-four equations have Gaussian width at least d/2 − o(dh²).",
-      "idea": "Add 2d⁻³ᐟ⁴ times the identity to the normalized positive part of a Gaussian probe. A smaller traceless correction solves the selected equations while preserving positivity and the cap. Normalization costs little width.",
+      "idea": "Add 2d⁻³ᐟ⁴ times the identity to the normalized positive part of a GOE probe. A smaller traceless correction solves the selected equations while preserving positivity and the cap. Normalization costs little width.",
       "needs": [
         "lem:initial-cap",
         "lem:quadratic-forms",
@@ -1439,49 +1419,23 @@
       ],
       "lean": []
     },
-    "lem:schatten": {
-      "summary": "Schatten norms control products of matrices, and duality pairs the nuclear norm with the operator norm.",
-      "idea": "Apply Hölder’s inequality to matrix factors. Singular vectors give a test matrix attaining the dual norm.",
-      "needs": [],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/CLT/level_probe_frob.lean"
-      ]
-    },
-    "lem:gaussian-ibp": {
-      "summary": "For a standard Gaussian vector, a coordinate multiplying a test function inside an expectation can be replaced by the corresponding derivative.",
-      "idea": "Integrate against the derivative of the Gaussian density. Repeating this identity handles correlations and matrix trace products.",
-      "needs": [],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/Library/tighter/gordon_stein.lean",
-        "Ellipsoid/CLT/stein.lean"
-      ]
-    },
     "prop:gaussian-functional-inequalities": {
-      "summary": "The mean squared gradient bounds the variance of a Gaussian functional. A global Lipschitz bound gives a Gaussian tail around its mean.",
-      "idea": "Gaussian integration by parts along the Ornstein–Uhlenbeck semigroup gives the variance and entropy bounds. Apply the entropy bound to an exponential.",
-      "needs": [
-        "lem:gaussian-ibp"
-      ],
+      "summary": "For a standard Gaussian vector Z, the variance of f(Z) is at most the mean squared norm of its gradient. If f is L-Lipschitz, either tail at distance t from the mean is at most exp(−t²/(2L²)).",
+      "idea": "Apply the concentration bound to f and −f for the two tails. In the space of symmetric matrices, use Frobenius coordinates for the GOE probe.",
+      "needs": [],
       "lean": [],
       "sources": [
         "Ellipsoid/Library/roadmap/gaussian_poincare.lean",
         "Ellipsoid/Library/tighter/gordon_escape_tis.lean"
-      ]
-    },
-    "lem:lipschitz-extension": {
-      "summary": "A function that is Lipschitz on a good set has a global extension with the same Lipschitz bound. Second moments control how much the extension changes its mean.",
-      "idea": "Take the infimum of the values on the good set plus a distance penalty. Cauchy–Schwarz bounds the contribution from its complement.",
-      "needs": [],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/CLT/support_extension.lean"
-      ]
+      ],
+      "references": {
+        "van Handel, Corollary 2.27": "https://web.math.princeton.edu/~rvan/APC550.pdf#page=37",
+        "Theorem 3.25": "https://web.math.princeton.edu/~rvan/APC550.pdf#page=72"
+      }
     },
     "cor:projection-concentration": {
-      "summary": "Projection is nonexpansive. For a Gaussian probe the variance of its squared projection length is at most four times the statistical dimension of the cone.",
-      "idea": "The projection energy has gradient twice the projection. The Gaussian variance bound applies to this energy, and the projection length itself is 1-Lipschitz.",
+      "summary": "For a closed convex cone K of statistical dimension δ, the projection energy has gradient twice the projection and variance at most 4δ. The mean projection length lies between √(max(δ − 1, 0)) and √δ.",
+      "idea": "Projection is nonexpansive, so the variance of the projection length is at most one. Its second moment is δ.",
       "needs": [
         "prop:gaussian-functional-inequalities"
       ],
@@ -1489,89 +1443,42 @@
       "sources": [
         "Ellipsoid/CLT/cone_loss.lean",
         "Ellipsoid/CLT/pilot_concentration.lean"
-      ]
+      ],
+      "references": {
+        "Amelunxen et al., (B.3)": "https://arxiv.org/pdf/1303.6672#page=36",
+        "Fact C.3": "https://arxiv.org/pdf/1303.6672#page=40",
+        "McCoy and Tropp, proof of Theorem 4.5": "https://arxiv.org/pdf/1308.5265#page=8"
+      }
     },
     "lem:quadratic-forms": {
-      "summary": "The Frobenius norm sets the fluctuation scale of a centered Gaussian quadratic form. Its operator norm controls the large-deviation tail.",
-      "idea": "Diagonalize the matrix to obtain a product formula for the moment generating function. Optimize the exponential bound in the two regimes.",
+      "summary": "For a standard Gaussian vector Z and a fixed symmetric matrix M, the centered quadratic form ZᵀMZ − tr M has variance twice the squared Frobenius norm of M. The Frobenius norm controls moderate deviations and the operator norm controls larger ones.",
+      "idea": "Apply the tail estimate conditionally when M depends on data independent of Z. Integration gives fixed moments at the Frobenius scale.",
       "needs": [],
       "lean": [],
       "sources": [
         "Ellipsoid/Library/tighter/quadratic_form.lean",
         "Ellipsoid/Library/tighter/quadratic_form_matrix.lean"
-      ]
-    },
-    "lem:euclidean-nets": {
-      "summary": "A Euclidean ball has a finite net whose size is controlled by the radius, the mesh and the dimension.",
-      "idea": "Pack disjoint smaller balls around separated points and compare their total volume with that of a slightly larger ball.",
-      "needs": [],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/Library/tighter/exact_lighttail.lean"
-      ]
-    },
-    "cor:gaussian-design-bounds": {
-      "summary": "A tall standard Gaussian matrix has operator norm of order the square root of its row count with exponentially high probability. Row lengths admit a separate uniform bound.",
-      "idea": "Control each direction by the Gaussian quadratic-form estimate and take a union bound over a net of the sphere.",
-      "needs": [
-        "lem:quadratic-forms",
-        "lem:euclidean-nets"
       ],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/CLT/support_design.lean",
-        "Ellipsoid/Library/tighter/chi_square_norm.lean"
-      ]
-    },
-    "lem:gaussian-increment-comparison": {
-      "summary": "Among two centered Gaussian processes on the same finite index set, larger mean squared increments give a larger expected maximum.",
-      "idea": "Smooth the maximum and interpolate between the processes. Integration by parts expresses the derivative in terms of increment differences.",
-      "needs": [
-        "lem:gaussian-ibp"
-      ],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/Library/tighter/gordon_kahane.lean",
-        "Ellipsoid/CLT/empirical_slepian.lean"
-      ]
+      "references": {
+        "Rudelson and Vershynin, Theorem 1.1": "https://arxiv.org/pdf/1306.2872#page=2"
+      }
     },
     "cor:goe-norm": {
-      "summary": "For the symmetric Gaussian probe scaled to the variance-one semicircle law, the operator norm has a Gaussian upper tail above two.",
-      "idea": "Compare the quadratic process on the sphere to a linear Gaussian process, then use concentration for the extreme eigenvalues.",
-      "needs": [
-        "lem:gaussian-increment-comparison",
-        "prop:gaussian-functional-inequalities"
-      ],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/CLT/empirical_slepian.lean"
-      ]
-    },
-    "lem:sudakov": {
-      "summary": "The logarithm of a packing number is bounded by a constant times the squared ratio of Gaussian width to separation.",
-      "idea": "Compare the process on separated points with independent Gaussian coordinates. Their expected maximum grows as the square root of the log of their count.",
-      "needs": [
-        "lem:gaussian-increment-comparison"
-      ],
-      "lean": [],
-      "sources": [
-        "Ellipsoid/CLT/late_concentration.lean",
-        "Ellipsoid/CLT/late_control.lean"
-      ],
-      "formalNote": "The paper applies the entropy bound to the two uniform traces. These Lean files cover the corresponding concentration and trace estimates. They do not state the general entropy bound."
-    },
-    "lem:majorization": {
-      "summary": "For decreasing lists of equal sum, domination of every partial sum puts the smaller list in the convex hull of permutations of the larger one.",
-      "idea": "Use rearrangement and summation by parts to compare linear functionals. Separation then yields the convex hull statement and the comparison for symmetric convex functions.",
+      "summary": "For a GOE matrix G, put H = √(2/d) G. Its expected largest eigenvalue is at most 2, and the probability that its operator norm exceeds 2 + t is at most 2 exp(−dt²/4) for t > 0.",
+      "idea": "Davidson and Szarek use the normalization of H. Apply their upper tail to both H and −H.",
       "needs": [],
       "lean": [],
       "sources": [
-        "Ellipsoid/CLT/majorization.lean"
-      ]
+        "Ellipsoid/CLT/empirical_slepian.lean",
+        "Ellipsoid/Library/tighter/gordon_kahane.lean"
+      ],
+      "references": {
+        "Davidson and Szarek, Theorem II.11 in the preprint": "https://www.math.uwaterloo.ca/~krdavids/Preprints/DavSzHB.pdf#page=41"
+      }
     },
     "thm:spectrum-bulk": {
       "summary": "At N_d − ⌊td⌋ rows for fixed t ≥ 0, the spectra of dX and dX/tr X approach the positive part of a semicircle variable scaled to mean one. Convergence in quadratic Wasserstein distance is uniform over all fits and faster than any inverse power of log d. Half the limiting mass is at zero, the second moment is 9π²/32, and the top half eigenspaces agree up to vanishing normalized Frobenius error.",
-      "idea": "First bound the trace levels by comparing thresholds at nearby sample sizes. A direction with an atypical spectrum stays far from the positive part of a Gaussian probe, losing enough width for escape to exclude it. Apply the common second moment to two fits and their midpoint, then approximate the spectral projectors by continuous ramps.",
+      "idea": "First bound the trace levels by comparing thresholds at nearby sample sizes. A direction with an atypical spectrum stays far from the positive part of a GOE probe, losing enough width for escape to exclude it. Apply the common second moment to two fits and their midpoint, then approximate the spectral projectors by continuous ramps.",
       "needs": [
         "thm:joint-thresholds",
         "thm:main",
@@ -1636,11 +1543,10 @@
       }
     },
     "lem:spectrum-sc": {
-      "summary": "For the Gaussian probe G/√d, the mean empirical distribution function differs from the variance-1/2 semicircle law by O(d^(−1/2) log d). With failure probability smaller than every fixed inverse power of d, the quadratic Wasserstein error is O(d^(−1/8)) and the normalized positive trace has error O(d^(−1/2) log d).",
+      "summary": "For the rescaled GOE probe G/√d, the mean empirical distribution function differs from the variance-1/2 semicircle law by O(d^(−1/2) log d). With failure probability smaller than every fixed inverse power of d, the quadratic Wasserstein error is O(d^(−1/8)) and the normalized positive trace has error O(d^(−1/2) log d).",
       "idea": "Keep the imaginary part in the resolvent equation to control the smoothed density at scale d^(−1/2). Sum the cost of removing the smoothing over dyadic distances. Concentrate piecewise linear approximations to interval indicators on a grid and use the norm bound to convert the resulting distribution estimate into a Wasserstein bound.",
       "needs": [
         "cor:quantile-control",
-        "lem:gaussian-ibp",
         "prop:gaussian-functional-inequalities",
         "cor:goe-norm"
       ],
@@ -1701,7 +1607,7 @@
     },
     "lem:spectrum-track": {
       "summary": "At a fixed trace level and minimum eigenvalue constraint, with high probability the dimension stays within d/η of ρᵤd² minus the row count until the reserve. The absolute errors in the predicted mean losses sum to o(d), and the largest gap caused by the upper cap is negligible compared with d in probability.",
-      "idea": "Start the width and perturbation estimates at the new dimension. In the middle range rotate two Gaussian probes to identify the optimizer with a shifted positive part. Use the resulting cubic and quartic corrections in both cones. The term proportional to zs³ has inversion weight 3/4. Stop the nonnegative dimension gap to remove the cap.",
+      "idea": "Start the width and perturbation estimates at the new dimension. In the middle range rotate two GOE probes to identify the optimizer with a shifted positive part. Use the resulting cubic and quartic corrections in both cones. The term proportional to zs³ has inversion weight 3/4. Stop the nonnegative dimension gap to remove the cap.",
       "needs": [
         "lem:spectrum-start",
         "prop:width-band",
@@ -1723,7 +1629,6 @@
         "lem:transform-tails",
         "lem:exceptional-probes",
         "lem:quadratic-forms",
-        "lem:gaussian-ibp",
         "prop:gaussian-functional-inequalities"
       ],
       "lean": []
@@ -1743,8 +1648,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "b1f032f939941919fa15cf2dd7fbbe9194fd4a8d7f2b85681e6883252f86ba88",
-    "pdfDigest": "0d39bf6041b62e08dc95631a2e62c014774edf08547c0ec9efa3a6e5f0f6f589",
+    "sourceDigest": "65b61dc456939a3dfc10178a1627efe2ddc20bb0ac5ab4bdc0c90ca411cbdfe5",
+    "pdfDigest": "5475a16639a81adb6ac5d726435d2e7d116500d4327d6a475106963aae7b5483",
     "references": {
       "fig:matryoshka": {
         "ref": "Figure 1",
@@ -2050,7 +1955,7 @@
       "lem:shifted-energy-band": {
         "ref": "Lemma 4.4",
         "page": 31,
-        "title": "Shifted energy and its Gaussian pairing"
+        "title": "Shifted energy and its pairing with the GOE probe"
       },
       "eq:original12": {
         "ref": "Equation (8)",
@@ -2298,7 +2203,7 @@
       "lem:gaussian-traces": {
         "ref": "Lemma 6.1",
         "page": 55,
-        "title": "Pure Gaussian trace bounds"
+        "title": "Pure GOE trace bounds"
       },
       "lem:initial-cap": {
         "ref": "Lemma 6.2",
@@ -2340,7 +2245,7 @@
       "prop:rank-one-minimax-detail": {
         "ref": "Proposition 6.7",
         "page": 60,
-        "title": "Rank-one to Gaussian comparison for both orders"
+        "title": "Rank-one to GOE comparison for both orders"
       },
       "sec:p34": {
         "ref": "Section 6.4",
@@ -2358,7 +2263,7 @@
       },
       "cor:gaussian-game": {
         "ref": "Corollary 6.10",
-        "page": 62,
+        "page": 61,
         "title": "The auxiliary bilinear Gaussian game"
       },
       "lem:game-concentration": {
@@ -2542,329 +2447,269 @@
       },
       "sec:p47": {
         "ref": "Section 8.4",
-        "page": 78
+        "page": 79
       },
       "sec:standard": {
         "ref": "Appendix A",
-        "page": 79,
-        "title": "Standard analytic tools and their conventions"
-      },
-      "sec:matrix-standard": {
-        "ref": "Section A.1",
-        "page": 79
-      },
-      "lem:schatten": {
-        "ref": "Lemma A.1",
-        "page": 79,
-        "title": "Schatten inequalities"
-      },
-      "lem:gaussian-ibp": {
-        "ref": "Lemma A.2",
-        "page": 79,
-        "title": "Gaussian integration by parts"
+        "page": 80,
+        "title": "Gaussian estimates"
       },
       "prop:gaussian-functional-inequalities": {
-        "ref": "Proposition A.3",
+        "ref": "Proposition A.1",
         "page": 80,
         "title": "Gaussian Poincaré inequality and concentration"
       },
-      "eq:poincare": {
-        "ref": "Equation (A.1)",
-        "page": 80
-      },
-      "eq:gaussian-concentration": {
-        "ref": "Equation (A.2)",
-        "page": 80
-      },
-      "lem:lipschitz-extension": {
-        "ref": "Lemma A.4",
-        "page": 80,
-        "title": "Lipschitz extension and exceptional-set mean error"
-      },
       "cor:projection-concentration": {
-        "ref": "Corollary A.5",
-        "page": 81,
-        "title": "Projection identities and Gaussian concentration"
+        "ref": "Corollary A.2",
+        "page": 80,
+        "title": "Projection onto a cone"
       },
       "lem:quadratic-forms": {
-        "ref": "Lemma A.6",
-        "page": 81,
-        "title": "Gaussian quadratic-form moments and tails"
-      },
-      "eq:quadratic-tail": {
-        "ref": "Equation (A.3)",
-        "page": 82
-      },
-      "lem:euclidean-nets": {
-        "ref": "Lemma A.7",
-        "page": 82,
-        "title": "Euclidean nets"
-      },
-      "cor:gaussian-design-bounds": {
-        "ref": "Corollary A.8",
-        "page": 82,
-        "title": "Rectangular Gaussian design bounds"
-      },
-      "lem:gaussian-increment-comparison": {
-        "ref": "Lemma A.9",
-        "page": 83,
-        "title": "Gaussian increment comparison"
+        "ref": "Lemma A.3",
+        "page": 80,
+        "title": "Hanson–Wright inequality"
       },
       "cor:goe-norm": {
-        "ref": "Corollary A.10",
-        "page": 83,
-        "title": "Symmetric Gaussian norm bound"
-      },
-      "lem:sudakov": {
-        "ref": "Lemma A.11",
-        "page": 83,
-        "title": "Sudakov's entropy bound"
-      },
-      "eq:sudakov": {
-        "ref": "Equation (A.4)",
-        "page": 83
-      },
-      "lem:majorization": {
-        "ref": "Lemma A.12",
-        "page": 84,
-        "title": "Majorization and symmetric convex functions"
+        "ref": "Corollary A.4",
+        "page": 80,
+        "title": "GOE norm bound"
       },
       "sec:fit-spectrum": {
         "ref": "Appendix B",
-        "page": 85,
+        "page": 81,
         "title": "Spectrum of ellipsoid fits"
       },
       "sec:spectrum-near": {
         "ref": "Section B.1",
-        "page": 85
+        "page": 81
       },
       "thm:spectrum-bulk": {
         "ref": "Theorem B.1",
-        "page": 85,
+        "page": 81,
         "title": "Spectrum of all fits"
       },
       "thm:spectrum-rank": {
         "ref": "Theorem B.2",
-        "page": 85,
+        "page": 81,
         "title": "Ranks and multiplicities"
       },
       "thm:spectrum-edges": {
         "ref": "Theorem B.3",
-        "page": 86,
+        "page": 82,
         "title": "The two edges"
       },
       "eq:spectrum-edge": {
         "ref": "Equation (B.1)",
-        "page": 86
+        "page": 82
       },
       "sec:spectrum-far": {
         "ref": "Section B.2",
-        "page": 86
+        "page": 82
       },
       "eq:spectrum-inverse": {
         "ref": "Equation (B.2)",
-        "page": 86
+        "page": 82
       },
       "thm:spectrum-macro": {
         "ref": "Theorem B.4",
-        "page": 86,
+        "page": 82,
         "title": "Optimal minimum eigenvalue on two row scales"
       },
       "eq:spectrum-first": {
         "ref": "Equation (B.3)",
-        "page": 86
+        "page": 82
       },
       "eq:spectrum-second": {
         "ref": "Equation (B.4)",
-        "page": 86
+        "page": 82
       },
       "sec:spectrum-bulk": {
         "ref": "Section B.3",
-        "page": 87
+        "page": 83
       },
       "lem:spectrum-sc": {
         "ref": "Lemma B.5",
-        "page": 87,
-        "title": "Empirical distribution of the Gaussian probe"
+        "page": 83,
+        "title": "Empirical distribution of the rescaled GOE probe"
       },
       "sec:spectrum-rank": {
         "ref": "Section B.4",
-        "page": 88
+        "page": 84
       },
       "lem:spectrum-dual": {
         "ref": "Lemma B.6",
-        "page": 88,
+        "page": 84,
         "title": "Rank of a positive dual matrix"
       },
       "eq:spectrum-game": {
         "ref": "Equation (B.5)",
-        "page": 89
+        "page": 85
       },
       "eq:spectrum-aux": {
         "ref": "Equation (B.6)",
-        "page": 89
+        "page": 85
       },
       "sec:spectrum-mult": {
         "ref": "Section B.5",
-        "page": 90
+        "page": 86
       },
       "sec:spectrum-cones": {
         "ref": "Section B.6",
-        "page": 91
+        "page": 87
       },
       "prop:spectrum-price": {
         "ref": "Proposition B.7",
-        "page": 91,
+        "page": 87,
         "title": "Transfer of the initial dimension loss"
       },
       "eq:spectrum-compare": {
         "ref": "Equation (B.7)",
-        "page": 91
+        "page": 87
       },
       "sec:spectrum-prices": {
         "ref": "Section B.7",
-        "page": 93
+        "page": 89
       },
       "thm:spectrum-price": {
         "ref": "Theorem B.8",
-        "page": 93,
+        "page": 89,
         "title": "Joint cost of a lower and an upper constraint"
       },
       "eq:spectrum-price": {
         "ref": "Equation (B.8)",
-        "page": 93
+        "page": 89
       },
       "eq:spectrum-clip": {
         "ref": "Equation (B.9)",
-        "page": 94
+        "page": 90
       },
       "sec:spectrum-opt": {
         "ref": "Section B.8",
-        "page": 95
+        "page": 91
       },
       "eq:spectrum-bottom": {
         "ref": "Equation (B.10)",
-        "page": 95
+        "page": 91
       },
       "sec:spectrum-first": {
         "ref": "Section B.9",
-        "page": 96
+        "page": 92
       },
       "eq:spectrum-proj": {
         "ref": "Equation (B.11)",
-        "page": 96
+        "page": 92
       },
       "eq:spectrum-min": {
         "ref": "Equation (B.12)",
-        "page": 96
+        "page": 92
       },
       "sec:spectrum-constants": {
         "ref": "Section B.10",
-        "page": 97
+        "page": 93
       },
       "eq:spectrum-drift": {
         "ref": "Equation (B.13)",
-        "page": 97
+        "page": 93
       },
       "eq:spectrum-mu": {
         "ref": "Equation (B.14)",
-        "page": 97
+        "page": 93
       },
       "eq:spectrum-center": {
         "ref": "Equation (B.15)",
-        "page": 97
+        "page": 93
       },
       "eq:spectrum-coeff": {
         "ref": "Equation (B.16)",
-        "page": 97
+        "page": 93
       },
       "eq:spectrum-cov": {
         "ref": "Equation (B.17)",
-        "page": 97
+        "page": 93
       },
       "sec:spectrum-drift": {
         "ref": "Section B.11",
-        "page": 97
+        "page": 93
       },
       "lem:spectrum-start": {
         "ref": "Lemma B.9",
-        "page": 97,
+        "page": 93,
         "title": "Initial dimension with a lower spectral bound"
       },
       "lem:spectrum-track": {
         "ref": "Lemma B.10",
-        "page": 98,
+        "page": 94,
         "title": "Width and mean loss at a fixed level"
       },
       "eq:spectrum-track": {
         "ref": "Equation (B.18)",
-        "page": 98
+        "page": 94
       },
       "eq:spectrum-remove": {
         "ref": "Equation (B.19)",
-        "page": 98
+        "page": 94
       },
       "sec:spectrum-joint": {
         "ref": "Section B.12",
-        "page": 100
+        "page": 96
       },
       "eq:spectrum-lips": {
         "ref": "Equation (B.20)",
-        "page": 100
+        "page": 96
       },
       "lem:spectrum-local": {
         "ref": "Lemma B.11",
-        "page": 100,
+        "page": 96,
         "title": "Quadratic approximation of the loss"
       },
       "eq:spectrum-rowcov": {
         "ref": "Equation (B.21)",
-        "page": 101
+        "page": 97
       },
       "sec:spectrum-mixed": {
         "ref": "Section B.13",
-        "page": 101
+        "page": 97
       },
       "lem:spectrum-mixed": {
         "ref": "Lemma B.12",
-        "page": 101,
+        "page": 97,
         "title": "Pairing a loss with an old energy"
       },
       "eq:spectrum-mixed": {
         "ref": "Equation (B.22)",
-        "page": 101
+        "page": 97
       },
       "eq:spectrum-translation": {
         "ref": "Equation (B.23)",
-        "page": 102
+        "page": 98
       },
       "sec:spectrum-transport": {
         "ref": "Section B.14",
-        "page": 103
+        "page": 99
       },
       "eq:spectrum-evolve": {
         "ref": "Equation (B.24)",
-        "page": 103
+        "page": 99
       },
       "sec:spectrum-jointrows": {
         "ref": "Section B.15",
-        "page": 104
+        "page": 100
       },
       "eq:spectrum-fast": {
         "ref": "Equation (B.25)",
-        "page": 104
+        "page": 100
       },
       "sec:spectrum-invert": {
         "ref": "Section B.16",
-        "page": 104
+        "page": 100
       },
       "eq:spectrum-threshold": {
         "ref": "Equation (B.26)",
-        "page": 104
+        "page": 100
       },
       "eq:spectrum-parabola": {
         "ref": "Equation (B.27)",
-        "page": 105
+        "page": 101
       }
     }
   },
@@ -2873,14 +2718,13 @@
     "subsection.1.2": 3,
     "subsection.1.3": 4,
     "proof-surplus-clt": 72,
-    "subsection.8.4": 78,
-    "subsection.A.2": 79,
-    "subsection.A.3": 81,
-    "subsection.A.4": 82,
-    "subsection.B.3": 87,
-    "subsection.B.5": 90,
-    "subsection.B.8": 95,
-    "subsection.B.9": 96,
-    "notation-index": 108
+    "subsection.8.4": 79,
+    "subsection.A.1": 80,
+    "subsection.A.2": 80,
+    "subsection.B.3": 83,
+    "subsection.B.5": 86,
+    "subsection.B.8": 91,
+    "subsection.B.9": 92,
+    "notation-index": 104
   }
 }
