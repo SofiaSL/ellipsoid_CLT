@@ -1,8 +1,0 @@
-{'d': 10, 'model': 'rank1', 's': 0.0, 'sigma': 0.0001, 'tau': 0.0001, 'max_gap_over_bound': np.float64(0.07209396223934447), 'violations': 0}
-{'d': 10, 'model': 'rank1', 's': 0.1, 'sigma': 0.0001, 'tau': 0.0001, 'max_gap_over_bound': np.float64(0.07305354941901424), 'violations': 0}
-{'d': 10, 'model': 'haar', 's': 0.0, 'sigma': 0.001, 'tau': 0, 'max_gap_over_bound': np.float64(0.0016878447233680688), 'violations': 0}
-{'d': 10, 'model': 'haar', 's': 0.1, 'sigma': 0.001, 'tau': 0, 'max_gap_over_bound': np.float64(0.005115934802494454), 'violations': 0}
-{'d': 12, 'model': 'rank1', 's': 0.0, 'sigma': 0, 'tau': 0.001, 'max_gap_over_bound': np.float64(0.03419770836746274), 'violations': 0}
-{'d': 12, 'model': 'rank1', 's': 0.1, 'sigma': 0, 'tau': 0.001, 'max_gap_over_bound': np.float64(0.05761297629425718), 'violations': 0}
-{'d': 12, 'model': 'haar', 's': 0.0, 'sigma': 0.001, 'tau': 0.001, 'max_gap_over_bound': np.float64(0.043896618193521975), 'violations': 0}
-{'d': 12, 'model': 'haar', 's': 0.1, 'sigma': 0.001, 'tau': 0.001, 'max_gap_over_bound': np.float64(0.05575990037482352), 'violations': 0}

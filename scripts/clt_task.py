@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = ROOT / "research/notes/clt-agent-tasks.md"
+GUIDE = Path(__file__).with_name("clt-agent-tasks.md")
 HEADER = re.compile(r"^## (\w+) — (.+)$", re.M)
 
 

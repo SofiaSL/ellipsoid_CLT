@@ -87,7 +87,8 @@ python3 ellipsoid_blueprint/build.py --require-complete
 The replay checks the Lean declarations and records their dependencies
 and axioms in `audit.json`. It also builds `replay.zip` with the standalone
 Lean tree and manuscript. The second command checks the report against
-the current checkout and regenerates the static pages.
+the current checkout and regenerates the static pages. The formal audit
+covers Theorem 1.1. The paper graph also covers Section 8 and Appendix B.
 
 ### Editing the paper graph
 
@@ -101,7 +102,7 @@ prerequisite to a result that uses it.
 - Write the result in `summary` and its proof idea in `idea`.
 - Put the mathematical inputs of the proof in `needs`, including
   those used when a proof resumes later. The renderer derives the reverse
-  links and a path back to the theorem. An explanatory reference to a later
+  links and a path to the CLT or one of the extension theorems. An explanatory reference to a later
   application belongs in the prose.
 - List related declaration names in `lean` and additional file
   paths in `sources`. Use `formalNote` to explain a
@@ -118,7 +119,7 @@ Replay after changing the Lean catalog or audited sources, and before
 distributing a fresh archive. The checked-in paper and PDF need no LaTeX
 installation for replay.
 
-After editing the manuscript, compile it and synchronize the printed
+After editing the manuscript, compile it with TikZ and synchronize the printed
 numbers, titles, pages and file hashes in `paper.json`. The sync step uses
 Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
 follow named PDF destinations. Ordinary builds use the saved numbers.
@@ -134,10 +135,17 @@ dependencies. When the mathematical content changes, review the affected
 entries, paths and Lean links.
 
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
-For static hosting, keep `index.html`, `sources.html`, `machinascript.pdf`,
-`audit.json` and `replay.zip` together under `/blog/ellipsoid_blueprint/`.
-The HTML pages embed their styles and scripts. Use `--no-package` for local
-checks that skip updating the download.
+The canonical PDF is [research/manuscript/machinascript.pdf](../research/manuscript/machinascript.pdf).
+The public URL in the blueprint uses a relative symlink to this file.
+The renderer never writes a second PDF. In an extracted replay or a
+checkout without symlink support, rebuilding the HTML links directly to
+the PDF in the manuscript directory.
+
+For static hosting, copy the generated pages, the audit and the replay
+archive into the site directory together with the canonical PDF.
+Dereference the symlink when copying the directory. The HTML embeds
+styles, fonts and scripts. Use the replay script’s `--no-package` option
+for checks that skip updating the download.
 
 ## Working locally
 
@@ -148,3 +156,4 @@ checks that skip updating the download.
 - Use `python3 scripts/check_file.py --warnings solution.lean` to check one
   file against compiled imports. Rebuild after changing an imported module.
 - Regenerate the [module index](module-index.md) with `python3 scripts/module_index.py`.
+  The optional `--all` flag writes the full library index to `docs/module-index-all.md`.

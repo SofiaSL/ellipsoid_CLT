@@ -4,7 +4,7 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT",
       "file": "Ellipsoid/CLT.lean",
-      "title": "Gaussian limit for the longest fitting prefix",
+      "title": "Gaussian limit for the fitting threshold",
       "kind": "Main theorem",
       "description": "The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance 4/π² − 1/4, where κ = 352/(225π²). Lean also subtracts (1/4 − κ)d from N_d before dividing by d, giving a centered limit.",
       "proof": "First express the tails of N_d as fitting probabilities. Split the rows into exposed rows and a reserved block. The exposed rows leave a random amount of room for further constraints. A completion argument handles a surplus and a common linear test rules out a fit on a deficit. The resulting probability estimates determine the distribution of N_d at every real argument."
@@ -15,7 +15,7 @@
       "title": "An ordered Gaussian sample",
       "kind": "Definition",
       "description": "The m rows are independent. Each coordinate of each row is centered Gaussian with variance 1/d.",
-      "proof": "The manuscript uses standard Gaussian vectors gᵢ. Lean takes vᵢ = gᵢ/√d. If X fits the gᵢ, then Λ = dX fits the vᵢ. This correspondence preserves every prefix event in positive dimension."
+      "proof": "The manuscript uses standard Gaussian vectors gᵢ. Lean takes vᵢ = gᵢ/√d. If X fits the gᵢ, then Λ = dX fits the vᵢ. This rescaling preserves feasibility at every sample size in positive dimension."
     },
     {
       "name": "EllipsoidFitting.IsFittingEllipsoid",
@@ -31,30 +31,30 @@
       "title": "Length of the sample",
       "kind": "Definition",
       "description": "A symmetric d × d matrix has d(d + 1)/2 independent entries. This number n_d sets the sample length.",
-      "proof": "Only the prefixes of length at most n_d enter the definition of N_d. For fixed x, the first integer above d²/4 + (1/4 − κ)d − xd is at most n_d for all sufficiently large d."
+      "proof": "The definition of N_d considers sample sizes up to n_d. For fixed x, the first integer above d²/4 + (1/4 − κ)d − xd is at most n_d for all sufficiently large d."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.prefixFits",
       "file": "Ellipsoid/CLT/threshold.lean",
-      "title": "Feasibility of a prefix",
+      "title": "Fitting the first k rows",
       "kind": "Definition",
-      "description": "A prefix of length k fits if k is at most n_d and its first k rows admit a common fitting matrix.",
+      "description": "The predicate requires k ≤ n_d and a matrix that fits all of the first k rows.",
       "proof": "Lean restricts the index set with Fin.castLE. The predicate HasEllipsoidFit quantifies over Λ."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.lastFit",
       "file": "Ellipsoid/CLT/threshold.lean",
-      "title": "The longest fitting prefix",
+      "title": "The fitting threshold",
       "kind": "Definition",
-      "description": "N_d is the greatest feasible prefix length at most n_d.",
-      "proof": "The empty prefix is feasible. A bounded search over natural numbers selects the last feasible length."
+      "description": "N_d is the largest k ≤ n_d for which the first k rows admit a fit.",
+      "proof": "The empty system is feasible. A bounded search over natural numbers selects the largest feasible sample size."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.tail_lastFit",
       "file": "Ellipsoid/CLT/threshold.lean",
       "title": "Exact upper tails",
       "kind": "Proof step",
-      "description": "For every prefix length k at most n_d, the probability of N_d ≥ k equals the probability that k independent Gaussian points admit a fit.",
+      "description": "For each k ≤ n_d, the probability of N_d ≥ k equals the probability that k independent Gaussian points admit a fit.",
       "proof": "Restriction to the first k rows preserves the Gaussian sample law. Every fixed normalized cutoff is eventually at most n_d."
     },
     {
@@ -367,7 +367,7 @@
       "title": "Exceptional tails on a fixed head",
       "kind": "Proof step",
       "description": "Fix the head rows. Given the Gaussian width gap and the bounds on the net errors, the probability of a failure of the margin test with all rows of bounded length is at most exp(−t²/3200), where t is the allowed deviation.",
-      "proof": "Freeze the constraints on the head and redraw all other rows. The exceptional directions vanish on the head. The same Gaussian game and concentration estimates used for Lemma 6.18 now apply to the capped cone and the exceptional directions."
+      "proof": "Freeze the constraints on the head and redraw all other rows. The exceptional directions vanish on the head. Apply the Gaussian comparison and concentration estimates to the capped cone and the exceptional directions."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Separator.marginEstimate",
@@ -438,7 +438,7 @@
       "file": "Ellipsoid/CLT/rank_one_upper.lean",
       "title": "Removing the cap",
       "kind": "Proof step",
-      "description": "For each fixed level, the increase in statistical dimension after removing the operator cap is negligible on the scale d, uniformly over exposed prefixes.",
+      "description": "For each fixed level, the increase in statistical dimension after removing the operator cap is negligible on the scale d, uniformly over the steps of the iteration.",
       "proof": "The gap is nonnegative, so the stopped process needs only a first moment bound."
     },
     {

@@ -57,7 +57,7 @@ function filterIndex() {
       let found = false;
       for (const item of part.querySelectorAll("li")) {
         const text = searchRows.get(item);
-        item.hidden = !terms.every(word => /^(?:[1-7]|a)\.\d+$/.test(word)
+        item.hidden = !terms.every(word => /^(?:\d+|[a-z])\.\d+$/.test(word)
           ? item.querySelector(".ref").textContent.toLowerCase().endsWith(" " + word)
           : text.includes(word));
         if (!item.hidden) {

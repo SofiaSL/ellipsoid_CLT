@@ -1,7 +1,0 @@
-a_penalized_duality True
-a_y_equals_r_over_lam True
-b_generator_identity True
-c_active_block_curvature True
-d_coef_form v/(eta*(v + w))
-d_coef_le_1_over_eta True
-e_leading_critical_n0 [sqrt(2)*dd/2]

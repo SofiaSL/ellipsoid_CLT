@@ -1,6 +1,6 @@
 # Reading fitting probabilities from the CLT
 
-Let $N_d$ be the largest fitting prefix in the [challenge](../challenge.lean).
+Let $N_d$ be the fitting threshold in the [challenge](../challenge.lean).
 Theorem 1.1 of the [machinascript](../research/manuscript/machinascript.pdf)
 gives the limit
 
@@ -15,7 +15,7 @@ $$
 
 ## A sample count is an upper tail
 
-If a matrix fits a prefix, the same matrix fits every shorter prefix.
+If a matrix fits the first $m$ points, it also fits the first $k$ for every $k\le m$.
 The first $m$ points have the same law as a fresh sample of size $m$.
 This gives the exact identity
 
@@ -62,7 +62,7 @@ $d^2/4+(1/4-\kappa)d$ gives limiting probability $1/2$.
 
 ## Why the proof can run in reverse
 
-For fixed $t$, the CDF of the normalized prefix is eventually
+For fixed $t$, the CDF of the normalized fitting threshold is eventually
 
 $$
 \Pr\!\left(\frac{N_d-d^2/4}{d}\le t\right)

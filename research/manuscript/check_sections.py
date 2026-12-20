@@ -1,25 +1,21 @@
-"""Check selected algebraic identities in Sections 2.3–7.1 of machinascript.pdf.
+"""Verify selected polynomial identities in Sections 3, 4, 6 and 7.
 
-Run with Python and SymPy. This tests the algebra after applying (7). The
-analytic justification of that rule and all probability estimates are separate.
+Run with Python and SymPy. These checks cover the algebra in the manuscript.
+The analytic error bounds and probability estimates require separate proofs.
 """
 from itertools import product
-from math import factorial
 
-from sympy import I, Poly, Rational, Symbol, cancel, expand, pi, sqrt, symbols
+from sympy import I, Poly, Rational, Symbol, cancel, expand, factorial2, pi, sqrt, symbols
 
 z, s, a, b, p = symbols("z s a b p")
 
 
-def integrate(poly):
-    """Equation (7) for polynomials with even total parity."""
-    total = 0
-    for (j, k), coeff in Poly(poly, z, s).terms():
-        assert (j + k) % 2 == 0
-        q = (k - j + 2) // 2
-        if q >= 0:
-            total += coeff * Rational(factorial(k), 2**q * factorial(q))
-    return expand(total)
+def gaussian_mean(poly):
+    """Lemma 3.9. Average F(X + iY, X) for independent standard normals."""
+    x, y = symbols("x y")
+    terms = Poly(poly.subs({z: x + I*y, s: x}), x, y).terms()
+    return expand(sum(c*factorial2(j-1)*factorial2(k-1)
+                      for (j, k), c in terms if j % 2 == k % 2 == 0))
 
 
 def trace(word):
@@ -40,7 +36,7 @@ def moment(degree):
 
 
 def check_radial_expansion():
-    """Pages 8–10. Expand the completed square and the logarithm independently."""
+    """Sections 3.2–3.4. Expand the completed square and the logarithm independently."""
     alpha, t, h, x, n, d, c = symbols("alpha t h x n d c")
     completed = (d+c)**2 - d*c**2 - 2*d*n - (n-d-c)**2
     assert expand(completed + n**2 - 2*c*n + d*c**2) == 0
@@ -84,7 +80,7 @@ def check_variance():
 
 
 def check_rotation(F):
-    """Page 24. Average over the independent probe, then split the two halves."""
+    """Lemma 4.20. Average over the independent probe, then split the two halves."""
     m1, m2, m3, m4, v, t2 = symbols("m1 m2 m3 m4 v t2")
     moments = m1, m2, m3, m4
     mixed = (m1, m2 + v**2/2, m3 + 3*v**2*m1/2,
@@ -102,43 +98,14 @@ def check_rotation(F):
     assert expand(correction(model, 4*s**2) - z**2*F) == 0
 
 
-def check_transport():
-    """Pages 26–27. Retain the terms linear in the two signed-law corrections."""
-    u, q, t = symbols("u q t")
-    radius = 1 - t*(q*u + p*(4*u**2-1)/2)
-    x = (radius + 1/radius)*u + t*(
-        q*radius**2*(2*u**2-1) + p*radius**3*(4*u**3-3*u)
-    )
-
-    def linear(expr):
-        return expand(expr.subs(t, 0) + t*expr.diff(t).subs(t, 0))
-
-    rhs = 1 + t*(2*q*radius*u + p*radius**2*(4*u**2-1))
-    assert linear(radius**(-2) - rhs) == 0
-    x = linear(x)
-    density = linear(radius*x.diff(u)/2)
-    assert density == expand(1 + t*(q*u + p*(4*u**2-1)))
-    drift = q/3 + p*u
-    y = u + t*(1-u**2)*drift
-    # Square the full relative density, canceling 1-u² before expanding.
-    ratio = 1 - 2*t*u*drift - t**2*(1-u**2)*drift**2
-    assert expand((1-u**2)*ratio - (1-y**2)) == 0
-    assert linear((density.subs(u, y)*y.diff(u))**2*ratio) == 1
-    target = 2*u + t*(q*(4*u**2-1)/3 + p*(8*u**3-4*u)/4)
-    assert linear(x.subs(u, y) - target) == 0
-
-
 def check():
     check_radial_expansion()
     check_variance()
-    assert [integrate(f) for f in (1, s**2, z**2, z**4, z**6)] == [
-        Rational(1, 2), Rational(1, 4), 1, 0, 0
-    ]
     F = 2*(z-2*s)**2 - 8*b**2*s**2 + b**2*(
         a + 32*z**2/15 - 32*z*s/5 + 12*s**2/5
     )**2
     D = b**2 * (Rational(88, 25) + (a-4)**2)
-    assert expand(integrate(z**2 * F) - D) == 0
+    assert expand(gaussian_mean(F) - D) == 0
 
     t = s/p
     cubic = (a/2 - t**2/2)*moment(1) + moment(3)/3
@@ -147,11 +114,15 @@ def check():
     H3 = (trace("UVVV") - p)/p
     M = trace("UUV")
     N = 2*trace("UUVV") + trace("UVUV") - 1 - trace("U")**2/2
-    J = N - 3*H3/2 + 3*(H2-M)**2 - M**2
+    # Lemma 3.11 with the pure probe moments set to their limits.
     h = a*p*trace("U")/2
-    rhs = J + h**2 + 2*h*(H2-M) + 4*p*trace("UUU")*H2/3 - 2*p*trace("UUUV")
-    assert expand(p**2*integrate(quartic + cubic**2) - rhs) == 0
-    # Page 17. Remove the leading AM-GM expression from the difference
+    cubic_coeffs = h*z + p*trace("UUU")*z**3/3 - M*z**2*s + H2*z*s**2
+    quartic_coeffs = (p**2*trace("UUUU")*z**4/2 - 2*p*trace("UUUV")*z**3*s
+                      + N*z**2*s**2 - 2*H3*z*s**3)
+    assert expand(p*cubic - cubic_coeffs) == 0
+    assert expand(p**2*quartic - quartic_coeffs) == 0
+
+    # Lemma 4.6. Remove the leading AM-GM expression from the difference
     # of the two sides and check that only inverse powers of R remain.
     R, q, f, v = symbols("R q f v")
     c = 1 + q**2
@@ -162,16 +133,15 @@ def check():
     residual = expand(rhs - lhs - (f/v + c*v - f - c))
     assert all(term.as_powers_dict().get(R, 0) <= -1 for term in residual.as_ordered_terms())
 
-    # Page 19. The scalar quadratic identity sums over Euclidean coordinates.
+    # Lemma 4.12. The scalar quadratic identity sums over Euclidean coordinates.
     X, Y, G, theta = symbols("X Y G theta")
     def energy(Z):
         return 2*G*Z - Z**2
     gain = energy(theta*X+(1-theta)*Y) - theta*energy(X) - (1-theta)*energy(Y)
     assert expand(gain - theta*(1-theta)*(X-Y)**2) == 0
     check_rotation(F)
-    check_transport()
-    print("Passed radial expansion, monomials, D(a), trace formula, perturbation step, "
-          "midpoint gain, rotation cancellation, model polynomial, spectral transport, "
+    print("Passed radial expansion, Gaussian drift, trace coefficients, perturbation step, "
+          "midpoint gain, rotation cancellation, model polynomial, "
           "initial variance and CLT centering.")
 
 

@@ -17,10 +17,15 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 STANDARD = {"Classical.choice", "propext", "Quot.sound"}
-MANUSCRIPT = "machinascript.pdf"
 MANUSCRIPT_SOURCE = ROOT / "research/manuscript/machinascript.tex"
+# The relative symlink preserves the published URL. Replay archives and
+# checkouts without symlink support link directly to the same PDF.
+MANUSCRIPT_PDF = MANUSCRIPT_SOURCE.with_suffix(".pdf")
+SITE_LINK = HERE / MANUSCRIPT_PDF.name
+MANUSCRIPT = (SITE_LINK.name if SITE_LINK.is_symlink() and SITE_LINK.resolve() == MANUSCRIPT_PDF
+              else "../" + MANUSCRIPT_PDF.relative_to(ROOT).as_posix())
 REF_KINDS = {"thm": "Theorem", "prop": "Proposition", "lem": "Lemma", "cor": "Corollary",
-             "sec": "Section", "eq": "Equation"}
+             "sec": "Section", "eq": "Equation", "fig": "Figure"}
 GUIDES = {
     "docs/critical-clt.md": "Proof guide",
     "docs/overview.md": "Lean dependency guide",
@@ -85,8 +90,8 @@ def declaration_source(entry, record=None):
 def markup(text):
     safe = escape(text)
     safe = re.sub(r"\^\(([^()<>]+)\)", r"<sup>\1</sup>", safe)
-    safe = re.sub(r"\b(μ|I|n|N|Z|δ|F|b|p)_([A-Za-z]+|\*)", r"\1<sub>\2</sub>", safe)
-    return safe.replace("Dₘ₀", "D<sub>m<sub>0</sub></sub>")
+    safe = re.sub(r"\b(μ|I|n|N|Z|δ|F|b|p|K|B)_([A-Za-z]+|\*)", r"\1<sub>\2</sub>", safe)
+    return re.sub(r"([DK])ₘ₀", r"\1<sub>m<sub>0</sub></sub>", safe)
 
 
 def tag_id(entry):
@@ -148,14 +153,14 @@ def status(entry, record):
 
 def manuscript_digests():
     tex = MANUSCRIPT_SOURCE.read_bytes().replace(b"\r\n", b"\n")
-    pdf = MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes()
+    pdf = MANUSCRIPT_PDF.read_bytes()
     return {"sourceDigest": hashlib.sha256(tex).hexdigest(),
             "pdfDigest": hashlib.sha256(pdf).hexdigest()}
 
 
 def manuscript_index(aux):
     """Read the numbered statements, their pages and their sections from the compiled manuscript."""
-    if aux.with_suffix(".pdf").read_bytes() != MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes():
+    if aux.with_suffix(".pdf").read_bytes() != MANUSCRIPT_PDF.read_bytes():
         raise ValueError("The PDF next to the .aux differs from the manuscript PDF.")
     labels = set(re.findall(r"\\label\{([^}]*)\}", MANUSCRIPT_SOURCE.read_text(encoding="utf-8")))
     # Explicitly tagged equations have an extra brace around their number.
@@ -195,7 +200,7 @@ def named_pages(refs, statements):
             if part["target"].startswith("nameddest="):
                 names.add(part["target"].removeprefix("nameddest="))
     listing = subprocess.check_output(
-        ["pdfinfo", "-dests", MANUSCRIPT_SOURCE.with_suffix(".pdf")], text=True)
+        ["pdfinfo", "-dests", MANUSCRIPT_PDF], text=True)
     pages = {name: int(page) for page, name in re.findall(r'^[ \t]*(\d+)[ \t]+\[.*\][ \t]+"([^"]+)"', listing, re.M)
              if name in names}
     if names != pages.keys():
@@ -224,8 +229,8 @@ def check_manuscript(paper):
         raise ValueError(f"The manuscript index differs from the compiled labels. {fix}")
 
 
-def check_reachability(main, rows, field):
-    reachable, todo = set(), [main]
+def check_reachability(roots, rows, field):
+    reachable, todo = set(), list(roots)
     while todo:
         name = todo.pop()
         if name not in rows:
@@ -262,7 +267,7 @@ def check_replay(catalog, audit, digest, require_complete):
     if (audit or require_complete) and records.keys() != lookup.keys():
         raise ValueError("A complete replay of every catalog declaration is required")
     if require_complete:
-        check_reachability(main, records, "dependencies")
+        check_reachability([main], records, "dependencies")
     return lookup, records, toolchain
 
 
@@ -271,7 +276,7 @@ def check_replay(catalog, audit, digest, require_complete):
 BRANCHES = {
     "prop:surplus-clt": ("The Gaussian surplus law", [
         ("prop:initial-fluctuation", "Initial fluctuation"),
-        ("lem:one-cut", "One more equation"),
+        ("lem:one-cut", "The size of the next doll"),
         ("cor:verified-cut-inputs", "Summing the cut errors"),
     ]),
     "prop:surplus-fit": ("Completing a fit", [
@@ -347,10 +352,17 @@ def prepare_paper(paper, catalog):
     # The direction of a citation matters, especially for proofs resumed later.
     # These edges are independent of the kernel's reduction of Lean dependencies.
     topo = list(TopologicalSorter({k: n["needs"] for k, n in nodes.items()}).static_order())
-    # A short route to the theorem keeps readers oriented even deep in a proof.
+    # Keep the CLT proof independent of its applications. A shorter path
+    # into Appendix B should not displace the path back to Theorem 1.1.
+    extensions = {"sec:joint-thresholds", "sec:fit-spectrum"}
+    core = {k: n for k, n in nodes.items() if n["section"]["id"] not in extensions}
+    check_reachability(["thm:main"], core, "needs")
+    goals = {"thm:main", "thm:joint-thresholds", "thm:spectrum-rank",
+             "thm:spectrum-edges", "thm:spectrum-macro"}
+    check_reachability(goals, nodes, "needs")
     for key in reversed(topo):
-        users = nodes[key]["users"]
-        onward = min((nodes[u]["route"] for u in users), key=len, default=[])
+        users = (u for u in nodes[key]["users"] if key not in core or u in core)
+        onward = [] if key in goals else min((nodes[u]["route"] for u in users), key=len)
         nodes[key]["route"] = [key, *onward]
     for sec in sections:
         # A proof path can pass through a result stated earlier and proved here.
@@ -362,7 +374,6 @@ def prepare_paper(paper, catalog):
             for dep, user in zip(path, path[1:]):
                 if dep not in nodes[user]["needs"]:
                     raise ValueError(f"No paper edge from {dep} to {user} in {title}")
-    check_reachability("thm:main", nodes, "needs")
     if set(nodes["thm:main"]["needs"]) != BRANCHES.keys():
         raise ValueError("Overview disagrees with the main theorem's prerequisites")
     for parent, (_, rows) in BRANCHES.items():
@@ -401,8 +412,8 @@ def overview(nodes):
 <div class="line"><span class="eyebrow">Proof blueprint</span>{pdf(1, "Machinascript · PDF")}</div>
 <h1>Central limit theorem for ellipsoid fitting</h1>
 <p class="intro">How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
-Let <i>N<sub>d</sub></i> be the longest prefix that admits a positive semidefinite fit in dimension <i>d</i>.</p>
-<div class="formula" aria-label="Limiting law of the longest fitting prefix">
+The fitting threshold <i>N<sub>d</sub></i> is the largest <i>n</i> for which the first <i>n</i> points admit a common positive semidefinite fit.</p>
+<div class="formula" aria-label="Limiting law of the fitting threshold">
 <math display="block"><mfrac><mrow><msub><mi>N</mi><mi>d</mi></msub><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn></mrow><mi>d</mi></mfrac>
 <mo>⟹</mo><mi mathvariant="script">𝒩</mi><mo>(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo>
 <mfrac><mn>352</mn><mrow><mn>225</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo>
@@ -412,7 +423,8 @@ Let <i>N<sub>d</sub></i> be the longest prefix that admits a positive semidefini
 <div class="tree" aria-label="Main arguments in the paper">
 {paper_link(nodes["thm:main"], "Ellipsoid fitting CLT", "root")}
 <div class="branches">{branches}</div></div>
-<p class="caption">Set aside the last <i>r</i> equations and compare the remaining statistical dimension with <i>r</i>. The first branch gives the limiting law of the scaled difference. The other two show why its sign predicts fitting with high probability away from zero.</p>
+<p class="caption">The cones nest like <a {pdf_destination("page=1")}>matryoshka dolls</a>. Each cut reveals the next doll and costs about one unit of statistical dimension. With <i>r</i> equations left, subtract <i>r</i> from the remaining dimension and divide by <i>d</i> to obtain <i>Z<sub>d</sub></i>. The first branch gives its Gaussian limit. The other two show why its sign predicts fitting.</p>
+<p class="caption">The <a href="#thm:joint-thresholds">joint threshold theorem</a> compares trace levels on the same sample. <a href="#sec:fit-spectrum">Appendix B</a> studies the spectra of the fitting matrices.</p>
 <a href="#sec:introduction" class="next">Read from Section 1 →</a></section>'''
 
 
@@ -472,7 +484,8 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
 
     route = ""
     if len(node["route"]) > 2:
-        route = f'<div class="route">One path to the theorem {path_links(nodes, node["route"])}</div>'
+        goal = nodes[node["route"][-1]]["ref"]
+        route = f'<div class="route">One path to {goal} {path_links(nodes, node["route"])}</div>'
     edges = neighbors("Uses", node["needs"], "No prerequisites in this selection.")
     edges += neighbors("Used by", node["users"], "No further use in this selection.")
     attached = "".join(f'<li>{lean_link(lookup[name])}<a class="file" href="{source_url(lookup[name]["file"])}">File ↗</a></li>'
@@ -548,7 +561,7 @@ def replay_view(catalog, records, toolchain, audit, digest):
     return f'''<section class="view" id="sources">
 <div class="line"><span class="eyebrow">Formal proof</span><a href="sources.html">Source files ↗</a></div>
 <h1>Lean and replay</h1>
-<p>The graph follows the paper. The Lean proof sometimes takes a different route. Each link below shows the Lean declaration, its source and the paper results it supports.</p>
+<p>The formal proof establishes Theorem 1.1. Section 8 and Appendix B extend the mathematical argument beyond the scope of this audit. Each link below shows a Lean declaration, its source and the related paper results.</p>
 <p>The main declaration is <code>{escape(catalog["main"])}</code>. Kernel checks apply to individual Lean declarations. They allow only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 {snapshot}
 <p>Using <code>{escape(toolchain)}</code>, run <code>python3 scripts/replay_blueprint.py --clt</code> from the repository root to verify the solution and rebuild the blueprint.</p>
@@ -640,7 +653,6 @@ def main():
     check_manuscript(paper)
     page = render(catalog, paper, audit, digest, args.require_complete)
     sources = render_sources(catalog, paper)
-    publish(MANUSCRIPT, MANUSCRIPT_SOURCE.with_suffix(".pdf").read_bytes())
     publish("sources.html", sources.encode("utf-8"))
     publish("index.html", page.encode("utf-8"))
 

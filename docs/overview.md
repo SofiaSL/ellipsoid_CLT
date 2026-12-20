@@ -7,12 +7,12 @@ back to the estimates used in the proof.
 
 | Step | Lean source | Role |
 |---|---|---|
-| Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
+| Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the CDF of the fitting threshold to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
-| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Propositions 1.2, 2.7 and 2.10). |
+| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Propositions 1.2, 2.6 and 2.9). |
 | Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 1.2). |
-| Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.7). |
-| Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.10). |
+| Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.6). |
+| Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.9). |
 
 ## How the reductions fit together
 
@@ -44,33 +44,37 @@ threshold $\varepsilon$ for the dimension surplus $Z_d$.
 | Machinascript | Reduction used by the Lean proof |
 |---|---|
 | §§2.3–2.5, Proposition 2.4 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
-| §2.6, Lemma 2.8 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
+| §2.6, Lemma 2.7 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
 | §§3.1–3.5, Lemma 3.1 and Proposition 3.4 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
-| §§3.6–3.7, Lemmas 3.11–3.12 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
+| §§3.5–3.7, Lemmas 3.9 and 3.11 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
 | §§4.5–4.6, Lemma 4.12 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
 | §§4.7–4.8, Proposition 4.15 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
 | §§5.1–5.6, Proposition 5.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
 | §§6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$ for $j$ equations in Lean. |
-| §§6.3, 6.8 and 6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
-| §§6.7–6.9, Proposition 6.16, Lemmas 6.17–6.18 and Corollary 6.19 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
-| §§6.9–6.10, Corollary 6.21 and Proposition 6.22 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
-| §6.11, Proposition 6.25 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
-| §6.12, Lemma 6.28 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
+| §§6.3, 6.5 and 6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
+| §§6.7–6.8, Lemma 6.16 and Proposition 6.18 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
+| §§6.7–6.10, Corollary 6.17 and Proposition 6.21 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
+| §6.11, Proposition 6.23 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
+| §5.6, Corollary 5.8 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
 | §7.1, proof of Proposition 1.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
-| Theorem 1.1 from Propositions 1.2, 2.7 and 2.10 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
+| Theorem 1.1 from Propositions 1.2, 2.6 and 2.9 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) only uses sample sizes within the original cloud. |
 
 ## What cancels in the row calculation
 
 Write $p$ for the length of the projection divided by $d$ and $s=pt$.
 The polynomial correction is $\mathcal W_a(z,s)=P_4+P_{3,a}^2/2$ after
-substituting $t=s/p$. Its signed integral $\mathcal L\mathcal W_a$
-has a simple rule on monomials. For $j+k$ even and
+substituting $t=s/p$. Lemma 3.9 replaces it by the model polynomial
+$z^2 F_a$, cancels $z^2$ and computes a Gaussian expectation. Lemma 3.11
+and Corollary 3.12 bound the coefficient error for the late cuts.
+
+Lean instead evaluates the signed integral $\mathcal L\mathcal W_a$
+on monomials. For $j+k$ even and
 $q=(k-j+2)/2$, the value on $z^j s^k$ is $k!/(2^q q!)$ for $q\ge 0$
 and zero otherwise. In particular $z^4$ and $z^6$ have zero weight.
 This removes the fourth projection moment and the square of the third
 projection moment from the full integral.
 
-[Equation (9)](../Ellipsoid/CLT/mixed_scalar.lean) of Lemma 3.12 is exact in Lean.
+The [mixed trace calculation](../Ellipsoid/CLT/mixed_scalar.lean) is exact in Lean.
 It keeps the deviations of the probe moments from the semicircle values.
 On the event defined by `ContourData`, the [frequency tail](../Ellipsoid/CLT/fourier_frequency.lean),
 [ray tail](../Ellipsoid/CLT/fourier_tail.lean) and
@@ -121,13 +125,11 @@ are controlled by averaging cubed coordinates over both players.
 [Summing over the rows](../Ellipsoid/CLT/game_rows.lean) then costs at
 most $b$ for the coordinate factor.
 
-The machinascript applies the same comparison to two different sets of
-tests. Lemma 6.18 uses off-diagonal matrices that annihilate the rows
-with the largest coefficients. Proposition 6.22 uses capped, positive
-semidefinite matrices that satisfy a prescribed set of equations.
-The first application gives the decomposition of Proposition 6.16. The
-second limits the concentration of squared mass among the remaining
-coefficients.
+In the manuscript, Lemma 6.16 uses one rectangular block to control
+sparse weights. Proposition 6.18 then bounds the mass removed before
+normalizing the remainder. Proposition 6.21 applies the Gaussian game
+comparison to capped matrices satisfying the removed equations.
+Lean uses a Gaussian game for both stages.
 
 ### How Lean uses the two games
 
@@ -149,7 +151,7 @@ weights](../Ellipsoid/CLT/light_game.lean) is at most $11d/20$. The gap
 survives discretization and the [comparison with the head held fixed](../Ellipsoid/CLT/light_frozen.lean).
 [Conditioning](../Ellipsoid/CLT/light_condition.lean) and a
 [union over heads](../Ellipsoid/CLT/light_uniform.lean) give the
-[full-matrix version of Lemma 6.18](../Ellipsoid/CLT/light_certificate.lean).
+[full-matrix estimate for light tails](../Ellipsoid/CLT/light_certificate.lean).
 With high probability, simultaneously for all such $H,h$ and all $t$
 vanishing on $H$ with $\|t\|_\infty\le\|t\|_2/\sqrt{Kd}$,
 $$
@@ -157,16 +159,15 @@ $$
 $$
 for a fixed sufficiently large $K$. Here $\|\cdot\|_*$ is the nuclear norm.
 
-The [dual estimate](../Ellipsoid/CLT/separator_dual.lean) corresponding
-to Corollary 6.19 uses $(\log d)^4/\sqrt d$ for the sparse term. The
-machinascript uses $\log d/\sqrt d$ after the same normalization.
-Both rates suffice for [spread](../Ellipsoid/CLT/separator_spread.lean)
-and [sparse interpolation](../Ellipsoid/CLT/separator_correction.lean)
-(Proposition 6.20 and Corollary 6.21). The manuscript's off-diagonal
-tests have trace zero. Lean includes the trace in the equations.
+The [dual estimate](../Ellipsoid/CLT/separator_dual.lean) yields
+[spread](../Ellipsoid/CLT/separator_spread.lean) and
+[sparse interpolation](../Ellipsoid/CLT/separator_correction.lean).
+These play the roles of Proposition 6.18 and Corollary 6.17, respectively.
+The manuscript's off-diagonal tests have trace zero. Lean includes the
+trace in the equations.
 
 In the second game, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
-uses the corrected cone to rule out exceptional weights (Proposition 6.22).
+uses the corrected cone to rule out exceptional weights (Proposition 6.21).
 Both games invoke the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
 and [same concentration inequality](../Ellipsoid/CLT/separator_concentration.lean).
 The [escape argument](../Ellipsoid/CLT/offset_loss.lean) also uses the
@@ -186,7 +187,7 @@ also lists the challenge, which compiles separately.
 | Distinct lines covered by those declarations | 68,058 | 66,805 | 67,271 | 65,070 |
 
 The first standalone proof isolated the needed lemmas from larger files.
-Sharing the Gaussian comparison between Lemma 6.18 and Proposition 6.22
+Sharing the Gaussian comparison between the two separator games
 removed the separate six-block proof, including its covering and small-ball
 estimates. This reduced the imported source by 2,265 lines relative to
 `ca22fb7`. The active proof has 63,066 lines in `Ellipsoid/CLT.lean` and
@@ -215,7 +216,7 @@ Proposition 1.2 in Section 7.1.
 ## Completing a fit
 
 A [separator](../Ellipsoid/CLT/separator_complete.lean) for failure
-would yield weights on the reserved rows (Proposition 6.25). A
+would yield weights on the reserved rows (Proposition 6.23). A
 [Gaussian comparison](../Ellipsoid/CLT/separator_primal_width.lean),
 [transfer to rank-one samples](../Ellipsoid/CLT/separator_transfer.lean)
 and [sampling](../Ellipsoid/CLT/sampling.lean) control those weights.
@@ -237,13 +238,13 @@ bound the support of the unrestricted section. The
 [directional test](../Ellipsoid/CLT/offset_directional.lean)
 apply to every possible fitting witness.
 
-Lemma 2.8 bounds a concave support function at all trace levels from
+Lemma 2.7 bounds a concave support function at all trace levels from
 its values at offsets $-s,0,s$. Lean uses the same geometry with different
 offsets. For either sign of $s$, `ScoreTest.excludes` takes a witness at
 $-s$ and upper bounds at $0$ and $2s$. A fit at offset $ts$ with $t\ge0$
 has score zero. The segment joining it to the witness violates the bound
 at $0$ if $t\le2$ and the bound at $2s$ otherwise. Taking both signs
-of $s$ covers all possible traces, as required for Proposition 2.10.
+of $s$ covers all possible traces, as required for Proposition 2.9.
 
 [Read the mathematical argument](critical-clt.md) ·
 [Inspect the dependency graph](https://sofia.lc/blog/ellipsoid_blueprint/) · [Verify locally](building.md)

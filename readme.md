@@ -10,7 +10,7 @@ This repository proves the limiting distribution of that number in Lean 4.
 Let $g_1,\ldots,g_{n_d}$ be independent standard Gaussian vectors in $\mathbb R^d$,
 where $n_d=d(d+1)/2$. Let $N_d$ be the largest $0\le n\le n_d$ for which
 one real symmetric matrix $X\succeq 0$ satisfies $g_i^\top Xg_i=1$ for
-every $i\le n$. The empty prefix fits, and $X$ may be singular.
+every $i\le n$. The empty system is feasible, and $X$ may be singular.
 
 As $d\to\infty$,
 
@@ -28,8 +28,8 @@ linear term $\left(1/4-352/(225\pi^2)\right)d$ to give a zero-mean limit.
 
 The [comparator](comparator.json) checks one theorem,
 `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`. It has no hypotheses.
-The challenge spells out the sample law, the fitting predicate, the largest
-prefix, the center and the variance. The solution applies the
+The challenge spells out the sample law, the fitting predicate, the fitting
+threshold, the center and the variance. The solution applies the
 [Lean proof](Ellipsoid/CLT.lean) through [`main.lean`](main.lean).
 
 The default build uses the files under [Ellipsoid](Ellipsoid/). Start at
@@ -40,7 +40,8 @@ corresponds to the [machinascript](research/manuscript/machinascript.pdf).
 The [proof map](https://sofia.lc/blog/ellipsoid_blueprint/) follows the
 machinascript section by section. Start with the three inputs to Theorem 1.1
 or look up a statement to see its proof idea, dependencies and Lean links.
-The earlier development remains available in the checkout for comparison.
+Section 8 and Appendix B extend the manuscript to joint thresholds and the
+spectra of ellipsoid fits. The formal proof covers the CLT in Theorem 1.1.
 
 ## Reading off fitting probabilities
 
@@ -77,15 +78,15 @@ first $m_0=m-r$ equations leave a cone of statistical dimension $D_{m_0}$.
 Theorem 1.1 combines three results about the surplus $Z_d=(D_{m_0}-r)/d$.
 
 - [Proposition 1.2](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-clt) gives $Z_d\Rightarrow\mathcal N(x,\sigma^2)$.
-- [Proposition 2.7](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) constructs a fit at level $4$ on a positive surplus.
-- [Proposition 2.10](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) excludes every trace level on a deficit.
+- [Proposition 2.6](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) constructs a fit at level $4$ on a positive surplus.
+- [Proposition 2.9](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) excludes every trace level on a deficit.
 
 The two sign tests hold with probability tending to one for any fixed
 positive margin from zero.
 
 ## Proof resources
 
-- [Machinascript](research/manuscript/machinascript.pdf) gives the full proof and a linked index of notation after the references. The [LaTeX source](research/manuscript/machinascript.tex) includes the index.
+- [Machinascript](research/manuscript/machinascript.pdf) includes the proof, a linked contents page and an index of notation. The [LaTeX source](research/manuscript/machinascript.tex) includes the TikZ figure.
 - [Proof guide](docs/critical-clt.md) explains how the estimates fit together.
 - [Lean dependency guide](docs/overview.md) explains where the formal argument takes a different route.
 - [Module index](docs/module-index.md) links the Lean files used by the proof.

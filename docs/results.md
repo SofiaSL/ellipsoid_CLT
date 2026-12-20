@@ -5,14 +5,14 @@
 ## The statistic
 
 Take $n=d(d+1)/2$ independent vectors with law $\mathcal N(0,I_d/d)$.
-Keep their original order. A prefix fits if one symmetric positive semidefinite
-matrix $\Lambda$ satisfies $v_i^\top\Lambda v_i=1$ for every point in it.
-Allow singular matrices. The empty prefix fits.
+Keep their original order. The fitting threshold $N_d$ is the largest
+$0\le k\le n$ for which one symmetric positive semidefinite matrix
+$\Lambda$ satisfies $v_i^\top\Lambda v_i=1$ for all $i\le k$.
+Singular matrices are allowed. The empty system is feasible.
 
-Write $N_d$ for the largest fitting prefix length. The sample has $n$ points
-because more than $n$ independent Gaussian constraints on the $n$ entries of
-a symmetric matrix are almost surely inconsistent. The CLT proof uses
-only prefix lengths within this cloud.
+The sample has $n$ points because more than $n$ independent Gaussian
+constraints on the $n$ entries of a symmetric matrix are almost surely
+inconsistent.
 
 ## Central limit theorem
 
@@ -28,7 +28,7 @@ the Lean statement above is $d^2/4+(1/4-\kappa)d$.
 Theorem 1.1 in the machinascript states the equivalent form
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$. The machinascript
 works with standard Gaussian points $g_i=\sqrt d\,v_i$ and a fitting matrix
-$X=\Lambda/d$. The two scalings give the same prefix events.
+$X=\Lambda/d$. The two scalings give the same fitting events.
 
 In Lean the comparator checks `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`.
 Its terms have the following meanings.

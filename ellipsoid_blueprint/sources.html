@@ -350,7 +350,7 @@ The notation and statement numbers in this guide follow the machinascript.
 The [Lean dependency guide](overview.md) explains differences in notation
 and proof structure.
 
-The random variable $N_d$ counts the longest fitting prefix. The proof of
+The fitting threshold $N_d$ is the largest $n$ for which the first $n$ points fit. The proof of
 [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
 law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
@@ -367,8 +367,8 @@ to Theorem 1.1,
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$.
 
 The proof combines three results. Proposition 1.2 gives the Gaussian law
-of the dimension surplus. Proposition 2.7 gives a fit on a surplus, and
-Proposition 2.10 excludes a fit on a deficit, up to vanishing error for
+of the dimension surplus. Proposition 2.6 gives a fit on a surplus, and
+Proposition 2.9 excludes a fit on a deficit, up to vanishing error for
 each fixed positive margin.
 
 ## Expose the first rows and reserve the rest
@@ -480,31 +480,29 @@ reserved rows. If zero lies outside this compact convex image, some
 weighted sum of residuals is strictly positive everywhere on the slice.
 The weights of this separator can depend on all the data.
 
-The machinascript controls large weights by splitting the coordinates of
-each sample into three blocks of size $d_\times=\lfloor d/3\rfloor$. A symmetric
-test matrix supported on the three off-diagonal block pairs has $3d_\times^2$
-free entries. Requiring its quadratic form to vanish on the rows with
-large weights costs at most one dimension per row. After $O(d\log d)$
-such constraints, the test matrices still have Gaussian width at least
-$d/\sqrt3-o(d)$. Minimizing over the remaining unit weight vectors costs
-at most $\sqrt m=d/2+o(d)$. Lemma 6.18 uses Proposition 6.7 to transfer
-this positive gap to quadratic measurements. Together with the sparse
-bound of Lemma 6.17 this gives the decomposition in Proposition 6.16.
+Split the data matrix into two column blocks $P_1,P_2$ of width
+$\lfloor d/2\rfloor$, leaving out the last column if necessary.
+Lemma 6.16 bounds the nuclear norm of $P_1^\top\operatorname{diag}(v)P_2$
+from above for all weights $v$ and from below for sparse weights.
+By duality, Corollary 6.17 gives a traceless correction that satisfies
+a small set of equations exactly. Proposition 6.18 uses the same two
+bounds to remove large coefficients until the normalized remainder
+has small maximum entry.
 
-The [Lean proof](overview.md#how-lean-uses-the-two-games) imposes
-$g_i^\top Xg_i=\operatorname{tr}X$ in the full symmetric space. This
-annihilates the centered measurement on every selected row. In both
-arguments the pairing is independent of the values of the large weights,
-so a single test works however large those weights are.
+The corrected matrices satisfy the removed equations, so the removed
+coefficients contribute zero. A width estimate on these matrices
+excludes an exceptional concentration of mass in the remaining weights
+(Proposition 6.21). The [formal proof](overview.md#how-lean-uses-the-two-games)
+uses tests in the full symmetric space to control the large coefficients.
 
 On the reserved rows, the spectral cap bounds the largest reference
-measurement by $O(\sqrt{\log d})$ with high probability. Proposition 6.25
+measurement by $O(\sqrt{\log d})$ with high probability. Proposition 6.23
 shows that the total absolute mass of the large weights times this bound
 is $o(d/\sqrt r)$, so these coordinates cannot erase the surplus.
 On $Z_d\ge\varepsilon$, the uniform support bound
 of Proposition 2.4 contradicts strict separation for those weights except
 on an event of vanishing probability. This proves [completion](../Ellipsoid/CLT/rank_one_lower.lean)
-for each fixed $\varepsilon&gt;0$ (Proposition 2.7).
+for each fixed $\varepsilon&gt;0$ (Proposition 2.6).
 
 ### Exclusion on a deficit
 
@@ -515,17 +513,17 @@ with value $-\infty$ for an empty slice.
 Keeping the weights fixed makes $f_w$ concave (Lemma 2.3).
 A fit would give $f_w(\theta)\ge0$ at some level. Coupling the levels
 on the same sample, removing the cap and evaluating the reserved-block
-score (Propositions 4.11 and 4.15 and Corollary 5.13) yield weights for
+score (Propositions 4.11 and 4.15 and Corollary 5.8) yield weights for
 which, at each fixed $|\theta|\le1$,
 
 $$
 f_w(\theta)=Z_d-\frac{4\theta^2}{9\pi^2}+o_{\mathbb P}(1).
 $$
 
-On a deficit $Z_d\le-\varepsilon$, Lemma 2.8 needs this estimate only at
+On a deficit $Z_d\le-\varepsilon$, Lemma 2.7 needs this estimate only at
 $0$ and $\pm\theta_0$ for a small fixed $\theta_0&gt;0$. Concavity then forces $f_w$ below
 zero at **every** level with vanishing probability of error. This is the
-[exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.10.
+[exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.9.
 
 ### From the sign to the CLT
 
@@ -547,12 +545,12 @@ back to the estimates used in the proof.
 
 | Step | Lean source | Role |
 |---|---|---|
-| Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
+| Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the CDF of the fitting threshold to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
-| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Propositions 1.2, 2.7 and 2.10). |
+| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Propositions 1.2, 2.6 and 2.9). |
 | Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 1.2). |
-| Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.7). |
-| Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.10). |
+| Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.6). |
+| Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.9). |
 
 ## How the reductions fit together
 
@@ -584,33 +582,37 @@ threshold $\varepsilon$ for the dimension surplus $Z_d$.
 | Machinascript | Reduction used by the Lean proof |
 |---|---|
 | §§2.3–2.5, Proposition 2.4 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
-| §2.6, Lemma 2.8 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
+| §2.6, Lemma 2.7 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
 | §§3.1–3.5, Lemma 3.1 and Proposition 3.4 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
-| §§3.6–3.7, Lemmas 3.11–3.12 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
+| §§3.5–3.7, Lemmas 3.9 and 3.11 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
 | §§4.5–4.6, Lemma 4.12 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
 | §§4.7–4.8, Proposition 4.15 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
 | §§5.1–5.6, Proposition 5.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
 | §§6.3–6.6, Theorem 6.12 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$ for $j$ equations in Lean. |
-| §§6.3, 6.8 and 6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
-| §§6.7–6.9, Proposition 6.16, Lemmas 6.17–6.18 and Corollary 6.19 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
-| §§6.9–6.10, Corollary 6.21 and Proposition 6.22 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
-| §6.11, Proposition 6.25 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
-| §6.12, Lemma 6.28 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
+| §§6.3, 6.5 and 6.10, Proposition 6.7 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
+| §§6.7–6.8, Lemma 6.16 and Proposition 6.18 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
+| §§6.7–6.10, Corollary 6.17 and Proposition 6.21 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
+| §6.11, Proposition 6.23 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
+| §5.6, Corollary 5.8 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
 | §7.1, proof of Proposition 1.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
-| Theorem 1.1 from Propositions 1.2, 2.7 and 2.10 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
+| Theorem 1.1 from Propositions 1.2, 2.6 and 2.9 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) only uses sample sizes within the original cloud. |
 
 ## What cancels in the row calculation
 
 Write $p$ for the length of the projection divided by $d$ and $s=pt$.
 The polynomial correction is $\mathcal W_a(z,s)=P_4+P_{3,a}^2/2$ after
-substituting $t=s/p$. Its signed integral $\mathcal L\mathcal W_a$
-has a simple rule on monomials. For $j+k$ even and
+substituting $t=s/p$. Lemma 3.9 replaces it by the model polynomial
+$z^2 F_a$, cancels $z^2$ and computes a Gaussian expectation. Lemma 3.11
+and Corollary 3.12 bound the coefficient error for the late cuts.
+
+Lean instead evaluates the signed integral $\mathcal L\mathcal W_a$
+on monomials. For $j+k$ even and
 $q=(k-j+2)/2$, the value on $z^j s^k$ is $k!/(2^q q!)$ for $q\ge 0$
 and zero otherwise. In particular $z^4$ and $z^6$ have zero weight.
 This removes the fourth projection moment and the square of the third
 projection moment from the full integral.
 
-[Equation (9)](../Ellipsoid/CLT/mixed_scalar.lean) of Lemma 3.12 is exact in Lean.
+The [mixed trace calculation](../Ellipsoid/CLT/mixed_scalar.lean) is exact in Lean.
 It keeps the deviations of the probe moments from the semicircle values.
 On the event defined by `ContourData`, the [frequency tail](../Ellipsoid/CLT/fourier_frequency.lean),
 [ray tail](../Ellipsoid/CLT/fourier_tail.lean) and
@@ -661,13 +663,11 @@ are controlled by averaging cubed coordinates over both players.
 [Summing over the rows](../Ellipsoid/CLT/game_rows.lean) then costs at
 most $b$ for the coordinate factor.
 
-The machinascript applies the same comparison to two different sets of
-tests. Lemma 6.18 uses off-diagonal matrices that annihilate the rows
-with the largest coefficients. Proposition 6.22 uses capped, positive
-semidefinite matrices that satisfy a prescribed set of equations.
-The first application gives the decomposition of Proposition 6.16. The
-second limits the concentration of squared mass among the remaining
-coefficients.
+In the manuscript, Lemma 6.16 uses one rectangular block to control
+sparse weights. Proposition 6.18 then bounds the mass removed before
+normalizing the remainder. Proposition 6.21 applies the Gaussian game
+comparison to capped matrices satisfying the removed equations.
+Lean uses a Gaussian game for both stages.
 
 ### How Lean uses the two games
 
@@ -689,7 +689,7 @@ weights](../Ellipsoid/CLT/light_game.lean) is at most $11d/20$. The gap
 survives discretization and the [comparison with the head held fixed](../Ellipsoid/CLT/light_frozen.lean).
 [Conditioning](../Ellipsoid/CLT/light_condition.lean) and a
 [union over heads](../Ellipsoid/CLT/light_uniform.lean) give the
-[full-matrix version of Lemma 6.18](../Ellipsoid/CLT/light_certificate.lean).
+[full-matrix estimate for light tails](../Ellipsoid/CLT/light_certificate.lean).
 With high probability, simultaneously for all such $H,h$ and all $t$
 vanishing on $H$ with $\|t\|_\infty\le\|t\|_2/\sqrt{Kd}$,
 $$
@@ -697,16 +697,15 @@ $$
 $$
 for a fixed sufficiently large $K$. Here $\|\cdot\|_*$ is the nuclear norm.
 
-The [dual estimate](../Ellipsoid/CLT/separator_dual.lean) corresponding
-to Corollary 6.19 uses $(\log d)^4/\sqrt d$ for the sparse term. The
-machinascript uses $\log d/\sqrt d$ after the same normalization.
-Both rates suffice for [spread](../Ellipsoid/CLT/separator_spread.lean)
-and [sparse interpolation](../Ellipsoid/CLT/separator_correction.lean)
-(Proposition 6.20 and Corollary 6.21). The manuscript's off-diagonal
-tests have trace zero. Lean includes the trace in the equations.
+The [dual estimate](../Ellipsoid/CLT/separator_dual.lean) yields
+[spread](../Ellipsoid/CLT/separator_spread.lean) and
+[sparse interpolation](../Ellipsoid/CLT/separator_correction.lean).
+These play the roles of Proposition 6.18 and Corollary 6.17, respectively.
+The manuscript's off-diagonal tests have trace zero. Lean includes the
+trace in the equations.
 
 In the second game, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
-uses the corrected cone to rule out exceptional weights (Proposition 6.22).
+uses the corrected cone to rule out exceptional weights (Proposition 6.21).
 Both games invoke the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
 and [same concentration inequality](../Ellipsoid/CLT/separator_concentration.lean).
 The [escape argument](../Ellipsoid/CLT/offset_loss.lean) also uses the
@@ -726,7 +725,7 @@ also lists the challenge, which compiles separately.
 | Distinct lines covered by those declarations | 68,058 | 66,805 | 67,271 | 65,070 |
 
 The first standalone proof isolated the needed lemmas from larger files.
-Sharing the Gaussian comparison between Lemma 6.18 and Proposition 6.22
+Sharing the Gaussian comparison between the two separator games
 removed the separate six-block proof, including its covering and small-ball
 estimates. This reduced the imported source by 2,265 lines relative to
 `ca22fb7`. The active proof has 63,066 lines in `Ellipsoid/CLT.lean` and
@@ -755,7 +754,7 @@ Proposition 1.2 in Section 7.1.
 ## Completing a fit
 
 A [separator](../Ellipsoid/CLT/separator_complete.lean) for failure
-would yield weights on the reserved rows (Proposition 6.25). A
+would yield weights on the reserved rows (Proposition 6.23). A
 [Gaussian comparison](../Ellipsoid/CLT/separator_primal_width.lean),
 [transfer to rank-one samples](../Ellipsoid/CLT/separator_transfer.lean)
 and [sampling](../Ellipsoid/CLT/sampling.lean) control those weights.
@@ -777,13 +776,13 @@ bound the support of the unrestricted section. The
 [directional test](../Ellipsoid/CLT/offset_directional.lean)
 apply to every possible fitting witness.
 
-Lemma 2.8 bounds a concave support function at all trace levels from
+Lemma 2.7 bounds a concave support function at all trace levels from
 its values at offsets $-s,0,s$. Lean uses the same geometry with different
 offsets. For either sign of $s$, `ScoreTest.excludes` takes a witness at
 $-s$ and upper bounds at $0$ and $2s$. A fit at offset $ts$ with $t\ge0$
 has score zero. The segment joining it to the witness violates the bound
 at $0$ if $t\le2$ and the bound at $2s$ otherwise. Taking both signs
-of $s$ covers all possible traces, as required for Proposition 2.10.
+of $s$ covers all possible traces, as required for Proposition 2.9.
 
 [Read the mathematical argument](critical-clt.md) ·
 [Inspect the dependency graph](https://sofia.lc/blog/ellipsoid_blueprint/) · [Verify locally](building.md)
@@ -876,7 +875,8 @@ python3 ellipsoid_blueprint/build.py --require-complete
 The replay checks the Lean declarations and records their dependencies
 and axioms in `audit.json`. It also builds `replay.zip` with the standalone
 Lean tree and manuscript. The second command checks the report against
-the current checkout and regenerates the static pages.
+the current checkout and regenerates the static pages. The formal audit
+covers Theorem 1.1. The paper graph also covers Section 8 and Appendix B.
 
 ### Editing the paper graph
 
@@ -890,7 +890,7 @@ prerequisite to a result that uses it.
 - Write the result in `summary` and its proof idea in `idea`.
 - Put the mathematical inputs of the proof in `needs`, including
   those used when a proof resumes later. The renderer derives the reverse
-  links and a path back to the theorem. An explanatory reference to a later
+  links and a path to the CLT or one of the extension theorems. An explanatory reference to a later
   application belongs in the prose.
 - List related declaration names in `lean` and additional file
   paths in `sources`. Use `formalNote` to explain a
@@ -907,7 +907,7 @@ Replay after changing the Lean catalog or audited sources, and before
 distributing a fresh archive. The checked-in paper and PDF need no LaTeX
 installation for replay.
 
-After editing the manuscript, compile it and synchronize the printed
+After editing the manuscript, compile it with TikZ and synchronize the printed
 numbers, titles, pages and file hashes in `paper.json`. The sync step uses
 Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
 follow named PDF destinations. Ordinary builds use the saved numbers.
@@ -923,10 +923,17 @@ dependencies. When the mathematical content changes, review the affected
 entries, paths and Lean links.
 
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
-For static hosting, keep `index.html`, `sources.html`, `machinascript.pdf`,
-`audit.json` and `replay.zip` together under `/blog/ellipsoid_blueprint/`.
-The HTML pages embed their styles and scripts. Use `--no-package` for local
-checks that skip updating the download.
+The canonical PDF is [research/manuscript/machinascript.pdf](../research/manuscript/machinascript.pdf).
+The public URL in the blueprint uses a relative symlink to this file.
+The renderer never writes a second PDF. In an extracted replay or a
+checkout without symlink support, rebuilding the HTML links directly to
+the PDF in the manuscript directory.
+
+For static hosting, copy the generated pages, the audit and the replay
+archive into the site directory together with the canonical PDF.
+Dereference the symlink when copying the directory. The HTML embeds
+styles, fonts and scripts. Use the replay script’s `--no-package` option
+for checks that skip updating the download.
 
 ## Working locally
 
@@ -937,6 +944,7 @@ checks that skip updating the download.
 - Use `python3 scripts/check_file.py --warnings solution.lean` to check one
   file against compiled imports. Rebuild after changing an imported module.
 - Regenerate the [module index](module-index.md) with `python3 scripts/module_index.py`.
+  The optional `--all` flag writes the full library index to `docs/module-index-all.md`.
 </code></pre></section><section id="scripts/replay_blueprint.py"><h2>scripts/replay_blueprint.py</h2><pre><code>"""Build the Lean project, audit its declarations, and regenerate the blueprint.
 
 The default command fails if any project declaration uses an unapproved axiom.
@@ -1718,7 +1726,7 @@ theorem loss_integral (c : ℝ) (g a : E) :
 
 end SectionCone
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/empirical_goe.lean"><h2>Ellipsoid/CLT/empirical_goe.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:resolvent-control">Proposition 5.6</a></p><pre><code>import Ellipsoid.CLT.empirical_diagonal
+</code></pre></section><section id="Ellipsoid/CLT/empirical_goe.lean"><h2>Ellipsoid/CLT/empirical_goe.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:quantile-control">Corollary 5.3</a></p><pre><code>import Ellipsoid.CLT.empirical_diagonal
 import Ellipsoid.CLT.empirical_goe_moments
 
 /-! # Uniform empirical self-consistency and the Gaussian upper edge -/
@@ -1766,7 +1774,7 @@ theorem goeLaw : goeLawEstimate := by
     (two_rates h.large))
 
 end EllipsoidFitting.CriticalCLT.Spectral
-</code></pre></section><section id="Ellipsoid/CLT/empirical_sample.lean"><h2>Ellipsoid/CLT/empirical_sample.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:resolvent-control">Proposition 5.6</a></p><pre><code>import Ellipsoid.CLT.empirical_wishart
+</code></pre></section><section id="Ellipsoid/CLT/empirical_sample.lean"><h2>Ellipsoid/CLT/empirical_sample.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a></p><pre><code>import Ellipsoid.CLT.empirical_wishart
 import Ellipsoid.CLT.separator_heads
 
 /-! # A quantitative Stieltjes equation for signed Wishart samples -/
@@ -2124,7 +2132,7 @@ theorem edge_tail {η t : ℝ} (h : Rates d η t) :
     have hy : 1 ≤ (2*(10*(d:ℝ))+1)^2 := one_le_pow₀ (by linarith only [hd1])
     linarith only [one_le_mul_of_one_le_of_one_le hy hx]
 end EllipsoidFitting.CriticalCLT.Spectral.Green
-</code></pre></section><section id="Ellipsoid/CLT/fourier_correction.lean"><h2>Ellipsoid/CLT/fourier_correction.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:monomial-functional">Lemma 3.11</a></p><pre><code>import Ellipsoid.CLT.row_fourier
+</code></pre></section><section id="Ellipsoid/CLT/fourier_correction.lean"><h2>Ellipsoid/CLT/fourier_correction.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:integrated-correction">Lemma 3.9</a></p><pre><code>import Ellipsoid.CLT.row_fourier
 
 /-! # Gaussian evaluation of the even signed correction -/
 
@@ -4219,7 +4227,7 @@ theorem initialEnergyCLT_iff_goe :
     exact (h u).congr_dist (by simpa only [dist_comm] using hdist u)
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/inward.lean"><h2>Ellipsoid/CLT/inward.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a> · <a href="index.html#cor:deterministic-weight-mean">Corollary 5.11</a></p><pre><code>import Ellipsoid.CLT.empirical_goe
+</code></pre></section><section id="Ellipsoid/CLT/inward.lean"><h2>Ellipsoid/CLT/inward.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a> · <a href="index.html#cor:deterministic-weight-mean">Corollary 5.7</a></p><pre><code>import Ellipsoid.CLT.empirical_goe
 import Ellipsoid.CLT.inward_scale
 
 /-! # Inward spectral comparison for signed sample weights -/
@@ -4914,7 +4922,7 @@ theorem slicePoint_mix {d m : ℕ} (v : Fin m → Fin d → ℝ) (w : Fin m → 
     ring
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/late_concentration.lean"><h2>Ellipsoid/CLT/late_concentration.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:slope-concentration">Proposition 3.14</a> · <a href="index.html#lem:sudakov">Lemma A.11</a></p><pre><code>import Ellipsoid.CLT.late_lipschitz
+</code></pre></section><section id="Ellipsoid/CLT/late_concentration.lean"><h2>Ellipsoid/CLT/late_concentration.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:slope-concentration">Proposition 3.13</a> · <a href="index.html#lem:sudakov">Lemma A.11</a></p><pre><code>import Ellipsoid.CLT.late_lipschitz
 
 /-! # Concentration of the two late mixed statistics -/
 
@@ -5119,7 +5127,7 @@ theorem miss_prob :
   · exact Or.inl hs
 
 end EllipsoidFitting.CriticalCLT.PilotWidth.Late
-</code></pre></section><section id="Ellipsoid/CLT/late_control.lean"><h2>Ellipsoid/CLT/late_control.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:slope-concentration">Proposition 3.14</a> · <a href="index.html#lem:sudakov">Lemma A.11</a></p><pre><code>import Ellipsoid.CLT.late_concentration
+</code></pre></section><section id="Ellipsoid/CLT/late_control.lean"><h2>Ellipsoid/CLT/late_control.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:slope-concentration">Proposition 3.13</a> · <a href="index.html#lem:sudakov">Lemma A.11</a></p><pre><code>import Ellipsoid.CLT.late_concentration
 import Ellipsoid.CLT.late_polynomial
 
 /-! # Trace bounds for capped and uncapped late rows -/
@@ -5286,7 +5294,7 @@ lemma from_scores (hd : 0 &lt; d) (K : SectionCone (MatE d)) (g : MatE d)
     linarith only [hp true,he]
 
 end EllipsoidFitting.CriticalCLT.PilotWidth.Late
-</code></pre></section><section id="Ellipsoid/CLT/late_scalar.lean"><h2>Ellipsoid/CLT/late_scalar.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:late-scalar-error">Corollary 3.13</a></p><pre><code>import Ellipsoid.CLT.mixed_scalar
+</code></pre></section><section id="Ellipsoid/CLT/late_scalar.lean"><h2>Ellipsoid/CLT/late_scalar.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:late-coefficient-error">Corollary 3.12</a></p><pre><code>import Ellipsoid.CLT.mixed_scalar
 import Ellipsoid.CLT.late_polynomial
 import Ellipsoid.CLT.level_profile
 
@@ -5471,7 +5479,7 @@ theorem scalar_bound (hr : r ≤ (L^80)⁻¹) (hp : r/2 ≤ p) (hu : p ≤ 2*r)
 
 end Control
 end EllipsoidFitting.CriticalCLT.PilotWidth.Late
-</code></pre></section><section id="Ellipsoid/CLT/level_contour.lean"><h2>Ellipsoid/CLT/level_contour.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:transform-tails">Lemma 3.7</a> · <a href="index.html#lem:monomial-functional">Lemma 3.11</a></p><pre><code>import Ellipsoid.CLT.level_scalar_test
+</code></pre></section><section id="Ellipsoid/CLT/level_contour.lean"><h2>Ellipsoid/CLT/level_contour.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:transform-tails">Lemma 3.7</a> · <a href="index.html#lem:mixed-trace-identity">Lemma 3.11</a></p><pre><code>import Ellipsoid.CLT.level_scalar_test
 import Ellipsoid.CLT.fourier_frequency
 import Ellipsoid.CLT.fourier_tail
 import Ellipsoid.CLT.mixed_envelope
@@ -6888,7 +6896,7 @@ theorem pairedPart_refined :
       (add_le_add (mul_le_mul_of_nonneg_left hu (by unfold inversionError;positivity)) le_rfl)
 
 end EllipsoidFitting.CriticalCLT.Level
-</code></pre></section><section id="Ellipsoid/CLT/level_late.lean"><h2>Ellipsoid/CLT/level_late.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:late-scalar-error">Corollary 3.13</a> · <a href="index.html#cor:verified-cut-inputs">Corollary 4.21</a></p><pre><code>import Ellipsoid.CLT.level_probe_average
+</code></pre></section><section id="Ellipsoid/CLT/level_late.lean"><h2>Ellipsoid/CLT/level_late.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:late-coefficient-error">Corollary 3.12</a> · <a href="index.html#cor:verified-cut-inputs">Corollary 4.21</a></p><pre><code>import Ellipsoid.CLT.level_probe_average
 import Ellipsoid.CLT.late_rescale
 import Ellipsoid.CLT.level_middle
 
@@ -7023,7 +7031,7 @@ theorem late_scalar (a : ℝ) :
     ((mem_prefixCone (history a v) j _).mp (unitProj_mem K g)) (unitProj_norm _ _ hn')
 
 end EllipsoidFitting.CriticalCLT.Level
-</code></pre></section><section id="Ellipsoid/CLT/level_middle.lean"><h2>Ellipsoid/CLT/level_middle.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:middle-scalar-test">Proposition 4.19</a></p><pre><code>import Ellipsoid.CLT.level_forced
+</code></pre></section><section id="Ellipsoid/CLT/level_middle.lean"><h2>Ellipsoid/CLT/level_middle.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:middle-coefficient-test">Proposition 4.19</a></p><pre><code>import Ellipsoid.CLT.level_forced
 
 /-! # Fixed-level bulk correction -/
 
@@ -7807,7 +7815,7 @@ theorem bandEstimate (θ : ℝ) {n : ℕ → ℕ} {α : ℝ} (hm : CriticalScale
 
 end Shift
 end EllipsoidFitting.CriticalCLT.Level
-</code></pre></section><section id="Ellipsoid/CLT/level_probe_estimate.lean"><h2>Ellipsoid/CLT/level_probe_estimate.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:coarse-row-loss">Corollary 3.15</a></p><pre><code>import Ellipsoid.CLT.level_probe_average
+</code></pre></section><section id="Ellipsoid/CLT/level_probe_estimate.lean"><h2>Ellipsoid/CLT/level_probe_estimate.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:coarse-row-loss">Corollary 3.14</a></p><pre><code>import Ellipsoid.CLT.level_probe_average
 import Ellipsoid.CLT.level_probe_sets
 
 /-! # Conditional loss estimates at an arbitrary fixed level -/
@@ -8258,7 +8266,7 @@ theorem tail (hr : M*r ≤ 1/2) :
 
 end Mixed
 end EllipsoidFitting.CriticalCLT.Level.Free
-</code></pre></section><section id="Ellipsoid/CLT/level_probe_moment.lean"><h2>Ellipsoid/CLT/level_probe_moment.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:coarse-row-loss">Corollary 3.15</a></p><pre><code>import Ellipsoid.CLT.joint_tail
+</code></pre></section><section id="Ellipsoid/CLT/level_probe_moment.lean"><h2>Ellipsoid/CLT/level_probe_moment.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:coarse-row-loss">Corollary 3.14</a></p><pre><code>import Ellipsoid.CLT.joint_tail
 
 /-! # Second moment of an individual rank-one increment -/
 
@@ -9585,7 +9593,7 @@ theorem step (θ : ℝ) : Step θ := by
   exact ⟨cut_bound θ K i s q,hj,hs'.trans (second_cost h hU haθ),hb'⟩
 
 end EllipsoidFitting.CriticalCLT.Level.Shift
-</code></pre></section><section id="Ellipsoid/CLT/light_certificate.lean"><h2>Ellipsoid/CLT/light_certificate.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-light">Lemma 6.18</a></p><pre><code>import Ellipsoid.CLT.light_game
+</code></pre></section><section id="Ellipsoid/CLT/light_certificate.lean"><h2>Ellipsoid/CLT/light_certificate.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a></p><pre><code>import Ellipsoid.CLT.light_game
 
 /-! # Turning a win on a light-tail net into a nuclear norm certificate
 
@@ -9681,7 +9689,7 @@ theorem certify {C K δ : ℝ} (hd : 0 &lt; d) (hc : 0 &lt; C) (hb : C*δ ≤ 1/
   exact mul_le_mul_of_nonneg_left htail hp.le
 
 end EllipsoidFitting.CriticalCLT.Separator.Light
-</code></pre></section><section id="Ellipsoid/CLT/light_frozen.lean"><h2>Ellipsoid/CLT/light_frozen.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-light">Lemma 6.18</a></p><pre><code>import Ellipsoid.CLT.light_game
+</code></pre></section><section id="Ellipsoid/CLT/light_frozen.lean"><h2>Ellipsoid/CLT/light_frozen.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a></p><pre><code>import Ellipsoid.CLT.light_game
 
 /-! # Detection with the head held fixed
 
@@ -9813,7 +9821,7 @@ theorem frozen_bound (hd : 0 &lt; d) (hm : (m:ℝ) ≤ 3 * (d:ℝ)^2 / 10)
     exact (exp_pos _).le
 
 end EllipsoidFitting.CriticalCLT.Separator.Light
-</code></pre></section><section id="Ellipsoid/CLT/light_uniform.lean"><h2>Ellipsoid/CLT/light_uniform.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-light">Lemma 6.18</a></p><pre><code>import Ellipsoid.CLT.light_width
+</code></pre></section><section id="Ellipsoid/CLT/light_uniform.lean"><h2>Ellipsoid/CLT/light_uniform.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a></p><pre><code>import Ellipsoid.CLT.light_width
 import Ellipsoid.CLT.light_frozen
 import Ellipsoid.CLT.light_condition
 import Ellipsoid.CLT.light_certificate
@@ -9972,7 +9980,7 @@ theorem uniform (hC : 0 &lt; C) (hup : Stretch.KSUpperUniform C) :
     (count_rate hd hdim h1 (hu'.trans hsqrt)))
 
 end EllipsoidFitting.CriticalCLT.Separator.Light
-</code></pre></section><section id="Ellipsoid/CLT/light_width.lean"><h2>Ellipsoid/CLT/light_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-light">Lemma 6.18</a></p><pre><code>import Ellipsoid.CLT.light_width_base
+</code></pre></section><section id="Ellipsoid/CLT/light_width.lean"><h2>Ellipsoid/CLT/light_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a></p><pre><code>import Ellipsoid.CLT.light_width_base
 import Ellipsoid.CLT.initial_uncap
 import Ellipsoid.CLT.offset_spectral
 import Ellipsoid.CLT.spectral_moment
@@ -10557,7 +10565,7 @@ private theorem close_sum (hl : 20 ≤ L) :
   exact (mul_le_mul_of_nonneg_right hh (by positivity : 0 ≤ L^3)).trans_eq (pow_add L 497 3).symm
 
 end EllipsoidFitting.CriticalCLT.GOE.Mixed
-</code></pre></section><section id="Ellipsoid/CLT/mixed_projection.lean"><h2>Ellipsoid/CLT/mixed_projection.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:middle-scalar-test">Proposition 4.19</a></p><pre><code>import Ellipsoid.CLT.mixed_geometry
+</code></pre></section><section id="Ellipsoid/CLT/mixed_projection.lean"><h2>Ellipsoid/CLT/mixed_projection.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:middle-coefficient-test">Proposition 4.19</a></p><pre><code>import Ellipsoid.CLT.mixed_geometry
 import Ellipsoid.CLT.row_truncated
 import Ellipsoid.CLT.support_probe
 
@@ -10706,7 +10714,7 @@ theorem projection_words
     (unitProj_norm K g he) (hs.trans_eq hx.symm)).2
 
 end EllipsoidFitting.CriticalCLT.GOE.Mixed
-</code></pre></section><section id="Ellipsoid/CLT/mixed_scalar.lean"><h2>Ellipsoid/CLT/mixed_scalar.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:mixed-trace-identity">Lemma 3.12</a></p><pre><code>import Ellipsoid.CLT.fourier_correction
+</code></pre></section><section id="Ellipsoid/CLT/mixed_scalar.lean"><h2>Ellipsoid/CLT/mixed_scalar.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:mixed-trace-identity">Lemma 3.11</a></p><pre><code>import Ellipsoid.CLT.fourier_correction
 import Ellipsoid.CLT.mixed_blend
 import Ellipsoid.CLT.level_transfer
 
@@ -10949,7 +10957,7 @@ theorem scalar_at_probe_integrable (a : ℝ) (K : SectionCone (MatE d)) (x : Mat
     exact (testSeries_int L).const_mul _
 
 end EllipsoidFitting.CriticalCLT.GOE.Mixed
-</code></pre></section><section id="Ellipsoid/CLT/offset_diameter.lean"><h2>Ellipsoid/CLT/offset_diameter.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:trace-localization">Lemma 5.8</a> · <a href="index.html#cor:direction-diameter">Corollary 5.9</a></p><pre><code>import Ellipsoid.CLT.last_block
+</code></pre></section><section id="Ellipsoid/CLT/offset_diameter.lean"><h2>Ellipsoid/CLT/offset_diameter.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:trace-localization">Lemma 5.4</a> · <a href="index.html#cor:direction-diameter">Corollary 5.5</a></p><pre><code>import Ellipsoid.CLT.last_block
 import Ellipsoid.CLT.offset_union
 
 /-! # Uniform diameter for pilot levels and every subsequent section -/
@@ -11133,7 +11141,7 @@ theorem sections_diameter (hm : CriticalScale m α) :
   exact h.not_ge (hv X Y (NearPilot.section hl hX) (NearPilot.section hl hY) hx hy)
 
 end EllipsoidFitting.CriticalCLT.Offset
-</code></pre></section><section id="Ellipsoid/CLT/offset_directional.lean"><h2>Ellipsoid/CLT/offset_directional.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:three-evaluations">Lemma 2.8</a></p><pre><code>import Ellipsoid.CLT.deficit_test
+</code></pre></section><section id="Ellipsoid/CLT/offset_directional.lean"><h2>Ellipsoid/CLT/offset_directional.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:three-evaluations">Lemma 2.7</a></p><pre><code>import Ellipsoid.CLT.deficit_test
 import Ellipsoid.CLT.offset_diameter
 
 /-! # Reduction of directional exclusion to ordinary slice scores -/
@@ -11668,7 +11676,7 @@ theorem uniform_bounds (hβ : 0 &lt; β) {L : ℝ} (hL : 1 ≤ L)
 
 end Gibbs
 end EllipsoidFitting.CriticalCLT.Offset
-</code></pre></section><section id="Ellipsoid/CLT/offset_loss.lean"><h2>Ellipsoid/CLT/offset_loss.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:trace-localization">Lemma 5.8</a> · <a href="index.html#thm:rank-one-escape">Theorem 6.12</a> · <a href="index.html#lem:fixed-head-escape">Lemma 6.13</a></p><pre><code>import Ellipsoid.CLT.offset_deletion
+</code></pre></section><section id="Ellipsoid/CLT/offset_loss.lean"><h2>Ellipsoid/CLT/offset_loss.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:trace-localization">Lemma 5.4</a> · <a href="index.html#thm:rank-one-escape">Theorem 6.12</a> · <a href="index.html#lem:fixed-head-escape">Lemma 6.13</a></p><pre><code>import Ellipsoid.CLT.offset_deletion
 import Ellipsoid.CLT.offset_escape
 
 /-! # Gaussian bounded loss for atypical PSD directions -/
@@ -13350,7 +13358,7 @@ theorem crossingIndex_criticalScale (x : ℝ) :
 
 end
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/rank_one_lower.lean"><h2>Ellipsoid/CLT/rank_one_lower.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:surplus-clt">Proposition 1.2</a> · <a href="index.html#prop:surplus-fit">Proposition 2.7</a> · <a href="index.html#prop:shifted-energy-transport">Proposition 4.9</a> · <a href="index.html#cor:verified-cut-inputs">Corollary 4.21</a> · <a href="index.html#lem:stopped-cf-recursion">Lemma 7.1</a></p><pre><code>import Ellipsoid.CLT.goe_limit
+</code></pre></section><section id="Ellipsoid/CLT/rank_one_lower.lean"><h2>Ellipsoid/CLT/rank_one_lower.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:surplus-clt">Proposition 1.2</a> · <a href="index.html#prop:surplus-fit">Proposition 2.6</a> · <a href="index.html#prop:shifted-energy-transport">Proposition 4.9</a> · <a href="index.html#cor:verified-cut-inputs">Corollary 4.21</a> · <a href="index.html#lem:stopped-cf-recursion">Lemma 7.1</a></p><pre><code>import Ellipsoid.CLT.goe_limit
 import Ellipsoid.CLT.inward
 import Ellipsoid.CLT.offset_directional
 import Ellipsoid.CLT.separator_complete
@@ -13376,7 +13384,7 @@ theorem pilotCompletion (hm : CriticalScale m α) : PilotCompletion m :=
       (PilotWidth.Shift.pilot_mixed hm (PilotWidth.Shift.simultaneous hm)))
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/rank_one_upper.lean"><h2>Ellipsoid/CLT/rank_one_upper.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:deficit-fit">Proposition 2.10</a> · <a href="index.html#prop:level-coupling">Proposition 4.11</a> · <a href="index.html#lem:coupled-row-loss">Lemma 4.14</a> · <a href="index.html#prop:cap-removal">Proposition 4.15</a> · <a href="index.html#lem:unrestricted-transfer">Lemma 4.18</a> · <a href="index.html#lem:shifted-support">Lemma 5.10</a> · <a href="index.html#cor:reserved-block-score">Corollary 5.13</a></p><pre><code>import Ellipsoid.CLT.joint_coupling
+</code></pre></section><section id="Ellipsoid/CLT/rank_one_upper.lean"><h2>Ellipsoid/CLT/rank_one_upper.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:deficit-fit">Proposition 2.9</a> · <a href="index.html#prop:level-coupling">Proposition 4.11</a> · <a href="index.html#lem:coupled-row-loss">Lemma 4.14</a> · <a href="index.html#prop:cap-removal">Proposition 4.15</a> · <a href="index.html#lem:unrestricted-transfer">Lemma 4.18</a> · <a href="index.html#lem:shifted-support">Lemma 5.6</a> · <a href="index.html#cor:reserved-block-score">Corollary 5.8</a></p><pre><code>import Ellipsoid.CLT.joint_coupling
 import Ellipsoid.CLT.joint_transport
 import Ellipsoid.CLT.joint_uncap
 import Ellipsoid.CLT.score_limits
@@ -17157,7 +17165,7 @@ theorem phaseDeriv_continuous (a : ℝ) : Continuous (phaseDeriv a) :=
 end RowVariation
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/sample_edge.lean"><h2>Ellipsoid/CLT/sample_edge.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:signed-spectral-edges">Lemma 5.5</a></p><pre><code>import Ellipsoid.CLT.inward
+</code></pre></section><section id="Ellipsoid/CLT/sample_edge.lean"><h2>Ellipsoid/CLT/sample_edge.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a></p><pre><code>import Ellipsoid.CLT.inward
 import Ellipsoid.CLT.sample_threshold
 
 /-! # The two exterior signed sample edges -/
@@ -17282,7 +17290,7 @@ theorem shifted_tail (hs : Transport.Scales d a) (h : Green.Rates d (Transport.r
   unfold Transport.deviation
   linarith only [scaled_bound hs hw ha,he,mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℝ) d)]
 end EllipsoidFitting.CriticalCLT.Spectral.Signed
-</code></pre></section><section id="Ellipsoid/CLT/sample_exterior.lean"><h2>Ellipsoid/CLT/sample_exterior.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:signed-spectral-edges">Lemma 5.5</a></p><pre><code>import Ellipsoid.CLT.sample_edge
+</code></pre></section><section id="Ellipsoid/CLT/sample_exterior.lean"><h2>Ellipsoid/CLT/sample_exterior.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a></p><pre><code>import Ellipsoid.CLT.sample_edge
 
 /-! # Exterior edge estimates on both sides of a signed spectrum -/
 
@@ -17358,7 +17366,7 @@ theorem exterior (hs : Transport.Scales d a) (h : Green.Rates d (Transport.rate 
       (le_self_pow₀ (by linarith only [h.large]) (by decide))
     linarith only [hh]
 end EllipsoidFitting.CriticalCLT.Spectral.Signed
-</code></pre></section><section id="Ellipsoid/CLT/score_budget.lean"><h2>Ellipsoid/CLT/score_budget.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:dependent-weight-comparison">Lemma 6.28</a></p><pre><code>import Ellipsoid.CLT.score_moment
+</code></pre></section><section id="Ellipsoid/CLT/score_budget.lean"><h2>Ellipsoid/CLT/score_budget.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:reserved-block-score">Corollary 5.8</a></p><pre><code>import Ellipsoid.CLT.score_moment
 
 /-!
 # Expected cost of replacing the dependent weights
@@ -17505,7 +17513,7 @@ theorem drift_cost (hd : 0 &lt; d) (hm : 20*d ≤ m) (h : Reference S) :
   nlinarith only [mul_le_mul_of_nonneg_left hm' (Nat.cast_nonneg m),sq_nonneg (m:ℝ)]
 
 end EllipsoidFitting.CriticalCLT.Offset.Score
-</code></pre></section><section id="Ellipsoid/CLT/score_calibration.lean"><h2>Ellipsoid/CLT/score_calibration.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:signed-supremum">Lemma 2.9</a></p><pre><code>import Ellipsoid.CLT.score_identity
+</code></pre></section><section id="Ellipsoid/CLT/score_calibration.lean"><h2>Ellipsoid/CLT/score_calibration.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:signed-supremum">Lemma 2.8</a></p><pre><code>import Ellipsoid.CLT.score_identity
 
 /-! # Converting a support estimate into two-sided trace-one score bounds -/
 
@@ -17632,7 +17640,7 @@ theorem score_bounds (h : Scales d ε) (hm : m = lastBlockSize d)
     linarith only [hu,hz.2,(abs_le.mp hs).1,(abs_le.mp hw).1]
 
 end EllipsoidFitting.CriticalCLT.Offset.Score
-</code></pre></section><section id="Ellipsoid/CLT/score_interpolate.lean"><h2>Ellipsoid/CLT/score_interpolate.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:shifted-support">Lemma 5.10</a></p><pre><code>import Ellipsoid.CLT.score_axis
+</code></pre></section><section id="Ellipsoid/CLT/score_interpolate.lean"><h2>Ellipsoid/CLT/score_interpolate.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:shifted-support">Lemma 5.6</a></p><pre><code>import Ellipsoid.CLT.score_axis
 
 /-! # Interpolation between the four signed polynomial probes -/
 
@@ -17761,7 +17769,7 @@ lemma poly_two_sided (hk : ∀ v ∈ K, (toMat v).IsSymm) (hd : 2 ≤ d) (hl : 1
     by linarith only [poly_upper hk hd hl he haxis hq hp]⟩
 
 end EllipsoidFitting.CriticalCLT.PilotWidth.Shift
-</code></pre></section><section id="Ellipsoid/CLT/score_mean.lean"><h2>Ellipsoid/CLT/score_mean.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:independent-random-support">Lemma 5.12</a></p><pre><code>import Ellipsoid.CLT.score_scale
+</code></pre></section><section id="Ellipsoid/CLT/score_mean.lean"><h2>Ellipsoid/CLT/score_mean.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:reserved-block-score">Corollary 5.8</a></p><pre><code>import Ellipsoid.CLT.score_scale
 
 /-! # Expected score at a fixed regular vector -/
 
@@ -17817,7 +17825,7 @@ theorem mean_width (h : Large d) (hm : m = lastBlockSize d) (hw : Regular d w)
   exact mean_error h₀ hu hx h.tol1 hc hg hs hh
 
 end EllipsoidFitting.CriticalCLT.Offset.Score
-</code></pre></section><section id="Ellipsoid/CLT/score_pair.lean"><h2>Ellipsoid/CLT/score_pair.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a> · <a href="index.html#lem:independent-random-support">Lemma 5.12</a></p><pre><code>import Ellipsoid.CLT.score_reverse
+</code></pre></section><section id="Ellipsoid/CLT/score_pair.lean"><h2>Ellipsoid/CLT/score_pair.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a> · <a href="index.html#cor:reserved-block-score">Corollary 5.8</a></p><pre><code>import Ellipsoid.CLT.score_reverse
 import Ellipsoid.CLT.score_width
 
 /-! # Both spectral comparisons at once -/
@@ -17903,7 +17911,7 @@ theorem signed_width (h : Transport.Scales d a) (hc : Transport.Coupled d)
   exact hu
 
 end EllipsoidFitting.CriticalCLT.Offset.Score
-</code></pre></section><section id="Ellipsoid/CLT/score_support.lean"><h2>Ellipsoid/CLT/score_support.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:independent-random-support">Lemma 5.12</a></p><pre><code>import Ellipsoid.CLT.score_weights
+</code></pre></section><section id="Ellipsoid/CLT/score_support.lean"><h2>Ellipsoid/CLT/score_support.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:reserved-block-score">Corollary 5.8</a></p><pre><code>import Ellipsoid.CLT.score_weights
 
 /-! # The last-block support estimate at a common reference direction -/
 
@@ -18039,7 +18047,7 @@ theorem support_tail (h : Large d) (hm : m = lastBlockSize d) (hs : Reference S)
   linarith only [he]
 
 end EllipsoidFitting.CriticalCLT.Offset.Score
-</code></pre></section><section id="Ellipsoid/CLT/score_transfer.lean"><h2>Ellipsoid/CLT/score_transfer.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:dependent-support-transfer">Corollary 6.29</a></p><pre><code>import Ellipsoid.CLT.score_budget
+</code></pre></section><section id="Ellipsoid/CLT/score_transfer.lean"><h2>Ellipsoid/CLT/score_transfer.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:reserved-block-score">Corollary 5.8</a></p><pre><code>import Ellipsoid.CLT.score_budget
 
 /-! # Decoupling the last-block test -/
 
@@ -18280,7 +18288,7 @@ theorem fit_limit_of_pilot {m : ℕ → ℕ} {α : ℝ} (law : PilotLaw m α)
     exact (pilot_bounds hd ε).2.trans_lt h
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/separator_complete.lean"><h2>Ellipsoid/CLT/separator_complete.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:exceptional-tail">Proposition 6.22</a> · <a href="index.html#prop:regular-separator">Proposition 6.25</a> · <a href="index.html#lem:separator-tail">Lemma 6.26</a></p><pre><code>import Ellipsoid.CLT.separator_heads
+</code></pre></section><section id="Ellipsoid/CLT/separator_complete.lean"><h2>Ellipsoid/CLT/separator_complete.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:exceptional-tail">Proposition 6.21</a> · <a href="index.html#lem:separator-tail">Lemma 6.22</a> · <a href="index.html#prop:regular-separator">Proposition 6.23</a></p><pre><code>import Ellipsoid.CLT.separator_heads
 import Ellipsoid.CLT.separator_scales
 
 /-! # Full-sample delocalization of separating certificates -/
@@ -18420,7 +18428,7 @@ theorem game_tail (hd : 0 &lt; d) (hm : m ≤ d^2) (hβ : 0 &lt; β) (hε : 0 �
   exact fun x hx =&gt; (hreg x hx.1).le.trans (hx.2.trans hb)
 
 end EllipsoidFitting.CriticalCLT.Separator.Soft
-</code></pre></section><section id="Ellipsoid/CLT/separator_correction.lean"><h2>Ellipsoid/CLT/separator_correction.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:sparse-correction">Corollary 6.21</a></p><pre><code>import Ellipsoid.CLT.separator_sparse
+</code></pre></section><section id="Ellipsoid/CLT/separator_correction.lean"><h2>Ellipsoid/CLT/separator_correction.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:sparse-correction">Corollary 6.17</a></p><pre><code>import Ellipsoid.CLT.separator_sparse
 
 /-! # Correcting the sparse rows in the primal width test -/
 
@@ -18643,7 +18651,7 @@ theorem sparseInterpolation_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : 
   exact ⟨Δ,hΔ.mono (mul_le_mul_of_nonneg_right hs.2 hB.le),he⟩
 
 end EllipsoidFitting.CriticalCLT.Separator
-</code></pre></section><section id="Ellipsoid/CLT/separator_dual.lean"><h2>Ellipsoid/CLT/separator_dual.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:block-duality">Corollary 6.19</a> · <a href="index.html#lem:measurable-separator">Lemma 6.27</a></p><pre><code>import Ellipsoid.CLT.light_uniform
+</code></pre></section><section id="Ellipsoid/CLT/separator_dual.lean"><h2>Ellipsoid/CLT/separator_dual.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a> · <a href="index.html#prop:regular-separator">Proposition 6.23</a></p><pre><code>import Ellipsoid.CLT.light_uniform
 import Ellipsoid.CLT.sampling
 import Ellipsoid.Library.tighter.alptj51_consumers_windows_conditional
 import Ellipsoid.Library.tighter.alptj_w3_final
@@ -18894,7 +18902,7 @@ theorem bounded_nuclear {v : Fin m → Fin d → ℝ} {D B M : ℝ}
   linarith
 
 end EllipsoidFitting.CriticalCLT.Separator
-</code></pre></section><section id="Ellipsoid/CLT/separator_frozen.lean"><h2>Ellipsoid/CLT/separator_frozen.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:exceptional-tail">Proposition 6.22</a></p><pre><code>import Ellipsoid.CLT.separator_actual_net
+</code></pre></section><section id="Ellipsoid/CLT/separator_frozen.lean"><h2>Ellipsoid/CLT/separator_frozen.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:exceptional-tail">Proposition 6.21</a></p><pre><code>import Ellipsoid.CLT.separator_actual_net
 
 /-! # A uniform conditional bound for each frozen head -/
 
@@ -19143,7 +19151,7 @@ theorem netGame_mean (hd : 0 &lt; d) (hβ : 0 &lt; β) (hδ : 0 ≤ δ)
   exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left hu hδ)) le_rfl
 
 end EllipsoidFitting.CriticalCLT.Separator.Soft
-</code></pre></section><section id="Ellipsoid/CLT/separator_primal_width.lean"><h2>Ellipsoid/CLT/separator_primal_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:head-constrained-width">Lemma 6.23</a></p><pre><code>import Ellipsoid.CLT.separator_gaussian_net
+</code></pre></section><section id="Ellipsoid/CLT/separator_primal_width.lean"><h2>Ellipsoid/CLT/separator_primal_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:head-constrained-width">Lemma 6.19</a></p><pre><code>import Ellipsoid.CLT.separator_gaussian_net
 import Ellipsoid.CLT.separator_probe
 import Ellipsoid.CLT.separator_width
 
@@ -19322,7 +19330,7 @@ theorem gaussianGap_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : Critical
     he (coordSet_subset_unitSphere (fun x hx =&gt; hx.1)) hwidth
 
 end EllipsoidFitting.CriticalCLT.Separator
-</code></pre></section><section id="Ellipsoid/CLT/separator_spread.lean"><h2>Ellipsoid/CLT/separator_spread.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.20</a></p><pre><code>import Ellipsoid.CLT.separator_radial
+</code></pre></section><section id="Ellipsoid/CLT/separator_spread.lean"><h2>Ellipsoid/CLT/separator_spread.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a></p><pre><code>import Ellipsoid.CLT.separator_radial
 
 /-! # Uniform spread of full-sample separators -/
 
@@ -19636,7 +19644,7 @@ theorem transfer (hd : 0 &lt; d) (hm : m ≤ d^2) {a ε β : ℝ} {z : I → Fin
   exact sub_le_iff_le_add'.mp ((le_abs_self _).trans hv)
 
 end EllipsoidFitting.CriticalCLT.Separator.Soft
-</code></pre></section><section id="Ellipsoid/CLT/separator_width.lean"><h2>Ellipsoid/CLT/separator_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:exceptional-weight-width">Lemma 6.24</a></p><pre><code>import Ellipsoid.CLT.separator_margin
+</code></pre></section><section id="Ellipsoid/CLT/separator_width.lean"><h2>Ellipsoid/CLT/separator_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:exceptional-weight-width">Lemma 6.20</a></p><pre><code>import Ellipsoid.CLT.separator_margin
 
 /-! # Gaussian width loss from a large-coordinate tail -/
 
@@ -19904,161 +19912,6 @@ theorem regress (hd : 0 &lt; d) (hab : a^2+b^2=1) (i : Bool) (g v : MatE d)
     linear_combination -h / 2 + (√((d:ℝ)/2)/4)*2*a*(toMat v*normalized g).trace * hab
 
 end EllipsoidFitting.CriticalCLT.PilotWidth.Shift
-</code></pre></section><section id="Ellipsoid/CLT/shift_exponential.lean"><h2>Ellipsoid/CLT/shift_exponential.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:freedman">Lemma A.14</a></p><pre><code>import Ellipsoid.CLT.shift_initial
-import Ellipsoid.CLT.shift_recurrence
-
-/-! # A one-sided exponential estimate for the shifted loss -/
-
-noncomputable section
-open MeasureTheory ProbabilityTheory Real Set Filter
-open scoped Topology
-namespace EllipsoidFitting.CriticalCLT.PilotWidth.Shift
-open TighterWindow Spectral RowVariation
-variable {d m l : ℕ} {q a b : ℝ}
-
-open private at_energy_meas from Ellipsoid.CLT.shift_integrable
-
-lemma exp_loss {x : ℝ} (hx : 0 ≤ x) : exp (-x) ≤ 1-x+x^2 := by
-  rcases le_total x 1 with h|h
-  · have hv := Real.abs_exp_sub_one_sub_id_le (x := -x) (by rwa [abs_neg,abs_of_nonneg hx])
-    linarith only [(abs_le.mp hv).2]
-  · exact (Real.exp_le_one_iff.mpr (by linarith)).trans (by nlinarith)
-
-lemma negative_mgf {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-    {f : Ω → ℝ} (hf : ∀ g, 0 ≤ f g) (hi : Integrable f μ)
-    (hj : Integrable (fun g =&gt; f g^2) μ) {c B : ℝ} (hc : 0 ≤ c)
-    (hb : (∫ g, f g^2 ∂μ) ≤ B) :
-    (∫ g, exp (-(c*f g)) ∂μ) ≤ exp (-(c*(∫ g, f g ∂μ)) + c^2*B) := by
-  have hm := (integrable_const (μ:=μ) (1:ℝ)).sub' (hi.const_mul c)
-  have hn := hj.const_mul (c^2)
-  refine (integral_mono_of_nonneg (.of_forall (fun _ =&gt; (exp_pos _).le)) (hm.fun_add hn)
-    (.of_forall fun g =&gt; ?_)).trans ?_
-  · simpa only [mul_pow] using exp_loss (mul_nonneg hc (hf g))
-  · rw [integral_add hm hn,integral_sub (integrable_const _) (hi.const_mul c),
-      integral_const,probReal_univ,one_smul,integral_const_mul,integral_const_mul]
-    exact le_trans (by linarith only [mul_le_mul_of_nonneg_left hb (sq_nonneg c)])
-      (Real.add_one_le_exp _)
-
-abbrev Cloud (d m : ℕ) := Fin m → Fin d → ℝ
-def held (d m l : ℕ) := {v : Cloud d m | ∀ j &lt; l, |offset j v| ≤ band d}
-
-lemma held_meas (d m l : ℕ) : MeasurableSet (held d m l) := by
-  simp only [held,ofPred_forall]
-  exact MeasurableSet.iInter fun j =&gt; MeasurableSet.iInter fun _ =&gt;
-    measurableSet_le (offset_measurable j).abs measurable_const
-
-lemma held_update (v : Cloud d m) (k : Fin m) (g : Fin d → ℝ) :
-    Function.update v k g ∈ held d m (k.val+1) ↔ v ∈ held d m k.val ∧ |offset k.val v| ≤ band d := by
-  constructor
-  · intro h
-    refine ⟨fun i hi =&gt; ?_,?_⟩
-    · simpa only [offset_update i v k hi.le] using h i (by omega)
-    · simpa only [offset_update k.val v k le_rfl] using h k.val (by omega)
-  · rintro ⟨h1,h2⟩ i hi
-    rw [offset_update _ _ _ (by omega)]
-    rcases lt_or_eq_of_le (show i ≤ k.val by omega) with h|h
-    · exact h1 _ h
-    · rwa [h]
-
-def surplus (d l : ℕ) (q : ℝ) (u : ℝ) :=
-  u - D d l*(1+q^2) - budget d l q
-
-def weightExp (l : ℕ) (i s : Bool) (q c : ℝ) (v : Cloud d m) :=
-  (held d m l).indicator (fun x =&gt;
-    exp (c*surplus d l q (U (prefixCone x l) i s q))) v
-
-lemma exp_nonneg (l : ℕ) (i s : Bool) (q c : ℝ) (v : Cloud d m) :
-    0 ≤ weightExp l i s q c v := indicator_nonneg (fun _ _ =&gt; (exp_pos _).le) v
-
-lemma energy_measurable (l : ℕ) (i s : Bool) (q : ℝ) :
-    Measurable (fun v : Cloud d m =&gt; U (prefixCone v l) i s q) := by
-  have he : Measurable (fun p : Cloud d m × Pair d =&gt; (prefixCone p.1 l).energy (probe i s q p.2)) :=
-    at_energy_meas l measurable_fst ((probe_meas i s q).comp measurable_snd)
-  exact (he.stronglyMeasurable.integral_prod_right' (ν:=law d)).measurable
-
-lemma weight_int (l : ℕ) (i s : Bool) (q : ℝ) {c : ℝ} (hc : 0 ≤ c) :
-    Integrable (weightExp l i s q c) (pilotLawMeasure d m) := by
-  let B := ∫ p, ‖probe i s q p‖^2 ∂law d
-  have hb : ∀ v : Cloud d m, U (prefixCone v l) i s q ≤ B := by
-    intro v
-    exact integral_mono (energy_int _ _ _ _) (probe_lp i s q 2 (by norm_num)).norm.integrable_sq
-      (fun p =&gt; SectionCone.energy_le _ _)
-  have he : Measurable (fun v : Cloud d m =&gt; U (prefixCone v l) i s q) :=
-    energy_measurable l i s q
-  refine (Integrable.of_bound (f:=fun v : Cloud d m =&gt;
-      exp (c*surplus d l q (U (prefixCone v l) i s q))) (by apply Measurable.aestronglyMeasurable;unfold surplus;fun_prop)
-      (exp (c*surplus d l q B)) (.of_forall fun v =&gt; ?_)).indicator (held_meas _ _ _)
-  rw [Real.norm_of_nonneg (exp_pos _).le,exp_le_exp]
-  exact mul_le_mul_of_nonneg_left (by unfold surplus;linarith [hb v]) hc
-
-def Row (d : ℕ) : Prop :=
-  ∀ {m : ℕ} (l : ℕ) (v : Cloud d m),
-    (d:ℝ)*log d^900 ≤ D d l → |offset l v| ≤ band d →
-    ∀ (i s : Bool) (q : ℝ), q ∈ Icc (0:ℝ) 1 →
-    let K := prefixCone v l
-    let r := D d l
-    (∀ g, U (K.cut (rowVector g)) i s q ≤ U K i s q - J K i s q g) ∧
-    Integrable (fun g =&gt; (J K i s q g)^2) (standardPointLaw d) ∧
-    (∫ g, (J K i s q g)^2 ∂standardPointLaw d) ≤ log (d:ℝ)^5 ∧
-    U K i s q - (∫ g, J K i s q g ∂standardPointLaw d) - (r-1)*(1+q^2) ≤
-      mult r q*(U K i s (prev r q) - r*(1+(prev r q)^2)) +
-      d*log (d:ℝ)^90/r + q^2/log (d:ℝ)^60
-
-lemma J_nonneg (K : SectionCone (MatE d)) (i s : Bool) (q : ℝ) (g : Fin d → ℝ) :
-    0 ≤ J K i s q g := mul_nonneg (by norm_num) (integral_nonneg fun p =&gt;
-      (K.drop_bounds (cutoff_nonneg K) _ _).1)
-
-lemma D_upper (hd : 1 ≤ (d:ℝ)) (l : ℕ) : D d l ≤ (d:ℝ)^2 := by
-  rw [D,haarCenter];nlinarith [Nat.cast_nonneg (α:=ℝ) l]
-
-lemma D_lower (hd : 1 ≤ (d:ℝ)) (hl : 1 ≤ log d) (hδ : (d:ℝ)*log d^900 ≤ D d l) :
-    1 ≤ D d l := (one_le_mul_of_one_le_of_one_le hd (one_le_pow₀ hl)).trans hδ
-
-lemma conditional_mgf {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-    {f F : Ω → ℝ} (hf : ∀ g, 0 ≤ f g) (hi : Integrable f μ)
-    (hj : Integrable (fun g =&gt; f g^2) μ) {x c B R : ℝ} (hc : 0 ≤ c)
-    (hb : (∫ g, f g^2 ∂μ) ≤ B) (hF : ∀ g, F g ≤ x - f g)
-    (hx : x - (∫ g, f g ∂μ) + c*B ≤ R) :
-    (∫ g, exp (c*F g) ∂μ) ≤ exp (c*R) := by
-  have he : Integrable (fun g =&gt; exp (-(c*f g))) μ := by
-    apply Integrable.of_bound ((hi.aemeasurable.const_mul c).neg.exp.aestronglyMeasurable) 1
-    exact .of_forall fun g =&gt; by rw [Real.norm_of_nonneg (exp_pos _).le]
-                                 exact exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg hc (hf g)))
-  apply (integral_mono_of_nonneg (μ:=μ) (.of_forall (fun _ =&gt; (exp_pos _).le))
-    (he.const_mul (exp (c*x))) (.of_forall fun g =&gt; ?_)).trans
-  · rw [integral_const_mul]
-    apply (mul_le_mul_of_nonneg_left (negative_mgf hf hi hj hc hb) (exp_pos _).le).trans
-    rw [← exp_add,exp_le_exp]
-    linarith only [mul_le_mul_of_nonneg_left hx hc]
-  · dsimp only;rw [← exp_add,exp_le_exp]
-    linarith only [mul_le_mul_of_nonneg_left (hF g) hc]
-
-lemma one_step (hd : 0 &lt; d) (hl : 1 ≤ log d) (hrow : Row d)
-    (hδ : (d:ℝ)*log d^900 ≤ D d l) (v : Cloud d m) (ho : |offset l v| ≤ band d)
-    (i s : Bool) (hq : q ∈ Icc (0:ℝ) 1) {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1/(d:ℝ)) :
-    let K := prefixCone v l
-    let r := D d l
-    (∫ g, exp (c*surplus d (l+1) q (U (K.cut (rowVector g)) i s q)) ∂standardPointLaw d) ≤
-      exp ((c*mult r q)*surplus d l (prev r q) (U K i s (prev r q))) := by
-  intro K r
-  obtain ⟨hb,hj,hv,hmean⟩ := hrow _ v hδ ho i s q hq
-  have hD : 1 ≤ (d:ℝ) := by exact_mod_cast hd
-  have hi := J_integrable K i s q hd
-    (fun x hx =&gt; ((mem_prefixCone v l _).mp hx).1.isHermitian)
-  rw [mul_assoc c]
-  refine conditional_mgf (J_nonneg K i s q) hi hj hc hv
-    (x:=surplus d (l+1) q (U K i s q)) (fun g =&gt; ?_) ?_
-  · unfold surplus;linarith only [hb g]
-  · have hprice := budget_step hD hl (D_lower hD hl hδ) (D_upper hD l) hq
-    unfold surplus
-    rw [D_step]
-    have ht : c*log d^5 ≤ log d^5/d := (mul_le_mul_of_nonneg_right hc'
-      (by have : 0 &lt; log d := by linarith
-          positivity : 0 ≤ log d^5)).trans_eq (by ring)
-    unfold K r
-    linarith only [hprice,ht,hmean]
-
-end EllipsoidFitting.CriticalCLT.PilotWidth.Shift
 </code></pre></section><section id="Ellipsoid/CLT/shift_geometry.lean"><h2>Ellipsoid/CLT/shift_geometry.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:shifted-energy-band">Lemma 4.4</a></p><pre><code>import Ellipsoid.CLT.late_concentration
 import Ellipsoid.CLT.shift_segment
 
@@ -20273,7 +20126,7 @@ theorem near_support (hd : 4 ≤ d) (hp : 10^20 ≤ log d) (hl : (d:ℝ)*log d^1
   linarith only [he,mul_le_mul_of_nonneg_left hc hq.1]
 
 end EllipsoidFitting.CriticalCLT.PilotWidth.Shift
-</code></pre></section><section id="Ellipsoid/CLT/shift_iteration.lean"><h2>Ellipsoid/CLT/shift_iteration.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:backward-path">Lemma 4.8</a> · <a href="index.html#lem:freedman">Lemma A.14</a></p><pre><code>import Ellipsoid.CLT.shift_exponential
+</code></pre></section><section id="Ellipsoid/CLT/shift_iteration.lean"><h2>Ellipsoid/CLT/shift_iteration.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:backward-path">Lemma 4.8</a></p><pre><code>import Ellipsoid.CLT.shift_exponential
 import Ellipsoid.CLT.shift_initial
 
 /-! # Iterating shifted energies at a backwards sequence of tilts -/
@@ -21213,7 +21066,7 @@ structure Energy (F : E → ℝ) (G : E → E) : Prop where
   grad_bound : (∫ x, ‖G x‖ ^ 2 ∂stdGaussian E) ≤ 2
 
 end EllipsoidFitting.CriticalCLT.GaussianPath
-</code></pre></section><section id="Ellipsoid/CLT/support_alignment.lean"><h2>Ellipsoid/CLT/support_alignment.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:flat-moment-gap">Lemma 2.6</a></p><pre><code>import Ellipsoid.CLT.sampling
+</code></pre></section><section id="Ellipsoid/CLT/support_alignment.lean"><h2>Ellipsoid/CLT/support_alignment.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:surplus-fit">Proposition 2.6</a></p><pre><code>import Ellipsoid.CLT.sampling
 
 /-! # Signed moment control for the final block -/
 
@@ -21417,7 +21270,7 @@ end SupportAlignment
 open SupportAlignment
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/support_bridge.lean"><h2>Ellipsoid/CLT/support_bridge.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:deterministic-weight-mean">Corollary 5.11</a></p><pre><code>import Ellipsoid.CLT.empirical
+</code></pre></section><section id="Ellipsoid/CLT/support_bridge.lean"><h2>Ellipsoid/CLT/support_bridge.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:deterministic-weight-mean">Corollary 5.7</a></p><pre><code>import Ellipsoid.CLT.empirical
 import Ellipsoid.CLT.support_gaussian
 
 /-! # Completion from mixed moments and inward spectral comparison -/
@@ -22090,7 +21943,7 @@ theorem support_fine (hd : 4 ≤ d) (hm : m ≤ d^2) {T : Set (MatE d)}
         (by unfold fine; positivity)).trans (fine_scalar hd' (by exact_mod_cast hr))
 
 end EllipsoidFitting.CriticalCLT.Spectral
-</code></pre></section><section id="Ellipsoid/CLT/support_probe.lean"><h2>Ellipsoid/CLT/support_probe.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:shifted-support">Lemma 5.10</a></p><pre><code>import Ellipsoid.CLT.row_direction
+</code></pre></section><section id="Ellipsoid/CLT/support_probe.lean"><h2>Ellipsoid/CLT/support_probe.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:shifted-support">Lemma 5.6</a></p><pre><code>import Ellipsoid.CLT.row_direction
 import Ellipsoid.CLT.support_from_mean
 
 /-! # Gaussian polynomial tests at a normalized projection -/
@@ -22380,7 +22233,7 @@ theorem gaussian_weak_of_cdf {Ω : ℕ → Type*} [∀ d, MeasurableSpace (Ω d)
   exact tendsto_probabilityMeasure_of_Iic hIic
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/trace_width.lean"><h2>Ellipsoid/CLT/trace_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:trace-localization">Lemma 5.8</a> · <a href="index.html#cor:direction-diameter">Corollary 5.9</a></p><pre><code>import Ellipsoid.CLT.goe_gradient
+</code></pre></section><section id="Ellipsoid/CLT/trace_width.lean"><h2>Ellipsoid/CLT/trace_width.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:trace-localization">Lemma 5.4</a> · <a href="index.html#cor:direction-diameter">Corollary 5.5</a></p><pre><code>import Ellipsoid.CLT.goe_gradient
 import Ellipsoid.CLT.goe_semicircle
 
 /-! # Gaussian width away from the typical trace -/
@@ -22642,7 +22495,7 @@ theorem log_trace_width_gap (k : ℕ) :
   ring
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/transport_expansion.lean"><h2>Ellipsoid/CLT/transport_expansion.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:signed-law-expansion">Lemma 5.3</a> · <a href="index.html#lem:quantile-transport">Lemma 5.4</a></p><pre><code>import Ellipsoid.CLT.transport_model
+</code></pre></section><section id="Ellipsoid/CLT/transport_expansion.lean"><h2>Ellipsoid/CLT/transport_expansion.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a> · <a href="index.html#lem:signed-velocity">Lemma 5.2</a></p><pre><code>import Ellipsoid.CLT.transport_model
 
 /-! # The polynomial transport at both spectral edges -/
 
@@ -22881,7 +22734,7 @@ theorem near_derivative (h : Small M r) (hx : |x| ≤ 2) (hc : ‖s-root x‖ �
   linarith only [h₁,h₄,h₅,mul_le_mul_of_nonneg_left hc hp.le,sq_nonneg r,mul_nonneg hp.le hv]
 
 end EllipsoidFitting.CriticalCLT.Spectral.Transport
-</code></pre></section><section id="Ellipsoid/CLT/transport_model.lean"><h2>Ellipsoid/CLT/transport_model.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:signed-law">Lemma 5.2</a></p><pre><code>import Ellipsoid.CLT.empirical_inverse
+</code></pre></section><section id="Ellipsoid/CLT/transport_model.lean"><h2>Ellipsoid/CLT/transport_model.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a></p><pre><code>import Ellipsoid.CLT.empirical_inverse
 
 /-! # Empirical spectral transport by a scalar equation -/
 
@@ -23008,7 +22861,7 @@ theorem bootstrap (hd : 0 &lt; d) {x : Fin d → ℝ} {M : Model m} (h : Empiric
   linarith only [hp,hb,(abs_le.mp h₁).1,h₂]
 
 end EllipsoidFitting.CriticalCLT.Spectral.Transport
-</code></pre></section><section id="Ellipsoid/CLT/transport_outward.lean"><h2>Ellipsoid/CLT/transport_outward.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:quantile-control">Corollary 5.7</a></p><pre><code>import Ellipsoid.CLT.transport_quantile
+</code></pre></section><section id="Ellipsoid/CLT/transport_outward.lean"><h2>Ellipsoid/CLT/transport_outward.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a></p><pre><code>import Ellipsoid.CLT.transport_quantile
 
 /-! # Reverse comparison in the presence of a spectral edge bound -/
 
@@ -23176,7 +23029,7 @@ theorem outward (ha : Law M a η r) (hg : Law zeroModel g η r) (hu : ∀ i, |g 
   linarith
 
 end EllipsoidFitting.CriticalCLT.Spectral.Transport
-</code></pre></section><section id="Ellipsoid/CLT/transport_quantile.lean"><h2>Ellipsoid/CLT/transport_quantile.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:quantile-transport">Lemma 5.4</a> · <a href="index.html#cor:quantile-control">Corollary 5.7</a></p><pre><code>import Ellipsoid.CLT.transport_phase
+</code></pre></section><section id="Ellipsoid/CLT/transport_quantile.lean"><h2>Ellipsoid/CLT/transport_quantile.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:spectral-support-comparison">Proposition 5.1</a></p><pre><code>import Ellipsoid.CLT.transport_phase
 
 /-! # Passing from smoothed counts to one-sided quantile bounds -/
 
@@ -23366,268 +23219,6 @@ theorem quantiles (ha : Law M a η r) (hg : Law zeroModel g η r) (hu : ∀ i, |
   linarith
 
 end EllipsoidFitting.CriticalCLT.Spectral.Transport
-</code></pre></section><section id="Ellipsoid/CLT/width_stop.lean"><h2>Ellipsoid/CLT/width_stop.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:martingale-maximal">Lemma A.13</a></p><pre><code>import Ellipsoid.CLT.row_second
-
-/-! # Stopping the pilot width using the first two moments of a fresh row -/
-
-noncomputable section
-open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology
-namespace EllipsoidFitting.CriticalCLT.PilotWidth
-
-section General
-
-variable {Ω : Type*} [MeasurableSpace Ω] (U : ℕ → Ω → ℝ) (j : ℕ) (B : ℝ)
-
-open Classical in
-def stop (v : Ω) : ℕ :=
-  Nat.find (show ∃ k, j ≤ k ∨ B &lt; |U k v| from ⟨j,Or.inl le_rfl⟩)
-
-omit [MeasurableSpace Ω] in
-theorem alive (v : Ω) (l : ℕ) :
-    l &lt; stop U j B v ↔ l &lt; j ∧ ∀ i ≤ l, |U i v| ≤ B := by
-  classical
-  unfold stop
-  rw [Nat.lt_find_iff]
-  simp only [not_or, not_le, not_lt]
-  exact ⟨fun h =&gt; ⟨(h l le_rfl).1, fun i hi =&gt; (h i hi).2⟩,
-    fun h i hi =&gt; ⟨hi.trans_lt h.1, h.2 i hi⟩⟩
-
-theorem measurable_stop (hm : ∀ l, Measurable (U l)) : Measurable (stop U j B) := by
-  apply measurable_of_Ioi
-  intro l
-  change MeasurableSet {v | l &lt; stop U j B v}
-  simp_rw [alive]
-  simp only [ofPred_and, ofPred_forall]
-  exact (MeasurableSet.const _).inter (MeasurableSet.iInter fun i =&gt;
-    MeasurableSet.iInter fun _ =&gt; measurableSet_le (hm i).abs measurable_const)
-
-variable (μ : Measure Ω) [IsProbabilityMeasure μ]
-
-theorem exit_bound (hm : ∀ l, Measurable (U l)) (hi : ∀ l, Integrable (fun v =&gt; U l v ^ 2) μ)
-    (hB : 0 ≤ B) (b : ℕ → ℝ)
-    (hs : ∀ l &lt; j, (∫ v in {v | l &lt; stop U j B v}, U (l+1) v ^ 2 - U l v ^ 2 ∂μ) ≤ b l) :
-    B^2 * μ.real {v | stop U j B v &lt; j} ≤ (∫ v, U 0 v ^ 2 ∂μ) + ∑ l ∈ Finset.range j, b l := by
-  let τ := stop U j B
-  let D (l : ℕ) := {v | l &lt; τ v}.indicator (fun v =&gt; U (l+1) v ^ 2 - U l v ^ 2)
-  have ht : Measurable τ := measurable_stop U j B hm
-  have hd (l : ℕ) : Integrable (D l) μ :=
-    ((hi (l+1)).sub' (hi l)).indicator (measurableSet_lt measurable_const ht)
-  let A := {v | τ v &lt; j}
-  have ha : MeasurableSet A := measurableSet_lt ht measurable_const
-  have htel (v : Ω) : U 0 v ^ 2 + ∑ l ∈ Finset.range j, D l v = U (min j (τ v)) v ^ 2 := by
-    have he (l) : D l v = U (min (l+1) (τ v)) v ^ 2 - U (min l (τ v)) v ^ 2 := by
-      by_cases hl : l &lt; τ v
-      · simp [D, hl, min_eq_left hl.le]
-      · simp [D, hl, min_eq_right (le_of_not_gt hl), min_eq_right (show τ v ≤ l+1 by omega)]
-    simp_rw [he, Finset.sum_range_sub (fun k =&gt; U (min k (τ v)) v ^ 2) j, Nat.zero_min]
-    ring
-  have hpt (v : Ω) : A.indicator (fun _ =&gt; B^2) v ≤ U 0 v ^ 2 + ∑ l ∈ Finset.range j, D l v := by
-    rw [htel]
-    by_cases hv : v ∈ A
-    · rw [indicator_of_mem hv, min_eq_right (le_of_lt (show τ v &lt; j from hv))]
-      have hx : j ≤ τ v ∨ B &lt; |U (τ v) v| := by
-        classical
-        exact Nat.find_spec (show ∃ k, j ≤ k ∨ B &lt; |U k v| from ⟨j,Or.inl le_rfl⟩)
-      rw [← sq_abs (U (τ v) v)]
-      exact pow_le_pow_left₀ hB (hx.resolve_left (not_le.mpr hv)).le 2
-    · rw [indicator_of_notMem hv]; exact sq_nonneg _
-  have hsum := integrable_finsetSum (Finset.range j) fun l _ =&gt; hd l
-  have h := integral_mono (μ := μ) ((integrable_const (B^2)).indicator ha) ((hi 0).add hsum) hpt
-  simp only [Pi.add_apply] at h
-  rw [integral_indicator_const _ ha, smul_eq_mul, mul_comm, integral_add (hi 0) hsum,
-    integral_finsetSum _ (fun l _ =&gt; hd l)] at h
-  refine h.trans (add_le_add_right (Finset.sum_le_sum fun l hl =&gt; ?_) _)
-  unfold D
-  rw [integral_indicator (measurableSet_lt measurable_const ht)]
-  exact hs l (Finset.mem_range.mp hl)
-
-end General
-
-open TighterWindow
-variable {d m : ℕ}
-
-def offset (l : ℕ) (v : Fin m → Fin d → ℝ) :=
-  (prefixCone v l).dimension - (haarCenter d - l)
-
-def increment (K : SectionCone (MatE d)) (g : Fin d → ℝ) :=
-  (K.cut (ofMat (pilotRowDirection g))).dimension - K.dimension + 1
-
-theorem offset_measurable (l : ℕ) : Measurable (offset (m := m) (d := d) l) := by
-  unfold offset
-  simp_rw [prefixCone_dimension]
-  exact ((measurable_prefixIntegrand d m l).stronglyMeasurable.integral_prod_right'
-    (ν := rowNoiseLaw d)).measurable.sub measurable_const
-
-theorem offset_update (l : ℕ) (v : Fin m → Fin d → ℝ) (i : Fin m) (hl : l ≤ i.val)
-    (g : Fin d → ℝ) : offset l (Function.update v i g) = offset l v := by
-  have he : prefixCone (Function.update v i g) l = prefixCone v l := by
-    apply SetLike.ext
-    intro x
-    simp only [mem_prefixCone, InSectionCone]
-    have h (j : Fin m) (hj : j.val &lt; l) : Function.update v i g j = v j :=
-      Function.update_of_ne (show j ≠ i from (ne_of_lt (hj.trans_le hl)).imp (congrArg Fin.val)) _ _
-    exact and_congr_right fun _ =&gt; and_congr_right fun _ =&gt;
-      forall_congr' fun j =&gt; forall_congr' fun hj =&gt; by rw [h j hj]
-  rw [offset, offset, he]
-
-theorem alive_update (B : ℝ) (j : ℕ) (v : Fin m → Fin d → ℝ) (i : Fin m) (g : Fin d → ℝ) :
-    i.val &lt; stop offset j B (Function.update v i g) ↔ i.val &lt; stop offset j B v := by
-  rw [alive, alive]
-  exact and_congr_right fun _ =&gt; forall_congr' fun l =&gt; forall_congr' fun hl =&gt; by
-    rw [offset_update l v i hl]
-
-theorem fresh_increment (hd : 0 &lt; d) (v : Fin m → Fin d → ℝ) (i : Fin m) (g : Fin d → ℝ) :
-    offset (i.val+1) (Function.update v i g) - offset i.val v =
-      increment (prefixCone v i.val) g := by
-  rw [offset, offset, prefixCone_succ hd, prefixCone_update, Function.update_self, increment]
-  push_cast
-  ring
-
-private def upper (d l : ℕ) := (∫ g, ‖g‖^2 ∂stdGaussian (MatE d)) + |haarCenter d - l|
-
-private theorem offset_bound (l : ℕ) (v : Fin m → Fin d → ℝ) :
-    |offset l v| ≤ upper d l := by
-  let K := prefixCone v l
-  have hi : Integrable (fun g =&gt; ‖g‖^2) (stdGaussian (MatE d)) :=
-    IsGaussian.memLp_two_id.norm.integrable_sq
-  have hu : K.dimension ≤ ∫ g, ‖g‖^2 ∂stdGaussian (MatE d) :=
-    integral_mono_of_nonneg (.of_forall K.energy_nonneg) hi (.of_forall K.energy_le)
-  have hn : 0 ≤ K.dimension := integral_nonneg K.energy_nonneg
-  exact (abs_sub _ _).trans (add_le_add_left
-    ((abs_of_nonneg hn).le.trans hu) _)
-
-private theorem square_integrable (l : ℕ) :
-    Integrable (fun v =&gt; offset l v ^ 2) (pilotLawMeasure d m) := by
-  have h : MemLp (offset l) 2 (pilotLawMeasure d m) :=
-    MemLp.of_bound (offset_measurable _).aestronglyMeasurable (upper d l)
-      (.of_forall fun v =&gt; offset_bound l v)
-  exact h.integrable_sq
-
-private theorem increment_memLp (hd : 0 &lt; d) (i : Fin m) (v : Fin m → Fin d → ℝ) :
-    MemLp (increment (prefixCone v i.val)) 2 (standardPointLaw d) := by
-  have he : increment (prefixCone v i.val) = fun g =&gt;
-      offset (i.val+1) (Function.update v i g) - offset i.val v :=
-    funext fun g =&gt; (fresh_increment hd v i g).symm
-  rw [he]
-  have hm := offset_measurable (d := d) (m := m) (i.val+1)
-  refine MemLp.of_bound (Measurable.aestronglyMeasurable ((hm.comp (by fun_prop : Measurable (fun g =&gt; Function.update v i g))).sub measurable_const)) (upper d (i.val+1) + upper d i.val) ?_
-  exact .of_forall fun g =&gt; (abs_sub _ _).trans (add_le_add
-    (offset_bound (i.val+1) _) (offset_bound i.val _))
-
-/-- Local bias and second-moment bounds for a fresh equation. -/
-def MomentBounds (K : SectionCone (MatE d)) (a b : ℝ) : Prop :=
-  |∫ g, increment K g ∂standardPointLaw d| ≤ a ∧
-  (∫ g, increment K g ^ 2 ∂standardPointLaw d) ≤ b
-
-private theorem square_increment (hd : 0 &lt; d) (i : Fin m) (v : Fin m → Fin d → ℝ)
-    {B a b : ℝ} (hu : |offset i.val v| ≤ B) (hb : MomentBounds (prefixCone v i.val) a b) :
-    (∫ g, offset (i.val+1) (Function.update v i g) ^ 2 -
-      offset i.val (Function.update v i g) ^ 2 ∂standardPointLaw d) ≤ 2*B*a+b := by
-  let X := increment (prefixCone v i.val)
-  have hx := increment_memLp hd i v
-  have he (g) : offset (i.val+1) (Function.update v i g) ^ 2 -
-      offset i.val (Function.update v i g) ^ 2 = 2*offset i.val v * X g + X g ^ 2 := by
-    rw [offset_update _ _ _ le_rfl, ← sub_add_cancel (offset (i.val+1) (Function.update v i g))
-      (offset i.val v), fresh_increment hd]
-    unfold X
-    ring
-  simp_rw [he]
-  rw [integral_add ((hx.integrable (by norm_num)).const_mul _) hx.integrable_sq,
-    integral_const_mul]
-  refine add_le_add ((le_abs_self _).trans ?_) hb.2
-  rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
-  exact mul_le_mul (mul_le_mul_of_nonneg_left hu (by norm_num)) hb.1 (abs_nonneg _)
-    (mul_nonneg (by norm_num) ((abs_nonneg _).trans hu))
-
-open private RowVariation.redraw from Ellipsoid.CLT.row_gaussian
-
-private theorem stopped_square (hd : 0 &lt; d) (i : Fin m) {B a b : ℝ} {j : ℕ}
-    (hb : 0 ≤ 2*B*a+b) (h : ∀ v : Fin m → Fin d → ℝ, i.val &lt; stop offset j B v →
-      MomentBounds (prefixCone v i.val) a b) :
-    (∫ v in {v | i.val &lt; stop offset j B v}, offset (i.val+1) v ^ 2 -
-      offset i.val v ^ 2 ∂pilotLawMeasure d m) ≤ 2*B*a+b := by
-  let A : Set (Fin m → Fin d → ℝ) := {v | i.val &lt; stop offset j B v}
-  let T := fun p : (Fin m → Fin d → ℝ) × (Fin d → ℝ) =&gt; Function.update p.1 i p.2
-  let Y := A.indicator (fun v =&gt; offset (i.val+1) v ^ 2 - offset i.val v ^ 2)
-  have ha : MeasurableSet A := measurableSet_lt measurable_const
-    (measurable_stop _ _ _ offset_measurable)
-  have hi : Integrable Y (pilotLawMeasure d m) :=
-    ((square_integrable (i.val+1)).sub' (square_integrable i.val)).indicator ha
-  have ht := RowVariation.redraw d i
-  have hj := ht.integrable_comp_of_integrable hi
-  rw [← integral_indicator ha]
-  change (∫ v, Y v ∂pilotLawMeasure d m) ≤ _
-  have he : (∫ p, (Y ∘ T) p ∂(pilotLawMeasure d m).prod (standardPointLaw d)) =
-      ∫ v, Y v ∂pilotLawMeasure d m := by
-    simp only [Function.comp_apply]
-    rw [← integral_map ht.measurable.aemeasurable
-      (by rw [ht.map_eq]; exact hi.aestronglyMeasurable), ht.map_eq]
-  rw [← he, integral_prod _ hj]
-  apply le_trans (integral_mono hj.integral_prod_left (integrable_const (2*B*a+b)) ?_)
-    (by simp)
-  intro v
-  have hh (g : Fin d → ℝ) : Function.update v i g ∈ A ↔ v ∈ A := alive_update B j v i g
-  simp only [Function.comp_apply, Y]
-  by_cases hv : v ∈ A
-  · have he (g : Fin d → ℝ) : A.indicator (fun v =&gt; offset (i.val+1) v ^ 2 - offset i.val v ^ 2)
-        (Function.update v i g) = offset (i.val+1) (Function.update v i g) ^ 2 -
-          offset i.val (Function.update v i g) ^ 2 := indicator_of_mem ((hh g).mpr hv) _
-    simp_rw [he]
-    exact square_increment hd i v (((alive _ _ _ _ _).mp hv).2 _ le_rfl) (h v hv)
-  · simp_rw [show ∀ g, A.indicator (fun v =&gt; offset (i.val+1) v ^ 2 - offset i.val v ^ 2)
-        (Function.update v i g) = 0 from fun g =&gt; indicator_of_notMem (mt (hh g).mp hv) _]
-    simpa using hb
-
-/-- A finite-sample first-exit inequality from local moments. -/
-theorem stop_bound (hd : 0 &lt; d) (j : ℕ) (hj : j ≤ m) (B : ℝ) (hB : 0 ≤ B)
-    (a b : ℕ → ℝ) (h₀ : ∀ v : Fin m → Fin d → ℝ, |offset 0 v| ≤ 1)
-    (ha : ∀ l &lt; j, 0 ≤ a l) (hb : ∀ l &lt; j, 0 ≤ b l)
-    (h : ∀ l &lt; j, ∀ v : Fin m → Fin d → ℝ, |offset l v| ≤ B →
-      MomentBounds (prefixCone v l) (a l) (b l)) :
-    B^2 * (pilotLawMeasure d m).real {v | stop offset j B v &lt; j} ≤
-      1 + 2*B*(∑ l ∈ Finset.range j, a l) + ∑ l ∈ Finset.range j, b l := by
-  have h0 : (∫ v, offset 0 v ^ 2 ∂pilotLawMeasure d m) ≤ 1 := by
-    have hle := integral_mono (square_integrable 0) (integrable_const (μ := pilotLawMeasure d m)
-      (1:ℝ)) (fun v =&gt; by
-        simpa only [sq_abs, one_pow] using pow_le_pow_left₀ (abs_nonneg _) (h₀ v) 2)
-    simpa using hle
-  have he (l : ℕ) (hl : l &lt; j) :
-      (∫ v in {v | l &lt; stop offset j B v}, offset (l+1) v ^ 2 - offset l v ^ 2
-        ∂pilotLawMeasure d m) ≤ 2*B*a l+b l := by
-    let i : Fin m := ⟨l,hl.trans_le hj⟩
-    apply stopped_square hd i (add_nonneg
-      (mul_nonneg (by positivity) (ha l hl)) (hb l hl))
-    exact fun v hv =&gt; h l hl v (((alive _ _ _ _ _).mp hv).2 _ le_rfl)
-  have ht := exit_bound offset j B (pilotLawMeasure d m) offset_measurable square_integrable hB
-    (fun l =&gt; 2*B*a l+b l) he
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← add_assoc] at ht
-  exact ht.trans (by gcongr)
-
-/-- Harmonic envelope for estimates singular near the end of the pilot.
-The summand is indexed by the number of rows left in the full sample. -/
-theorem remaining_sum (j m : ℕ) (hj : j ≤ m) :
-    ∑ l ∈ Finset.range j, 1 / ((m-l:ℕ):ℝ) ≤ 2 * Real.log ((m:ℝ)+1) := by
-  let f (i : ℕ) := 2 * Real.log (((m-i:ℕ):ℝ)+1)
-  have hp (l : ℕ) (hl : l ∈ Finset.range j) :
-      1 / ((m-l:ℕ):ℝ) ≤ f l - f (l+1) := by
-    have hm : l &lt; m := (Finset.mem_range.mp hl).trans_le hj
-    have he : ((m-(l+1):ℕ):ℝ)+1 = ((m-l:ℕ):ℝ) := by exact_mod_cast (by omega : m-(l+1)+1=m-l)
-    let n : ℝ := ((m-l:ℕ):ℝ)
-    have hn : 1 ≤ n := by unfold n; exact_mod_cast (by omega : 1 ≤ m-l)
-    have hn' : 0 &lt; n := by linarith
-    have h := Real.log_le_sub_one_of_pos (show 0 &lt; n/(n+1) by positivity)
-    rw [Real.log_div hn'.ne' (by positivity)] at h
-    unfold f
-    rw [he]
-    change 1/n ≤ 2 * Real.log (n+1) - 2 * Real.log n
-    have hh : 1/n ≤ 2*(1-n/(n+1)) := by field_simp; linarith
-    linarith
-  apply (Finset.sum_le_sum hp).trans
-  rw [Finset.sum_range_sub', show f 0 = 2 * Real.log ((m:ℝ)+1) by simp [f]]
-  exact sub_le_self _ (mul_nonneg (by norm_num) (Real.log_nonneg (by simp)))
-
-end EllipsoidFitting.CriticalCLT.PilotWidth
 </code></pre></section><section id="Ellipsoid/Library/definitions.lean"><h2>Ellipsoid/Library/definitions.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.linalg.operators
 
@@ -24562,7 +24153,7 @@ theorem nucGe_of_l2_eq_zero {A : Mat d} {γ : ℝ} {t : Fin m → ℝ} (ht : l2 
   rw [ht, mul_zero]; exact nucGe_zero A
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/exact_sparse_log2.lean"><h2>Ellipsoid/Library/tighter/exact_sparse_log2.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-bounds">Lemma 6.17</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/exact_sparse_log2.lean"><h2>Ellipsoid/Library/tighter/exact_sparse_log2.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-bounds">Lemma 6.16</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.tighter.exact_upper44b_conditional
 
 /-! # KS (44) ⇒ (48) with the correct `X_I` bound `C² d (log d)²` -/
@@ -24645,7 +24236,7 @@ theorem sparseGood_of_ks44GoodLog2 {C C0 : ℝ} (hC : 0 &lt; C) (hC0 : 0 &lt; C0
         exact inv_anti₀ hr0 hr
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean"><h2>Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-bounds">Lemma 6.17</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean"><h2>Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:block-bounds">Lemma 6.16</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.tighter.exact_upper44b_conditional
 
 /-! # KS Proposition 3.1 (45) in generic dimension, uniform in the sample count (conditional on `ALPTJ33`) -/
@@ -27671,7 +27262,7 @@ theorem stein_pi {k : ℕ} (c : Fin k) {G G' : (Fin k → ℝ) → ℝ}
   | succ n =&gt; exact stein_pi_succ c hG hGc hG'c hM hM'
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/lower_exactifier.lean"><h2>Ellipsoid/Library/tighter/lower_exactifier.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:block-decomposition">Proposition 6.16</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/lower_exactifier.lean"><h2>Ellipsoid/Library/tighter/lower_exactifier.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:separator-spread">Proposition 6.18</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.tighter.exactification
 import Ellipsoid.Library.tighter.model_bridge
 import Ellipsoid.Library.tighter.rate_asymptotics
@@ -28349,4 +27940,4 @@ theorem stdGaussianPoint_quadForm_two_sided {d : ℕ} (A : Mat d) {r x : ℝ} (h
 
 end EllipsoidFitting.TighterWindow
 </code></pre></section>
-<nav><h1>Source files</h1><ul><li><a href="sources.html#docs/critical-clt.md">Proof guide</a></li><li><a href="sources.html#docs/overview.md">Lean dependency guide</a></li><li><a href="sources.html#docs/building.md">Build instructions</a></li><li><a href="sources.html#scripts/replay_blueprint.py">Replay script</a></li><li><a href="sources.html#scripts/blueprint_audit.lean">Lean audit</a></li><li><a href="sources.html#Ellipsoid/CLT.lean">Ellipsoid/CLT.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/coefficient.lean">Ellipsoid/CLT/coefficient.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/cone_loss.lean">Ellipsoid/CLT/cone_loss.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/empirical_goe.lean">Ellipsoid/CLT/empirical_goe.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/empirical_sample.lean">Ellipsoid/CLT/empirical_sample.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/empirical_slepian.lean">Ellipsoid/CLT/empirical_slepian.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/fourier_correction.lean">Ellipsoid/CLT/fourier_correction.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/game_derivatives.lean">Ellipsoid/CLT/game_derivatives.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/game_rows.lean">Ellipsoid/CLT/game_rows.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_chebyshev.lean">Ellipsoid/CLT/goe_chebyshev.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_limit.lean">Ellipsoid/CLT/goe_limit.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_overlap.lean">Ellipsoid/CLT/goe_overlap.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_polynomial.lean">Ellipsoid/CLT/goe_polynomial.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_power_concentration.lean">Ellipsoid/CLT/goe_power_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_rate.lean">Ellipsoid/CLT/goe_rate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/initial_uncap.lean">Ellipsoid/CLT/initial_uncap.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/inward.lean">Ellipsoid/CLT/inward.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_distance.lean">Ellipsoid/CLT/joint_distance.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_loss.lean">Ellipsoid/CLT/joint_loss.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_projection.lean">Ellipsoid/CLT/joint_projection.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_second.lean">Ellipsoid/CLT/joint_second.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/last_block.lean">Ellipsoid/CLT/last_block.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/late_concentration.lean">Ellipsoid/CLT/late_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/late_control.lean">Ellipsoid/CLT/late_control.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/late_scalar.lean">Ellipsoid/CLT/late_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_contour.lean">Ellipsoid/CLT/level_contour.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_escape.lean">Ellipsoid/CLT/level_escape.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_exception.lean">Ellipsoid/CLT/level_exception.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_forced.lean">Ellipsoid/CLT/level_forced.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_free_geometry.lean">Ellipsoid/CLT/level_free_geometry.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_free_late.lean">Ellipsoid/CLT/level_free_late.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_inversion.lean">Ellipsoid/CLT/level_inversion.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_late.lean">Ellipsoid/CLT/level_late.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_middle.lean">Ellipsoid/CLT/level_middle.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_average.lean">Ellipsoid/CLT/level_probe_average.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_band.lean">Ellipsoid/CLT/level_probe_band.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_estimate.lean">Ellipsoid/CLT/level_probe_estimate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_frob.lean">Ellipsoid/CLT/level_probe_frob.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_moment.lean">Ellipsoid/CLT/level_probe_moment.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_near.lean">Ellipsoid/CLT/level_probe_near.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_profile.lean">Ellipsoid/CLT/level_profile.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_scalar.lean">Ellipsoid/CLT/level_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_average.lean">Ellipsoid/CLT/level_shift_average.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_iteration.lean">Ellipsoid/CLT/level_shift_iteration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_process.lean">Ellipsoid/CLT/level_shift_process.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_simultaneous.lean">Ellipsoid/CLT/level_shift_simultaneous.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_step.lean">Ellipsoid/CLT/level_shift_step.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_certificate.lean">Ellipsoid/CLT/light_certificate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_frozen.lean">Ellipsoid/CLT/light_frozen.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_uniform.lean">Ellipsoid/CLT/light_uniform.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_width.lean">Ellipsoid/CLT/light_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/majorization.lean">Ellipsoid/CLT/majorization.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/mixed_cancellation.lean">Ellipsoid/CLT/mixed_cancellation.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/mixed_projection.lean">Ellipsoid/CLT/mixed_projection.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/mixed_scalar.lean">Ellipsoid/CLT/mixed_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_diameter.lean">Ellipsoid/CLT/offset_diameter.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_directional.lean">Ellipsoid/CLT/offset_directional.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_frame.lean">Ellipsoid/CLT/offset_frame.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_gibbs_bounds.lean">Ellipsoid/CLT/offset_gibbs_bounds.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_loss.lean">Ellipsoid/CLT/offset_loss.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_rank_one.lean">Ellipsoid/CLT/offset_rank_one.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_spectral.lean">Ellipsoid/CLT/offset_spectral.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_splitting.lean">Ellipsoid/CLT/offset_splitting.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_stability.lean">Ellipsoid/CLT/offset_stability.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/pilot_concentration.lean">Ellipsoid/CLT/pilot_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/profile.lean">Ellipsoid/CLT/profile.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/rank_one_lower.lean">Ellipsoid/CLT/rank_one_lower.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/rank_one_upper.lean">Ellipsoid/CLT/rank_one_upper.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/residual.lean">Ellipsoid/CLT/residual.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/residual_sample.lean">Ellipsoid/CLT/residual_sample.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_direction.lean">Ellipsoid/CLT/row_direction.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_expansion.lean">Ellipsoid/CLT/row_expansion.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_fourier.lean">Ellipsoid/CLT/row_fourier.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_logdet.lean">Ellipsoid/CLT/row_logdet.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_phase.lean">Ellipsoid/CLT/row_phase.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_polynomial.lean">Ellipsoid/CLT/row_polynomial.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_powers.lean">Ellipsoid/CLT/row_powers.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_radial_error.lean">Ellipsoid/CLT/row_radial_error.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_radial_stein.lean">Ellipsoid/CLT/row_radial_stein.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_scalar.lean">Ellipsoid/CLT/row_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_sharp.lean">Ellipsoid/CLT/row_sharp.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_variation.lean">Ellipsoid/CLT/row_variation.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/sample_edge.lean">Ellipsoid/CLT/sample_edge.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/sample_exterior.lean">Ellipsoid/CLT/sample_exterior.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_budget.lean">Ellipsoid/CLT/score_budget.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_calibration.lean">Ellipsoid/CLT/score_calibration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_interpolate.lean">Ellipsoid/CLT/score_interpolate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_mean.lean">Ellipsoid/CLT/score_mean.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_pair.lean">Ellipsoid/CLT/score_pair.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_support.lean">Ellipsoid/CLT/score_support.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_transfer.lean">Ellipsoid/CLT/score_transfer.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/sections.lean">Ellipsoid/CLT/sections.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_complete.lean">Ellipsoid/CLT/separator_complete.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_concentration.lean">Ellipsoid/CLT/separator_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_correction.lean">Ellipsoid/CLT/separator_correction.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_dual.lean">Ellipsoid/CLT/separator_dual.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_frozen.lean">Ellipsoid/CLT/separator_frozen.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_gaussian_net.lean">Ellipsoid/CLT/separator_gaussian_net.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_primal_width.lean">Ellipsoid/CLT/separator_primal_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_spread.lean">Ellipsoid/CLT/separator_spread.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_transfer.lean">Ellipsoid/CLT/separator_transfer.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_width.lean">Ellipsoid/CLT/separator_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_conditional.lean">Ellipsoid/CLT/shift_conditional.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_exponential.lean">Ellipsoid/CLT/shift_exponential.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_geometry.lean">Ellipsoid/CLT/shift_geometry.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_iteration.lean">Ellipsoid/CLT/shift_iteration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_recurrence.lean">Ellipsoid/CLT/shift_recurrence.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_regression.lean">Ellipsoid/CLT/shift_regression.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_scalar.lean">Ellipsoid/CLT/shift_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_terminal.lean">Ellipsoid/CLT/shift_terminal.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/spectral_support.lean">Ellipsoid/CLT/spectral_support.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/stein.lean">Ellipsoid/CLT/stein.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_alignment.lean">Ellipsoid/CLT/support_alignment.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_bridge.lean">Ellipsoid/CLT/support_bridge.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_design.lean">Ellipsoid/CLT/support_design.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_extension.lean">Ellipsoid/CLT/support_extension.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_mesh.lean">Ellipsoid/CLT/support_mesh.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_probe.lean">Ellipsoid/CLT/support_probe.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/threshold.lean">Ellipsoid/CLT/threshold.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/trace_width.lean">Ellipsoid/CLT/trace_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_expansion.lean">Ellipsoid/CLT/transport_expansion.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_model.lean">Ellipsoid/CLT/transport_model.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_outward.lean">Ellipsoid/CLT/transport_outward.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_quantile.lean">Ellipsoid/CLT/transport_quantile.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/width_stop.lean">Ellipsoid/CLT/width_stop.lean</a></li><li><a href="sources.html#Ellipsoid/Library/definitions.lean">Ellipsoid/Library/definitions.lean</a></li><li><a href="sources.html#Ellipsoid/Library/roadmap/gaussian_poincare.lean">Ellipsoid/Library/roadmap/gaussian_poincare.lean</a></li><li><a href="sources.html#Ellipsoid/Library/support_bins.lean">Ellipsoid/Library/support_bins.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/chi_square_norm.lean">Ellipsoid/Library/tighter/chi_square_norm.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/exact_lighttail.lean">Ellipsoid/Library/tighter/exact_lighttail.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/exact_sparse_log2.lean">Ellipsoid/Library/tighter/exact_sparse_log2.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean">Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gaussian_linalg.lean">Ellipsoid/Library/tighter/gaussian_linalg.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gaussian_width_psd.lean">Ellipsoid/Library/tighter/gaussian_width_psd.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_escape_bilinear.lean">Ellipsoid/Library/tighter/gordon_escape_bilinear.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_escape_compact.lean">Ellipsoid/Library/tighter/gordon_escape_compact.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_escape_tis.lean">Ellipsoid/Library/tighter/gordon_escape_tis.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_kahane.lean">Ellipsoid/Library/tighter/gordon_kahane.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_minmax.lean">Ellipsoid/Library/tighter/gordon_minmax.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_stein.lean">Ellipsoid/Library/tighter/gordon_stein.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/lower_exactifier.lean">Ellipsoid/Library/tighter/lower_exactifier.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/quadratic_form.lean">Ellipsoid/Library/tighter/quadratic_form.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/quadratic_form_matrix.lean">Ellipsoid/Library/tighter/quadratic_form_matrix.lean</a></li></ul></nav></body></html>
+<nav><h1>Source files</h1><ul><li><a href="sources.html#docs/critical-clt.md">Proof guide</a></li><li><a href="sources.html#docs/overview.md">Lean dependency guide</a></li><li><a href="sources.html#docs/building.md">Build instructions</a></li><li><a href="sources.html#scripts/replay_blueprint.py">Replay script</a></li><li><a href="sources.html#scripts/blueprint_audit.lean">Lean audit</a></li><li><a href="sources.html#Ellipsoid/CLT.lean">Ellipsoid/CLT.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/coefficient.lean">Ellipsoid/CLT/coefficient.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/cone_loss.lean">Ellipsoid/CLT/cone_loss.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/empirical_goe.lean">Ellipsoid/CLT/empirical_goe.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/empirical_sample.lean">Ellipsoid/CLT/empirical_sample.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/empirical_slepian.lean">Ellipsoid/CLT/empirical_slepian.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/fourier_correction.lean">Ellipsoid/CLT/fourier_correction.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/game_derivatives.lean">Ellipsoid/CLT/game_derivatives.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/game_rows.lean">Ellipsoid/CLT/game_rows.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_chebyshev.lean">Ellipsoid/CLT/goe_chebyshev.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_limit.lean">Ellipsoid/CLT/goe_limit.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_overlap.lean">Ellipsoid/CLT/goe_overlap.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_polynomial.lean">Ellipsoid/CLT/goe_polynomial.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_power_concentration.lean">Ellipsoid/CLT/goe_power_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/goe_rate.lean">Ellipsoid/CLT/goe_rate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/initial_uncap.lean">Ellipsoid/CLT/initial_uncap.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/inward.lean">Ellipsoid/CLT/inward.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_distance.lean">Ellipsoid/CLT/joint_distance.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_loss.lean">Ellipsoid/CLT/joint_loss.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_projection.lean">Ellipsoid/CLT/joint_projection.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/joint_second.lean">Ellipsoid/CLT/joint_second.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/last_block.lean">Ellipsoid/CLT/last_block.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/late_concentration.lean">Ellipsoid/CLT/late_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/late_control.lean">Ellipsoid/CLT/late_control.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/late_scalar.lean">Ellipsoid/CLT/late_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_contour.lean">Ellipsoid/CLT/level_contour.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_escape.lean">Ellipsoid/CLT/level_escape.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_exception.lean">Ellipsoid/CLT/level_exception.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_forced.lean">Ellipsoid/CLT/level_forced.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_free_geometry.lean">Ellipsoid/CLT/level_free_geometry.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_free_late.lean">Ellipsoid/CLT/level_free_late.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_inversion.lean">Ellipsoid/CLT/level_inversion.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_late.lean">Ellipsoid/CLT/level_late.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_middle.lean">Ellipsoid/CLT/level_middle.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_average.lean">Ellipsoid/CLT/level_probe_average.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_band.lean">Ellipsoid/CLT/level_probe_band.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_estimate.lean">Ellipsoid/CLT/level_probe_estimate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_frob.lean">Ellipsoid/CLT/level_probe_frob.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_moment.lean">Ellipsoid/CLT/level_probe_moment.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_probe_near.lean">Ellipsoid/CLT/level_probe_near.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_profile.lean">Ellipsoid/CLT/level_profile.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_scalar.lean">Ellipsoid/CLT/level_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_average.lean">Ellipsoid/CLT/level_shift_average.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_iteration.lean">Ellipsoid/CLT/level_shift_iteration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_process.lean">Ellipsoid/CLT/level_shift_process.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_simultaneous.lean">Ellipsoid/CLT/level_shift_simultaneous.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/level_shift_step.lean">Ellipsoid/CLT/level_shift_step.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_certificate.lean">Ellipsoid/CLT/light_certificate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_frozen.lean">Ellipsoid/CLT/light_frozen.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_uniform.lean">Ellipsoid/CLT/light_uniform.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/light_width.lean">Ellipsoid/CLT/light_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/majorization.lean">Ellipsoid/CLT/majorization.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/mixed_cancellation.lean">Ellipsoid/CLT/mixed_cancellation.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/mixed_projection.lean">Ellipsoid/CLT/mixed_projection.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/mixed_scalar.lean">Ellipsoid/CLT/mixed_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_diameter.lean">Ellipsoid/CLT/offset_diameter.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_directional.lean">Ellipsoid/CLT/offset_directional.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_frame.lean">Ellipsoid/CLT/offset_frame.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_gibbs_bounds.lean">Ellipsoid/CLT/offset_gibbs_bounds.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_loss.lean">Ellipsoid/CLT/offset_loss.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_rank_one.lean">Ellipsoid/CLT/offset_rank_one.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_spectral.lean">Ellipsoid/CLT/offset_spectral.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_splitting.lean">Ellipsoid/CLT/offset_splitting.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/offset_stability.lean">Ellipsoid/CLT/offset_stability.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/pilot_concentration.lean">Ellipsoid/CLT/pilot_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/profile.lean">Ellipsoid/CLT/profile.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/rank_one_lower.lean">Ellipsoid/CLT/rank_one_lower.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/rank_one_upper.lean">Ellipsoid/CLT/rank_one_upper.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/residual.lean">Ellipsoid/CLT/residual.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/residual_sample.lean">Ellipsoid/CLT/residual_sample.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_direction.lean">Ellipsoid/CLT/row_direction.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_expansion.lean">Ellipsoid/CLT/row_expansion.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_fourier.lean">Ellipsoid/CLT/row_fourier.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_logdet.lean">Ellipsoid/CLT/row_logdet.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_phase.lean">Ellipsoid/CLT/row_phase.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_polynomial.lean">Ellipsoid/CLT/row_polynomial.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_powers.lean">Ellipsoid/CLT/row_powers.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_radial_error.lean">Ellipsoid/CLT/row_radial_error.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_radial_stein.lean">Ellipsoid/CLT/row_radial_stein.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_scalar.lean">Ellipsoid/CLT/row_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_sharp.lean">Ellipsoid/CLT/row_sharp.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/row_variation.lean">Ellipsoid/CLT/row_variation.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/sample_edge.lean">Ellipsoid/CLT/sample_edge.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/sample_exterior.lean">Ellipsoid/CLT/sample_exterior.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_budget.lean">Ellipsoid/CLT/score_budget.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_calibration.lean">Ellipsoid/CLT/score_calibration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_interpolate.lean">Ellipsoid/CLT/score_interpolate.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_mean.lean">Ellipsoid/CLT/score_mean.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_pair.lean">Ellipsoid/CLT/score_pair.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_support.lean">Ellipsoid/CLT/score_support.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/score_transfer.lean">Ellipsoid/CLT/score_transfer.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/sections.lean">Ellipsoid/CLT/sections.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_complete.lean">Ellipsoid/CLT/separator_complete.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_concentration.lean">Ellipsoid/CLT/separator_concentration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_correction.lean">Ellipsoid/CLT/separator_correction.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_dual.lean">Ellipsoid/CLT/separator_dual.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_frozen.lean">Ellipsoid/CLT/separator_frozen.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_gaussian_net.lean">Ellipsoid/CLT/separator_gaussian_net.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_primal_width.lean">Ellipsoid/CLT/separator_primal_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_spread.lean">Ellipsoid/CLT/separator_spread.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_transfer.lean">Ellipsoid/CLT/separator_transfer.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/separator_width.lean">Ellipsoid/CLT/separator_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_conditional.lean">Ellipsoid/CLT/shift_conditional.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_geometry.lean">Ellipsoid/CLT/shift_geometry.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_iteration.lean">Ellipsoid/CLT/shift_iteration.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_recurrence.lean">Ellipsoid/CLT/shift_recurrence.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_regression.lean">Ellipsoid/CLT/shift_regression.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_scalar.lean">Ellipsoid/CLT/shift_scalar.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/shift_terminal.lean">Ellipsoid/CLT/shift_terminal.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/spectral_support.lean">Ellipsoid/CLT/spectral_support.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/stein.lean">Ellipsoid/CLT/stein.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_alignment.lean">Ellipsoid/CLT/support_alignment.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_bridge.lean">Ellipsoid/CLT/support_bridge.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_design.lean">Ellipsoid/CLT/support_design.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_extension.lean">Ellipsoid/CLT/support_extension.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_mesh.lean">Ellipsoid/CLT/support_mesh.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/support_probe.lean">Ellipsoid/CLT/support_probe.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/threshold.lean">Ellipsoid/CLT/threshold.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/trace_width.lean">Ellipsoid/CLT/trace_width.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_expansion.lean">Ellipsoid/CLT/transport_expansion.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_model.lean">Ellipsoid/CLT/transport_model.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_outward.lean">Ellipsoid/CLT/transport_outward.lean</a></li><li><a href="sources.html#Ellipsoid/CLT/transport_quantile.lean">Ellipsoid/CLT/transport_quantile.lean</a></li><li><a href="sources.html#Ellipsoid/Library/definitions.lean">Ellipsoid/Library/definitions.lean</a></li><li><a href="sources.html#Ellipsoid/Library/roadmap/gaussian_poincare.lean">Ellipsoid/Library/roadmap/gaussian_poincare.lean</a></li><li><a href="sources.html#Ellipsoid/Library/support_bins.lean">Ellipsoid/Library/support_bins.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/chi_square_norm.lean">Ellipsoid/Library/tighter/chi_square_norm.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/exact_lighttail.lean">Ellipsoid/Library/tighter/exact_lighttail.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/exact_sparse_log2.lean">Ellipsoid/Library/tighter/exact_sparse_log2.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean">Ellipsoid/Library/tighter/exact_upper_uniform_conditional.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gaussian_linalg.lean">Ellipsoid/Library/tighter/gaussian_linalg.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gaussian_width_psd.lean">Ellipsoid/Library/tighter/gaussian_width_psd.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_escape_bilinear.lean">Ellipsoid/Library/tighter/gordon_escape_bilinear.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_escape_compact.lean">Ellipsoid/Library/tighter/gordon_escape_compact.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_escape_tis.lean">Ellipsoid/Library/tighter/gordon_escape_tis.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_kahane.lean">Ellipsoid/Library/tighter/gordon_kahane.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_minmax.lean">Ellipsoid/Library/tighter/gordon_minmax.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/gordon_stein.lean">Ellipsoid/Library/tighter/gordon_stein.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/lower_exactifier.lean">Ellipsoid/Library/tighter/lower_exactifier.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/quadratic_form.lean">Ellipsoid/Library/tighter/quadratic_form.lean</a></li><li><a href="sources.html#Ellipsoid/Library/tighter/quadratic_form_matrix.lean">Ellipsoid/Library/tighter/quadratic_form_matrix.lean</a></li></ul></nav></body></html>

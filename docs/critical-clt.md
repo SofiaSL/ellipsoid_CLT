@@ -6,7 +6,7 @@ The notation and statement numbers in this guide follow the machinascript.
 The [Lean dependency guide](overview.md) explains differences in notation
 and proof structure.
 
-The random variable $N_d$ counts the longest fitting prefix. The proof of
+The fitting threshold $N_d$ is the largest $n$ for which the first $n$ points fit. The proof of
 [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
 law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
@@ -23,8 +23,8 @@ to Theorem 1.1,
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$.
 
 The proof combines three results. Proposition 1.2 gives the Gaussian law
-of the dimension surplus. Proposition 2.7 gives a fit on a surplus, and
-Proposition 2.10 excludes a fit on a deficit, up to vanishing error for
+of the dimension surplus. Proposition 2.6 gives a fit on a surplus, and
+Proposition 2.9 excludes a fit on a deficit, up to vanishing error for
 each fixed positive margin.
 
 ## Expose the first rows and reserve the rest
@@ -136,31 +136,29 @@ reserved rows. If zero lies outside this compact convex image, some
 weighted sum of residuals is strictly positive everywhere on the slice.
 The weights of this separator can depend on all the data.
 
-The machinascript controls large weights by splitting the coordinates of
-each sample into three blocks of size $d_\times=\lfloor d/3\rfloor$. A symmetric
-test matrix supported on the three off-diagonal block pairs has $3d_\times^2$
-free entries. Requiring its quadratic form to vanish on the rows with
-large weights costs at most one dimension per row. After $O(d\log d)$
-such constraints, the test matrices still have Gaussian width at least
-$d/\sqrt3-o(d)$. Minimizing over the remaining unit weight vectors costs
-at most $\sqrt m=d/2+o(d)$. Lemma 6.18 uses Proposition 6.7 to transfer
-this positive gap to quadratic measurements. Together with the sparse
-bound of Lemma 6.17 this gives the decomposition in Proposition 6.16.
+Split the data matrix into two column blocks $P_1,P_2$ of width
+$\lfloor d/2\rfloor$, leaving out the last column if necessary.
+Lemma 6.16 bounds the nuclear norm of $P_1^\top\operatorname{diag}(v)P_2$
+from above for all weights $v$ and from below for sparse weights.
+By duality, Corollary 6.17 gives a traceless correction that satisfies
+a small set of equations exactly. Proposition 6.18 uses the same two
+bounds to remove large coefficients until the normalized remainder
+has small maximum entry.
 
-The [Lean proof](overview.md#how-lean-uses-the-two-games) imposes
-$g_i^\top Xg_i=\operatorname{tr}X$ in the full symmetric space. This
-annihilates the centered measurement on every selected row. In both
-arguments the pairing is independent of the values of the large weights,
-so a single test works however large those weights are.
+The corrected matrices satisfy the removed equations, so the removed
+coefficients contribute zero. A width estimate on these matrices
+excludes an exceptional concentration of mass in the remaining weights
+(Proposition 6.21). The [formal proof](overview.md#how-lean-uses-the-two-games)
+uses tests in the full symmetric space to control the large coefficients.
 
 On the reserved rows, the spectral cap bounds the largest reference
-measurement by $O(\sqrt{\log d})$ with high probability. Proposition 6.25
+measurement by $O(\sqrt{\log d})$ with high probability. Proposition 6.23
 shows that the total absolute mass of the large weights times this bound
 is $o(d/\sqrt r)$, so these coordinates cannot erase the surplus.
 On $Z_d\ge\varepsilon$, the uniform support bound
 of Proposition 2.4 contradicts strict separation for those weights except
 on an event of vanishing probability. This proves [completion](../Ellipsoid/CLT/rank_one_lower.lean)
-for each fixed $\varepsilon>0$ (Proposition 2.7).
+for each fixed $\varepsilon>0$ (Proposition 2.6).
 
 ### Exclusion on a deficit
 
@@ -171,17 +169,17 @@ with value $-\infty$ for an empty slice.
 Keeping the weights fixed makes $f_w$ concave (Lemma 2.3).
 A fit would give $f_w(\theta)\ge0$ at some level. Coupling the levels
 on the same sample, removing the cap and evaluating the reserved-block
-score (Propositions 4.11 and 4.15 and Corollary 5.13) yield weights for
+score (Propositions 4.11 and 4.15 and Corollary 5.8) yield weights for
 which, at each fixed $|\theta|\le1$,
 
 $$
 f_w(\theta)=Z_d-\frac{4\theta^2}{9\pi^2}+o_{\mathbb P}(1).
 $$
 
-On a deficit $Z_d\le-\varepsilon$, Lemma 2.8 needs this estimate only at
+On a deficit $Z_d\le-\varepsilon$, Lemma 2.7 needs this estimate only at
 $0$ and $\pm\theta_0$ for a small fixed $\theta_0>0$. Concavity then forces $f_w$ below
 zero at **every** level with vanishing probability of error. This is the
-[exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.10.
+[exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.9.
 
 ### From the sign to the CLT
 

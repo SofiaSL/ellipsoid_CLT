@@ -112,14 +112,14 @@ def research_index():
                 out.append(f'  - `{name}`' + (f': {t}' if t else ''))
         out.append('')
 
-    return [line.replace('](../', '](../../') for line in out]
+    return out
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--all', action='store_true', help='write the full index to research/notes')
+    parser.add_argument('--all', action='store_true', help='write the full index to docs/module-index-all.md')
     args = parser.parse_args()
-    dest = Path('research/notes' if args.all else 'docs') / 'module-index.md'
+    dest = Path('docs') / ('module-index-all.md' if args.all else 'module-index.md')
     contents = research_index() if args.all else clt_index()
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text('\n'.join(contents).rstrip() + '\n', encoding='utf-8')
