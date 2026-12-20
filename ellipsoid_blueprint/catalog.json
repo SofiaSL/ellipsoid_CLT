@@ -6,7 +6,7 @@
       "file": "Ellipsoid/CLT.lean",
       "title": "Gaussian limit for the longest fitting prefix",
       "kind": "Main theorem",
-      "description": "As d tends to infinity, (N_d − μ_d)/d converges in distribution to a centered normal law with variance 4/π² − 1/4. The centering is μ_d = d(d + 1)/4 − 352d/(225π²). Equivalently, (N_d − d²/4)/d converges to the normal law with mean 1/4 − 352/(225π²) and the same variance, the form stated in the manuscript.",
+      "description": "The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance 4/π² − 1/4, where κ = 352/(225π²). Lean also subtracts (1/4 − κ)d from N_d before dividing by d, giving a centered limit.",
       "proof": "First express the tails of N_d as fitting probabilities. Split the rows into exposed rows and a reserved block. The exposed rows leave a random amount of room for further constraints. A completion argument handles a surplus and a common linear test rules out a fit on a deficit. The resulting probability estimates determine the distribution of N_d at every real argument."
     },
     {
@@ -31,7 +31,7 @@
       "title": "Length of the sample",
       "kind": "Definition",
       "description": "A symmetric d × d matrix has d(d + 1)/2 independent entries. This number n_d sets the sample length.",
-      "proof": "Only the prefixes of length at most n_d enter the definition of N_d. For each fixed x the integer just above μ_d + dx is at most n_d for all sufficiently large d."
+      "proof": "Only the prefixes of length at most n_d enter the definition of N_d. For fixed x, the first integer above d²/4 + (1/4 − κ)d − xd is at most n_d for all sufficiently large d."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.prefixFits",
@@ -78,7 +78,7 @@
       "file": "Ellipsoid/CLT/sections.lean",
       "title": "Center of the fluctuation",
       "kind": "Definition",
-      "description": "The center is μ_d = δ_d − κd, where δ_d = d(d + 1)/4 is the initial statistical dimension and κ = 352/(225π²).",
+      "description": "Starting from the initial statistical dimension δ_d = d(d + 1)/4, subtract κd to obtain d²/4 + (1/4 − κ)d, where κ = 352/(225π²).",
       "proof": "Lean calls this quantity sectionCenter. The proof also uses an auxiliary center and proves that adding d times sectionShift gives sectionCenter."
     },
     {
@@ -198,8 +198,8 @@
       "file": "Ellipsoid/CLT/rank_one_lower.lean",
       "title": "Distribution of the surplus",
       "kind": "Proof step",
-      "description": "For m = μ_d + xd + o(d), the surplus Z_d = (Dₘ₀ − r)/d has a Gaussian limit of mean −x and variance σ².",
-      "proof": "Lean states the limit for every upper tail. Its parameter α uses the auxiliary center, so x = −(α + sectionShift). Stop when a bound fails and telescope the conditional characteristic functions. Their multiplier cancels 1/2 of the initial variance."
+      "description": "For m = d²/4 + (1/4 − κ)d − xd + o(d), the surplus Z_d = (Dₘ₀ − r)/d has a Gaussian limit of mean x and variance σ².",
+      "proof": "Lean states the limit for every upper tail. Its parameter α uses the auxiliary center, so x = α + sectionShift. Stop when a bound fails and telescope the conditional characteristic functions. Their multiplier cancels 1/2 of the initial variance."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Offset.Lift.compare",
@@ -510,8 +510,8 @@
       "file": "Ellipsoid/CLT/rank_one_upper.lean",
       "title": "Matching the two probability bounds",
       "kind": "Proof step",
-      "description": "For m = μ_d + xd + o(d), the probability of a fit tends to Φ(−x/σ), with Φ the standard normal distribution function.",
-      "proof": "Use the surplus law together with completion and exclusion. In the auxiliary centering of the Lean theorem the resulting probability is sectionProfile α, with x = −(α + sectionShift)."
+      "description": "For m = d²/4 + (1/4 − κ)d − xd + o(d), the probability of a fit tends to Φ(x/σ), with Φ the standard normal distribution function.",
+      "proof": "Use the surplus law together with completion and exclusion. In the auxiliary centering of the Lean theorem the resulting probability is sectionProfile α, with x = α + sectionShift."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf",

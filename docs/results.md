@@ -22,10 +22,10 @@ $$
 \mathcal N\!\left(0,\frac4{\pi^2}-\frac14\right).
 $$
 
-In the notation of the [machinascript](../research/manuscript/machinascript.pdf),
-the center is $\mu_d=\delta_d-\kappa d$ with $\delta_d=d(d+1)/4$ and
-$\kappa=352/(225\pi^2)$, and the variance is $\sigma^2=4/\pi^2-1/4$.
-Its Theorem 1.1 states the equivalent form
+The [machinascript](../research/manuscript/machinascript.pdf) writes
+$\kappa=352/(225\pi^2)$ and $\sigma^2=4/\pi^2-1/4$. The center in
+the Lean statement above is $d^2/4+(1/4-\kappa)d$.
+Theorem 1.1 in the machinascript states the equivalent form
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$. The machinascript
 works with standard Gaussian points $g_i=\sqrt d\,v_i$ and a fitting matrix
 $X=\Lambda/d$. The two scalings give the same prefix events.

@@ -8,22 +8,24 @@ and proof structure.
 
 The random variable $N_d$ counts the longest fitting prefix. The proof of
 [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
-law by calculating $\Pr(N_d\ge m)$ for integer schedules
-$m=m_d=\mu_d+xd+o(d)$, where
+law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
 $$
-\delta_d=\frac{d(d+1)}4,\qquad \mu_d=\delta_d-\kappa d,\qquad
+m=\frac{d^2}{4}+\left(\frac14-\kappa\right)d-xd+o(d),\qquad
 \kappa=\frac{352}{225\pi^2},\qquad \sigma^2=\frac4{\pi^2}-\frac14 .
 $$
 
-Here $\delta_d$ is the statistical dimension of the positive semidefinite cone
-before any equation is imposed and $\mu_d$ is the centering of the zero-mean form.
-Theorem 1.1 states the same result as
+Positive $x$ means fewer rows and a higher fitting probability.
+For every fixed $x$, the target probability is $\Phi(x/\sigma)$, where
+$\Phi$ is the standard normal distribution function.
+[The tail identity](critical-window.md) explains why this limit is equivalent
+to Theorem 1.1,
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$.
 
-The target probability is $\Phi(-x/\sigma)$. [The tail identity](critical-window.md)
-explains why this calculation and the CLT determine one another.
-The proof of Theorem 1.1 reduces it to the three inputs of Proposition 1.2.
+The proof combines three results. Proposition 1.2 gives the Gaussian law
+of the dimension surplus. Proposition 2.7 gives a fit on a surplus, and
+Proposition 2.10 excludes a fit on a deficit, up to vanishing error for
+each fixed positive margin.
 
 ## Expose the first rows and reserve the rest
 
@@ -103,8 +105,11 @@ $$
         \left(\frac{88}{25}+(a-4)^2\right).
 $$
 
-The minimum is at $a=4$. Since $m_0/d^2\to1/4$, the accumulated displacement
-in units of $d$ is $2m_0\mathfrak d(4)/d^2\to\mathfrak d(4)/2=\kappa$.
+The minimum is at $a=4$. The initial statistical dimension is
+$\delta_d=d(d+1)/4$, so $(\delta_d-m)/d\to\kappa+x$.
+Since $m_0/d^2\to1/4$, the accumulated correction to the loss in units of
+$d$ is $2m_0\mathfrak d(4)/d^2\to\mathfrak d(4)/2=\kappa$.
+Subtracting this correction leaves $x$ as the mean of the Gaussian limit.
 For a fixed frequency $u$, the logarithm of the multiplier $\varphi_d(u)$ in the
 one-row characteristic-function estimate is
 
@@ -119,7 +124,8 @@ total error (Corollary 4.21 and Lemma 7.1).
 [Conditional concentration](../Ellipsoid/CLT/pilot_concentration.lean)
 allows $Q_{K_{m_0}}(G)$ to be replaced by $D_{m_0}$ on this scale.
 The resulting [pilot law](../Ellipsoid/CLT/rank_one_lower.lean) gives
-$Z_d\Rightarrow\mathcal N(-x,\sigma^2)$ (Proposition 7.2).
+$Z_d\Rightarrow\mathcal N(x,\sigma^2)$, as stated in Proposition 1.2
+and proved in Section 7.1.
 
 ## Why the sign decides fitting
 
@@ -181,8 +187,9 @@ zero at **every** level with vanishing probability of error. This is the
 
 Consequently the fitting probability lies between
 $\Pr(Z_d\ge\varepsilon)-o(1)$ and $\Pr(Z_d\ge-\varepsilon)+o(1)$.
-Taking the limit and then sending $\varepsilon$ to zero gives
-$\Phi(-x/\sigma)$. The [integer cutoff](../Ellipsoid/CLT/threshold.lean)
+By Proposition 1.2 the two bounds tend to $\Phi((x-\varepsilon)/\sigma)$
+and $\Phi((x+\varepsilon)/\sigma)$. Letting $\varepsilon$ decrease to zero
+gives $\Phi(x/\sigma)$. The [integer cutoff](../Ellipsoid/CLT/threshold.lean)
 converts these tails to weak convergence, as in the proof of Theorem 1.1.
 
 [Detailed Lean dependencies](overview.md) ·

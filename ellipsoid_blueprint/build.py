@@ -185,10 +185,11 @@ def manuscript_index(aux):
     return {**manuscript_digests(), "references": refs}
 
 
-def named_pages(refs):
+def named_pages(refs, statements):
     """Resolve the PDF bookmarks that have no numbered label in the manuscript."""
     sections, _ = outline(refs)
     names = {"notation-index"}
+    names.update(row["proof"]["destination"] for row in statements.values() if "proof" in row)
     for section in sections.values():
         for part in section["parts"]:
             if part["target"].startswith("nameddest="):
@@ -206,7 +207,7 @@ def sync_manuscript(aux):
     paper = json.loads((HERE / "paper.json").read_text(encoding="utf-8"))
     index = manuscript_index(aux)
     paper["manuscriptIndex"] = index
-    paper["namedPages"] = named_pages(index["references"])
+    paper["namedPages"] = named_pages(index["references"], paper["statements"])
     prepare_paper(paper, load_catalog())
     publish("paper.json", (json.dumps(paper, indent=2, ensure_ascii=False) + "\n").encode())
     print("Synchronized manuscript labels and pages. Rebuild the blueprint to refresh the HTML.")
@@ -268,10 +269,10 @@ def check_replay(catalog, audit, digest, require_complete):
 # A deliberately small view of the dependency graph. Every edge in this
 # projection is also checked against the corresponding paper statement.
 BRANCHES = {
-    "prop:surplus-clt": ("The surplus law", [
+    "prop:surplus-clt": ("The Gaussian surplus law", [
+        ("prop:initial-fluctuation", "Initial fluctuation"),
         ("lem:one-cut", "One more equation"),
         ("cor:verified-cut-inputs", "Summing the cut errors"),
-        ("prop:initial-fluctuation", "Initial fluctuation"),
     ]),
     "prop:surplus-fit": ("Completing a fit", [
         ("prop:uniform-support", "Uniform support"),
@@ -324,6 +325,10 @@ def prepare_paper(paper, catalog):
         row = entries[key]
         if not row["summary"].strip() or not row["idea"].strip():
             raise ValueError(f"Missing explanation for {key}")
+        if "proof" in row:
+            proof = row["proof"]
+            if proof["section"] not in sections or proof["destination"] not in paper["namedPages"]:
+                raise ValueError(f"Invalid proof location for {key}")
         for field, valid in (("needs", entries), ("lean", declarations)):
             items = row[field]
             if len(set(items)) != len(items) or any(v not in valid for v in items):
@@ -348,16 +353,20 @@ def prepare_paper(paper, catalog):
         onward = min((nodes[u]["route"] for u in users), key=len, default=[])
         nodes[key]["route"] = [key, *onward]
     for sec in sections:
+        # A proof path can pass through a result stated earlier and proved here.
+        local = {k for k, node in nodes.items()
+                 if node["section"]["id"] == sec or node.get("proof", {}).get("section") == sec}
         for title, path in paper["sections"][sec]["paths"].items():
-            if len(path) < 2 or not any(nodes[k]["section"]["id"] == sec for k in path):
+            if len(path) < 2 or local.isdisjoint(path):
                 raise ValueError(f"Invalid paper path in {sec}: {title}")
             for dep, user in zip(path, path[1:]):
                 if dep not in nodes[user]["needs"]:
                     raise ValueError(f"No paper edge from {dep} to {user} in {title}")
     check_reachability("thm:main", nodes, "needs")
-    for parent, children in [("thm:main", ["prop:inputs"]), ("prop:inputs", BRANCHES),
-                             *((k, [label for label, _ in rows]) for k, (_, rows) in BRANCHES.items())]:
-        if not set(children).issubset(nodes[parent]["needs"]):
+    if set(nodes["thm:main"]["needs"]) != BRANCHES.keys():
+        raise ValueError("Overview disagrees with the main theorem's prerequisites")
+    for parent, (_, rows) in BRANCHES.items():
+        if any(label not in nodes[parent]["needs"] for label, _ in rows):
             raise ValueError(f"Overview disagrees with paper prerequisites for {parent}")
     return sections, nodes
 
@@ -402,9 +411,8 @@ Let <i>N<sub>d</sub></i> be the longest prefix that admits a positive semidefini
 <p class="hint">Start with the theorem and follow its inputs downward. Select any result to see its proof idea, prerequisites and uses.</p>
 <div class="tree" aria-label="Main arguments in the paper">
 {paper_link(nodes["thm:main"], "Ellipsoid fitting CLT", "root")}
-{paper_link(nodes["prop:inputs"], "Three inputs to the proof", "hub")}
 <div class="branches">{branches}</div></div>
-<p class="caption">The proof reserves a final block of equations. The first branch measures how much dimension is left. The other two show why a surplus permits a fit and a deficit rules one out.</p>
+<p class="caption">Set aside the last <i>r</i> equations and compare the remaining statistical dimension with <i>r</i>. The first branch gives the limiting law of the scaled difference. The other two show why its sign predicts fitting with high probability away from zero.</p>
 <a href="#sec:introduction" class="next">Read from Section 1 →</a></section>'''
 
 
@@ -454,7 +462,7 @@ def lean_link(entry):
             f'<code>{escape(entry["name"])}</code></a>')
 
 
-def result_view(node, nodes, lookup, previous, following):
+def result_view(node, nodes, lookup, previous, following, named_pages):
     sec, part = node["section"], node["part"]
 
     def neighbors(heading, ids, empty):
@@ -481,11 +489,16 @@ def result_view(node, nodes, lookup, previous, following):
 {decl}{sources}</details>'''
     prev = f'<a href="#{previous["id"]}">← {previous["ref"]}</a>' if previous else '<span></span>'
     nxt = f'<a href="#{following["id"]}">{following["ref"]} →</a>' if following else ''
+    proof_link = ""
+    if "proof" in node:
+        name = node["proof"]["destination"]
+        target = pdf_destination("nameddest=" + name, named_pages)
+        proof_link = f' <a class="pdf" {target}>Proof · p. {named_pages[name]} <span aria-hidden="true">↗</span></a>'
     return f'''<article class="view statement" id="{node["id"]}" data-section="{sec["id"]}">
 <div class="line"><a class="crumb" href="#part-{part["number"]}">← {part["number"]} &nbsp; {escape(part["title"])}</a>{pdf(node["page"])}</div>
 <div class="focus"><span class="eyebrow">{escape(node["ref"])}</span>
 <h1>{escape(node["title"])}</h1><p>{markup(node["summary"])}</p>
-<p class="idea"><strong>Proof idea</strong> {markup(node["idea"])}</p></div>
+<p class="idea"><strong>Proof idea</strong> {markup(node["idea"])}{proof_link}</p></div>
 {formal}
 <section class="local"><div class="line"><h2>Dependencies</h2><a href="#dependencies">Overview ↗</a></div>
 {route}<div class="edges">{edges}</div></section>
@@ -555,7 +568,7 @@ def render(catalog, paper, audit, digest, require_complete):
         for name in node["lean"]:
             reverse[name].append(node)
         views.append(result_view(node, nodes, lookup, ordered[i-1] if i else None,
-                                 ordered[i+1] if i+1 < len(ordered) else None))
+                                 ordered[i+1] if i+1 < len(ordered) else None, paper["namedPages"]))
     declarations = "".join(lean_view(e, records.get(name), reverse[name]) for name, e in lookup.items())
     js = (HERE/"navigation.js").read_text(encoding="utf-8")
     return f'''<!doctype html>

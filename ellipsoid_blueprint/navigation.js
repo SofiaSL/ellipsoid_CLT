@@ -75,6 +75,8 @@ function filterIndex() {
 }
 
 function navigate() {
+  // Older links to Proposition 1.2 used the label of the former overview.
+  if (location.hash === "#prop:inputs") history.replaceState(null, "", "#prop:surplus-clt");
   const target = byId(location.hash.slice(1));
   const part = target?.classList.contains("part");
   const chapter = target?.closest(".chapter");

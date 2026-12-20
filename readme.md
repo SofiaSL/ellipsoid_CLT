@@ -44,14 +44,17 @@ The earlier development remains available in the checkout for comparison.
 
 ## Reading off fitting probabilities
 
-Let $\kappa=352/(225\pi^2)$, $\mu_d=d(d+1)/4-\kappa d$ and
-$\sigma^2=4/\pi^2-1/4$. The probability that the first $m_d$ points fit is
-exactly $\Pr(N_d\ge m_d)$. Equivalently, the theorem says that for every
-fixed $x\in\mathbb R$ and integers $m_d=\mu_d+xd+o(d)$, this probability
-tends to $\Phi(-x/\sigma)$, where $\Phi$ is the standard normal CDF.
-In particular, rounding $\mu_d$ to the nearest integer gives limiting
-probability $1/2$. If the normalized offset tends to $-\infty$ or $+\infty$, the probability tends to $1$ or $0$,
-respectively. [Derivation](docs/critical-window.md)
+Fix $x\in\mathbb R$ and let the sample size be any integer sequence
+
+$$
+m=\frac{d^2}{4}+\left(\frac14-\frac{352}{225\pi^2}\right)d-xd+o(d).
+$$
+
+The probability that the first $m$ points fit is exactly $\Pr(N_d\ge m)$.
+It tends to $\Phi(x/\sigma)$, where $\sigma^2=4/\pi^2-1/4$ and $\Phi$ is
+the standard normal distribution function. Positive $x$ means fewer
+equations and a higher fitting probability. At $x=0$ the limit is $1/2$.
+[Derivation and diverging offsets](docs/critical-window.md)
 
 ## Verify the proof
 
@@ -69,11 +72,18 @@ requirements, the standalone comparator and the proof map.
 
 ## Follow the argument
 
-The proof reserves the last $r$ points and exposes the first $m_0=m_d-r$. The constraints
-from the exposed points define a cone of possible fits. Its statistical dimension,
-compared with $r$, gives the dimension surplus $Z_d$, whose sign predicts
-whether a fit survives the reserved block. Tracking that dimension gives the
-centering correction and the Gaussian fluctuations.
+The proof sets aside the last $r$ equations. At trace level $4$ the
+first $m_0=m-r$ equations leave a cone of statistical dimension $D_{m_0}$.
+Theorem 1.1 combines three results about the surplus $Z_d=(D_{m_0}-r)/d$.
+
+- [Proposition 1.2](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-clt) gives $Z_d\Rightarrow\mathcal N(x,\sigma^2)$.
+- [Proposition 2.7](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) constructs a fit at level $4$ on a positive surplus.
+- [Proposition 2.10](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) excludes every trace level on a deficit.
+
+The two sign tests hold with probability tending to one for any fixed
+positive margin from zero.
+
+## Proof resources
 
 - [Machinascript](research/manuscript/machinascript.pdf) gives the full proof and a linked index of notation after the references. The [LaTeX source](research/manuscript/machinascript.tex) includes the index.
 - [Proof guide](docs/critical-clt.md) explains how the estimates fit together.

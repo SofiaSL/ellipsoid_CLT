@@ -9,8 +9,8 @@ back to the estimates used in the proof.
 |---|---|---|
 | Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
-| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Proposition 1.2). |
-| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 7.2). |
+| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Propositions 1.2, 2.7 and 2.10). |
+| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 1.2). |
 | Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.7). |
 | Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.10). |
 
@@ -24,13 +24,22 @@ identifies a Lean result used for the corresponding step. Several
 declarations can support one statement. Some prove a variant under
 different hypotheses.
 
-The machinascript’s $\kappa=352/(225\pi^2)$ and $\mu_d=\delta_d-\kappa d$
-are [`kappaT` and `sectionCenter`](../Ellipsoid/CLT/sections.lean) in Lean.
+The machinascript uses $\kappa=352/(225\pi^2)$ and
+$m=d^2/4+(1/4-\kappa)d-xd+o(d)$. Positive $x$ means fewer rows.
+Lean calls the coefficient `kappaT` and the quantity
+$d^2/4+(1/4-\kappa)d$ [`sectionCenter`](../Ellipsoid/CLT/sections.lean).
 The [auxiliary constants](../Ellipsoid/CLT/profile.lean) `kappa` and
-`center` use a different origin for the sample count.
-Lean’s `CriticalScale` takes $m=\mathrm{center}(d)-\alpha d+o(d)$.
-By `sectionCenter_eq`, $\mu_d=\mathrm{center}(d)+\mathrm{sectionShift}\cdot d$,
-so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
+`center` use a different origin for the sample count. Lean’s `CriticalScale`
+takes $m=\mathrm{center}(d)-\alpha d+o(d)$. By `sectionCenter_eq`,
+
+$$
+\mathrm{sectionCenter}(d)=\mathrm{center}(d)+\mathrm{sectionShift}\cdot d,
+\qquad x=\alpha+\mathrm{sectionShift}.
+$$
+
+Thus Lean’s `sectionProfile α` is $\Phi(x/\sigma)$. Its `pilotLaw` gives
+the limiting upper tail $\Phi((x-\varepsilon)/\sigma)$ at every real
+threshold $\varepsilon$ for the dimension surplus $Z_d$.
 
 | Machinascript | Reduction used by the Lean proof |
 |---|---|
@@ -47,8 +56,8 @@ so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
 | §§6.9–6.10, Corollary 6.21 and Proposition 6.22 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
 | §6.11, Proposition 6.25 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
 | §6.12, Lemma 6.28 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
-| §7.1, Proposition 7.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
-| §1, Proposition 1.2 and Theorem 1.1 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
+| §7.1, proof of Proposition 1.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
+| Theorem 1.1 from Propositions 1.2, 2.7 and 2.10 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
 
 ## What cancels in the row calculation
 
@@ -200,7 +209,8 @@ determine the drift per row. The proof controls the accumulated errors by
 [stopping](../Ellipsoid/CLT/adaptive.lean) and
 [summation](../Ellipsoid/CLT/summation.lean).
 [Concentration](../Ellipsoid/CLT/pilot_concentration.lean)
-transfers the resulting law to statistical dimension, as in Proposition 7.2.
+transfers the resulting law to statistical dimension, as in the proof of
+Proposition 1.2 in Section 7.1.
 
 ## Completing a fit
 

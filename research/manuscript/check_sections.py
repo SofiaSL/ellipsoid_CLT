@@ -64,7 +64,7 @@ def check_radial_expansion():
 
 
 def check_variance():
-    """Pages 32 and 43. Check the telescope and the signed multiplier."""
+    """Sections 6 and 7. Check the variance telescope and the signed multiplier."""
     k, u, x = symbols("k u x")
     even_squared = (4 / (pi*(2*k-1)*(2*k+3)))**2
 
@@ -77,9 +77,10 @@ def check_variance():
     assert cancel(drift/2 - 352/(225*pi**2)) == 0
     linear = -I*u
     quadratic = u**2/2 - 2*I*u*drift
-    exponent = (-initial*u**2/2 + linear*(x-drift/2)
+    # The sample size differs from the initial dimension by −(κ+x)d + o(d).
+    exponent = (-initial*u**2/2 + linear*(-drift/2-x)
                 + (quadratic-linear**2/2)/4)
-    assert expand(exponent + I*u*x + (4/pi**2 - Rational(1, 4))*u**2/2) == 0
+    assert expand(exponent - I*u*x + (4/pi**2 - Rational(1, 4))*u**2/2) == 0
 
 
 def check_rotation(F):

@@ -213,19 +213,18 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 .tree a { color: var(--ink); text-decoration: none }
 .tree a:hover { background: var(--tint) }
 .tree a:hover span:last-child, .brand a:focus-visible { text-decoration: underline }
-.tree .root, .hub {
+.tree .root {
   position: relative; display: flex; align-items: baseline; justify-content: center;
   gap: .75rem; padding: .55rem 1.1rem; margin-inline: auto; width: fit-content;
   font-size: 1rem; font-weight: bold;
 }
 .tree .root, .tree .root:hover { background: var(--wine); color: var(--paper) }
-.hub { margin-top: var(--gap); border: 1px solid var(--line) }
 .ref { font-size: .79rem; color: var(--wine); font-weight: bold; white-space: nowrap; font-variant-numeric: tabular-nums }
 .root .ref { color: inherit }
 .branches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: calc(2 * var(--gap)) }
 .branch { position: relative; padding: 0 .55rem }
-.branch::before, .branch::after, .hub::before, .hub::after { content: ""; position: absolute; height: var(--gap); width: 1px; background: var(--line); left: 50%; bottom: 100% }
-.hub::after { top: 100%; bottom: auto }
+.branch::before, .branch::after, .tree .root::after { content: ""; position: absolute; height: var(--gap); width: 1px; background: var(--line); left: 50%; bottom: 100% }
+.tree .root::after { top: 100%; bottom: auto }
 .branch::before { top: calc(-1 * var(--gap)); height: 1px; width: 100%; left: 0 }
 .branch:first-child::before { left: 50%; width: 50% }
 .branch:last-child::before { width: 50% }
@@ -318,13 +317,13 @@ summary { padding: .45rem 0 }
   .line h2 { font-size: 1.29rem }
   .formula { font-size: clamp(.86rem,4.65vw,1.35rem); margin: .1rem auto 1.15rem; padding-block: 1rem }
   .tree { padding-top: .8rem }
-  .tree .root, .tree .hub { flex-direction: column; gap: .15rem; width: 100%; align-items: start; padding: .64rem 1rem; text-align: left; line-height: 1.3 }
+  .tree .root { flex-direction: column; gap: .15rem; width: 100%; align-items: start; padding: .64rem 1rem; text-align: left; line-height: 1.3 }
   .branches, .edges { display: block }
   .branches { margin-top: 0; text-align: left }
   .branch { padding: 1rem 0 0 1.2rem; border-left: 1px solid var(--line); margin-left: .7rem }
   .branch:last-child { border-left: 0 }
   .branch:last-child::before { left: 0; top: 0; height: 3.1rem; width: 1px }
-  .branch:not(:last-child)::before, .hub::after { display: none }
+  .branch:not(:last-child)::before, .tree .root::after { display: none }
   .branch::after { width: 1.2rem; left: 0; height: 1px; bottom: auto; top: 3.1rem }
   .fork { align-items: start; padding: .6rem .85rem }
   .leaf { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: .15rem .55rem; padding-block: .65rem }
@@ -353,22 +352,24 @@ and proof structure.
 
 The random variable $N_d$ counts the longest fitting prefix. The proof of
 [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
-law by calculating $\Pr(N_d\ge m)$ for integer schedules
-$m=m_d=\mu_d+xd+o(d)$, where
+law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
 $$
-\delta_d=\frac{d(d+1)}4,\qquad \mu_d=\delta_d-\kappa d,\qquad
+m=\frac{d^2}{4}+\left(\frac14-\kappa\right)d-xd+o(d),\qquad
 \kappa=\frac{352}{225\pi^2},\qquad \sigma^2=\frac4{\pi^2}-\frac14 .
 $$
 
-Here $\delta_d$ is the statistical dimension of the positive semidefinite cone
-before any equation is imposed and $\mu_d$ is the centering of the zero-mean form.
-Theorem 1.1 states the same result as
+Positive $x$ means fewer rows and a higher fitting probability.
+For every fixed $x$, the target probability is $\Phi(x/\sigma)$, where
+$\Phi$ is the standard normal distribution function.
+[The tail identity](critical-window.md) explains why this limit is equivalent
+to Theorem 1.1,
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$.
 
-The target probability is $\Phi(-x/\sigma)$. [The tail identity](critical-window.md)
-explains why this calculation and the CLT determine one another.
-The proof of Theorem 1.1 reduces it to the three inputs of Proposition 1.2.
+The proof combines three results. Proposition 1.2 gives the Gaussian law
+of the dimension surplus. Proposition 2.7 gives a fit on a surplus, and
+Proposition 2.10 excludes a fit on a deficit, up to vanishing error for
+each fixed positive margin.
 
 ## Expose the first rows and reserve the rest
 
@@ -448,8 +449,11 @@ $$
         \left(\frac{88}{25}+(a-4)^2\right).
 $$
 
-The minimum is at $a=4$. Since $m_0/d^2\to1/4$, the accumulated displacement
-in units of $d$ is $2m_0\mathfrak d(4)/d^2\to\mathfrak d(4)/2=\kappa$.
+The minimum is at $a=4$. The initial statistical dimension is
+$\delta_d=d(d+1)/4$, so $(\delta_d-m)/d\to\kappa+x$.
+Since $m_0/d^2\to1/4$, the accumulated correction to the loss in units of
+$d$ is $2m_0\mathfrak d(4)/d^2\to\mathfrak d(4)/2=\kappa$.
+Subtracting this correction leaves $x$ as the mean of the Gaussian limit.
 For a fixed frequency $u$, the logarithm of the multiplier $\varphi_d(u)$ in the
 one-row characteristic-function estimate is
 
@@ -464,7 +468,8 @@ total error (Corollary 4.21 and Lemma 7.1).
 [Conditional concentration](../Ellipsoid/CLT/pilot_concentration.lean)
 allows $Q_{K_{m_0}}(G)$ to be replaced by $D_{m_0}$ on this scale.
 The resulting [pilot law](../Ellipsoid/CLT/rank_one_lower.lean) gives
-$Z_d\Rightarrow\mathcal N(-x,\sigma^2)$ (Proposition 7.2).
+$Z_d\Rightarrow\mathcal N(x,\sigma^2)$, as stated in Proposition 1.2
+and proved in Section 7.1.
 
 ## Why the sign decides fitting
 
@@ -526,8 +531,9 @@ zero at **every** level with vanishing probability of error. This is the
 
 Consequently the fitting probability lies between
 $\Pr(Z_d\ge\varepsilon)-o(1)$ and $\Pr(Z_d\ge-\varepsilon)+o(1)$.
-Taking the limit and then sending $\varepsilon$ to zero gives
-$\Phi(-x/\sigma)$. The [integer cutoff](../Ellipsoid/CLT/threshold.lean)
+By Proposition 1.2 the two bounds tend to $\Phi((x-\varepsilon)/\sigma)$
+and $\Phi((x+\varepsilon)/\sigma)$. Letting $\varepsilon$ decrease to zero
+gives $\Phi(x/\sigma)$. The [integer cutoff](../Ellipsoid/CLT/threshold.lean)
 converts these tails to weak convergence, as in the proof of Theorem 1.1.
 
 [Detailed Lean dependencies](overview.md) ·
@@ -543,8 +549,8 @@ back to the estimates used in the proof.
 |---|---|---|
 | Weak convergence | [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) | Convert the prefix CDF to a Gaussian law and scale by the standard deviation (Theorem 1.1). |
 | Exact upper tails | [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) | Identify each tail within the cloud with the probability of a fit. |
-| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Proposition 1.2). |
-| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 7.2). |
+| Fitting profile | [`shiftedFitProfile`](../Ellipsoid/CLT/rank_one_upper.lean) | Combine the surplus law, completion and exclusion (Propositions 1.2, 2.7 and 2.10). |
+| Surplus law | [`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) | Track the statistical dimension after exposing the first $m_0=m-r$ rows (Proposition 1.2). |
 | Completion | [`pilotCompletion`](../Ellipsoid/CLT/rank_one_lower.lean) | Supply a fitting witness on a surplus (Proposition 2.7). |
 | Exclusion | [`pilotExclusion`](../Ellipsoid/CLT/rank_one_upper.lean) | Rule out unrestricted fits on a deficit (Proposition 2.10). |
 
@@ -558,13 +564,22 @@ identifies a Lean result used for the corresponding step. Several
 declarations can support one statement. Some prove a variant under
 different hypotheses.
 
-The machinascript’s $\kappa=352/(225\pi^2)$ and $\mu_d=\delta_d-\kappa d$
-are [`kappaT` and `sectionCenter`](../Ellipsoid/CLT/sections.lean) in Lean.
+The machinascript uses $\kappa=352/(225\pi^2)$ and
+$m=d^2/4+(1/4-\kappa)d-xd+o(d)$. Positive $x$ means fewer rows.
+Lean calls the coefficient `kappaT` and the quantity
+$d^2/4+(1/4-\kappa)d$ [`sectionCenter`](../Ellipsoid/CLT/sections.lean).
 The [auxiliary constants](../Ellipsoid/CLT/profile.lean) `kappa` and
-`center` use a different origin for the sample count.
-Lean’s `CriticalScale` takes $m=\mathrm{center}(d)-\alpha d+o(d)$.
-By `sectionCenter_eq`, $\mu_d=\mathrm{center}(d)+\mathrm{sectionShift}\cdot d$,
-so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
+`center` use a different origin for the sample count. Lean’s `CriticalScale`
+takes $m=\mathrm{center}(d)-\alpha d+o(d)$. By `sectionCenter_eq`,
+
+$$
+\mathrm{sectionCenter}(d)=\mathrm{center}(d)+\mathrm{sectionShift}\cdot d,
+\qquad x=\alpha+\mathrm{sectionShift}.
+$$
+
+Thus Lean’s `sectionProfile α` is $\Phi(x/\sigma)$. Its `pilotLaw` gives
+the limiting upper tail $\Phi((x-\varepsilon)/\sigma)$ at every real
+threshold $\varepsilon$ for the dimension surplus $Z_d$.
 
 | Machinascript | Reduction used by the Lean proof |
 |---|---|
@@ -581,8 +596,8 @@ so the offset in the machinascript is $x=-(\alpha+\mathrm{sectionShift})$.
 | §§6.9–6.10, Corollary 6.21 and Proposition 6.22 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
 | §6.11, Proposition 6.25 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
 | §6.12, Lemma 6.28 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
-| §7.1, Proposition 7.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
-| §1, Proposition 1.2 and Theorem 1.1 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
+| §7.1, proof of Proposition 1.2 | [Transfer the fluctuation law](../Ellipsoid/CLT/pilot_concentration.lean) from projection energy to conditional mean. |
+| Theorem 1.1 from Propositions 1.2, 2.7 and 2.10 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/threshold.lean) requires only prefixes in the sampled cloud. |
 
 ## What cancels in the row calculation
 
@@ -734,7 +749,8 @@ determine the drift per row. The proof controls the accumulated errors by
 [stopping](../Ellipsoid/CLT/adaptive.lean) and
 [summation](../Ellipsoid/CLT/summation.lean).
 [Concentration](../Ellipsoid/CLT/pilot_concentration.lean)
-transfers the resulting law to statistical dimension, as in Proposition 7.2.
+transfers the resulting law to statistical dimension, as in the proof of
+Proposition 1.2 in Section 7.1.
 
 ## Completing a fit
 
@@ -1290,7 +1306,7 @@ theorem ellipsoid_threshold_CLT :
   rankOne_fluctuation_CLT shiftedFitProfile
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/coefficient.lean"><h2>Ellipsoid/CLT/coefficient.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:surplus-clt">Proposition 7.2</a></p><pre><code>import Ellipsoid.CLT.sections
+</code></pre></section><section id="Ellipsoid/CLT/coefficient.lean"><h2>Ellipsoid/CLT/coefficient.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:surplus-clt">Proposition 1.2</a></p><pre><code>import Ellipsoid.CLT.sections
 
 /-! # Exact arithmetic for the fixed-level angular correction -/
 
@@ -3116,7 +3132,7 @@ theorem integral_posKernel :
   rw [posKernel, ← tsum_mul_left]
 
 end EllipsoidFitting.CriticalCLT.GOE
-</code></pre></section><section id="Ellipsoid/CLT/goe_limit.lean"><h2>Ellipsoid/CLT/goe_limit.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:initial-cap">Lemma 6.2</a> · <a href="index.html#prop:initial-fluctuation">Proposition 6.3</a> · <a href="index.html#lem:semicircle-overlap">Lemma 6.4</a> · <a href="index.html#lem:positive-part-coefficients">Lemma 6.5</a> · <a href="index.html#prop:surplus-clt">Proposition 7.2</a></p><pre><code>import Ellipsoid.CLT.gaussian_ode
+</code></pre></section><section id="Ellipsoid/CLT/goe_limit.lean"><h2>Ellipsoid/CLT/goe_limit.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:surplus-clt">Proposition 1.2</a> · <a href="index.html#lem:initial-cap">Lemma 6.2</a> · <a href="index.html#prop:initial-fluctuation">Proposition 6.3</a> · <a href="index.html#lem:semicircle-overlap">Lemma 6.4</a> · <a href="index.html#lem:positive-part-coefficients">Lemma 6.5</a></p><pre><code>import Ellipsoid.CLT.gaussian_ode
 import Ellipsoid.CLT.goe_overlap
 import Ellipsoid.CLT.overlap
 
@@ -13165,7 +13181,7 @@ theorem PilotEnergyConcentration.phase {m : ℕ → ℕ} (h : PilotEnergyConcent
   exact lt_of_le_of_lt hb (by linarith)
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/profile.lean"><h2>Ellipsoid/CLT/profile.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:surplus-clt">Proposition 7.2</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/CLT/profile.lean"><h2>Ellipsoid/CLT/profile.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:surplus-clt">Proposition 1.2</a></p><pre><code>import Mathlib
 
 /-! # Center, width, and integer schedules for the one-leg reference law -/
 
@@ -13334,7 +13350,7 @@ theorem crossingIndex_criticalScale (x : ℝ) :
 
 end
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/rank_one_lower.lean"><h2>Ellipsoid/CLT/rank_one_lower.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:inputs">Proposition 1.2</a> · <a href="index.html#prop:surplus-fit">Proposition 2.7</a> · <a href="index.html#prop:shifted-energy-transport">Proposition 4.9</a> · <a href="index.html#cor:verified-cut-inputs">Corollary 4.21</a> · <a href="index.html#lem:stopped-cf-recursion">Lemma 7.1</a> · <a href="index.html#prop:surplus-clt">Proposition 7.2</a></p><pre><code>import Ellipsoid.CLT.goe_limit
+</code></pre></section><section id="Ellipsoid/CLT/rank_one_lower.lean"><h2>Ellipsoid/CLT/rank_one_lower.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:surplus-clt">Proposition 1.2</a> · <a href="index.html#prop:surplus-fit">Proposition 2.7</a> · <a href="index.html#prop:shifted-energy-transport">Proposition 4.9</a> · <a href="index.html#cor:verified-cut-inputs">Corollary 4.21</a> · <a href="index.html#lem:stopped-cf-recursion">Lemma 7.1</a></p><pre><code>import Ellipsoid.CLT.goe_limit
 import Ellipsoid.CLT.inward
 import Ellipsoid.CLT.offset_directional
 import Ellipsoid.CLT.separator_complete
@@ -13360,7 +13376,7 @@ theorem pilotCompletion (hm : CriticalScale m α) : PilotCompletion m :=
       (PilotWidth.Shift.pilot_mixed hm (PilotWidth.Shift.simultaneous hm)))
 
 end EllipsoidFitting.CriticalCLT
-</code></pre></section><section id="Ellipsoid/CLT/rank_one_upper.lean"><h2>Ellipsoid/CLT/rank_one_upper.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:inputs">Proposition 1.2</a> · <a href="index.html#prop:deficit-fit">Proposition 2.10</a> · <a href="index.html#prop:level-coupling">Proposition 4.11</a> · <a href="index.html#lem:coupled-row-loss">Lemma 4.14</a> · <a href="index.html#prop:cap-removal">Proposition 4.15</a> · <a href="index.html#lem:unrestricted-transfer">Lemma 4.18</a> · <a href="index.html#lem:shifted-support">Lemma 5.10</a> · <a href="index.html#cor:reserved-block-score">Corollary 5.13</a></p><pre><code>import Ellipsoid.CLT.joint_coupling
+</code></pre></section><section id="Ellipsoid/CLT/rank_one_upper.lean"><h2>Ellipsoid/CLT/rank_one_upper.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:deficit-fit">Proposition 2.10</a> · <a href="index.html#prop:level-coupling">Proposition 4.11</a> · <a href="index.html#lem:coupled-row-loss">Lemma 4.14</a> · <a href="index.html#prop:cap-removal">Proposition 4.15</a> · <a href="index.html#lem:unrestricted-transfer">Lemma 4.18</a> · <a href="index.html#lem:shifted-support">Lemma 5.10</a> · <a href="index.html#cor:reserved-block-score">Corollary 5.13</a></p><pre><code>import Ellipsoid.CLT.joint_coupling
 import Ellipsoid.CLT.joint_transport
 import Ellipsoid.CLT.joint_uncap
 import Ellipsoid.CLT.score_limits
@@ -18135,7 +18151,7 @@ theorem transfer {R M u : ℝ} (hd : 0 &lt; d) (hm : 20*d ≤ m) (hs : Reference
   rw [hy,hx,coe_toNNReal _ hR] at hh
   exact (cut_lower hj hM W).trans (hh.trans (add_le_add (cut_upper hi hM hu W) le_rfl))
 end EllipsoidFitting.CriticalCLT.Offset.Score
-</code></pre></section><section id="Ellipsoid/CLT/sections.lean"><h2>Ellipsoid/CLT/sections.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:inputs">Proposition 1.2</a> · <a href="index.html#prop:surplus-clt">Proposition 7.2</a></p><pre><code>import Ellipsoid.Library.graph.gaussian.centered_quadratic_moment
+</code></pre></section><section id="Ellipsoid/CLT/sections.lean"><h2>Ellipsoid/CLT/sections.lean</h2><p>Related paper results &nbsp; <a href="index.html#thm:main">Theorem 1.1</a> · <a href="index.html#prop:surplus-clt">Proposition 1.2</a></p><pre><code>import Ellipsoid.Library.graph.gaussian.centered_quadratic_moment
 import Ellipsoid.Library.graph.semicircle.coarse_moment_transfer
 import Ellipsoid.Library.graph.vertical.original_source_ibp
 import Ellipsoid.CLT.pilot

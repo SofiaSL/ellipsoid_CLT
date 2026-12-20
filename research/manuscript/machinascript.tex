@@ -81,10 +81,9 @@ This step uses convex separation, comparison of eigenvalues of weighted
 sums of the matrices $g_i g_i^\top$, and concavity to control all
 possible traces of a fitting matrix.
 
-The initial statistical dimension is $\delta_d=d(d+1)/4$. The expansion
-for one additional equation yields the centering
-$\mu_d=\delta_d-352d/(225\pi^2)$ for the equivalent zero-mean CLT.
-Subtracting $d^2/4$ retains the displayed limiting mean.
+The initial statistical dimension is $d(d+1)/4$. Summing the drift
+beyond one unit per equation over the first block gives
+$352d/(225\pi^2)+o(d)$, the linear correction to this initial value.
 Initially, projection replaces the negative eigenvalues of the Gaussian
 matrix by zero. Its centered squared Frobenius norm divided by $d$
 converges to a Gaussian with variance $1/4+4/\pi^2$.
@@ -137,10 +136,9 @@ Set
 The empty system is feasible. Feasibility is decreasing in $n$, so
 $\{N_d\ge n\}$ is exactly the fitting event for the first $n$ rows. Define
 \begin{equation}\label{eq:constants}
- \begin{aligned}
- \delta_d&=\frac{d(d+1)}4,&\qquad \mu_d&=\delta_d-\kappa d,\\
- \kappa&=\frac{352}{225\pi^2},& \sigma^2&=\frac4{\pi^2}-\frac14>0.
- \end{aligned}
+ \delta_d=\frac{d(d+1)}4,\qquad
+ \kappa=\frac{352}{225\pi^2},\qquad
+ \sigma^2=\frac4{\pi^2}-\frac14>0.
 \end{equation}
 
 \begin{theorem}[Gaussian ellipsoid fitting fluctuation]\label{thm:main}
@@ -150,24 +148,25 @@ With the notation above,
        \ \Longrightarrow\ \mathcal N\!\left(\frac14-\frac{352}{225\pi^2},
                                             \frac4{\pi^2}-\frac14\right).
 \end{equation}
-Equivalently, for every fixed $x\in\mathbb R$ and integers
-$m_d=\mu_d+xd+o(d)$,
+Equivalently, fix $x\in\mathbb R$ and take any sequence of integers
+\begin{equation}\label{eq:window}
+ m=\frac{d^2}{4}+\left(\frac14-\frac{352}{225\pi^2}\right)d-xd+o(d).
+\end{equation}
+Then
 \[
- \mathbb P\{g_1,\ldots,g_{m_d}\text{ admit a fit}\}
-       \longrightarrow \Phi(-x/\sigma),
+ \mathbb P\{g_1,\ldots,g_m\text{ admit a fit}\}
+ =\mathbb P\{N_d\ge m\}\longrightarrow \Phi(x/\sigma),
 \]
-where $\Phi(t)=(2\pi)^{-1/2}\int_{-\infty}^t e^{-s^2/2}\,ds$.
+where $\Phi$ is the standard normal distribution function.
 \end{theorem}
 
-The proof is assembled in Section~\ref{sec:assembly}. The constants have
-distinct roles: $\delta_d$ is the geometric baseline, and
-$\mu_d=\delta_d-\kappa d$ is the centering sequence for the equivalent
-zero-mean CLT used in the proof. Since $\mu_d=d^2/4+(1/4-\kappa)d$,
-the normalization in \eqref{eq:main} has limiting mean $1/4-\kappa$.
-This notation does not assert that $\mu_d=\mathbb EN_d$; convergence in
-distribution alone would not establish that expectation identity.
-We next describe the geometric quantity that produces the baseline,
-the correction, and the variance.
+The two terms in the limiting mean have different origins. We start
+with $\delta_d=d^2/4+d/4$ units of statistical dimension. The extra
+mean cost beyond one unit per equation adds up to $\kappa d+o(d)$.
+Thus \eqref{eq:window} puts the sample $xd+o(d)$ rows below
+$d^2/4+(1/4-\kappa)d$. Positive $x$ means fewer equations to satisfy.
+This sign convention makes $x$ the limiting mean of the surplus we
+define next.
 
 \subsection{The geometric quantity that carries the proof}
 
@@ -196,8 +195,8 @@ coefficient matrix $g_i g_i^\top$ of rank one. Comparisons adapted
 to these coefficients are needed to connect statistical dimension with
 the fitting event.
 
-For a candidate sample size $m_d$ in the critical window, expose the
-first $m_0=m_d-r$ rows and set aside the last $r$ equations. We call these
+For $m$ as in \eqref{eq:window}, expose the
+first $m_0=m-r$ rows and set aside the last $r$ equations. We call these
 equations the \emph{reserved block}. They remain independent of the
 candidate matrices constructed from the first $m_0$ rows.
 
@@ -243,34 +242,30 @@ imposed, divided by $d$, is
 We call $Z_d$ the \emph{dimension surplus}. One fresh equation costs
 approximately one unit of statistical dimension, which motivates this
 comparison. The statistic depends only on the first $m_0$ rows.
-We use $x$ for the displacement of the sample size from $\mu_d$ in units
-of $d$, and $\theta$ for the displacement of the trace level from $4$.
-Varying $\theta$ keeps the sample size fixed.
 
-The proof has two logically distinct tasks. First, it identifies the law of
-$Z_d$. Second, it connects its sign to exact feasibility. The second task is
-necessary: a fluctuation theorem for a geometric surrogate alone does not
-prove a fluctuation theorem for ellipsoid fitting.
-
-\begin{proposition}[The three inputs to the final assembly]\label{prop:inputs}
-For $m_d=\mu_d+xd+o(d)$ and the definitions above:
-\begin{enumerate}
-\item The dimension surplus converges in law:
-$Z_d\Longrightarrow\mathcal N(-x,\sigma^2)$.
-\item For every fixed $\varepsilon>0$,
-$\mathbb P\{Z_d\ge\varepsilon,\ \text{no fit for the first }m_d\text{ rows}\}
-\longrightarrow0$.
-\item For every fixed $\varepsilon>0$,
-$\mathbb P\{Z_d\le-\varepsilon,\ \text{a fit for the first }m_d\text{ rows}\}
-\longrightarrow0$.
-\end{enumerate}
+\begin{proposition}[Gaussian limit for the dimension surplus]\label{prop:surplus-clt}
+Fix $x\in\mathbb R$ and let $m$ satisfy \eqref{eq:window}. With the
+reserve $r$ of Section~\ref{sec:notation} and $m_0=m-r$,
+\[
+ Z_d=\frac{D_{m_0}(4)-r}{d}\ \Longrightarrow\ \mathcal N(x,\sigma^2).
+\]
 \end{proposition}
 
-\begin{proof}
-The three assertions are respectively Proposition~\ref{prop:surplus-clt},
-Proposition~\ref{prop:surplus-fit}, and Proposition~\ref{prop:deficit-fit}.
-The proof of the first is independent of the two feasibility implications.
-\end{proof}
+This is the first of three inputs to Theorem~\ref{thm:main}. We prove it
+in Section~\ref{sec:assembly} by tracking the cone at level $4$.
+Propositions~\ref{prop:surplus-fit} and~\ref{prop:deficit-fit} explain
+what the sign of $Z_d$ tells us about the original equations. Outside
+a band of width $2\varepsilon$ around zero, a positive surplus permits
+a fit and a negative surplus excludes one, up to events of probability
+$o(1)$. The Gaussian limit lets us shrink this band to zero.
+
+\lead{Why the trace level varies}One nonzero witness at $a=4$ proves
+feasibility. To prove infeasibility we must allow for a fit $X$ at
+any level. With right-hand side one, its level is $a=d\big(1-1/(\tr X)\big)$.
+Rescaling $X$ preserves the ratio of its common quadratic value to its
+trace, so we cannot prescribe $a$. We use concavity to control all
+levels by comparing $4$ with two nearby levels $4\pm\theta_0$.
+Varying the offset $\theta=a-4$ leaves the sample size $m$ fixed.
 
 \subsection{What the proof does}
 
@@ -402,11 +397,12 @@ order $h$. Throughout the proof we take
 \[
  r=\lfloor d(\log d)^{\gamma_{\mathrm{res}}}\rfloor,\qquad m_0=m-r,
 \]
-for a sufficiently large fixed exponent $\gamma_{\mathrm{res}}$. Here and below $m=m_d$ is the candidate sample size. Increasing $\gamma_{\mathrm{res}}$ reduces the accumulated error in
+for a sufficiently large fixed exponent $\gamma_{\mathrm{res}}$. Increasing $\gamma_{\mathrm{res}}$ reduces the accumulated error in
 the first block. Keeping $\gamma_{\mathrm{res}}$ fixed ensures that even a small power saving
 in $d$ gives the required accuracy in the last block.
 Section~\ref{sec:p15} derives a sufficient condition from the two error
-estimates that govern the choice.
+estimates that govern the choice. Estimates stated for $m=d^2/4+O(d)$
+hold throughout the window without requiring a limiting value of $x$.
 
 \lead{One convention for the rows}Use the same matrix for a cut and its
 measurement. For a trace level $a$ put
@@ -445,7 +441,7 @@ identity.
 \toprule
 Symbol family & Meaning\\
 \midrule
-$n_d,\delta_d,\mu_d$ & Ambient dimension, initial PSD statistical dimension, and center for the zero-mean CLT\\
+$n_d,\delta_d,\kappa$ & Ambient dimension, initial PSD statistical dimension, and accumulated correction per dimension at level $4$\\
 $m,m_0,r,h$ & Sample size, exposed count, reserved count, and relative scale $d/r$\\
 $K_\ell(a),\widehat K_\ell(a)$ & Capped and unrestricted cones at level $a=4+\theta$\\
 $D_\ell(a),\widehat D_\ell(a),R_\ell$ & Their statistical dimensions and the reference value $\delta_d-\ell$\\
@@ -582,7 +578,7 @@ gives a $w$ with $\sup_{x\in \mathcal X}\langle w,e(x)\rangle<0$.
 
 Let $g_i$ be independent standard Gaussians in $\R^d$. A fit is a positive
 semidefinite matrix giving the same positive quadratic form value on every
-point, up to rescaling. Put $\delta_d=d(d+1)/4$, $m=\delta_d+O(d)$ and
+point, up to rescaling. Take $m$ as in \eqref{eq:window} and
 $m_0=m-r$ with $r$ as in Section~\ref{sec:notation}. Expose the first $m_0$ points.
 When treating the reserved block as a fresh array, we reindex its rows
 as $g_1,\ldots,g_r$; residual coordinates in the full sample keep indices
@@ -604,6 +600,12 @@ $Z_d$ is that a new equation typically uses one unit of statistical dimension.
 The $r$ remaining equations test whether the first block has left enough.
 
 \secname{Freeing the trace level}
+To see why failure at level $4$ alone would be inconclusive, consider
+the deterministic rows $g_i=\sqrt d\,e_i$ for $1\le i\le d$, where
+the $e_i$ are the coordinate vectors. The matrix $I_d/d$ fits them.
+Every fit has $X_{ii}=1/d$ and hence $\tr X=1$, so its only possible
+level is $a=0$. Repeating rows leaves this example unchanged.
+
 At offset $\theta$, let $\mathcal X_\theta=\{X\in \widehat K_{m_0}(4+\theta):\tr X=1\}$. Set
 \[
  e_i(\theta,X)=g_i^\top Xg_i-c(4+\theta),\qquad
@@ -858,19 +860,31 @@ Substitute these estimates in $1-b(y)$ and use $\Delta_y\le4$ and
 $2\sqrt{\Delta_y h}\le \Delta_y+h$.
 \end{proof}
 
+\lead{A bound for both sign tests}Put $h=d/r$ and $\eta=h^{1/3}$.
+Since $R_{m_0}=\delta_d-m_0=r+O(d)$, Proposition~\ref{prop:width-band}
+at level $4$ gives $|D_{m_0}-R_{m_0}|\le d/\eta$ with high probability.
+On this event,
+\begin{equation}\label{eq:coarse-surplus}
+ |Z_d|=O(1/\eta),\qquad
+ D_{m_0}/r=1+hZ_d=1+O(\eta^2).
+\end{equation}
+This estimate suffices for both sign tests. Neither uses the Gaussian limit.
+
 \begin{proposition}[A dimension surplus permits a fit]\label{prop:surplus-fit}
-Fix $x\in\mathbb R$ and integers $m=\mu_d+xd+o(d)$. Take $r$ as in
+Fix $x\in\mathbb R$ and let $m$ satisfy \eqref{eq:window}. Take $r$ as in
 Section~\ref{sec:notation} and set $m_0=m-r$ and
 $Z_d=(\delta(K_{m_0})-r)/d$. For every fixed $\varepsilon>0$,
 \[
  \mathbb P\{Z_d\ge\varepsilon,\ \text{the first }m\text{ rows have no PSD fit}\}
  \longrightarrow0.
 \]
+In fact, the same conclusion holds if we require a fit in the capped
+cone at level $4$.
 \end{proposition}
 \begin{proof}
-Return to the cone $K_{m_0}$ on $Z_d\ge\eps$. The surplus law established in
-Proposition~\ref{prop:surplus-clt} implies $\delta(K_{m_0})/r\to1$ in probability, so
-this cone is nonzero with high probability. Choose a unit reference
+By \eqref{eq:coarse-surplus}, with high probability $K_{m_0}$ is
+nonzero and $D_{m_0}\le 2r$.
+Choose a unit reference
 $S\in K_{m_0}$ using only the first block. One measurable rule is to minimize
 $\|X\|_F^2$ over the compact capped trace-one slice, whose minimizer is
 unique by strict convexity, and then normalize it. Measurability follows
@@ -891,8 +905,7 @@ Corollaries~\ref{cor:direction-diameter} and~\ref{cor:deterministic-weight-mean}
 \]
 Here $C_{\rm prof}$ is independent of sufficiently small fixed $\zeta$. On the indicated
 flat part of the sphere, $|\omega_3|\le8\zeta$, $\omega_4\le64\zeta^2$ and the gradient norms of
-$\omega_3,\omega_4$ are bounded by $24\zeta,256\zeta^2$, also on chords. Thus Proposition~\ref{prop:uniform-support} applies. We may
-work on $D\le2r$ by tightness of $Z_d$.
+$\omega_3,\omega_4$ are bounded by $24\zeta,256\zeta^2$, also on chords. Thus Proposition~\ref{prop:uniform-support} applies.
 
 \lead{Regular weights}By Proposition~\ref{prop:regular-separator},
 a failure of capped fitting gives, outside an event of probability $o(1)$,
@@ -916,7 +929,7 @@ $1-b(y)\lesssim C_{\rm prof}\zeta(h+\Delta_y)$.
 The maximum of $\sprod X{\mathcal C w}$ on the unit directions, divided by $\lambda_y\sqrt r$,
 is at least $\sqrt{D/r}\,b(y)-y_\star\cdot y-o(h)$. Indeed that maximum before
 division equals $F_T(w)-w\cdot\xi$. Since $y_\star\cdot y=1-\Delta_y/2$
-and $\sqrt{D/r}\ge1+\eps h/3$, choosing $\zeta$ sufficiently small makes this
+and $\sqrt{D/r}\ge1+\eps h/3$ on $Z_d\ge\eps$, choosing $\zeta$ sufficiently small makes this
 positive. Rescaling to trace one contradicts strict separation.
 
 \end{proof}
@@ -953,22 +966,21 @@ If $0\le\epsilon<1$ and $a_X\in[1-\epsilon,1+\epsilon]$, then
 \[
  |\sup_{X\in I}a_Xq_X-t|\le\epsilon|t|.
 \]
-Thus, for random families, a uniformly $1+o_{\mathbb P}(1)$ positive
-factor changes a tight supremum by $o_{\mathbb P}(1)$.
+For random families the change is $o_{\Pp}(1)$ whenever
+$\epsilon|t|=o_{\Pp}(1)$, even if $|t|$ grows.
 \end{lemma}
 \begin{proof}
-For $t\ge0$, approach $t$ by a sequence and bound all nonnegative terms
-between $(1-\epsilon)q_X$ and $(1+\epsilon)q_X$; negative terms cannot increase
-the upper bound. For $t<0$ all terms are negative, so the two endpoint
-inequalities reverse. Taking suprema proves the result, and multiplication
-of a tight random variable by $o_{\mathbb P}(1)$ gives its probabilistic form.
+We have $q_X-\epsilon|q_X|\le a_Xq_X\le q_X+\epsilon|q_X|$.
+Both functions $q\mapsto q\pm\epsilon|q|$ are increasing and continuous,
+so taking suprema evaluates the two bounds at $q=t$.
 \end{proof}
 
 \secname{Why the same direction works at every level}
 \begin{proposition}[A dimension deficit excludes all trace levels]
 \label{prop:deficit-fit}
-With the sample, reserve block, and surplus statistic of
-Proposition~\ref{prop:surplus-fit}, for every fixed $\varepsilon>0$,
+Fix $x\in\mathbb R$ and let $m$ satisfy \eqref{eq:window}. With $r$ as in
+Section~\ref{sec:notation} and $Z_d$ as in \eqref{eq:surplus}, for every
+fixed $\varepsilon>0$,
 \[
  \mathbb P\{Z_d\le-\varepsilon,\ \text{the first }m\text{ rows admit a PSD fit}\}
  \longrightarrow0.
@@ -977,10 +989,13 @@ The excluding residual direction is common to all trace levels, including
 levels chosen after observing the full sample.
 \end{proposition}
 \begin{proof}
-Use the same measurable unit reference $S\in K_{m_0}$ determined by the
-old data. For each fixed $\theta\in[-1,1]$, the nearby-level comparison and cap
-removal in Propositions~\ref{prop:level-coupling} and~\ref{prop:cap-removal} give
-$\widehat D_{m_0}(4+\theta)=r+O_{\mathbb P}(d)$, so the trace-one slice $\mathcal X_\theta$ is
+Choose a measurable unit reference $S\in K_{m_0}$ from the old data as
+in the proof of Proposition~\ref{prop:surplus-fit}. For each fixed
+$\theta\in[-1,1]$, Propositions~\ref{prop:level-coupling}
+and~\ref{prop:cap-removal} give
+$\widehat D_{m_0}(4+\theta)=D_{m_0}+O_{\mathbb P}(d)$.
+By \eqref{eq:coarse-surplus} this is asymptotic to $r$ in probability,
+so the trace-one slice $\mathcal X_\theta$ is
 nonempty with probability tending to one. Indeed positive statistical
 dimension implies a nonzero cone, and every nonzero positive semidefinite
 matrix has positive trace. This argument is needed only for the three
@@ -995,9 +1010,9 @@ is the limiting trace normalization $4\sqrt2/(3\pi)$. Direct substitution gives 
  \frac{2}{d}\left(\sprod{X/\|X\|_F-S}{Y_{\rm dep}}-\sum_i \xi_i(0)^2\right)
  -\sqrt{2/d}\,\beta_\star\,\frac{4+\theta}{d}\sum_i \xi_i(0) .
 \]
-By Lemma~\ref{lem:trace-localization}, for each fixed
-$|\theta|\le1$, the factor $\beta_\star\sqrt d\|X\|_F$ is $1+o_{\Pp}(1)$ uniformly
-on the slice. For $T_\theta=\{0\}\cup\{X/\|X\|_F-S:X\in \mathcal X_\theta\}$ the radius
+By Lemma~\ref{lem:trace-localization} with tolerance $h=d/r$, for each
+fixed $|\theta|\le1$ the factor $\beta_\star\sqrt d\|X\|_F$ is
+$1+O_{\Pp}(h)$ uniformly on the slice. For $T_\theta=\{0\}\cup\{X/\|X\|_F-S:X\in \mathcal X_\theta\}$ the radius
 is at most $(d/r)^4$ with high probability by
 Corollary~\ref{cor:direction-diameter}. Corollary~\ref{cor:reserved-block-score} gives
 \[
@@ -1006,17 +1021,15 @@ Corollary~\ref{cor:direction-diameter}. Corollary~\ref{cor:reserved-block-score}
 The right side is positive with high probability, so the adjoined zero can
 be dropped. As $\sum_i \xi_i(0)^2=r+O_{\Pp}(\sqrt r)$ and
 $\sum_i \xi_i(0)=O_{\Pp}(\sqrt r)$, the supremum score is
-$f_w(\theta)=Z_d-4\theta^2/(9\pi^2)+o_{\Pp}(1)$. Indeed the supremum of the bracket after scaling by $2/d$ is tight.
-Lemma~\ref{lem:signed-supremum} shows that the uniformly
-$1+o_{\mathbb P}(1)$ positive factor preserves this tight supremum up to
-$o_{\mathbb P}(1)$, without bounding every individual score. Choose $0<\theta_0\le1$ so small that
+$f_w(\theta)=Z_d-4\theta^2/(9\pi^2)+o_{\Pp}(1)$. Indeed the supremum of the bracket after scaling by $2/d$ is
+$O_{\Pp}(1/\eta)$ by \eqref{eq:coarse-surplus}. Lemma~\ref{lem:signed-supremum}
+bounds the effect of the positive factor by $O_{\Pp}(h/\eta)=o_{\Pp}(1)$
+without bounding every individual score. Choose $0<\theta_0\le1$ so small that
 $4\theta_0^2/(9\pi^2)<\varepsilon/4$. With probability tending to one the
 three errors at $0,\pm\theta_0$ are smaller than both
 $2\theta_0^2/(9\pi^2)$ and $\varepsilon/12$. Lemma~\ref{lem:three-evaluations} then gives $\sup_\theta f_w(\theta)<0$ on $Z_d\le-\varepsilon$.
 Since $w$ is common to the three evaluations, this one direction strictly
 separates the entire residual set and excludes every possible trace level.
-This proves the deficit assertion of Proposition~\ref{prop:inputs}.
-
 \end{proof}
 
 \section{The effect of one additional equation}\label{sec:single}
@@ -1846,7 +1859,7 @@ This proves both bounds.
 
 After the first $m_0$ equations, how does the remaining statistical
 dimension change if we vary the trace level and remove the spectral cap?
-Recall that $m=\delta_d+O(d)$, $m_0=m-r$, $h=d/r$,
+Recall that $m$ satisfies \eqref{eq:window}, $m_0=m-r$, $h=d/r$,
 and $Z_d=(D_{m_0}(4)-r)/d$ measures the surplus of the capped cone at level $4$.
 For each fixed $|\theta|\le1$ we will show that
 \[
@@ -1860,7 +1873,9 @@ scale of that fluctuation. For any fixed $0<\theta_0\le1$ the two levels $4-\the
 pay the same penalty. Together with level $4$, they give the three
 evaluations used in Proposition~\ref{prop:deficit-fit} once
 Corollary~\ref{cor:reserved-block-score} converts dimension into support.
-Only finitely many fixed levels need to be compared at once.
+The coupling argument also uses width bounds at the midpoints
+$4\pm\theta_0/2$. No estimate simultaneous over a continuum of levels
+is needed for these comparisons.
 
 \lead{Two comparisons}First keep the cap. Proposition~\ref{prop:level-coupling}
 compares two cones cut by the same rows. The random parts of their losses
@@ -3751,7 +3766,7 @@ allowed error is specified in the statement. The resulting trace bound
 also forces their unit directions to lie close together.
 
 \begin{lemma}[Trace localization of near-fits]\label{lem:trace-localization}
-Let $m=\delta_d+O(d)$ and $m_0=m-r$, with the reserve of
+Let $m=d^2/4+O(d)$ and $m_0=m-r$, with the reserve of
 Section~\ref{sec:notation}. Fix any deterministic $\varepsilon=\varepsilon_d>0$
 with $\varepsilon\to0$ and $\varepsilon^{-1}=O(\operatorname{poly}(\log d))$.
 With probability $1-o(1)$, every PSD Frobenius-unit matrix $X$ satisfying
@@ -3976,7 +3991,10 @@ Corollary~\ref{cor:dependent-support-transfer} applies to
 Lemma~\ref{lem:independent-random-support}, since the radius bound gives
 $h^4r=dh^3=o(d)$. By Propositions~\ref{prop:level-coupling} and~\ref{prop:cap-removal},
 $\widehat D_{m_0}(4+\theta)=r+d(Z_d-4\theta^2/(9\pi^2))+o_{\Pp}(d)$.
-Expanding the square root for tight $Z_d$ gives exactly the score in Proposition~\ref{prop:deficit-fit}.
+Thus $\widehat D_{m_0}(4+\theta)-r=O_{\Pp}(d/\eta)$ by
+\eqref{eq:coarse-surplus}. The error in the linear expansion of
+$\sqrt{r\widehat D_{m_0}(4+\theta)}$ about $r$ is
+$O_{\Pp}(d^2/(r\eta^2))=O_{\Pp}(d\eta)=o_{\Pp}(d)$, as required.
 \end{proof}
 
 \section{Probabilistic ingredients}\label{sec:probability}
@@ -5162,7 +5180,7 @@ mass we can allow on these coordinates, even for weights selected
 after seeing all the rows.
 
 \begin{proposition}[A regular last-block separator]\label{prop:regular-separator}
-Let $m=\mu_d+O(d)$ and $m_0=m-r$ with the reserved block size $r$ from the introduction.
+Let $m=d^2/4+O(d)$ and $m_0=m-r$ with the reserved block size $r$ from the introduction.
 For any sufficiently small fixed weight threshold $\zeta>0$, failure of a capped fit at level
 $4$ on the full sample implies, outside an event of probability $o(1)$,
 a strict separator $w\in\mathbb R^r$ on the last-block residuals of
@@ -5383,25 +5401,27 @@ that block before taking limits.
 \end{proof}
 
 \section{Assembly of the fluctuation theorem}\label{sec:assembly}
-We now combine the single-equation multiplier with the two sign tests. This final argument also explains the three numerical quantities in the theorem: the baseline $\delta_d=d(d+1)/4$, the corrected center
-$\mu_d=\delta_d-\kappa d$, and the limiting variance.
+We first prove Proposition~\ref{prop:surplus-clt} by iterating the
+one-cut estimate at level $4$. We then combine this Gaussian limit
+with Propositions~\ref{prop:surplus-fit} and~\ref{prop:deficit-fit}
+to prove Theorem~\ref{thm:main}.
 
 \subsection{How the pieces give the CLT}\label{sec:p43}
-Fix $x\in\mathbb R$ and an integer sequence
-$m=\mu_d+xd+o(d)$. Recall the reserve length $r$ from
-Section~\ref{sec:notation} and the level-$4$ prefix cones
-$K_\ell=K_\ell(4)$, with $D_\ell=\delta(K_\ell)$ and
-$Q_{K_\ell}(G)=\|\Pi_{K_\ell}G\|_F^2$. The constants are
+Fix $x\in\mathbb R$ and take integers
+\[
+ m=\frac{d^2}{4}+\left(\frac14-\kappa\right)d-xd+o(d),
+ \qquad m_0=m-r,
+\]
+with $r$ as in Section~\ref{sec:notation}. Recall that
+$K_\ell=K_\ell(4)$, $D_\ell=\delta(K_\ell)$ and
+$Q_{K_\ell}(G)=\|\Pi_{K_\ell}G\|_F^2$. The constants satisfy
 \[
  \kappa=\ddrift(4)/2=\frac{352}{225\pi^2},\qquad
- \sigma^2=\frac4{\pi^2}-\frac14,\qquad m_0=m-r.
+ \sigma^2=\frac4{\pi^2}-\frac14.
 \]
 We write $\psi_\ell$ for the characteristic function after $\ell$
 rows, $\varphi$ for the common multiplier of one step, and $\Psi_\ell$
 for the stopped quantity including the remaining multipliers.
-We first prove the fluctuation law for the geometric surplus, without using
-the feasibility arguments. We then invoke those arguments to identify the
-fitting probability.
 
 \begin{lemma}[A stopped characteristic-function iteration]\label{lem:stopped-cf-recursion}
 Let $\psi_0,\ldots,\psi_{m_0}$ be complex random variables adapted to a
@@ -5432,18 +5452,11 @@ complement $|\Psi_{m_0}-\psi_{m_0}|\le C_\varphi+1$. This proves the inequality 
 charges the early-stop event only once.
 \end{proof}
 
-\begin{proposition}[The dimension-surplus fluctuation]\label{prop:surplus-clt}
-At $m=\mu_d+xd+o(d)$ for fixed $x\in\mathbb R$, with $m_0=m-r$,
-use $K_{m_0}=K_{m_0}(4)$, $D_{m_0}=\delta(K_{m_0})$, and $Z_d$ from \eqref{eq:surplus}.
-Then
-\[
- \frac{Q_{K_{m_0}}(G)-r}{d}\Longrightarrow\mathcal N(-x,\sigma^2),\qquad
- Z_d=\frac{D_{m_0}-r}{d}\Longrightarrow\mathcal N(-x,\sigma^2).
-\]
-The first convergence uses a fresh standard symmetric Gaussian independent
-of the sample. The second concerns the sample alone.
-\end{proposition}
-\begin{proof}
+\begin{proof}[\hypertarget{proof-surplus-clt}{Proof of Proposition~\ref{prop:surplus-clt}}]
+We first establish the Gaussian limit with a fresh probe in place of
+the conditional mean $D_{m_0}$. We will then show that this substitution
+changes the surplus by $o_{\Pp}(1)$.
+
 \secname{The stopped characteristic-function recursion}
 Let $D_\ell=\delta(K_\ell)$ and, for fixed $u\in\mathbb R$, define the
 $\Fil_\ell$-measurable conditional characteristic function
@@ -5482,17 +5495,19 @@ Meanwhile
        +\frac{u^2-2\ii u\ddrift(4)}{d^2}+O_u(d^{-3}),
  \qquad m_0/d^2\longrightarrow\tfrac14.
 \]
-Since $m_0+r=m$,
+The phase of $e^{-\ii ur/d}\varphi^{m_0}e^{\ii u\delta_d/d}$
+contains the initial dimension, the unit cost of each row and the
+accumulated drift. Since $m_0+r=m$, \eqref{eq:window} gives
 \[
  \frac{\delta_d-m_0-r}{d}-\frac{2m_0\ddrift(4)}{d^2}
- \longrightarrow\kappa-x-\ddrift(4)/2=-x.
+ \longrightarrow\kappa+x-\ddrift(4)/2=x.
 \]
 The real exponential contributed by $\varphi^{m_0}$ is $e^{u^2/4}$; it cancels
 exactly the extra variance $1/2$ of the initial projection statistic.
 The characteristic functions consequently converge to
-$e^{-\ii ux-\sigma^2u^2/2}$, proving
+$e^{\ii ux-\sigma^2u^2/2}$, proving
 \[
- (Q_{K_{m_0}}(G)-r)/d\Longrightarrow\mathcal N(-x,\sigma^2).
+ (Q_{K_{m_0}}(G)-r)/d\Longrightarrow\mathcal N(x,\sigma^2).
 \]
 
 \secname{Removing the Gaussian probe}
@@ -5515,39 +5530,45 @@ Apply Corollary~\ref{cor:projection-concentration} conditionally on the rows:
  \mathbb E\left[\frac{(Q_{K_{m_0}}(G)-\delta(K_{m_0}))^2}{d^2}\right]
  \le\frac{4\mathbb E\delta(K_{m_0})}{d^2}\longrightarrow0.
 \]
-Slutsky's theorem now proves
-$Z_d=(\delta(K_{m_0})-r)/d\Longrightarrow\mathcal N(-x,\sigma^2)$.
-This establishes the first assertion of Proposition~\ref{prop:inputs}.
-In particular, its use of tightness in the sign arguments is justified
-without having assumed the fitting CLT.
-
+Slutsky's theorem now gives the claimed convergence
+$Z_d=(D_{m_0}-r)/d\Longrightarrow\mathcal N(x,\sigma^2)$.
 \end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-\secname{From the sign to the fitting prefix}
-Proposition~\ref{prop:surplus-fit} and Proposition~\ref{prop:deficit-fit} establish the other two assertions of
-Proposition~\ref{prop:inputs}. Thus, for each fixed $\varepsilon>0$,
+Propositions~\ref{prop:surplus-fit} and~\ref{prop:deficit-fit} bound
+the fitting probability from below and above. For fixed $\varepsilon>0$,
 \[
  \mathbb P\{Z_d\ge\varepsilon\}-o(1)
  \le\mathbb P\{N_d\ge m\}
  \le\mathbb P\{Z_d\ge-\varepsilon\}+o(1).
 \]
-Let $d\to\infty$ and then $\varepsilon\downarrow0$.
-The normal limit has no atom at zero, so
-$\mathbb P\{N_d\ge m\}\to\Phi(-x/\sigma)$.
-For the equivalent zero-mean normalization, take
-$m=\lfloor\mu_d+xd\rfloor+1$ and complement the event.
-This yields
+By Proposition~\ref{prop:surplus-clt} the bounds tend to
+$\Phi((x-\varepsilon)/\sigma)$ and $\Phi((x+\varepsilon)/\sigma)$.
+Letting $\varepsilon\downarrow0$ gives
+$\mathbb P\{N_d\ge m\}\to\Phi(x/\sigma)$.
+
+To recover the distribution function, take
 \[
- \mathbb P\left\{\frac{N_d-\mu_d}d\le x\right\}
- \longrightarrow\Phi(x/\sigma).
+ m=\left\lfloor\frac{d^2}{4}+\left(\frac14-\kappa\right)d-xd\right\rfloor+1.
 \]
-The exact identity
+This choice satisfies \eqref{eq:window}. Complementing the fitting event gives
 \[
- \frac{N_d-d^2/4}{d}
- =\frac{N_d-\mu_d}{d}+\frac14-\kappa
+ \mathbb P\left\{\frac{N_d-d^2/4}{d}\le\frac14-\kappa-x\right\}
+ =1-\mathbb P\{N_d\ge m\}
+ \longrightarrow \Phi(-x/\sigma).
 \]
-then gives \eqref{eq:main}, proving the stated central limit theorem.
+As $x$ varies, the cutoff runs through $\mathbb R$. This is the
+distribution function in \eqref{eq:main}.
 \end{proof}
+
+\lead{The cost of fixing the trace}The probability that a fit
+exists but no capped fit exists at level $4$ tends to zero. Indeed,
+Propositions~\ref{prop:surplus-fit} and~\ref{prop:deficit-fit} bound
+this probability by $\mathbb P\{|Z_d|\le\varepsilon\}+o(1)$.
+Proposition~\ref{prop:surplus-clt} makes this bound arbitrarily small
+as $\varepsilon\downarrow0$. Thus the fixed-level problem has the same
+limiting fitting probability. Proving this equivalence is precisely
+where the comparison with other trace levels was needed.
 
 \appendix
 \section{Standard analytic tools and their conventions}\label{sec:standard}
@@ -6118,10 +6139,10 @@ $n$, $i,j,k$ & Number of equations under consideration and individual indices. T
 $g_i$, $g$ & Independent standard Gaussian rows in $\mathbb R^d$ and one fresh row. We write each as a column, so the data matrix has rows $g_i^\top$.\\
 $X$, $I_d$ & Common fitting matrix and identity. In a subspace of known dimension the identity is also written $I$.\\
 $N_d$ & Longest feasible prefix among the first $n_d$ rows, allowing the empty prefix.\\
-$\delta_d$, $\mu_d$ & Baseline $n_d/2$ and corrected center $\delta_d-\kappa d$.\\
+$\delta_d$ & Initial statistical dimension $n_d/2=d(d+1)/4$.\\
 $\kappa$, $\sigma^2$ & Center correction per dimension $352/(225\pi^2)$ and limiting variance $4/\pi^2-1/4$.\\
-$x$, $m_d$, $m$ & Sample-size offset and candidate count $m=m_d=\mu_d+xd+o(d)$.\\
-$\mathcal N$, $\Phi$ & Gaussian law and standard normal distribution function. The limiting fitting probability is $\Phi(-x/\sigma)$.\\
+$x$, $m$ & Candidate count $m=d^2/4+(1/4-\kappa)d-xd+o(d)$. Positive $x$ means fewer rows.\\
+$\mathcal N$, $\Phi$ & Gaussian law and standard normal distribution function. The limiting fitting probability is $\Phi(x/\sigma)$.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.1.2}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}1.2--1.3\quad Projection and cutting}}\\*
 $\mathbb S^d$, $\mathbb S_+^d$ & Real symmetric matrices and their positive semidefinite cone.\\
 $G$, $G'$ & Standard symmetric Gaussian probe and an independent copy. The diagonal variances are one and the off-diagonal variances are $1/2$.\\
@@ -6453,7 +6474,7 @@ $\psi_\ell(u)$ & Characteristic function of $Q_{K_\ell}(G)/d$ conditionally on t
 $\varphi$, $\varphi_d(u)$, $C_\varphi$ & Common one-row multiplier, its value for this problem, and a uniform bound for the absolute values of its powers through $m_0$.\\
 $\rho_\ell$, $b_\ell$ & Conditional recursion error and deterministic summable bound. The application allows a factor depending on $u$.\\
 $\ell_{\mathrm{stop}}$, $\Psi_\ell$ & First failure index, set to $m_0$ on survival, and the stopped transform multiplied by the remaining powers of $\varphi$.\\
-$\varepsilon$, $x$ & Tolerance around zero in the sign comparison and the fixed displacement in $m=\mu_d+xd+o(d)$.\\
+$\varepsilon$, $x$ & Tolerance in the sign comparison and mean of the limiting surplus law in the window \eqref{eq:window}.\\
 
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{A. Standard analytic tools}{notation-A}\hyperlink{appendix.A}{\large\sffamily\bfseries\color{ink}A\quad Standard analytic tools}}\\*

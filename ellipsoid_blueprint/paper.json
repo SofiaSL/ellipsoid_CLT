@@ -1,27 +1,24 @@
 {
   "sections": {
     "sec:introduction": {
-      "lead": "A fit for a long prefix gives a fit for every shorter one. The proof turns the distribution of the last fitting prefix into three statements about the sign and size of a dimension surplus.",
+      "lead": "Subtract r from the statistical dimension left by the first m − r rows and divide by d. This dimension surplus has a Gaussian limit. Two sign tests turn that limit into the probability of fitting all m rows.",
       "paths": {
         "From the surplus law": [
           "prop:surplus-clt",
-          "prop:inputs",
           "thm:main"
         ],
         "From completion": [
           "prop:surplus-fit",
-          "prop:inputs",
           "thm:main"
         ],
         "From exclusion": [
           "prop:deficit-fit",
-          "prop:inputs",
           "thm:main"
         ]
       }
     },
     "sec:geometry": {
-      "lead": "Reserve the last r equations. When there is a surplus, every proposed separator fails. On a deficit, one separator rules out a fit at every trace level.",
+      "lead": "Both sign tests use the coarse width bound. On a surplus, a support estimate rules out every proposed separator. On a deficit, one separator excludes every trace level.",
       "paths": {
         "Cutting a cone": [
           "prop:support-duality",
@@ -32,17 +29,23 @@
         "Completing a fit": [
           "cor:deterministic-weight-mean",
           "prop:surplus-fit",
-          "prop:inputs"
+          "thm:main"
         ],
         "Controlling adaptive weights": [
           "prop:uniform-support",
           "prop:surplus-fit",
-          "prop:inputs"
+          "thm:main"
         ],
         "Excluding every trace": [
           "lem:residual-geometry",
           "prop:deficit-fit",
-          "prop:inputs"
+          "thm:main"
+        ],
+        "Using the width bound": [
+          "prop:width-band",
+          "cor:reserved-block-score",
+          "prop:deficit-fit",
+          "thm:main"
         ]
       }
     },
@@ -180,9 +183,9 @@
       }
     },
     "sec:assembly": {
-      "lead": "Iterate the one-row estimate until the reserved block. The sign tests then turn the Gaussian law of the remaining dimension into the distribution of the longest fitting prefix.",
+      "lead": "Iterate the one-cut estimate until the reserved block. The accumulated drift gives the correction κd, and the variance drops by 1/2. Removing the auxiliary Gaussian probe proves the surplus law stated in Section 1.",
       "paths": {
-        "Iterating one cut": [
+        "Controlling the accumulated error": [
           "lem:one-cut",
           "cor:verified-cut-inputs",
           "prop:surplus-clt"
@@ -190,13 +193,16 @@
         "Stopping the recursion": [
           "lem:stopped-cf-recursion",
           "prop:surplus-clt",
-          "prop:inputs",
           "thm:main"
         ],
         "Using the initial law": [
           "prop:initial-fluctuation",
           "prop:surplus-clt",
-          "prop:inputs",
+          "thm:main"
+        ],
+        "Removing the probe": [
+          "cor:projection-concentration",
+          "prop:surplus-clt",
           "thm:main"
         ]
       }
@@ -231,13 +237,18 @@
   },
   "statements": {
     "thm:main": {
-      "summary": "For d(d + 1)/2 independent standard Gaussian vectors, let N_d be the length of the longest prefix admitting a common positive semidefinite fit. The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − 352/(225π²) and variance 4/π² − 1/4.",
-      "idea": "The proof closes in Section 7. At a fixed sample size, the two sign tests bound the fitting probability above and below by Gaussian tails. Shrink the tolerance to zero and use nesting of prefixes to recover the distribution of N_d.",
+      "summary": "For d(d + 1)/2 independent standard Gaussian vectors, let N_d be the length of the longest prefix admitting a common positive semidefinite fit. The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance σ², where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
+      "idea": "The sign tests bound the fitting probability between two tails of the dimension surplus. Let the margin shrink to zero to get P(N_d ≥ m) → Φ(x/σ) for m = d²/4 + (1/4 − κ)d − xd + o(d). These tails determine the law of N_d.",
       "needs": [
-        "prop:inputs"
+        "prop:surplus-clt",
+        "prop:surplus-fit",
+        "prop:deficit-fit"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT",
+        "EllipsoidFitting.CriticalCLT.pilotLaw",
+        "EllipsoidFitting.CriticalCLT.pilotCompletion",
+        "EllipsoidFitting.CriticalCLT.pilotExclusion",
         "EllipsoidFitting.CriticalCLT.fit_limit_of_pilot",
         "EllipsoidFitting.gaussianSample",
         "EllipsoidFitting.IsFittingEllipsoid",
@@ -252,23 +263,32 @@
         "EllipsoidFitting.CriticalCLT.shiftedFitProfile",
         "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf"
       ],
-      "formalNote": "The main theorem in Lean uses vectors scaled by 1/√d and subtracts the full linear correction. Rescaling the fitting matrix and adding back that correction gives the statement in the paper."
+      "formalNote": "The surplus law, completion and exclusion enter fit_limit_of_pilot. Lean scales the vectors by 1/√d and subtracts the full linear correction. Rescaling the fitting matrix and adding back the correction gives the statement in the paper."
     },
-    "prop:inputs": {
-      "summary": "For m = μ_d + xd + o(d), the dimension surplus Z_d converges to a normal law with mean −x and variance σ². Outside any fixed neighborhood of zero, its sign predicts fitting with probability tending to one.",
-      "idea": "Reserve r rows and let D be the statistical dimension left by the exposed rows. The variable Z_d = (D − r)/d connects the fluctuation calculation to two separate feasibility arguments.",
+    "prop:surplus-clt": {
+      "summary": "Fix x and take m = d²/4 + (1/4 − κ)d − xd + o(d). After the first m₀ = m − r equations, the dimension surplus Z_d = (Dₘ₀ − r)/d converges to 𝒩(x, σ²), where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
+      "idea": "Section 7 tracks the projection energy of the capped cone at trace level four. Iterating the one-cut multiplier accounts for the shift κd and subtracts 1/2 from the initial variance. Concentration then replaces the energy by its mean Dₘ₀ given the rows.",
       "needs": [
-        "prop:surplus-clt",
-        "prop:surplus-fit",
-        "prop:deficit-fit"
+        "cor:verified-cut-inputs",
+        "lem:one-cut",
+        "prop:initial-fluctuation",
+        "lem:stopped-cf-recursion",
+        "lem:initial-cap",
+        "cor:projection-concentration"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.pilotLaw",
-        "EllipsoidFitting.CriticalCLT.pilotCompletion",
-        "EllipsoidFitting.CriticalCLT.pilotExclusion",
-        "EllipsoidFitting.CriticalCLT.fit_limit_of_pilot"
+        "EllipsoidFitting.CriticalCLT.pilotStep",
+        "EllipsoidFitting.CriticalCLT.initialEnergyCLT",
+        "EllipsoidFitting.CriticalCLT.sectionCenter",
+        "EllipsoidFitting.CriticalCLT.sigmaSq",
+        "EllipsoidFitting.CriticalCLT.angularDrift_half"
       ],
-      "formalNote": "The first three declarations give the surplus law and the two sign tests. The fourth combines them into the fitting probability."
+      "proof": {
+        "section": "sec:assembly",
+        "destination": "proof-surplus-clt"
+      },
+      "formalNote": "The Lean theorem pilotLaw gives the limit of every upper tail. Its parameter α uses an auxiliary center, so the paper’s x equals α + sectionShift."
     },
     "prop:support-duality": {
       "summary": "The maximum of a linear objective on an affine section of a compact convex set equals the infimum over Lagrange multipliers. The value is concave in the right-hand side of the equations.",
@@ -336,10 +356,10 @@
       ]
     },
     "prop:surplus-fit": {
-      "summary": "For every fixed ε > 0, the probability of a surplus Z_d ≥ ε together with failure to fit all m rows tends to zero.",
-      "idea": "Failure would give a separator with little mass on heavy coordinates. Uniform support and the moment comparison produce a candidate with the opposite residual sign.",
+      "summary": "For every fixed ε > 0, the probability that Z_d ≥ ε but the m rows have no fit tends to zero. This holds even if the fit must satisfy the cap at level 4.",
+      "idea": "The width bound leaves enough dimension to choose a reference matrix before seeing the reserved rows. If completion failed, a separator would have little mass on heavy coordinates. Uniform support and the moment comparison then give a candidate with the opposite residual sign.",
       "needs": [
-        "prop:surplus-clt",
+        "prop:width-band",
         "prop:regular-separator",
         "cor:direction-diameter",
         "cor:deterministic-weight-mean",
@@ -361,7 +381,7 @@
     },
     "lem:signed-supremum": {
       "summary": "Multiplying each score by a positive factor within ε of one changes a finite supremum by at most ε times its absolute value. This holds for either sign of the supremum.",
-      "idea": "Bound positive and negative scores separately. This allows a change of normalization even when individual scores are much larger in magnitude than the best score.",
+      "idea": "The bounds q − ε|q| and q + ε|q| are increasing and continuous. Taking suprema evaluates both bounds at the best score, even when individual scores are much larger in magnitude.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -370,9 +390,10 @@
     },
     "prop:deficit-fit": {
       "summary": "For every fixed ε > 0, the probability of a deficit Z_d ≤ −ε together with a fit tends to zero. One residual direction excludes every trace level at once.",
-      "idea": "Use the same reference measurements at all three offsets. After trace normalization the score follows Z_d − 4θ²/(9π²) there, so concavity forces its supremum below zero.",
+      "idea": "The width bound ensures that the three fixed trace levels have nonempty slices. Use the same reference measurements at all three levels. The resulting score follows Z_d − 4θ²/(9π²) there, so concavity forces its supremum below zero on a deficit.",
       "needs": [
         "lem:residual-geometry",
+        "prop:width-band",
         "prop:level-coupling",
         "prop:cap-removal",
         "lem:trace-localization",
@@ -1052,13 +1073,13 @@
     },
     "cor:reserved-block-score": {
       "summary": "With weights computed from their own rows, the support at each fixed nearby offset θ equals r + (d/2)(Z_d − 4θ²/(9π²)) up to an error negligible on the scale d.",
-      "idea": "The small radius lets the independent support estimate pass to dependent weights. Comparing the unrestricted dimension with the capped baseline then gives the quadratic penalty for shifting the trace.",
+      "idea": "The small radius lets the independent support estimate pass to dependent weights. Coupling nearby levels and removing the cap give the quadratic penalty, and the width bound controls the error when expanding the square root.",
       "needs": [
         "lem:independent-random-support",
         "cor:dependent-support-transfer",
         "prop:level-coupling",
         "prop:cap-removal",
-        "prop:surplus-clt"
+        "prop:width-band"
       ],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Offset.scoreEstimate"
@@ -1428,26 +1449,6 @@
         "EllipsoidFitting.CriticalCLT.pilotLaw"
       ]
     },
-    "prop:surplus-clt": {
-      "summary": "After m₀ cuts at level four, the surplus Z_d converges to the Gaussian law with mean −x and variance 4/π² − 1/4.",
-      "idea": "Iterate the conditional characteristic function from the initial positive-part law. The accumulated drift shifts the center, and the multiplier cancels half a unit of variance. Conditional concentration removes the auxiliary probe.",
-      "needs": [
-        "cor:verified-cut-inputs",
-        "lem:one-cut",
-        "prop:initial-fluctuation",
-        "lem:stopped-cf-recursion",
-        "lem:initial-cap",
-        "cor:projection-concentration"
-      ],
-      "lean": [
-        "EllipsoidFitting.CriticalCLT.pilotStep",
-        "EllipsoidFitting.CriticalCLT.initialEnergyCLT",
-        "EllipsoidFitting.CriticalCLT.sectionCenter",
-        "EllipsoidFitting.CriticalCLT.sigmaSq",
-        "EllipsoidFitting.CriticalCLT.angularDrift_half",
-        "EllipsoidFitting.CriticalCLT.pilotLaw"
-      ]
-    },
     "lem:schatten": {
       "summary": "Schatten norms control products of matrices, and duality pairs the nuclear norm with the operator norm.",
       "idea": "Apply Hölder’s inequality to matrix factors. Singular vectors give a test matrix attaining the dual norm.",
@@ -1599,8 +1600,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "6c45fde93003317c201189147b3fe71230e731dac8a47b246ba50b30a296ef66",
-    "pdfDigest": "314f42bd3b2b92545991bde00f51b3e383465ad8f5e505ca42ae0c525c4ca1be",
+    "sourceDigest": "4d8b0be1329611577696107050163067f24b5ff771fe59a8877580214fe26805",
+    "pdfDigest": "dd672359a0ab72e5bd5a14b4dc3b388f76c9d35af6621ae5f503636ce21d8978",
     "references": {
       "sec:introduction": {
         "ref": "Section 1",
@@ -1624,14 +1625,18 @@
         "ref": "Equation (1.3)",
         "page": 2
       },
-      "eq:surplus": {
+      "eq:window": {
         "ref": "Equation (1.4)",
+        "page": 2
+      },
+      "eq:surplus": {
+        "ref": "Equation (1.5)",
         "page": 3
       },
-      "prop:inputs": {
+      "prop:surplus-clt": {
         "ref": "Proposition 1.2",
         "page": 4,
-        "title": "The three inputs to the final assembly"
+        "title": "Gaussian limit for the dimension surplus"
       },
       "sec:notation": {
         "ref": "Section 1.4",
@@ -1666,7 +1671,7 @@
       },
       "lem:residual-geometry": {
         "ref": "Lemma 2.3",
-        "page": 9,
+        "page": 10,
         "title": "Residual geometry and the free trace level"
       },
       "sec:p3": {
@@ -1675,7 +1680,7 @@
       },
       "prop:uniform-support": {
         "ref": "Proposition 2.4",
-        "page": 10,
+        "page": 11,
         "title": "Uniform support bound for adaptive light and heavy weights"
       },
       "eq:original2": {
@@ -1700,6 +1705,10 @@
         "page": 13,
         "title": "Moment comparison for flat unit vectors"
       },
+      "eq:coarse-surplus": {
+        "ref": "Equation (2.1)",
+        "page": 13
+      },
       "prop:surplus-fit": {
         "ref": "Proposition 2.7",
         "page": 13,
@@ -1716,7 +1725,7 @@
       },
       "lem:signed-supremum": {
         "ref": "Lemma 2.9",
-        "page": 14,
+        "page": 15,
         "title": "A positive factor preserves a signed supremum"
       },
       "prop:deficit-fit": {
@@ -1726,7 +1735,7 @@
       },
       "sec:single": {
         "ref": "Section 3",
-        "page": 15,
+        "page": 16,
         "title": "The effect of one additional equation"
       },
       "sec:p7": {
@@ -1920,7 +1929,7 @@
       },
       "sec:p17": {
         "ref": "Section 4.3",
-        "page": 32
+        "page": 33
       },
       "lem:energy-transport": {
         "ref": "Lemma 4.6",
@@ -1933,11 +1942,11 @@
       },
       "sec:p18": {
         "ref": "Section 4.4",
-        "page": 33
+        "page": 34
       },
       "prop:width-band": {
         "ref": "Proposition 4.7",
-        "page": 33,
+        "page": 34,
         "title": "The coarse width band"
       },
       "lem:backward-path": {
@@ -1975,7 +1984,7 @@
       },
       "eq:original16": {
         "ref": "Equation (16)",
-        "page": 36
+        "page": 37
       },
       "cor:bulk-projection-proximity": {
         "ref": "Corollary 4.13",
@@ -2001,7 +2010,7 @@
       },
       "prop:cap-removal": {
         "ref": "Proposition 4.15",
-        "page": 38,
+        "page": 39,
         "title": "Removal of the operator cap"
       },
       "lem:nearby-capped-witness": {
@@ -2070,7 +2079,7 @@
       },
       "eq:original20": {
         "ref": "Equation (20)",
-        "page": 47
+        "page": 48
       },
       "sec:p26": {
         "ref": "Section 5.2",
@@ -2115,7 +2124,7 @@
       },
       "cor:quantile-control": {
         "ref": "Corollary 5.7",
-        "page": 53,
+        "page": 54,
         "title": "Every ordered eigenvalue is localized"
       },
       "sec:p29": {
@@ -2134,7 +2143,7 @@
       },
       "lem:shifted-support": {
         "ref": "Lemma 5.10",
-        "page": 54,
+        "page": 55,
         "title": "Mean support from the two spectral slopes"
       },
       "eq:original22": {
@@ -2143,7 +2152,7 @@
       },
       "eq:original23": {
         "ref": "Equation (23)",
-        "page": 55
+        "page": 56
       },
       "sec:p30": {
         "ref": "Section 5.6",
@@ -2171,11 +2180,11 @@
       },
       "sec:p31": {
         "ref": "Section 6.1",
-        "page": 57
+        "page": 58
       },
       "lem:gaussian-traces": {
         "ref": "Lemma 6.1",
-        "page": 57,
+        "page": 58,
         "title": "Pure Gaussian trace bounds"
       },
       "lem:initial-cap": {
@@ -2185,7 +2194,7 @@
       },
       "sec:p32": {
         "ref": "Section 6.2",
-        "page": 58
+        "page": 59
       },
       "prop:initial-fluctuation": {
         "ref": "Proposition 6.3",
@@ -2208,7 +2217,7 @@
       },
       "eq:original24": {
         "ref": "Equation (24)",
-        "page": 60
+        "page": 61
       },
       "lem:common-gibbs-third": {
         "ref": "Lemma 6.6",
@@ -2396,11 +2405,6 @@
         "page": 77,
         "title": "A stopped characteristic-function iteration"
       },
-      "prop:surplus-clt": {
-        "ref": "Proposition 7.2",
-        "page": 78,
-        "title": "The dimension-surplus fluctuation"
-      },
       "sec:standard": {
         "ref": "Appendix A",
         "page": 79,
@@ -2454,7 +2458,7 @@
       },
       "lem:euclidean-nets": {
         "ref": "Lemma A.7",
-        "page": 83,
+        "page": 82,
         "title": "Euclidean nets"
       },
       "cor:gaussian-design-bounds": {
@@ -2469,7 +2473,7 @@
       },
       "cor:goe-norm": {
         "ref": "Corollary A.10",
-        "page": 84,
+        "page": 83,
         "title": "Symmetric Gaussian norm bound"
       },
       "lem:sudakov": {
@@ -2506,9 +2510,10 @@
     "subsection.1.1": 2,
     "subsection.1.2": 2,
     "subsection.1.3": 4,
+    "proof-surplus-clt": 78,
     "subsection.A.2": 80,
     "subsection.A.3": 82,
-    "subsection.A.4": 83,
+    "subsection.A.4": 82,
     "subsection.A.5": 85,
     "notation-index": 87
   }

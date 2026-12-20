@@ -114,19 +114,18 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 .tree a { color: var(--ink); text-decoration: none }
 .tree a:hover { background: var(--tint) }
 .tree a:hover span:last-child, .brand a:focus-visible { text-decoration: underline }
-.tree .root, .hub {
+.tree .root {
   position: relative; display: flex; align-items: baseline; justify-content: center;
   gap: .75rem; padding: .55rem 1.1rem; margin-inline: auto; width: fit-content;
   font-size: 1rem; font-weight: bold;
 }
 .tree .root, .tree .root:hover { background: var(--wine); color: var(--paper) }
-.hub { margin-top: var(--gap); border: 1px solid var(--line) }
 .ref { font-size: .79rem; color: var(--wine); font-weight: bold; white-space: nowrap; font-variant-numeric: tabular-nums }
 .root .ref { color: inherit }
 .branches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: calc(2 * var(--gap)) }
 .branch { position: relative; padding: 0 .55rem }
-.branch::before, .branch::after, .hub::before, .hub::after { content: ""; position: absolute; height: var(--gap); width: 1px; background: var(--line); left: 50%; bottom: 100% }
-.hub::after { top: 100%; bottom: auto }
+.branch::before, .branch::after, .tree .root::after { content: ""; position: absolute; height: var(--gap); width: 1px; background: var(--line); left: 50%; bottom: 100% }
+.tree .root::after { top: 100%; bottom: auto }
 .branch::before { top: calc(-1 * var(--gap)); height: 1px; width: 100%; left: 0 }
 .branch:first-child::before { left: 50%; width: 50% }
 .branch:last-child::before { width: 50% }
@@ -219,13 +218,13 @@ summary { padding: .45rem 0 }
   .line h2 { font-size: 1.29rem }
   .formula { font-size: clamp(.86rem,4.65vw,1.35rem); margin: .1rem auto 1.15rem; padding-block: 1rem }
   .tree { padding-top: .8rem }
-  .tree .root, .tree .hub { flex-direction: column; gap: .15rem; width: 100%; align-items: start; padding: .64rem 1rem; text-align: left; line-height: 1.3 }
+  .tree .root { flex-direction: column; gap: .15rem; width: 100%; align-items: start; padding: .64rem 1rem; text-align: left; line-height: 1.3 }
   .branches, .edges { display: block }
   .branches { margin-top: 0; text-align: left }
   .branch { padding: 1rem 0 0 1.2rem; border-left: 1px solid var(--line); margin-left: .7rem }
   .branch:last-child { border-left: 0 }
   .branch:last-child::before { left: 0; top: 0; height: 3.1rem; width: 1px }
-  .branch:not(:last-child)::before, .hub::after { display: none }
+  .branch:not(:last-child)::before, .tree .root::after { display: none }
   .branch::after { width: 1.2rem; left: 0; height: 1px; bottom: auto; top: 3.1rem }
   .fork { align-items: start; padding: .6rem .85rem }
   .leaf { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: .15rem .55rem; padding-block: .65rem }
