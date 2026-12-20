@@ -38,7 +38,7 @@ sufficiently large fixed $\gamma_{\mathrm{res}}$ and expose the first $m_0=m-r$.
 $r/d$ keeps the accumulated error of the first $m_0$ cuts small. The last
 $r$ rows must still detect a change of order $d$ in the remaining
 dimension, so their support comparison needs relative error $o(h)$ for $h=d/r$.
-Section 4.1 of the machinascript derives a sufficient condition on $\gamma_{\mathrm{res}}$
+Section 5.1 of the machinascript derives a sufficient condition on $\gamma_{\mathrm{res}}$
 from the one-row error and the estimates for perturbed probes.
 
 For a real trace level $a$, put $c(a)=1-a/d$ and let $\widehat K_\ell(a)$
@@ -83,13 +83,9 @@ This is the gap the estimates for the reserved rows must resolve.
 
 The [initial projection](../Ellipsoid/CLT/goe_limit.lean) replaces
 the negative eigenvalues of $G$ by zero. The cap changes this projection
-only on an event of exponentially small probability (Lemma 6.2).
-[Gaussian interpolation](../Ellipsoid/CLT/gaussian_covariance.lean)
-expresses the characteristic-function derivative in terms of gradient
-overlaps. [Mixed trace moments](../Ellipsoid/CLT/goe_words.lean) and
-a [Chebyshev expansion](../Ellipsoid/CLT/goe_chebyshev.lean) give the
-initial variance $4/\pi^2+1/4=\sigma^2+1/2$ for the centered projection
-energy divided by $d$ (Proposition 6.3 and Lemmas 6.4–6.5).
+only on an event of exponentially small probability. Lemma 3.3 uses
+McCoy and Tropp's variance formula to obtain
+$d^{-2}\operatorname{Var}_G Q_{K_0}(G)\to 1/4+4/\pi^2$.
 
 A fresh row $g$ cuts the cone by the hyperplane orthogonal to
 $A=A(a)=(gg^\top-c(a) I_d)/\sqrt2$. By Corollary 2.2 the new energy is
@@ -102,7 +98,7 @@ The loss is the decrease from $t=0$ to this infimum. Convexity
 means only one ray can give a strict decrease. Integrating the negative
 part of the derivative on both rays $A$ and $-A$ gives that loss. Pairing the rays in the
 [Fourier expansion](../Ellipsoid/CLT/fourier_correction.lean) cancels
-the odd correction. Lemma 3.1 gives a mean cost per row of
+the odd correction. Lemma 4.1 gives a mean cost per row of
 $1+2\mathfrak d(a)/d$ up to a controlled error, where
 
 $$
@@ -110,13 +106,44 @@ $$
         \left(\frac{88}{25}+(a-4)^2\right).
 $$
 
-The minimum is at $a=4$. The initial statistical dimension is
+The minimum is at $a=4$. A bounded coefficient error suffices for the
+first few cuts. A rotation of two GOE probes controls the middle cuts,
+and four shifted supports control the late cuts. Together these give
+an $o(d)$ bound on the sum of absolute errors in the conditional means
+with high probability (Corollary 5.13).
+The initial statistical dimension is
 $\delta_d=d(d+1)/4$, so $(\delta_d-m)/d\to\kappa+x$.
 Since $m_0/d^2\to1/4$, the accumulated correction to the loss in units of
 $d$ is $2m_0\mathfrak d(4)/d^2\to\mathfrak d(4)/2=\kappa$.
 Subtracting this correction leaves $x$ as the mean of the Gaussian limit.
-For a fixed frequency $u$, the logarithm of the multiplier $\varphi_d(u)$ in the
-one-row characteristic-function estimate is
+
+To get the variance, let $Y_\ell=D_\ell-D_{\ell+1}$. Track the sum
+of the variance left in the probe and the accumulated conditional
+variances of the losses. After $\ell$ cuts this sum is
+
+$$
+\operatorname{Var}_G Q_{K_\ell}(G)
++\sum_{k<\ell}\operatorname{Var}(Y_k\mid g_1,\ldots,g_k).
+$$
+
+Proposition 5.16 shows that each cut in the interior decreases this sum
+by two in conditional mean to leading order. By the reserve, the probe
+contributes $o_{\mathbb P}(d^2)$. After division by $d^2$ the row
+variances therefore sum to $1/4+4/\pi^2-2/4+o_{\mathbb P}(1)$.
+Lemma 7.1 gives the Gaussian limit of the sum of centered losses
+divided by $d$. Together with the drift this
+proves $Z_d\Rightarrow\mathcal N(x,\sigma^2)$ (Proposition 1.2).
+
+### How the formal proof recovers the same variance
+
+Lean uses [Gaussian interpolation](../Ellipsoid/CLT/gaussian_covariance.lean)
+to express the characteristic-function derivative in terms of gradient
+overlaps. [Mixed trace moments](../Ellipsoid/CLT/goe_words.lean) and
+a [Chebyshev expansion](../Ellipsoid/CLT/goe_chebyshev.lean) give the
+initial variance $4/\pi^2+1/4=\sigma^2+1/2$ for the centered projection
+energy divided by $d$. For a fixed frequency $u$, the logarithm of
+the multiplier $\varphi_d(u)$ in the one-row characteristic-function
+estimate is
 
 $$
 -\frac{\mathrm i u}{d}+\frac{u^2-2\mathrm i u\mathfrak d(4)}{d^2}+O_u(d^{-3}).
@@ -125,12 +152,11 @@ $$
 After $m_0$ rows, the real term in the exponent tends to $u^2/4$.
 This cancels $1/2$ of the initial variance parameter, leaving $\sigma^2$.
 [Stopping and summation](../Ellipsoid/CLT/summation.lean) control the
-total error (Corollary 4.21 and Lemma 7.1).
+total error.
 [Conditional concentration](../Ellipsoid/CLT/pilot_concentration.lean)
 allows $Q_{K_{m_0}}(G)$ to be replaced by $D_{m_0}$ on this scale.
 The resulting [pilot law](../Ellipsoid/CLT/rank_one_lower.lean) gives
-$Z_d\Rightarrow\mathcal N(x,\sigma^2)$, as stated in Proposition 1.2
-and proved in Section 7.1.
+the upper-tail limits corresponding to Proposition 1.2.
 
 ## Why the sign decides fitting
 
@@ -141,24 +167,23 @@ reserved rows. If zero lies outside this compact convex image, some
 weighted sum of residuals is strictly positive everywhere on the slice.
 The weights of this separator can depend on all the data.
 
-Split the data matrix into two column blocks $P_1,P_2$ of width
-$\lfloor d/2\rfloor$, leaving out the last column if necessary.
-Lemma 6.16 bounds the nuclear norm of $P_1^\top\operatorname{diag}(v)P_2$
-from above for all weights $v$ and from below for sparse weights.
-By duality, Corollary 6.17 gives a traceless correction that satisfies
-a small set of equations exactly. Proposition 6.18 uses the same two
-bounds to remove large coefficients until the normalized remainder
-has small maximum entry.
+To control these weights, first take a separator for all $m$ equations
+and normalize it to have absolute mass one.
+Proposition 3.14 uses a nuclear norm estimate of Koehler and Sohn to
+split off its largest coordinates. They carry little absolute mass,
+and the normalized remainder has small maximum entry. Condition on the
+rows of those large coordinates and keep their contribution fixed in
+the Gaussian comparison. If the remainder concentrates too much mass
+on large entries, Proposition 3.16 gives a capped matrix with negative
+total weighted residual, contradicting separation. Lemma 3.17 bounds
+the resulting tail mass. The [formal proof](overview.md#how-lean-uses-the-two-games)
+constructs a correction that satisfies the selected equations exactly.
 
-The corrected matrices satisfy the removed equations, so the removed
-coefficients contribute zero. A width estimate on these matrices
-excludes an exceptional concentration of mass in the remaining weights
-(Proposition 6.21). The [formal proof](overview.md#how-lean-uses-the-two-games)
-uses tests in the full symmetric space to control the large coefficients.
-
-On the reserved rows, the spectral cap bounds the largest reference
-measurement by $O(\sqrt{\log d})$ with high probability. Proposition 6.23
-shows that the total absolute mass of the large weights times this bound
+Proposition 3.18 restricts the separator to a random block of $r$ rows,
+then uses exchangeability to handle the last block in the original order.
+The spectral cap bounds the largest reference measurement by
+$O(\sqrt{\log d})$ with high probability. For the rescaled separator
+the total absolute mass of the large weights times this bound
 is $o(d/\sqrt r)$, so these coordinates cannot erase the surplus.
 On $Z_d\ge\varepsilon$, the uniform support bound
 of Proposition 2.4 contradicts strict separation for those weights except
@@ -174,7 +199,7 @@ with value $-\infty$ for an empty slice.
 Keeping the weights fixed makes $f_w$ concave (Lemma 2.3).
 A fit would give $f_w(\theta)\ge0$ at some level. Coupling the levels
 on the same sample, removing the cap and evaluating the reserved-block
-score (Propositions 4.11 and 4.15 and Corollary 5.8) yield weights for
+score (Propositions 5.17 and 5.18 and Corollary 6.7) yield weights for
 which, at each fixed $|\theta|\le1$,
 
 $$

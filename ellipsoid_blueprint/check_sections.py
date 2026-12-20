@@ -1,19 +1,18 @@
-"""Verify selected polynomial identities in Sections 3, 4, 6 and 7.
+"""Verify selected polynomial identities in Sections 4, 5, 7 and Appendix B.
 
 Run with Python and SymPy. These checks cover the algebra in the manuscript.
 The analytic error bounds and probability estimates require separate proofs.
 """
 from itertools import product
 
-from sympy import I, Poly, Rational, Symbol, cancel, expand, factorial2, pi, sqrt, symbols
+from sympy import I, Poly, Rational, Symbol, cancel, expand, factorial2, integrate, pi, sqrt, symbols
 
 z, s, a, b, p = symbols("z s a b p")
 
 
-def gaussian_mean(poly):
-    """Lemma 3.9. Average F(X + iY, X) for independent standard normals."""
-    x, y = symbols("x y")
-    terms = Poly(poly.subs({z: x + I*y, s: x}), x, y).terms()
+def gaussian_mean(poly, x, y):
+    """Average a polynomial in two independent standard normals."""
+    terms = Poly(poly, x, y).terms()
     return expand(sum(c*factorial2(j-1)*factorial2(k-1)
                       for (j, k), c in terms if j % 2 == k % 2 == 0))
 
@@ -36,7 +35,7 @@ def moment(degree):
 
 
 def check_radial_expansion():
-    """Sections 3.2–3.4. Expand the completed square and the logarithm independently."""
+    """Sections 4.2–4.4. Expand the completed square and the logarithm independently."""
     alpha, t, h, x, n, d, c = symbols("alpha t h x n d c")
     completed = (d+c)**2 - d*c**2 - 2*d*n - (n-d-c)**2
     assert expand(completed + n**2 - 2*c*n + d*c**2) == 0
@@ -59,28 +58,66 @@ def check_radial_expansion():
         assert all(j >= 3 for (j,), _ in Poly(expand(log_z-target), alpha).terms())
 
 
-def check_variance():
-    """Sections 6 and 7. Check the variance telescope and the signed multiplier."""
-    k, u, x = symbols("k u x")
-    even_squared = (4 / (pi*(2*k-1)*(2*k+3)))**2
+def check_covariance():
+    """Section 5.7. Integrate the ray and combine the covariance terms."""
+    h, j, x, y, q = symbols("h j x y q")
+    # For h < 0 the active ray replaces (h,j) by (-h,-j).
+    ray = integrate(2*(h-x)*(2*b*x*j - b**2*x**2), (x, 0, h))
+    assert expand(ray - (2*b*h**3*j/3 - b**2*h**4/6)) == 0
+    assert expand(ray.subs({h: -h, j: -j}) - ray) == 0
+    pair = {j: q*h + sqrt(1-q**2)*y}
+    mixed = b**2/2 + gaussian_mean(ray.subs(pair), h, y)
+    losses = gaussian_mean(((h**2-1)*(j**2-1)).subs(pair), h, y)
+    assert expand(mixed - 2*b*q) == 0
+    assert expand(losses - 2*q**2) == 0
 
-    def tail(j):
-        return 4 / (pi**2*(2*j+1)**2*(2*j+3)**2)
+    c, p_i, p_j = symbols("c p_i p_j")
+    drift = losses - mixed.subs(b, c*p_j/p_i) - mixed.subs(b, c*p_i/p_j)
+    assert cancel(drift - (2*q**2 - 2*c*(p_j/p_i + p_i/p_j)*q)) == 0
+    common = drift.subs({c: 1, p_j: p_i})
+    diagonal = common.subs(q, 1)
+    assert diagonal == -2
+    assert expand(2*diagonal - 2*common + 4*(1-q)**2) == 0
 
-    assert cancel(2*even_squared/(2*k+1) - tail(k-1) + tail(k)) == 0
-    initial = tail(-1) + Rational(1, 4)
-    drift = (2*sqrt(2)/(3*pi))**2 * Rational(88, 25)
-    assert cancel(drift/2 - 352/(225*pi**2)) == 0
-    linear = -I*u
-    quadratic = u**2/2 - 2*I*u*drift
-    # The sample size differs from the initial dimension by −(κ+x)d + o(d).
-    exponent = (-initial*u**2/2 + linear*(-drift/2-x)
-                + (quadratic-linear**2/2)/4)
-    assert expand(exponent - I*u*x + (4/pi**2 - Rational(1, 4))*u**2/2) == 0
+    # Section 7. Each of the d²/4 cuts contributes the diagonal drift.
+    rho = Rational(1, 4)
+    initial = rho + 4/pi**2
+    assert expand(initial + rho*diagonal - (4/pi**2 - rho)) == 0
+
+    # Section B.13. Take the derivative along c = x/P with P = p_i p_j.
+    P = p_i*p_j
+    dP = -p_j/(2*p_i) - p_i/(2*p_j)
+    dx = Symbol("dx")
+    dc = dx/P - x*dP/P**2
+    along_path = drift.subs(c, x/P) + 4*P*q*dc
+    assert cancel(along_path - (2*(q+dx)**2 - 2*dx**2)) == 0
+
+
+def check_center(psd_drift):
+    """Sections B.10 and B.15. Optimize the trace level for an absolute floor."""
+    M, rho, B, C1, D, K = symbols("M rho B C_1 D K")
+    A = a*M/2
+    # K denotes the level-independent first numerator in the drift.
+    drift = K/rho**2 + (A**2 + 2*A*(C1+D) + 2*C1**2 + 4*B*D + 6*C1*D + 3*D**2)/rho
+    a_u = -2*(C1+D)/M
+    u, w, r, mu = symbols("u w r mu")
+    ell = 2*r*M**2
+    center = mu - 2*rho*drift.subs(a, a_u) + ell*(u*a_u+r*u**2)
+    surplus = mu - ell*(w-u*a) - 2*rho*drift
+    assert cancel(surplus - (center - ell*w - M**2*(a-a_u-2*r*u)**2/2)) == 0
+
+    # At u = 0, use the first four positive semicircle moments.
+    m1, m2, m3, m4 = b, Rational(1, 4), 4*b/5, Rational(1, 4)
+    zero = {M: m1, rho: m2, B: m3/(3*m2), C1: -m3/m2, D: (m3-m1/2)/m2,
+            K: -2*m4+3*m4-3*m4/2+m2/2-m1**2/2, u: 0, mu: m2}
+    assert a_u.subs(zero) == 4
+    assert expand(drift.subs(zero) - psd_drift) == 0
+    kappa = 352/(225*pi**2)
+    assert cancel(center.subs(zero).subs(b, 2*sqrt(2)/(3*pi)) - (m2-kappa)) == 0
 
 
 def check_rotation(F):
-    """Lemma 4.20. Average over the independent probe, then split the two halves."""
+    """Lemma 5.5. Average over the independent probe, then split the two halves."""
     m1, m2, m3, m4, v, t2 = symbols("m1 m2 m3 m4 v t2")
     moments = m1, m2, m3, m4
     mixed = (m1, m2 + v**2/2, m3 + 3*v**2*m1/2,
@@ -100,12 +137,14 @@ def check_rotation(F):
 
 def check():
     check_radial_expansion()
-    check_variance()
+    check_covariance()
     F = 2*(z-2*s)**2 - 8*b**2*s**2 + b**2*(
         a + 32*z**2/15 - 32*z*s/5 + 12*s**2/5
     )**2
     D = b**2 * (Rational(88, 25) + (a-4)**2)
-    assert expand(gaussian_mean(F) - D) == 0
+    x, y = symbols("x y")
+    assert expand(gaussian_mean(F.subs({z: x+I*y, s: x}), x, y) - D) == 0
+    check_center(D)
 
     t = s/p
     cubic = (a/2 - t**2/2)*moment(1) + moment(3)/3
@@ -114,7 +153,7 @@ def check():
     H3 = (trace("UVVV") - p)/p
     M = trace("UUV")
     N = 2*trace("UUVV") + trace("UVUV") - 1 - trace("U")**2/2
-    # Lemma 3.11 with the pure probe moments set to their limits.
+    # Lemma 4.10 with the pure probe moments set to their limits.
     h = a*p*trace("U")/2
     cubic_coeffs = h*z + p*trace("UUU")*z**3/3 - M*z**2*s + H2*z*s**2
     quartic_coeffs = (p**2*trace("UUUU")*z**4/2 - 2*p*trace("UUUV")*z**3*s
@@ -122,7 +161,7 @@ def check():
     assert expand(p*cubic - cubic_coeffs) == 0
     assert expand(p**2*quartic - quartic_coeffs) == 0
 
-    # Lemma 4.6. Remove the leading AM-GM expression from the difference
+    # Lemma 5.9. Remove the leading AM-GM expression from the difference
     # of the two sides and check that only inverse powers of R remain.
     R, q, f, v = symbols("R q f v")
     c = 1 + q**2
@@ -133,16 +172,10 @@ def check():
     residual = expand(rhs - lhs - (f/v + c*v - f - c))
     assert all(term.as_powers_dict().get(R, 0) <= -1 for term in residual.as_ordered_terms())
 
-    # Lemma 4.12. The scalar quadratic identity sums over Euclidean coordinates.
-    X, Y, G, theta = symbols("X Y G theta")
-    def energy(Z):
-        return 2*G*Z - Z**2
-    gain = energy(theta*X+(1-theta)*Y) - theta*energy(X) - (1-theta)*energy(Y)
-    assert expand(gain - theta*(1-theta)*(X-Y)**2) == 0
     check_rotation(F)
     print("Passed radial expansion, Gaussian drift, trace coefficients, perturbation step, "
-          "midpoint gain, rotation cancellation, model polynomial, "
-          "initial variance and CLT centering.")
+          "mixed ray, covariance drift, rotation cancellation, model polynomial, "
+          "CLT variance, covariance path and spectral floor centering.")
 
 
 if __name__ == "__main__":
