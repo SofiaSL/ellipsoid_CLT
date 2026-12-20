@@ -18,7 +18,7 @@
       }
     },
     "sec:geometry": {
-      "lead": "The last r rows test whether zero lies in a convex set of residuals. Uniform support estimates rule out every separator on a surplus and produce a single direction excluding all trace levels on a deficit.",
+      "lead": "The first m − r rows determine Z_d. Both sign arguments use the same reserved block of r rows. On a surplus we rule out every separator at level 4. On a deficit one separator excludes all trace levels.",
       "paths": {
         "Cutting a cone": [
           "prop:support-duality",
@@ -1648,8 +1648,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "65b61dc456939a3dfc10178a1627efe2ddc20bb0ac5ab4bdc0c90ca411cbdfe5",
-    "pdfDigest": "5475a16639a81adb6ac5d726435d2e7d116500d4327d6a475106963aae7b5483",
+    "sourceDigest": "a0040678d1bc949b95211cb3c95c4e0ff77e8c127f6ac92a187102ea98b7d51c",
+    "pdfDigest": "9acdd6417554acb61156757a4ad1e654f3ad08821aeb5968ed30fcc40813b168",
     "references": {
       "fig:matryoshka": {
         "ref": "Figure 1",

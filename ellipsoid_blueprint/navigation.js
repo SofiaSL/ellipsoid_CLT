@@ -40,6 +40,55 @@ for (const section of chapters) {
 }
 const menu = byId("menu");
 
+const diagram = document.querySelector(".statement-dag");
+const chart = diagram.querySelector(".organogram");
+const chartHint = diagram.querySelector(".hint");
+const instructions = chartHint.textContent;
+const statements = new Map(Array.from(chart.querySelectorAll("a"), a => [a.hash.slice(1), a]));
+const connectors = chart.querySelectorAll("path");
+const flow = chart.querySelector(".flow");
+
+diagram.addEventListener("toggle", () => {
+  if (!diagram.getClientRects().length) return;
+  if (diagram.open) diagram.scrollIntoView({block: "start"});
+  else window.scrollTo(0, 0);
+});
+
+function trace(link) {
+  const key = link?.hash.slice(1);
+  chartHint.textContent = link?.getAttribute("aria-label") || instructions;
+  chart.classList.toggle("tracing", Boolean(link));
+  const neighbors = new Set();
+  const stripes = [];
+  for (const path of connectors) {
+    const {from, to} = path.dataset;
+    const connected = key === from || key === to;
+    path.classList.toggle("connected", connected);
+    if (!connected) continue;
+    neighbors.add(key === from ? to : from);
+    // Start every pattern at the selected statement to align shared stems.
+    // Reverse the motion on lines leading up to results that use it.
+    const points = path.getAttribute("d").slice(1).split(" ");
+    if (key === to) points.reverse();
+    const stripe = document.createElementNS(flow.namespaceURI, "polyline");
+    stripe.setAttribute("points", points.join(" "));
+    stripe.classList.toggle("outgoing", key === to);
+    stripes.push(stripe, stripe.cloneNode());
+  }
+  flow.replaceChildren(...stripes);
+  for (const [id, node] of statements) {
+    node.classList.toggle("current", node === link);
+    node.classList.toggle("neighbor", neighbors.has(id));
+  }
+}
+
+for (const link of statements.values()) {
+  link.addEventListener("mouseenter", () => trace(link));
+  link.addEventListener("mouseleave", () => trace(chart.querySelector("a:focus-visible")));
+  link.addEventListener("focus", () => trace(link));
+  link.addEventListener("blur", () => trace(null));
+}
+
 function toggleMenu(open) {
   menu.hidden = !mobile.matches;
   byId("contents").hidden = mobile.matches && !open;
@@ -106,6 +155,14 @@ function navigate() {
     target.focus({preventScroll: true});
     return;
   }
+  // Back restores the whole organogram and the selected statement.
+  const origin = statements.get(history.state?.statement);
+  if (origin?.getClientRects().length) {
+    diagram.scrollIntoView({block: "start"});
+    if (diagram.offsetHeight > window.innerHeight) origin.scrollIntoView({block: "nearest"});
+    origin.focus({preventScroll: true});
+    return;
+  }
   window.scrollTo(0, 0);
   if (view.id === "manuscript" && !chapter) search.focus({preventScroll: true});
   else main.focus({preventScroll: true});
@@ -121,6 +178,9 @@ document.addEventListener("keydown", event => {
     if (document.activeElement === search) {
       search.value = "";
       filterIndex();
+    } else if (diagram.open && diagram.contains(document.activeElement)) {
+      diagram.open = false;
+      diagram.querySelector("summary").focus({preventScroll: true});
     } else if (mobile.matches && !byId("contents").hidden) {
       toggleMenu(false);
       menu.focus();
@@ -134,6 +194,7 @@ document.addEventListener("keydown", event => {
 });
 document.addEventListener("click", event => {
   const link = event.target.closest('a[href^="#"]');
+  if (link && chart.contains(link)) history.replaceState({statement: link.hash.slice(1)}, "");
   if (link && link.hash === location.hash && link.hash !== "#main") {
     event.preventDefault();
     navigate();

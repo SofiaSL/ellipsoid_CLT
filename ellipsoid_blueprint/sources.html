@@ -168,10 +168,11 @@ sub, sup { line-height: 0; font-size: .73em }
 .layout {
   --margin: clamp(13rem, 17.5vw, 15rem);
   --gap: clamp(1.7rem, 3vw, 2.8rem);
+  --rail: calc(var(--margin) + var(--gap) + 1.4rem);
   display: grid;
   grid-template-columns: var(--margin) minmax(0, var(--measure));
   column-gap: var(--gap);
-  max-width: calc(var(--measure) + 2 * (var(--margin) + var(--gap) + 1.4rem));
+  max-width: calc(var(--measure) + 2 * var(--rail));
   padding-inline: 1.4rem;
   margin: auto;
 }
@@ -246,6 +247,95 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 #find { margin-bottom: 2rem }
 #find label, #matches { display: block; margin-top: 1.15rem; font-size: .94rem }
 #matches { color: var(--wine); margin-top: .6rem }
+.statement-dag, .statement-dag:not([open]) .dag-panel,
+.statement-dag:not([open]) .hide-graph, .statement-dag[open] .show-graph { display: none }
+@media screen and (min-width: 941px) {
+  body:has(.statement-dag[open]) { container-type: inline-size }
+  #matches:empty + .statement-dag { display: block; margin-block: 1.5rem 2.5rem }
+}
+.statement-dag summary {
+  display: flex; align-items: center; justify-content: center; gap: .85rem;
+  padding: 1rem; border: 2px solid var(--wine); border-radius: .7rem;
+  font: bold 1.4rem/1.3 var(--title); color: var(--wine); text-decoration: none;
+  list-style: none;
+}
+.statement-dag summary::-webkit-details-marker { display: none }
+.statement-dag summary:hover, .statement-dag summary:focus-visible { background: var(--tint) }
+/* Measure from the reading column to the window edge, including the
+   contents column. Container units exclude the browser scrollbar. */
+.statement-dag[open] {
+  --bar: clamp(2.75rem, 6.4vh, 3.75rem);
+  position: relative; z-index: 1; background: var(--paper);
+  width: 100cqw; margin-left: min(-1 * var(--rail), (var(--measure) - 100cqw) / 2);
+}
+.statement-dag[open] summary {
+  position: absolute; right: 1.6%; top: calc(var(--bar) / 2); transform: translateY(-50%); z-index: 2;
+  padding: .35rem .68rem; gap: .45rem; border-width: 1px; border-radius: .4rem;
+  font: bold .84rem/1.25 var(--serif);
+}
+.statement-dag[open] summary svg { width: 1rem; height: 1rem }
+.dag-panel { border-block: 1px solid var(--rule) }
+.dag-header {
+  display: grid; grid-template-columns: 11rem 1fr 11rem; align-items: center;
+  height: var(--bar); padding-inline: 1.6%; border-bottom: 1px solid var(--rule);
+}
+.dag-header strong { font: bold 1.1rem/1.2 var(--title); color: var(--wine) }
+.dag-header .hint {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  font-size: clamp(.75rem, 1vw, .95rem); line-height: 1.35; text-align: center;
+}
+/* Divide the height below the header equally among the rows, keeping
+   a readable minimum in short windows. Each row spans 100 SVG units. */
+.organogram {
+  display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); grid-auto-rows: minmax(1.5rem, 1fr);
+  min-height: calc(100vh - var(--bar) - 2px);
+  position: relative; margin-inline: 4%; place-items: center;
+}
+.organogram svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  pointer-events: none; fill: none; stroke: #894e51;
+}
+.organogram path { vector-effect: non-scaling-stroke; stroke-width: 1.15 }
+.organogram .shared { stroke: #d4c5d3; stroke-width: .86 }
+.organogram a {
+  --available: calc(100% - 1.5cqw);
+  position: relative; display: flex; flex-direction: row; align-items: center; justify-content: center;
+  width: fit-content; min-width: min(var(--available), 10.4em); max-width: var(--available);
+  height: 62%; min-height: 0; padding: 0 .65em; gap: .5em; white-space: nowrap;
+  line-height: 1; font-size: clamp(.66rem, min(1.075vw, 1.53vh), .89rem);
+  color: var(--ink); text-decoration: none; background: #f7f3f8; border: 1px solid var(--rule); border-radius: .22rem;
+}
+.organogram .ref { font-size: .93em }
+.organogram .fork {
+  min-width: min(var(--available), 21em); background: #e1d4df;
+  font-size: clamp(.68rem, min(1.04vw, 1.57vh), .94rem);
+}
+.organogram .root, .organogram a.current { background: var(--wine); color: var(--paper) }
+.organogram .root {
+  min-width: min(var(--available), 22em); font-size: clamp(.78rem, min(1.22vw, 1.77vh), 1rem); font-weight: bold;
+}
+.organogram .current .ref { color: inherit }
+/* Extend the clickable area into the gap without moving the connectors. */
+.organogram a::after { content: ""; position: absolute; inset: -4px 0 }
+.organogram a:focus-visible { outline-offset: 1px }
+.organogram a:hover span:last-child, .organogram a:focus-visible span:last-child { text-decoration: underline }
+.organogram .neighbor { border-color: var(--wine); box-shadow: inset 0 0 0 1px var(--wine) }
+.organogram.tracing path { stroke: var(--rule) }
+.organogram.tracing path.connected { stroke: var(--line); stroke-width: 1.25 }
+/* Square caps on very short dashes make four-pixel squares even when the
+   graph stretches. The second color starts half a cycle ahead. */
+.flow polyline {
+  vector-effect: non-scaling-stroke; stroke: var(--wine); stroke-width: 4;
+  stroke-linecap: square; stroke-dasharray: .01 15.99;
+  animation: climb 1.6s linear infinite;
+}
+.flow polyline:nth-child(even) { stroke: #00796d; animation-delay: -.8s }
+.flow .outgoing { animation-direction: reverse }
+@keyframes climb { to { stroke-dashoffset: 16 } }
+@media (prefers-reduced-motion: reduce) {
+  .flow polyline { animation: none }
+  .flow polyline:nth-child(even) { stroke-dashoffset: 8 }
+}
 input { width: 100%; background: rgba(255,255,255,.45); padding: .72rem .85rem; border: 1px solid var(--line); font-size: 1rem; margin-top: .55rem }
 #find:not([hidden]) ~ .chapter + .chapter { margin-top: 3.2rem }
 #find:not([hidden]) ~ .chapter .routes { display: none }

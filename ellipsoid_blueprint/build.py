@@ -319,6 +319,110 @@ BRANCHES = {
 }
 
 
+# Place the seven-column organogram by topic. Each tuple gives the paper
+# label, horizontal center and half-width on a 0–14 scale, and a short title.
+# Numbers, full titles and all edges come from the manuscript index.
+GRAPH_ROWS = [
+    [("thm:spectrum-macro", 3.5, 3, "Optimal minimum eigenvalue"),
+     ("thm:spectrum-rank", 10.5, 3, "Ranks and multiplicities")],
+    [("lem:spectrum-mixed", 2, 2, "Loss and energy"),
+     ("thm:spectrum-edges", 8, 2.5, "The two spectral edges"),
+     ("lem:spectrum-dual", 12.5, 1.5, "Dual rank")],
+    [("lem:spectrum-local", 2, 2, "Local approximation"),
+     ("thm:spectrum-bulk", 6, 2, "Spectrum of all fits"),
+     ("thm:spectrum-price", 11, 2, "Joint spectral cost")],
+    [("lem:spectrum-track", 2, 2, "Width and mean loss"),
+     ("thm:joint-thresholds", 6, 2, "Joint thresholds"),
+     ("prop:spectrum-price", 11, 2, "Initial loss")],
+    [("lem:spectrum-start", 2, 2, "Initial dimension"),
+     ("thm:main", 7, 3, "Ellipsoid fitting CLT"),
+     ("lem:joint-signs", 12, 2, "Uniform sign tests")],
+    [("prop:surplus-clt", 2, 2, BRANCHES["prop:surplus-clt"][0]),
+     ("prop:surplus-fit", 7, 2, BRANCHES["prop:surplus-fit"][0]),
+     ("prop:deficit-fit", 12, 2, BRANCHES["prop:deficit-fit"][0])],
+    [("prop:initial-fluctuation", 1, 1, "Initial law"),
+     ("lem:stopped-cf-recursion", 3, 1, "Stopping"),
+     ("prop:regular-separator", 5, 1, "Separator"),
+     ("cor:deterministic-weight-mean", 7, 1, "Mean profile"),
+     ("cor:reserved-block-score", 9, 1, "Block score"),
+     ("lem:three-evaluations", 11, 1, "Concavity"),
+     ("lem:signed-supremum", 13, 1, "Sign")],
+    [("lem:positive-part-coefficients", 1, 1, "Variance"),
+     ("prop:uniform-support", 3, 1, "Support"),
+     ("lem:reference-cost", 5, 1, "Tail cost"),
+     ("prop:spectral-support-comparison", 7, 1, "Signed sum"),
+     ("cor:direction-diameter", 9, 1, "Diameter"),
+     ("lem:shifted-support", 11, 1, "Slopes"),
+     ("lem:joint-dimension", 13, 1, "Levels")],
+    [("lem:semicircle-overlap", 1, 1, "Overlap"),
+     ("lem:spectrum-sc", 3, 1, "GOE law"),
+     ("lem:separator-tail", 5, 1, "Heavy tails"),
+     ("lem:signed-velocity", 7, 1, "Derivative"),
+     ("lem:trace-localization", 9, 1, "Trace"),
+     ("prop:cap-removal", 11, 1, "Cap removal"),
+     ("prop:level-coupling", 13, 1, "Coupling")],
+    [("prop:separator-spread", 5, 2, "Small spectral head"),
+     ("lem:unrestricted-transfer", 10, 2, "Uncapped loss"),
+     ("lem:coupled-row-loss", 13, 1, "Row losses")],
+    [("lem:nearby-capped-witness", 2, 2, "Capped witness"),
+     ("lem:schatten-word-control", 5, 1, "Schatten"),
+     ("cor:verified-cut-inputs", 8, 2, "Summing cut errors"),
+     ("cor:bulk-projection-proximity", 12, 2, "Close projections")],
+    [("cor:small-slopes", 2, 2, "Small slopes"),
+     ("prop:slope-concentration", 5, 1, "Traces"),
+     ("cor:late-coefficient-error", 7, 1, "Late cuts"),
+     ("prop:middle-coefficient-test", 9.5, 1.5, "Middle cuts"),
+     ("lem:midpoint-projection", 13, 1, "Midpoint")],
+    [("prop:shifted-energy-transport", 2, 2, "Energy transport"),
+     ("lem:mixed-trace-identity", 5, 1, "Cut terms"),
+     ("lem:one-cut", 7, 1, "One cut"),
+     ("lem:rotated-traces", 9, 1, "Rotation"),
+     ("cor:history-escape", 11, 1, "Escape"),
+     ("lem:residual-geometry", 13, 1, "Residuals")],
+    [("lem:hermite-regression", 1, 1, "Hermite"),
+     ("lem:backward-path", 3, 1, "Path"),
+     ("prop:width-band", 5, 1, "Width band"),
+     ("lem:homogeneous-energy-ibp", 7, 1, "Gaussian IBP"),
+     ("cor:quantile-control", 9, 1, "Moments"),
+     ("thm:rank-one-escape", 12, 2, "Rank-one escape")],
+    [("lem:energy-transport", 3, 1, "One step"),
+     ("cor:coarse-row-loss", 5, 1, "Coarse loss"),
+     ("lem:spectral-grouping", 10, 1, "Groups"),
+     ("lem:fixed-head-escape", 12.5, 1.5, "Fixed head")],
+    [("lem:shifted-cut", 3, 1, "Shifted cut"),
+     ("lem:integrated-correction", 7, 2, "Integrated correction"),
+     ("prop:exceptional-tail", 11.5, 2.5, "Tail witness")],
+    [("lem:shifted-energy-band", 3, 1, "Energy"),
+     ("lem:transform-tails", 5, 1, "Tails"),
+     ("prop:transform-expansion", 7, 1, "Transform"),
+     ("lem:head-constrained-width", 9, 1, "Width"),
+     ("lem:exceptional-weight-width", 11, 1, "Weight tails"),
+     ("cor:compact-rank-one-comparison", 13, 1, "Minimax")],
+    [("lem:directional-traces", 3, 1, "Power tests"),
+     ("lem:exceptional-probes", 5, 1, "Probes"),
+     ("lem:radial-correction", 7, 1, "Radial term"),
+     ("cor:sparse-correction", 9, 1, "Correction"),
+     ("cor:gaussian-game", 11, 1, "Game"),
+     ("prop:rank-one-minimax-detail", 13, 1, "GOE game")],
+    [("lem:invariant-support-order", 3, 1, "Order"),
+     ("lem:log-determinant", 7, 1, "Log det"),
+     ("lem:block-bounds", 9, 1, "Blocks"),
+     ("lem:gaussian-array-comparison-detail", 11, 1, "Arrays"),
+     ("lem:common-gibbs-third", 13, 1, "Weights")],
+    [("lem:gaussian-traces", 2, 2, "GOE traces"),
+     ("lem:radial-factorization", 7, 1.5, "Radial law"),
+     ("lem:game-concentration", 12, 2, "Game concentration")],
+    [("lem:initial-cap", 2, 2, "Initial cap"),
+     ("lem:ray-transform", 7, 1.5, "Ray integral"),
+     ("lem:quadratic-forms", 12, 2, "Quadratic forms")],
+    [("cor:goe-norm", 1.5, 1.5, "GOE norm"),
+     ("cor:projection-concentration", 4.5, 1.5, "Projection"),
+     ("cor:cut-residual", 8.5, 2, "Residual test")],
+    [("prop:gaussian-functional-inequalities", 4.5, 2, "Concentration"),
+     ("prop:support-duality", 8.5, 2, "Support duality")],
+]
+
+
 def outline(refs):
     """Use actual TeX order, including proof-only and unlabelled subsections."""
     sections, order = {}, {}
@@ -479,6 +583,115 @@ def path_links(nodes, keys):
     return '<span class="path">' + '<span aria-hidden="true">→</span>'.join(links) + '</span>'
 
 
+def graph_paths(nodes, boxes):
+    """Route the transitive reduction down through the gaps between statements."""
+    # GRAPH_ROWS is in reverse topological order. A citation is redundant in
+    # the drawing exactly when another input already leads to it.
+    reachable, edges = {}, []
+    for key in reversed(boxes):
+        needs = nodes[key]["needs"]
+        if any(boxes[dep][1] <= boxes[key][1] for dep in needs):
+            raise ValueError(f"Place all prerequisites below {key} in GRAPH_ROWS")
+        indirect = set().union(*(reachable[dep] for dep in needs))
+        reachable[key] = indirect.union(needs)
+        edges.extend((key, dep) for dep in needs if dep not in indirect)
+
+    def distance(edge):
+        x, y, _ = boxes[edge[0]]
+        u, v, _ = boxes[edge[1]]
+        # Keep the three branches of Theorem 1.1 together as in the preview.
+        return v - y, edge[0] != "thm:main", abs(u - x)
+
+    # Give the short forks first choice of track. Shared inputs can merge
+    # and a single result can branch, but unrelated lines need separate tracks.
+    vertical, horizontal = {}, {}
+
+    def cross(row, start, end, source, target):
+        if start == end:
+            return row
+        left, right = sorted((start, end))
+        runs = horizontal.setdefault(row, [])
+        busy = {offset for lo, hi, a, b, offset in runs if lo <= right and left <= hi
+                and not (a == source and boxes[a][1] + 50 == row or
+                         b == target and boxes[b][1] - 50 == row)}
+        offset = next(d for d in (0, 5, -5, 10, -10, 15, -15) if d not in busy)
+        runs.append((left, right, source, target, offset))
+        return row + offset
+
+    # The nearest parent supplies the main branch. Draw all other uses of
+    # the same prerequisite more lightly so the hierarchy stays legible.
+    placed = set()
+    for source, target in sorted(edges, key=distance):
+        x, y, _ = boxes[source]
+        u, v, _ = boxes[target]
+        # Keep the center clear for straight links from the row above.
+        if x != u or v > y + 100:
+            u += 12 if x >= u else -12
+        # After the initial M, SVG treats each coordinate pair as a line.
+        # The hover animation can replay these points in either direction.
+        if v == y + 100:
+            mid = cross(y + 50, x, u, source, target)
+            path = f"M{x},{y} {x},{mid} {u},{mid} {u},{v}"
+        else:
+            # Reserve a clear vertical lane through all intermediate rows.
+            def clear(lane):
+                return (all(abs(cx - lane) >= half - 8 for cx, cy, half in boxes.values() if y < cy < v)
+                        and all(a == source or b == target or bottom < y + 50 or top > v - 50
+                                for a, b, top, bottom in vertical.get(lane, ())))
+
+            lanes = (lane for lane in range(-55, 1456, 5) if clear(lane))
+            lane = min(lanes, key=lambda t: abs(x - t) + abs(u - t) + min(abs(x - t), abs(u - t)))
+            vertical.setdefault(lane, []).append((source, target, y + 50, v - 50))
+            top = cross(y + 50, x, lane, source, target)
+            bottom = cross(v - 50, lane, u, source, target)
+            path = f"M{x},{y} {x},{top} {lane},{top} {lane},{bottom} {u},{bottom} {u},{v}"
+        kind = "shared" if target in placed else "primary"
+        placed.add(target)
+        yield f'<path class="{kind}" data-from="{source}" data-to="{target}" d="{path}"/>'
+
+
+def statement_graph(nodes):
+    boxes, links = {}, []
+    for row, items in enumerate(GRAPH_ROWS):
+        right = 0
+        for key, center, half, caption in items:
+            if key in boxes or center - half < right or center + half > 14:
+                raise ValueError(f"Duplicate or overlapping statement in GRAPH_ROWS: {key}")
+            right = center + half
+            boxes[key] = (int(100 * center), 100 * row + 50, int(100 * half))
+            node = nodes[key]
+            kind = ("root" if key == "thm:main" else "fork" if key in BRANCHES or
+                    key.startswith("thm:") else "step")
+            ref = node["ref"].replace("Proposition", "Prop.") if kind != "step" else node["ref"].split()[-1]
+            title = escape(f'{node["ref"]} · {node["title"]}')
+            col = int((center - half) * 2) + 1
+            links.append(f'<a href="#{key}" class="{kind}" aria-label="{title}" '
+                         f'style="grid-row:{row+1};grid-column:{col}/span {int(4*half)}">'
+                         f'<span class="ref">{ref}</span><span>{escape(caption)}</span></a>')
+    if boxes.keys() != nodes.keys():
+        raise ValueError(f"Update GRAPH_ROWS for {boxes.keys() ^ nodes.keys()}")
+    # Paint short forks above longer connections at crossings.
+    paths = "".join(reversed(list(graph_paths(nodes, boxes))))
+    return f'''<details class="statement-dag">
+<summary>
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+<rect x="10" y="2" width="8" height="6" rx="1.25"/>
+<path d="M14 8V19M4 19V13.5H24V19"/>
+<rect x="1" y="19" width="6" height="6" rx="1.25"/>
+<rect x="11" y="19" width="6" height="6" rx="1.25"/>
+<rect x="21" y="19" width="6" height="6" rx="1.25"/>
+</svg>
+<span class="show-graph">Show dependency graph</span><span class="hide-graph">Hide graph</span>
+</summary>
+<div class="dag-panel">
+<div class="dag-header"><strong>Dependency graph</strong>
+<p class="hint">Follow the lines down to prerequisites. Hover or focus a result to trace its links.</p></div>
+<div class="organogram">
+<svg aria-hidden="true" viewBox="0 0 1400 {100*len(GRAPH_ROWS)}" preserveAspectRatio="none">{paths}<g class="flow"></g></svg>
+{"".join(links)}</div></div></details>'''
+
+
 def directory(sections, nodes, paper, lookup):
     blocks = []
     for sec in sections.values():
@@ -506,7 +719,8 @@ def directory(sections, nodes, paper, lookup):
 <p>Browse the {len(nodes)} results in paper order. Subsection headings open the PDF, including arguments that continue an earlier proof.</p>
 <label for="reference-search" hidden>Search by number, title, idea or Lean name
 <input id="reference-search" type="search" autocomplete="off" placeholder="Try 4.18, cap removal or pilotLaw"></label>
-<p id="matches" role="status" aria-live="polite"></p></div>
+<p id="matches" role="status" aria-live="polite"></p>
+{statement_graph(nodes)}</div>
 {"".join(blocks)}</section>'''
 
 

@@ -250,15 +250,15 @@ We prove the central limit theorem
                                       \frac4{\pi^2}-\frac14\right).
 \]
 We recast ellipsoid fitting as a problem about nested convex cones of
-positive semidefinite matrices. We set aside a final block of equations
-and impose the others one at a time. Each equation cuts the current
+positive semidefinite matrices. We split the equations into two blocks
+and impose those in the first block one at a time. Each equation cuts the current
 cone by a hyperplane, reducing its statistical dimension by about one
 on average. We compute the small additional drift at each step and
 show that it accumulates to a shift of order $d$ in the fitting threshold.
 
-We prove a central limit theorem for $Z_d$, the normalized statistical
-dimension of the cone just before the final block. For a sample
-size $m$ in the critical window, we show that the events $\{Z_d>0\}$
+We prove a central limit theorem for $Z_d$, which compares the statistical
+dimension left after the first block with the size of the second.
+For a sample size $m$ in the critical window, the events $\{Z_d>0\}$
 and $\{N_d\ge m\}$ agree with probability tending to one. This transfers
 the central limit theorem from $Z_d$ to $N_d$.
 \end{abstract}
@@ -384,10 +384,10 @@ coefficient matrix $g_i g_i^\top$ of rank one. Comparisons adapted
 to these coefficients are needed to connect statistical dimension with
 the fitting event.
 
-For $m$ as in \eqref{eq:window}, expose the
-first $m_0=m-r$ rows and set aside the last $r$ equations. We call these
-equations the \emph{reserved block}. They remain independent of the
-candidate matrices constructed from the first $m_0$ rows.
+\lead{Two blocks of rows}For $m$ as in \eqref{eq:window}, the first block
+consists of $m_0=m-r$ rows, which we expose one at a time.
+The last $r$ rows form the \emph{reserved block}. They remain independent
+of the candidate matrices constructed from the first block.
 
 We choose $r$ larger than the fluctuation scale $d$ by a polylogarithmic
 factor, so $d=o(r)$ and $r=o(d^2)$. This keeps the
@@ -449,8 +449,8 @@ reserve $r$ of Section~\ref{sec:notation} and $m_0=m-r$,
 
 This is the first of three inputs to Theorem~\ref{thm:main}. We prove it
 in Section~\ref{sec:assembly} by tracking the cone at level $4$.
-Propositions~\ref{prop:surplus-fit} and~\ref{prop:deficit-fit} explain
-what the sign of $Z_d$ tells us about the original equations. Outside
+Propositions~\ref{prop:surplus-fit} and~\ref{prop:deficit-fit} use the
+same $r$ reserved rows to turn the sign of $Z_d$ into a test for fitting. Outside
 a band of width $2\varepsilon$ around zero, a positive surplus permits
 a fit and a negative surplus excludes one, up to events of probability
 $o(1)$. The Gaussian limit lets us shrink this band to zero.
@@ -514,7 +514,8 @@ measure the first-order changes witnessed by the original maximizing
 direction. This order proves the hypotheses of the fluctuation argument
 without assuming its conclusion.
 
-For the final block, we divide each nonzero feasible matrix by its Frobenius norm
+To test the reserved block, we divide each nonzero matrix feasible for
+the first block by its Frobenius norm
 and translate these unit directions by one feasible reference direction.
 The resulting small set is tested by weighted sums of the centered matrices
 $g_i g_i^\top-I_d$, with weights of either sign. We interpolate between
@@ -618,7 +619,7 @@ measurement. For a trace level $a$ put
 Then $\sqrt2\langle A_i(a),X\rangle=g_i^\top Xg_i-c(a)\tr X$.
 Thus $A_i$ is centered, while $A_i(4)$ cuts the cone used in the CLT.
 If $S$ is the unit reference matrix, write
-$\xi_i(a)=\langle S,A_i(a)\rangle$. The fit argument uses
+$\xi_i(a)=\langle S,A_i(a)\rangle$. On the same reserved rows, the fit argument uses
 $C_i=-A_i(4)$ and $\xi_i(4)$, while the exclusion argument uses
 $A_i$ and $\xi_i(0)$.
 
@@ -5135,7 +5136,9 @@ The total mass in \eqref{eq:original28} is therefore at most
 
 \subsection{From a full separator to the last block}\label{sec:p41}
 
-We now restrict a full separator to a random set of $r$ coordinates.
+After choosing a full separator, we sample $r$ of the $m$ rows uniformly
+to serve as the reserved block and restrict the separator to these rows.
+Exchangeability then gives the result for the last $r$ rows in the original order.
 The scaling will turn the cutoff $L^{3/2}$ in \eqref{eq:original28} into
 $\zeta/\sqrt d$ with $\zeta=\sqrt h\,L^{3/2}$.
 
@@ -5441,9 +5444,10 @@ This gives measurability of the supremum in \eqref{eq:joint-thresholds}.
 \subsection{One order for the first blocks}\label{sec:p45}
 
 We compare the sample sizes $m=n_\star+\lfloor td\rfloor$ for
-several fixed values of $t$. For each $m$ we want the reserved block to be a
-uniform sample of $r$ indices, since the coefficients can distinguish
-the rows. We also want the first blocks to be nested.
+several fixed values of $t$. At each $m$ we use one reserved block,
+shared by all choices of $u$. Its $r$ indices must form a uniform sample
+from $[m]$ since the coefficients can distinguish the rows. We also want
+the first blocks to be nested as $m$ increases.
 
 Give each row an independent uniform priority in $[0,1]$, independently
 of the data. For each $m\ge r$ let $\mathcal I_m$ be the indices of

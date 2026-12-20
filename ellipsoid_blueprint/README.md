@@ -8,6 +8,16 @@ compares fitting thresholds on the same sample. Appendix B shows that
 all fits at the threshold have the same limiting eigenvalue distribution
 after rescaling, and determines how large the smallest eigenvalue can be.
 
+On desktop, select **Show dependency graph** in the
+[statement index](index.html#manuscript) to open the full-width graph.
+Follow the lines down to prerequisites. When several results use the
+same prerequisite, one branch is drawn darker to make it easier to follow.
+Hover over a statement or focus it with Tab to see its full title.
+Alternating burgundy and teal squares move from each prerequisite up
+to the result that uses it. They stay still with reduced motion enabled.
+The graph omits a direct line when another path connects the same results.
+Select a statement to see all its direct prerequisites.
+
 ![The nested cones from the matriarch to the baby](matryoshkas.svg)
 
 ## Rebuild the machinascript and proof map
@@ -26,6 +36,10 @@ If the TikZ figure changes, add `--export-dolls` to the `--sync-manuscript`
 command. It uses `pdflatex`, the `preview` package and `dvisvgm` with PDF
 support to regenerate the SVG shared by this blueprint and the
 [project README](../readme.md).
+
+The graph uses the dependencies in `paper.json`. When adding a statement,
+place its label and short caption in `GRAPH_ROWS` in `build.py`, above
+its prerequisites. The renderer checks the layout and draws the connectors.
 
 To refresh the Lean audit and the downloadable replay, run
 `python3 scripts/replay_blueprint.py --clt`. See the
