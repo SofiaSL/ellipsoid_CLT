@@ -79,11 +79,10 @@ def package_replay(report, clt):
              "scripts/check_axioms.lean", "scripts/check_main_statements.lean", "scripts/check_kernel.lean",
              "scripts/build.py", "scripts/prune_lake_setup_json.py", "scripts/check_file.py",
              "scripts/module_index.py", "docs/overview.md", "docs/module-index.md", "docs/results.md",
-             "docs/critical-window.md", "docs/signed-angular-sections.md",
-             "research/manuscript/machinascript.pdf", "research/manuscript/machinascript.tex",
-             "research/manuscript/check_sections.py", "readme.md"]
+             "docs/critical-window.md", "docs/signed-angular-sections.md", "readme.md"]
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
-        "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js"
+        "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js",
+        "README.md", "machinascript.tex", "machinascript.pdf", "check_sections.py", "matryoshkas.svg", "favicon.svg"
     ))
     files.extend(path.relative_to(ROOT).as_posix() for path in sorted((BLUEPRINT / "fonts").iterdir())
                  if path.suffix == ".woff2" or path.name == "OFL.txt")

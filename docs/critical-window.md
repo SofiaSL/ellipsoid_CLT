@@ -1,12 +1,13 @@
 # Reading fitting probabilities from the CLT
 
-Let $N_d$ be the fitting threshold in the [challenge](../challenge.lean).
-Theorem 1.1 of the [machinascript](../research/manuscript/machinascript.pdf)
+Let $N_d$ be the [fitting threshold](results.md) of an infinite sequence
+of independent Gaussian points.
+Theorem 1.1 of the [machinascript](../ellipsoid_blueprint/machinascript.pdf)
 gives the limit
 
 $$
 \frac{N_d-d^2/4}{d}\Longrightarrow
-\mathcal N\!\left(\frac14-\kappa,\sigma^2\right),
+\mathcal N\left(\frac14-\kappa,\sigma^2\right),
 \qquad
 \kappa=\frac{352}{225\pi^2},
 \qquad
@@ -15,18 +16,17 @@ $$
 
 ## A sample count is an upper tail
 
-If a matrix fits the first $m$ points, it also fits the first $k$ for every $k\le m$.
+A matrix fitting the first $m$ points also fits the first $k$ for every $k\in[m]$.
 The first $m$ points have the same law as a fresh sample of size $m$.
-This gives the exact identity
+For every integer $m\ge0$ this gives the exact identity
 
 $$
 p_d(m)=\Pr(\text{a fit exists for }m\text{ points})=\Pr(N_d\ge m).
 $$
 
-The CLT uses [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) for
-$m\le d(d+1)/2$. That covers every fixed normalized cutoff for large $d$.
-For larger samples the identity follows separately from
-almost sure inconsistency of the overdetermined linear equations.
+The formal lemma [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) applies within
+the finite sample of the [challenge](../challenge.lean). Its threshold
+equals $N_d$ almost surely.
 
 ## Fixed and diverging offsets
 

@@ -17,13 +17,8 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 STANDARD = {"Classical.choice", "propext", "Quot.sound"}
-MANUSCRIPT_SOURCE = ROOT / "research/manuscript/machinascript.tex"
-# The relative symlink preserves the published URL. Replay archives and
-# checkouts without symlink support link directly to the same PDF.
+MANUSCRIPT_SOURCE = HERE / "machinascript.tex"
 MANUSCRIPT_PDF = MANUSCRIPT_SOURCE.with_suffix(".pdf")
-SITE_LINK = HERE / MANUSCRIPT_PDF.name
-MANUSCRIPT = (SITE_LINK.name if SITE_LINK.is_symlink() and SITE_LINK.resolve() == MANUSCRIPT_PDF
-              else "../" + MANUSCRIPT_PDF.relative_to(ROOT).as_posix())
 REF_KINDS = {"thm": "Theorem", "prop": "Proposition", "lem": "Lemma", "cor": "Corollary",
              "sec": "Section", "eq": "Equation", "fig": "Figure"}
 GUIDES = {
@@ -135,6 +130,7 @@ def render_sources(catalog, paper):
                         f'<pre><code>{body}</code></pre></section>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <title>Source files · Gaussian ellipsoid fitting</title>
 <style>{stylesheet()}</style></head><body class="source-files">
 <header><a href="index.html">← Paper blueprint</a> · <a href="sources.html">All source files</a></header>
@@ -208,6 +204,35 @@ def named_pages(refs, statements):
     return pages
 
 
+def export_dolls():
+    """Render the manuscript's TikZ figure as a standalone, font-free SVG."""
+    preamble = MANUSCRIPT_SOURCE.read_text(encoding="utf-8").split(r"\begin{document}", 1)[0]
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        (folder / "dolls.tex").write_text(preamble + r"""
+\usepackage[active,tightpage]{preview}
+\setlength{\PreviewBorder}{4pt}
+\begin{document}
+\begin{preview}\color{ink}\dollfamily\end{preview}
+\end{document}
+""", encoding="utf-8")
+        subprocess.run(["pdflatex", "-halt-on-error", "-interaction=nonstopmode", "dolls.tex"],
+                       cwd=folder, check=True)
+        subprocess.run(["dvisvgm", "--pdf", "--no-fonts", "--bbox=papersize", "--precision=3",
+                        "-o", "dolls.svg", "dolls.pdf"], cwd=folder, check=True)
+        svg = (folder / "dolls.svg").read_text(encoding="utf-8")
+    # The labels are paths. Keep them legible on both GitHub color schemes.
+    svg = svg.replace("<defs>", """<title>Nested cones as matryoshka dolls</title>
+<style>
+@media (prefers-color-scheme: dark) {
+  g[fill="#152e40"], g[fill="#455d6b"] { fill: #e6edf3 }
+  g[fill="#006963"] { fill: #83e2cf }
+}
+</style>
+<defs>""", 1)
+    publish("matryoshkas.svg", svg.encode("utf-8"))
+
+
 def sync_manuscript(aux):
     paper = json.loads((HERE / "paper.json").read_text(encoding="utf-8"))
     index = manuscript_index(aux)
@@ -220,6 +245,8 @@ def sync_manuscript(aux):
 
 def check_manuscript(paper):
     """The replay archive has the TeX and PDF but does not require a local LaTeX installation."""
+    if not (HERE / "matryoshkas.svg").is_file():
+        raise ValueError("Missing illustration. Run python3 ellipsoid_blueprint/build.py --export-dolls.")
     index = paper.get("manuscriptIndex", {})
     fix = "Compile the manuscript and run python3 ellipsoid_blueprint/build.py --sync-manuscript."
     if any(index.get(k) != v for k, v in manuscript_digests().items()):
@@ -388,7 +415,7 @@ def pdf_destination(fragment, named_pages=None):
     if fragment.startswith("nameddest="):
         page = named_pages[fragment.removeprefix("nameddest=")]
         fallback = f' data-page="{int(page)}"'
-    return (f'href="{MANUSCRIPT}#{escape(fragment)}"{fallback} target="ellipsoid-machinascript" '
+    return (f'href="{MANUSCRIPT_PDF.name}#{escape(fragment)}"{fallback} target="ellipsoid-machinascript" '
             'title="Open in the machinascript tab"')
 
 
@@ -411,20 +438,31 @@ def overview(nodes):
     return f'''<section class="view home" id="dependencies">
 <div class="line"><span class="eyebrow">Proof blueprint</span>{pdf(1, "Machinascript · PDF")}</div>
 <h1>Central limit theorem for ellipsoid fitting</h1>
-<p class="intro">How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
-The fitting threshold <i>N<sub>d</sub></i> is the largest <i>n</i> for which the first <i>n</i> points admit a common positive semidefinite fit.</p>
+<p class="intro">Draw an infinite sequence <math><msub><mi>g</mi><mn>1</mn></msub><mo>,</mo><msub><mi>g</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo></math>
+of independent standard Gaussian points in <math><msup><mi>ℝ</mi><mi>d</mi></msup></math>.
+How many can we fit, in order, on one centered ellipsoid? The fitting threshold
+<math><msub><mi>N</mi><mi>d</mi></msub></math> is the largest <math><mi>n</mi><mo>∈</mo><mi>ℕ</mi></math>
+for which a single positive semidefinite matrix <math><mi>X</mi></math> satisfies
+<math><msubsup><mi>g</mi><mi>i</mi><mo>⊤</mo></msubsup><mi>X</mi><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></math>
+for every <math><mi>i</mi><mo>∈</mo><mo>[</mo><mi>n</mi><mo>]</mo></math>.</p>
 <div class="formula" aria-label="Limiting law of the fitting threshold">
 <math display="block"><mfrac><mrow><msub><mi>N</mi><mi>d</mi></msub><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn></mrow><mi>d</mi></mfrac>
 <mo>⟹</mo><mi mathvariant="script">𝒩</mi><mo>(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo>
 <mfrac><mn>352</mn><mrow><mn>225</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo>
 <mfrac><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>)</mo></math></div>
+<figure class="dolls">
+<a {pdf_destination("page=1")}><img src="matryoshkas.svg" alt="Five nested cones, from the matriarch, the PSD cone, through the capped cone and successive cuts to the baby Kₘ."></a>
+<figcaption>Like matryoshka dolls, the cones nest inside one another. Each new equation reveals the next doll.</figcaption>
+</figure>
 <div class="line"><h2>Dependency graph</h2><a href="#manuscript">All {len(nodes)} results →</a></div>
 <p class="hint">Start with the theorem and follow its inputs downward. Select any result to see its proof idea, prerequisites and uses.</p>
 <div class="tree" aria-label="Main arguments in the paper">
 {paper_link(nodes["thm:main"], "Ellipsoid fitting CLT", "root")}
 <div class="branches">{branches}</div></div>
-<p class="caption">The cones nest like <a {pdf_destination("page=1")}>matryoshka dolls</a>. Each cut reveals the next doll and costs about one unit of statistical dimension. With <i>r</i> equations left, subtract <i>r</i> from the remaining dimension and divide by <i>d</i> to obtain <i>Z<sub>d</sub></i>. The first branch gives its Gaussian limit. The other two show why its sign predicts fitting.</p>
-<p class="caption">The <a href="#thm:joint-thresholds">joint threshold theorem</a> compares trace levels on the same sample. <a href="#sec:fit-spectrum">Appendix B</a> studies the spectra of the fitting matrices.</p>
+<p class="caption">Each cut costs about one unit of statistical dimension. With <i>r</i> equations left, subtract <i>r</i> from the remaining dimension and divide by <i>d</i> to obtain <i>Z<sub>d</sub></i>. The first branch gives its Gaussian limit. The other two show why its sign predicts fitting.</p>
+<h2>Beyond the fitting threshold</h2>
+<p class="caption">The <a href="#thm:joint-thresholds">joint threshold theorem</a> compares trace levels on the same sample. Changing the level shifts the threshold by a predictable amount while preserving the Gaussian fluctuation.</p>
+<p class="caption"><a href="#sec:fit-spectrum">Appendix B</a> asks how much the fit itself can vary. At the threshold, all fits share the same <a href="#thm:spectrum-bulk">limiting eigenvalue distribution</a> for <i>dX</i>. Half its mass is at zero, even though a fit maximizing the smallest eigenvalue is positive definite. When we remove a fixed fraction of the rows, the optimal minimum eigenvalue has <a href="#thm:spectrum-macro">Gaussian fluctuations</a>.</p>
 <a href="#sec:introduction" class="next">Read from Section 1 →</a></section>'''
 
 
@@ -586,6 +624,7 @@ def render(catalog, paper, audit, digest, require_complete):
     js = (HERE/"navigation.js").read_text(encoding="utf-8")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <link rel="canonical" href="https://sofia.lc/blog/ellipsoid_blueprint/">
 <meta name="description" content="Follow the central limit theorem for ellipsoid fitting through the results of the machinascript, with links to the Lean proof.">
 <title>Central limit theorem for ellipsoid fitting</title><style>{stylesheet()}</style></head>
@@ -638,7 +677,13 @@ def main():
     parser.add_argument("--sync-manuscript", nargs="?", type=Path, metavar="AUX",
                         const=MANUSCRIPT_SOURCE.with_suffix(".aux"),
                         help="refresh the paper index from the matching LaTeX .aux file")
+    parser.add_argument("--export-dolls", action="store_true",
+                        help="render matryoshkas.svg from the TikZ drawing in the manuscript")
     args = parser.parse_args()
+    if args.export_dolls:
+        export_dolls()
+        if not args.sync_manuscript:
+            return
     if args.sync_manuscript:
         sync_manuscript(args.sync_manuscript)
         return

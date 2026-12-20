@@ -47,15 +47,15 @@ lake build EllipsoidFittingComparator
 lake env lean scripts/check_main_statements.lean
 ```
 
-The [statement check](../scripts/check_main_statements.lean) pins the sample size,
-prefix interpretation, center, scaling and variance. It prints the fitting
+The [statement check](../scripts/check_main_statements.lean) verifies the sample
+size, the fit on the first points, the center, scaling and variance. It prints the fitting
 predicate, Gaussian law and solution axioms. The [axiom audit](../scripts/check_axioms.lean)
 checks all declarations from the solution and its project imports, including
 private declarations. It rejects imports from the earlier proof and checks
 that the CLT depends on the midpoint, score, averaging and final probability
-arguments. It also checks that the light-tail bound of Lemma 6.18 and
-the exceptional-weight bound of Proposition 6.22 both use the same
-Gaussian game estimate and concentration inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+arguments. It also checks that the Lean bounds for light tails and
+exceptional weights use the same Gaussian game estimate and concentration
+inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The active source tree consists of the public pair, [main](../main.lean)
 and [Ellipsoid](../Ellipsoid/). The CLT-specific modules are in
@@ -92,7 +92,7 @@ covers Theorem 1.1. The paper graph also covers Section 8 and Appendix B.
 
 ### Editing the paper graph
 
-The blueprint follows the [machinascript](../research/manuscript/machinascript.pdf).
+The blueprint follows the [machinascript](../ellipsoid_blueprint/machinascript.pdf).
 Each numbered theorem, proposition, lemma and corollary has one entry in
 [paper.json](../ellipsoid_blueprint/paper.json), keyed by its LaTeX label.
 Section headings and statement order come from the manuscript. The section
@@ -119,31 +119,34 @@ Replay after changing the Lean catalog or audited sources, and before
 distributing a fresh archive. The checked-in paper and PDF need no LaTeX
 installation for replay.
 
-After editing the manuscript, compile it with TikZ and synchronize the printed
+After editing [the TeX source](../ellipsoid_blueprint/machinascript.tex),
+compile it with TikZ and synchronize the printed
 numbers, titles, pages and file hashes in `paper.json`. The sync step uses
 Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
 follow named PDF destinations. Ordinary builds use the saved numbers.
 
 ```bash
-(cd research/manuscript && latexmk -pdf machinascript.tex)
+(cd ellipsoid_blueprint && latexmk -pdf machinascript.tex)
+python3 ellipsoid_blueprint/check_sections.py
 python3 ellipsoid_blueprint/build.py --sync-manuscript
 python3 scripts/replay_blueprint.py --clt
 ```
+
+The symbolic checks use SymPy. If the TikZ drawing changes, add
+`--export-dolls` to the `--sync-manuscript` command to regenerate
+the SVG used by GitHub and the blueprint. This requires `pdflatex`,
+the `preview` package and `dvisvgm` with PDF support.
 
 The sync step reads `machinascript.aux` and preserves the curated
 dependencies. When the mathematical content changes, review the affected
 entries, paths and Lean links.
 
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
-The canonical PDF is [research/manuscript/machinascript.pdf](../research/manuscript/machinascript.pdf).
-The public URL in the blueprint uses a relative symlink to this file.
-The renderer never writes a second PDF. In an extracted replay or a
-checkout without symlink support, rebuilding the HTML links directly to
-the PDF in the manuscript directory.
-
-For static hosting, copy the generated pages, the audit and the replay
-archive into the site directory together with the canonical PDF.
-Dereference the symlink when copying the directory. The HTML embeds
+For static hosting, serve the generated pages alongside
+[machinascript.pdf](../ellipsoid_blueprint/machinascript.pdf),
+[matryoshkas.svg](../ellipsoid_blueprint/matryoshkas.svg),
+[favicon.svg](../ellipsoid_blueprint/favicon.svg),
+`audit.json` and `replay.zip` from the same directory. The HTML embeds
 styles, fonts and scripts. Use the replay script’s `--no-package` option
 for checks that skip updating the download.
 

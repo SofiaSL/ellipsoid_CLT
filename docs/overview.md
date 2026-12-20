@@ -3,7 +3,9 @@
 The [public solution](../solution.lean) applies
 `EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT`. The theorem takes
 no hypotheses. This page follows its dependencies from the conclusion
-back to the estimates used in the proof.
+back to the estimates used in the proof. The threshold in Lean's finite
+sample [agrees almost surely](results.md) with the threshold of the
+infinite Gaussian sequence.
 
 | Step | Lean source | Role |
 |---|---|---|
@@ -16,9 +18,9 @@ back to the estimates used in the proof.
 
 ## How the reductions fit together
 
-The [machinascript](../research/manuscript/machinascript.pdf) gives the
-mathematical proof. The [TeX](../research/manuscript/machinascript.tex)
-and [symbolic checks](../research/manuscript/check_sections.py) accompany it.
+The [machinascript](../ellipsoid_blueprint/machinascript.pdf) gives the
+mathematical proof. The [TeX](../ellipsoid_blueprint/machinascript.tex)
+and [symbolic checks](../ellipsoid_blueprint/check_sections.py) accompany it.
 Section and result numbers below follow the machinascript. Each link
 identifies a Lean result used for the corresponding step. Several
 declarations can support one statement. Some prove a variant under
@@ -111,7 +113,7 @@ $w_{ij}=y_{ij}\cdot\eta$ incorporates a fixed shift $\eta$.
 
 For nonempty finite strategy sets with $N$ pairs, at most $d^2$ rows,
 symmetric matrices of operator norm at most $\Lambda/\sqrt d$, and
-$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, equation (24) of Section 6.3 becomes
+$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, the bound in Proposition 6.7 becomes
 $$
 |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|\le
 \frac{\log N}{\lambda}+5952\,\frac{\lambda^2 b\Lambda^3}{\sqrt d},\qquad \lambda>0.

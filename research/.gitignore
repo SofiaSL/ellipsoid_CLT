@@ -1,8 +1,0 @@
-# LaTeX intermediates. Keep the source and compiled PDF in version control.
-/manuscript/*.aux
-/manuscript/*.fdb_latexmk
-/manuscript/*.fls
-/manuscript/*.lof
-/manuscript/*.out
-/manuscript/*.synctex.gz
-/manuscript/*.toc

@@ -1,12 +1,15 @@
 # Proof guide for the Gaussian ellipsoid CLT
 
-[Statement](results.md) · [Solution](../solution.lean) · [Machinascript](../research/manuscript/machinascript.pdf) · [Proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
+[Statement](results.md) · [Solution](../solution.lean) · [Machinascript](../ellipsoid_blueprint/machinascript.pdf) · [Proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
 
 The notation and statement numbers in this guide follow the machinascript.
 The [Lean dependency guide](overview.md) explains differences in notation
 and proof structure.
 
-The fitting threshold $N_d$ is the largest $n$ for which the first $n$ points fit. The proof of
+For an infinite sequence of independent Gaussian points, the fitting
+threshold $N_d$ is the largest $n\in\mathbb N$ for which the first $n$ points fit.
+It agrees almost surely with the [finite sample threshold](results.md).
+The proof of
 [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
 law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
@@ -42,7 +45,7 @@ For a real trace level $a$, put $c(a)=1-a/d$ and let $\widehat K_\ell(a)$
 consist of the positive semidefinite matrices satisfying
 
 $$
-g_i^\top Xg_i=c(a)\operatorname{tr}X,\qquad 1\le i\le \ell.
+g_i^\top Xg_i=c(a)\operatorname{tr}X,\qquad i\in[\ell].
 $$
 
 Let $K_\ell(a)$ impose the additional cap $dX\preceq 10(\operatorname{tr}X)I_d$.
@@ -164,7 +167,7 @@ for each fixed $\varepsilon>0$ (Proposition 2.6).
 
 At level $a=4+\theta$, let $\mathcal X_\theta$ be the trace-one slice
 of $\widehat K_{m_0}(4+\theta)$. Define $f_w(\theta)$ as the supremum of
-$\sum_{i>m_0}w_i(g_i^\top Xg_i-c(4+\theta))$ over $\mathcal X_\theta$,
+$\sum_{i\in[m]\setminus[m_0]}w_i(g_i^\top Xg_i-c(4+\theta))$ over $\mathcal X_\theta$,
 with value $-\infty$ for an empty slice.
 Keeping the weights fixed makes $f_w$ concave (Lemma 2.3).
 A fit would give $f_w(\theta)\ge0$ at some level. Coupling the levels

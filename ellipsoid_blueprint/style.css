@@ -109,6 +109,12 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 .home .line + .hint { margin-top: -.4rem }
 .caption { margin: 1.3rem 0 .9rem; font-size: 1rem; color: var(--ink) }
 
+.dolls { max-width: 36rem; margin: 0 auto 2.2rem; text-align: center }
+.dolls a, .dolls img { display: block; width: 100% }
+.dolls img { height: auto; color-scheme: light }
+.dolls figcaption { margin-top: .75rem; color: var(--muted); font-size: .95rem; text-wrap: balance }
+.home .caption + h2 { margin-top: 2.25rem }
+
 /* Prerequisites branch down from the theorem. */
 .tree { --gap: 1.05rem; padding: 1.15rem 0 .2rem; text-align: center }
 .tree a { color: var(--ink); text-decoration: none }

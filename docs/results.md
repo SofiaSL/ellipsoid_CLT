@@ -4,25 +4,29 @@
 
 ## The statistic
 
-Take $n=d(d+1)/2$ independent vectors with law $\mathcal N(0,I_d/d)$.
-Keep their original order. The fitting threshold $N_d$ is the largest
-$0\le k\le n$ for which one symmetric positive semidefinite matrix
-$\Lambda$ satisfies $v_i^\top\Lambda v_i=1$ for all $i\le k$.
-Singular matrices are allowed. The empty system is feasible.
+Let $v_1,v_2,\ldots$ be independent vectors with law $\mathcal N(0,I_d/d)$.
+The fitting threshold $N_d$ is the largest $n\in\mathbb N$ for which one
+symmetric positive semidefinite matrix $\Lambda$ satisfies $v_i^\top\Lambda v_i=1$
+for every $i\in[n]$, where $[n]=\lbrace 1,\ldots,n\rbrace$. Singular matrices are
+allowed and the empty system is feasible.
 
-The sample has $n$ points because more than $n$ independent Gaussian
-constraints on the $n$ entries of a symmetric matrix are almost surely
-inconsistent.
+The [Lean challenge](../challenge.lean) uses only the first $s=\dim\mathbb S^d$
+points. Its threshold agrees with $N_d$ almost surely. Indeed, the first
+$s$ outer products $v_i v_i^\top$ almost surely form a basis of the symmetric
+matrices. Their determinant in any fixed basis is a nonzero polynomial,
+as witnessed by the coordinate vectors and their pairwise sums. Thus the
+first $s$ equations determine a unique symmetric matrix, and an independent
+Gaussian point satisfies its equation with probability zero.
 
 ## Central limit theorem
 
 $$
 \frac{N_d-\left(d(d+1)/4-352d/(225\pi^2)\right)}{d}
 \ \Longrightarrow\
-\mathcal N\!\left(0,\frac4{\pi^2}-\frac14\right).
+\mathcal N\left(0,\frac4{\pi^2}-\frac14\right).
 $$
 
-The [machinascript](../research/manuscript/machinascript.pdf) writes
+The [machinascript](../ellipsoid_blueprint/machinascript.pdf) writes
 $\kappa=352/(225\pi^2)$ and $\sigma^2=4/\pi^2-1/4$. The center in
 the Lean statement above is $d^2/4+(1/4-\kappa)d$.
 Theorem 1.1 in the machinascript states the equivalent form

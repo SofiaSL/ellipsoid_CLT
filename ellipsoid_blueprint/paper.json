@@ -248,7 +248,7 @@
       }
     },
     "sec:fit-spectrum": {
-      "lead": "Within O(d) rows of the fitting threshold, every fit has the same limiting spectral law. The two edges respond differently to removing rows. Removing a fixed fraction of d² rows makes the best minimum eigenvalue fluctuate with the difference of two correlated Gaussian variables.",
+      "lead": "At the fitting threshold and within O(d) rows below it, all fits have the same limiting eigenvalue distribution for dX. This is the law of the positive part of a semicircular random variable rescaled to mean one. Half its mass is at zero. Optimizing the trace gives a fit of rank about d/2, while maximizing the smallest eigenvalue gives a positive definite fit whose minimum has multiplicity about d/2. Removing a fixed fraction of the rows gives Gaussian fluctuations for this optimum.",
       "paths": {
         "Finding the common spectral law": [
           "lem:spectrum-sc",
@@ -282,7 +282,7 @@
   },
   "statements": {
     "thm:main": {
-      "summary": "For d(d + 1)/2 independent standard Gaussian vectors, let N_d be the largest n for which the first n vectors admit a common positive semidefinite fit. The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance σ², where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
+      "summary": "For an infinite sequence of independent standard Gaussian vectors, N_d is the largest n ∈ ℕ for which a single PSD matrix X satisfies gᵢᵀXgᵢ = 1 for all i ∈ [n]. The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance σ², where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
       "idea": "The sign tests bound the fitting probability between two tails of the dimension surplus. Let the margin shrink to zero to get P(N_d ≥ m) → Φ(x/σ) for m = d²/4 + (1/4 − κ)d − xd + o(d). These tails determine the law of N_d.",
       "needs": [
         "prop:surplus-clt",
@@ -308,7 +308,7 @@
         "EllipsoidFitting.CriticalCLT.shiftedFitProfile",
         "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf"
       ],
-      "formalNote": "The surplus law, completion and exclusion enter fit_limit_of_pilot. Lean scales the vectors by 1/√d and subtracts the full linear correction. Rescaling the fitting matrix and adding back the correction gives the statement in the paper."
+      "formalNote": "Lean takes enough rows for their outer products to span the symmetric matrices almost surely. The next independent row almost surely rules out a fit, so the finite and infinite samples give the same threshold. Lean scales the points by 1/√d and subtracts the full linear correction. The three inputs enter fit_limit_of_pilot."
     },
     "prop:surplus-clt": {
       "summary": "Fix x and take m = d²/4 + (1/4 − κ)d − xd + o(d). After the first m₀ = m − r equations, the dimension surplus Z_d = (Dₘ₀ − r)/d converges to 𝒩(x, σ²), where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
@@ -1743,8 +1743,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "7e2c29aaf687f27c32b4e25d18664ce27b0aea7e66f2c9e2cc7ca9038bb15aac",
-    "pdfDigest": "a00d94eecb61a9da18a97cb8b7a670f41ac42a670e714cf1de3a7d1d647043fe",
+    "sourceDigest": "b1f032f939941919fa15cf2dd7fbbe9194fd4a8d7f2b85681e6883252f86ba88",
+    "pdfDigest": "0d39bf6041b62e08dc95631a2e62c014774edf08547c0ec9efa3a6e5f0f6f589",
     "references": {
       "fig:matryoshka": {
         "ref": "Figure 1",
@@ -2593,7 +2593,7 @@
       },
       "eq:quadratic-tail": {
         "ref": "Equation (A.3)",
-        "page": 81
+        "page": 82
       },
       "lem:euclidean-nets": {
         "ref": "Lemma A.7",
@@ -2607,7 +2607,7 @@
       },
       "lem:gaussian-increment-comparison": {
         "ref": "Lemma A.9",
-        "page": 82,
+        "page": 83,
         "title": "Gaussian increment comparison"
       },
       "cor:goe-norm": {
@@ -2626,7 +2626,7 @@
       },
       "lem:majorization": {
         "ref": "Lemma A.12",
-        "page": 83,
+        "page": 84,
         "title": "Majorization and symmetric convex functions"
       },
       "sec:fit-spectrum": {

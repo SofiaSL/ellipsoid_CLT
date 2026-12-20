@@ -28,17 +28,17 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.symDim",
       "file": "Ellipsoid/CLT/threshold.lean",
-      "title": "Length of the sample",
+      "title": "Why a finite sample suffices",
       "kind": "Definition",
-      "description": "A symmetric d × d matrix has d(d + 1)/2 independent entries. This number n_d sets the sample length.",
-      "proof": "The definition of N_d considers sample sizes up to n_d. For fixed x, the first integer above d²/4 + (1/4 − κ)d − xd is at most n_d for all sufficiently large d."
+      "description": "Lean uses a sample of size equal to the dimension of the real symmetric matrix space.",
+      "proof": "The outer products of those rows form a basis almost surely. They determine one symmetric matrix, and an independent next point almost surely violates its equation. This gives the same threshold as the infinite sequence."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.prefixFits",
       "file": "Ellipsoid/CLT/threshold.lean",
       "title": "Fitting the first k rows",
       "kind": "Definition",
-      "description": "The predicate requires k ≤ n_d and a matrix that fits all of the first k rows.",
+      "description": "The predicate asks for a common fit on the first k rows, with k within the formal sample.",
       "proof": "Lean restricts the index set with Fin.castLE. The predicate HasEllipsoidFit quantifies over Λ."
     },
     {
@@ -46,7 +46,7 @@
       "file": "Ellipsoid/CLT/threshold.lean",
       "title": "The fitting threshold",
       "kind": "Definition",
-      "description": "N_d is the largest k ≤ n_d for which the first k rows admit a fit.",
+      "description": "The fitting threshold is the largest number of initial rows admitting a common fit.",
       "proof": "The empty system is feasible. A bounded search over natural numbers selects the largest feasible sample size."
     },
     {
@@ -54,8 +54,8 @@
       "file": "Ellipsoid/CLT/threshold.lean",
       "title": "Exact upper tails",
       "kind": "Proof step",
-      "description": "For each k ≤ n_d, the probability of N_d ≥ k equals the probability that k independent Gaussian points admit a fit.",
-      "proof": "Restriction to the first k rows preserves the Gaussian sample law. Every fixed normalized cutoff is eventually at most n_d."
+      "description": "For each k within the sample, the probability of N_d ≥ k equals the probability that k independent Gaussian points admit a fit.",
+      "proof": "Restriction to the first k rows preserves their joint law. Every fixed cutoff in the critical window eventually lies within the formal sample."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.kappaT",

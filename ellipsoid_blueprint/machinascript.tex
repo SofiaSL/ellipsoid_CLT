@@ -238,14 +238,14 @@
 \color{ink}
 \maketitle
 \begin{abstract}
-Let $g_1,g_2,\ldots$ be independent standard Gaussian vectors in $\mathbb R^d$.
-The \emph{fitting threshold} $N_d$ is the largest $n\le d(d+1)/2$ for which
-a single positive semidefinite matrix $X$ satisfies $g_i^\top Xg_i=1$ for
-every $i\le n$.
+Let $g_1,g_2,\ldots$ be an infinite sequence of independent standard
+Gaussian vectors in $\mathbb R^d$. The \emph{fitting threshold} $N_d$ is
+the largest $n\in\mathbb N$ for which a single positive semidefinite
+matrix $X$ satisfies $g_i^\top Xg_i=1$ for every $i\in[n]$.
 We prove the central limit theorem
 \[
  \frac1d\left(N_d-\frac{d^2}{4}\right)
- \ \Longrightarrow\ \mathcal N\!\left(\frac14-\frac{352}{225\pi^2},
+ \ \Longrightarrow\ \mathcal N\left(\frac14-\frac{352}{225\pi^2},
                                       \frac4{\pi^2}-\frac14\right).
 \]
 We recast ellipsoid fitting as a problem about nested convex cones of
@@ -275,19 +275,15 @@ the central limit theorem from $Z_d$ to $N_d$.
 
 \section{Introduction}\label{sec:introduction}
 
-We consider origin-centered, possibly degenerate ellipsoids. Fitting
-matrices are positive semidefinite (PSD) throughout.
-Given points $g_1,\ldots,g_n\in\mathbb R^d$, the fitting problem asks whether
-there is a real symmetric matrix $X\succeq0$ such that
+We consider origin-centered, possibly degenerate ellipsoids.
+For $n\in\mathbb N=\{0,1,2,\ldots\}$, write $[n]=\{1,\ldots,n\}$,
+with $[0]=\varnothing$. Given $g_1,\ldots,g_n\in\mathbb R^d$, we ask
+whether one real symmetric positive semidefinite (PSD) matrix $X$ satisfies
 \begin{equation}\label{eq:fit}
- g_i^\top Xg_i=1,\qquad 1\le i\le n.
+ g_i^\top Xg_i=1,\qquad i\in[n].
 \end{equation}
-The matrix is common to all the equations. The right-hand side fixes its
-scale: replacing $1$ by any fixed positive constant gives the same
-feasibility event.
+Rescaling $X$ lets us replace $1$ by any fixed positive constant.
 
-There are $d(d+1)/2$ independent entries in a real symmetric matrix,
-but positivity is a substantial additional restriction.
 Several recent works establish the leading threshold for Gaussian ellipsoid
 fitting. De la Cerda, Potechin, Tulsiani, and Xu prove the transition with
 vanishing multiplicative slack \cite{CPTX26}, while Misiakiewicz and Wen
@@ -305,16 +301,25 @@ fluctuations then matter.
 
 \subsection{The target theorem and its normalization}
 
-For each $d$, let $g_1,\ldots,g_{n_d}$ be independent random vectors with law
-$\mathcal N(0,I_d)$, where $n_d=d(d+1)/2$ and $I_d$ is the identity matrix.
-We call each $g_i$ a sample row, since $g_i^\top$ is a row of the
-data matrix. Define the \emph{fitting threshold} by
+For each $d$, let $g_1,g_2,\ldots$ be an infinite sequence of independent
+random vectors with law $\mathcal N(0,I_d)$, where $I_d$ is the identity
+matrix. We call $g_i$ a sample row since $g_i^\top$ is row $i$ of the data
+matrix. Define the \emph{fitting threshold} by
 \[
- N_d=\max\big\{0\le n\le n_d:\text{\eqref{eq:fit} has a solution}
-                    \text{ for the first }n\text{ rows}\big\}.
+ N_d=\max\big\{n\in\mathbb N:\text{\eqref{eq:fit} has a solution for the first }n\text{ rows}\big\}.
 \]
-The empty system is feasible. Feasibility is decreasing in $n$, so
-$\{N_d\ge n\}$ is exactly the fitting event for the first $n$ rows. Define
+The empty system is feasible. Feasibility is decreasing in $n$, so $\{N_d\ge n\}$ is exactly the fitting
+event for the first $n$ rows.
+
+The maximum is finite almost surely. While the matrices $g_i g_i^\top$
+seen so far span a proper subspace of the symmetric matrices, choose a
+nonzero symmetric $H$ orthogonal to that span. The next independent row
+$g$ satisfies $g^\top H g\ne0$ almost surely, since the zero set of a nonzero
+polynomial has Lebesgue measure zero. Thus the span grows at each step until
+it is full. By then the equations determine a unique symmetric matrix,
+and the next independent row almost surely violates its equation.
+
+Define
 \begin{equation}\label{eq:constants}
  \delta_d=\frac{d(d+1)}4,\qquad
  \kappa=\frac{352}{225\pi^2},\qquad
@@ -325,7 +330,7 @@ $\{N_d\ge n\}$ is exactly the fitting event for the first $n$ rows. Define
 With the notation above,
 \begin{equation}\label{eq:main}
  \frac1d\left(N_d-\frac{d^2}{4}\right)
-       \ \Longrightarrow\ \mathcal N\!\left(\frac14-\frac{352}{225\pi^2},
+       \ \Longrightarrow\ \mathcal N\left(\frac14-\frac{352}{225\pi^2},
                                             \frac4{\pi^2}-\frac14\right).
 \end{equation}
 Equivalently, fix $x\in\mathbb R$ and take any sequence of integers
@@ -392,7 +397,7 @@ fit with right-hand side one and trace $(1-a/d)^{-1}$; this is why we
 call $a$ a \emph{trace level}. Define
 \begin{align*}
  \widehat K_\ell(a)&=\{X\succeq0:g_i^\top Xg_i=(1-a/d)\operatorname{tr}X,
-                                  \ 1\le i\le\ell\},\\
+                                  \ i\in[\ell]\},\\
  K_\ell(a)&=\{X\in \widehat K_\ell(a):dX\preceq10(\operatorname{tr}X)I_d\}.
 \end{align*}
 The extra inequality bounds the largest eigenvalue by ten times the
@@ -636,7 +641,7 @@ identity.
 \toprule
 Symbol family & Meaning\\
 \midrule
-$n_d,\delta_d,\kappa$ & Ambient dimension, initial PSD statistical dimension, and accumulated correction per dimension at level $4$\\
+$\delta_d,\kappa$ & Initial PSD statistical dimension and accumulated correction per dimension at level $4$\\
 $m,m_0,r,h$ & Sample size, exposed count, reserved count, and relative scale $d/r$\\
 $K_\ell(a),\widehat K_\ell(a)$ & Capped and unrestricted cones at level $a=4+\theta$\\
 $D_\ell(a),\widehat D_\ell(a),R_\ell$ & Their statistical dimensions and the reference value $\delta_d-\ell$\\
@@ -780,7 +785,7 @@ as $g_1,\ldots,g_r$; residual coordinates in the full sample keep indices
 $m_0+1,\ldots,m$.
 Define
 \[
- \widehat K_\ell(a)=\{X\suc0:g_i^\top Xg_i=(1-a/d)\tr X,\ i\le\ell\},
+ \widehat K_\ell(a)=\{X\suc0:g_i^\top Xg_i=(1-a/d)\tr X,\ i\in[\ell]\},
  \qquad K_\ell(a)=\widehat K_\ell(a)\cap\{dX\preceq10(\tr X)I\}.
 \]
 Write $K_\ell=K_\ell(4)$. The cap bounds the largest eigenvalue relative to
@@ -796,7 +801,7 @@ The $r$ remaining equations test whether the first block has left enough.
 
 \secname{Freeing the trace level}
 To see why failure at level $4$ alone would be inconclusive, consider
-the deterministic rows $g_i=\sqrt d\,e_i$ for $1\le i\le d$, where
+the deterministic rows $g_i=\sqrt d\,e_i$ for $i\in[d]$, where
 the $e_i$ are the coordinate vectors. The matrix $I_d/d$ fits them.
 Every fit has $X_{ii}=1/d$ and hence $\tr X=1$, so its only possible
 level is $a=0$. Repeating rows leaves this example unchanged.
@@ -1035,7 +1040,7 @@ The second controls the variation of the mean support with the weights.
 \begin{lemma}[Reference-vector moments and adaptive tail cost]\label{lem:reference-cost}
 Let $S\in\mathbb S^d$ be fixed with $\|S\|_F=1$ and
 $\|S\|_{\mathrm{op}}\le10/\sqrt d$, independently of the $r$ fresh rows.
-For $a=0,4$ put $\xi=(\xi_i(a))_{i=1}^r$ with $\xi_i(a)=\sprod S{A_i(a)}$
+For $a=0,4$ put $\xi=(\xi_i(a))_{i\in[r]}$ with $\xi_i(a)=\sprod S{A_i(a)}$
 and $y_\star=\xi/\|\xi\|_2$.
 Define $\omega_3(y)=\sqrt d\sum_i y_i^3$ and
 $\omega_4(y)=d\sum_i y_i^4$. With probability $1-o(1)$,
@@ -1496,7 +1501,7 @@ $\operatorname{Re}\Omega$, called the real tilt; it controls the modulus of
 the complex integrand. The determinant branch is continued from the identity.
 Write $\Delta=\tau(V^2)-(d+1)/(2d)$, so $|\Delta|=O((\log d)/d)$ by \eqref{eq:original3}.
 On $E$ we have $Tp=(1+o(1))\log d$, $|t_0|\le(\log d)\lambda$ and
-$\alpha\le\lambda$ since $\delta\le d(d+1)/2$.
+$\alpha\le\lambda$ since $\delta\le 2\delta_d$.
 
 \begin{proposition}[Uniform transform expansion]\label{prop:transform-expansion}
 Under the geometric hypotheses of Lemma~\ref{lem:one-cut}, on the good
@@ -1774,7 +1779,7 @@ $\Delta=\tau(V^2)-(d+1)/(2d)$, this implies
 \begin{proof}
 Apply Lemma~\ref{lem:gaussian-ibp} to $G_i f(Q)$ in coordinate $i$
 and sum, using $G\cdot\nabla Q=2Q$.
-Write $n=d(d+1)/2$. Then $\Delta/p^2=(\|G\|_F^2-n)/Q$.
+For $n=\dim\mathbb S^d=2\delta_d$ we have $\Delta/p^2=(\|G\|_F^2-n)/Q$.
 Apply Gaussian integration by parts to $f(q)=e^{\ii uq/d}/q$ with a smooth
 cutoff below $\delta/2$, equal to one above $3\delta/4$. Homogeneity gives
 $\E[(\|G\|_F^2-n)f(Q)]=2\E[Q f'(Q)]$. The cutoff equals one on $E$ and
@@ -2019,7 +2024,7 @@ $Q_K(G)\le\|G\|_F^2$ and $\mathbb E\|G\|_F^8=O(d^8)$,
  \mathbb E_A(Y-Y_T)^2\le
  \mathbb E_{A,G}[Q_K(G)^2\mathbf1_{\mathcal B}]=O(d^{-1/2}).
 \]
-Since $\delta\le d(d+1)/2$, the missed mean is $o(d/\delta)$.
+Since $\delta\le 2\delta_d$, the missed mean is $o(d/\delta)$.
 This proves both bounds.
 \end{proof}
 
@@ -3557,7 +3562,7 @@ Under Proposition~\ref{prop:spectral-support-comparison}, for $c>0$,
 \]
 \end{lemma}
 \begin{proof}
-First, $W_j=O_{L^p}(B^{j-1})$ for $1\le j\le4$.
+First, $W_j=O_{L^p}(B^{j-1})$ for $j\in[4]$.
 For a fixed unit $u$, $u^\top W_j u$ is a centered sum of independent
 squares with coefficients $\beta_i^j/d$. Their squared sum is at most
 $B^{2j-2}/d$ and their largest absolute value is at most $B^j/d$.
@@ -3800,7 +3805,7 @@ Let $m=d^2/4+O(d)$ and $m_0=m-r$, with the reserve of
 Section~\ref{sec:notation}. Fix any deterministic $\varepsilon=\varepsilon_d>0$
 with $\varepsilon\to0$ and $\varepsilon^{-1}=O(\operatorname{poly}(\log d))$.
 With probability $1-o(1)$, every PSD Frobenius-unit matrix $X$ satisfying
-$|g_i^\top Xg_i-\tr X|\le10\tr X/d$ for all $i\le m_0$ obeys
+$|g_i^\top Xg_i-\tr X|\le10\tr X/d$ for all $i\in[m_0]$ obeys
 \[
  \left|\frac{\tr X}{\sqrt d}-\beta_\star\right|\le\varepsilon,
  \qquad \beta_\star=\frac{4\sqrt2}{3\pi}.
@@ -4008,7 +4013,7 @@ and the $O(1)$ cost of restoring the scalar part therefore give
  H_T(y)=\sqrt\delta+o(h\sqrt r).
 \]
 
-Now write $\xi=(\xi_i(0))_{i=1}^r$ and take $y=-\xi/\|\xi\|_2$.
+Now write $\xi=(\xi_i(0))_{i\in[r]}$ and take $y=-\xi/\|\xi\|_2$.
 Lemma~\ref{lem:reference-cost} at $a=0$ gives $\|\xi\|_2/\sqrt r=1+o(h)$
 and both weight restrictions with high probability for a sufficiently
 large fixed $C_0$. Since $B\le1$ eventually, \eqref{eq:flat-concentration}
@@ -4129,7 +4134,7 @@ Its limiting value determines the covariance in the initial fluctuation.
 For standard symmetric $G$,
 \[
  \frac{\|G_+\|_F^2-\delta_d}{d}
- \Longrightarrow\mathcal N\!\left(0,\frac14+\frac4{\pi^2}\right).
+ \Longrightarrow\mathcal N\left(0,\frac14+\frac4{\pi^2}\right).
 \]
 The same conclusion holds with $Q_{K_0}(G)$ in place of $\|G_+\|_F^2$.
 \end{proposition}
@@ -4227,7 +4232,7 @@ Lemma~\ref{lem:initial-cap} transfers it to the capped initial cone.
 \subsection{One comparison for two orders of play}\label{sec:p33}
 
 For independent $g_i\sim\mathcal N(0,I_d)$, let
-$A_i=A_i(0)=(g_i g_i^\top-I_d)/\sqrt2$, $i\le n\le d^2$, and let $\Gamma_i$
+$A_i=A_i(0)=(g_i g_i^\top-I_d)/\sqrt2$, $i\in[n]$ with $n\le d^2$, and let $\Gamma_i$
 be independent standard symmetric Gaussians, independent of the rows. Write
 the two measurement maps as
 \[
@@ -4266,10 +4271,10 @@ distribution from the full payoff array for every row simultaneously.
 Let $\mathcal X\subset\mathbb S^d$ and $\mathcal Y\subset\mathbb R^n$
 be finite nonempty sets, and suppose that every $y\in\mathcal Y$ satisfies
 $\|y\|_2\le1$ and $\|y\|_\infty\le b$.
-For an array $u=(u_{iX})_{1\le i\le n,\,X\in\mathcal X}$, smooth either
+For an array $u=(u_{iX})_{i\in[n],\,X\in\mathcal X}$, smooth either
 order of the two extrema of the payoffs
 \[
- \sum_{i=1}^n y_i u_{iX}+\psi(X,y)
+ \sum_{i\in[n]} y_i u_{iX}+\psi(X,y)
 \]
 with parameter $\lambda>0$. Here $\psi$ is any fixed real array, a smooth
 maximum means $\lambda^{-1}\log\sum\exp(\lambda\,\cdot)$, and a smooth
@@ -4397,7 +4402,7 @@ random array $u(t)$, before taking expectations. Therefore
 \[
  \left|\frac{d}{dt}\mathbb EF(u(t))\right|
  \le C\lambda^2b\Lambda^3d^{-3/2}
-                    \mathbb E\max_{i\le n}\|g_i\|_2^2
+                    \mathbb E\max_{i\in[n]}\|g_i\|_2^2
  \le C\lambda^2b\Lambda^3/\sqrt d.
 \]
 For the last inequality, Jensen's inequality and
@@ -4563,7 +4568,7 @@ shrink with $d$ as long as its reciprocal grows at most polylogarithmically.
 
 \begin{theorem}[Escape for arbitrary compact sets of unit matrices]\label{thm:rank-one-escape}
 Let $(\mathcal A X)_i=\langle(g_ig_i^\top-I_d)/\sqrt2,X\rangle$,
-$i=1,\ldots,n$, for independent $g_i\sim\mathcal N(0,I_d)$.
+$i\in[n]$, for independent $g_i\sim\mathcal N(0,I_d)$.
 For a deterministic nonempty compact set $\mathcal S$ of symmetric Frobenius-unit matrices
 write $w(\mathcal S)=\E\sup_{X\in\mathcal S}\sprod G X$.
 Let $1\le n\le d^2$ and $0<\gamma\le1$ with
@@ -4927,7 +4932,7 @@ $Cd^{3/2}d^{-2}$. Enlarging $C_\times$ proves the lower bound.
 \end{proof}
 
 \begin{corollary}[Exact traceless correction on a prescribed head]\label{cor:sparse-correction}
-On the event of Lemma~\ref{lem:block-bounds}, for every $J\subseteq\{1,\ldots,m\}$
+On the event of Lemma~\ref{lem:block-bounds}, for every $J\subseteq[m]$
 of size at most $K_{\rm sp}$ and every $u\in\R^J$ there is a symmetric
 traceless matrix $\Delta$ with
 \[
@@ -4950,7 +4955,7 @@ Separation and scaling give the result.
 On the capped trace-one slice
 $\mathcal C_{\rm cap}=\{X\succeq0:\tr X=1,\ dX\preceq10I_d\}$
 write $e_i(0,X)=g_i^\top Xg_i-1+4/d$ and use $e_J(0,X)$ for the
-residuals indexed by $J\subseteq[m]=\{1,\ldots,m\}$.
+residuals indexed by $J\subseteq[m]$.
 A strict full-sample separator $v$ has $v\cdot e_{[m]}(0,X)>0$ on
 this entire slice. Normalize $\|v\|_1=1$.
 
@@ -5349,6 +5354,7 @@ limiting fitting probability. Proving this equivalence is precisely
 where the comparison with other trace levels was needed.
 
 \newpage
+
 \section{A joint law for the fitting thresholds}\label{sec:joint-thresholds}
 
 \subsection{Changing the equations on the same sample}\label{sec:p44}
@@ -5358,20 +5364,38 @@ deterministic on the scale $d$, even though the fitting threshold
 itself fluctuates on that scale. We allow the prescribed level to vary
 from row to row.
 
-Fix $p\ge1$ and deterministic vectors $b_{di}\in\R^p$ with
-$\sup_{d,i}\|b_{di}\|_2<\infty$. For $u\in\R^p$ put
-$a_i(u)=4+b_{di}^\top u$. On the same rows as in
-Theorem~\ref{thm:main}, let $N_d^{\rm psd}(u)$ be the largest
-$0\le n\le n_d$ for which there is a nonzero $X\succeq0$ satisfying
+Fix $p\ge1$. For each $d$ take a deterministic sequence
+$(b_{di})_{i\ge1}$ in $\R^p$ with $\sup_{d,i}\|b_{di}\|_2<\infty$.
+For $u\in\R^p$ put $a_i(u)=4+b_{di}^\top u$. On the same infinite
+sequence of rows as in Theorem~\ref{thm:main}, let $N_d^{\rm psd}(u)$
+be the largest $n\in\mathbb N$ for which there is a nonzero $X\succeq0$
+satisfying
 \begin{equation}\label{eq:joint-rows}
  g_i^\top Xg_i=\left(1-\frac{a_i(u)}d\right)\tr X,
- \qquad 1\le i\le n .
+ \qquad i\in[n] .
 \end{equation}
 For $N_d^{\rm cap}(u)$ impose also $dX\preceq10(\tr X)I_d$.
-Both systems can be normalized to $\tr X=1$. Write
+Both systems can be normalized to $\tr X=1$ and are feasible for $n=0$.
+
+\lead{Finiteness}Both thresholds are almost surely finite simultaneously
+for all $u$. Among the first $2\delta_d+p+1$ rows, choose a set $J$ of
+indices for which $(1,b_{dj}^\top)$, $j\in J$, form a basis of the span
+of all the coefficient rows in this block. Condition on $(g_j)_{j\in J}$.
+For each other index $i$ in the block, express $(1,b_{di}^\top)$ in
+this basis with coefficients $c_{ij}$. Subtracting the corresponding
+combination of equations from row $i$ gives
+\[
+ \sprod{g_i g_i^\top-\sum_{j\in J}c_{ij}g_jg_j^\top}X=0 .
+\]
+There are at least $2\delta_d=\dim\mathbb S^d$ such equations. Their
+matrices are conditionally independent and avoid every fixed proper
+subspace almost surely, since a nonzero Gaussian quadratic form has
+no atoms. Thus they span $\mathbb S^d$ almost surely, forcing $X=0$.
+
+Write
 \begin{equation}\label{eq:joint-penalty}
  n_\star=\lfloor d^2/4\rfloor,\qquad
- q_d(u)=\frac{16}{9\pi^2d^2}\sum_{i=1}^{n_\star}(b_{di}^\top u)^2 .
+ q_d(u)=\frac{16}{9\pi^2d^2}\sum_{i\in[n_\star]}(b_{di}^\top u)^2 .
 \end{equation}
 
 \begin{theorem}[Joint fluctuations of the fitting thresholds]\label{thm:joint-thresholds}
@@ -5382,10 +5406,10 @@ For every nonempty compact $\mathcal U\subset\R^p$,
  \left|\frac{N_d^j(u)-N_d}{d}+q_d(u)\right|
  \ \xrightarrow{\Pp}\ 0 .}
 \end{equation}
-In particular, for any fixed finite list $(j_s,u_s)_{s=1}^k$,
+In particular, for any fixed finite list $(j_s,u_s)_{s\in[k]}$,
 \[
  \left(\frac{N_d-d^2/4}{d},\
- \left(\frac{N_d^{j_s}(u_s)-d^2/4}{d}+q_d(u_s)\right)_{s=1}^k\right)
+ \left(\frac{N_d^{j_s}(u_s)-d^2/4}{d}+q_d(u_s)\right)_{s\in[k]}\right)
  \ \Longrightarrow\ (Z,\ldots,Z),
 \]
 where $Z\sim\mathcal N(1/4-\kappa,\sigma^2)$ with the constants
@@ -5403,8 +5427,9 @@ For either threshold, uniformly for $a$ in any fixed compact interval,
 Indeed $16n_\star/d^2=4+O(d^{-2})$. In particular, prescribing level
 $4$ and imposing the cap together cost $o_{\Pp}(d)$ rows.
 
-\lead{Measurability}Feasibility at each sample size is closed jointly in the data, coefficients
-and parameter by compactness of the trace-one slice. Thus
+\lead{Measurability}On the full probability event above it suffices to
+test finitely many sample sizes. Feasibility at each size is closed jointly
+in the data, coefficients and parameter by compactness of the trace-one slice. Thus
 $N_d^j(u)/d+q_d(u)$ is upper semicontinuous. Its maximum over
 $\mathcal U$ is upper semicontinuous in the data and coefficients,
 and its infimum can be taken over a countable dense subset.
@@ -5469,7 +5494,7 @@ direction satisfies
 \[
  \|\mathcal A X\|_2
  =\frac{\tr X}{\sqrt2\,d}
-       \left(\sum_{s\le\ell}a_{i_s}(u)^2\right)^{1/2}
+       \left(\sum_{s\in[\ell]}a_{i_s}(u)^2\right)^{1/2}
  \le M\sqrt{\ell/(2d)}=O_M(\sqrt d).
 \]
 This is the only use of the earlier levels in the proof of
@@ -5495,7 +5520,7 @@ $O_M(d^{3/2}\operatorname{poly}(\log d)+d^2\eta^2(\log d)^2)=o(d^2)$.
 The initial dimensions agree. Subtracting the conditional means gives
 \begin{align*}
  \frac{D_{m_0}(\boldsymbol a(u))-D_{m_0}(4)}d
- &=-\frac2{d^2}\sum_{s\le m_0}
+ &=-\frac2{d^2}\sum_{s\in[m_0]}
        \big(\ddrift(a_{i_s}(u))-\ddrift(4)\big)+o_{\Pp}(1)\\
  &=-q_d(u)+o_{\Pp}(1).
 \end{align*}
@@ -5554,7 +5579,7 @@ priorities. We check the heavy mass bound \eqref{eq:original28} for
 the new residuals. The block test in Proposition~\ref{prop:separator-spread}
 now gives, with $L=\log d$,
 \[
- 2N_\times(v)\le\sum_{i=1}^m v_i(\|g_i\|_2^2-d+a_i(u))
+ 2N_\times(v)\le\sum_{i\in[m]} v_i(\|g_i\|_2^2-d+a_i(u))
  \le C_M\sqrt d\,L .
 \]
 The head correction in Corollary~\ref{cor:sparse-correction} is
@@ -5977,7 +6002,7 @@ $g_i^\top$. There are absolute constants $c,C,C_0>0$ such that
 \]
 and
 \[
- \mathbb P\left\{\max_{i\le n}\|g_i\|>2\sqrt d\right\}
+ \mathbb P\left\{\max_{i\in[n]}\|g_i\|>2\sqrt d\right\}
        \le2n e^{-cd}.
 \]
 If $n\ge C_0d$, the first bound holds with threshold $2\sqrt n$,
@@ -6081,7 +6106,7 @@ $\langle Z,x_i\rangle$ with $(\epsilon/\sqrt2)z_i$, where the $z_i$ are
 independent standard normals. Their increment variances are ordered,
 so Lemma~\ref{lem:gaussian-increment-comparison} gives
 \[
- w(T)\ge\frac\epsilon{\sqrt2}\mathbb E\max_{i\le N}z_i
+ w(T)\ge\frac\epsilon{\sqrt2}\mathbb E\max_{i\in[N]}z_i
        \ge c\epsilon\sqrt{\log N}.
 \]
 The last estimate follows from independence and the elementary Gaussian
@@ -6092,7 +6117,7 @@ entropy bound.
 
 \begin{lemma}[Majorization and symmetric convex functions]\label{lem:majorization}
 Let decreasing lists $x,y\in\mathbb R^d$ have equal total sum and satisfy
-$\sum_{i\le k}x_i\le\sum_{i\le k}y_i$ for every $k<d$.
+$\sum_{i\in[k]}x_i\le\sum_{i\in[k]}y_i$ for every $k\in[d-1]$.
 Then $x$ lies in the convex hull of the coordinate permutations of $y$.
 Consequently $F(x)\le F(y)$ for every finite convex function $F$ on
 $\mathbb R^d$ invariant under coordinate permutations.
@@ -6103,8 +6128,8 @@ Write $v^\downarrow$ for the decreasing rearrangement of any vector $v$.
 By summation by parts,
 \[
  v^\downarrow\cdot(y-x)=
- \sum_{k<d}(v^\downarrow_k-v^\downarrow_{k+1})
-           \sum_{i\le k}(y_i-x_i)\ge0 .
+ \sum_{k\in[d-1]}(v^\downarrow_k-v^\downarrow_{k+1})
+           \sum_{i\in[k]}(y_i-x_i)\ge0 .
 \]
 Hence $v\cdot x\le v^\downarrow\cdot x\le v^\downarrow\cdot y
 =\max_\pi v\cdot\pi y$ by the rearrangement inequality.
@@ -6124,16 +6149,16 @@ positive definite and has about half its eigenvalues equal to that minimum.
 
 For the rows in Theorem~\ref{thm:main} put
 \[
- \mathcal X_m=\{X\succeq0:g_i^\top Xg_i=1,\ 1\le i\le m\},\qquad
+ \mathcal X_m=\{X\succeq0:g_i^\top Xg_i=1,\ i\in[m]\},\qquad
  S_X=\frac{dX}{\tr X},\qquad
  \xi_m=\max_{X\in\mathcal X_m}\lambda_1(X).
 \]
 We order eigenvalues increasingly, write
-$\mu_T=d^{-1}\sum_{i=1}^d\delta_{\lambda_i(T)}$ and use the quadratic
+$\mu_T=d^{-1}\sum_{i\in[d]}\delta_{\lambda_i(T)}$ and use the quadratic
 Wasserstein distance $W_2$. For two empirical laws with $d$ equal masses
 this is the root mean square difference of the ordered eigenvalues.
 We consider sample sizes $d\le m\le N_d$, for which the fitting set is nonempty
-and almost surely compact. Indeed the rows span, so $\sum_{i\le m}g_i g_i^\top$
+and almost surely compact. Indeed the rows span, so $\sum_{i\in[m]}g_i g_i^\top$
 is positive definite and its pairing with any fit is $m$. The random
 sample sizes below lie in this range with probability tending to one.
 
@@ -6372,7 +6397,7 @@ Let $n=\lceil d^2/4+dL\rceil$. For any fixed $C>0$ and
 $0<\eps<1/2$, with probability tending to one every matrix
 \[
  Y=\mathcal A^*v+\zeta_0 I_d\succeq0,\qquad
- \mathcal A^*v=\sum_{i\le n}v_iA_i,\qquad\|v\|_1=1,\quad|\zeta_0|\le C/d
+ \mathcal A^*v=\sum_{i\in[n]}v_iA_i,\qquad\|v\|_1=1,\quad|\zeta_0|\le C/d
 \]
 has rank greater than $k=\lfloor(1/2-\eps)d\rfloor$.
 \end{lemma}
@@ -6442,7 +6467,7 @@ Write $G=G_+-G_-$ with both parts PSD. The key quantity is
 Taking the difference of the two residuals cancels $H_J$ exactly. Thus
 \[
  a(G)+a(-G)\ \ge\ \inf_{\operatorname{rank} R\le2k}\|G-R\|_*
- \ \ge\ \sum_{i=1}^{d-2k}s_i^\uparrow(G),
+ \ \ge\ \sum_{i\in[d-2k]}s_i^\uparrow(G),
 \]
 where $s_i^\uparrow$ are the singular values in increasing order. The last
 inequality follows by restricting to a $(d-2k)$-dimensional subspace of
@@ -6493,10 +6518,10 @@ value $O(\sqrt d)$ and proves the lemma.
 \begin{proof}[Proof of Theorem~\ref{thm:spectrum-rank}]
 \lead{Opening the kernel}
 Condition on $u_i=g_i/\|g_i\|_2$. For each fixed sample size $m$, the map
-$Z\mapsto\mathcal L Z=(u_i^\top Zu_i)_{i\le m}$ is smooth on each manifold
+$Z\mapsto\mathcal L Z=(u_i^\top Zu_i)_{i\in[m]}$ is smooth on each manifold
 of PSD matrices of a given rank. In a chart with an invertible principal
 block $P$, the complementary block is $Q^\top P^{-1}Q$, where $Q$ is
-the cross block. The right-hand side $w=(\|g_i\|_2^{-2})_{i\le m}$ has
+the cross block. The right-hand side $w=(\|g_i\|_2^{-2})_{i\in[m]}$ has
 a density independent of the directions. By Sard's theorem,
 almost surely $w$ is a regular value on every stratum, simultaneously over
 all sample sizes. In particular this holds at the random sample size $m$.
@@ -6515,15 +6540,15 @@ Thus every larger rank occurs arbitrarily close to $X$.
 \lead{An endpoint supplies a dual matrix}
 The lower bound on every rank follows from Theorem~\ref{thm:spectrum-bulk}.
 For the upper bound consider the compact convex image of
-$\{Z\succeq0:\tr Z=1\}$ under $Z\mapsto(g_i^\top Zg_i)_{i\le m}$.
+$\{Z\succeq0:\tr Z=1\}$ under $Z\mapsto(g_i^\top Zg_i)_{i\in[m]}$.
 Its intersection with the constant line consists of the points
 $s\boldsymbol1$, $s=1/\tr X$, $X\in\mathcal X_m$, since the rows span.
 Either endpoint lies on the boundary. A supporting functional $v$,
 oriented toward the image and normalized by $\|v\|_1=1$, gives
 \[
- Y=\sum_{i\le m}v_i A_i+\zeta_0 I_d\succeq0,\qquad
+ Y=\sum_{i\in[m]}v_i A_i+\zeta_0 I_d\succeq0,\qquad
  A_i=(g_i g_i^\top-I_d)/\sqrt2,\qquad
- \zeta_0=\frac{1-s}{\sqrt2}\sum_{i\le m}v_i .
+ \zeta_0=\frac{1-s}{\sqrt2}\sum_{i\in[m]}v_i .
 \]
 Indeed the pairing is nonnegative on the trace-one PSD slice. At any
 corresponding endpoint fit $\sprod Y X=0$, hence $YX=0$.
@@ -6538,15 +6563,15 @@ Theorem~\ref{thm:spectrum-edges}, proved independently below.
 Writing $X=Z+\xi I_d$, maximize $\xi$ over $Z\succeq0$ subject to
 $g_i^\top Zg_i+\xi\|g_i\|_2^2=1$. A dual optimum gives
 \[
- Y=\sum_{i\le m}v_i g_i g_i^\top\succeq0,\quad
+ Y=\sum_{i\in[m]}v_i g_i g_i^\top\succeq0,\quad
  \tr Y=1,\qquad \sum_i v_i=\xi_m,\qquad Y(X-\xi_m I_d)=0 .
 \]
-Indeed the endpoint $\boldsymbol1-\xi_m(\|g_i\|_2^2)_{i\le m}$ lies
+Indeed the endpoint $\boldsymbol1-\xi_m(\|g_i\|_2^2)_{i\in[m]}$ lies
 on the boundary of the cone of images of $Z\succeq0$. This cone is closed
 since the rows span, and $I_d$ maps to an interior point since the
-rank-one measurement matrices are linearly independent almost surely. For the
-latter assertion, independence is a nonvanishing minor condition, as
-witnessed by the vectors $e_i$ and $e_i+e_j$, $i<j$. A supporting
+rank-one measurement matrices are linearly independent almost surely.
+Indeed $m\le N_d\le\dim\mathbb S^d$ and the first $\dim\mathbb S^d$
+such matrices form a basis almost surely by Section~1.1. A supporting
 functional therefore has strictly positive pairing with the image of
 $I_d$ and can be scaled to give the stated equalities.
 
@@ -6696,7 +6721,7 @@ as in the proof of Theorem~\ref{thm:joint-thresholds}. This proves the propositi
 
 \subsection{Simultaneous constraints on the two edges}\label{sec:spectrum-prices}
 
-Write $\overline\lambda_k(X)=k^{-1}\sum_{i=1}^k\lambda_i(X)$. Take either $k=1$
+Write $\overline\lambda_k(X)=k^{-1}\sum_{i\in[k]}\lambda_i(X)$. Take either $k=1$
 and $\alpha=0$, or $k=\lfloor\alpha d\rfloor$ and $0<\alpha<1/2$ fixed.
 For the quantile function $F_\nu^{-1}$ put
 \[
@@ -6750,7 +6775,7 @@ Subtracting the squared distance to the PSD cone gives
  \qquad
  \begin{cases}
  0\le y_1\le\cdots\le y_d,\\
- k^{-1}\sum_{i\le k}y_i\ge s\bar y/d,\\
+ k^{-1}\sum_{i\in[k]}y_i\ge s\bar y/d,\\
  y_d\le(C_\star-\gamma\Delta_d)\bar y .
  \end{cases}
 \]
@@ -6763,9 +6788,9 @@ Write $r_j=y_j-y_{j-1}$ with $y_0=0$. The linear term satisfies
  \sum_i z_i y_i
  =\sum_j r_j\sum_{i\ge j}z_i
  \ \ge\ s\bar y\, B_{d,k},\qquad
- B_{d,k}=\min_{1\le j\le k}\frac{k}{k-j+1}\frac1d\sum_{i\ge j}z_i .
+ B_{d,k}=\min_{j\in[k]}\frac{k}{k-j+1}\frac1d\sum_{i\ge j}z_i .
 \]
-Indeed $\sum_{j\le k}r_j(k-j+1)/k\ge s\bar y/d$.
+Indeed $\sum_{j\in[k]}r_j(k-j+1)/k\ge s\bar y/d$.
 By Lemma~\ref{lem:spectrum-sc}, $B_{d,k}\to B_\alpha$ in probability. For
 $\alpha>0$ the integrals of the quantiles converge uniformly in the
 lower endpoint by $W_1$ convergence. The tail sum divided by $d$ at
@@ -7310,7 +7335,7 @@ First keep $Q_j(H)-D_j$ in the integrand. Its multiplier after averaging
 over the row and integrating is $2J(G)$ of Lemma~\ref{lem:ray-transform}. Lemma~\ref{lem:integrated-correction} with the
 polynomials above gives, on good probes,
 \[
- 2J(G)=1+\frac{\|G\|_F^2-d(d+1)/2}{4Q_i(G)}
+ 2J(G)=1+\frac{\|G\|_F^2-2\delta_d}{4Q_i(G)}
           +\frac{2\ddrift_i(\alpha_i)}d+o(1/d).
 \]
 Here the coefficient error on the middle range is $o(1)$ by
@@ -7320,7 +7345,7 @@ The bad probes cost $o(1)$ even with the old energy multiplier, by
 Lemma~\ref{lem:exceptional-probes} restricting the two probe norms to $2d$ and using Gaussian tails
 after undoing the translation. Replacing $Q_i$ in the denominator by
 $D_i$ costs $o(1)$ in this pairing by norm concentration. Since
-$\E(\|G\|_F^2-d(d+1)/2) Q_j(H)=2c^2D_j$ by regression and homogeneity,
+$\E(\|G\|_F^2-2\delta_d) Q_j(H)=2c^2D_j$ by regression and homogeneity,
 this contribution is $c^2p_j^2/(2p_i^2)+o(1)$.
 
 \lead{Shifted part}
@@ -7705,12 +7730,12 @@ conventions shared across the paper.
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{1. Introduction}{notation-1}\hyperlink{section.1}{\large\sffamily\bfseries\color{ink}1\quad Introduction}}\\*
 \multicolumn{2}{@{}l}{\hyperlink{subsection.1.1}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}1.1\quad Samples and the limiting law}}\\*
-$d$, $n_d=d(d+1)/2$ & Dimension of the sample vectors and dimension of the real symmetric matrix space.\\
-$n$, $i,j,k$ & Number of equations under consideration and individual indices. The ambient dimension stays fixed as we add equations.\\
-$g_i$, $g$ & Independent standard Gaussian rows in $\mathbb R^d$ and one fresh row. We write each as a column, so the data matrix has rows $g_i^\top$.\\
+$d$, $2\delta_d$ & Dimension of the sample vectors and dimension of the real symmetric matrix space.\\
+$\mathbb N$, $n$, $[n]$ & Nonnegative integers, number of equations and row index set $[n]=\{1,\ldots,n\}$ with $[0]=\varnothing$.\\
+$(g_i)_{i\ge1}$, $g$ & Infinite sequence of independent standard Gaussian rows in $\mathbb R^d$ and one fresh row. We write each as a column, so the data matrix has rows $g_i^\top$.\\
 $X$, $I_d$ & Common fitting matrix and identity. In a subspace of known dimension the identity is also written $I$.\\
-$N_d$ & Fitting threshold, the largest $n\le n_d$ for which the first $n$ equations admit a common PSD solution. The empty system is feasible.\\
-$\delta_d$ & Initial statistical dimension $n_d/2=d(d+1)/4$.\\
+$N_d$ & Fitting threshold, the largest $n\in\mathbb N$ for which the equations on $[n]$ admit a common PSD solution. The empty system is feasible.\\
+$\delta_d$ & Initial statistical dimension $d(d+1)/4$ of the PSD cone.\\
 $\kappa$, $\sigma^2$ & Center correction per dimension $352/(225\pi^2)$ and limiting variance $4/\pi^2-1/4$.\\
 $x$, $m$ & Candidate count $m=d^2/4+(1/4-\kappa)d-xd+o(d)$. Positive $x$ means fewer rows.\\
 $\mathcal N$, $\Phi$ & Gaussian law and standard normal distribution function. The limiting fitting probability is $\Phi(x/\sigma)$.\\
@@ -7799,7 +7824,7 @@ $Z_0$, $B_{\mathrm{freq}}$ & Auxiliary standard normal for the radial Fourier in
 \multicolumn{2}{@{}l}{\hyperlink{subsection.3.5}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}3.5--3.6\quad Integrating the correction}}\\*
 $\mathcal D_{\nu,t}(G)$ & Translating density averaged over rows with $R_g\le2d$.\\
 $k_0(s)$, $Z_1,Z_2$ & Mean positive part $\mathbb E(Z_0-s)_+$ and independent standard normals used to integrate the model polynomial.\\
-$f(q)$, $n$ & A scalar test function of the energy and the Euclidean dimension in the integration-by-parts identity, specialized to $n=n_d$.\\
+$f(q)$, $n$ & A scalar test function of the energy and the Euclidean dimension in the integration-by-parts identity, specialized to $n=2\delta_d$.\\
 $\mathcal B$ & Event that the minimizing ray is still decreasing at the cutoff.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.3.7}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}3.7--3.8\quad Mixed traces and slopes}}\\*
 $\mathcal P_2(G)$, $\mathcal P_3(G)$ & Probe polynomials $V^2-I_d/2$ and $V^3-V$, indexed by degree.\\
@@ -7867,7 +7892,7 @@ $\gamma,\ \mathcal B$ & Positive parameter for the support gap $d\gamma$ and clo
 $V_1,\ V_2,\ (V_1)_+$ & Independent rotated probes $(\rho_\parallel G+\rho_\perp G')/\sqrt d$ and $(\rho_\perp G-\rho_\parallel G')/\sqrt d$, and the positive part of the first. The comparison direction is $2(V_1)_+$.\\
 $\epsilon$ & Moment tolerance in the rotation estimate, chosen as $\gamma$ in the application.\\
 $t_\parallel,\ t_\perp,\ M_\parallel,\ M$ & Components $t\rho_\parallel=2s$ and $t\rho_\perp$, matrix $2z(V_1)_+-2sV_1$, and transform argument $M=zU-tV=M_\parallel-t_\perp V_2$.\\
-$\tau_k^\parallel,\ b_+$ & Moments $\tau(M_\parallel^k)$ for $1\le k\le4$ and positive first moment $2\sqrt2/(3\pi)$ of the variance-$1/2$ semicircle law.\\
+$\tau_k^\parallel,\ b_+$ & Moments $\tau(M_\parallel^k)$ for $k\in[4]$ and positive first moment $2\sqrt2/(3\pi)$ of the variance-$1/2$ semicircle law.\\
 $P_{3,a},P_4,\mathcal W_a,F_a$ & Cubic and corrected quartic, their combination $\mathcal W_a=P_4+P_{3,a}^2/2$, and model polynomial for which the leading combination is $z^2F_a(z,s)$.\\
 $\ell_{\mathrm{stop}},\ \lambda_\ell$ & First index at which a required estimate fails, set to $m_0$ on survival, and one-cut expansion scale $\sqrt{d/D_\ell(a)}$.\\
 $B^{(\ell)},\ b_\ell$ & Coefficient bound at step $\ell$ and deterministic summable bound for $B^{(\ell)}/d^2+(\log d)^{13}\lambda_\ell^3/d$.\\
@@ -8041,8 +8066,6 @@ $F_\lambda(z)$, $\lambda$ & Smooth maximum on a vector $z$ and its positive smoo
 $u,v$, $g$, $H$ & Sphere indices, a standard Gaussian vector and the normalized symmetric probe for the operator norm bound.\\
 $Z$, $z_i$ & Standard Gaussian in the space of $T$ and independent scalar Gaussians for the separated-point comparison.\\
 $x,y$, $v^\downarrow$, $\pi$, $F$ & Decreasing lists, decreasing rearrangement of the test vector, permutation and symmetric convex function.\\
-
-\pagebreak[4]
 
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{B. Spectrum of ellipsoid fits}{notation-B}\hyperlink{appendix.B}{\large\sffamily\bfseries\color{ink}B\quad Spectrum of ellipsoid fits}}\\*

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <title>Source files · Gaussian ellipsoid fitting</title>
 <style>/*
 Copyright (c) 2012, Pablo Impallari (www.impallari.com|impallari@gmail.com),
@@ -208,6 +209,12 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 .home .line + .hint { margin-top: -.4rem }
 .caption { margin: 1.3rem 0 .9rem; font-size: 1rem; color: var(--ink) }
 
+.dolls { max-width: 36rem; margin: 0 auto 2.2rem; text-align: center }
+.dolls a, .dolls img { display: block; width: 100% }
+.dolls img { height: auto; color-scheme: light }
+.dolls figcaption { margin-top: .75rem; color: var(--muted); font-size: .95rem; text-wrap: balance }
+.home .caption + h2 { margin-top: 2.25rem }
+
 /* Prerequisites branch down from the theorem. */
 .tree { --gap: 1.05rem; padding: 1.15rem 0 .2rem; text-align: center }
 .tree a { color: var(--ink); text-decoration: none }
@@ -344,13 +351,16 @@ summary { padding: .45rem 0 }
 <header><a href="index.html">← Paper blueprint</a> · <a href="sources.html">All source files</a></header>
 <section id="docs/critical-clt.md"><h2>docs/critical-clt.md</h2><pre><code># Proof guide for the Gaussian ellipsoid CLT
 
-[Statement](results.md) · [Solution](../solution.lean) · [Machinascript](../research/manuscript/machinascript.pdf) · [Proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
+[Statement](results.md) · [Solution](../solution.lean) · [Machinascript](../ellipsoid_blueprint/machinascript.pdf) · [Proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
 
 The notation and statement numbers in this guide follow the machinascript.
 The [Lean dependency guide](overview.md) explains differences in notation
 and proof structure.
 
-The fitting threshold $N_d$ is the largest $n$ for which the first $n$ points fit. The proof of
+For an infinite sequence of independent Gaussian points, the fitting
+threshold $N_d$ is the largest $n\in\mathbb N$ for which the first $n$ points fit.
+It agrees almost surely with the [finite sample threshold](results.md).
+The proof of
 [`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
 law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
@@ -386,7 +396,7 @@ For a real trace level $a$, put $c(a)=1-a/d$ and let $\widehat K_\ell(a)$
 consist of the positive semidefinite matrices satisfying
 
 $$
-g_i^\top Xg_i=c(a)\operatorname{tr}X,\qquad 1\le i\le \ell.
+g_i^\top Xg_i=c(a)\operatorname{tr}X,\qquad i\in[\ell].
 $$
 
 Let $K_\ell(a)$ impose the additional cap $dX\preceq 10(\operatorname{tr}X)I_d$.
@@ -508,7 +518,7 @@ for each fixed $\varepsilon&gt;0$ (Proposition 2.6).
 
 At level $a=4+\theta$, let $\mathcal X_\theta$ be the trace-one slice
 of $\widehat K_{m_0}(4+\theta)$. Define $f_w(\theta)$ as the supremum of
-$\sum_{i&gt;m_0}w_i(g_i^\top Xg_i-c(4+\theta))$ over $\mathcal X_\theta$,
+$\sum_{i\in[m]\setminus[m_0]}w_i(g_i^\top Xg_i-c(4+\theta))$ over $\mathcal X_\theta$,
 with value $-\infty$ for an empty slice.
 Keeping the weights fixed makes $f_w$ concave (Lemma 2.3).
 A fit would give $f_w(\theta)\ge0$ at some level. Coupling the levels
@@ -541,7 +551,9 @@ converts these tails to weak convergence, as in the proof of Theorem 1.1.
 The [public solution](../solution.lean) applies
 `EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT`. The theorem takes
 no hypotheses. This page follows its dependencies from the conclusion
-back to the estimates used in the proof.
+back to the estimates used in the proof. The threshold in Lean's finite
+sample [agrees almost surely](results.md) with the threshold of the
+infinite Gaussian sequence.
 
 | Step | Lean source | Role |
 |---|---|---|
@@ -554,9 +566,9 @@ back to the estimates used in the proof.
 
 ## How the reductions fit together
 
-The [machinascript](../research/manuscript/machinascript.pdf) gives the
-mathematical proof. The [TeX](../research/manuscript/machinascript.tex)
-and [symbolic checks](../research/manuscript/check_sections.py) accompany it.
+The [machinascript](../ellipsoid_blueprint/machinascript.pdf) gives the
+mathematical proof. The [TeX](../ellipsoid_blueprint/machinascript.tex)
+and [symbolic checks](../ellipsoid_blueprint/check_sections.py) accompany it.
 Section and result numbers below follow the machinascript. Each link
 identifies a Lean result used for the corresponding step. Several
 declarations can support one statement. Some prove a variant under
@@ -649,7 +661,7 @@ $w_{ij}=y_{ij}\cdot\eta$ incorporates a fixed shift $\eta$.
 
 For nonempty finite strategy sets with $N$ pairs, at most $d^2$ rows,
 symmetric matrices of operator norm at most $\Lambda/\sqrt d$, and
-$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, equation (24) of Section 6.3 becomes
+$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, the bound in Proposition 6.7 becomes
 $$
 |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|\le
 \frac{\log N}{\lambda}+5952\,\frac{\lambda^2 b\Lambda^3}{\sqrt d},\qquad \lambda&gt;0.
@@ -835,15 +847,15 @@ lake build EllipsoidFittingComparator
 lake env lean scripts/check_main_statements.lean
 ```
 
-The [statement check](../scripts/check_main_statements.lean) pins the sample size,
-prefix interpretation, center, scaling and variance. It prints the fitting
+The [statement check](../scripts/check_main_statements.lean) verifies the sample
+size, the fit on the first points, the center, scaling and variance. It prints the fitting
 predicate, Gaussian law and solution axioms. The [axiom audit](../scripts/check_axioms.lean)
 checks all declarations from the solution and its project imports, including
 private declarations. It rejects imports from the earlier proof and checks
 that the CLT depends on the midpoint, score, averaging and final probability
-arguments. It also checks that the light-tail bound of Lemma 6.18 and
-the exceptional-weight bound of Proposition 6.22 both use the same
-Gaussian game estimate and concentration inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+arguments. It also checks that the Lean bounds for light tails and
+exceptional weights use the same Gaussian game estimate and concentration
+inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The active source tree consists of the public pair, [main](../main.lean)
 and [Ellipsoid](../Ellipsoid/). The CLT-specific modules are in
@@ -880,7 +892,7 @@ covers Theorem 1.1. The paper graph also covers Section 8 and Appendix B.
 
 ### Editing the paper graph
 
-The blueprint follows the [machinascript](../research/manuscript/machinascript.pdf).
+The blueprint follows the [machinascript](../ellipsoid_blueprint/machinascript.pdf).
 Each numbered theorem, proposition, lemma and corollary has one entry in
 [paper.json](../ellipsoid_blueprint/paper.json), keyed by its LaTeX label.
 Section headings and statement order come from the manuscript. The section
@@ -907,31 +919,34 @@ Replay after changing the Lean catalog or audited sources, and before
 distributing a fresh archive. The checked-in paper and PDF need no LaTeX
 installation for replay.
 
-After editing the manuscript, compile it with TikZ and synchronize the printed
+After editing [the TeX source](../ellipsoid_blueprint/machinascript.tex),
+compile it with TikZ and synchronize the printed
 numbers, titles, pages and file hashes in `paper.json`. The sync step uses
 Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
 follow named PDF destinations. Ordinary builds use the saved numbers.
 
 ```bash
-(cd research/manuscript &amp;&amp; latexmk -pdf machinascript.tex)
+(cd ellipsoid_blueprint &amp;&amp; latexmk -pdf machinascript.tex)
+python3 ellipsoid_blueprint/check_sections.py
 python3 ellipsoid_blueprint/build.py --sync-manuscript
 python3 scripts/replay_blueprint.py --clt
 ```
+
+The symbolic checks use SymPy. If the TikZ drawing changes, add
+`--export-dolls` to the `--sync-manuscript` command to regenerate
+the SVG used by GitHub and the blueprint. This requires `pdflatex`,
+the `preview` package and `dvisvgm` with PDF support.
 
 The sync step reads `machinascript.aux` and preserves the curated
 dependencies. When the mathematical content changes, review the affected
 entries, paths and Lean links.
 
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
-The canonical PDF is [research/manuscript/machinascript.pdf](../research/manuscript/machinascript.pdf).
-The public URL in the blueprint uses a relative symlink to this file.
-The renderer never writes a second PDF. In an extracted replay or a
-checkout without symlink support, rebuilding the HTML links directly to
-the PDF in the manuscript directory.
-
-For static hosting, copy the generated pages, the audit and the replay
-archive into the site directory together with the canonical PDF.
-Dereference the symlink when copying the directory. The HTML embeds
+For static hosting, serve the generated pages alongside
+[machinascript.pdf](../ellipsoid_blueprint/machinascript.pdf),
+[matryoshkas.svg](../ellipsoid_blueprint/matryoshkas.svg),
+[favicon.svg](../ellipsoid_blueprint/favicon.svg),
+`audit.json` and `replay.zip` from the same directory. The HTML embeds
 styles, fonts and scripts. Use the replay script’s `--no-package` option
 for checks that skip updating the download.
 
@@ -1026,11 +1041,10 @@ def package_replay(report, clt):
              "scripts/check_axioms.lean", "scripts/check_main_statements.lean", "scripts/check_kernel.lean",
              "scripts/build.py", "scripts/prune_lake_setup_json.py", "scripts/check_file.py",
              "scripts/module_index.py", "docs/overview.md", "docs/module-index.md", "docs/results.md",
-             "docs/critical-window.md", "docs/signed-angular-sections.md",
-             "research/manuscript/machinascript.pdf", "research/manuscript/machinascript.tex",
-             "research/manuscript/check_sections.py", "readme.md"]
+             "docs/critical-window.md", "docs/signed-angular-sections.md", "readme.md"]
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
-        "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js"
+        "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js",
+        "README.md", "machinascript.tex", "machinascript.pdf", "check_sections.py", "matryoshkas.svg", "favicon.svg"
     ))
     files.extend(path.relative_to(ROOT).as_posix() for path in sorted((BLUEPRINT / "fonts").iterdir())
                  if path.suffix == ".woff2" or path.name == "OFL.txt")

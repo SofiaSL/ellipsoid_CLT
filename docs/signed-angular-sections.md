@@ -8,13 +8,13 @@ Let $d>4$, $c=1-4/d$, and suppose $X$ is a nonzero positive semidefinite
 matrix such that
 $$
 dX\preceq10\operatorname{tr}(X)I,\qquad
-g_i^\top Xg_i=c\operatorname{tr}(X)\quad (i\le m).
+g_i^\top Xg_i=c\operatorname{tr}(X)\quad (i\in[m]).
 $$
 
 The trace is positive. Dividing by it yields a trace-one witness
 $Y=X/\operatorname{tr}(X)$ with $dY\preceq10I$. Conversely any such witness
 is nonzero and belongs to the section. For the unrestricted version,
-see Lemma 2.3 of the [machinascript](../research/manuscript/machinascript.pdf).
+see Lemma 2.3 of the [machinascript](../ellipsoid_blueprint/machinascript.pdf).
 
 Set $\Lambda=dY/c$. Then $\Lambda\succeq0$ and
 $v_i^\top\Lambda v_i=g_i^\top Yg_i/c=1$. Lean uses

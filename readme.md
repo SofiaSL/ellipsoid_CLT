@@ -1,92 +1,97 @@
 # Central limit theorem for ellipsoid fitting
 
-How many points of an ordered Gaussian sample can lie on one centered ellipsoid?
-This repository proves the limiting distribution of that number in Lean 4.
+[Machinascript (PDF)](ellipsoid_blueprint/machinascript.pdf) · [Interactive proof map](https://sofia.lc/blog/ellipsoid_blueprint/) · [Lean statement](challenge.lean) · [Lean solution](solution.lean)
 
-[Challenge](challenge.lean) · [Solution](solution.lean) · [Machinascript (PDF)](research/manuscript/machinascript.pdf) · [Interactive proof map](https://sofia.lc/blog/ellipsoid_blueprint/)
+**How many Gaussian points can we take, in order, before no single centered ellipsoid passes through them all?**
 
-## The theorem
-
-Let $g_1,\ldots,g_{n_d}$ be independent standard Gaussian vectors in $\mathbb R^d$,
-where $n_d=d(d+1)/2$. Let $N_d$ be the largest $0\le n\le n_d$ for which
-one real symmetric matrix $X\succeq 0$ satisfies $g_i^\top Xg_i=1$ for
-every $i\le n$. The empty system is feasible, and $X$ may be singular.
-
-As $d\to\infty$,
+Let $g_1,g_2,\ldots$ be an infinite sequence of independent standard Gaussian
+vectors in $\mathbb R^d$. The **fitting threshold** $N_d$ is the largest
+$n\in\mathbb N$ for which one real symmetric matrix $X\succeq 0$ satisfies
 
 $$
-\boxed{\displaystyle
-\frac{1}{d}\left(N_d-\frac{d^2}{4}\right)
+g_i^\top X g_i = 1 \qquad \text{for every } i\in[n].
+$$
+
+Here $[n]=\lbrace 1,\ldots,n\rbrace$. We allow singular matrices and count
+the empty sample as a fit.
+
+## The central limit theorem
+
+The threshold is close to $d^2/4$. Both the correction to this estimate
+and the random fluctuations are of order $d$.
+[Theorem 1.1](https://sofia.lc/blog/ellipsoid_blueprint/#thm:main), proved
+in Lean 4, gives the limiting law as $d\to\infty$.
+
+$$
+\frac{N_d-d^2/4}{d}
 \Longrightarrow
-\mathcal N\!\left(\frac14-\frac{352}{225\pi^2},\frac4{\pi^2}-\frac14\right).}
+\mathcal{N}\left(\frac{1}{4}-\frac{352}{225\pi^2},\ \frac{4}{\pi^2}-\frac{1}{4}\right).
 $$
 
-This is Theorem 1.1 of the [machinascript](research/manuscript/machinascript.pdf).
-The Lean statement uses $v_i=g_i/\sqrt d$ and $\Lambda=dX$, so
-$v_i^\top\Lambda v_i=g_i^\top Xg_i$. It subtracts the additional
-linear term $\left(1/4-352/(225\pi^2)\right)d$ to give a zero-mean limit.
+For example, the first $m$ points fit exactly when $N_d\ge m$. At
+$m=d^2/4+(1/4-352/(225\pi^2))d+o(d)$, the fitting probability tends to
+$1/2$. The [critical window](docs/critical-window.md) gives the probability
+at other sample sizes.
 
-The [comparator](comparator.json) checks one theorem,
-`EllipsoidFittingChallenge.ellipsoid_threshold_CLT`. It has no hypotheses.
-The challenge spells out the sample law, the fitting predicate, the fitting
-threshold, the center and the variance. The solution applies the
-[Lean proof](Ellipsoid/CLT.lean) through [`main.lean`](main.lean).
+## How the proof works
 
-The default build uses the files under [Ellipsoid](Ellipsoid/). Start at
-[the final step](Ellipsoid/CLT.lean) and follow the argument back through
-[the fitting profile](Ellipsoid/CLT/rank_one_upper.lean).
-The [Lean dependency guide](docs/overview.md) explains how the formal proof
-corresponds to the [machinascript](research/manuscript/machinascript.pdf).
-The [proof map](https://sofia.lc/blog/ellipsoid_blueprint/) follows the
-machinascript section by section. Start with the three inputs to Theorem 1.1
-or look up a statement to see its proof idea, dependencies and Lean links.
-Section 8 and Appendix B extend the manuscript to joint thresholds and the
-spectra of ellipsoid fits. The formal proof covers the CLT in Theorem 1.1.
+<p align="center">
+  <a href="ellipsoid_blueprint/machinascript.pdf"><img src="ellipsoid_blueprint/matryoshkas.svg" width="650" alt="Five matryoshka dolls representing nested cones, from the positive semidefinite cone on the left to the final cone on the right."></a>
+</p>
 
-## Reading off fitting probabilities
+The cones nest like matryoshka dolls. The **matriarch** is the cone of
+positive semidefinite matrices. After a spectral constraint, each equation
+cuts the current cone by a hyperplane, down to the **baby** $K_m$.
 
-Fix $x\in\mathbb R$ and let the sample size be any integer sequence
+We measure each cone by its statistical dimension. A cut costs about one
+unit on average. The small extra drift per cut accumulates over the sample
+and accounts for the shift in the threshold.
 
-$$
-m=\frac{d^2}{4}+\left(\frac14-\frac{352}{225\pi^2}\right)d-xd+o(d).
-$$
+With $r$ equations left, we subtract $r$ from the remaining statistical
+dimension and divide by $d$ to get $Z_d$. Three results finish the proof.
 
-The probability that the first $m$ points fit is exactly $\Pr(N_d\ge m)$.
-It tends to $\Phi(x/\sigma)$, where $\sigma^2=4/\pi^2-1/4$ and $\Phi$ is
-the standard normal distribution function. Positive $x$ means fewer
-equations and a higher fitting probability. At $x=0$ the limit is $1/2$.
-[Derivation and diverging offsets](docs/critical-window.md)
+| Result | Role in the proof |
+| --- | --- |
+| [Proposition 1.2](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-clt) | Gives a Gaussian limit for $Z_d$. |
+| [Proposition 2.6](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) | Constructs a fit when $Z_d$ is positive. |
+| [Proposition 2.9](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) | Rules out every fit when $Z_d$ is negative. |
 
-## Verify the proof
+For any fixed margin from zero, the two sign tests hold with probability
+tending to one. Letting the margin shrink transfers the Gaussian limit
+from $Z_d$ to $N_d$.
 
-With [elan](https://github.com/leanprover/elan) and Python installed, run
+## Further results in the machinascript
+
+**[Joint thresholds · Section 8](https://sofia.lc/blog/ellipsoid_blueprint/#thm:joint-thresholds).**
+Prescribing different trace levels on the same sample shifts the fitting
+thresholds by predictable amounts. They share a single Gaussian fluctuation.
+
+**[Spectrum of ellipsoid fits · Appendix B](https://sofia.lc/blog/ellipsoid_blueprint/#sec:fit-spectrum).**
+At the threshold, every fit has the same limiting eigenvalue distribution
+for $dX$. It is the law of the positive part of a semicircular random variable
+rescaled to mean one. Half its mass is at zero.
+
+A trace minimizer has rank about $d/2$, while a fit maximizing the smallest
+eigenvalue is positive definite with about $d/2$ eigenvalues at that minimum.
+Appendix B also determines
+[how the optimum grows as rows are removed](https://sofia.lc/blog/ellipsoid_blueprint/#thm:spectrum-edges).
+
+## Verify the Lean proof
+
+With [elan](https://github.com/leanprover/elan) and Python 3.10 or later installed, run
 
 ```bash
 python3 scripts/build.py
 lake comparator
 ```
 
-Lean and Mathlib are pinned to `v4.36.0`. The build checks the statement
-and audits the proof for dependencies beyond `propext`, `Classical.choice`
-and `Quot.sound`. See the [build instructions](docs/building.md) for
-requirements, the standalone comparator and the proof map.
+Lean and Mathlib are pinned to `v4.36.0`. The [comparator](comparator.json)
+checks the unconditional theorem `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`.
+The formal proof covers Theorem 1.1. The [statement guide](docs/results.md)
+explains why the Lean and manuscript formulations agree.
 
-## Follow the argument
-
-The proof sets aside the last $r$ equations. At trace level $4$ the
-first $m_0=m-r$ equations leave a cone of statistical dimension $D_{m_0}$.
-Theorem 1.1 combines three results about the surplus $Z_d=(D_{m_0}-r)/d$.
-
-- [Proposition 1.2](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-clt) gives $Z_d\Rightarrow\mathcal N(x,\sigma^2)$.
-- [Proposition 2.6](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) constructs a fit at level $4$ on a positive surplus.
-- [Proposition 2.9](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) excludes every trace level on a deficit.
-
-The two sign tests hold with probability tending to one for any fixed
-positive margin from zero.
-
-## Proof resources
-
-- [Machinascript](research/manuscript/machinascript.pdf) includes the proof, a linked contents page and an index of notation. The [LaTeX source](research/manuscript/machinascript.tex) includes the TikZ figure.
-- [Proof guide](docs/critical-clt.md) explains how the estimates fit together.
-- [Lean dependency guide](docs/overview.md) explains where the formal argument takes a different route.
-- [Module index](docs/module-index.md) links the Lean files used by the proof.
+| To explore | Start here |
+| --- | --- |
+| The paper proof | [Proof guide](docs/critical-clt.md) · [LaTeX source](ellipsoid_blueprint/machinascript.tex) |
+| The formal argument | [Dependency guide](docs/overview.md) · [Final step](Ellipsoid/CLT.lean) · [Module index](docs/module-index.md) |
+| Reproducing the checks | [Build and audit instructions](docs/building.md) · [Blueprint sources](ellipsoid_blueprint/) |
