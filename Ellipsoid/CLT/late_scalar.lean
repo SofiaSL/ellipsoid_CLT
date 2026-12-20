@@ -171,7 +171,7 @@ private theorem scalar_le (hp : r/2 ≤ p) (hu : p ≤ 2*r) (ha : |a| ≤ L)
 
 /-- The late-row scalar test needs only the mixed discrepancies and the pure
 probe residuals. The term containing the fourth moment of the cut vanishes.
-Paper: Which traces can matter near the end, equation (9). -/
+Paper: Corollary 4.12 (related estimate). -/
 theorem scalar_bound (hr : r ≤ (L^80)⁻¹) (hp : r/2 ≤ p) (hu : p ≤ 2*r)
     (ha : |a| ≤ L) (h1 : M 1 = (p:ℂ)) (h4 : M 4 = 1/2) :
     let U := scaledWords M

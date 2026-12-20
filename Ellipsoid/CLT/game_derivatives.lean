@@ -73,7 +73,7 @@ private def payoff [DecidableEq K] (c a : ℝ) (j : K) : SoftTest K where
 
 /-- The total third derivative is bounded by a Gibbs average of the cubed
 slopes. The coordinate and its slope may depend on both players' choices.
-Paper: One comparison for two orders of play, derivative estimate for equation (24). -/
+Paper: Lemma 3.4. -/
 theorem game_derivatives [Nonempty K] [DecidableEq K] (w a : I → J → ℝ) (k : I → J → K) {β : ℝ}
     (hβ : 0 < β) (ha : ∀ i j, |a i j| ≤ 1) :
     ∃ D : Offset.Derivatives K (24*(1+β^2)),

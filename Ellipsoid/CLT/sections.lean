@@ -5,7 +5,7 @@ import Ellipsoid.CLT.pilot
 import Ellipsoid.CLT.profile
 import Ellipsoid.Library.roadmap.gaussian_rotation
 
-/-! # Bounds from successive rank-one sections -/
+/-! # The surplus, the two sign tests and the fitting probability -/
 
 noncomputable section
 
@@ -14,71 +14,51 @@ open scoped Topology
 
 namespace EllipsoidFitting.CriticalCLT
 
-/-- Displacement per dimension for true rank-one measurements.
-The one-leg reference coefficient is `kappa`.
-Paper: From three fixed levels to an unrestricted upper bound, Section 4. -/
-def kappaT : ℝ := 352 / (225 * Real.pi ^ 2)
+/-- Law of the full Gaussian sample on which the pilot is computed. -/
+abbrev pilotLawMeasure (d m : ℕ) := Measure.pi fun _ : Fin m => standardPointLaw d
 
-theorem kappaT_eq : kappaT = 22 * kappa / 25 := by
-  unfold kappaT kappa
-  ring
-
-/-- Gain in the sample count per dimension over the one-leg reference. -/
-def sectionShift : ℝ := 3 * kappa / 25
-
-theorem sectionShift_eq : sectionShift = kappa - kappaT := by
-  rw [sectionShift, kappaT_eq]
-  ring
-
-/-- Center of the unrestricted CLT. -/
-def sectionCenter (d : ℕ) : ℝ := haarCenter d - kappaT * d
-
-theorem sectionCenter_eq (d : ℕ) : sectionCenter d = center d + sectionShift * d := by
-  rw [sectionCenter, center, sectionShift_eq]
-  ring
-
-/-- Keep the horizontal coordinate relative to the one-leg center. -/
-def sectionProfile (α : ℝ) : ℝ := profile (α + sectionShift)
-
-theorem continuous_sectionProfile : Continuous sectionProfile :=
-  continuous_Phi.comp ((continuous_id.add continuous_const).div_const sigma)
+/-- The dimension surplus Z_d = (D_{m₀} − r) / d.
+Paper: Proposition 1.2. -/
+def pilotSurplusRV {d m : ℕ} (v : Fin m → Fin d → ℝ) : ℝ :=
+  (pilotDimension v - (lastBlockSize d : ℝ)) / d
 
 /-- Probability of a pilot statistical dimension of at least r + εd. -/
 def surplusProb (d m : ℕ) (ε : ℝ) : ℝ :=
-  (Measure.pi fun _ : Fin m => standardPointLaw d).real (pilotSurplus d m ε)
+  (pilotLawMeasure d m).real (pilotSurplus d m ε)
 
 /-- Failure of the restricted problem on a surplus, measured jointly. -/
 def completionError (d m : ℕ) (ε : ℝ) : ℝ :=
-  (Measure.pi fun _ : Fin m => standardPointLaw d).real
+  (pilotLawMeasure d m).real
     (pilotSurplus d m ε \ {v | CappedFit v})
 
 /-- Success of the unrestricted problem on a deficit. -/
 def deficitFitProb (d m : ℕ) (ε : ℝ) : ℝ :=
-  (Measure.pi fun _ : Fin m => standardPointLaw d).real
-    ({v | HasEllipsoidFit v} \ pilotSurplus d m (-ε))
+  (pilotLawMeasure d m).real
+    {v | HasEllipsoidFit v ∧ pilotSurplusRV v ≤ -ε}
 
 /-- Tail formulation of the Gaussian pilot law.
-Paper: Successive sections, equation (2). -/
-def PilotLaw (m : ℕ → ℕ) (α : ℝ) : Prop :=
-  ∀ ε : ℝ, Tendsto (fun d => surplusProb d (m d) ε) atTop (𝓝 (sectionProfile (α - ε)))
+Paper: Proposition 1.2. -/
+def PilotLaw (m : ℕ → ℕ) (x : ℝ) : Prop :=
+  ∀ ε : ℝ, Tendsto (fun d => surplusProb d (m d) ε) atTop (𝓝 (profile (x - ε)))
 
 /-- The final block admits a capped witness given a fixed positive surplus,
 up to a joint error of vanishing probability.
-Paper: Successive sections, Section 8. -/
+Paper: Proposition 2.6. -/
 def PilotCompletion (m : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → Tendsto (fun d => completionError d (m d) ε) atTop (𝓝 0)
 
-/-- An unrestricted fit on a fixed pilot deficit has vanishing probability. -/
+/-- An unrestricted fit on the closed deficit event has vanishing probability.
+Paper: Proposition 2.9. -/
 def PilotExclusion (m : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → Tendsto (fun d => deficitFitProb d (m d) ε) atTop (𝓝 0)
 
 /-- The exact profile for unrestricted samples. -/
-def ShiftedFitProfile : Prop := ∀ m α, CriticalScale m α →
-  Tendsto (fun d => actualProb d (m d)) atTop (𝓝 (sectionProfile α))
+def FitProfile : Prop := ∀ m x, CriticalScale m x →
+  Tendsto (fun d => actualProb d (m d)) atTop (𝓝 (profile x))
 
 /-- Sandwich the fitting event between two pilot events. Completion and
 exclusion are charged only on the corresponding side of the sandwich.
-Paper: The last block and the pilot surplus, pages 5–6. -/
+Paper: Theorem 1.1. -/
 private theorem pilot_bounds {d m : ℕ} (hd : 4 < d) (ε : ℝ) :
     surplusProb d m ε - completionError d m ε ≤ actualProb d m ∧
     actualProb d m ≤ surplusProb d m (-ε) + deficitFitProb d m ε := by
@@ -95,21 +75,28 @@ private theorem pilot_bounds {d m : ℕ} (hd : 4 < d) (ε : ℝ) :
       measureReal_inter_add_sdiff (measurableSet_cappedFit d m)
     rw [← hc, add_sub_cancel_right]
     exact measureReal_mono fun _ h => CappedFit.hasEllipsoidFit h.2 hd
-  · have he : μ.real (A ∩ pilotSurplus d m (-ε)) + deficitFitProb d m ε = μ.real A :=
-      measureReal_inter_add_sdiff (measurableSet_pilotSurplus d m (-ε))
-    exact he.symm.le.trans (add_le_add_left (measureReal_mono Set.inter_subset_right) _)
+  · have hs : A ⊆ pilotSurplus d m (-ε) ∪ {v | HasEllipsoidFit v ∧ pilotSurplusRV v ≤ -ε} := by
+      intro v hv
+      rcases le_total (-ε) (pilotSurplusRV v) with h | h
+      · left
+        change lastBlockSize d + -ε * (d : ℝ) ≤ pilotDimension v
+        rw [pilotSurplusRV, le_div_iff₀ (by positivity : (0:ℝ) < d), le_sub_iff_add_le,
+          add_comm] at h
+        exact h
+      · exact Or.inr ⟨hv,h⟩
+    exact (measureReal_mono hs).trans (measureReal_union_le _ _)
 
 /-- Squeeze at fixed positive tolerance, then use continuity at zero.
-Paper: From a sign to the last fitting prefix, page 43. -/
-theorem fit_limit_of_pilot {m : ℕ → ℕ} {α : ℝ} (law : PilotLaw m α)
+Paper: Theorem 1.1. -/
+theorem fit_limit_of_pilot {m : ℕ → ℕ} {x : ℝ} (law : PilotLaw m x)
     (complete : PilotCompletion m) (exclude : PilotExclusion m) :
-    Tendsto (fun d => actualProb d (m d)) atTop (𝓝 (sectionProfile α)) := by
+    Tendsto (fun d => actualProb d (m d)) atTop (𝓝 (profile x)) := by
   have side : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
-  have cont : Continuous (fun ε : ℝ => sectionProfile (α - ε)) :=
-    continuous_sectionProfile.comp (continuous_const.sub continuous_id)
+  have cont : Continuous (fun ε : ℝ => profile (x - ε)) :=
+    continuous_profile.comp (continuous_const.sub continuous_id)
   refine tendsto_order.2 ⟨?_, ?_⟩
   · intro b hb
-    have near : ∀ᶠ ε in 𝓝[>] (0 : ℝ), b < sectionProfile (α - ε) :=
+    have near : ∀ᶠ ε in 𝓝[>] (0 : ℝ), b < profile (x - ε) :=
       cont.continuousAt.continuousWithinAt.tendsto.eventually_const_lt (by simpa using hb)
     obtain ⟨ε, he, hb'⟩ := (side.and near).exists
     have ht := (law ε).sub (complete ε he)
@@ -117,7 +104,7 @@ theorem fit_limit_of_pilot {m : ℕ → ℕ} {α : ℝ} (law : PilotLaw m α)
     filter_upwards [ht.eventually_const_lt hb', eventually_gt_atTop (4 : ℕ)] with d h hd
     exact h.trans_le (pilot_bounds hd ε).1
   · intro b hb
-    have near : ∀ᶠ ε in 𝓝[>] (0 : ℝ), sectionProfile (α - -ε) < b :=
+    have near : ∀ᶠ ε in 𝓝[>] (0 : ℝ), profile (x - -ε) < b :=
       (cont.comp continuous_neg).continuousAt.continuousWithinAt.tendsto.eventually_lt_const
         (by simpa using hb)
     obtain ⟨ε, he, hb'⟩ := (side.and near).exists

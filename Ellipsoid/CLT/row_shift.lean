@@ -234,7 +234,7 @@ open Filter
 
 /-- Reduction of both truncated row estimates to the shifted trace
 tests, with the length and operator bounds proved above.
-Paper: Successive sections, Section 4, equation (7). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem truncatedEstimate_of_traces {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
     (ht : ∀ᶠ d in atTop, ∀ l < pilotCount d (m d), ∀ v : Fin (m d) → Fin d → ℝ,
       |offset l v| ≤ band d → ShiftedTraces (prefixCone v l)) :

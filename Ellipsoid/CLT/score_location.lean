@@ -20,9 +20,8 @@ theorem deficit_small (h : Large d) (hv : |pilotSurplusRV v| ≤ log d) (hx : |x
     |levelDeficit v x| ≤ 2*log d := by
   have ha : x^2 ≤ 1 := by rw [← sq_abs];exact pow_le_one₀ (abs_nonneg _) hx
   apply (abs_add_le _ _).trans
-  rw [abs_neg,abs_of_nonneg (mul_nonneg (div_nonneg kappa_pos.le
-    (show (0:ℝ) ≤ 4 by norm_num)) (sq_nonneg _))]
-  linarith only [mul_le_mul_of_nonneg_left ha kappa_pos.le,hv,h.big,kappa_lt_one_fifth]
+  rw [abs_neg,abs_of_nonneg (mul_nonneg levelPrice_pos.le (sq_nonneg _))]
+  linarith only [mul_le_mul_of_nonneg_left ha levelPrice_pos.le,hv,h.big,levelPrice_lt]
 
 def Close (d : ℕ) (δ : ℝ) := |(lastBlockSize d:ℝ)-δ| ≤ 3*d*log d
 

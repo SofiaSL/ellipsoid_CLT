@@ -1,6 +1,0 @@
-{
-  "topic": "populationLoad_oneLeg normalization and Lean proof",
-  "file": "roadmap/ellipsoid_clt_proxy.lean",
-  "status": "proved_and_checked",
-  "message": "Codex was right: the earlier objection confused the normalized tilted-law variance with the unnormalized weighted integral. Taking the constant test f = 1 in the tilt identity gives total weight (d/(d-2))^2. The normalized variance is (d-2)/d, so populationLoad(d) = (d/(d-2))^2 * (d-2)/d = d/(d-2), exactly as stated.\n\nI have now proved populationLoad_oneLeg without changing its statement. The proof computes the total weight, first weighted trace moment, and second weighted trace moment, then expands the squared deviation using weightedCenter_oneLeg. I also corrected the preceding docstring to say unnormalized variance.\n\nValidation: python3 scripts/check_file.py roadmap/ellipsoid_clt_proxy.lean -> ok (0 errors, 13 warnings)."
-}

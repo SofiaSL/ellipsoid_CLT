@@ -1404,142 +1404,145 @@ normals has the law of our $G$. This gives the asserted variance.
 
 \subsection{One comparison for two orders of play}\label{sec:p33}
 
-For $n\le d^2$, take mutually independent $g_i\sim\mathcal N(0,I_d)$ and
-$\Gamma_i\sim\GOE_d$ for $i\in[n]$. Put $A_i=A_i(0)=(g_i g_i^\top-I_d)/\sqrt2$
+For $n\le d^2$, take mutually independent $g_r\sim\mathcal N(0,I_d)$ and
+$\Gamma_r\sim\GOE_d$ for $r\in[n]$. Put $A_r=A_r(0)=(g_r g_r^\top-I_d)/\sqrt2$
 and write the two measurement maps as
 \[
- (\mathcal A X)_i=\langle A_i,X\rangle,\qquad
- (\mathcal G X)_i=\langle\Gamma_i,X\rangle .
+ (\mathcal A X)_r=\sprod{A_r}X,\qquad
+ (\mathcal G X)_r=\sprod{\Gamma_r}X .
 \]
-Call the scalar expression optimized over $X$ and $y$ the payoff,
-and the minimum of maxima the game value. The comparison below holds
-in either order of play. We allow a fixed term in the payoff
-so that we can hold one part of a matrix or weight vector fixed while
-comparing the measurements on the other part.
+For escape we choose the matrix first and let the weights respond.
+For separation we choose the weights first and let the matrix respond.
+In both games the payoff has the form
+$y\cdot\mathcal A X+\psi(X,y)$, where the offset $\psi$ can account for
+measurements already revealed. We will compare the expected value of
+each game with its GOE counterpart. In fact both $X$ and $y$ can depend
+on the pair of strategies.
 
-Let $\mathcal X,\mathcal Y$ be compact subsets of the respective unit
-balls, with $\|X\|_{\op}\le \Lambda/\sqrt d$ and $\|y\|_\infty\le b$.
-Take $\mathsf v(\mathcal A)$ to be either $\min_X\max_y$ or $\min_y\max_X$ of
-$y\cdot(\mathcal A X+\boldsymbol\eta)$ for a fixed vector $\boldsymbol\eta$, the additive offset in the
-measurement vector. More generally we allow any fixed additive
-offset $\psi(X,y)$ in place of $y\cdot\boldsymbol\eta$.
-For finite sets with product
-cardinality $N$, and any $\lambda>0$,
-\[
- \boxed{|\E \mathsf v(\mathcal A)-\E \mathsf v(\mathcal G)|\le
- C\left(\frac{\log N}{\lambda}+
-       \frac{\lambda^2 \Lambda^3 b}{\sqrt d}\right).} \label{eq:original24}\tag{3}
-\]
-
-To differentiate these optimization values, replace each maximum by
-log-sum-exp and each minimum by its negative counterpart. Their
-derivatives are averages with normalized exponential probabilities,
-often called Gibbs weights. The key estimate uses one such probability
-distribution from the full payoff array for every row simultaneously.
+We first smooth the two extrema, replacing a maximum by
+$\lambda^{-1}\log\sum\exp(\lambda\,\cdot)$ and a minimum by its negative
+applied to the negated payoffs. The derivatives are averages with
+normalized exponential probabilities, called Gibbs weights. The key
+is to use the same weights for all measurement rows.
 
 \begin{lemma}[A common-weight bound for nested smooth extrema]
 \label{lem:common-gibbs-third}
-Let $\mathcal X\subset\mathbb S^d$ and $\mathcal Y\subset\mathbb R^n$
-be finite nonempty sets, and suppose that every $y\in\mathcal Y$ satisfies
-$\|y\|_2\le1$ and $\|y\|_\infty\le b$.
-For an array $u=(u_{iX})_{i\in[n],\,X\in\mathcal X}$, smooth either
-order of the two extrema of the payoffs
+Let $\mathcal I,\mathcal J$ be finite nonempty sets. For each
+$(i,j)\in\mathcal I\times\mathcal J$ fix $\psi_{ij}\in\mathbb R$ and
+$y_{ij}\in\mathbb R^n$ with $\|y_{ij}\|_2\le1$ and $\|y_{ij}\|_\infty\le b$.
+For a real array $u=(u_{r,ij})$, let $F(u)$ be the smooth minimum over $i$
+of the smooth maximum over $j$ of the payoffs
 \[
- \sum_{i\in[n]} y_i u_{iX}+\psi(X,y)
+ \sum_{r\in[n]} y_{ij,r}\,u_{r,ij}+\psi_{ij},
 \]
-with parameter $\lambda>0$. Here $\psi$ is any fixed real array, a smooth
-maximum means $\lambda^{-1}\log\sum\exp(\lambda\,\cdot)$, and a smooth
-minimum has the opposite signs. Write $F(u)$ for the resulting function.
-There is one probability distribution $\pi_u$ on pairs $(X,y)$, independent
-of the row index $i$, for which
+with parameter $\lambda>0$. Write $D_r$ for differentiation in row $r$
+and $\|\cdot\|_1$ for the sum of the absolute entries of a tensor.
+There is one probability distribution $\pi_u$ on strategy pairs such that
 \[
- \sum_{X,Y,Z\in\mathcal X}
- \left|\frac{\partial^3F}
- {\partial u_{iX}\partial u_{iY}\partial u_{iZ}}\right|
- \le 28\lambda^2\,\mathbb E_{\pi_u}|y_i|^3.
+ \|D_r^3 F(u)\|_1\le 24\lambda^2\E_{\pi_u}|y_{ij,r}|^3
+ \quad(r\in[n]),\qquad
+ \sum_{r\in[n]}\|D_r^3 F(u)\|_1\le24\lambda^2b .
 \]
-Consequently the sum of the left-hand side over all rows is at most
-$28\lambda^2b$.
+The same bounds hold with the extrema reversed.
 \end{lemma}
-
 \begin{proof}
-Use a smooth outer minimum and inner maximum. Denote their weights
-by $p_j$ and $q_{k\mid j}$, respectively, so the joint law of the two
-choices is $\pi_u(j,k)=p_jq_{k\mid j}$. This works with either $X$ or
-$y$ as the outer index. For the derivative $D_i$ in row $i$ let
-$a=y_i e_X$ be the gradient of a single payoff, where $e_X$ is the
-coordinate vector at $X$. Put $\mu_j=\E[a\mid j]$ and $\mu=\E a$ under
-$\pi_u$. Differentiating the weights gives
+Denote the outer and inner weights by $p_i$ and $q_{j\mid i}$,
+respectively, so that $\pi_u(i,j)=p_iq_{j\mid i}$. Fix a row $r$.
+The gradient of a single payoff in this row is $a=y_{ij,r}e_{ij}$,
+where $e_{ij}$ is the coordinate vector at $(i,j)$. Put
+$\mu_i=\E[a\mid i]$ and $\mu=\E a$ under $\pi_u$.
+Differentiating the weights gives
 \[
- \lambda^{-1}D_i\log p_j=\mu-\mu_j,\qquad
- \lambda^{-1}D_i\log q_{k\mid j}=a-\mu_j .
+ \lambda^{-1}D_r\log p_i=\mu-\mu_i,\qquad
+ \lambda^{-1}D_r\log q_{j\mid i}=a-\mu_i .
 \]
-Thus $D_i F=\mu$ and
+Thus $D_r F=\mu$ and
 \[
- \lambda^{-1}D_i^2F
-   =\E a^{\otimes2}-2\E\mu_j^{\otimes2}+\mu^{\otimes2}.
+ \lambda^{-1}D_r^2F
+   =\E a^{\otimes2}-2\E\mu_i^{\otimes2}+\mu^{\otimes2}.
 \]
 Represent the three tensors by $\E[a_1\otimes a_2]$ using, respectively,
-one draw twice, two conditionally independent draws sharing $j$, and
+one draw twice, two conditionally independent draws sharing $i$, and
 two independent draws. The gradients of the log probabilities divided
 by $\lambda$ are, in order,
 \[
- a-2\mu_j+\mu,\qquad
- a_1+a_2-3\mu_j+\mu,\qquad
- \sum_{\ell=1}^2(a_\ell-2\mu_{j_\ell}+\mu).
+ a-2\mu_i+\mu,\qquad
+ a_1+a_2-3\mu_i+\mu,\qquad
+ \sum_{\ell=1}^2(a_\ell-2\mu_{i_\ell}+\mu).
 \]
 Differentiating once more inserts these vectors into the third
-tensor slot with a factor $\lambda$. Each individual vector $a_\ell$,
-$\mu_{j_\ell}$ or $\mu$ has expected cubed $\ell^1$ norm at most
-$\E_{\pi_u}|y_i|^3$ by conditional Jensen. The sum of absolute entries
-of a simple tensor is the product of the $\ell^1$ norms. H\"older
-therefore bounds the sum for $D_i^3F$ by
-$(4+2\cdot6+8)\lambda^2\E_{\pi_u}|y_i|^3$. Reversing both extrema
-amounts to negating the payoffs and the result and gives the same bound.
-The law $\pi_u$ is common to all rows, so summing before taking a
-supremum costs only $\E_{\pi_u}\sum_i|y_i|^3\le b$ in the moment factor.
+tensor slot with a factor $\lambda$. Each $a_\ell$, $\mu_{i_\ell}$
+or $\mu$ has expected cubed $\ell^1$ norm at most
+$\E_{\pi_u}|y_{ij,r}|^3$ by conditional Jensen. The $\ell^1$ norm of
+a simple tensor is the product of the $\ell^1$ norms of its factors.
+H\"older therefore bounds $\|D_r^3 F(u)\|_1$ by
+$(4+2\cdot6+8)\lambda^2\E_{\pi_u}|y_{ij,r}|^3$.
+Since $\pi_u$ is common to all rows, we can sum inside the expectation
+and use $\sum_r|y_{ij,r}|^3\le\|y_{ij}\|_\infty\|y_{ij}\|_2^2\le b$.
+Negating the payoffs and the result reverses both extrema.
 \end{proof}
 
-\begin{proposition}[Rank-one to GOE comparison for both orders]
+\begin{proposition}[Rank-one to GOE comparison for finite games]
 \label{prop:rank-one-minimax-detail}
-In Lemma~\ref{lem:common-gibbs-third} assume also that
-$\|X\|_{\mathrm{op}}\le \Lambda/\sqrt d$ for every $X\in\mathcal X$, and that
-$n\le d^2$. Take mutually independent $g_i\sim\mathcal N(0,I_d)$ and
-$\Gamma_i\sim\GOE_d$ for $i\in[n]$. Use the maps $\mathcal A,\mathcal G$ above.
-For either order of the two extrema, let $\mathsf v(\mathcal A)$ be the unsmoothed value
-of the payoffs in Lemma~\ref{lem:common-gibbs-third} at
-$u_{iX}=\langle A_i,X\rangle$, and define $\mathsf v(\mathcal G)$ in the same way.
-Writing $N=|\mathcal X||\mathcal Y|$, one has
+Let $\mathcal I,\mathcal J$ be finite nonempty sets. For each pair $(i,j)$
+fix $X_{ij}\in\mathbb S^d$, $y_{ij}\in\mathbb R^n$ and $\psi_{ij}\in\mathbb R$
+with
 \[
- |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|
- \le C\left(\frac{\log N}{\lambda}
-                   +\frac{\lambda^2\Lambda^3b}{\sqrt d}\right).
+ \|X_{ij}\|_{\op}\le\Lambda/\sqrt d,\qquad
+ \|y_{ij}\|_2\le1,\qquad \|y_{ij}\|_\infty\le b .
 \]
+For a measurement map $\mathcal B:\mathbb S^d\to\mathbb R^n$ put
+\[
+ \mathsf v(\mathcal B)=\min_{i\in\mathcal I}\max_{j\in\mathcal J}
+ \big\{y_{ij}\cdot\mathcal B X_{ij}+\psi_{ij}\big\}.
+\]
+Take $n\le d^2$ and the rank-one and GOE maps $\mathcal A,\mathcal G$
+above. Writing $N=|\mathcal I||\mathcal J|$, for every $\lambda>0$ we have
+\[
+ \boxed{|\E\mathsf v(\mathcal A)-\E\mathsf v(\mathcal G)|
+ \le \frac{\log N}{\lambda}
+       +C\frac{\lambda^2\Lambda^3b}{\sqrt d}.} \label{eq:original24}\tag{3}
+\]
+The same estimate holds with either order of play.
 \end{proposition}
-
 \begin{proof}
-Apply Misiakiewicz--Wen \cite[Lemma~3.9, (60)]{MW26} to the function
-$\Phi$ of symmetric matrix rows $B=(B_i)_{i\in[n]}$ given by
+For matrix rows $B=(B_r)_{r\in[n]}$ put
 \[
- \Phi(B)=F\big((\sprod{B_i}{\sqrt{d/2}\,X})_{i,X}\big).
+ \Phi(B)=F\big((\sprod{B_r}{\sqrt{d/2}\,X_{ij}})_{r,ij}\big)
 \]
-Their rows $W_i=(g_i g_i^\top-I_d)/\sqrt d$ give our rank-one payoffs,
-and their Gaussian rows have law $\sqrt{2/d}\,\Gamma_i$, giving our
+with $F$ as in Lemma~\ref{lem:common-gibbs-third}.
+Apply Misiakiewicz--Wen \cite[Lemma~3.9, (60)]{MW26} to $\Phi$.
+Their rows $W_r=(g_r g_r^\top-I_d)/\sqrt d$ give our rank-one payoffs,
+and their Gaussian rows have law $\sqrt{2/d}\,\Gamma_r$, giving our
 GOE payoffs. Finite smooth extrema of affine functions have bounded
 first three derivatives, since all slopes are bounded and all Gibbs
 weights lie in $[0,1]$. As $n\le d^2$, their bound on the difference of
 the two expectations of $\Phi$ is
 \[
- \frac C{\sqrt d}\sup_B\sum_i\|D_i^3\Phi(B)\|_{\pi,\op}.
+ \frac C{\sqrt d}\sup_B\sum_r\|D_r^3\Phi(B)\|_{\pi,\op}.
 \]
 The projective tensor norm here is bounded by the sum of products
 of operator norms in any simple-tensor decomposition. The chain rule
-replaces each coordinate vector $e_X$ in the row derivative of $F$ by
-$\sqrt{d/2}\,X$, of operator norm at most $\Lambda/\sqrt2$.
+replaces each coordinate vector $e_{ij}$ in the row derivative of $F$ by
+$\sqrt{d/2}\,X_{ij}$, of operator norm at most $\Lambda/\sqrt2$.
 Lemma~\ref{lem:common-gibbs-third} therefore bounds the supremum
-by $28\lambda^2b(\Lambda/\sqrt2)^3$. Removing the smoothing costs at
-most $\log N/\lambda$ for each game, proving the claim.
+by $24\lambda^2b(\Lambda/\sqrt2)^3$.
+
+Smoothing the inner maximum increases each value by at most
+$\log|\mathcal J|/\lambda$. Smoothing the outer minimum decreases the
+result by at most $\log|\mathcal I|/\lambda$. Thus for either measurement
+map the smoothed value minus the original value lies in the same interval
+$[-\log|\mathcal I|/\lambda,\log|\mathcal J|/\lambda]$.
+Its length is $\log N/\lambda$, giving \eqref{eq:original24}.
+Transposing the array exchanges the players and negating the payoffs
+reverses the extrema.
 \end{proof}
+
+\lead{The two orders of play}
+For escape take $X_{ij}=X_i$ and $y_{ij}=y_j$.
+For separation take $X_{ij}=X_j$ and $y_{ij}=y_i$.
+In either case a fixed shift $\boldsymbol\eta$ in the measurement vector
+contributes $\psi_{ij}=y_{ij}\cdot\boldsymbol\eta$.
 
 \subsection{The Gaussian game and its fluctuations}\label{sec:p34}
 
@@ -2262,13 +2265,92 @@ study its projections after many cuts.
 \section{The size of the next doll}\label{sec:single}
 How much statistical dimension does one equation remove? We express
 the mean loss as an integral of the speed at which the projection
-energy decreases along a line. Its expansion gives the drift at level
-$a$. The error depends on traces of products of the probe matrix and
-its projection, called mixed traces. We verify the required bounds for
+energy decreases along a line. For a Gaussian normal we can evaluate
+the integral exactly. For rank-one measurements its expansion gives
+the drift at level $a$. The error depends on traces of products of the
+probe matrix and its projection, called mixed traces. We verify the required bounds for
 the random cones in Section~\ref{sec:random}.
 
 \subsection{One new equation at any fixed trace level}\label{sec:p7}
 
+\begin{proposition}[A Gaussian cut]\label{prop:gaussian-cut}
+Let $K$ be a closed convex cone in a finite-dimensional real Hilbert
+space and let $G,A$ be independent standard Gaussian vectors. Put
+\[
+ K_A=K\cap A^\perp,\qquad Q_K(G)=\|\Pi_KG\|^2,\qquad
+ p_K=\Pp\{Q_K(G)=0\}.
+\]
+Write $\delta(K)=\E_G Q_K(G)$ and $L_K(t)=\E_G e^{-tQ_K(G)}$ for $t\ge0$. Then
+\[
+ \boxed{\E_A L_{K_A}(t)-p_K
+       =\sqrt{1+2t}\,\big(L_K(t)-p_K\big).}
+\]
+In particular,
+\[
+ \boxed{\E_A\delta(K_A)=\delta(K)-1+p_K.}
+\]
+Writing $V(K)=\Var_G Q_K(G)$, we also have
+\[
+ \E_A V(K_A)+\Var_A\delta(K_A)
+ =V(K)-2\delta(K)p_K-(1-p_K)(2-p_K).
+\]
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{cor:cut-residual},
+\[
+ Q_{K_A}(G)=\inf_{u\in\R}Q_K(G+uA).
+\]
+The function $u\mapsto Q_K(G+uA)$ is convex, being the square of a
+nonnegative support function along a line. Its derivative is
+$2\sprod A{\Pi_K(G+uA)}$ by
+Corollary~\ref{cor:projection-concentration}. At most one of the two rays
+from $G$ decreases in energy. Integrate the increase of $e^{-tQ_K}$
+along that ray up to the minimum, taking a limit if the infimum is
+unattained. By symmetry of $A$ and Tonelli's theorem,
+\[
+ \E_A L_{K_A}(t)-L_K(t)
+ =4t\int_0^\infty\E\!\left[
+ e^{-tQ_K(G+uA)}\big(-\sprod A{\Pi_K(G+uA)}\big)_+\right]du .
+\]
+For each $u$ rotate the two Gaussian vectors by setting
+\[
+ X=\frac{G+uA}{\sqrt{1+u^2}},\qquad Y=\frac{A-uG}{\sqrt{1+u^2}}.
+\]
+They remain independent standard Gaussians. Conditional on $X$, put
+$R=\|\Pi_KX\|$. By homogeneity and $\sprod X{\Pi_KX}=R^2$,
+\[
+ Q_K(G+uA)=(1+u^2)R^2,\qquad
+ \sprod A{\Pi_K(G+uA)}=uR^2+\sprod Y{\Pi_KX}.
+\]
+The last inner product has law $RZ$ for $Z\sim\mathcal N(0,1)$.
+The contribution at $R=0$ vanishes. For $R>0$ change variables to
+$s=uR$, giving
+\[
+ \E_A L_{K_A}(t)-L_K(t)
+ =\big(L_K(t)-p_K\big)
+ \underbrace{4t\int_0^\infty e^{-ts^2}\E_Z(Z-s)_+\,ds}_{c(t)}.
+\]
+The factor $c(t)$ is independent of the cone. Taking $K=\R$ gives
+$K_A=\{0\}$ almost surely, $p_K=0$ and $L_K(t)=(1+2t)^{-1/2}$.
+Hence $c(t)=\sqrt{1+2t}-1$.
+
+Both energies are bounded by $\|G\|^2$, so we can differentiate twice
+at zero. The first derivative gives the mean identity and the second gives
+\[
+ \E_{A,G}Q_{K_A}(G)^2=\E_G Q_K(G)^2-2\delta(K)-(1-p_K).
+\]
+Subtracting $(\E_A\delta(K_A))^2$ and using total variance proves the claim.
+\end{proof}
+
+\lead{What a Gaussian cut costs}
+Corollary~\ref{cor:projection-concentration} gives
+$p_K\le e^{-(\delta(K)-1)_+/2}$. Thus for large statistical dimension
+a Gaussian cut costs one unit of mean and two units of total variance
+up to exponentially small errors. The rank-one cuts will have the same
+leading costs. The correction to the mean accumulates over the sample
+and shifts the fitting threshold.
+
+\secname{The rank-one equation}
 Condition on the rows already exposed, so the remaining closed convex
 cone $K\subset\mathbb S^d$ is fixed. Take a bounded trace level $a$.
 Let $G\sim\GOE_d$ and $g\sim\mathcal N(0,I_d)$ be independent. Write
@@ -3821,8 +3903,12 @@ deterministic, but its projection energy fluctuates with the GOE probe.
 As we cut the cone, the energy left in the probe becomes smaller and
 the centered losses in \eqref{eq:first-block} accumulate. We will add
 the conditional variance of the remaining energy to the sum of the
-conditional variances of the losses. In the interior of the first block
-the sum drops by two per cut in conditional expectation to leading order.
+conditional variances of the losses. For a Gaussian cut,
+Proposition~\ref{prop:gaussian-cut} gives the expected change in this
+sum, since the loss of statistical dimension and the new statistical
+dimension have the same conditional variance. For a rank-one cut in
+the interior of the first block we will recover the same leading drop
+of two in conditional expectation.
 
 To compare two levels, we need the same calculation for the covariance
 of two cones cut by the same row. We use the same probe at both levels.
@@ -7069,19 +7155,20 @@ $n$, $m_n^{\rm sc}$ & Power of the probe and corresponding variance-one semicirc
 $s$, $\varepsilon$, $c_\varepsilon$ & Operator norm excess above two, fixed tolerance for the initial cap and the resulting concentration exponent constant.\\
 $Q=Q_{\mathbb S_+^d}(G)$ & Energy $\Vert G_+\Vert_F^2$ before imposing the initial cap.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.3.3}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}3.3\quad One comparison for two orders of play}}\\*
-$n,i$, $A_i=A_i(0)$, $\Gamma_i$ & Number of rows, row index, centered rank-one row and independent GOE matrix.\\
-$\mathcal A,\mathcal G$ & Maps sending $X$ to the vectors of Frobenius pairings with the $A_i$ or the $\Gamma_i$.\\
-$\mathcal X,\mathcal Y$, $X,Y,Z$, $y$ & Matrix and vector strategy sets, matrix indices in $\mathcal X$ and the weight vector in $\mathcal Y$.\\
-$\Lambda,b$ & Bounds $\sqrt d\,\Vert X\Vert_{\mathrm{op}}\le\Lambda$ and $\Vert y\Vert_\infty\le b$.\\
-$\boldsymbol\eta$, $\psi(X,y)$ & Additive measurement offset and general deterministic offset in the scalar payoff.\\
-$\mathsf v(\mathcal A),\mathsf v(\mathcal G)$ & Unsmoothed game values for the same choice of which variable is minimized first.\\
-$N,\lambda$ & Product of the two finite cardinalities and smoothing parameter for the extrema.\\
-$u=(u_{iX})$, $F(u)$ & Array of measurements and the nested smooth extremum of the payoffs.\\
-$j,k$, $p_j$, $q_{k\mid j}$, $\pi_u$ & Outer and inner choices, outer and conditional inner probabilities, and joint Gibbs law formed using the full array.\\
-$a$, $\mu_j$, $\mu$ & Row derivative $y_i e_X$ of a payoff, its mean conditional on the outer label, and its full mean.\\
-$W_i$, $\Phi$, $D_i$ & Matrix row $(g_i g_i^\top-I_d)/\sqrt d$, smooth game as a function of the rows, and differentiation in row $i$.\\
+$n,r$, $A_r=A_r(0)$, $\Gamma_r$ & Number of rows, row index, centered rank-one row and independent GOE matrix.\\
+$\mathcal A,\mathcal G,\mathcal B$ & Rank-one and GOE measurement maps, and a general measurement map.\\
+$\mathcal I,\mathcal J$, $i,j$ & Finite strategy sets and the two players' choices.\\
+$X_{ij}$, $y_{ij}$, $\psi_{ij}$ & Matrix, weight vector and deterministic offset for a pair of strategies. A measurement shift $\boldsymbol\eta$ contributes $y_{ij}\cdot\boldsymbol\eta$.\\
+$\Lambda,b$ & Bounds on $\sqrt d\,\Vert X_{ij}\Vert_{\mathrm{op}}$ and $\Vert y_{ij}\Vert_\infty$.\\
+$\mathsf v(\mathcal A),\mathsf v(\mathcal G)$ & Unsmoothed game values for the same order of play.\\
+$N,\lambda$ & Number of strategy pairs and smoothing parameter for the extrema.\\
+$u=(u_{r,ij})$, $F(u)$ & Array of measurements and the nested smooth extremum of the payoffs.\\
+$p_i$, $q_{j\mid i}$, $\pi_u$ & Outer and conditional inner probabilities and their joint Gibbs law.\\
+$a$, $\mu_i$, $\mu$ & Row derivative $y_{ij,r}e_{ij}$ of a payoff, its mean conditional on the outer label, and its full mean.\\
+$W_r$, $\Phi$, $D_r$ & Matrix row $(g_r g_r^\top-I_d)/\sqrt d$, smooth game as a function of the rows, and differentiation in row $r$.\\
 $\otimes$, $\|\cdot\|_{\pi,\op}$ & Tensor product and projective tensor norm formed with the matrix operator norm.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.3.4}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}3.4\quad The Gaussian game and its fluctuations}}\\*
+$\mathcal X,\mathcal Y$, $X,y$ & Compact sets of matrix and vector strategies, and a choice from each set.\\
 $\mathsf P_{ij},\mathsf Q_{ij}$, $\psi_{ij}$ & Centered comparison arrays and common offsets, indexed by the outer choice $i$ and inner choice $j$. A second inner choice is denoted by $k$.\\
 $t-\psi_{ij}$ & Thresholds in the Gaussian array comparison.\\
 $\mathcal U,\mathcal V$, $p,q$ & Compact index sets and their Euclidean ambient dimensions.\\

@@ -156,7 +156,7 @@ private theorem product_rate_aux (hd : 0 < d) (hN : 1 ≤ N) (hl : (N:ℝ)^5 ≤
         constructor <;> linarith only [ha,hb,hc,hd',he₁,he₂]
 
 /-- A uniform quantitative estimate on arbitrary products of traces.
-Paper: Successive sections, Section 2, scalar estimate in (4). -/
+Paper: Lemma 3.2 (quantitative bound for products of traces). -/
 theorem product_rate (hd : 0 < d) (hN : 1 ≤ N) (hl : (N:ℝ)^5 ≤ d)
     (L : List ℕ) (hw : L.sum + L.length ≤ N) :
     |expect d (M d L)-reference L| ≤ (N:ℝ)/d * productBound L :=

@@ -1,7 +1,7 @@
 # Reading fitting probabilities from the CLT
 
 Let $N_d$ be the [fitting threshold](results.md) of an infinite sequence
-of independent Gaussian points.
+of independent standard Gaussian points.
 Theorem 1.1 of the [machinascript](../ellipsoid_blueprint/machinascript.pdf)
 gives the limit
 
@@ -24,9 +24,9 @@ $$
 p_d(m)=\Pr(\text{a fit exists for }m\text{ points})=\Pr(N_d\ge m).
 $$
 
-The formal lemma [`tail_lastFit`](../Ellipsoid/CLT/threshold.lean) applies within
-the finite sample of the [challenge](../challenge.lean). Its threshold
-equals $N_d$ almost surely.
+Lean proves the [event equivalence](../Ellipsoid/CLT/infinite_sample.lean)
+almost surely for all $m$ at once. The resulting probability identity
+`tail_infiniteLastFit` applies to every sample size.
 
 ## Fixed and diverging offsets
 
@@ -36,8 +36,9 @@ $$
 x_d=\frac{d^2/4+(1/4-\kappa)d-m}{d}.
 $$
 
-Positive $x_d$ means fewer rows. If $x_d\to x\in\mathbb R$, then
-$m=d^2/4+(1/4-\kappa)d-xd+o(d)$ and
+Positive $x_d$ means fewer rows. Lean's [`CriticalScale m x`](../Ellipsoid/CLT/profile.lean)
+is the condition $x_d\to x\in\mathbb R$, or equivalently
+$m=d^2/4+(1/4-\kappa)d-xd+o(d)$. Then [`fitting_window`](../Ellipsoid/CLT.lean) gives
 
 $$
 p_d(m)=\Pr\!\left(\frac{N_d-d^2/4}{d}\ge\frac14-\kappa-x_d\right)
@@ -72,4 +73,7 @@ $$
 The extra point is needed even when $d^2/4+td$ is an integer. For this
 sample size $x_d\to1/4-\kappa-t$, so the right-hand side converges to
 $\Phi((t-1/4+\kappa)/\sigma)$. This recovers the CLT from the fitting
-probabilities, the direction used in the [formal proof](critical-clt.md).
+probabilities. Lean's [`threshold_cdf`](../Ellipsoid/CLT.lean) uses this
+argument in standard deviation units, with $t=1/4-\kappa+\sigma z$.
+The corresponding [`crossingIndex`](../Ellipsoid/CLT/profile.lean)
+has limiting offset $-\sigma z$, so the CDF tends to $\Phi(z)$.

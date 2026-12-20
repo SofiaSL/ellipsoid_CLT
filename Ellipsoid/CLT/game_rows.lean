@@ -24,7 +24,8 @@ def pay (w : I → J → ℝ) (a : I → J → Fin m → ℝ) (k : I → J → K
 variable [Fintype I] [Fintype J]
 variable (w : I → J → ℝ) (a : I → J → Fin m → ℝ) (k : I → J → K)
 
-/-- The third derivative cost of one row. -/
+/-- The third derivative bound for one row, averaged with the Gibbs
+weights of the full table of payoffs. -/
 def mass3 (β : ℝ) (b : Fin m → K → ℝ) (r : Fin m) :=
   24*β^2 * pairMean β (pay w a k b) (fun i j => |a i j r|^3)
 
@@ -51,9 +52,9 @@ variable [Nonempty I] [Nonempty J]
 
 /-- The same Gibbs law is used in every row. Summing before bounding
 the mean therefore incurs no factor depending on the number of rows.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Lemma 3.4. -/
 theorem mass3_sum {β ε : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1)
-    (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (hβ : 0 < β) (b : Fin m → K → ℝ) :
+    (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (b : Fin m → K → ℝ) :
     (∑ r, mass3 w a k β b r) ≤ 24*β^2*ε := by
   unfold mass3
   rw [← Finset.mul_sum,sum_pairMean]
@@ -107,7 +108,7 @@ variable [Nonempty K]
 
 /-- Both orders of the finite game use a single comparison. A partial
 row is affine, since all other rows contribute to its constant term.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Lemma 3.4. -/
 theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 < β) :
     RowTest (fun b => minmax β (pay w a k b)) (mass3 w a k β) (24*(1+β^2)) := by
   classical
@@ -126,7 +127,7 @@ theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 
   · intro b r
     rw [Real.norm_of_nonneg (mass3_nonneg _ _ _ _ _ _)]
     exact (Finset.single_le_sum (f:=mass3 w a k β b) (fun _ _ => mass3_nonneg _ _ _ _ _ _)
-      (Finset.mem_univ r)).trans ((mass3_sum w a k hn ha zero_le_one hβ b).trans (by linarith))
+      (Finset.mem_univ r)).trans ((mass3_sum w a k hn ha zero_le_one b).trans (by linarith))
   · intro b r
     let c (i : I) (j : J) := w i j + ∑ l ∈ Finset.univ.erase r, a i j l * b l (k i j)
     have hu (x : K → ℝ) : pay w a k (Function.update b r x) =
@@ -141,5 +142,15 @@ theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 
     · rw [hu,hf]
     · rw [mass3,hu]
       exact hm x
+
+/-- The row restrictions of a smooth finite game admit third derivative
+bounds whose sum is at most `24*β^2*ε` at every array. Taking `k i j = (i,j)`
+gives the full array of the paper. Repeated coordinates are allowed.
+Paper: Lemma 3.4. -/
+theorem common_weight_bound {β ε : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1)
+    (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (hβ : 0 < β) :
+    RowTest (fun b => minmax β (pay w a k b)) (mass3 w a k β) (24*(1+β^2)) ∧
+    ∀ b, (∑ r, mass3 w a k β b r) ≤ 24*β^2*ε :=
+  ⟨pay_rows w a k hn hβ, mass3_sum w a k hn he hε⟩
 
 end EllipsoidFitting.CriticalCLT.Separator.Soft

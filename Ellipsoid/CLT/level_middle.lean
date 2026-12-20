@@ -190,7 +190,7 @@ private theorem actual_gap {L u t : ℝ} (ha : |a| ≤ L)
 set_option maxRecDepth 16384 in
 /-- The mixed trace calculation bounds the whole signed correction on
 typical probes, uniformly until the late range.
-Paper: Successive sections, equation (15). -/
+Paper: Proposition 5.4 (related estimate). -/
 theorem middle_polynomial (a : ℝ) :
     ∀ᶠ d : ℕ in atTop, ∀ {m j : ℕ}, Middle d j →
       ∀ v : Fin m → Fin d → ℝ, history a v ∉ rare d m j → |offset j (history a v)| ≤ band d →

@@ -251,7 +251,7 @@ theorem pairedPart_integrable {T : ℝ} (hT : 0 ≤ T) :
 /-- Exact truncated conditional drift after translation of the Gaussian
 probe. In particular the Fourier estimates are applied with the fresh
 rank-one row already integrated out.
-Paper: Successive sections, Section 1, (3) truncated for the first half of (7). -/
+Paper: Lemma 4.3 (related estimate). -/
 theorem mean_loss_eq {T : ℝ} (hT : 0 ≤ T) :
     (∫ g, loss K T g ∂standardPointLaw d) =
       ∫ x, (∫ t in Ioc 0 T, pairedPart K x t) ∂stdGaussian (MatE d) := by
@@ -308,7 +308,7 @@ theorem pairedPart_rescale (hd : 0 < d) (x : MatE d) (hn : 0 < ‖K.proj x‖)
 
 /-- A common first-order correction on the two signs cancels after
 integration on the entire truncated interval.
-Paper: Successive sections, Section 4, first estimate in (7). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem pairedPart_drift (hd : 0 < d) (x : MatE d) (hn : 0 < ‖K.proj x‖)
     {T ε : ℝ} (hT : 0 < T) (P : ℝ → ℝ → ℂ) :
     let r := probeRadius K x

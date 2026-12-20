@@ -110,7 +110,7 @@ private theorem inverted (ha : |θ|+4 ≤ log d) (hp : 10^20 ≤ log d)
   field_simp
 
 /-- The signed inversion with the variance and polynomial drift retained.
-Paper: Uncapping, equation (U8). -/
+Paper: Lemma 5.21 (related estimate). -/
 theorem pairedPart_refined (ha : |θ|+4 ≤ log d) (hd : 4 ≤ d) (hp : 10^20 ≤ log d)
     (hl : (d:ℝ)*log d^890 ≤ K.dimension) (hk : (toMat (K.proj g)).IsHermitian)
     (hg : DirectionalPowers K g) (hpg : PurePowers g) (hw : Offset.CappedUnit w)

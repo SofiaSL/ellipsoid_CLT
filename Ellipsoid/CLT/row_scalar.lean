@@ -144,7 +144,7 @@ private theorem tilt_integrand (hd : 0 < d) (X G : Mat d) (T : ℝ) (z : ℂ) (g
 /-- Exact formula for the left side of the tilted transform expansion.
 The integral is over one independent standard normal, and its integrand
 is determined by the complex Gaussian determinant formula.
-Paper: Successive sections, Section 3, scalar-normal representation in (6). -/
+Paper: Lemma 4.4 (related estimate). -/
 theorem rowTilt_scalar (hd : 0 < d) (X G : Mat d) (T : ℝ) (z : ℂ)
     (h : (realPrecision X G T z).PosDef) :
     let q := rowScale d * T
@@ -173,7 +173,7 @@ private theorem precision_factor (A B L : Mat d) (b : Fin d → ℝ)
 /-- The loss in absolute value is the inverse fourth root of a real
 product. This form also applies when the imaginary part is arbitrarily
 large in the Fourier inversion integral.
-Paper: Successive sections, Section 3, determinant factor for the Fourier tail. -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem gaussianTransform_damping {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian) :
     ∃ (L : Mat d) (b : Fin d → ℝ), L.det ≠ 0 ∧ Lᵀ * A * L = 1 ∧
       Lᵀ * B * L = diagonal b ∧

@@ -45,7 +45,18 @@ run_cmd do
       for i in [r.range.pos.line:r.range.endPos.line + 1] do
         lines := lines.insert (mod, i)
     pending := decl.getUsedConstantsAsSet.toList ++ pending
-  for name in [``ellipsoid_threshold_CLT, ``fit_limit_of_pilot, ``Offset.ScoreTest.excludes,
+  for name in [``ellipsoid_threshold_CLT, ``infinite_threshold_CLT, ``map_infiniteLastFit,
+      ``tail_infiniteLastFit, ``fitting_window, ``fit_limit_of_pilot, ``surplus_CLT,
+      ``PilotWidth.surplus_of_centered_losses, ``PilotWidth.surplus_approximation,
+      ``PilotWidth.loss_drift, ``PilotWidth.centered_loss_CLT, ``PilotWidth.predictable_variance,
+      ``PilotWidth.four_variance_limit, ``PilotWidth.diagonal_transport,
+      ``PilotWidth.four_bracket, ``PilotWidth.terminal_variance, ``SectionCone.nested_variance,
+      ``PilotWidth.testCF_transport, ``PilotWidth.testCF_concentration, ``PilotWidth.stopped_errors,
+      ``CenteredLoss.gaussian_limit, ``CenteredLoss.Row.compensated, ``CenteredLoss.Adapted.row,
+      ``pilotCompletion, ``pilotExclusion, ``Offset.ScoreTest.excludes,
+      ``Separator.Soft.common_weight_bound, ``AngularCoefficient.gaussian_mean_eq,
+      ``AngularCoefficient.gaussian_mean_eq_drift,
+      ``SectionCone.laplace_step, ``SectionCone.characteristic_step,
       ``RowVariation.monomial_weight, ``GOE.Mixed.scalar_exact, ``Level.scalarGap_trace,
       ``Level.invert_window, ``Level.weightedMean_scalar, ``Level.weightedMean_bound,
       ``Level.late_scalar, ``Level.Free.late_scalar, ``PilotWidth.Late.Control.scalar_bound,
@@ -57,8 +68,12 @@ run_cmd do
       ``Level.Joint.close, ``Spectral.binMean_jensen, ``Spectral.support_fine,
       ``Offset.Score.drift_cost_all_sizes] do
     unless visited.contains name do throwError "CLT proof does not use {name}"
+  for name in [``surplus_CLT_of_energy, ``pilotChar_limit, ``pilotStep] do
+    if visited.contains name then
+      throwError "Section 7 unexpectedly uses the alternative energy proof {name}"
   -- Each branch must use the common theorem. Merely importing it is insufficient.
   for (roots, shared) in [
+      ([``lastSeparator_of_not_cappedFit, ``Separator.exists_normalized], [``separator_after]),
       -- Check each conditional game before the second argument imports
       -- the first via the dual bound and the corrected cone's width.
       ([``Separator.Light.frozen_bound, ``Separator.frozen_bound],

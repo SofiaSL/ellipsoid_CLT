@@ -109,7 +109,7 @@ private theorem monomialMode_mul (j k : ℕ) (s : ℝ) :
   rw [mul_assoc]
 
 /-- A uniform Gaussian envelope, including the two uncanceled pole orders.
-Paper: A single scalar test for all mixed traces, page 12. -/
+Paper: Lemma 4.10 (Gaussian tail estimate for the polynomial terms). -/
 theorem monomialMode_tail {j k : ℕ} {s : ℝ} (hj : j ≤ 6) (hk : k ≤ 6) (hs : 1000 ≤ s) :
     ‖monomialMode j k s‖ ≤ Real.exp (-(s^2)/8) := by
   have hp : 0 < s := by linarith

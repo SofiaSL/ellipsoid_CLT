@@ -12,13 +12,13 @@ variable {m d : ℕ} {a ε : ℝ}
 
 /-- Error for the centered spectral comparison. The slope cost proportional
 to the absolute cubic moment enters later, only for the pilot directions.
-Paper: One comparison for both signs of support, equation (20). -/
+Paper: Proposition 6.1 (alternative spectral error bound). -/
 def spectralLoss (d : ℕ) (a : ℝ) (w : Fin m → ℝ) :=
   6*a*fourth (√d) w + cubic (√d) w ^ 2 + unitScale d ^ 2
 
 /-- The lower half of the signed support comparison. One loss works for all
 direction sets and all scalar shifts, including the completion and score tests.
-Paper: One comparison for both signs of support, equation (20). -/
+Paper: Proposition 6.1 (alternative lower support bound). -/
 def Inward (d : ℕ) (w : Fin m → ℝ) (C a : ℝ) : Prop :=
   ∃ x : ℝ, 0 ≤ x ∧ x ≤ 1 ∧ x ≤ C * spectralLoss d a w ∧
     ∀ (b : ℝ) {T : Set (MatE d)}, (∀ v ∈ T, ‖v‖ ≤ 1) → 0 ∈ T →

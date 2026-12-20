@@ -11,7 +11,7 @@ open PilotWidth (inverseWidth cutoffTime log_atTop)
 open PilotWidth.Shift (D)
 
 /-- One-sided conditional comparison for the free dimension.
-Paper: Removing the operator cap, equation (U8). -/
+Paper: Lemma 5.21 (related estimate). -/
 theorem driftEstimate (a : ℝ) : DriftEstimate a := by
   filter_upwards [log_atTop.eventually_ge_atTop (10^20),log_atTop.eventually_ge_atTop (|a|+4),
     log_atTop.eventually_ge_atTop (driftCost a),log_atTop.eventually_ge_atTop (2*Real.exp 2),

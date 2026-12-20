@@ -47,31 +47,26 @@ lake build EllipsoidFittingComparator
 lake env lean scripts/check_main_statements.lean
 ```
 
-The [statement check](../scripts/check_main_statements.lean) verifies the sample
-size, the fit on the first points, the center, scaling and variance. It prints the fitting
+The [statement check](../scripts/check_main_statements.lean) pins both Theorem 1.1 on
+the infinite standard Gaussian sample and the centered finite-sample theorem.
+It spells out the two sample laws, centers, scaling and variance, and checks
+the stopping rule for the finite sample. It prints the fitting
 predicate, Gaussian law and solution axioms. The [axiom audit](../scripts/check_axioms.lean)
 checks all declarations from the solution and its project imports, including
-private declarations. It rejects imports from the earlier proof and checks
-that the CLT depends on the midpoint, score, averaging and final probability
-arguments. It also checks that the Lean bounds for light tails and
+private declarations. It checks that the CLT uses the infinite-sample theorem,
+the surplus CLT, the Gaussian drift calculation, the midpoint, score,
+averaging and final probability arguments. For Section 7 it requires the
+predictable variance limit and the scalar martingale CLT in the proof
+of the threshold. A dependency on the older direct energy proof fails
+the audit. It also checks that the Lean bounds for light tails and
 exceptional weights use the same Gaussian game estimate and concentration
 inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The active source tree consists of the public pair, [main](../main.lean)
-and [Ellipsoid](../Ellipsoid/). The CLT-specific modules are in
-[CLT](../Ellipsoid/CLT/) and the supporting estimates in
-[Library](../Ellipsoid/Library/). In the full checkout the original modules remain available
-as separate targets. They define many of the same names, so run checks
-of those modules in a separate Lean process.
-
-The full checkout also supports checks on the earlier development.
-These commands use the archived tree and are separate from the CLT replay.
-
-```bash
-lake build roadmap.ellipsoid_clt
-lake env lean scripts/check_critical_clt.lean
-lake env lean scripts/check_angular_coefficient.lean
-```
+The solution imports [main](../main.lean), which links the public theorem
+to the standalone [Ellipsoid](../Ellipsoid/) tree. The CLT proof is in
+[CLT](../Ellipsoid/CLT/) and the supporting estimates are in
+[Library](../Ellipsoid/Library/). The earlier development and reusable results
+live in [Ellipsoid-formalization](https://github.com/SofiaSL/Ellipsoid-formalization).
 
 ## Rebuild the blueprint
 
@@ -80,14 +75,16 @@ served from `ellipsoid_blueprint/`. To build a complete copy from the CLT
 and its imports, run
 
 ```bash
-python3 scripts/replay_blueprint.py --clt
+python3 scripts/replay_blueprint.py
 python3 ellipsoid_blueprint/build.py --require-complete
 ```
 
-The replay checks the Lean declarations and records their dependencies
-and axioms in `audit.json`. It also builds `replay.zip` with the standalone
-Lean tree and manuscript. The second command checks the report against
-the current checkout and regenerates the static pages. The formal audit
+The replay builds both public files and checks the solution and its imports.
+It verifies that the solution imports every module under `Ellipsoid/`, directly
+or indirectly. The replay records the selected declarations, their dependencies
+and axioms in `audit.json` and packages the Lean tree and manuscript in
+`replay.zip`. The second command checks the report against the current checkout
+and regenerates the static pages. The formal audit
 covers Theorem 1.1. The paper graph also covers Section 8 and Appendix B.
 
 ### Editing the paper graph
@@ -111,8 +108,11 @@ prerequisite to a result that uses it.
   difference in formulation or proof. A declaration can support several
   results and a result can link to several declarations.
 - Add each selected declaration once to [catalog.json](../ellipsoid_blueprint/catalog.json).
-  The Lean replay checks this catalog and records the formal dependency graph
-  separately in `audit.json`. Kernel status applies to declarations.
+  The replay checks that the threshold proof depends on each selected
+  declaration by following the types and proof terms. For a separate
+  result outside this dependency graph, set `"additional": true`.
+  The replay checks these declarations for extra axioms too. It records
+  the dependencies among selected declarations in `audit.json`.
 
 Run `python3 ellipsoid_blueprint/build.py --require-complete`
 to preview changes to the paper graph using an existing replay. The build
@@ -131,7 +131,7 @@ follow named PDF destinations. Ordinary builds use the saved numbers.
 (cd ellipsoid_blueprint && latexmk -pdf machinascript.tex)
 python3 ellipsoid_blueprint/check_sections.py
 python3 ellipsoid_blueprint/build.py --sync-manuscript
-python3 scripts/replay_blueprint.py --clt
+python3 scripts/replay_blueprint.py
 ```
 
 The symbolic checks use SymPy. If the TikZ drawing changes, add
@@ -161,4 +161,4 @@ for checks that skip updating the download.
 - Use `python3 scripts/check_file.py --warnings solution.lean` to check one
   file against compiled imports. Rebuild after changing an imported module.
 - Regenerate the [module index](module-index.md) with `python3 scripts/module_index.py`.
-  The optional `--all` flag writes the full library index to `docs/module-index-all.md`.
+  Pass `--all` to list the entire `Ellipsoid/` tree with line counts in `docs/module-index-all.md`.

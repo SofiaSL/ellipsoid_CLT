@@ -191,7 +191,7 @@ theorem proxy_nonneg (p : Pair d) : 0 ≤ proxy K i s q p := by
     (integral_nonneg fun _ => piece_nonneg _ _ _ _ _ _)
 
 /-- The shifted truncated mean loss is the average of the paired transform.
-Paper: Successive sections, Section 6, equation (13). -/
+Paper: Lemma 5.8 (truncated loss identity). -/
 theorem mean_loss (hd : 0 < d) (hs : ∀ x ∈ K, (toMat x).IsHermitian) :
     Integrable (proxy K i s q) (law d) ∧
     (∫ g, J K i s q g ∂standardPointLaw d) = ∫ p, proxy K i s q p ∂law d := by

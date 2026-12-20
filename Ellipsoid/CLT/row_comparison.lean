@@ -121,8 +121,7 @@ private theorem absorb_error {D p u ε η A R B : ℝ}
   linear_combination 2*h1 + (3+2*u)*h2 + h3 + h4 + (η^3/D)*h5
 
 /-- The uniform bound after averaging allows all three regimes to use
-their own signed polynomial estimate. Paper: Successive sections,
-Section 6, equations (15)–(17). -/
+their own signed polynomial estimate. Paper: Corollary 5.13 (related estimate). -/
 theorem comparison_bound {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α) (u ε : ℝ)
     (hε : 0 < ε) :
     ∀ᶠ d in atTop, ∀ l < pilotCount d (m d), ∀ v : Fin (m d) → Fin d → ℝ,

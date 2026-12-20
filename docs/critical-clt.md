@@ -6,12 +6,10 @@ The notation and statement numbers in this guide follow the machinascript.
 The [Lean dependency guide](overview.md) explains differences in notation
 and proof structure.
 
-For an infinite sequence of independent Gaussian points, the fitting
-threshold $N_d$ is the largest $n\in\mathbb N$ for which the first $n$ points fit.
-It agrees almost surely with the [finite sample threshold](results.md).
-The proof of
-[`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) obtains its Gaussian
-law by calculating $\Pr(N_d\ge m)$ for integer sample sizes
+For independent standard Gaussian points $g_1,g_2,\ldots$ in
+$\mathbb R^d$, the fitting threshold $N_d$ is the largest $n\in\mathbb N$ for which the first
+$n$ points fit. Lean proves [`infinite_threshold_CLT`](../Ellipsoid/CLT.lean)
+by calculating $\Pr(N_d\ge m)$ for integer sample sizes
 
 $$
 m=\frac{d^2}{4}+\left(\frac14-\kappa\right)d-xd+o(d),\qquad
@@ -32,9 +30,10 @@ each fixed positive margin.
 
 ## Expose the first rows and reserve the rest
 
-Rescale Lean’s points to $g_i=\sqrt d\,v_i$. The fitting matrix absorbs the
-change of scale. Reserve $r=\lfloor d(\log d)^{\gamma_{\mathrm{res}}}\rfloor$ rows for a
-sufficiently large fixed $\gamma_{\mathrm{res}}$ and expose the first $m_0=m-r$. Increasing
+Reserve the last $r=\lfloor d(\log d)^{\gamma_{\mathrm{res}}}\rfloor$
+rows and expose the first $m_0=m-r$. Both sign tests use this same
+reserved block. The paper takes a sufficiently large fixed exponent,
+and Lean's [`lastBlockSize`](../Ellipsoid/CLT/pilot.lean) uses $1000$. Increasing
 $r/d$ keeps the accumulated error of the first $m_0$ cuts small. The last
 $r$ rows must still detect a change of order $d$ in the remaining
 dimension, so their support comparison needs relative error $o(h)$ for $h=d/r$.
@@ -87,6 +86,15 @@ only on an event of exponentially small probability. Lemma 3.3 uses
 McCoy and Tropp's variance formula to obtain
 $d^{-2}\operatorname{Var}_G Q_{K_0}(G)\to 1/4+4/\pi^2$.
 
+For comparison, a Gaussian hyperplane removes exactly
+$1-\mathbb P\{\Pi_KG=0\}$ units of statistical dimension on average.
+Proposition 4.1 obtains this by differentiating the
+[section identity](../Ellipsoid/CLT/section_transform.lean).
+Lean derives the [mean, second moment and total variance](../Ellipsoid/CLT/gaussian_section.lean)
+as supplementary results. The CLT uses the
+[characteristic function identity](../Ellipsoid/CLT/section_characteristic.lean)
+to compare the Gaussian and rank-one cuts.
+
 A fresh row $g$ cuts the cone by the hyperplane orthogonal to
 $A=A(a)=(gg^\top-c(a) I_d)/\sqrt2$. By Corollary 2.2 the new energy is
 
@@ -98,7 +106,7 @@ The loss is the decrease from $t=0$ to this infimum. Convexity
 means only one ray can give a strict decrease. Integrating the negative
 part of the derivative on both rays $A$ and $-A$ gives that loss. Pairing the rays in the
 [Fourier expansion](../Ellipsoid/CLT/fourier_correction.lean) cancels
-the odd correction. Lemma 4.1 gives a mean cost per row of
+the odd correction. Lemma 4.2 gives a mean cost per row of
 $1+2\mathfrak d(a)/d$ up to a controlled error, where
 
 $$
@@ -106,18 +114,22 @@ $$
         \left(\frac{88}{25}+(a-4)^2\right).
 $$
 
-The minimum is at $a=4$. A bounded coefficient error suffices for the
+In Lemma 4.10, [Gaussian integration](../Ellipsoid/CLT/gaussian_drift.lean)
+of the model polynomial gives the constant $88/25$. The square
+contributes $(a-4)^2+288/25$ and the remaining terms subtract eight,
+after factoring out $8/(9\pi^2)$. The minimum is at $a=4$.
+A bounded coefficient error suffices for the
 first few cuts. A rotation of two GOE probes controls the middle cuts,
 and four shifted supports control the late cuts. Together these give
 an $o(d)$ bound on the sum of absolute errors in the conditional means
 with high probability (Corollary 5.13).
-The initial statistical dimension is
+The full PSD cone has statistical dimension
 $\delta_d=d(d+1)/4$, so $(\delta_d-m)/d\to\kappa+x$.
 Since $m_0/d^2\to1/4$, the accumulated correction to the loss in units of
 $d$ is $2m_0\mathfrak d(4)/d^2\to\mathfrak d(4)/2=\kappa$.
 Subtracting this correction leaves $x$ as the mean of the Gaussian limit.
 
-To get the variance, let $Y_\ell=D_\ell-D_{\ell+1}$. Track the sum
+To get the variance in the machinascript, let $Y_\ell=D_\ell-D_{\ell+1}$. Track the sum
 of the variance left in the probe and the accumulated conditional
 variances of the losses. After $\ell$ cuts this sum is
 
@@ -134,29 +146,170 @@ Lemma 7.1 gives the Gaussian limit of the sum of centered losses
 divided by $d$. Together with the drift this
 proves $Z_d\Rightarrow\mathcal N(x,\sigma^2)$ (Proposition 1.2).
 
-### How the formal proof recovers the same variance
+### How Lean computes the predictable variance
 
-Lean uses [Gaussian interpolation](../Ellipsoid/CLT/gaussian_covariance.lean)
-to express the characteristic-function derivative in terms of gradient
-overlaps. [Mixed trace moments](../Ellipsoid/CLT/goe_words.lean) and
-a [Chebyshev expansion](../Ellipsoid/CLT/goe_chebyshev.lean) give the
-initial variance $4/\pi^2+1/4=\sigma^2+1/2$ for the centered projection
-energy divided by $d$. For a fixed frequency $u$, the logarithm of
-the multiplier $\varphi_d(u)$ in the one-row characteristic-function
-estimate is
+Lean uses the [covariance process](../Ellipsoid/CLT/covariance_transport.lean)
+of Proposition 5.16. On the diagonal,
 
 $$
--\frac{\mathrm i u}{d}+\frac{u^2-2\mathrm i u\mathfrak d(4)}{d^2}+O_u(d^{-3}).
+U_\ell(1)=\frac{C_\ell(1)+B_\ell}{d^2},\qquad
+C_\ell(1)=\operatorname{Var}_G Q_{K_\ell}(G),\qquad
+B_\ell=\sum_{k<\ell}\operatorname{Var}_k(Y_k).
 $$
 
-After $m_0$ rows, the real term in the exponent tends to $u^2/4$.
-This cancels $1/2$ of the initial variance parameter, leaving $\sigma^2$.
-[Stopping and summation](../Ellipsoid/CLT/summation.lean) control the
-total error.
-[Conditional concentration](../Ellipsoid/CLT/pilot_concentration.lean)
-allows $Q_{K_{m_0}}(G)$ to be replaced by $D_{m_0}$ on this scale.
-The resulting [pilot law](../Ellipsoid/CLT/rank_one_lower.lean) gives
-the upper-tail limits corresponding to Proposition 1.2.
+The [pilot bracket identity](../Ellipsoid/CLT/covariance_four.lean)
+identifies $B_\ell/d^2$ with the predictable variance of the centered
+sum in Section 7. For level four Lean proves [uniformly up to the reserve](../Ellipsoid/CLT/covariance_pilot.lean)
+that
+
+$$
+U_\ell(1)+2\ell/d^2=\sigma^2+1/2+o_{\mathbb P}(1).
+$$
+
+The proof of uniformity at level four uses two frequencies. Given the
+exposed rows, use a fresh GOE probe $G$ and form the
+[weighted characteristic function](../Ellipsoid/CLT/loss_frequency.lean)
+
+$$
+T_\ell(t)=e^{-t^2(B_\ell/2+\ell)/d^2}
+\mathbb E_G\exp\left(\mathrm i t\frac{Q_{K_\ell}(G)-D_\ell}{d}\right).
+$$
+
+The [initial energy CLT](../Ellipsoid/CLT/goe_limit.lean) gives the limits
+$c=\exp(-(\sigma^2+1/2)/2)$ and $c^4$ at frequencies one and two.
+A [one-cut estimate](../Ellipsoid/CLT/loss_balance.lean) controls how
+much the expected real parts can change. The error terms involving the
+squared imaginary part and squared modulus
+[telescope up to any earlier stopping index](../Ellipsoid/CLT/loss_telescope.lean),
+so the two expectations still tend to $c$ and $c^4$ there.
+
+A [Gaussian approximation](../Ellipsoid/CLT/loss_probe.lean) uniform over
+the cones gives $\operatorname{Re} T_\ell(2)=(\operatorname{Re} T_\ell(1))^4+o(1)$.
+Thus the first real part has limiting mean $c$ and limiting fourth
+moment $c^4$. By [strict convexity](../Ellipsoid/CLT/loss_convexity.lean)
+it [converges in probability](../Ellipsoid/CLT/loss_concentration.lean)
+to $c$. This excludes an [early stop due to excess variance](../Ellipsoid/CLT/loss_bracket.lean)
+with high probability. Stop again at the first deviation of the real
+part from $c$. Concentration at that index controls the entire path.
+Since $\operatorname{Re} T_\ell(1)$ differs from
+$\exp(-U_\ell(1)/2-\ell/d^2)$ by at most $800/d$, taking logarithms
+gives the uniform estimate.
+
+At the reserve, [Gaussian Poincaré](../Ellipsoid/CLT/covariance_nested.lean)
+bounds the [terminal probe variance](../Ellipsoid/CLT/loss_terminal.lean)
+by four times the remaining dimension. Thus $C_{m_0}(1)/d^2=o_{\mathbb P}(1)$.
+Subtract the estimates at $0$ and $m_0$ and use $m_0/d^2\to 1/4$ to get
+
+$$
+B_{m_0}/d^2=C_0(1)/d^2-1/2+o_{\mathbb P}(1)
+=\sigma^2+o_{\mathbb P}(1).
+$$
+
+Section 7 now applies directly. Lean checks the
+[moments of the stopped losses](../Ellipsoid/CLT/loss_moments_stopped.lean),
+[applies Lemma 7.1](../Ellipsoid/CLT/loss_limit.lean) to their centered
+sum and [restores the drift](../Ellipsoid/CLT/loss_drift.lean) to prove
+[Proposition 1.2](../Ellipsoid/CLT/rank_one_lower.lean).
+
+### One shifted energy at a time
+
+In [Lemma 5.9](../Ellipsoid/CLT/level_shift_transport.lean) fix the
+history and choose $q$ before drawing the next row. The truncated loss
+$Y_T(q)$, called $J$ in this part of Lean, is still random in that row.
+With $R=\delta_d-\ell$ and $q_-=q-q(1+q^2)/(2R)$, equation (16) reads
+
+$$
+E_{\ell+1}(q)\le (1+q^2/R)E_\ell(q_-)
+ + C(\log d)^{10}(d/R+q^2\eta^2)
+ + \mathbb E_\ell Y_T(q)-Y_T(q).
+$$
+
+The [convexity estimate at the previous shift](../Ellipsoid/CLT/shift_scalar.lean)
+absorbs the quotient $F/\Lambda$ in (15). The remaining square is
+controlled by the deviation in (14). Lean uses these probe bounds, the
+exceptional energy estimate and the lower bound on the mean loss as
+inputs. It proves the centering and the $304(\log d)^2$ second moment
+bound using the [truncated loss](../Ellipsoid/CLT/level_shift_average.lean).
+The [fixed-level iteration](../Ellipsoid/CLT/level_shift_iteration.lean)
+uses a separate estimate with larger logarithmic powers.
+
+### Two systems on the same rows
+
+The [common-cut identity](../Ellipsoid/CLT/covariance_cut.lean)
+holds at every probe correlation $c\in[0,1]$. Total covariance gives
+
+$$
+d^2\mathbb E_\ell\Delta U_\ell(c)=
+\operatorname{Cov}(L_i,L_j)-
+\operatorname{Cov}(L_i,Q_j)-
+\operatorname{Cov}(Q_i,L_j).
+$$
+
+The [single-system hypotheses](../Ellipsoid/CLT/covariance_inputs.lean)
+include the interior geometry, the line approximation and its derivative
+from Lemma 5.14, a fourth moment bound on the loss, the escape bounds
+and the ray expansion (5.3) with an exceptional-probe estimate.
+Each system supplies these at its own level. They imply the three
+covariance estimates uniformly for $0\le c\le1$.
+
+For [the product of the losses (5.4)](../Ellipsoid/CLT/covariance_product.lean),
+[minimizing the quadratic](../Ellipsoid/CLT/covariance_loss_limit.lean)
+gives $L_i=h_i^2+o_{L^2}(1)$. Conditional on the probes, every linear
+combination of $h_i$ and $h_j$ is a quadratic form in the fresh row.
+[Polarization](../Ellipsoid/CLT/covariance_statistics.lean) gives
+$\mathbb E h_i^2h_j^2=1+2q^2+o(1)$, where $q=q_\ell(c)$ is now the
+normalized overlap. Centering removes the one.
+
+For [the mixed term (17)](../Ellipsoid/CLT/covariance_mixed.lean),
+an $o_{L^2}(1)$ loss error alone would be multiplied by fluctuations
+of order $d$. Instead [split the old energy](../Ellipsoid/CLT/covariance_ray.lean)
+on the two rays. With $b=cp_j/p_i$, the translated term contributes
+$b^2/2$ by [radial regression](../Ellipsoid/CLT/covariance_radial.lean).
+Lean takes the symmetric part of the ambient Gaussian matrix for this
+GOE norm. On the original ray, [integrating in time](../Ellipsoid/CLT/covariance_polynomial.lean)
+gives the leading term
+
+$$
+\frac{2b}{3}\mathbb E[h_i^3 h_j]-\frac{b^2}{6}\mathbb E[h_i^4]
+=2bq-\frac{b^2}{2}+o(1).
+$$
+
+The quadratic terms cancel. Near time zero, the integrated tail bound
+starting at zero gives a bounded pairing. In the interior,
+[exchanging the probes](../Ellipsoid/CLT/covariance_local.lean) gives the
+other mixed term. Applying the one-cut identity now gives
+[equation (18)](../Ellipsoid/CLT/covariance_transport.lean).
+
+At $c=1$, adding the two diagonal steps and subtracting twice the cross
+step gives the [drift of the difference](../Ellipsoid/CLT/covariance_difference.lean).
+When the two radii agree its leading term is $-4(1-q)^2$.
+
+For the martingale part, the
+[second moment bound](../Ellipsoid/CLT/covariance_fluctuation.lean)
+reduces to fourth moments, the error in replacing each loss by $h^2$,
+and two mixed pairings. One can control a squared pairing by taking
+[two independent probes](../Ellipsoid/CLT/covariance_replicas.lean)
+and the same row. For a proxy $H(g,z)$ and old energy $Y(z)$, put
+$R(z,z')=\mathbb E_g[H(g,z)H(g,z')]$. For every constant $b$,
+
+$$
+\mathbb E_g\operatorname{Cov}_z(H(g,z),Y(z))^2
+\le \|R-b\|_{L^2(z,z')}\operatorname{Var}_z(Y).
+$$
+
+The constant drops out against the product of two independent centered
+energies. This gives an alternative to differentiating the projection
+if the conditional product converges in $L^2$. The general martingale and endpoint results still require the corresponding
+moment, tail and stopping bounds for the histories being compared.
+
+[Martingale orthogonality and a first crossing](../Ellipsoid/CLT/covariance_max.lean)
+control the fluctuations uniformly. The [two-system argument](../Ellipsoid/CLT/covariance_pair.lean)
+uses the nonpositive drift and a bound on the remaining rows to compare
+the centered sums at separate endpoints. For nested initial cones the
+initial variance costs at most four times the gap in dimensions.
+For the actual ellipsoid sample, Lean proves
+[agreement between any fixed level in $[3,5]$ and level four](../Ellipsoid/CLT/covariance_levels.lean)
+using the coupled dimensions and their accumulated drifts.
 
 ## Why the sign decides fitting
 
@@ -178,6 +331,10 @@ on large entries, Proposition 3.16 gives a capped matrix with negative
 total weighted residual, contradicting separation. Lemma 3.17 bounds
 the resulting tail mass. The [formal proof](overview.md#how-lean-uses-the-two-games)
 constructs a correction that satisfies the selected equations exactly.
+For the smoothed separator, [Lemma 3.4](../Ellipsoid/CLT/game_rows.lean)
+bounds the sum of the third derivative costs over all rows using one
+set of weights on strategy pairs. This gives the smooth comparison
+behind [Proposition 3.5](../Ellipsoid/CLT/separator_transfer.lean).
 
 Proposition 3.18 restricts the separator to a random block of $r$ rows,
 then uses exchangeability to handle the last block in the original order.
@@ -211,14 +368,24 @@ $0$ and $\pm\theta_0$ for a small fixed $\theta_0>0$. Concavity then forces $f_w
 zero at **every** level with vanishing probability of error. This is the
 [exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.9.
 
+Lean uses the surplus CLT here as well. [`Score.pilot_tight`](../Ellipsoid/CLT/score_complete.lean)
+shows that $\Pr(|Z_d|>\log d)\to0$, so the width estimates only need to
+control the score inside this band. For each sign of a small step $s$,
+the [directional test](../Ellipsoid/CLT/offset_directional.lean) uses
+offsets $-s,0,2s$. Each test can choose its own weights.
+Every fit has one trace level, so testing both signs covers all levels.
+
 ### From the sign to the CLT
 
 Consequently the fitting probability lies between
 $\Pr(Z_d\ge\varepsilon)-o(1)$ and $\Pr(Z_d\ge-\varepsilon)+o(1)$.
 By Proposition 1.2 the two bounds tend to $\Phi((x-\varepsilon)/\sigma)$
 and $\Phi((x+\varepsilon)/\sigma)$. Letting $\varepsilon$ decrease to zero
-gives $\Phi(x/\sigma)$. The [integer cutoff](../Ellipsoid/CLT/threshold.lean)
-converts these tails to weak convergence, as in the proof of Theorem 1.1.
+gives $\Phi(x/\sigma)$. The [integer cutoff](critical-window.md)
+converts these tails to weak convergence on the infinite sample.
+Finally, [`map_infiniteLastFit`](../Ellipsoid/CLT/infinite_sample.lean)
+transfers the law to the [finite, rescaled sample](results.md), giving
+[`ellipsoid_threshold_CLT`](../Ellipsoid/CLT.lean) after centering.
 
 [Detailed Lean dependencies](overview.md) ·
 [Build and verify](building.md) · [Module index](module-index.md)

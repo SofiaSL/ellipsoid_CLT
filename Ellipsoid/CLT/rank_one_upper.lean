@@ -30,11 +30,14 @@ theorem Offset.freeEstimate (hm : CriticalScale m α) : Offset.Score.FreeEstimat
 theorem Offset.scoreEstimate (hm : CriticalScale m α) : Offset.ScoreEstimate m :=
   Offset.scoreEstimate_of_free hm (Offset.freeEstimate hm)
 
+/-- On a fixed deficit, the two signed tests exclude a fit at any trace level.
+Paper: Proposition 2.9. -/
 theorem pilotExclusion (hm : CriticalScale m α) : PilotExclusion m :=
   Offset.exclusion_of_scores hm (Offset.scoreEstimate hm)
 
-/-- Exact critical fitting probability for unrestricted Gaussian samples. -/
-theorem shiftedFitProfile : ShiftedFitProfile :=
+/-- Exact critical fitting probability for unrestricted Gaussian samples.
+Paper: Theorem 1.1. -/
+theorem fitProfile : FitProfile :=
   fun _ _ hm => fit_limit_of_pilot (pilotLaw hm) (pilotCompletion hm) (pilotExclusion hm)
 
 end EllipsoidFitting.CriticalCLT

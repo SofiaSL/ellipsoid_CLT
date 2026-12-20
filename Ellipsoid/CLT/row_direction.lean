@@ -210,7 +210,7 @@ private theorem rescaled_test {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
 /-- Simultaneous support bounds in both signs for all cone directions.
 The matrix may be any measurable, conjugation-invariant test with centered
 spectrum and bounded operator norm.
-Paper: Successive sections, Section 2, directional estimate in (4). -/
+Paper: Lemma 5.1 (related estimate). -/
 theorem invariant_directional {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] (hd : 1000000 ≤ d)
     (hk : ∀ v ∈ K, (toMat v).IsSymm)

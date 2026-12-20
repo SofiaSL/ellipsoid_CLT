@@ -63,12 +63,14 @@ private theorem convex_pilot_slice (v : Fin m → Fin d → ℝ) (l : ℕ) :
     simp only [smul_eq_mul]
     ring
 
-/-- If no trace-one capped witness satisfies the full sample, strict separation
-is possible using weights on the final block alone.
-Paper: Successive sections, Section 8. -/
-theorem lastSeparator_of_not_cappedFit {v : Fin m → Fin d → ℝ} (hv : ¬ CappedFit v) :
-    LastSeparator v := by
-  let S := {X : Mat d | InSectionCone v (pilotCount d m) X ∧ X.trace = 1}
+/-- Separate the full target from the image of the trace-one slice after any
+number of equations. The first ℓ residuals vanish on the slice, so we can
+discard their weights. Taking ℓ = 0 gives a separator on the entire sample.
+Paper: Corollary 2.2. -/
+theorem separator_after {v : Fin m → Fin d → ℝ} (ℓ : ℕ) (hv : ¬ CappedFit v) :
+    ∃ w : Fin m → ℝ, (∀ i, i.val < ℓ → w i = 0) ∧
+      ∀ X, InSectionCone v ℓ X → X.trace = 1 → 0 < lastScore v w X := by
+  let S := {X : Mat d | InSectionCone v ℓ X ∧ X.trace = 1}
   let t : Fin m → ℝ := fun _ => 1 - 4 / (d : ℝ)
   have hc : IsClosed (constraintMap v '' S) :=
     ((compact_pilot_slice v _).image (constraintMap v).continuous_of_finiteDimensional).isClosed
@@ -78,7 +80,7 @@ theorem lastSeparator_of_not_cappedFit {v : Fin m → Fin d → ℝ} (hv : ¬ Ca
     exact hv ⟨X, hX, ht, hcap, fun i => congrFun he i⟩
   obtain ⟨f, r, hr, hf⟩ := geometric_hahn_banach_point_closed
     ((convex_pilot_slice v _).linear_image (constraintMap v)) hc hn
-  let w (i : Fin m) := if i.val < pilotCount d m then 0 else f (Pi.single i 1)
+  let w (i : Fin m) := if i.val < ℓ then 0 else f (Pi.single i 1)
   refine ⟨w, fun i hi => by simp [w, hi], fun X hX ht => ?_⟩
   let z := constraintMap v X - t
   have hz : 0 < f z := by
@@ -86,17 +88,21 @@ theorem lastSeparator_of_not_cappedFit {v : Fin m → Fin d → ℝ} (hv : ¬ Ca
     exact sub_pos.mpr (hr.trans (hf _ ⟨X, ⟨hX, ht⟩, rfl⟩))
   have he : z = ∑ i, z i • Pi.single i (1 : ℝ) := by ext i; simp [Pi.single_apply]
   rw [he, map_sum] at hz
-  apply hz.trans_eq
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [map_smul, smul_eq_mul]
-  by_cases hi : i.val < pilotCount d m
+  refine hz.trans_eq (Finset.sum_congr rfl fun i _ => ?_)
+  by_cases hi : i.val < ℓ
   · simp [w, hi, z, t, constraintMap_apply, hX.2.2 i hi, ht]
   · simp [w, hi, z, t, constraintMap_apply, mul_comm]
 
+/-- If no trace-one capped witness satisfies the full sample, strict separation
+is possible using weights on the final block alone.
+Paper: Corollary 2.2. -/
+theorem lastSeparator_of_not_cappedFit {v : Fin m → Fin d → ℝ} (hv : ¬ CappedFit v) :
+    LastSeparator v :=
+  separator_after (pilotCount d m) hv
+
 /-- Bounds on normalized weights on the reserved block. The tail cutoff gains a
 factor of the square root of log L over the scale required for the support estimate.
-Paper: Completing a narrow pilot cone, equation (4). -/
+Paper: Proposition 3.18. -/
 def RegularWeight (d : ℕ) {m : ℕ} (C a : ℝ) (w : Fin m → ℝ) : Prop :=
   let r : ℝ := lastBlockSize d
   let L := r / d
@@ -119,7 +125,7 @@ def SeparatorSpread (m : ℕ → ℕ) : Prop :=
 
 /-- On a surplus, every regular weight has a negative score somewhere on the pilot
 slice, outside an event of vanishing probability.
-Paper: Completing a narrow pilot cone, Section 5. -/
+Paper: Proposition 2.6. -/
 def PilotSupport (m : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ C : ℝ, 0 < C → ∃ a : ℝ, 0 < a ∧ Tendsto (fun d =>
     (Measure.pi fun _ : Fin (m d) => standardPointLaw d).real
@@ -129,7 +135,7 @@ def PilotSupport (m : ℕ → ℕ) : Prop :=
 
 /-- A regular strict separator contradicts the support estimate in the direction
 of its negative. Outer subadditivity suffices for the two exceptional events.
-Paper: Completing a narrow pilot cone, Section 5. -/
+Paper: Proposition 2.6. -/
 theorem pilotCompletion_of_support {m : ℕ → ℕ} (hspread : SeparatorSpread m)
     (hsupport : PilotSupport m) : PilotCompletion m := by
   intro ε hε
@@ -165,7 +171,7 @@ def SlicePoint {d m : ℕ} (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ) (x 
   ∃ X, InPilotSlice v x X ∧ sliceScore v w x X = y
 
 /-- Normalizing a fit to trace one gives common level `1 / trace X` on every row.
-Paper: Signed angular sharpness, Section 3. -/
+Paper: Lemma 2.3. -/
 theorem slicePoint_of_fit {d m : ℕ} {v : Fin m → Fin d → ℝ} (hd : 0 < d) (hm : 0 < m)
     (hv : HasEllipsoidFit v) : ∃ x, ∀ w, SlicePoint v w x 0 := by
   obtain ⟨X, hX, hfit⟩ := hv
@@ -187,7 +193,7 @@ theorem slicePoint_of_fit {d m : ℕ} {v : Fin m → Fin d → ℝ} (hd : 0 < d)
   · simp [sliceScore, he]
 
 /-- Mixing two witnesses mixes both their levels and their scores.
-Paper: Signed angular sharpness, Section 3. -/
+Paper: Lemma 2.3. -/
 theorem slicePoint_mix {d m : ℕ} (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ)
     {x y x' y' a b : ℝ} (h : SlicePoint v w x y) (h' : SlicePoint v w x' y')
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :

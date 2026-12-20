@@ -67,7 +67,7 @@ private theorem meanError_le (hδ : 0 < K.dimension) (hd : 1 ≤ (d:ℝ)) (hp : 
   linear_combination 38*h1 + h3/8 + h5 + h6 + (3*Real.exp 32+2*profileSize θ)*h4 + (7/8)*h7
 
 /-- Fixed-level drift with explicit dependence on the signed polynomial
-test. Paper: Coupling the pilot dimensions, Section 2, equations (4)–(5). -/
+test. Paper: Lemma 4.2 (related estimate). -/
 theorem refined :
     ∀ᶠ d : ℕ in atTop, ∀ {n : ℕ} (v : Fin n → Fin d → ℝ) (l : ℕ),
       let K := prefixCone v l
@@ -142,8 +142,7 @@ private theorem crude_size {D p η y c : ℝ} (hd : 0 < D) (hp : 1000000 ≤ p)
     show 0 ≤ p^21*η^2 by positivity]
 
 /-- The rough conditional drift and escape estimates hold uniformly
-over sufficiently wide capped cones. Paper: Coupling the pilot
-dimensions, Section 2, first bullet after (5). -/
+over sufficiently wide capped cones. Paper: Corollary 4.14 (related estimate). -/
 theorem truncation :
     ∀ᶠ d : ℕ in atTop, ∀ {n : ℕ} (v : Fin n → Fin d → ℝ) (l : ℕ),
       let K := prefixCone v l

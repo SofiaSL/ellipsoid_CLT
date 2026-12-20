@@ -86,7 +86,7 @@ theorem exceptional {D : ℝ} (hd : 1000 ≤ D) : 3/D^12 + 1/D^12 ≤ (D^11)⁻�
   nlinarith only [hd]
 
 /-- A single spectral coupling controls signed widths at every trace shift.
-Paper: One comparison for both signs of support, equation (20). -/
+Paper: Proposition 6.1 (alternative spectral coupling estimate). -/
 theorem Coupled.inward (hc : Coupled d) (h : Scales d a) (hm : m ≤ d^2)
     (s : Finset (Fin m)) (hcard : s.card = lastBlockSize d)
     (hsw : ∀ i ∉ s, w i = 0) (hw : ∑ i, w i^2 = 1) (ha : ∀ i, |√d*w i| ≤ 8*a) :

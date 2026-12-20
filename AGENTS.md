@@ -7,8 +7,7 @@ Lean 4 + Mathlib (`v4.36.0`) development extending the sharp phase transition fo
 
 - Do not run `git commit` or `git push` unless asked.
 - Use all cores. `scripts/build.py` does by default; with plain `lake`, set `LEAN_NUM_THREADS`. Do not use `pkill -f`.
-- Do not add `sorry`, `native_decide` or new axioms outside `roadmap/`. The audit rejects them.
-  `roadmap/` is the only place for deliberate `sorry`.
+- Do not add `sorry`, `native_decide` or new axioms. The audit rejects them.
 - Do not change the statements in `main.lean` without changing `scripts/check_main_statements.lean`
   to match. The pin exists so a refactor cannot silently change the claim.
 - Keep British spellings out (use "center", "labeled", "fiber").
@@ -19,7 +18,7 @@ Lean 4 + Mathlib (`v4.36.0`) development extending the sharp phase transition fo
 
 ```bash
 python3 scripts/build.py                         # build, axiom audit, statement pin (the full check)
-python3 scripts/check_file.py graph/foo/bar.lean # one file, against built imports (fast loop)
+python3 scripts/check_file.py Ellipsoid/CLT/threshold.lean # one file, against built imports (fast loop)
 ```
 
 `check_file.py` does not rebuild dependents. A change to a statement needs the full build. Details:
@@ -27,9 +26,10 @@ python3 scripts/check_file.py graph/foo/bar.lean # one file, against built impor
 
 ## Layout
 
-`graph/` and `proof/` are organized by topic directories (`graph/offdiag/gram/...`,
-`proof/polynomial/vertical/...`). A module path is its file path.
-[`docs/module-index.md`](docs/module-index.md) lists the CLT modules. Use `python3 scripts/module_index.py --all` for the full research index. Search the sources for a declaration name before proving a lemma that may already exist.
+The standalone proof lives in `Ellipsoid/CLT.lean` and `Ellipsoid/CLT/`.
+Its supporting lemmas are in `Ellipsoid/Library/`. A module path is its file path.
+[`docs/module-index.md`](docs/module-index.md) lists the CLT modules.
+Search the sources for a declaration name before proving a lemma that may already exist.
 
 - Prefer adding to the existing file of the topic over creating a new one. Keep files to roughly
   200–800 lines; split above about 1000.
@@ -37,27 +37,15 @@ python3 scripts/check_file.py graph/foo/bar.lean # one file, against built impor
 - Start every file with a module docstring whose first paragraph says what it proves. A file with
   several parts lists them there and puts each in its own `section` with a `/-! ## part -/` heading,
   so its `open`, `variable` and local instances stay local to the part.
-- A new file goes in the matching directory; add its import to `proof/all.lean` (or a module that
-  `proof/all.lean` reaches). Regenerate the index with `python3 scripts/module_index.py`.
+- Put new files in the matching directory and import them from the proofs that use them.
+  Regenerate the index with `python3 scripts/module_index.py`.
 - Write a space after `≤`, `<` and `→` when a letter follows: Mathlib declares global tokens such as
   `≤s`, `≤m`, `→g`, so `k≤max` stops parsing as soon as such a module is imported.
 
-## Certificate development tools
+## Linter warnings
 
-```bash
-python3 scripts/exponent_budget.py              # every constraint on κ, tightest first (read off the proofs)
-python3 scripts/try_exponent.py 256             # does κ = 1/256 pass the static table and the budget module? (seconds)
-python3 scripts/try_exponent.py 256 --full      # ... and the whole proof library (tens of minutes)
-```
+Use `python3 scripts/check_file.py --warnings` with the paths to edited files to see warnings.
 
-`check_file.py` prints errors only; pass `--warnings` to see the rest of the output.
-
-See the [coefficient checks](docs/exponent-budget.md) and
-[CLT verification guide](docs/building.md).
-
-## Known leftovers
-
-About 500 linter warnings remain: about 220 are unused section variables (mostly hypotheses, plus a few instances), about 120 are `<;>` chains
-and the rest are redundant tactics and `simpa` calls in files that failed to compile after an automatic
-fix. Instance-only `omit … in` lines work. Omitting a hypothesis changes the theorem's arguments and
-breaks callers, so restructure those `variable` declarations by hand instead.
+Some supporting estimates still use deprecated names or have unused section variables.
+Omitting a hypothesis can change a theorem's arguments and break callers.
+Check affected uses when restructuring those variable declarations.

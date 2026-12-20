@@ -201,7 +201,7 @@ private theorem typical (K C : SectionCone (MatE d)) (q : ℝ) (hd : 1000000 ≤
     h' _ (fun hx => hp (.inl (.inr (.inr hx))))⟩,h'' _ (fun hx => hp (.inr hx))⟩
 
 /-- Conditional drift and second moment for the uncapped shifted energy.
-Paper: Removing the operator cap, equations (U5) and (U9). -/
+Paper: Lemma 5.21 (related estimate). -/
 theorem step_of_pair {θ : ℝ} (hp : PairEstimate θ) : Step θ := by
   filter_upwards [Offset.large_log (|θ|+4),tendsto_natCast_atTop_atTop.eventually
     (eventually_ge_atTop (θ^2)),eventually_ge_atTop 1000000,Offset.large_log (10^20)] with d ha haθ hd hl

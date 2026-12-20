@@ -98,7 +98,7 @@ theorem probeTraces_of_powers {m : ℕ} (v : Fin m → Fin d → ℝ) (l : ℕ)
 
 /-- The expected truncated projection loss agrees with the unit decrement
 to summable relative error, with polynomially small escape probability.
-Paper: Successive sections, Section 4, equation (7). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem truncatedEstimate {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α) :
     TruncatedEstimate m := by
   apply truncatedEstimate_of_powers hm

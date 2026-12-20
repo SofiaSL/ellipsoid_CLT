@@ -108,13 +108,6 @@ theorem eigenvalue_eq_quad {R : Mat d} (hR : R.IsHermitian) (i : Fin d) :
     rw [← real_inner_self_eq_norm_sq, EuclideanSpace.inner_eq_star_dotProduct] at this
     simpa [dotProduct_comm] using this
 
-theorem eigenvalues_ge_of_loewnerLB {R : Mat d} (hR : R.IsHermitian) {m : ℝ}
-    (h : LoewnerLB R m) (i : Fin d) : m ≤ hR.eigenvalues i := by
-  obtain ⟨e1, e2⟩ := eigenvalue_eq_quad hR i
-  have := h.2 ⇑(hR.eigenvectorBasis i)
-  rw [e2, mul_one] at this
-  rw [e1]; exact this
-
 theorem isHermitian_of_isSymm {R : Mat d} (h : R.IsSymm) : R.IsHermitian := by
   rw [IsHermitian, conjTranspose_eq_transpose_of_trivial]; exact h
 

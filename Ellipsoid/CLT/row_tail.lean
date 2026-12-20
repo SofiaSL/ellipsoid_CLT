@@ -15,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- At least one sign of the row has not finished decreasing the energy
 when the line search ends.
-Paper: Successive sections, Section 4, tail argument before (7). -/
+Paper: Lemma 4.8 (related estimate). -/
 def escapes (T : ℝ) (x a : E) : Prop :=
   0 < ⟪a,K.proj (x-T • a)⟫ ∨ 0 < ⟪-a,K.proj (x-T • (-a))⟫
 
@@ -173,7 +173,7 @@ open private PilotWidth.increment_memLp from Ellipsoid.CLT.width_stop
 
 /-- Reduction of the full conditional width estimates to the truncated
 mean and the expected probe energy at the cutoff event.
-Paper: Successive sections, Section 4, (7). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem momentBounds_of_truncation (hd : 0 < d) (v : Fin m → Fin d → ℝ) (i : Fin m)
     {a b p : ℝ} (hp : 0 ≤ p) :
     let C := prefixCone v i.val
@@ -317,7 +317,7 @@ private theorem bias_arithmetic {x p C M : ℝ} (hx : 1 ≤ x) (hp : 1 ≤ p)
 
 /-- A local first-moment estimate for the truncated loss and a polynomial
 probability bound on the endpoint test suffice for the whole width argument.
-Paper: Successive sections, Section 4, (7). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem localMoments_of_truncation {n : ℕ → ℕ} {α C : ℝ} (hm : CriticalScale n α)
     (hC : 0 < C)
     (he : ∀ᶠ d in atTop, ∀ l < pilotCount d (n d), ∀ v : Fin (n d) → Fin d → ℝ,

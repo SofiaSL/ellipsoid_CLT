@@ -92,7 +92,7 @@ private lemma mixed_sum {q C B : ℝ} (w z : Fin m → ℝ) (T : Finset (Fin m))
     (sqrt_nonneg _) hc
 
 /-- Large entries incur a uniform charge depending only on the weight constraints.
-Paper: Completing a narrow pilot cone, Section 5, discarded terms in (10). -/
+Paper: Lemma 2.5 (related estimate). -/
 theorem discarded_pairing {p q L C B a : ℝ} (w z : Fin m → ℝ)
     (hp : 0 ≤ p) (hq : 0 ≤ q) (hc : 0 ≤ C)
     (hw : ∃ T : Finset (Fin m), (∑ i ∈ T, |w i|) ≤ L ∧ (∑ i ∈ Tᶜ, (w i)^2) ≤ C^2)

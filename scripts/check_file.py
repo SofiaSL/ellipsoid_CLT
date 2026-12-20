@@ -7,7 +7,7 @@ Prints only the errors (with their messages) and a one-line summary per file; `-
 prints warnings and infos. The repository still has a few hundred linter warnings that would
 otherwise bury the one error that matters.
 
-Takes `graph/foo/bar.lean` or `graph.foo.bar`. Use it for a fast edit-check loop on a file whose
+Takes `Ellipsoid/CLT/threshold.lean` or `Ellipsoid.CLT.threshold`. Use it for a fast edit-check loop on a file whose
 imports are built (`python3 scripts/build.py` first). It does not rebuild dependents, so a change
 to a statement must still be checked with a full build. Exits non-zero if any file has an error.
 """

@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! # Center, width, and integer schedules for the one-leg reference law -/
+/-! # Center, variance and integer schedules in the critical window -/
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped Topology NNReal
@@ -9,18 +9,24 @@ namespace EllipsoidFitting.CriticalCLT
 
 noncomputable section
 
-/-- The displacement per dimension relative to the Haar center. -/
-def kappa : ℝ := 16 / (9 * Real.pi ^ 2)
+/-- The cumulative rank-one drift per dimension at level four.
+Paper: Theorem 1.1. -/
+def kappa : ℝ := 352 / (225 * Real.pi ^ 2)
 
-/-- Limiting intrinsic-volume variance divided by dimension squared. -/
+/-- Fixing the trace level at 4 + θ costs this many rows per unit of d θ².
+Paper: Proposition 5.17. -/
+def levelPrice : ℝ := 4 / (9 * Real.pi ^ 2)
+
+/-- Limiting variance of the dimension surplus and of the normalized stopping index. -/
 def sigmaSq : ℝ := 4 / Real.pi ^ 2 - 1/4
 
-/-- Standard deviation of the proposed limiting law in units of dimension. -/
+/-- Standard deviation of the limiting law in units of dimension. -/
 def sigma : ℝ := Real.sqrt sigmaSq
 
 def haarCenter (d : ℕ) : ℝ := (d : ℝ) * ((d : ℝ) + 1) / 4
 
-/-- The one-leg reference center lies κd below the Haar center. -/
+/-- The center δ_d − κd of the critical window.
+Paper: Theorem 1.1. -/
 def center (d : ℕ) : ℝ := haarCenter d - kappa * (d : ℝ)
 
 theorem center_expanded (d : ℕ) :
@@ -28,10 +34,10 @@ theorem center_expanded (d : ℕ) :
   unfold center haarCenter
   ring
 
-theorem kappa_pos : 0 < kappa := by unfold kappa; positivity
+theorem levelPrice_pos : 0 < levelPrice := by unfold levelPrice; positivity
 
-theorem kappa_lt_one_fifth : kappa < 1 / 5 := by
-  unfold kappa
+theorem levelPrice_lt : levelPrice < 1 / 20 := by
+  unfold levelPrice
   rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
   nlinarith [Real.pi_gt_three, sq_nonneg (Real.pi - 3)]
 
@@ -51,7 +57,7 @@ def Phi (x : ℝ) : ℝ := cdf (gaussianReal 0 1) x
 
 theorem Phi_reflected (x : ℝ) : 1 - Phi (-x) = Phi x := by
   let μ := gaussianReal 0 1
-  haveI : NullSingletonClass μ := nullSingletonClass_gaussianReal (by norm_num : (1 : ℝ≥0) ≠ 0)
+  have : NullSingletonClass μ := nullSingletonClass_gaussianReal (by norm_num : (1 : ℝ≥0) ≠ 0)
   have href : μ.map (fun y : ℝ => -y) = μ := by
     simpa [μ] using (gaussianReal_map_neg (μ := (0:ℝ)) (v := 1))
   have heq : μ.real (Iic (-x)) = μ.real (Ici x) := by
@@ -84,9 +90,13 @@ theorem continuous_Phi : Continuous Phi := by
 
 def profile (α : ℝ) : ℝ := Phi (α / sigma)
 
-/-- Every integer schedule m(d) = center(d) - α d + o(d) is allowed. -/
-def CriticalScale (m : ℕ → ℕ) (α : ℝ) : Prop :=
-  Tendsto (fun d : ℕ => (center d - (m d : ℝ)) / (d : ℝ)) atTop (𝓝 α)
+theorem continuous_profile : Continuous profile :=
+  continuous_Phi.comp (continuous_id.div_const sigma)
+
+/-- The window m(d) = δ_d − κd − xd + o(d). Positive x means fewer rows.
+Paper: Theorem 1.1. -/
+def CriticalScale (m : ℕ → ℕ) (x : ℝ) : Prop :=
+  Tendsto (fun d : ℕ => (center d - (m d : ℝ)) / (d : ℝ)) atTop (𝓝 x)
 
 theorem CriticalScale.eventually_admissible {m : ℕ → ℕ} {α : ℝ}
     (hm : CriticalScale m α) : ∀ᶠ d : ℕ in atTop, 0 < d ∧ d ≤ m d := by
@@ -101,7 +111,7 @@ theorem CriticalScale.eventually_admissible {m : ℕ → ℕ} {α : ℝ}
   have := mul_nonneg (sub_nonneg.mpr hl) hp.le
   exact_mod_cast (show (d : ℝ) ≤ (m d : ℝ) by nlinarith)
 
-/-- The contrast map has fewer equations than traceless matrix coordinates in this window. -/
+/-- The critical window lies within the finite cloud for all large dimensions. -/
 theorem CriticalScale.eventually_interior {m : ℕ → ℕ} {α : ℝ}
     (hm : CriticalScale m α) :
     ∀ᶠ d : ℕ in atTop, 0 < d ∧ 2 ≤ m d ∧ m d < d*(d+1)/2 := by

@@ -49,7 +49,7 @@ private theorem closed_wins (H : Finset (Fin m)) (U : Set (Fin m → ℝ)) :
     exact ⟨X.val,⟨hx,hs,ho,hh⟩,hw⟩
 
 /-- A bound for every realization of the frozen rows gives the same
-unconditional failure probability. Paper: Lemma 6.18. -/
+unconditional failure probability. Paper: Proposition 3.14 (related estimate). -/
 theorem condition_bound (H : Finset (Fin m)) (U : Set (Fin m → ℝ)) {p : ℝ}
     (h : ∀ v : Fin m → Point d, (iid (stdGaussianPi d) m).real
       {x | (∀ i, Soft.Regular (redraw H v x i)) ∧ ¬ Wins (redraw H v x) H U} ≤ p) :

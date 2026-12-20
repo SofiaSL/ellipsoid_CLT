@@ -4,18 +4,18 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT",
       "file": "Ellipsoid/CLT.lean",
-      "title": "Gaussian limit for the fitting threshold",
+      "title": "CLT in the comparator normalization",
       "kind": "Main theorem",
-      "description": "The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance 4/π² − 1/4, where κ = 352/(225π²). Lean also subtracts (1/4 − κ)d from N_d before dividing by d, giving a centered limit.",
-      "proof": "First express the tails of N_d as fitting probabilities. Split the rows into exposed rows and a reserved block. The exposed rows leave a random amount of room for further constraints. A completion argument handles a surplus and a common linear test rules out a fit on a deficit. The resulting probability estimates determine the distribution of N_d at every real argument."
+      "description": "The finite sample statistic, centered at d²/4 + (1/4 − κ)d and divided by d, converges to a centered Gaussian of variance σ².",
+      "proof": "Start with the infinite-sample CLT, subtract its limiting mean, and transfer the law of the resulting statistic to the finite Gaussian cloud."
     },
     {
       "name": "EllipsoidFitting.gaussianSample",
       "file": "Ellipsoid/Library/definitions.lean",
-      "title": "An ordered Gaussian sample",
+      "title": "Finite Gaussian sample for the comparator",
       "kind": "Definition",
       "description": "The m rows are independent. Each coordinate of each row is centered Gaussian with variance 1/d.",
-      "proof": "The manuscript uses standard Gaussian vectors gᵢ. Lean takes vᵢ = gᵢ/√d. If X fits the gᵢ, then Λ = dX fits the vᵢ. This rescaling preserves feasibility at every sample size in positive dimension."
+      "proof": "The comparator uses vᵢ = gᵢ/√d. If X fits the standard points gᵢ, then dX fits the rescaled points vᵢ. The infinite-sample proof formalizes this equality of fitting events."
     },
     {
       "name": "EllipsoidFitting.IsFittingEllipsoid",
@@ -30,8 +30,8 @@
       "file": "Ellipsoid/CLT/threshold.lean",
       "title": "Why a finite sample suffices",
       "kind": "Definition",
-      "description": "Lean uses a sample of size equal to the dimension of the real symmetric matrix space.",
-      "proof": "The outer products of those rows form a basis almost surely. They determine one symmetric matrix, and an independent next point almost surely violates its equation. This gives the same threshold as the infinite sequence."
+      "description": "The dimension of the symmetric matrices gives an almost sure upper bound on the number of rows that fit.",
+      "proof": "For any longer sample the possible right-hand sides form a proper linear subspace. Independent row rescalings and Fubini give the null event for the fixed right-hand side."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.prefixFits",
@@ -44,26 +44,26 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.lastFit",
       "file": "Ellipsoid/CLT/threshold.lean",
-      "title": "The fitting threshold",
+      "title": "Finite stopping index",
       "kind": "Definition",
       "description": "The fitting threshold is the largest number of initial rows admitting a common fit.",
       "proof": "The empty system is feasible. A bounded search over natural numbers selects the largest feasible sample size."
     },
     {
-      "name": "EllipsoidFitting.CriticalCLT.tail_lastFit",
-      "file": "Ellipsoid/CLT/threshold.lean",
-      "title": "Exact upper tails",
+      "name": "EllipsoidFitting.CriticalCLT.tail_infiniteLastFit",
+      "file": "Ellipsoid/CLT/infinite_sample.lean",
+      "title": "An exact upper tail at every sample size",
       "kind": "Proof step",
-      "description": "For each k within the sample, the probability of N_d ≥ k equals the probability that k independent Gaussian points admit a fit.",
-      "proof": "Restriction to the first k rows preserves their joint law. Every fixed cutoff in the critical window eventually lies within the formal sample."
+      "description": "For any d and any k, the probability that N_d ≥ k is exactly the probability of fitting k independent Gaussian points.",
+      "proof": "On a single event of full probability, feasible lengths form a finite initial interval. Restrict the sequence to its first k rows and use invariance under a common rescaling."
     },
     {
-      "name": "EllipsoidFitting.CriticalCLT.kappaT",
-      "file": "Ellipsoid/CLT/sections.lean",
+      "name": "EllipsoidFitting.CriticalCLT.kappa",
+      "file": "Ellipsoid/CLT/profile.lean",
       "title": "The displacement coefficient",
       "kind": "Definition",
       "description": "The coefficient of the linear displacement is κ = 352/(225π²).",
-      "proof": "Lean names this coefficient kappaT. Its auxiliary kappa belongs to a different centering. At level four the angular correction accumulates over about d²/4 rows."
+      "proof": "At level four the integrated angular correction is twice κ. Each cut contributes twice that correction divided by d. Summing over asymptotically d²/4 rows gives κd on the linear scale."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.angularDrift_half",
@@ -74,17 +74,17 @@
       "proof": "Each row contributes a correction of 2𝔡(4)/d to the loss. The number m₀ of exposed rows divided by d² tends to 1/4. On the scale d the accumulated correction is therefore 𝔡(4)/2. The Lean identity evaluates this constant."
     },
     {
-      "name": "EllipsoidFitting.CriticalCLT.sectionCenter",
-      "file": "Ellipsoid/CLT/sections.lean",
+      "name": "EllipsoidFitting.CriticalCLT.center",
+      "file": "Ellipsoid/CLT/profile.lean",
       "title": "Center of the fluctuation",
       "kind": "Definition",
       "description": "Starting from the initial statistical dimension δ_d = d(d + 1)/4, subtract κd to obtain d²/4 + (1/4 − κ)d, where κ = 352/(225π²).",
-      "proof": "Lean calls this quantity sectionCenter. The proof also uses an auxiliary center and proves that adding d times sectionShift gives sectionCenter."
+      "proof": "The critical window is measured from this center throughout. A positive x corresponds to removing xd rows up to an error o(d)."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.thresholdFluctuation",
       "file": "Ellipsoid/CLT.lean",
-      "title": "The random variable",
+      "title": "Comparator statistic with the full center",
       "kind": "Definition",
       "description": "Subtract the center from N_d and divide the difference by d.",
       "proof": "Only N_d is integer valued. Lean casts it to a real number before centering."
@@ -96,6 +96,22 @@
       "kind": "Definition",
       "description": "The variance is σ² = 4/π² − 1/4.",
       "proof": "The Gaussian law in the theorem uses a nonnegative variance parameter. The proof identifies this parameter with the square of the scale used in the distribution function."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.laplace_step",
+      "file": "Ellipsoid/CLT/section_transform.lean",
+      "title": "A Gaussian hyperplane section",
+      "kind": "Proof step",
+      "description": "Average the Laplace transform of the squared projection length over the Gaussian normal to the hyperplane. After subtracting the original mass at zero, the multiplier is √(1 + 2t).",
+      "proof": "Integrate the change along the decreasing ray. Rotate the independent Gaussians and rescale the ray parameter by the projection length. The zero projection contributes separately."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.characteristic_step",
+      "file": "Ellipsoid/CLT/section_characteristic.lean",
+      "title": "Characteristic function of a Gaussian section",
+      "kind": "Proof step",
+      "description": "The multiplier for the characteristic function is √(1 − 2it), with the same correction for the atom at zero.",
+      "proof": "Extend the transform identity to the complex half-plane and pass to the imaginary axis by dominated convergence."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Level.invert_window",
@@ -188,18 +204,19 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.pilotStep",
       "file": "Ellipsoid/CLT/rank_one_lower.lean",
-      "title": "One new row",
+      "title": "Row estimate for the alternative energy proof",
       "kind": "Proof step",
       "description": "The row estimate controls how the projection energy changes as the exposed constraints arrive.",
-      "proof": "Use the conditional row estimate at level four. Combine bounds for the early, middle and late ranges, and sum the resulting errors along the exposed rows."
+      "proof": "Use the conditional row estimate at level four. Combine bounds for the early, middle and late ranges, and sum the resulting errors along the exposed rows.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.pilotLaw",
       "file": "Ellipsoid/CLT/rank_one_lower.lean",
-      "title": "Distribution of the surplus",
+      "title": "Closed upper tails of the surplus",
       "kind": "Proof step",
-      "description": "For m = d²/4 + (1/4 − κ)d − xd + o(d), the surplus Z_d = (Dₘ₀ − r)/d has a Gaussian limit of mean x and variance σ².",
-      "proof": "Lean states the limit for every upper tail. Its parameter α uses the auxiliary center, so x = α + sectionShift. Stop when a bound fails and telescope the conditional characteristic functions. Their multiplier cancels 1/2 of the initial variance."
+      "description": "At every real ε the probability of Z_d ≥ ε converges to Φ((x − ε)/σ).",
+      "proof": "The Gaussian limit in Proposition 1.2 gives zero mass to the boundary of every half-line. Apply the continuity-set theorem and use Gaussian reflection."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Offset.Lift.compare",
@@ -506,12 +523,12 @@
       "proof": "Fix a positive tolerance. Subtract the completion error from the positive tail and add the exclusion error to the opposite tail. Take the limit in dimension and then let the tolerance decrease to zero."
     },
     {
-      "name": "EllipsoidFitting.CriticalCLT.shiftedFitProfile",
+      "name": "EllipsoidFitting.CriticalCLT.fitProfile",
       "file": "Ellipsoid/CLT/rank_one_upper.lean",
       "title": "Matching the two probability bounds",
       "kind": "Proof step",
       "description": "For m = d²/4 + (1/4 − κ)d − xd + o(d), the probability of a fit tends to Φ(x/σ), with Φ the standard normal distribution function.",
-      "proof": "Use the surplus law together with completion and exclusion. In the auxiliary centering of the Lean theorem the resulting probability is sectionProfile α, with x = α + sectionShift."
+      "proof": "Apply the two sign tests to the closed upper tails of the dimension surplus. The displacement x in CriticalScale is the mean of its limiting Gaussian."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf",
@@ -520,6 +537,981 @@
       "kind": "Proof step",
       "description": "For real random variables, pointwise convergence of the distribution functions to the standard Gaussian distribution function gives weak convergence.",
       "proof": "Pass to the image measures on the real line and use convergence on closed left half-lines. In this application the limiting variance is then restored by multiplication by its square root."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.infiniteGaussianSample",
+      "file": "Ellipsoid/CLT/infinite_sample.lean",
+      "title": "Infinite standard Gaussian sample",
+      "kind": "Definition",
+      "description": "Each row has d independent standard real Gaussian entries. The sequence of rows is independent.",
+      "proof": "Take the product of the coordinate laws, then the infinite product over the rows."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.infiniteLastFit",
+      "file": "Ellipsoid/CLT/infinite_sample.lean",
+      "title": "The stopping index N_d",
+      "kind": "Definition",
+      "description": "The largest number of initial rows admitting a common ellipsoid fit.",
+      "proof": "Take the supremum of the feasible lengths, a nonempty set that is almost surely bounded."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.volume_hasEllipsoidFit_eq_zero",
+      "file": "Ellipsoid/CLT/infinite_sample.lean",
+      "title": "Too many equations have zero volume",
+      "kind": "Proof step",
+      "description": "If the number of rows exceeds the dimension of the symmetric matrices, the fitting samples form a Lebesgue null set.",
+      "proof": "After independently rescaling the rows the possible right-hand sides are confined to a proper subspace. Integrate first over the scalings, then use invariance of null sets under invertible changes of scale."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.ae_fits_le_symDim",
+      "file": "Ellipsoid/CLT/infinite_sample.lean",
+      "title": "The stopping index is finite almost surely",
+      "kind": "Proof step",
+      "description": "Almost surely every feasible length is at most the dimension of the symmetric matrices.",
+      "proof": "The joint law of every initial sample has a density. Intersect the probability-one bounds over the countably many lengths."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.map_infiniteLastFit",
+      "file": "Ellipsoid/CLT/infinite_sample.lean",
+      "title": "Equality of the two stopping-index laws",
+      "kind": "Proof step",
+      "description": "Every real function of the infinite stopping index has the same law as that function of the finite index on the rescaled cloud.",
+      "proof": "Truncate at the almost sure upper bound. Divide the points by √d and absorb the scale in the fitting matrix."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CriticalScale",
+      "file": "Ellipsoid/CLT/profile.lean",
+      "title": "The critical window",
+      "kind": "Definition",
+      "description": "The center minus the sample count, divided by d, tends to x.",
+      "proof": "Equivalently m = d²/4 + (1/4 − κ)d − xd + o(d)."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.fitting_window",
+      "file": "Ellipsoid/CLT.lean",
+      "title": "Fitting probability in the critical window",
+      "kind": "Proof step",
+      "description": "For m in the window with displacement x, the upper tail of N_d at m tends to Φ(x/σ).",
+      "proof": "Use the finite fitting probability for the first m rows of the infinite sequence and apply the sign bounds."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.threshold_cdf",
+      "file": "Ellipsoid/CLT.lean",
+      "title": "From integer tails to the CDF",
+      "kind": "Proof step",
+      "description": "The CDF of the standardized stopping index tends to the standard normal CDF at each real z.",
+      "proof": "Evaluate the upper tail one row beyond the floor of the cutoff and take its complement. Gaussian symmetry gives the result."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.infinite_threshold_CLT",
+      "file": "Ellipsoid/CLT.lean",
+      "title": "Theorem 1.1 on the infinite sample",
+      "kind": "Proof step",
+      "description": "For independent standard Gaussian rows, (N_d − d²/4)/d converges in distribution to a Gaussian of mean 1/4 − κ and variance 4/π² − 1/4.",
+      "proof": "Use the CDF limit to obtain weak convergence, then multiply by σ and add 1/4 − κ. The finite statement checked by the comparator follows from this theorem."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.cost_of_fixing_trace",
+      "file": "Ellipsoid/CLT.lean",
+      "title": "The cost of fixing the trace",
+      "kind": "Proof step",
+      "description": "In the critical window, the probability that a fit exists but no capped fit at level four exists tends to zero.",
+      "proof": "Compare the unrestricted fitting probability with the lower bound for capped fits at margin ε. Send ε to zero by continuity of the Gaussian law.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.pilotSurplusRV",
+      "file": "Ellipsoid/CLT/sections.lean",
+      "title": "Dimension surplus Z_d",
+      "kind": "Definition",
+      "description": "Subtract the number r of reserved equations from the statistical dimension after m₀ rows and divide by d.",
+      "proof": "The statistical dimension integrates out the independent Gaussian probe, leaving a function of the exposed rows."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.surplus_CLT",
+      "file": "Ellipsoid/CLT/rank_one_lower.lean",
+      "title": "Proposition 1.2 for the dimension surplus",
+      "kind": "Proof step",
+      "description": "In the critical window, Z_d converges in distribution to a Gaussian with mean x and variance σ².",
+      "proof": "The surplus equals the stopped sum of centered losses plus x and an error tending to zero in probability. Apply Lemma 7.1 to that sum and use continuity of the limiting Gaussian law."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CriticalScale.pilotSlack_limit",
+      "file": "Ellipsoid/CLT/pilot_law.lean",
+      "title": "The drift cancels κ",
+      "kind": "Proof step",
+      "description": "The starting dimension minus the sample count contributes x + κ after division by d. The accumulated drift subtracts κ.",
+      "proof": "The first block has m₀/d² → 1/4. At level four the coefficient 𝔡(4) equals 2κ, so 2𝔡(4)m₀/d² tends to κ."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Separator.Soft.common_weight_bound",
+      "file": "Ellipsoid/CLT/game_rows.lean",
+      "title": "One Gibbs bound for all rows",
+      "kind": "Proof step",
+      "description": "A common distribution on strategy pairs controls each row derivative and bounds their total third-order mass by 24λ²b.",
+      "proof": "Sum the third moments under the same Gibbs distribution. The product of the maximum coordinate and the squared Euclidean norm is at most b."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Separator.Soft.finite_game_comparison",
+      "file": "Ellipsoid/CLT/separator_transfer.lean",
+      "title": "Proposition 3.5 for pair-dependent games",
+      "kind": "Proof step",
+      "description": "Each pair (i,j) selects Xᵢⱼ, yᵢⱼ and an offset. The expected values differ by at most log(N)/λ + 5952λ²bΛ³/√d.",
+      "proof": "Use the finite range of the matrix array as the test set for the smooth comparison. The two one-sided smoothing errors lie in a common interval of length log(N)/λ.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_laplace",
+      "file": "Ellipsoid/CLT/gaussian_section.lean",
+      "title": "The Gaussian section identity at t ≥ 0",
+      "kind": "Proof step",
+      "description": "Subtract the original mass at zero. The expected transform after a Gaussian cut is √(1 + 2t) times the original difference.",
+      "proof": "Substitute s = 1/√(1 + 2t) in the one-step identity and isolate the expectation over the cutting normal.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_mean",
+      "file": "Ellipsoid/CLT/gaussian_section.lean",
+      "title": "Mean statistical dimension after a Gaussian cut",
+      "kind": "Proof step",
+      "description": "The mean falls by exactly the probability of a nonzero projection.",
+      "proof": "Take the first derivative at zero and use Fubini to integrate over the probe and the cutting normal.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_second",
+      "file": "Ellipsoid/CLT/gaussian_section.lean",
+      "title": "Second moment after a Gaussian cut",
+      "kind": "Proof step",
+      "description": "The second moment falls by 2δ(K) + 1 − p_K, where p_K is the probability of a zero projection.",
+      "proof": "Differentiate the transform twice at zero. Gaussian fourth moments justify passing to the derivatives.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_variance",
+      "file": "Ellipsoid/CLT/gaussian_section.lean",
+      "title": "Total variance after a Gaussian cut",
+      "kind": "Proof step",
+      "description": "The loss of total variance is 2δ(K)p_K + (1 − p_K)(2 − p_K).",
+      "proof": "Subtract the square of the unconditional mean from the second moment. Split the variance into the average probe variance and the variance of the cut dimension.",
+      "additional": true
+    },
+    {
+      "name": "AngularCoefficient.modelPolynomial",
+      "file": "Ellipsoid/CLT/gaussian_drift.lean",
+      "title": "The angular model polynomial",
+      "kind": "Definition",
+      "description": "Fₐ is the remaining polynomial after canceling z² in the ray integral.",
+      "proof": "Separate the quadratic term and the square of the trace-dependent quadratic."
+    },
+    {
+      "name": "AngularCoefficient.gaussian_mean_eq_drift",
+      "file": "Ellipsoid/CLT/gaussian_drift.lean",
+      "title": "Hermite weights as a Gaussian integral",
+      "kind": "Proof step",
+      "description": "The finite monomial sum equals the expectation of Fₐ(Z₁ + iZ₂, Z₁) for independent standard normals.",
+      "proof": "Integrate the imaginary coordinate first. The resulting Hermite polynomials give the signed weights used in the Fourier calculation."
+    },
+    {
+      "name": "AngularCoefficient.gaussian_mean_eq",
+      "file": "Ellipsoid/CLT/gaussian_drift.lean",
+      "title": "Evaluation of the Gaussian integral",
+      "kind": "Proof step",
+      "description": "The expectation of the model polynomial is b²(88/25 + (a − 4)²).",
+      "proof": "The quadratic inside the square has mean −4 before adding a. Its centered second moment is 288/25. The other terms contribute −8b²."
+    },
+    {
+      "name": "AngularCoefficient.drift_eq",
+      "file": "Ellipsoid/CLT/gaussian_drift.lean",
+      "title": "The angular drift in closed form",
+      "kind": "Proof step",
+      "description": "The signed correction has its minimum at trace level four when b is positive.",
+      "proof": "Equate the Hermite sum and the direct Gaussian evaluation of the same polynomial."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.levelPrice",
+      "file": "Ellipsoid/CLT/profile.lean",
+      "title": "Coefficient of the level penalty",
+      "kind": "Definition",
+      "description": "Changing level four to 4 + θ costs 4θ²/(9π²) on the normalized scale.",
+      "proof": "The coefficient of the quadratic term in the accumulated drift is 4/(9π²)."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.capped_dimension_coupling",
+      "file": "Ellipsoid/CLT/level_coupling.lean",
+      "title": "Proposition 5.17 at a fixed offset",
+      "kind": "Proof step",
+      "description": "For |θ| ≤ 1, the capped dimension at level 4 + θ minus that at four, divided by d, tends in probability to −4θ²/(9π²).",
+      "proof": "Separate the deterministic price from the centered dimension change on the same rows. Use transport for the latter.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.cap_removal",
+      "file": "Ellipsoid/CLT/level_coupling.lean",
+      "title": "Proposition 5.18 on [3,5]",
+      "kind": "Proof step",
+      "description": "At a fixed level in [3,5], the largest dimension increase from removing the cap up to m₀ rows is o(d) in probability.",
+      "proof": "Bound the probability of any overshoot by the uniform estimate for the stopped cap gap.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.free_surplus_coupling",
+      "file": "Ellipsoid/CLT/level_coupling.lean",
+      "title": "The same fluctuation at nearby levels",
+      "kind": "Proof step",
+      "description": "On the same sample, the uncapped surplus at level 4 + θ differs from Z_d − 4θ²/(9π²) by a term tending to zero in probability for |θ| ≤ 1.",
+      "proof": "Split the error equally between the capped comparison and the cap gap.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.free_surplus_tails",
+      "file": "Ellipsoid/CLT/level_coupling.lean",
+      "title": "Uncapped surplus at a fixed nearby level",
+      "kind": "Proof step",
+      "description": "For each fixed |θ| ≤ 1, every upper tail converges to the corresponding tail of a Gaussian of mean x − 4θ²/(9π²) and variance σ².",
+      "proof": "Squeeze between the two shifted level-four tails and use continuity of the Gaussian law.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.Row.compensated",
+      "file": "Ellipsoid/CLT/centered_losses.lean",
+      "title": "A finite bound for the compensated sum",
+      "kind": "Proof step",
+      "description": "The characteristic function error is bounded by 4|t|³ times the sum of third absolute moments plus 3(t²/2)² times the sum of second moments of the predictable variances.",
+      "proof": "Normalize by the deterministic variance bound to keep the compensator bounded by one. Use the centered and second-moment identities in a Taylor expansion and telescope."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.gaussian_limit",
+      "file": "Ellipsoid/CLT/centered_losses.lean",
+      "title": "Gaussian limit for one linear combination",
+      "kind": "Proof step",
+      "description": "For a stopped array with bounded cumulative predictable variance converging in probability to q, the sum tends to a centered Gaussian of variance q if both Taylor error sums vanish.",
+      "proof": "Pass to the limit in the finite estimate, replace the terminal variance by q and apply Lévy’s theorem."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.joint_gaussian_limit",
+      "file": "Ellipsoid/CLT/centered_losses.lean",
+      "title": "Joint Gaussian limit for the centered losses",
+      "kind": "Proof step",
+      "description": "A finite family of stopped sums converges to its target centered Gaussian law when every scalar projection meets the moment and variance hypotheses. Singular covariance is allowed.",
+      "proof": "Apply the scalar limit in each direction. The vector characteristic function at that direction is the characteristic function of the projection evaluated at one.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.InSectionCone",
+      "file": "Ellipsoid/CLT/capped.lean",
+      "title": "The nested cones at level four",
+      "kind": "Definition",
+      "description": "Kℓ contains the positive semidefinite matrices satisfying the cap and the first ℓ homogeneous equations.",
+      "proof": "Require dX ⪯ 10 tr(X)I and impose gᵢᵀXgᵢ = (1 − 4/d) tr(X) on each exposed row."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.lastBlockSize",
+      "file": "Ellipsoid/CLT/pilot.lean",
+      "title": "Size of the reserve",
+      "kind": "Definition",
+      "description": "Set r = ⌊d(log d)¹⁰⁰⁰⌋. The proof exposes m₀ = m − r rows and keeps the remaining r rows for the sign tests.",
+      "proof": "The paper allows any sufficiently large fixed exponent. Lean chooses 1000 throughout."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.pilotDimension",
+      "file": "Ellipsoid/CLT/pilot.lean",
+      "title": "Statistical dimension before the last block",
+      "kind": "Definition",
+      "description": "Dₘ₀ is the expected squared projection length onto the cone after m₀ equations.",
+      "proof": "Fix the rows and integrate over an independent Gaussian matrix. Only its symmetric part enters the support, with the GOE normalization of the paper."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotLaw",
+      "file": "Ellipsoid/CLT/sections.lean",
+      "title": "Surplus law in upper-tail form",
+      "kind": "Definition",
+      "description": "For every real ε the upper tail at ε tends to Φ((x − ε)/σ).",
+      "proof": "Taking all thresholds includes both ε and −ε in the fitting probability bounds."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CappedFit",
+      "file": "Ellipsoid/CLT/capped.lean",
+      "title": "A capped fit at level four",
+      "kind": "Definition",
+      "description": "A trace-one positive semidefinite witness satisfies all the level-four equations and has operator norm at most 10/d.",
+      "proof": "Normalize a nonzero capped witness by its trace. In dimensions greater than four the common positive value can be rescaled to one."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.completionError",
+      "file": "Ellipsoid/CLT/sections.lean",
+      "title": "The surplus error event",
+      "kind": "Definition",
+      "description": "The surplus is at least ε but there is no capped fit.",
+      "proof": "Measure the two conditions on the same sample, so this is a joint probability."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotCompletion",
+      "file": "Ellipsoid/CLT/sections.lean",
+      "title": "The completion estimate",
+      "kind": "Definition",
+      "description": "For every fixed ε > 0 the probability of failing to complete a capped fit on a surplus of at least ε tends to zero.",
+      "proof": "This is the stronger capped conclusion of Proposition 2.6."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.deficitFitProb",
+      "file": "Ellipsoid/CLT/sections.lean",
+      "title": "The closed deficit event with a fit",
+      "kind": "Definition",
+      "description": "An unrestricted fit exists and Z_d ≤ −ε.",
+      "proof": "Measure the intersection under the product law of the standard Gaussian rows."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotExclusion",
+      "file": "Ellipsoid/CLT/sections.lean",
+      "title": "The exclusion estimate",
+      "kind": "Definition",
+      "description": "For every fixed ε > 0 the probability of an unrestricted fit on the closed deficit event tends to zero.",
+      "proof": "The candidate fitting matrix may select its own trace level."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.Row",
+      "file": "Ellipsoid/CLT/centered_losses.lean",
+      "title": "Moment assumptions for one row of the array",
+      "kind": "Definition",
+      "description": "A row consists of normalized increments X and predictable variances v. Their cumulative variance is bounded by B.",
+      "proof": "The centered and second-moment identities are tested against bounded continuous functions of the preceding partial sum and the next cumulative variance. After stopping, both increments and variances may be set to zero."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.Shift.simultaneous",
+      "file": "Ellipsoid/CLT/shift_terminal.lean",
+      "title": "Simultaneous control of the mixed traces",
+      "kind": "Proof step",
+      "description": "The bounds needed for the late cuts hold together along the exposed rows.",
+      "proof": "Apply the terminal angular estimates to the two shifted tests on the same history."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.frozen_total_of_local",
+      "file": "Ellipsoid/CLT/adaptive.lean",
+      "title": "Accumulated error after conditioning on the exposed rows",
+      "kind": "Proof step",
+      "description": "For each fixed frequency the sum of absolute conditional row errors tends to zero in probability.",
+      "proof": "Combine the comparison on the width band with the bound on the probability of an early exit. The residual contribution at the atom is summable."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.loss_drift",
+      "file": "Ellipsoid/CLT/loss_drift.lean",
+      "title": "The predictable cost of the cuts",
+      "kind": "Proof step",
+      "description": "At level four the conditional dimension losses differ from 1 + 2𝔡(4)/d by errors whose absolute sum is o(d) in probability.",
+      "proof": "Refresh the next row at fixed history. The estimates for the regular histories give a deterministic bound of 1300/log d on the normalized sum."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_decomposition",
+      "file": "Ellipsoid/CLT/loss_drift.lean",
+      "title": "An exact decomposition on survival",
+      "kind": "Proof step",
+      "description": "Subtract the reserve from the remaining dimension and divide by d. This gives the deterministic slack, the centered losses, the initial cap correction and the drift error.",
+      "proof": "Telescope the changes of statistical dimension on the event that every row in the first block is included."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_approximation",
+      "file": "Ellipsoid/CLT/loss_drift.lean",
+      "title": "Restoring the displacement x",
+      "kind": "Proof step",
+      "description": "With probability tending to one, Z_d differs from x plus the normalized sum of stopped centered losses by an arbitrarily small amount.",
+      "proof": "The initial cap costs at most one dimension for large d. The predictable drift cancels κ and the exceptional histories have vanishing probability."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.stoppedX",
+      "file": "Ellipsoid/CLT/loss_row.lean",
+      "title": "One normalized centered loss",
+      "kind": "Definition",
+      "description": "At step ℓ the increment is (EℓYℓ − Yℓ)/d on survival and zero after stopping.",
+      "proof": "Subtract the fresh mean of the dimension change. The deterministic shift of one per row cancels under centering."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.stoppedV",
+      "file": "Ellipsoid/CLT/loss_row.lean",
+      "title": "Predictable variance of a single loss",
+      "kind": "Definition",
+      "description": "The conditional second moment of the normalized centered loss is its conditional variance.",
+      "proof": "Keep the exposed rows fixed and integrate the squared increment over a fresh Gaussian row."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.Adapted.row",
+      "file": "Ellipsoid/CLT/loss_row.lean",
+      "title": "A martingale array from independent rows",
+      "kind": "Definition",
+      "description": "An adapted process and a decision made before each new row give a centered array whenever its cumulative predictable variance is bounded.",
+      "proof": "Resampling one coordinate preserves the product law. The earlier partial sum and the variance through the next row remain fixed under that resampling."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.fresh_third",
+      "file": "Ellipsoid/CLT/loss_moments.lean",
+      "title": "A third moment on the width band",
+      "kind": "Proof step",
+      "description": "Before the width exits its band, the fresh third absolute moment of 1 minus the dimension loss is at most (log d)²⁰ for large d.",
+      "proof": "Truncate the ray integral and separate exceptional pairings with the probe projection. Control the difference from the full loss by the escape estimate."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.stopped_errors",
+      "file": "Ellipsoid/CLT/loss_moments_stopped.lean",
+      "title": "Vanishing errors in the martingale expansion",
+      "kind": "Proof step",
+      "description": "For the stopped normalized increments, the sum of third absolute moments and the sum of second moments of the predictable variances both tend to zero.",
+      "proof": "Apply the one-row estimates on the width band and sum over at most d² steps."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.lossEvent",
+      "file": "Ellipsoid/CLT/loss_limit.lean",
+      "title": "When a centered loss is included",
+      "kind": "Definition",
+      "description": "The width must still be inside the band and the next cumulative variance must be at most four.",
+      "proof": "The decision is predictable. Since the limiting variance is strictly below four, the additional stop has vanishing probability."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.centered_loss_CLT",
+      "file": "Ellipsoid/CLT/loss_limit.lean",
+      "title": "Lemma 7.1 for the ellipsoid losses",
+      "kind": "Proof step",
+      "description": "The sum of the stopped centered losses divided by d converges to N(0, σ²).",
+      "proof": "Apply the scalar martingale theorem to the actual losses. The variance limit and both Taylor error bounds hold for the stopped array."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_of_centered_losses",
+      "file": "Ellipsoid/CLT/loss_limit.lean",
+      "title": "From centered losses to the surplus",
+      "kind": "Proof step",
+      "description": "The normalized surplus converges to N(x, σ²).",
+      "proof": "Translate the centered Gaussian limit by x, then use the approximation in probability on the varying sample spaces."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.surplus_CLT_of_energy",
+      "file": "Ellipsoid/CLT/pilot_law.lean",
+      "title": "Alternative proof of the surplus limit",
+      "kind": "Proof step",
+      "description": "The initial energy law and the stopped one-row transform estimate also imply the surplus CLT directly.",
+      "proof": "Iterate the weighted energy characteristic functions and use concentration to replace the terminal probe energy by its conditional mean.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.predictable_variance",
+      "file": "Ellipsoid/CLT/covariance_pilot.lean",
+      "title": "The diagonal variance limit at level four",
+      "kind": "Proof step",
+      "description": "The sum of the conditional variances of the normalized centered losses converges in probability to σ² = 4/π² − 1/4.",
+      "proof": "Use the variance formula at the reserve and the initial limit C₀/d² → σ² + 1/2. The fraction of rows used tends to 1/4, so the drop of twice that fraction leaves σ²."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Shift.perturbation_transport",
+      "file": "Ellipsoid/CLT/level_shift_transport.lean",
+      "title": "One-step transport of the shifted energy (16)",
+      "kind": "Proof step",
+      "description": "At a shift q chosen before the new row, the new excess is at most (1 + q²/R) times the old excess at q₋, plus an error of order log¹⁰ d (d/R + q²η²) and a centered increment with second moment at most 304 log² d.",
+      "proof": "Apply convexity at q₋ and the arithmetic–geometric mean inequality to absorb the quotient in (15). Average the error on and off the good probe set, then restore the centered loss of the actual row.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Shift.BandInputs",
+      "file": "Ellipsoid/CLT/level_shift_transport.lean",
+      "title": "Probe estimates for a fixed shift",
+      "kind": "Definition",
+      "description": "The event of (14) controls the energy and its pairing with the original probe. The other inputs bound the energy on the exceptional set and the mean truncated loss from below as in (15).",
+      "proof": "The good set depends on the old cone and the chosen shift. The second moment follows from the cutoff and the mean energy bound.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Shift.square_deviation",
+      "file": "Ellipsoid/CLT/level_shift_transport.lean",
+      "title": "Squaring the error in (14)",
+      "kind": "Proof step",
+      "description": "The squared discrepancy of the normalized support is bounded by a constant times d/R + q²η².",
+      "proof": "Use log² d ≤ d and d/R ≤ η² to control the first two squared terms separately.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.lossError_small",
+      "file": "Ellipsoid/CLT/covariance_loss_limit.lean",
+      "title": "Minimizing the quadratic on the whole ray",
+      "kind": "Proof step",
+      "description": "Under interior geometry, a bounded fourth loss moment, escape bounds and the quadratic approximation on fixed intervals, L − h² tends to zero in mean square.",
+      "proof": "Compare the minima on a fixed interval. Bound the exceptional cases by the fourth moment of the loss and sixth moment of h, then enlarge the interval.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.LineApprox",
+      "file": "Ellipsoid/CLT/covariance_line.lean",
+      "title": "The quadratic and its derivative on a fixed interval",
+      "kind": "Definition",
+      "description": "For a single system at its own trace level, a common envelope controls the error in the energy and in its first derivative for every bounded ray time.",
+      "proof": "The envelope has vanishing second moment. This is the line approximation assumed from Lemma 5.14.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.loss_covariance_uniform",
+      "file": "Ellipsoid/CLT/covariance_product.lean",
+      "title": "The product of two losses (5.4)",
+      "kind": "Proof step",
+      "description": "The covariance of the two losses is 2q² + o(1), uniformly for probe correlations in [0, 1], given the two marginal quadratic approximations and vanishing regularity parameter.",
+      "proof": "Replace both losses by the squares of their row statistics. Cauchy–Schwarz controls the replacement, and the mixed fourth moment supplies 1 + 2q² before centering.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.loss_covariance",
+      "file": "Ellipsoid/CLT/covariance_product.lean",
+      "title": "Finite error in the covariance of the losses",
+      "kind": "Proof step",
+      "description": "For the two marginal L² errors bounded by ε and the geometric parameter r ≤ 1, the absolute error in (5.4) is at most ε² + 1000ε + 230003r².",
+      "proof": "Separate the covariance of the two approximation errors and the two cross terms. Each squared statistic has bounded second moment.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.joint_moments",
+      "file": "Ellipsoid/CLT/covariance_statistics.lean",
+      "title": "Fourth moments of a common row",
+      "kind": "Proof step",
+      "description": "The moments of hᵢ⁴, hᵢ³hⱼ and hᵢ²hⱼ² are within 230000r² of 3, 3q and 1 + 2q² respectively.",
+      "proof": "Polarize the fourth moments of linear combinations. Conditional on the probes these combinations are Gaussian quadratic forms.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.joint_fourth",
+      "file": "Ellipsoid/CLT/covariance_statistics.lean",
+      "title": "Fourth moment of a linear combination",
+      "kind": "Proof step",
+      "description": "For coefficients bounded by two the fourth moment is close to three times the square of the Gaussian variance predicted by q.",
+      "proof": "Diagonalize the conditional Gaussian quadratic form. Bound its fourth cumulant by the operator norm and control the fluctuations of its conditional variance by Gaussian Poincaré.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.mixed_uniform",
+      "file": "Ellipsoid/CLT/covariance_local.lean",
+      "title": "Pairing a loss with an old energy (17)",
+      "kind": "Proof step",
+      "description": "For b = cpⱼ/pᵢ, the mean pairing of Lᵢ with Qⱼ − Dⱼ tends to 2bq up to a vanishing error, uniformly for all correlations from zero to one.",
+      "proof": "Choose a fixed interval long enough to control the tails. Then use the ray expansion and the two L² approximations on this interval. The translated and original contributions have opposite b²/2 terms.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.mixed_estimate",
+      "file": "Ellipsoid/CLT/covariance_mixed.lean",
+      "title": "Cancellation before taking the limit",
+      "kind": "Proof step",
+      "description": "The error in (17) is bounded by the translated-probe error, the original-ray tail, the two local approximation errors, a moment remainder and the missed-ray error.",
+      "proof": "Add b²/2 and 2bq − b²/2 before passing to any limit. This keeps every error uniform in c.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.mixed_bounded",
+      "file": "Ellipsoid/CLT/covariance_mixed.lean",
+      "title": "The initial interval",
+      "kind": "Proof step",
+      "description": "The pairing stays bounded near the first cut when the normalized expansion error stays bounded, the radius is bounded below and the integrated escape error stays bounded.",
+      "proof": "Start the tail estimate at time zero. This avoids using a vanishing approximation error for the original ray at early cuts.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.mixedLeft_ray",
+      "file": "Ellipsoid/CLT/covariance_ray.lean",
+      "title": "Translate just one term",
+      "kind": "Proof step",
+      "description": "The mixed pairing is exactly the sum of the translated term, the original-ray energy difference and the cost of missed rays.",
+      "proof": "Insert and subtract the shifted old energy inside the two ray integrals. Translate the first probe in the term containing the shifted energy and leave the independent probe fixed.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.missedPair_le",
+      "file": "Ellipsoid/CLT/covariance_missed.lean",
+      "title": "Missed rays with the old energy attached",
+      "kind": "Proof step",
+      "description": "The absolute missed contribution is bounded by 11d⁴ times the square root of the escape probability.",
+      "proof": "Use Cauchy–Schwarz twice and bound both energy fourth moments by the eighth moment of a Gaussian norm. An escape probability of order d⁻⁹ suffices.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.shifted_estimate",
+      "file": "Ellipsoid/CLT/covariance_mixed.lean",
+      "title": "The translated contribution is b²/2",
+      "kind": "Proof step",
+      "description": "The absolute error in the translated contribution is at most 2(ε + ε/p³) + ε for a radius lower bound p and ray window error ε.",
+      "proof": "Constants disappear against the centered old energy. Replace Qᵢ by Dᵢ in the radial term using concentration and use the exceptional integral on the complement.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.radial_regression_centered",
+      "file": "Ellipsoid/CLT/covariance_radial.lean",
+      "title": "Radial regression for symmetric probes",
+      "kind": "Proof step",
+      "description": "The product of the centered squared GOE norm and the centered old energy at correlation c has mean 2c²Dⱼ.",
+      "proof": "Rotate the two independent probes and use degree-two homogeneity of projection energy. The radial variable uses only the symmetric part of the ambient Gaussian matrix.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.original_compact",
+      "file": "Ellipsoid/CLT/covariance_original.lean",
+      "title": "The original contribution is 2bq − b²/2",
+      "kind": "Proof step",
+      "description": "On a fixed interval the error is controlled by the two L² replacements, a sixth-moment tail and the error in the mixed fourth moments.",
+      "proof": "Use Cauchy–Schwarz on the speed and the energy difference separately. Integrate the quadratic model in both signs and substitute the fourth moments.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.model_integral",
+      "file": "Ellipsoid/CLT/covariance_polynomial.lean",
+      "title": "Integrating the two signs",
+      "kind": "Proof step",
+      "description": "For row statistics x and y the integrated quadratic model equals (2b/3)x³y − (b²/6)x⁴.",
+      "proof": "Only the sign of x contributes. Integrate the resulting polynomial up to time |x|/pᵢ.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.compactRays_of_line",
+      "file": "Ellipsoid/CLT/covariance_line.lean",
+      "title": "From one line per cone to the two ray factors",
+      "kind": "Proof step",
+      "description": "The quadratic approximation with its derivative at each level implies uniform L² approximations for the speed and the energy change on every bounded interval.",
+      "proof": "Taking the positive part contracts the derivative error. Bound the change of level by the distance between the row directions times the projection norm bound.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.rayDifference_second",
+      "file": "Ellipsoid/CLT/covariance_speed_bound.lean",
+      "title": "Second moment of the original-ray integrand",
+      "kind": "Proof step",
+      "description": "For either sign the L² norm of the product is bounded by a constant times 1 + t², independently of the correlation.",
+      "proof": "The speed decreases along the ray. Bound the energy change by the first derivative and a quadratic term, then integrate using sixth moments.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.originalPair_tail",
+      "file": "Ellipsoid/CLT/covariance_ray_tail.lean",
+      "title": "The rest of the original ray",
+      "kind": "Proof step",
+      "description": "The tail from a fixed R to the cutoff T is bounded by an integral of a quadratic polynomial times the square root of the escape bound.",
+      "proof": "The speed is zero unless that sign is still decreasing. Apply Cauchy–Schwarz on the active event before integrating in time.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.drift_of_rays",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "Equation (18) from separate estimates for each cone",
+      "kind": "Proof step",
+      "description": "At any sequence of active histories with the single-system estimates, d² times the conditional drift differs from 2q² − 2c(pⱼ/pᵢ + pᵢ/pⱼ)q by a vanishing error uniformly in c.",
+      "proof": "Apply the common-cut identity and bound all three terms using the two systems separately.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.single_inputs_uniform",
+      "file": "Ellipsoid/CLT/covariance_inputs.lean",
+      "title": "Uniform local error for two systems",
+      "kind": "Proof step",
+      "description": "Two sets of single-cone estimates suffice for the combined error in (5.4) and both orders of (17) to vanish uniformly.",
+      "proof": "Minimize each quadratic approximation, transfer it to both probes and use the ray expansion with each cone in turn.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.SingleInputs",
+      "file": "Ellipsoid/CLT/covariance_inputs.lean",
+      "title": "What each system must supply",
+      "kind": "Definition",
+      "description": "Each cone sequence has a positive lower radius, vanishing regularity parameter, a line approximation with its derivative, bounded fourth loss moments, escape estimates and the one-probe expansion (5.3) with an exceptional-set bound.",
+      "proof": "The levels, good events, cutoffs and error rates are chosen for one system at a time.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.localError_uniform",
+      "file": "Ellipsoid/CLT/covariance_local.lean",
+      "title": "Combining the three covariance estimates",
+      "kind": "Proof step",
+      "description": "For any sequence of old cones with the marginal quadratic and ray estimates, the total absolute error in the one-step drift tends to zero uniformly in c.",
+      "proof": "Exchange the two correlated probes to recover the second mixed term. Symmetry of the overlap gives the same q in both orders.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.transport",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "Probe covariance and the accumulated row covariance",
+      "kind": "Definition",
+      "description": "Uℓ(c) is the sum of the conditional probe covariance Cℓ(c) and the covariance bracket Bℓ, divided by d².",
+      "proof": "The two cones and their levels depend only on previous rows. Each active cut adds the covariance of the two losses of statistical dimension under the same fresh row."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.four_bracket",
+      "file": "Ellipsoid/CLT/covariance_four.lean",
+      "title": "The diagonal bracket at level four",
+      "kind": "Proof step",
+      "description": "For the pilot history, Bℓ/d² equals the sum of the predictable variances in Lemma 7.1.",
+      "proof": "The offset increment is one minus the dimension loss. Taking the conditional variance removes the constant and the sign. Both brackets freeze on leaving the band."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.diagonal_transport",
+      "file": "Ellipsoid/CLT/covariance_pilot.lean",
+      "title": "Uniform diagonal covariance transport",
+      "kind": "Proof step",
+      "description": "At level four, Uℓ(1) + 2ℓ/d² converges to σ² + 1/2 in probability uniformly through the reserve.",
+      "proof": "Stop the first test at its first large deviation. Concentration there controls every earlier index. A uniform Gaussian approximation identifies the exponent as −Uℓ(1)/2 − ℓ/d². Take logarithms."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.four_variance_limit",
+      "file": "Ellipsoid/CLT/covariance_pilot.lean",
+      "title": "The variance formula at the reserve",
+      "kind": "Proof step",
+      "description": "At level four the scaled variance bracket is C₀(1)/d² − 1/2 up to an error tending to zero in probability.",
+      "proof": "Subtract the two uniform estimates at zero and the reserve. The terminal probe variance vanishes and the row count divided by d² tends to 1/4."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.SectionCone.nested_variance",
+      "file": "Ellipsoid/CLT/covariance_nested.lean",
+      "title": "Variance of a nested energy difference",
+      "kind": "Proof step",
+      "description": "For M contained in K, the variance of Q_K − Q_M on a common GOE probe is at most four times the statistical dimension gap.",
+      "proof": "Gaussian Poincaré bounds the variance by four times the mean squared distance between the projections. The projection variational inequality bounds that distance by the difference of the squared norms."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.step_eq",
+      "file": "Ellipsoid/CLT/covariance_cut.lean",
+      "title": "The common-cut covariance identity",
+      "kind": "Proof step",
+      "description": "The mean change of C+B is the covariance of the two energy losses minus the two covariances of a loss with an old energy.",
+      "proof": "Condition on the common fresh row. The means of the new energies are the old dimensions minus the row losses. Total covariance restores precisely their covariance.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.four_transport_step",
+      "file": "Ellipsoid/CLT/covariance_four.lean",
+      "title": "The pilot drift as a common cut",
+      "kind": "Proof step",
+      "description": "On the width band, the conditional mean change of d²Uℓ(1) is the common-cut step at levels four and four.",
+      "proof": "Refresh the next row. The earlier bracket is fixed and the new term is the conditional variance of that row’s dimension loss.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.transport_step",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "Equation (18) with a finite error bound",
+      "kind": "Proof step",
+      "description": "For two active histories the difference between d² times the drift of U and 2q² − 2c(pⱼ/pᵢ + pᵢ/pⱼ)q is bounded by the three local errors.",
+      "proof": "Expand the bracket, redraw the shared row and use the covariance identity. Keep the error in (5.4) and the errors in both orders of (17).",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.interior_drift",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "Uniform drift on an interior interval",
+      "kind": "Proof step",
+      "description": "Uniform errors tending to zero in (5.4) and (17) imply a uniformly vanishing error in (18) on the same interval.",
+      "proof": "Use the finite drift inequality at each surviving history. Before the lower cutoff the sum of the absolute covariances instead gives a bounded estimate.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.increment_second",
+      "file": "Ellipsoid/CLT/covariance_fluctuation.lean",
+      "title": "Second moment of the unscaled increment",
+      "kind": "Proof step",
+      "description": "The row second moment is controlled by fourth moments of the losses, the mean square errors of their approximations, and the two squared conditional pairings with the old energies.",
+      "proof": "Expand the four terms of the compensated change. Conditional Cauchy–Schwarz and Var Q ≤ 4D control replacing a loss by any square-integrable approximation.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.transport_max",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "Uniformly small martingale part",
+      "kind": "Proof step",
+      "description": "On O(d²) steps, a uniform o(d²) bound on the second-moment estimates implies that the martingale part of U tends to zero in probability uniformly in the cut index.",
+      "proof": "Orthogonality sums the conditional variances. Stop at the first crossing of a fixed tolerance and divide the estimate by d⁴.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.one_system",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "One system with general initial dimension",
+      "kind": "Proof step",
+      "description": "Under the local error, moment and survival estimates the bracket divided by d² equals C₀/d² − 2ρ up to a term tending to zero in probability.",
+      "proof": "At correlation one the overlap of a cone with itself is one. Sum the drift −2 to an interior cutoff. Control the remaining probe variance by 4D and the remaining rows by their conditional second moments.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.gap_step_bound",
+      "file": "Ellipsoid/CLT/covariance_difference.lean",
+      "title": "The negative drift for a pair of systems",
+      "kind": "Proof step",
+      "description": "For a common probe the compensated energy difference has drift −4(1 − q)², up to the local errors and a correction for unequal radii.",
+      "proof": "Add the two diagonal changes and subtract twice the cross change. Complete the square in the overlap q.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.two_systems",
+      "file": "Ellipsoid/CLT/covariance_pair.lean",
+      "title": "Agreement through separate endpoints",
+      "kind": "Proof step",
+      "description": "Under the common-cut error and tail estimates, negligible initial variance of the probe difference and rare early stopping imply agreement of the centered sums on scale d.",
+      "proof": "Drop the nonpositive drift. The remaining probe variance is nonnegative, so orthogonality bounds the squared difference of the stopped sums. Pad the finished history with zero increments and let the tail tolerance decrease.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.nested_pair_agreement",
+      "file": "Ellipsoid/CLT/covariance_pair.lean",
+      "title": "Agreement from a dimension gap",
+      "kind": "Proof step",
+      "description": "Under the pair estimates, nested initial cones with dimension gap o(d²) have the same centered fluctuation on scale d.",
+      "proof": "Apply the common-probe variance inequality for nested cones at time zero, then use the comparison for two systems with summable errors.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.centered_loss_agreement_stopped",
+      "file": "Ellipsoid/CLT/covariance_levels.lean",
+      "title": "Two fixed trace levels on the same sample",
+      "kind": "Proof step",
+      "description": "For every fixed a in [3, 5], the normalized centered losses up to the reserve agree in probability with those at level four. Each level has its own width stop.",
+      "proof": "On regular paths the difference of centered sums is the coupled dimension difference after subtracting its predictable drift. Use the fixed-level comparison and the summable drift errors.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.pairing_second_replica",
+      "file": "Ellipsoid/CLT/covariance_replicas.lean",
+      "title": "Two probes for a squared mixed covariance",
+      "kind": "Proof step",
+      "description": "The row average of the squared pairing is bounded by the old energy variance times the L² distance of the conditional product from any constant.",
+      "proof": "Square the covariance using two independent probe draws and one common row. The product of centered energies has mean zero. Subtract the constant before applying Cauchy–Schwarz.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.Approximation.of_moments",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "A moment criterion for the martingale estimate",
+      "kind": "Proof step",
+      "description": "An alternative sufficient condition uses fourth moments of the losses, mean square errors of the two approximations and conditional products at independent probes.",
+      "proof": "Apply the two-probe estimate in each order and bound the variance of each old energy by four times its statistical dimension.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Covariance.initial_bound",
+      "file": "Ellipsoid/CLT/covariance_transport.lean",
+      "title": "The initial interval",
+      "kind": "Proof step",
+      "description": "Before the interior estimates apply, the absolute unscaled drift is bounded by the sum of the three absolute covariances.",
+      "proof": "Use the common-cut identity directly. This bound avoids dividing by a small row index.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.bracket",
+      "file": "Ellipsoid/CLT/loss_stop.lean",
+      "title": "Accumulated conditional variance",
+      "kind": "Definition",
+      "description": "Bℓ/d² is the accumulated conditional variance of the normalized losses. Increments vanish after the width leaves its band.",
+      "proof": "Every summand is a fresh conditional second moment. The sum is nonnegative and nondecreasing."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF",
+      "file": "Ellipsoid/CLT/loss_frequency.lean",
+      "title": "The two probe tests",
+      "kind": "Definition",
+      "description": "Multiply the conditional characteristic function of the centered energy on scale d by exp(−t²(Bℓ/2 + ℓ)/d²).",
+      "proof": "Here ℓ counts completed cuts. The first term compensates the conditional variances and the second accounts for the drop of two per cut."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.probe_gaussian_bound",
+      "file": "Ellipsoid/CLT/loss_probe.lean",
+      "title": "Uniform Gaussian approximation of the probe",
+      "kind": "Proof step",
+      "description": "For any closed convex cone in the matrix space and d > 0, the centered probe transform on scale d differs from the Gaussian transform at its own variance by at most 800t²/d.",
+      "proof": "Interpolate two correlated Gaussian probes. The projection is nonexpansive, so polarization controls the fluctuation of the gradient overlap."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_initial",
+      "file": "Ellipsoid/CLT/loss_endpoints.lean",
+      "title": "The two initial expectations",
+      "kind": "Proof step",
+      "description": "The initial transform has limiting real part exp(−t²(σ² + 1/2)/2).",
+      "proof": "Apply the initial energy CLT. Centering at the capped dimension changes the phase by a vanishing amount."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.frequency_step",
+      "file": "Ellipsoid/CLT/loss_frequency.lean",
+      "title": "The fresh row and the conditional probe",
+      "kind": "Proof step",
+      "description": "For t equal to one or two, the next probe transform multiplied by the phase of the centered loss has conditional mean close to the previous transform times exp(−t²v/2), where v is the next predictable variance.",
+      "proof": "Factor out the predictable terms. The comparison error and the drift error are summable before stopping."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.balance",
+      "file": "Ellipsoid/CLT/loss_balance.lean",
+      "title": "Controlling the change in the real part",
+      "kind": "Proof step",
+      "description": "A conditional characteristic function estimate and small imaginary part control the change in the expected real part of the test.",
+      "proof": "Pay for the correlation of the fresh loss with the new probe law using differences of squared imaginary parts and squared moduli. Both differences telescope."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_transport",
+      "file": "Ellipsoid/CLT/loss_telescope.lean",
+      "title": "Expectations at any earlier stopping index",
+      "kind": "Proof step",
+      "description": "At any predictable stopping index up to the auxiliary cutoff, the two expected real parts tend to c and c⁴, with c = exp(−(σ² + 1/2)/2).",
+      "proof": "Sum the conditional inequalities for each sign and let the error parameter decrease to zero. The auxiliary stop bounds the accumulated errors and variance."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_fourth",
+      "file": "Ellipsoid/CLT/loss_endpoints.lean",
+      "title": "The second test determines the fourth moment",
+      "kind": "Proof step",
+      "description": "Uniformly over histories, the real part at frequency two differs by o(1) from the fourth power of the real part at frequency one.",
+      "proof": "Apply the Gaussian approximation at both frequencies. Doubling the frequency multiplies the Gaussian exponent by four."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_concentration",
+      "file": "Ellipsoid/CLT/loss_concentration.lean",
+      "title": "Concentration at a stopping index",
+      "kind": "Proof step",
+      "description": "The real part of the first test converges to c in probability at any stopping index up to the auxiliary cutoff.",
+      "proof": "The two limiting expectations give limiting first and fourth moments c and c⁴. Strict convexity forces concentration at c."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.terminal_variance",
+      "file": "Ellipsoid/CLT/loss_terminal.lean",
+      "title": "Vanishing probe variance at the reserve",
+      "kind": "Proof step",
+      "description": "The remaining conditional variance Cₘ₀/d² converges to zero in probability.",
+      "proof": "The last cut can only decrease dimension. On the width band the preceding dimension is o(d²), so the bound C ≤ 4D gives the result."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotWidth.halt_rare",
+      "file": "Ellipsoid/CLT/loss_bracket.lean",
+      "title": "The extra stopping rules rarely fire",
+      "kind": "Proof step",
+      "description": "The probability of stopping before the reserve tends to zero.",
+      "proof": "The width and accumulated error rarely reach their caps. If the variance cap fired, the first test would be bounded away from its positive limit."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.System",
+      "file": "Ellipsoid/CLT/loss_common.lean",
+      "title": "One member of a family of cuts",
+      "kind": "Definition",
+      "description": "Each system has its own endpoint, order-d dimension correction and bounded drift coefficients. All systems use the same reserve r and leading dimension ρd².",
+      "proof": "The centered row increments telescope against the predictable losses on survival. The total absolute drift error is negligible on scale d.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.common_schedule",
+      "file": "Ellipsoid/CLT/loss_schedule.lean",
+      "title": "One horizon for all drift sums",
+      "kind": "Proof step",
+      "description": "The drift sum may end at ⌊ρd²⌋ instead of the system’s last cut. The error after division by d² tends to zero.",
+      "proof": "The endpoints differ by o(d²). A uniform bound on the coefficients controls all the added or omitted terms.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.System.common_surplus",
+      "file": "Ellipsoid/CLT/loss_common.lean",
+      "title": "The common surplus formula",
+      "kind": "Proof step",
+      "description": "The normalized remaining dimension minus the reserve equals the initial correction minus the sample displacement and drift, plus the reference fluctuation and a term tending to zero in probability.",
+      "proof": "On survival telescope the losses and replace the centered sum by the reference sum using the agreement conclusion of Proposition 5.16. Sum the drift to the common horizon.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.common_fluctuation",
+      "file": "Ellipsoid/CLT/loss_common.lean",
+      "title": "One Gaussian fluctuation for a family of cuts",
+      "kind": "Proof step",
+      "description": "If the reference array has limiting predictable variance v − 2ρ and the centered sums agree up to vanishing errors in probability, the reference sum converges to N(0, v − 2ρ) under the moment assumptions. Each surplus has this same random term.",
+      "proof": "Apply the scalar limit to the reference array, then the common surplus formula to each member. The agreement of the centered sums is a hypothesis here.",
+      "additional": true
     }
   ]
 }

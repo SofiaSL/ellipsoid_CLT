@@ -39,7 +39,7 @@ def Initial : Prop :=
 
 /-- One row of the shifted process. The weight in the comparison is
 deterministic, with error summable over a late-ending trajectory.
-Paper: Successive sections, equations (12) and (13). -/
+Paper: Lemma 5.9 (transport estimate). -/
 def Step : Prop :=
   ∀ᶠ d : ℕ in atTop, ∀ {m : ℕ} (l : ℕ) (v : Fin m → Fin d → ℝ),
     (d:ℝ)*log d^900 ≤ D d l → |offset l v| ≤ band d →
@@ -54,7 +54,7 @@ def Step : Prop :=
       d*log (d:ℝ)^90/r + q^2/log (d:ℝ)^60
 
 /-- Terminal comparison gives the two signed angular estimates.
-Paper: Successive sections, equation (11). -/
+Paper: Proposition 4.13 (related mixed trace estimate). -/
 def Terminal : Prop :=
   ∀ᶠ d : ℕ in atTop, ∀ {m : ℕ} (l : ℕ) (v : Fin m → Fin d → ℝ),
     (d:ℝ)*log d^900 ≤ D d l → |offset l v| ≤ band d →

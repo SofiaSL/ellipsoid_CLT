@@ -85,7 +85,7 @@ theorem goe_invariant (d : ℕ) :
 def centerSpectrum (X : Mat d) := X - (X.trace / d) • (1 : Mat d)
 
 /-- The first two perturbations of the semicircle quantile.
-Paper: Completing a narrow pilot cone, Section 3, equation (6). -/
+Paper: Proposition 6.1 (alternative proof). -/
 def corrected (q p : ℝ) (G : Mat d) :=
   let H := √(2 / (d:ℝ)) • G
   G + (q * √((d:ℝ)/2)/3) • (H*H - 1) + (p * √((d:ℝ)/2)/4) • (H*H*H - (2:ℝ) • H)

@@ -139,7 +139,7 @@ private theorem transfer (h : Widths (cone a v j) K (D d j)) (hj : Middle d j)
 
 set_option maxRecDepth 16384 in
 /-- The capped rare set works for the free cone in the bulk.
-Paper: Removing the operator cap, bulk drift comparison after (U11). -/
+Paper: Lemma 5.21 (related estimate). -/
 theorem middle_polynomial (a : ℝ) :
     ∀ᶠ d : ℕ in atTop, ∀ {m j : ℕ}, Middle d j →
       ∀ v : Fin m → Fin d → ℝ, history a v ∉ rare d m j → Band a v j →

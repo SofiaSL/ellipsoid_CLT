@@ -153,7 +153,7 @@ private lemma continuous_design (z : V (Fin n)) :
 
 /-- A threshold version of the offset comparison. No compactness assumption
 on the deterministic trial set is needed.
-Paper: From three fixed levels to an unrestricted upper bound, (S5). -/
+Paper: Corollary 3.6 (related estimate). -/
 theorem comparison (hn : 0 < n) {S : Set (V κ)} (hS : S.Nonempty)
     (z : V (Fin n)) (u : ℝ) :
     stdGaussianOn (Auxiliary κ n) {y | ∀ b ∈ S, u < auxiliaryScore z y b} ≤

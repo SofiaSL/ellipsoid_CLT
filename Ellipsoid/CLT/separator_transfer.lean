@@ -107,7 +107,7 @@ private theorem rank_int (B : MatE d) :
   exact ((KS216.integrable_quadForm_std (toMat B)).sub (integrable_const _)).const_mul _
 
 /-- Smooth comparison in either order of play.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Proposition 3.5. -/
 theorem smooth_comparison (hd : 0 < d) (hm : m ≤ d^2) {a ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (k : I → J → S)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -116,14 +116,15 @@ theorem smooth_comparison (hd : 0 < d) (hm : m ≤ d^2) {a ε β : ℝ}
     |(∫ b, minmax β (table w y k b) ∂iid (stdGaussian (MatE d)) m) -
       (∫ x, minmax β (table w y k (fun r => feature (x r))) ∂iid (stdGaussianPi d) m)| ≤
         5952 * β^2 * ε * a^3 * d := by
+  obtain ⟨hrows,hsum⟩ := common_weight_bound w y k hn he hε hβ
   obtain ⟨hi,hu⟩ := majorant_estimate hd hm
   have hc' (x : Fin m → Lift.H d) (b : Fin m → S → ℝ) :
       ∑ r, mass3 w y k β b r * chiSq d (Lift.g (x r)) ≤ (24*β^2*ε) * majorant x := by
     refine (Finset.sum_le_sum (fun r _ => mul_le_mul_of_nonneg_left
       (chi_le_majorant hd x r) (mass3_nonneg w y k β b r))).trans ?_
     rw [← Finset.sum_mul]
-    exact mul_le_mul_of_nonneg_right (mass3_sum w y k hn he hε hβ b) (majorant_nonneg x)
-  have hv := Lift.compare h ha hc (pay_rows w y k hn hβ) (hi.const_mul (24*β^2*ε)) hc'
+    exact mul_le_mul_of_nonneg_right (hsum b) (majorant_nonneg x)
+  have hv := Lift.compare h ha hc hrows (hi.const_mul (24*β^2*ε)) hc'
   rw [integral_const_mul] at hv
   exact hv.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hu (by positivity))
     (by positivity)).trans_eq (by ring))
@@ -131,7 +132,7 @@ theorem smooth_comparison (hd : 0 < d) (hm : m ≤ d^2) {a ε β : ℝ}
 /-- Finite min-max comparison with explicit entropy and interpolation costs.
 The matrix can depend on the minimizing strategy, the maximizing strategy
 or both. A shift `z` contributes `w i j = ∑ r, y i j r * z r`.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Proposition 3.5. -/
 theorem finite_comparison (hd : 0 < d) (hm : m ≤ d^2) {K ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (k : I → J → S)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -147,6 +148,31 @@ theorem finite_comparison (hd : 0 < d) (hm : m ≤ d^2) {K ε β : ℝ}
   refine (smooth_comparison hd hm w y k hn he hε hβ h (a:=K/√d) (by positivity) hc).trans_eq ?_
   rw [div_pow,show (√(d:ℝ))^3 = d * √d by rw [pow_succ,Real.sq_sqrt (by positivity)]]
   field_simp
+
+/-- Rank-one versus GOE comparison for the exact finite game. Each strategy
+pair chooses its own matrix, direction and shift. Transposing the table
+exchanges the players, and negating both `w` and `y` reverses the extrema.
+Paper: Proposition 3.5. -/
+theorem finite_game_comparison (hd : 0 < d) (hm : m ≤ d^2) {K ε β : ℝ}
+    (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (X : I → J → MatE d)
+    (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
+    (hε : 0 ≤ ε) (hβ : 0 < β) (h : ∀ i j, (toMat (X i j)).IsHermitian) (hK : 0 ≤ K)
+    (hc : ∀ i j, ‖toMat (X i j)‖ ≤ K / √d) :
+    |(∫ x, finiteValue (fun i j => w i j + ∑ r, y i j r * ⟪feature (x r),X i j⟫)
+        ∂iid (stdGaussianPi d) m) -
+      (∫ b, finiteValue (fun i j => w i j + ∑ r, y i j r * ⟪b r,X i j⟫)
+        ∂iid (stdGaussian (MatE d)) m)| ≤
+      Real.log (Fintype.card I * Fintype.card J : ℝ)/β + 5952 * β^2 * ε * K^3 / √d := by
+  let S := Set.range (Function.uncurry X)
+  let : Fintype S := (Set.finite_range (Function.uncurry X)).fintype
+  let k : I → J → S := fun i j => ⟨X i j, ⟨(i,j), rfl⟩⟩
+  let : Nonempty S := ⟨k (Classical.arbitrary I) (Classical.arbitrary J)⟩
+  rw [abs_sub_comm]
+  refine finite_comparison hd hm w y k hn he hε hβ ?_ hK ?_
+  · rintro _ ⟨⟨i,j⟩,rfl⟩
+    exact h i j
+  · rintro _ ⟨⟨i,j⟩,rfl⟩
+    exact hc i j
 
 omit [Nonempty I] [Nonempty J] in
 private theorem full_eq (z : I → Fin m → ℝ) (β : ℝ) :

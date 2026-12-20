@@ -93,20 +93,19 @@ end Stopping
 variable {m : ℕ → ℕ} {α : ℝ}
 
 /-- The fixed-level drift is multiplied by twice the pilot length in units of d².
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2. -/
 theorem CriticalScale.pilotDrift_limit (hm : CriticalScale m α) :
     Tendsto (fun d => 2 * angularDrift * ((pilotCount d (m d) : ℝ) / (d : ℝ)^2))
-      atTop (𝓝 kappaT) := by
+      atTop (𝓝 kappa) := by
   have h := hm.pilotCount_div_sq.const_mul (2 * angularDrift)
-  rwa [show 2 * angularDrift * (1/4) = kappaT by rw [← angularDrift_half]; ring] at h
+  rwa [show 2 * angularDrift * (1/4) = kappa by rw [← angularDrift_half]; ring] at h
 
 /-- The sign is fixed by measuring the surplus as dimension minus equations. -/
 theorem CriticalScale.pilotSlack_limit (hm : CriticalScale m α) :
     Tendsto (fun d => (haarCenter d - (m d : ℝ)) / d -
       2 * angularDrift * ((pilotCount d (m d) : ℝ) / (d : ℝ)^2))
-      atTop (𝓝 (α + sectionShift)) := by
-  rw [sectionShift_eq, ← add_sub_assoc]
-  exact hm.haar_slack.sub hm.pilotDrift_limit
+      atTop (𝓝 α) := by
+  simpa only [add_sub_cancel_right] using hm.haar_slack.sub hm.pilotDrift_limit
 
 /-- Conditional characteristic function of twice the variational energy F,
 averaged over a fresh symmetric Gaussian probe. -/
@@ -138,7 +137,7 @@ theorem energyChar_zero {d m : ℕ} (u : ℝ) (v : Fin m → Fin d → ℝ) :
 
 /-- The initial projection energy, in units of d, has the additional variance
 1/2 from the Gaussian probe. This estimate includes removal of the initial cap.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2. -/
 def InitialEnergyCLT : Prop := ∀ u : ℝ,
   Tendsto (fun d : ℕ => Complex.exp (↑(u * ((0 - haarCenter d) / d)) * Complex.I) *
     initialChar d u) atTop (𝓝 (charFun (gaussianReal 0 (sigmaSq + 1/2).toNNReal) u))
@@ -174,7 +173,7 @@ private def terminalFactor (d m : ℕ) (u : ℝ) : ℂ :=
 
 private theorem terminalFactor_limit (hm : CriticalScale m α) (u : ℝ) :
     Tendsto (fun d => terminalFactor d (m d) u) atTop
-      (𝓝 (Complex.exp (↑(-(u^2) / 4 : ℝ) + ↑(-u * (α + sectionShift)) * Complex.I))) := by
+      (𝓝 (Complex.exp (↑(-(u^2) / 4 : ℝ) + ↑(-u * α) * Complex.I))) := by
   have hr := hm.pilotCount_div_sq.const_mul (-(u^2))
   rw [mul_one_div] at hr
   apply (hr.ofReal.add ((hm.pilotSlack_limit.const_mul (-u)).ofReal.mul_const Complex.I)).cexp.congr'
@@ -201,7 +200,7 @@ private theorem pilotWeight_zero (d m : ℕ) (u : ℝ) :
 
 /-- The one-row recursion on histories before the first failed estimate.
 The errors are integrated on those histories before taking absolute values.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2. -/
 def PilotStepEstimate (m : ℕ → ℕ) : Prop :=
   ∀ u : ℝ, ∃ τ : ∀ d, (Fin (m d) → Fin d → ℝ) → ℕ,
     (∀ d, Measurable (τ d)) ∧
@@ -242,19 +241,19 @@ private theorem weighted_energy_limit (hm : CriticalScale m α) (h₀ : InitialE
 
 /-- The positive quadratic term from the recursion cancels exactly the
 variance contributed by the Gaussian probe.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2. -/
 private theorem unweight_limit (hm : CriticalScale m α) (u : ℝ) {F : ℕ → ℂ}
     (h : Tendsto (fun d => terminalFactor d (m d) u * F d) atTop
       (𝓝 (charFun (gaussianReal 0 (sigmaSq + 1/2).toNNReal) u))) :
     Tendsto F atTop
-      (𝓝 (Complex.exp (↑(u * (α + sectionShift)) * Complex.I) *
+      (𝓝 (Complex.exp (↑(u * α) * Complex.I) *
         charFun (gaussianReal 0 1) (sigma * u))) := by
   have ht := h.div
     (terminalFactor_limit hm u) (Complex.exp_ne_zero _)
   rw [initial_gaussian_factor, mul_div_right_comm, ← Complex.exp_sub,
     show (↑(-(u^2) / 4 : ℝ) : ℂ) -
-        (↑(-(u^2) / 4 : ℝ) + ↑(-u * (α + sectionShift)) * Complex.I) =
-        ↑(u * (α + sectionShift)) * Complex.I by push_cast; ring] at ht
+        (↑(-(u^2) / 4 : ℝ) + ↑(-u * α) * Complex.I) =
+        ↑(u * α) * Complex.I by push_cast; ring] at ht
   apply ht.congr
   intro d
   exact mul_div_cancel_left₀ _ (mul_ne_zero (Complex.exp_ne_zero _) (Complex.exp_ne_zero _))
@@ -297,20 +296,21 @@ scale d. In particular it is subquadratic, without any prior bound on the
 mean dimension of the random section. -/
 theorem subquadraticEnergy_of_step (hm : CriticalScale m α) (h₀ : InitialEnergyCLT)
     (hstep : PilotStepEstimate m) : SubquadraticEnergy m := by
-  have ht := section_tails_of_char (fun d => (pilotLawMeasure d (m d)).prod (rowNoiseLaw d))
+  have hl := surplus_limit_of_char (fun d => (pilotLawMeasure d (m d)).prod (rowNoiseLaw d))
     (fun _ => probeSurplus) (fun _ => measurable_probeSurplus _ _) (α := α) (fun u => by
       apply unweight_limit hm u
       simp_rw [weighted_probe_char]
       exact weighted_energy_limit hm h₀ hstep u)
+  have ht := gaussian_surplus_tails (fun _ => measurable_probeSurplus _ _) hl
   intro η hη
   refine tendsto_order.2 ⟨fun _ hb => Eventually.of_forall fun _ => hb.trans_le measureReal_nonneg,
     fun b hb => ?_⟩
   have hPhi : Tendsto Phi atBot (𝓝 0) := tendsto_cdf_atBot _
   obtain ⟨y, hy⟩ := (hPhi.eventually_lt_const hb).exists
-  let t := α + sectionShift - y * sigma
-  have hb' : sectionProfile (α - t) < b := by
-    unfold sectionProfile profile
-    rwa [show (α - t + sectionShift) / sigma = y from
+  let t := α - y * sigma
+  have hb' : profile (α - t) < b := by
+    unfold profile
+    rwa [show (α - t) / sigma = y from
       (div_eq_iff sigma_pos.ne').mpr (by unfold t; ring)]
   have htiny : Tendsto (fun d : ℕ => (lastBlockSize d : ℝ)/(d:ℝ)^2 + t / d)
       atTop (𝓝 0) := by
@@ -329,7 +329,7 @@ theorem subquadraticEnergy_of_step (hm : CriticalScale m α) (h₀ : InitialEner
 
 /-- Poincaré for the actual pilot cone and tightness of the probe suffice
 to replace the probe by its conditional mean.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2. -/
 theorem pilotEnergyConcentration_of_step (hm : CriticalScale m α) (h₀ : InitialEnergyCLT)
     (hstep : PilotStepEstimate m) : PilotEnergyConcentration m :=
   pilotEnergyConcentration_of_variance (subquadraticEnergy_of_step hm h₀ hstep)
@@ -366,19 +366,23 @@ private theorem weighted_surplus_limit (hm : CriticalScale m α) (h₀ : Initial
     (weighted_energy_limit hm h₀ hstep u).sub hdiff
 
 /-- The pilot has the Gaussian characteristic function in the limit.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2. -/
 theorem pilotChar_limit (hm : CriticalScale m α) (h₀ : InitialEnergyCLT)
     (hstep : PilotStepEstimate m) (u : ℝ) :
     Tendsto (fun d => pilotChar d (m d) u) atTop
-      (𝓝 (Complex.exp (↑(u * (α + sectionShift)) * Complex.I) *
+      (𝓝 (Complex.exp (↑(u * α) * Complex.I) *
         charFun (gaussianReal 0 1) (sigma * u))) :=
   unweight_limit hm u (weighted_surplus_limit hm h₀ hstep
     (pilotEnergyConcentration_of_step hm h₀ hstep) u)
 
-/-- Pilot law deduced from the initial energy and stopped one-row estimates.
-Paper: Successive sections, equation (2). -/
-theorem pilotLaw_of_energy (hm : CriticalScale m α) (h₀ : InitialEnergyCLT)
-    (hstep : PilotStepEstimate m) : PilotLaw m α :=
-  pilotLaw_of_char (pilotChar_limit hm h₀ hstep)
+/-- From the first cone and the stopped row estimates to weak convergence
+of the surplus on the old rows. The fresh probe has been integrated out.
+Paper: Proposition 1.2. -/
+theorem surplus_CLT_of_energy (hm : CriticalScale m α) (h₀ : InitialEnergyCLT)
+    (hstep : PilotStepEstimate m) :
+    TendstoInDistribution (fun d => pilotSurplusRV (d := d) (m := m d))
+      atTop id (fun d => pilotLawMeasure d (m d)) (gaussianReal α sigmaSq.toNNReal) :=
+  surplus_limit_of_char _ _ (fun _ => measurable_pilotSurplusRV _ _) (α := α)
+    (fun u => by simpa only [charFun_pilotSurplusRV] using pilotChar_limit hm h₀ hstep u)
 
 end EllipsoidFitting.CriticalCLT

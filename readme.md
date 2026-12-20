@@ -56,6 +56,11 @@ dimension and divide by $d$ to get $Z_d$. Three results finish the proof.
 | [Proposition 2.6](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) | Constructs a fit when $Z_d$ is positive. |
 | [Proposition 2.9](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) | Rules out every fit when $Z_d$ is negative. |
 
+As in Section 7, Lean applies a [martingale CLT](Ellipsoid/CLT/loss_limit.lean)
+to the centered losses of statistical dimension. Following Proposition 5.16,
+Lean [tracks the probe variance together with the accumulated row variances](docs/critical-clt.md#how-lean-computes-the-predictable-variance).
+At the reserve the probe variance vanishes on the scale of the CLT.
+
 For any fixed margin from zero, the two sign tests hold with probability
 tending to one. Letting the margin shrink transfers the Gaussian limit
 from $Z_d$ to $N_d$.
@@ -87,8 +92,10 @@ lake comparator
 
 Lean and Mathlib are pinned to `v4.36.0`. The [comparator](comparator.json)
 checks the unconditional theorem `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`.
-The formal proof covers Theorem 1.1. The [statement guide](docs/results.md)
-explains why the Lean and manuscript formulations agree.
+Lean first proves [the surplus CLT](Ellipsoid/CLT/rank_one_lower.lean)
+and [Theorem 1.1 on the infinite Gaussian sample](Ellipsoid/CLT.lean).
+The [statement guide](docs/results.md) shows how equality of the
+stopping-index laws gives the comparator's finite-sample formulation.
 
 | To explore | Start here |
 | --- | --- |

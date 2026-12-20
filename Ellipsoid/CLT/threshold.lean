@@ -1,7 +1,7 @@
 import Ellipsoid.Library.model.monotone
 import Ellipsoid.CLT.sections
 
-/-! # The last fitting prefix and its central limit theorem -/
+/-! # The fitting stopping index and its distribution -/
 
 noncomputable section
 
@@ -14,7 +14,7 @@ def symDim (d : ℕ) : ℕ := d * (d+1) / 2
 
 abbrev Cloud (d : ℕ) := Fin (symDim d) → Fin d → ℝ
 
-/-- Membership in the family of fitting prefixes of one cloud. -/
+/-- The first `k` points of a cloud admit a fit. -/
 def prefixFits {d : ℕ} (v : Cloud d) (k : ℕ) : Prop :=
   ∃ h : k ≤ symDim d, HasEllipsoidFit (v ∘ Fin.castLE h)
 
@@ -31,67 +31,44 @@ theorem prefixFits_mono {d j k : ℕ} {v : Cloud d} (hjk : j ≤ k)
 
 theorem le_lastFit_iff {d k : ℕ} (v : Cloud d) : k ≤ lastFit v ↔ prefixFits v k := by
   classical
-  constructor
-  · intro hk
-    exact prefixFits_mono hk (Nat.findGreatest_spec (Nat.zero_le _) (prefixFits_zero v))
-  · intro hk
-    exact Nat.le_findGreatest hk.choose hk
+  exact ⟨fun hk => prefixFits_mono hk (Nat.findGreatest_spec (Nat.zero_le _) (prefixFits_zero v)),
+    fun hk => Nat.le_findGreatest hk.choose hk⟩
+
+/-- Both measurability and the tail probability use the same restriction of the cloud. -/
+private theorem tail_event {d k : ℕ} (h : k ≤ symDim d) :
+    {v : Cloud d | k ≤ lastFit v} =
+      (fun v : Cloud d => v ∘ Fin.castLE h) ⁻¹' {u | HasEllipsoidFit u} := by
+  ext v
+  exact (le_lastFit_iff v).trans ⟨fun h' => h'.choose_spec, fun h' => ⟨h, h'⟩⟩
 
 theorem measurableSet_le_lastFit (d k : ℕ) :
     MeasurableSet {v : Cloud d | k ≤ lastFit v} := by
-  simp only [le_lastFit_iff]
   by_cases h : k ≤ symDim d
-  · have he : {v : Cloud d | prefixFits v k} =
-        (fun v : Cloud d => v ∘ Fin.castLE h) ⁻¹' {u | HasEllipsoidFit u} := by
-      ext v; exact ⟨fun h' => h'.choose_spec, fun h' => ⟨h, h'⟩⟩
-    rw [he]
-    exact (measurableSet_hasEllipsoidFit _ _).preimage (Measurable.of_eval fun i => measurable_pi_apply _)
-  · have he : {v : Cloud d | prefixFits v k} = ∅ :=
-      Set.eq_empty_iff_forall_notMem.mpr fun _ hv => h hv.choose
-    rw [he]; exact MeasurableSet.empty
+  · rw [tail_event h]
+    exact (measurableSet_hasEllipsoidFit d k).preimage (measurePreserving_comp_castLE h).measurable
+  · simp [le_lastFit_iff, prefixFits, h]
 
-/-- The law of a prefix is the sample law at its own length.
-Paper: From a sign to the last fitting prefix, page 43. -/
+/-- Restricting a cloud to its first `k` points gives the sample law at size `k`.
+Paper: Theorem 1.1. -/
 theorem tail_lastFit {d k : ℕ} (h : k ≤ symDim d) :
     (gaussianSample d (symDim d)).real {v : Cloud d | k ≤ lastFit v} = actualProb d k := by
-  have he : {v : Cloud d | k ≤ lastFit v} =
-      (fun v : Cloud d => v ∘ Fin.castLE h) ⁻¹' {u | HasEllipsoidFit u} := by
-    ext v
-    exact (le_lastFit_iff v).trans ⟨fun h' => h'.choose_spec, fun h' => ⟨h, h'⟩⟩
-  unfold actualProb fitProb
-  rw [Measure.real, he, (measurePreserving_comp_castLE (d := d) h).measure_preimage
-    (measurableSet_hasEllipsoidFit d k).nullMeasurableSet]
+  rw [tail_event h]
+  exact (measurePreserving_comp_castLE h).measureReal_preimage
+    (measurableSet_hasEllipsoidFit d k).nullMeasurableSet
 
-/-- Threshold in standard-deviation units. The value at d = 0 is immaterial. -/
-def sectionStandardizedThreshold (d : ℕ) (v : Cloud d) : ℝ :=
-  ((lastFit v : ℝ) - sectionCenter d) / (sigma * d)
+theorem measurable_lastFit (d : ℕ) : Measurable (@lastFit d) :=
+  measurable_of_Ici (measurableSet_le_lastFit d)
 
-theorem measurable_lastFit (d : ℕ) : Measurable (@lastFit d) := by
-  apply measurable_to_countable'
-  intro n
-  have hf : (@lastFit d) ⁻¹' {n} =
-      {v : Cloud d | n ≤ lastFit v} \ {v : Cloud d | n+1 ≤ lastFit v} := by
-    ext v
-    change lastFit v = n ↔ n ≤ lastFit v ∧ ¬ n+1 ≤ lastFit v
-    omega
-  rw [hf]
-  exact (measurableSet_le_lastFit d n).diff (measurableSet_le_lastFit d (n+1))
-
-/-- Complement of the correct integer upper tail; exact at all sufficiently large dimensions. -/
-theorem section_threshold_cdf_eq (x : ℝ) : ∀ᶠ d : ℕ in atTop,
-    (gaussianSample d (symDim d)).real {v | sectionStandardizedThreshold d v ≤ x} =
-      1 - actualProb d (crossingIndex (x + sectionShift / sigma) d) := by
-  filter_upwards [crossingIndex_bounds (x + sectionShift / sigma), eventually_gt_atTop (0 : ℕ)] with d h hd
+/-- Rounding up after taking the floor converts the closed CDF into the
+complement of the integer upper tail, including at integer cutoffs.
+Paper: Theorem 1.1. -/
+theorem threshold_le_iff (x : ℝ) : ∀ᶠ d : ℕ in atTop, ∀ n : ℕ,
+    ((n : ℝ) - center d) / (sigma * d) ≤ x ↔ ¬ crossingIndex x d ≤ n := by
+  filter_upwards [crossingIndex_bounds x, eventually_gt_atTop (0 : ℕ)] with d h hd n
   have hp : 0 < (d : ℝ) := by exact_mod_cast hd
-  have he : {v : Cloud d | sectionStandardizedThreshold d v ≤ x} =
-      {v : Cloud d | crossingIndex (x + sectionShift / sigma) d ≤ lastFit v}ᶜ := by
-    ext v
-    change ((lastFit v : ℝ) - sectionCenter d) / (sigma * d) ≤ x ↔
-      ¬ ⌊center d + sigma * (x + sectionShift / sigma) * d⌋₊ + 1 ≤ lastFit v
-    rw [div_le_iff₀ (mul_pos sigma_pos hp), Nat.not_le, Nat.lt_succ_iff, Nat.le_floor_iff h.1]
-    rw [sectionCenter_eq, mul_add, mul_div_cancel₀ _ sigma_pos.ne']
-    constructor <;> intro hv <;> linarith
-  rw [he, probReal_compl_eq_one_sub (measurableSet_le_lastFit d _), tail_lastFit h.2]
+  rw [crossingIndex, div_le_iff₀ (mul_pos sigma_pos hp), Nat.not_le,
+    Nat.lt_succ_iff, Nat.le_floor_iff h.1, sub_le_iff_le_add']
+  ring_nf
 
 /-- Closed half-line probabilities determine weak convergence on the real line. -/
 theorem tendsto_probabilityMeasure_of_Iic {μ : ℕ → ProbabilityMeasure ℝ} {ν : ProbabilityMeasure ℝ}
@@ -104,37 +81,28 @@ theorem tendsto_probabilityMeasure_of_Iic {μ : ℕ → ProbabilityMeasure ℝ} 
     obtain ⟨a, b, ⟨ha, hb⟩, huz⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hu.mem_nhds hx)
     obtain ⟨c, hxc, hcb⟩ := exists_between hb
     exact ⟨Ioc a c, ⟨a, c, ha.trans hxc, rfl⟩, Ioc_mem_nhds ha hxc,
-      fun z hz => huz ⟨hz.1, hz.2.trans_lt hcb⟩⟩
+      (Ioc_subset_Ioo_right hcb).trans huz⟩
   · rintro s ⟨a, b, hab, rfl⟩
     change a < b at hab
     have hdiff (ρ : ProbabilityMeasure ℝ) :
         (ρ : Measure ℝ).real (Ioc a b) = (ρ : Measure ℝ).real (Iic b) - (ρ : Measure ℝ).real (Iic a) := by
-      have he : Ioc a b = Iic b \ Iic a := by ext z; simp [and_comm]
-      rw [he, measureReal_sdiff (Iic_subset_Iic.2 hab.le) measurableSet_Iic]
-    have ht : Tendsto (fun d => (μ d : Measure ℝ).real (Ioc a b)) atTop
-        (𝓝 ((ν : Measure ℝ).real (Ioc a b))) := by
-      simpa only [hdiff] using (hIic b).sub (hIic a)
+      rw [← Iic_sdiff_Iic, measureReal_sdiff (Iic_subset_Iic.2 hab.le) measurableSet_Iic]
     apply NNReal.tendsto_coe.mp
-    simpa only [id_eq, ProbabilityMeasure.measureReal_eq_coe_coeFn] using ht
+    simpa only [id_eq, ← ProbabilityMeasure.measureReal_eq_coe_coeFn, hdiff] using
+      (hIic b).sub (hIic a)
 
-/-- A generic probability lemma: convergence of CDFs to the continuous standard-normal CDF
-gives weak convergence, allowing the domain of the random variable to vary with d. -/
+/-- Convergence to the standard normal CDF gives weak convergence even when the
+probability spaces vary with the dimension. -/
 theorem gaussian_weak_of_cdf {Ω : ℕ → Type*} [∀ d, MeasurableSpace (Ω d)]
     (P : ∀ d, Measure (Ω d)) [∀ d, IsProbabilityMeasure (P d)] (Z : ∀ d, Ω d → ℝ)
     (hZ : ∀ d, Measurable (Z d))
     (h : ∀ x : ℝ, Tendsto (fun d => (P d).real {v | Z d v ≤ x}) atTop (𝓝 (Phi x))) :
     TendstoInDistribution Z atTop id P (gaussianReal 0 1) := by
-  let μ (d : ℕ) : ProbabilityMeasure ℝ := ⟨(P d).map (Z d), inferInstance⟩
-  let ν : ProbabilityMeasure ℝ := ⟨gaussianReal 0 1, inferInstance⟩
-  have hIic (b : ℝ) :
-      Tendsto (fun d => (μ d : Measure ℝ).real (Iic b)) atTop (𝓝 ((ν : Measure ℝ).real (Iic b))) := by
-    change Tendsto (fun d => ((P d).map (Z d)).real (Iic b)) atTop (𝓝 ((gaussianReal 0 1).real (Iic b)))
-    simpa only [map_measureReal_apply (hZ _) measurableSet_Iic, preimage, mem_Iic, Phi, cdf_eq_real] using h b
-  refine ⟨fun d => (hZ d).aemeasurable, measurable_id.aemeasurable, ?_⟩
-  change Tendsto μ atTop (𝓝 _)
-  have hν : (⟨(gaussianReal 0 1).map id, inferInstance⟩ : ProbabilityMeasure ℝ) = ν :=
-    Subtype.ext (by simp [ν])
-  rw [hν]
-  exact tendsto_probabilityMeasure_of_Iic hIic
+  refine ⟨fun d => (hZ d).aemeasurable, measurable_id.aemeasurable,
+    tendsto_probabilityMeasure_of_Iic fun x => ?_⟩
+  change Tendsto (fun d => ((P d).map (Z d)).real (Iic x)) atTop
+    (𝓝 (((gaussianReal 0 1).map id).real (Iic x)))
+  simpa only [Measure.map_id, map_measureReal_apply (hZ _) measurableSet_Iic,
+    preimage, mem_Iic, Phi, cdf_eq_real] using h x
 
 end EllipsoidFitting.CriticalCLT

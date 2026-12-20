@@ -68,33 +68,6 @@ end
 
 section
 
-open MeasureTheory ProbabilityTheory Matrix Polynomial
-open scoped NNReal ENNReal
-
-namespace EllipsoidFitting
-
-variable {d m : ℕ}
-
-/-- Uncurrying `(Fin m → Fin d → ℝ) ≃ (Fin m × Fin d → ℝ)` identifies `gaussianSample d m` with
-the i.i.d. product of `m d` copies of `𝒩(0, 1/d)`. -/
-theorem gaussianSample_eq_map_curry (d m : ℕ) :
-    (Measure.pi fun _ : Fin m × Fin d => gaussianReal 0 (d : ℝ≥0)⁻¹).map
-      (MeasurableEquiv.curry (Fin m) (Fin d) ℝ) = gaussianSample d m := by
-  have := Measure.infinitePi_map_curry
-    (fun (_ : Fin m) (_ : Fin d) => gaussianReal 0 (d : ℝ≥0)⁻¹)
-  simp only [Measure.infinitePi_eq_pi] at this
-  exact this
-
-namespace IsPolyFn
-
-end IsPolyFn
-
-end EllipsoidFitting
-
-end
-
-section
-
 open MeasureTheory ProbabilityTheory Matrix
 open scoped BigOperators NNReal ENNReal
 

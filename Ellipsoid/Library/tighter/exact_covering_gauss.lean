@@ -1,7 +1,7 @@
 import Mathlib
 import Ellipsoid.Library.tighter.gordon_stein
 
-/-! # Gaussian inputs for KS Lemma 3.10 (worker A13) -/
+/-! # Gaussian translation for matrices -/
 
 namespace EllipsoidFitting.TighterWindow
 
@@ -73,16 +73,6 @@ theorem cov_pi_map_add {ι : Type*} [Fintype ι] {Y : ι → Type*} [∀ i, Meas
   refine Finset.prod_congr rfl fun i _ => ?_
   exact (measurePreserving_eval μ i).lintegral_comp (hm i)
 
-theorem cov_pi_map_neg {ι : Type*} [Fintype ι] {Y : ι → Type*} [∀ i, MeasurableSpace (Y i)]
-    [∀ i, Neg (Y i)] {μ : ∀ i, Measure (Y i)} [∀ i, IsProbabilityMeasure (μ i)]
-    (hneg : ∀ i, Measurable (fun a : Y i => -a)) (h : ∀ i, (μ i).map (fun a => -a) = μ i) :
-    (Measure.pi μ).map (fun y => -y) = Measure.pi μ := by
-  have e : (fun y : ∀ i, Y i => -y) = fun y i => -(y i) := rfl
-  rw [e, Measure.pi_map_pi (fun i => (hneg i).aemeasurable)]
-  congr 1
-  funext i
-  exact h i
-
 theorem stdGaussianPi_map_add (q : ℕ) (x : Fin q → ℝ) :
     (stdGaussianPi q).map (· + x) = (stdGaussianPi q).withDensity
       (fun y => ∏ j, ENNReal.ofReal (exp (x j * y j - x j ^ 2 / 2))) := by
@@ -123,100 +113,9 @@ theorem matGauss_map_add {p q : ℕ} (x : Fin p → Fin q → ℝ) :
   funext y
   exact cov_density_eq x y
 
-theorem matGauss_map_neg (p q : ℕ) : (matGauss p q).map (fun y => -y) = matGauss p q := by
-  unfold matGauss
-  refine cov_pi_map_neg (fun _ => measurable_neg) fun _ => ?_
-  unfold stdGaussianPi
-  refine cov_pi_map_neg (fun _ => measurable_neg) fun _ => ?_
-  rw [gaussianReal_map_neg, neg_zero]
-
 theorem measurable_cov_density {p q : ℕ} (x : Fin p → Fin q → ℝ) :
     Measurable (fun y : Fin p → Fin q → ℝ => ENNReal.ofReal (exp (mdot x y - msq x / 2))) := by
   unfold mdot
   exact Measurable.ennreal_ofReal (by fun_prop)
-
-theorem mdot_neg_right {p q : ℕ} (x y : Fin p → Fin q → ℝ) : mdot x (-y) = -mdot x y := by
-  simp [mdot, Finset.sum_neg_distrib]
-
-/-- **Shift inequality.** -/
-theorem matGauss_shift {p q : ℕ} (x : Fin p → Fin q → ℝ) (S : Set (Fin p → Fin q → ℝ))
-    (hS : MeasurableSet S) (hsym : ∀ y ∈ S, -y ∈ S) :
-    ENNReal.ofReal (exp (-(msq x) / 2)) * matGauss p q S ≤ matGauss p q {y | y + x ∈ S} := by
-  set ρ : (Fin p → Fin q → ℝ) → ℝ≥0∞ := fun y => ENNReal.ofReal (exp (mdot x y - msq x / 2))
-  have hρ : Measurable ρ := measurable_cov_density x
-  have hI : matGauss p q {y | y + x ∈ S} = ∫⁻ y, S.indicator ρ y ∂(matGauss p q) := by
-    have : {y | y + x ∈ S} = (· + x) ⁻¹' S := rfl
-    rw [this, ← Measure.map_apply (measurable_add_const x) hS, matGauss_map_add,
-      withDensity_apply _ hS, lintegral_indicator hS]
-  have hI' : ∫⁻ y, S.indicator ρ y ∂(matGauss p q) =
-      ∫⁻ y, S.indicator ρ (-y) ∂(matGauss p q) := by
-    conv_lhs => rw [← matGauss_map_neg p q]
-    exact lintegral_map (hρ.indicator hS) measurable_neg
-  rw [hI]
-  have h2 : (2 : ℝ≥0∞) * (ENNReal.ofReal (exp (-(msq x) / 2)) * matGauss p q S) ≤
-      2 * ∫⁻ y, S.indicator ρ y ∂(matGauss p q) := by
-    rw [two_mul (∫⁻ y, S.indicator ρ y ∂(matGauss p q))]
-    nth_rewrite 2 [hI']
-    rw [← lintegral_add_left (hρ.indicator hS), ← lintegral_indicator_const hS, ← lintegral_const_mul _
-      ((measurable_const.indicator hS))]
-    refine lintegral_mono fun y => ?_
-    by_cases hy : y ∈ S
-    · have hy' : -y ∈ S := hsym y hy
-      rw [Set.indicator_of_mem hy, Set.indicator_of_mem hy, Set.indicator_of_mem hy']
-      simp only [ρ, mdot_neg_right]
-      rw [← ENNReal.ofReal_add (exp_pos _).le (exp_pos _).le, ← ENNReal.ofReal_ofNat 2,
-        ← ENNReal.ofReal_mul (by norm_num)]
-      refine ENNReal.ofReal_le_ofReal ?_
-      have e1 : exp (mdot x y - msq x / 2) = exp (mdot x y) * exp (-(msq x) / 2) := by
-        rw [← exp_add]; ring_nf
-      have e2 : exp (-mdot x y - msq x / 2) = exp (-mdot x y) * exp (-(msq x) / 2) := by
-        rw [← exp_add]; ring_nf
-      rw [e1, e2]
-      have h3 := Real.add_one_le_exp (mdot x y)
-      have h4 := Real.add_one_le_exp (-mdot x y)
-      have h5 := exp_pos (-(msq x) / 2)
-      nlinarith
-    · rw [Set.indicator_of_notMem hy]; simp
-  exact (ENNReal.mul_le_mul_iff_right (by norm_num) (by norm_num)).mp h2
-
-theorem mdot_smul_left {p q : ℕ} (t : ℝ) (x y : Fin p → Fin q → ℝ) :
-    mdot (t • x) y = t * mdot x y := by
-  simp only [mdot, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun j _ => by ring
-
-theorem msq_smul {p q : ℕ} (t : ℝ) (x : Fin p → Fin q → ℝ) : msq (t • x) = t ^ 2 * msq x := by
-  simp only [msq, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun j _ => by ring
-
-theorem msq_nonneg {p q : ℕ} (x : Fin p → Fin q → ℝ) : 0 ≤ msq x :=
-  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-/-- **Gaussian tail of a unit linear functional.** -/
-theorem matGauss_tail {p q : ℕ} (θ : Fin p → Fin q → ℝ) (hθ : msq θ ≤ 1) {t : ℝ} (ht : 0 ≤ t) :
-    matGauss p q {y | t ≤ mdot θ y} ≤ ENNReal.ofReal (exp (-(t ^ 2) / 2)) := by
-  set μ := matGauss p q
-  set x := t • θ
-  set ρ : (Fin p → Fin q → ℝ) → ℝ≥0∞ := fun y => ENNReal.ofReal (exp (mdot x y - msq x / 2))
-  have hρ : Measurable ρ := measurable_cov_density x
-  have hint : ∫⁻ y, ρ y ∂μ = 1 := by
-    have h := congrArg (fun ν : Measure (Fin p → Fin q → ℝ) => ν Set.univ) (matGauss_map_add x)
-    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
-      Measure.map_apply (measurable_add_const x) MeasurableSet.univ] at h
-    rw [← h]; simp
-  set a := ENNReal.ofReal (exp (t ^ 2 / 2))
-  have hsub : {y | t ≤ mdot θ y} ⊆ {y | a ≤ ρ y} := by
-    intro y hy
-    change t ≤ mdot θ y at hy
-    change a ≤ ρ y
-    refine ENNReal.ofReal_le_ofReal (exp_le_exp.mpr ?_)
-    simp only [x, mdot_smul_left, msq_smul]
-    have : t * t ≤ t * mdot θ y := mul_le_mul_of_nonneg_left hy ht
-    nlinarith [sq_nonneg t]
-  have ha0 : a ≠ 0 := by simp [a, exp_pos]
-  calc μ {y | t ≤ mdot θ y} ≤ μ {y | a ≤ ρ y} := measure_mono hsub
-    _ ≤ (∫⁻ y, ρ y ∂μ) / a := meas_ge_le_lintegral_div hρ.aemeasurable ha0 ENNReal.ofReal_ne_top
-    _ = ENNReal.ofReal (exp (-(t ^ 2) / 2)) := by
-      rw [hint, one_div, ← ENNReal.ofReal_inv_of_pos (exp_pos _), ← exp_neg]
-      congr 2; ring
 
 end EllipsoidFitting.TighterWindow

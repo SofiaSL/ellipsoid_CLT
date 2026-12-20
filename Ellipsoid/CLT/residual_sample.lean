@@ -204,7 +204,7 @@ private lemma signed_sample {r L D x y : ℝ} (hr : 0 < r) (hl : 2 ≤ L) (hd : 
   linarith [show r/L = 2*(r/(2*L)) by ring]
 
 /-- One bound for arbitrary deterministic blocks and every fixed test in the cap.
-Paper: Completing a narrow pilot cone, Section 5, equation (10). -/
+Paper: Lemma 2.5 (related estimate). -/
 theorem UnitCap.typical (h : UnitCap A) (hd : 0 < d) (s : Finset (Fin m))
     (hs : 0 < s.card) {L : ℝ} (hl : 2 ≤ L) (hL : 8 ≤ log L) (hp : 8 ≤ log d)
     (hu : 20*log d ≤ √d) (hu' : 160*L ≤ √d) :

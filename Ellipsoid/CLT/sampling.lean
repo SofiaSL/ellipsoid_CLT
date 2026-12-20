@@ -78,7 +78,7 @@ private theorem centered_bound (S : Finset (Fin n)) (f : Fin n → ℝ) (hf : �
   exact Finset.sum_nonpos fun j hj => covariance_nonpos f hf (Finset.ne_of_mem_erase hj).symm
 
 /-- Variance of the sampled total is bounded by the expected sum of squares.
-Paper: Completing a narrow pilot cone, Section 2. -/
+Paper: Proposition 3.18 (sampling variance). -/
 theorem variance_bound (hn : 0 < n) (S : Finset (Fin n)) (f : Fin n → ℝ) :
     (∑ π, (sample S f π - total S f)^2) ≤ count n * total S (fun i => f i^2) := by
   let g i := f i - avg f
@@ -129,7 +129,7 @@ def tailCost (d : ℕ) (a : ℝ) (w : Fin n → ℝ) (i : Fin n) : ℝ :=
 /-- Quantitative conditions on the whole certificate, in the normalization of
 the restricted weights. The four contributions to the probability bound
 are two second moments and two first moments.
-Paper: Completing a narrow pilot cone, (3) and Section 2. -/
+Paper: Proposition 3.18 (related sampling bounds). -/
 def Budget (d : ℕ) (C a η : ℝ) (w : Fin n → ℝ) (T : Finset (Fin n)) : Prop :=
   let S := block d n
   0 < ratio d ∧ 0 < tailScale d ∧ total S (mass d w) = 2 ∧ total S (bulk w T) + 1 ≤ C^2 ∧
@@ -324,7 +324,7 @@ private theorem perm_preserving (d : ℕ) (π : Perm n) :
 /-- Failure of the separator estimate costs at most the exceptional probability
 for the full certificate plus its sampling budget. No independence assumption
 on the separator is needed.
-Paper: Completing a narrow pilot cone, Section 2. -/
+Paper: Proposition 3.18 (restriction to the reserved block). -/
 theorem separator_bound (d n : ℕ) (hn : 0 < n) (C a η : ℝ) (hη : 0 ≤ η) :
     (pilotLawMeasure d n).real (Bad d n C a) ≤ η +
       (pilotLawMeasure d n).real {v | ¬ CappedFit v ∧ ¬ HasCertificate v C a η} := by

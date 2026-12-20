@@ -164,7 +164,7 @@ theorem spread_bound {x z : MatE d} (hq : q ∈ Icc (0:ℝ) 1)
 
 /-- A normalized projected direction in the uncapped cone is close to
 the corresponding capped direction.
-Paper: Removing the operator cap, equation (U4). -/
+Paper: Lemma 5.19 (related estimate). -/
 theorem unshifted {x : MatE d}
     (hx : |‖C.proj x‖-√C.dimension| ≤ log d+10)
     (hz : |‖K.proj x‖-√K.dimension| ≤ log d+10) :
@@ -236,7 +236,7 @@ theorem near_support (hd : 4 ≤ d) (hp : 10^20 ≤ log d) (hl : (d:ℝ)*log d^1
 
 /-- Closeness to the ordinary capped projection survives the polynomial
 shift, with error proportional to the square root of the shift scale.
-Paper: Removing the operator cap, equation (U5). -/
+Paper: Lemma 5.19 (related estimate). -/
 theorem Widths.shifted (h : Widths C K r) (hd : 4 ≤ d)
     {p : Pair d} (ht : Typical K q p) (hq : q ∈ Icc (0:ℝ) 1)
     (hc : |‖C.proj (ordinary q p)‖-√C.dimension| ≤ log d+10) (i s : Bool) :

@@ -27,7 +27,7 @@ private theorem early_size {D p η : ℝ} (hp : 64000 ≤ p) (h : D*η^2 ≤ 16)
   linarith only [h1,h2,h3]
 
 /-- At the pilot level the rescaled history is the original sample.
-Paper: One new equation at any fixed trace level, page 7. -/
+Paper: Lemma 4.2 (related estimate). -/
 private theorem history_four {n : ℕ} (hd : 4 < d) (v : Fin n → Fin d → ℝ) :
     Level.history 4 v = v := by
   have h : 4 < (d:ℝ) := by exact_mod_cast hd
@@ -146,7 +146,7 @@ private theorem charge {l n : ℕ} {v : Fin n → Fin d → ℝ} {u ε : ℝ}
 
 set_option maxRecDepth 4096 in
 /-- The two mixed tests in the narrow pilot imply the local comparison.
-Paper: Successive sections, Section 6, equations (15)–(17). -/
+Paper: Corollary 5.13 (related estimate). -/
 theorem localComparison (hm : CriticalScale m α)
     (hx : Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | ∃ j ≤ pilotCount d (m d), Late.start d ≤ (j:ℝ) ∧

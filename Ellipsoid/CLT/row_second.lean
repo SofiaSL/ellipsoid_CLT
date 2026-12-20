@@ -62,7 +62,7 @@ theorem prefixCone_initial_estimate (hd : 50 ≤ d) (v : Fin m → Fin d → ℝ
 
 /-- The initial statistical dimension is within one of the uncapped
 mean uniformly in the number and values of the rows.
-Paper: Successive sections, Section 5, initialization of (10). -/
+Paper: Lemma 3.3 (related estimate). -/
 theorem prefixCone_initial_bound : ∀ᶠ d : ℕ in atTop, ∀ {m : ℕ} (v : Fin m → Fin d → ℝ),
     |(prefixCone v 0).dimension - haarCenter d| ≤ 1 := by
   have h : Tendsto (fun d : ℕ => (d:ℝ)^4 * exp (-(d / 12500 : ℝ))) atTop (𝓝 0) := by
@@ -103,7 +103,7 @@ private theorem centered_shift {Ω : Type*} [MeasurableSpace Ω] {μ : Measure �
 
 /-- The centering shift 4/d contributes exactly 8 times the squared
 normalized trace to the numerator of the second moment.
-Paper: Successive sections, Section 4, variance in (7). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem pairing_second (x : MatE d) (hx : (toMat x).IsHermitian) :
     Integrable (fun g => pairing x g ^ 2) (standardPointLaw d) ∧
     (∫ g, pairing x g ^ 2 ∂standardPointLaw d) =
@@ -218,7 +218,7 @@ theorem truncated_pointwise (hd : 0 < d) {T : ℝ} (hT : 0 ≤ T) (x : MatE d)
 
 /-- Averaging over the probe first retains the pointwise second-moment
 bound. The law may also be that of a perturbed Gaussian objective.
-Paper: Successive sections, Sections 4–5, truncated losses in (7) and (12). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem truncated_second (hd : 0 < d) {T : ℝ} (hT : 0 ≤ T)
     (hs : ∀ x ∈ K, (toMat x).IsHermitian)
     {μ : Measure (MatE d)} [IsProbabilityMeasure μ] (hi : Integrable K.energy μ) :
@@ -271,7 +271,7 @@ theorem truncatedMean_second (hd : 0 < d) (v : Fin m → Fin d → ℝ) (l : ℕ
 
 /-- At the manuscript cutoff T = p / ρ, no dimension-dependent growth
 remains in the conditional second moment.
-Paper: Successive sections, Section 4, truncated part of (7). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem truncatedMean_cutoff (hd : 0 < d) (v : Fin m → Fin d → ℝ) (l : ℕ)
     {p : ℝ} (hp : 0 ≤ p) :
     (∫ g, truncatedMean v l (p / (Real.sqrt (prefixCone v l).dimension / d)) g ^ 2

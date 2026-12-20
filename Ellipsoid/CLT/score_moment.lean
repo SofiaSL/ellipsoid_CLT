@@ -217,7 +217,7 @@ private theorem rowDrift_sq (hd : 0 < d) (S : MatE d) (t : ℝ) (p : ℝ × Poin
   linarith only [hb]
 
 /-- The cancellation in the first summand of the residual saves a factor of `d`.
-Paper: A Gaussian comparison for dependent weights. -/
+Paper: Corollary 6.7 (alternative interpolation estimate). -/
 theorem rowDrift_moment (hd : 0 < d) (h : Reference S) (t : ℝ) :
     MemLp (rowDrift S t) 2 (noiseLaw d) ∧
     (∫ p, ‖rowDrift S t p‖^2 ∂noiseLaw d) ≤ 12000000*d := by

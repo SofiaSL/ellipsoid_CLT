@@ -226,7 +226,7 @@ private theorem signed_exterior (K : SectionCone (MatE d)) {T σ ε : ℝ}
 
 /-- The only cost of excluding bad translated probes is their actual
 probability under the joint law of a fresh probe and a fresh row.
-Paper: Successive sections, Section 4, cutoff event before (7). -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem escapeProbability_bound (K : SectionCone (MatE d)) {T ε : ℝ}
     (ht : T ≠ 0) {D : Set (MatE d)} (hD : MeasurableSet D) (he : 0 ≤ ε)
     (hp : EndpointTest K D 1 T ε) (hn : EndpointTest K D (-1) (-T) ε) :
@@ -368,7 +368,7 @@ private theorem endpointTest_of_good (hd : 0 < d) (K : SectionCone (MatE d))
 
 /-- The two endpoint tests give a polynomial escape bound for the real
 cutoff in the pilot process once the shifted exceptions are small.
-Paper: Successive sections, Section 4, control of the omitted tail. -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem escape_of_good (hd : 2 ≤ d) (hp : 80 ≤ Real.log d)
     (K : SectionCone (MatE d)) (hk : ∀ x ∈ K, (toMat x).IsSymm)
     {T : ℝ} (ht : T ≠ 0) {D : Set (MatE d)} (hD : MeasurableSet D)

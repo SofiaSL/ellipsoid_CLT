@@ -32,7 +32,7 @@ theorem eventually_size {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
   nlinarith [mul_nonneg (sub_nonneg.mpr hd) hp.le]
 
 /-- Uniform control of every dual functional in the critical window, including those
-with nonzero component along the constant vector. Paper: Corollary 6.19. -/
+with nonzero component along the constant vector. Paper: Proposition 3.14 (related dual estimate). -/
 theorem dualBound_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
     ∃ D : ℝ, 0 < D ∧
       Tendsto (fun d => stdGaussianSample d (n d) {v | ¬ DualBound v D}) atTop (𝓝 0) := by
@@ -114,32 +114,11 @@ private lemma normalize_slice (v : Fin m → Fin d → ℝ) {X : Mat d}
   rw [← he]
   exact hc.smul (by positivity)
 
-open private compact_pilot_slice convex_pilot_slice from Ellipsoid.CLT.last_block
-
 /-- No measurable selection is required. Every failed capped system has a strict
 separator for the entire cloud, normalized after separation. -/
 theorem exists_normalized {v : Fin m → Fin d → ℝ} (hd : 0 < d) (hf : ¬ CappedFit v) :
     ∃ w, Normalized v w := by
-  let S := {X : Mat d | InSectionCone v 0 X ∧ X.trace = 1}
-  let t : Fin m → ℝ := fun _ => 1 - 4/(d:ℝ)
-  have hc : IsClosed (constraintMap v '' S) :=
-    ((compact_pilot_slice v _).image (constraintMap v).continuous_of_finiteDimensional).isClosed
-  have hn : t ∉ constraintMap v '' S := by
-    rintro ⟨X, ⟨⟨hX,hcap,_⟩,ht⟩, he⟩
-    rw [ht,mul_one] at hcap
-    exact hf ⟨X,hX,ht,hcap,fun i => congrFun he i⟩
-  obtain ⟨f,r,hr,hf⟩ := geometric_hahn_banach_point_closed
-    ((convex_pilot_slice v _).linear_image (constraintMap v)) hc hn
-  let y (i : Fin m) := f (Pi.single i 1)
-  have hy (X : Mat d) (hX : InSectionCone v 0 X) (ht : X.trace = 1) : 0 < lastScore v y X := by
-    let z := constraintMap v X - t
-    have hz : 0 < f z := by
-      rw [show z = constraintMap v X - t from rfl, map_sub]
-      exact sub_pos.mpr (hr.trans (hf _ ⟨X, ⟨hX, ht⟩, rfl⟩))
-    have he : z = ∑ i, z i • Pi.single i (1 : ℝ) := by ext i; simp [Pi.single_apply]
-    rw [he, map_sum] at hz
-    apply hz.trans_eq
-    exact Finset.sum_congr rfl fun i _ => by simp [y,z,t,constraintMap_apply,mul_comm]
+  obtain ⟨y, _, hy⟩ := separator_after 0 hf
   have hp : 0 < l1 y := by
     obtain ⟨hp,hq,h1,_⟩ := perturb_cap (d := d) qfBound_zero_one
     obtain ⟨hY,ht⟩ := normalize_slice v hp hq (lt_of_lt_of_le (by positivity) h1)

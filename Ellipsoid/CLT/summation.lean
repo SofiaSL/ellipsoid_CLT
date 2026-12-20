@@ -12,7 +12,7 @@ open RowVariation
 variable {m : ℕ → ℕ} {α : ℝ}
 
 /-- The truncated row moment and the probability that truncation matters.
-Paper: Successive sections, Section 4, equation (7). -/
+Paper: Corollary 4.14 (truncated loss estimate). -/
 def TruncatedEstimate (n : ℕ → ℕ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ᶠ d in atTop, ∀ l < pilotCount d (n d), ∀ v : Fin (n d) → Fin d → ℝ,
     |offset l v| ≤ band d →
@@ -35,7 +35,7 @@ def allowance (d l : ℕ) (δ ε : ℝ) :=
 
 /-- The three ranges of the row comparison with one extra log factor
 available for constants. No simultaneous estimates over all data are needed.
-Paper: Successive sections, Section 6, equations (15)–(17). -/
+Paper: Corollary 5.13 (characteristic function estimates). -/
 def LocalComparison (m : ℕ → ℕ) : Prop :=
   ∀ u ε : ℝ, 0 < ε → Tendsto (fun d => (pilotLawMeasure d (m d)).real
     {v | ∃ l < pilotCount d (m d), |offset l v| ≤ band d ∧
@@ -153,7 +153,7 @@ private lemma allowance_sum {d n : ℕ} (hd : 0 < d) (hp : 1 ≤ log d)
   exact le_of_eq (by ring)
 
 /-- The three-range bounds are summable in probability.
-Paper: Successive sections, Section 6, equation (17). -/
+Paper: Corollary 5.13 (summation of characteristic function errors). -/
 theorem cumulative (hm : CriticalScale m α) (hw : LocalMoments m) (hc : LocalComparison m) :
     CumulativeComparison m := by
   intro u ε hε

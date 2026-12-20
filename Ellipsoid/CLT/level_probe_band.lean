@@ -167,7 +167,7 @@ open Joint
 
 /-- The band remains valid for an arbitrary fixed level, with probability
 tending to one. The bound includes the terminal pilot index.
-Paper: Coupling, Section 2, width control before the common stopping time. -/
+Paper: Proposition 5.3 (related estimate). -/
 theorem bandEstimate (θ : ℝ) {n : ℕ → ℕ} {α : ℝ} (hm : CriticalScale n α) :
     BandEstimate θ n := by
   have ht : Tendsto (fun d : ℕ => (1+13*100)/log d^9) atTop (𝓝 0) :=

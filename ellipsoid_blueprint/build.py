@@ -30,20 +30,14 @@ GUIDES = {
 }
 
 
-def source_digest(clt=False):
+def source_digest():
     table = hashlib.sha256()
     files = [ROOT / name for name in (
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "comparator.json",
         "scripts/blueprint_audit.lean", "scripts/replay_blueprint.py",
     )]
-    if clt:
-        files.extend(ROOT / name for name in ("main.lean", "challenge.lean", "solution.lean"))
-        files.extend((ROOT / "Ellipsoid").rglob("*.lean"))
-    for child in (() if clt else ROOT.iterdir()):
-        if child.is_dir() and child.name not in {".lake", ".git", "scripts"}:
-            files.extend(child.rglob("*.lean"))
-        elif child.is_file() and child.suffix == ".lean":
-            files.append(child)
+    files.extend(ROOT / name for name in ("main.lean", "challenge.lean", "solution.lean"))
+    files.extend((ROOT / "Ellipsoid").rglob("*.lean"))
     for path in sorted(files, key=lambda p: p.relative_to(ROOT).as_posix()):
         name = path.relative_to(ROOT).as_posix()
         contents = path.read_bytes().replace(b"\r\n", b"\n")
@@ -294,7 +288,15 @@ def check_replay(catalog, audit, digest, require_complete):
     if (audit or require_complete) and records.keys() != lookup.keys():
         raise ValueError("A complete replay of every catalog declaration is required")
     if require_complete:
-        check_reachability([main], records, "dependencies")
+        # Independent extensions have their own audit rows. Check the exact
+        # dependency closure of the comparator theorem against the rest.
+        primary = {k: r for k, r in records.items() if not lookup[k].get("additional")}
+        check_reachability([main], primary, "dependencies")
+        for name, record in records.items():
+            if set(record["axioms"]) - STANDARD:
+                raise ValueError(f"Unexpected axiom in {name}")
+            if not set(record["dependencies"]) <= records.keys():
+                raise ValueError(f"Unknown proof dependency in {name}")
     return lookup, records, toolchain
 
 
@@ -406,7 +408,8 @@ GRAPH_ROWS = [
     [("lem:initial-cap", 1.5, 1.5, "Initial cap"),
      ("cor:quantile-control", 4, 1, "Moments"),
      ("lem:ray-transform", 7, 1.5, "Ray integral"),
-     ("lem:quadratic-forms", 12, 2, "Quadratic forms")],
+     ("prop:gaussian-cut", 9.5, 1, "Gaussian cut"),
+     ("lem:quadratic-forms", 12.5, 1.5, "Quadratic forms")],
     [("cor:goe-norm", 1.5, 1.5, "GOE norm"),
      ("cor:projection-concentration", 4.5, 1.5, "Projection"),
      ("cor:cut-residual", 8.5, 2, "Residual test")],
@@ -481,9 +484,13 @@ def prepare_paper(paper, catalog):
     # Keep the CLT proof independent of its applications. A shorter path
     # into Appendix B should not displace the path back to Theorem 1.1.
     extensions = {"sec:joint-thresholds", "sec:fit-spectrum"}
-    core = {k: n for k, n in nodes.items() if n["section"]["id"] not in extensions}
+    # The exact Gaussian cut is a benchmark for the rank-one calculation.
+    # Keep the path to the CLT for their shared prerequisites.
+    benchmarks = {"prop:gaussian-cut"}
+    core = {k: n for k, n in nodes.items()
+            if n["section"]["id"] not in extensions and k not in benchmarks}
     check_reachability(["thm:main"], core, "needs")
-    goals = {"thm:main", "thm:joint-thresholds", "thm:spectrum-rank",
+    goals = benchmarks | {"thm:main", "thm:joint-thresholds", "thm:spectrum-rank",
              "thm:spectrum-edges", "thm:spectrum-macro"}
     check_reachability(goals, nodes, "needs")
     for key in reversed(topo):
@@ -528,7 +535,7 @@ def paper_link(node, caption=None, cls="result"):
             f'<span>{escape(caption or node["title"])}</span></a>')
 
 
-def overview(nodes):
+def overview(nodes, lookup):
     def branch(label, caption, rows):
         leaves = "".join(f'<li>{paper_link(nodes[k], text, "leaf")}</li>' for k, text in rows)
         return f'<div class="branch">{paper_link(nodes[label], caption, "fork")}<ul>{leaves}</ul></div>'
@@ -549,6 +556,7 @@ for every <math><mi>i</mi><mo>∈</mo><mo>[</mo><mi>n</mi><mo>]</mo></math>.</p>
 <mo>⟹</mo><mi mathvariant="script">𝒩</mi><mo>(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo>
 <mfrac><mn>352</mn><mrow><mn>225</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo>
 <mfrac><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>)</mo></math></div>
+<p class="hint">Read the <a href="#{tag_id(lookup["EllipsoidFitting.CriticalCLT.infinite_threshold_CLT"])}">infinite-sample theorem in Lean</a> or follow the <a href="#{tag_id(lookup["EllipsoidFitting.CriticalCLT.surplus_CLT"])}">Gaussian limit for the surplus</a>.</p>
 <figure class="dolls">
 <a {pdf_destination("page=1")}><img src="matryoshkas.svg" alt="Five nested cones, from the matriarch, the PSD cone, through the capped cone and successive cuts to the baby Kₘ."></a>
 <figcaption>Like matryoshka dolls, the cones nest inside one another. Each new equation reveals the next doll.</figcaption>
@@ -735,13 +743,18 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
         route = f'<div class="route">One path to {goal} {path_links(nodes, node["route"])}</div>'
     edges = neighbors("Uses", node["needs"], "No prerequisites in this selection.")
     edges += neighbors("Used by", node["users"], "No further use in this selection.")
-    attached = "".join(f'<li>{lean_link(lookup[name])}<a class="file" href="{source_url(lookup[name]["file"])}">File ↗</a></li>'
-                       for name in node["lean"])
+    def formal_links(additional):
+        return "".join(f'<li>{lean_link(lookup[name])}<a class="file" href="{source_url(lookup[name]["file"])}">File ↗</a></li>'
+                       for name in node["lean"] if bool(lookup[name].get("additional")) == additional)
+
+    attached, extra = formal_links(False), formal_links(True)
     files = "".join(f'<li><a href="{source_url(p)}"><code>{escape(p)}</code> ↗</a></li>'
                     for p in node.get("sources", []))
     formal = ""
-    if attached or files:
+    if attached or extra or files:
         decl = f'<ul class="links">{attached}</ul>' if attached else ""
+        if extra:
+            decl += f'<h4>Additional formal results</h4><ul class="links">{extra}</ul>'
         sources = f'<h4>Related source files</h4><ul>{files}</ul>' if files else ""
         note = node.get("formalNote", "These links identify related steps in the formal proof. A Lean result may use different hypotheses or support several parts of the paper.")
         formal = f'''<details class="formal"><summary>Lean connections</summary>
@@ -771,7 +784,7 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
 </article>'''
 
 
-def lean_view(entry, record, linked):
+def lean_view(entry, record, linked, lookup, users):
     state, label = status(entry, record)
     start, end, code = declaration_source(entry, record)
     proof = "Definition" if entry["kind"] == "Definition" else "Formal argument"
@@ -781,12 +794,21 @@ def lean_view(entry, record, linked):
         evidence = f'<p>Kernel axioms used — <code>{escape(axes)}</code>.</p>'
         if record.get("type"):
             evidence += f'<details><summary>Elaborated type</summary><pre><code>{escape(record["type"])}</code></pre></details>'
+    related = ""
+    if entry.get("additional"):
+        related = '<p class="hint">This additional result is checked separately from the proof of the threshold CLT.</p>'
+    if record:
+        for heading, names in (("Selected prerequisites", record["dependencies"]), ("Declarations using this result", users)):
+            if names:
+                items = "".join(f'<li>{lean_link(lookup[name])}</li>' for name in names)
+                related += f'<details><summary>{heading} ({len(names)})</summary><ul class="links">{items}</ul></details>'
     refs = "".join(f'<li>{paper_link(node)}</li>' for node in linked)
     return f'''<article class="view lean" id="{tag_id(entry)}">
 <div class="line"><a href="#sources">← Lean and replay</a><span class="state {state}">{escape(label)}</span></div>
 <h1>{escape(entry["title"])}</h1><code class="fullname">{escape(entry["name"])}</code>
 <p>{markup(entry["description"])}</p><p class="idea"><strong>{proof}</strong> {markup(entry["proof"])}</p>
 <h2>In the paper</h2><ul class="backlinks">{refs}</ul>
+{related}
 <h2>Lean declaration</h2>{evidence}
 <p><a href="{source_url(entry['file'])}">{escape(entry["file"])} ↗</a> &nbsp; Lines {start}–{end}</p>
 <pre tabindex="0"><code>{escape(code)}</code></pre></article>'''
@@ -809,16 +831,24 @@ def replay_view(catalog, records, toolchain, audit, digest):
                     f'{len(audit["directAdmissions"]):,} introduce or use one directly.</p>'
                     f'<details><summary>Source digest</summary><code>{digest}</code></details>')
     guides = " ".join(f'<a href="{source_url(path)}">{label}</a>' for path, label in GUIDES.items())
-    rows = "".join(f'<li>{lean_link(e)}</li>' for e in sorted(entries, key=lambda x: x["title"]))
+
+    def rows(additional):
+        return "".join(f'<li>{lean_link(e)}</li>' for e in sorted(entries, key=lambda x: x["title"])
+                       if bool(e.get("additional")) == additional)
+
     return f'''<section class="view" id="sources">
 <div class="line"><span class="eyebrow">Formal proof</span><a href="sources.html">Source files ↗</a></div>
 <h1>Lean and replay</h1>
-<p>The formal proof establishes Theorem 1.1. Section 8 and Appendix B extend the mathematical argument beyond the scope of this audit. Each link below shows a Lean declaration, its source and the related paper results.</p>
+<p>Lean proves Theorem 1.1 for the infinite sample and transfers it to the finite sample checked by the comparator. For Proposition 1.2, Lean applies <a href="#lem:martingale-limit">Lemma 7.1</a> to the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-centered_loss_CLT">centered dimension losses</a>. For <a href="#prop:covariance-transport">Proposition 5.16</a>, the proof tracks the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-diagonal_transport">diagonal covariance at every cut</a> and uses Gaussian Poincaré to recover the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-predictable_variance">variance limit</a>. The <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Shift-perturbation_transport">shifted-energy recurrence (16)</a> uses the probe estimates in Lemmas 5.7 and 5.8. The <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-loss_covariance_uniform">loss covariance (5.4)</a> and <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-mixed_uniform">mixed pairing (17)</a> give the <a href="#lean-EllipsoidFitting-CriticalCLT-Covariance-drift_of_rays">drift in (18)</a> from estimates for each cone separately. Lean also verifies <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">agreement at fixed levels</a> on the pilot sample. The joint threshold theorem in Section 8 and the spectrum theorems in Appendix B remain outside the formal proof.</p>
 <p>The main declaration is <code>{escape(catalog["main"])}</code>. Kernel checks apply to individual Lean declarations. They allow only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 {snapshot}
-<p>Using <code>{escape(toolchain)}</code>, run <code>python3 scripts/replay_blueprint.py --clt</code> from the repository root to verify the solution and rebuild the blueprint.</p>
+<p>Using <code>{escape(toolchain)}</code>, run <code>python3 scripts/replay_blueprint.py</code> from the repository root to verify the solution and rebuild the blueprint.</p>
 <nav class="tools">{report} {guides}</nav>
-<h2>Selected declarations</h2><p>{count}</p><ul class="links">{rows}</ul></section>'''
+<h2>Selected declarations</h2><p>{count}</p>
+<h3>Used in the threshold proof</h3><ul class="links">{rows(False)}</ul>
+<h3>Additional formal results</h3>
+<p>These declarations have their own proofs and axiom checks. The comparator theorem does not depend on them.</p>
+<ul class="links">{rows(True)}</ul></section>'''
 
 
 def render(catalog, paper, audit, digest, require_complete):
@@ -834,7 +864,12 @@ def render(catalog, paper, audit, digest, require_complete):
             reverse[name].append(node)
         views.append(result_view(node, nodes, lookup, ordered[i-1] if i else None,
                                  ordered[i+1] if i+1 < len(ordered) else None, paper["namedPages"]))
-    declarations = "".join(lean_view(e, records.get(name), reverse[name]) for name, e in lookup.items())
+    users = {name: [] for name in lookup}
+    for row in records.values():
+        for dep in row["dependencies"]:
+            users[dep].append(row["name"])
+    declarations = "".join(lean_view(e, records.get(name), reverse[name], lookup, users[name])
+                           for name, e in lookup.items())
     js = (HERE/"navigation.js").read_text(encoding="utf-8")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -866,7 +901,7 @@ Ellipsoid fitting</a><button id="menu" aria-controls="contents" aria-expanded="f
 <span class="nav-title">Resources</span>
 <a {pdf_destination("nameddest=notation-index", paper["namedPages"])}>Notation index ↗</a>
 <a href="#sources">Lean and replay</a></nav></aside>
-<main id="main" tabindex="-1">{overview(nodes)}{directory(sections, nodes, paper, lookup)}
+<main id="main" tabindex="-1">{overview(nodes, lookup)}{directory(sections, nodes, paper, lookup)}
 {"".join(views)}{replay_view(catalog, records, toolchain, audit, digest)}{declarations}</main>
 </div><script>{js}</script></body></html>
 '''
@@ -903,7 +938,7 @@ def main():
         return
     path = HERE/"audit.json"
     audit = json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else {}
-    digest = source_digest(clt=audit.get("cltOnly", False))
+    digest = source_digest()
     if args.digest:
         print(digest)
         return

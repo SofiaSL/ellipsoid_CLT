@@ -84,7 +84,7 @@ private theorem prepared_drift (h4 : 4 < (d:ℝ)) (ha : a < d) (he : ε ≤ 1)
 
 /-- The uncapped and capped statistical dimensions are uniformly close
 in probability throughout the exposed prefix.
-Paper: Removing the operator cap, equation (U1). -/
+Paper: Proposition 5.18. -/
 theorem uncap {n : ℕ → ℕ} {α : ℝ} (hm : CriticalScale n α)
     (ha : a ∈ Icc (3:ℝ) 5) (hc : CapControl a) (hf : FreeControl a)
     (hp : Tendsto (fun d => (pilotLawMeasure d (n d)).real {v | ¬Prepared a v}) atTop (𝓝 0)) :

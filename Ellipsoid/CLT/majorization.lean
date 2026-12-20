@@ -64,7 +64,7 @@ private theorem as_dot (f : (Fin d → ℝ) →L[ℝ] ℝ) (x : Fin d → ℝ) :
   rw [← he]
 
 /-- The finite-dimensional majorization theorem, allowing unsorted upper spectra.
-Paper: Completing a narrow pilot cone, Section 3, from spectra to support functions. -/
+Paper: Lemma 5.2 (related estimate). -/
 theorem convexHull_permutations {x y : Fin d → ℝ} (hx : Antitone x)
     (he : ∑ i, x i = ∑ i, y i) (h : ∀ k ≤ d, top x k ≤ top y k) :
     x ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin d) => y ∘ σ) := by

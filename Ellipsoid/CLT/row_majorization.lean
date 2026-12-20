@@ -189,7 +189,7 @@ theorem orbit_le_gaussian (hd : 1000000 ≤ d) {F : Mat d → ℝ} (hf : Continu
 /-- Comparison for a random matrix with invariant law. Measurability
 of eigenvectors, independence from Gaussian probes, and continuity of the
 spectral map are unnecessary.
-Paper: Successive sections, Section 2, directional estimate in (4). -/
+Paper: Lemma 5.2 (related estimate). -/
 theorem invariant_convex_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] (hd : 1000000 ≤ d) {F : Mat d → ℝ} (hf : Continuous F)
     (hc : ConvexOn ℝ univ F) (hn : ∀ A, 0 ≤ F A)

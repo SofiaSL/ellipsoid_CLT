@@ -113,7 +113,7 @@ private theorem interpolation_cost (h : Large d) (hm : m = lastBlockSize d) :
 
 attribute [local irreducible] radius in
 /-- Uniform support estimate for a fixed narrow translated section.
-Paper: A test for failure on a deficit in the last block, equation (2). -/
+Paper: Corollary 6.7 (related support estimate). -/
 theorem support_tail (h : Large d) (hm : m = lastBlockSize d) (hs : Reference S)
     (ht : ∀ v ∈ T, ‖v‖ ≤ radius d) (hz : 0 ∈ T)
     (hw : 0 ≤ W) (hW : W ≤ 2*√(lastBlockSize d)) (hB : Width T W)

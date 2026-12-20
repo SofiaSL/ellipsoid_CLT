@@ -135,7 +135,22 @@ def check_rotation(F):
     assert expand(correction(model, 4*s**2) - z**2*F) == 0
 
 
+def check_gaussian_cut():
+    """Proposition 4.1. Differentiate the averaged transform through order two."""
+    t, atom, mean, second = symbols("t atom mean second")
+    laplace = 1 - t*mean + t**2*second/2
+    cut = atom + sqrt(1 + 2*t)*(laplace - atom)
+    cut_mean = -cut.diff(t).subs(t, 0)
+    cut_second = cut.diff(t, 2).subs(t, 0)
+    assert expand(cut_mean - (mean - 1 + atom)) == 0
+    assert expand(cut_second - (second - 2*mean - (1 - atom))) == 0
+    variance = second - mean**2
+    assert expand(cut_second - cut_mean**2 - variance
+                  + 2*mean*atom + (1 - atom)*(2 - atom)) == 0
+
+
 def check():
+    check_gaussian_cut()
     check_radial_expansion()
     check_covariance()
     F = 2*(z-2*s)**2 - 8*b**2*s**2 + b**2*(
@@ -153,7 +168,7 @@ def check():
     H3 = (trace("UVVV") - p)/p
     M = trace("UUV")
     N = 2*trace("UUVV") + trace("UVUV") - 1 - trace("U")**2/2
-    # Lemma 4.10 with the pure probe moments set to their limits.
+    # Lemma 4.11 with the pure probe moments set to their limits.
     h = a*p*trace("U")/2
     cubic_coeffs = h*z + p*trace("UUU")*z**3/3 - M*z**2*s + H2*z*s**2
     quartic_coeffs = (p**2*trace("UUUU")*z**4/2 - 2*p*trace("UUUV")*z**3*s
@@ -173,7 +188,7 @@ def check():
     assert all(term.as_powers_dict().get(R, 0) <= -1 for term in residual.as_ordered_terms())
 
     check_rotation(F)
-    print("Passed radial expansion, Gaussian drift, trace coefficients, perturbation step, "
+    print("Passed Gaussian section moments, radial expansion, Gaussian drift, trace coefficients, perturbation step, "
           "mixed ray, covariance drift, rotation cancellation, model polynomial, "
           "CLT variance, covariance path and spectral floor centering.")
 

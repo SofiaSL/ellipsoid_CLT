@@ -168,7 +168,8 @@ private theorem mean_loss {c : ℝ} (hc : 0 < c) :
   rw [integral_sub hl (integrable_const _), integral_const, probReal_univ, one_smul]
 
 /-- Averaging one Gaussian cut shifts the positive degrees of the energy
-transform down by one, preserving its value at one. -/
+transform down by one, preserving its value at one.
+Paper: Proposition 4.1. -/
 theorem laplace_step {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1) :
     let c := (s⁻¹^2-1)/2
     K.laplace c = (1-s) * (stdGaussian E).real {x | K.energy x = 0} +

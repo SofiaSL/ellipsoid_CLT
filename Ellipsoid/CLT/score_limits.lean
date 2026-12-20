@@ -15,10 +15,10 @@ private def levelPenalty (d n : ℕ) (x : ℝ) :=
   -(pilotCount d n:ℝ)*(Joint.bias (4+x) d - Joint.bias 4 d) / d
 
 private lemma price_limit (hm : CriticalScale m α) (x : ℝ) :
-    Tendsto (fun d => levelPenalty d (m d) x) atTop (𝓝 (kappa/4*x^2)) := by
+    Tendsto (fun d => levelPenalty d (m d) x) atTop (𝓝 (levelPrice*x^2)) := by
   have hp := hm.pilotCount_div_sq.mul_const
     (2*(CriticalCLT.Level.drift (4+x)-CriticalCLT.Level.drift 4))
-  have he : (1:ℝ)/4*(2*(CriticalCLT.Level.drift (4+x)-CriticalCLT.Level.drift 4)) = kappa/4*x^2 := by
+  have he : (1:ℝ)/4*(2*(CriticalCLT.Level.drift (4+x)-CriticalCLT.Level.drift 4)) = levelPrice*x^2 := by
     have ha := AngularCoefficient.correction_eq (4+x)
     have hb := AngularCoefficient.correction_eq 4
     unfold AngularCoefficient.correction at ha hb
@@ -39,14 +39,14 @@ private lemma history_four (hd : 4 < (d:ℝ)) (v : Cloud d n) : history 4 v = v 
 private lemma location_identity (hd : 4 < (d:ℝ)) (v : Cloud d n) (x : ℝ) :
     let j := pilotCount d n
     ((lastBlockSize d:ℝ) - (free (4+x) v j).dimension)/d - levelDeficit v x =
-      levelPenalty d n x - kappa/4*x^2 - Joint.changeAt (4+x) j v / d - Free.gap (4+x) v j / d := by
+      levelPenalty d n x - levelPrice*x^2 - Joint.changeAt (4+x) j v / d - Free.gap (4+x) v j / d := by
   intro j
   rw [levelDeficit,pilotSurplusRV,← pilot_dim,Joint.changeAt,history_four hd]
   unfold Free.gap cone PilotWidth.offset pilot levelPenalty j
   ring
 
 private lemma location (hd : 4 < (d:ℝ)) (ha : 4+x < d) (v : Cloud d n)
-    (hη : 3*η ≤ ε) (hp : |levelPenalty d n x - kappa/4*x^2| ≤ η)
+    (hη : 3*η ≤ ε) (hp : |levelPenalty d n x - levelPrice*x^2| ≤ η)
     (ht : |Joint.changeAt (4+x) (pilotCount d n) v| ≤ η*d)
     (hu : Free.gap (4+x) v (pilotCount d n) ≤ η*d) :
     |((lastBlockSize d:ℝ)-(sectionAt v x).dimension)/d - levelDeficit v x| ≤ ε := by
@@ -85,7 +85,7 @@ theorem freeEstimate (hm : CriticalScale m α)
   unfold Shift.BandEstimate at hb
   have hs := hb.add ((ht η hη hη').add ((hu η hη hη').add hw))
   simp only [add_zero] at hs
-  have hp := ((price_limit hm x).sub_const (kappa/4*x^2)).abs
+  have hp := ((price_limit hm x).sub_const (levelPrice*x^2)).abs
   rw [sub_self,abs_zero] at hp
   refine squeeze_zero' (Eventually.of_forall fun _ => measureReal_nonneg) ?_ hs
   filter_upwards [hp.eventually_le_const hη,terminal_range hm,large] with d hp hr hd

@@ -101,7 +101,7 @@ def Close (K M : SectionCone (MatE d)) :=
 
 set_option maxRecDepth 16384 in
 /-- Three width bands suffice for the projection comparison used by the row loss.
-Paper: Why nearby levels fluctuate together, application of (16). -/
+Paper: Proposition 5.17 (projection estimate for the alternative midpoint argument). -/
 theorem close (ha : a ∈ Icc (3:ℝ) 5) (hb : b ∈ Icc (3:ℝ) 5) :
     ∀ᶠ d : ℕ in atTop, ∀ {m j : ℕ} (v : Offset.Cloud d m), Middle d j →
       |offset j (history a v)| ≤ band d → |offset j (history b v)| ≤ band d →

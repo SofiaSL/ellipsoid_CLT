@@ -6,7 +6,7 @@ import Ellipsoid.Library.tighter.stretch_discharge
 
 /-! # Uniform detection of diffuse tails
 
-Paper: Lemma 6.18. We retain the full centered adjoint used by the Lean
+Paper: Proposition 3.14 (related estimate). We retain the full centered adjoint used by the Lean
 separator argument. A common operator bound pays for rounding the tail.
 Only the conditional failure of the finite game is summed over heads. -/
 
@@ -19,7 +19,7 @@ open Offset TighterWindow
 variable {d m : ℕ} {C δ R A : ℝ}
 
 /-- All coefficients supported on the head are allowed, with no bound on
-their total mass. Paper: Lemma 6.18. -/
+their total mass. Paper: Proposition 3.14 (related estimate). -/
 def Detects (K : ℝ) (v : Fin m → Point d) (H : Finset (Fin m)) : Prop :=
   ∀ h t : Fin m → ℝ, (∀ i, i ∉ H → h i = 0) → (∀ i, i ∈ H → t i = 0) →
     IsLight K d t → NucGe (adjMap v (h + t)) ((1/2000:ℝ)*d*l2 t)
@@ -104,7 +104,7 @@ private lemma scale_bounds (hd : 0 < d) (hp : 1000 ≤ log d) (hs : 6000000 ≤ 
     linarith only [hh]
 
 /-- Uniform light-tail bound from a constant mesh and the same Gaussian
-comparison used to exclude exceptional separators. Paper: Lemma 6.18. -/
+comparison used to exclude exceptional separators. Paper: Proposition 3.14 (related estimate). -/
 theorem uniform (hC : 0 < C) (hup : Stretch.KSUpperUniform C) :
     ∃ K : ℝ, 0 < K ∧ ∀ C₀ : ℝ, 0 < C₀ → Stretch.KSLightTailUniform K (1/2000) C₀ := by
   let δ := 1 / (4000*(1+C))

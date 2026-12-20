@@ -18,24 +18,11 @@ def constraintMap (v : Fin m → Fin d → ℝ) :
   map_add' X Y := by ext i; simp [add_mulVec, dotProduct_add]
   map_smul' c X := by ext i; simp [smul_mulVec, dotProduct_smul]
 
-/-- The lift `𝓛*(w) = ∑ᵢ wᵢ vᵢ vᵢᵀ`, the adjoint of `𝓛` for the Frobenius inner product. -/
-def liftMap (v : Fin m → Fin d → ℝ) : (Fin m → ℝ) →ₗ[ℝ] Matrix (Fin d) (Fin d) ℝ where
-  toFun w := ∑ i, w i • vecMulVec (v i) (v i)
-  map_add' w w' := by simp [add_smul, Finset.sum_add_distrib]
-  map_smul' c w := by simp [Finset.smul_sum, smul_smul]
-
 /-- The Frobenius (trace) inner product `⟨A, B⟩ = Tr(Aᵀ B)`. -/
 def frobInner (A B : Matrix (Fin d) (Fin d) ℝ) : ℝ := (Aᵀ * B).trace
 
-open Polynomial
-
 /-- The type `Mat d` of `d × d` real matrices. -/
 abbrev Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℝ
-
-section ops
-variable (v : Fin m → Fin d → ℝ)
-
-end ops
 
 /-- `QFBound E r`: `E` is symmetric and `|xᵀ E x| ≤ r · xᵀ x` for all `x`. For symmetric `E`
 and `r ≥ 0` this is equivalent to `‖E‖_op ≤ r`. Note that for `d = 0` it holds for every `r`. -/
@@ -45,24 +32,6 @@ def QFBound {d : ℕ} (E : Mat d) (r : ℝ) : Prop :=
 /-- `LoewnerLB A a`: `A` is symmetric and `A ⪰ a · I`, i.e. `a · xᵀx ≤ xᵀ A x` for all `x`. -/
 def LoewnerLB {d : ℕ} (A : Mat d) (a : ℝ) : Prop :=
   A.IsSymm ∧ ∀ x : Fin d → ℝ, a * (x ⬝ᵥ x) ≤ x ⬝ᵥ (A *ᵥ x)
-
-section witnesses
-variable (v : Fin m → Fin d → ℝ)
-
-end witnesses
-
-end EllipsoidFitting
-
-end
-
-section
-
-open MeasureTheory ProbabilityTheory Matrix Filter Topology
-open scoped NNReal ENNReal
-
-namespace EllipsoidFitting
-
-variable {d m : ℕ}
 
 /-- `⟨A, B⟩ = ∑ᵢⱼ Aᵢⱼ Bᵢⱼ`. -/
 theorem frobInner_eq_sum (A B : Mat d) : frobInner A B = ∑ i, ∑ j, A i j * B i j := by
@@ -122,26 +91,6 @@ variable (v : Fin m → Fin d → ℝ)
 
 theorem constraintMap_apply (X : Mat d) (i : Fin m) :
     constraintMap v X i = v i ⬝ᵥ (X *ᵥ v i) := rfl
-
-theorem liftMap_apply (w : Fin m → ℝ) : liftMap v w = ∑ i, w i • vecMulVec (v i) (v i) := rfl
-
-/-- Adjointness: `⟨X, 𝓛* w⟩ = 𝓛 X ⬝ w`. -/
-theorem frobInner_liftMap_right (X : Mat d) (w : Fin m → ℝ) :
-    frobInner X (liftMap v w) = constraintMap v X ⬝ᵥ w := by
-  rw [frobInner, liftMap_apply, Matrix.mul_sum, Matrix.trace_sum]
-  simp only [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
-  show _ = ∑ i, constraintMap v X i * w i
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [mul_comm, constraintMap_apply]
-  congr 1
-  rw [Matrix.mul_vecMulVec, trace_vecMulVec, mulVec_transpose, dotProduct_mulVec]
-
-/-- Adjointness: `⟨𝓛* w, X⟩ = w ⬝ 𝓛 X`.
-
-Paper: SDP operators; Π projection facts; 𝓛(I − 𝓡) = 𝟙. -/
-theorem frobInner_liftMap_left (w : Fin m → ℝ) (X : Mat d) :
-    frobInner (liftMap v w) X = w ⬝ᵥ constraintMap v X := by
-  rw [frobInner_comm, frobInner_liftMap_right, dotProduct_comm]
 
 end ops
 

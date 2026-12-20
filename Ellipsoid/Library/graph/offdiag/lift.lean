@@ -1,15 +1,28 @@
 import Mathlib
-import Ellipsoid.Library.graph.semicircle.recurrence
+import Ellipsoid.Library.graph.product_gaussian_polynomial_ibp
 
-/-! # Lift -/
+/-! # Polynomial and quadratic form bounds for symmetric matrices -/
 
 section
 
 open Matrix Polynomial
 open scoped BigOperators Classical Matrix.Norms.L2Operator
+
+namespace EllipsoidFitting.Graph.OriginalEstimatesProof
+
+theorem matrix_aeval_isSymm {d : ℕ} {Y : Mat d} (hY : Y.IsSymm) (p : ℝ[X]) :
+    (aeval Y p).IsSymm := by
+  change (aeval Y p)ᵀ = _
+  rw [Polynomial.aeval_eq_sum_range, Matrix.transpose_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.transpose_smul, (hY.pow l).eq]
+
+end EllipsoidFitting.Graph.OriginalEstimatesProof
+
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
- theorem dotProduct_mulVec_self_le_l2_opNorm {m : ℕ} (A : Mat m) (w : Fin m→ℝ) :
+theorem dotProduct_mulVec_self_le_l2_opNorm {m : ℕ} (A : Mat m) (w : Fin m→ℝ) :
     (A*ᵥw) ⬝ᵥ(A*ᵥw) ≤ ‖A‖^2*(w ⬝ᵥw):=by
   let x : EuclideanSpace ℝ (Fin m):=(EuclideanSpace.equiv (Fin m) ℝ).symm w
   have hn:=Matrix.l2_opNorm_mulVec A x
@@ -67,18 +80,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
     _ ≤ frobInner M M*(x ⬝ᵥx)^2:=quadratic_sq_le_frobInner_self M x
     _ ≤ r^2*(x ⬝ᵥx)^2:=mul_le_mul_of_nonneg_right hF (sq_nonneg _)
     _=(r*(x ⬝ᵥx))^2:=(mul_pow _ _ _).symm
-
-end EllipsoidFitting.Graph.CompressedLiftGram
-
-end
-
-section
-
-open Matrix Polynomial
-open scoped BigOperators Classical Matrix.Norms.L2Operator
-namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-variable {d m : ℕ}
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

@@ -93,7 +93,7 @@ def inversionError (d : ℕ) (η B : ℝ) :=
 
 /-- The two signs of the same ray have a common even part and opposite
 odd parts. The only input from the choice of cap is this local expansion.
-Paper: Integrating the signed expansion, page 11. -/
+Paper: Lemma 4.10 (related estimate). -/
 def SegmentEstimate (X G : Mat d) (T s η : ℝ) : Prop :=
   ∀ σ : ℝ, σ^2 = 1 → ∀ u : ℝ,
     let z := (σ:ℂ)*line u
@@ -112,7 +112,7 @@ private theorem window_integral (X G : Mat d) (T s w : ℝ) :
 
 /-- Invert both signed transforms and retain the integrated polynomial error.
 No coefficient bound or pointwise approximation is needed.
-Paper: A single scalar test for all mixed traces, page 12. -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem invert_window (h : ProbeScale d (log d) η) (hp : 64000 ≤ log d)
     (ht : 0 < T) (hs : 0 ≤ s) {w : ℝ} (hw : T^2/2*varianceGap G = w*s^2/2)
     (hu : |T^2/2*varianceGap G| ≤ 1) (seg : SegmentEstimate θ X G T s η) :
@@ -206,7 +206,7 @@ theorem inverted {s : ℝ} (hs : s ∈ Ioc 0 (probeRadius K g*cutoffTime K)) :
   field_simp
 
 /-- The integrated error is signed and can still cancel when averaging over probes.
-Paper: A single scalar test for all mixed traces, page 12. -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem pairedPart_refined :
     ‖((∫ t in Ioc 0 (cutoffTime K), pairedPart θ K g t:ℝ):ℂ) -
       (1/2 + (probeDeviation K g:ℂ)/8 + drift θ/d + scalarGap θ K g)‖ ≤

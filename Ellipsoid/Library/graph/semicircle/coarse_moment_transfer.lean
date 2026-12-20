@@ -1,8 +1,8 @@
 import Mathlib
 import Ellipsoid.Library.graph.offdiag.lift
-import Ellipsoid.Library.graph.semicircle.bias
+import Ellipsoid.Library.random_matrix.trace_method
 
-/-! # Coarse moment transfer -/
+/-! # Moments of the variance-one semicircle law -/
 
 section
 
@@ -10,6 +10,10 @@ open MeasureTheory Polynomial Real
 open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
+
+/-- The reference moment of the actual variance-one semicircle density. -/
+noncomputable def unitSemicircleMoment (k : ℕ) : ℝ :=
+  ∫ x : ℝ, x ^ k * semicircleDensity x
 
 private noncomputable def evenCosineIntegral (n : ℕ) : ℝ :=
   ∫ θ in (0 : ℝ)..π, cos θ ^ (2 * n)
@@ -90,17 +94,6 @@ theorem unitSemicircleMoment_odd {k : ℕ} (hk : Odd k) : unitSemicircleMoment k
   simp only [hk.neg_pow, semicircleDensity_neg, neg_mul, integral_neg] at h
   change -unitSemicircleMoment k = unitSemicircleMoment k at h
   linarith
-
-end EllipsoidFitting.Graph.OriginalEstimatesProof
-
-end
-
-section
-
-open MeasureTheory Matrix Polynomial
-open scoped BigOperators Classical Matrix.Norms.L2Operator
-namespace EllipsoidFitting.Graph.OriginalEstimatesProof
-open ProperRecursion
 
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 

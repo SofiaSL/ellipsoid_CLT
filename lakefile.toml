@@ -26,42 +26,9 @@ globs = ["Ellipsoid.+"]
 [[lean_lib]]
 name = "EllipsoidFitting"
 roots = ["main"]
-globs = ["main", "definitions", "graph.+", "linalg.+", "model.+", "quantitative.+", "random_matrix.+"]
-
-# The certificate estimates and their assembly.
-# `lake build EllipsoidFittingProof` builds this library on its own through its entry point.
-[[lean_lib]]
-name = "EllipsoidFittingProof"
-roots = ["proof.all"]
-globs = ["proof.+"]
-
-# Archived development modules remain available as separate build targets.
-[[lean_lib]]
-name = "EllipsoidFittingRoadmap"
-roots = [
-  "roadmap.critical_window_tasks",
-  "roadmap.ellipsoid_clt",
-  "roadmap.critical_chain_orthogonality",
-  "roadmap.critical_remainder_first_centering",
-  "roadmap.near_optimal_window",
-  "roadmap.gaussian_rotation",
-  "roadmap.schatten_minkowski",
-  "roadmap.projection_gap_reduction",
-  "roadmap.identity_levels_low",
-  "roadmap.level_two_backtracking",
-  "roadmap.finite_forcing_energy",
-  "roadmap.angular_projection_gap",
-  "roadmap.critical_backtrack_low",
-  "roadmap.restored_column_rate",
-]
-globs = ["roadmap.+"]
+globs = ["main"]
 
 # Two independently compiled modules for the same CLT statement.
 [[lean_lib]]
 name = "EllipsoidFittingComparator"
 roots = ["challenge", "solution"]
-
-# Auxiliary estimates used by the CLT.
-[[lean_lib]]
-name = "TighterWindow"
-globs = ["tighter.+"]

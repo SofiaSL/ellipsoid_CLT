@@ -198,15 +198,16 @@ theorem pilotStep_of_total {m : ℕ → ℕ}
 
 /-- Compare the rank-one cut and the Gaussian cut on the same pilot
 cone. This estimate need only hold in probability over the original data.
-Paper: Successive sections, equations (9) and (17). -/
+Paper: Proposition 1.2 (alternative proof by characteristic functions). -/
 def CumulativeComparison (m : ℕ → ℕ) : Prop :=
   ∀ u ε : ℝ, 0 < ε → Tendsto (fun d => (pilotLawMeasure d (m d)).real
     {v | ε < ∑ l ∈ Finset.range (pilotCount d (m d)),
       ‖comparisonError (prefixCone v l) u‖}) atTop (𝓝 0)
 
-theorem pilotStep_of_local {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
-    (hw : LocalMoments m) (hc : CumulativeComparison m) : PilotStepEstimate m := by
-  apply pilotStep_of_total
+theorem frozen_total_of_local {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
+    (hw : LocalMoments m) (hc : CumulativeComparison m) :
+    ∀ u ε : ℝ, 0 < ε → Tendsto (fun d => (pilotLawMeasure d (m d)).real
+      {v | ε < total u (pilotCount d (m d)) v}) atTop (𝓝 0) := by
   intro u ε hε
   have hδ := half_pos hε
   have hsum := (width_control hm hw).add (hc u _ hδ)
@@ -241,5 +242,9 @@ theorem pilotStep_of_local {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α
   change ε < total u (pilotCount d (m d)) v at hv
   simp only [mem_ofPred_eq]
   linarith only [hv,hb,he]
+
+theorem pilotStep_of_local {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
+    (hw : LocalMoments m) (hc : CumulativeComparison m) : PilotStepEstimate m :=
+  pilotStep_of_total (frozen_total_of_local hm hw hc)
 
 end EllipsoidFitting.CriticalCLT

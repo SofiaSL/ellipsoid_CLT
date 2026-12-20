@@ -54,14 +54,14 @@ private theorem center_eventually : ∀ᶠ d : ℕ in atTop, 2/5 ≤ traceCenter
 /-- Remaining probability estimate on unnormalized scores. -/
 def ScoreEstimate (m : ℕ → ℕ) : Prop :=
   ∀ s : ℝ, s ≠ 0 → |s| ≤ 1/2 →
-    let c := kappa/4*s^2
+    let c := levelPrice*s^2
     Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | 400*c ≤ -pilotSurplusRV v ∧ ¬ ScoreTest v s (-pilotSurplusRV v) c})
       atTop (𝓝 0)
 
 /-- A fit at level `t*s` gives a zero score there. Interpolate from the witness
 at `-s` to this fit. When `t ≤ 2` the chord is too high at zero. Otherwise it
-is too high at `2*s`. Paper: From three fixed levels to an unrestricted upper bound. -/
+is too high at `2*s`. Paper: Proposition 2.9. -/
 theorem ScoreTest.excludes (h : ScoreTest v s D c) (hc : 0 < c) (hD : 400*c ≤ D)
     {t : ℝ} (ht : 0 ≤ t) (fit : ∀ w, SlicePoint v w (t*s) 0) : False := by
   obtain ⟨w, Y, hY, hlo, hzero, htwo⟩ := h
@@ -86,7 +86,7 @@ theorem ScoreTest.excludes (h : ScoreTest v s D c) (hc : 0 < c) (hD : 400*c ≤ 
     linarith only [h2, hc, hD, mul_nonneg ht hc.le]
 
 /-- A single trace normalization works for both signs, even when the tests
-choose different weights. Paper: Signed angular sharpness. -/
+choose different weights. Paper: Proposition 2.9. -/
 private theorem no_fit_of_scores (hd : 0 < d) (hn : 0 < n)
     {h : ℝ} (hh : 0 < h) (hc : 0 < c) (hD : 400*c ≤ D)
     (hp : ScoreTest v h D c) (hm : ScoreTest v (-h) D c) :
@@ -100,12 +100,12 @@ private theorem no_fit_of_scores (hd : 0 < d) (hn : 0 < n)
     rwa [mul_neg, div_mul_cancel₀ _ hh.ne', neg_neg]
 
 /-- The two signed score tests suffice for unrestricted exclusion.
-Paper: From three fixed levels to an unrestricted upper bound. -/
+Paper: Proposition 2.9. -/
 theorem exclusion_of_scores (hm : CriticalScale m α)
     (ht : ScoreEstimate m) : PilotExclusion m := by
   intro ε hε
-  have small : ∀ᶠ h in 𝓝[>] (0 : ℝ), 400 * (kappa/4 * h^2) < ε :=
-    (show Continuous (fun h : ℝ => 400 * (kappa/4 * h^2)) by fun_prop).continuousAt.continuousWithinAt.tendsto
+  have small : ∀ᶠ h in 𝓝[>] (0 : ℝ), 400 * (levelPrice * h^2) < ε :=
+    (show Continuous (fun h : ℝ => 400 * (levelPrice * h^2)) by fun_prop).continuousAt.continuousWithinAt.tendsto
       |>.eventually_lt_const (by simpa using hε)
   obtain ⟨h, he, hh, h1⟩ := (small.and (Ioc_mem_nhdsGT (show (0:ℝ) < 1/2 by norm_num))).exists
   have hh' : |h| ≤ 1/2 := by rwa [abs_of_pos hh]
@@ -120,14 +120,13 @@ theorem exclusion_of_scores (hm : CriticalScale m α)
   filter_upwards [hm.eventually_admissible] with d hd
   refine le_trans (measureReal_mono ?_) (measureReal_union_le _ _)
   rintro v ⟨hv, hneg⟩
-  have hD : 400 * (kappa/4 * h^2) ≤ -pilotSurplusRV v := by
-    rw [← pilotSurplusRV_preimage_Ici hd.1] at hneg
-    change ¬ -ε ≤ pilotSurplusRV v at hneg
+  have hD : 400 * (levelPrice * h^2) ≤ -pilotSurplusRV v := by
+    change pilotSurplusRV v ≤ -ε at hneg
     linarith
-  by_cases hpos : ScoreTest v h (-pilotSurplusRV v) (kappa/4*h^2)
+  by_cases hpos : ScoreTest v h (-pilotSurplusRV v) (levelPrice*h^2)
   · exact Or.inr ⟨hD, fun hneg' =>
       no_fit_of_scores hd.1 (hd.1.trans_le hd.2) hh
-        (by have := kappa_pos; positivity) hD hpos hneg' hv⟩
+        (by have := levelPrice_pos; positivity) hD hpos hneg' hv⟩
   · exact Or.inl ⟨hD, hpos⟩
 
 end EllipsoidFitting.CriticalCLT.Offset

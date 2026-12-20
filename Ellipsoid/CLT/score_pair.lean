@@ -38,7 +38,7 @@ private lemma relative_error {x y G B L D : ℝ}
 
 /-- A relative error bound for signed weights on any supported block.
 The exterior edge is needed only to control the upper side.
-Paper: One comparison for both signs of support, equation (20). -/
+Paper: Proposition 6.1 (spectral comparison for signed weights). -/
 theorem signed_width (h : Transport.Scales d a) (hc : Transport.Coupled d)
     (hr : Green.Rates d (Transport.rate d) t) (hm : m ≤ d^2)
     (s : Finset (Fin m)) (hs : s.card = lastBlockSize d) (hsw : ∀ i ∉ s, w i = 0)

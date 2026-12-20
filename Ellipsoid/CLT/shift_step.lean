@@ -127,7 +127,7 @@ private theorem integrate_bounds {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
   linarith only [h,hs]
 
 /-- The shifted mean obeys the transport comparison with a summable error.
-Paper: Successive sections, equations (12) and (13). -/
+Paper: Lemma 5.9 (transport estimate). -/
 theorem step : Step := by
   filter_upwards [eventually_ge_atTop 1000000,Offset.large_log (10^20)] with d hd hl
   intro m l v hr hb i s q hq K r

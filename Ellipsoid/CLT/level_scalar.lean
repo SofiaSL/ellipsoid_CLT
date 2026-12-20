@@ -13,7 +13,7 @@ open RowVariation (tilt weightedPart rowScale realPrecision imagPrecision quadEx
 variable {d m : ℕ}
 
 /-- The level-dependent rank-one direction, divided by d.
-Paper: Coupling the pilot dimensions, Section 1. -/
+Paper: Lemma 4.2. -/
 def row (a : ℝ) (g : Fin d → ℝ) : Mat d :=
   ((Real.sqrt 2 * d)⁻¹ : ℝ) • (vecMulVec g g - (1 - a / (d : ℝ)) • (1 : Mat d))
 
@@ -49,7 +49,7 @@ def history (a : ℝ) (v : Fin m → Fin d → ℝ) := fun i => scale a d • v 
 
 /-- Level a coded as a standard prefix at a rescaled history. The
 formula for its rows holds when d exceeds both a and 4.
-Paper: Coupling the pilot dimensions, Section 1. -/
+Paper: Lemma 4.2. -/
 def cone (a : ℝ) (v : Fin m → Fin d → ℝ) (l : ℕ) := prefixCone (history a v) l
 
 theorem mem_cone {a : ℝ} (hd : 4 < (d:ℝ)) (ha : a < d)

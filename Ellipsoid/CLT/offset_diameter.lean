@@ -169,7 +169,7 @@ theorem pilot_diameter (hm : CriticalScale m α) :
   exact fun _ hv hl => hv (Localized.smallDiameter hl hL ht)
 
 /-- Uniform diameter bound for the capped cone over all subsequent prefixes.
-Paper: Diameter of the capped cone of homogeneous fits, diameter bound. -/
+Paper: Corollary 6.4 (related estimate). -/
 theorem sections_diameter (hm : CriticalScale m α) :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | ∃ l ≥ pilotCount d (m d), ∃ X Y : Mat d,

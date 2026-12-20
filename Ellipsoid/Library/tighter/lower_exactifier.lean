@@ -1,7 +1,6 @@
 import Mathlib
 import Ellipsoid.Library.tighter.exactification
 import Ellipsoid.Library.tighter.model_bridge
-import Ellipsoid.Library.tighter.rate_asymptotics
 
 /-! # Greedy head selection and the dual estimate for the full adjoint -/
 

@@ -186,7 +186,7 @@ private theorem imaginary_integrable (t : ℝ) :
 /-- Averaging a single Gaussian cut gives the characteristic multiplier
 with the polar atom treated separately. The identity holds for arbitrary
 closed convex cones, including cones with lineality.
-Paper: Successive sections, Section 7, Gaussian recursion. -/
+Paper: Proposition 4.1 (characteristic function form). -/
 theorem characteristic_step (t : ℝ) :
     (∫ a, (K.cut a).characteristic t ∂stdGaussian E) =
       (1-2*(t:ℂ)*Complex.I)^(1/2:ℂ) * K.characteristic t +
@@ -218,7 +218,7 @@ def dimension (K : SectionCone (MatE d)) := ∫ g, K.energy g ∂stdGaussian (Ma
 
 /-- Even before averaging over the history, the polar term is negligible
 when the statistical dimension grows faster than the logarithm.
-Paper: Successive sections, Section 7, zero-degree term. -/
+Paper: Proposition 4.1 (bound on the polar atom). -/
 theorem zeroMass_bound (K : SectionCone (MatE d)) :
     K.zeroMass ≤ 2 * Real.exp (-(2 * (K.dimension - 5/2) / Real.pi^2)) := by
   let f := fun x => ‖K.proj x‖
@@ -361,7 +361,7 @@ def gaussianMultiplier (u : ℝ) (d : ℕ) := (1-2*Complex.I*u/(d:ℂ))^(1/2:ℂ
 
 /-- Discrepancy after subtracting the Gaussian cut and the signed first
 correction. This expression involves no atom or intrinsic volumes.
-Paper: Successive sections, Sections 4 and 7, equations (9) and (16). -/
+Paper: Lemma 4.2 (characteristic function comparison). -/
 def comparisonError (K : SectionCone (MatE d)) (u : ℝ) : ℂ :=
   (∫ g, rankOneStep K u g ∂standardPointLaw d) -
     (∫ a, (K.cut a).characteristic (u/d) ∂stdGaussian (MatE d)) +
@@ -378,7 +378,7 @@ theorem gaussian_reference (K : SectionCone (MatE d)) (u : ℝ) :
   rfl
 
 /-- Exact decomposition, at each prefix and without good-history conditions.
-Paper: Successive sections, Section 7, Gaussian recursion and correction. -/
+Paper: Proposition 4.1 (characteristic function decomposition). -/
 theorem frozenError_decomposition (hd : 0 < d) (v : Fin m → Fin d → ℝ)
     (i : Fin m) (u : ℝ) :
     frozenError v i.val u = comparisonError (prefixCone v i.val) u +

@@ -1,29 +1,7 @@
 import Mathlib
-import Ellipsoid.Library.random_matrix.hermite_contractions
+import Ellipsoid.Library.random_matrix.gaussian
 
-/-! # Product gaussian polynomial ibp -/
-
-section
-
-open Matrix Filter Topology Asymptotics MeasureTheory
-open scoped BigOperators Classical
-
-namespace EllipsoidFitting.Graph.ProperRecursion
-
-end EllipsoidFitting.Graph.ProperRecursion
-
-end
-
-section
-
-open scoped BigOperators Classical
-open Polynomial
-
-namespace EllipsoidFitting.Graph.PairLinearization
-
-end EllipsoidFitting.Graph.PairLinearization
-
-end
+/-! # Polynomial integration by parts for product Gaussians -/
 
 section
 

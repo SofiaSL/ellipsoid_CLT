@@ -213,7 +213,7 @@ theorem shiftedException_zero (D : Set (MatE d)) :
 
 /-- Expected loss on the entire finite interval, including the cost of
 the probes removed before applying the Fourier approximation.
-Paper: Successive sections, Section 4, equation (7). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem mean_loss_bound (hd : 0 < d) (hs : ∀ x ∈ K, (toMat x).IsHermitian)
     {D : Set (MatE d)} (hD : MeasurableSet D) {T L δ b : ℝ} (hT : 0 ≤ T) (hL : 0 < L)
     (hb : 0 ≤ b)

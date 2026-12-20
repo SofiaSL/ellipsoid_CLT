@@ -14,17 +14,6 @@ open EllipsoidFitting
 
 variable {d m : ℕ}
 
-theorem nucLe_mono {M : Mat d} {s r : ℝ} (h : NucLe M s) (hsr : s ≤ r) : NucLe M r :=
-  fun Δ hΔ => (h Δ hΔ).trans hsr
-
-theorem nucLe_add {A B : Mat d} {s r : ℝ} (hA : NucLe A s) (hB : NucLe B r) :
-    NucLe (A + B) (s + r) := by
-  intro Δ hΔ; rw [frobInner_add_left]; exact add_le_add (hA Δ hΔ) (hB Δ hΔ)
-
-theorem nucLe_smul {A : Mat d} {s c : ℝ} (hc : 0 ≤ c) (hA : NucLe A s) :
-    NucLe (c • A) (c * s) := by
-  intro Δ hΔ; rw [frobInner_smul_left]; exact mul_le_mul_of_nonneg_left (hA Δ hΔ) hc
-
 theorem qfBound_zero_one : QFBound (0 : Mat d) 1 :=
   ⟨by simp [Matrix.IsSymm], fun x => by simp [dot_self_nonneg x]⟩
 
@@ -33,21 +22,9 @@ theorem nucGe_zero (A : Mat d) : NucGe A 0 := by
   refine ⟨0, qfBound_zero_one, ?_⟩
   simp [frobInner_eq_sum]; linarith
 
-theorem exists_nucLe_of_not_nucGe {A : Mat d} {s : ℝ} (h : ¬ NucGe A s) :
-    ∃ s' < s, NucLe A s' := by
-  unfold NucGe at h
-  push Not at h
-  obtain ⟨s', hs', h⟩ := h
-  exact ⟨s', hs', fun Δ hΔ => (h Δ hΔ).le⟩
-
 theorem adjMap_smul (v : Fin m → Fin d → ℝ) (c : ℝ) (x : Fin m → ℝ) :
     adjMap v (c • x) = c • adjMap v x := by
   simp [adjMap, Finset.smul_sum, smul_smul]
-
-theorem l1_neg (x : Fin m → ℝ) : l1 (-x) = l1 x := by simp [l1]
-
-theorem l1_smul {c : ℝ} (hc : 0 ≤ c) (x : Fin m → ℝ) : l1 (c • x) = c * l1 x := by
-  simp [l1, abs_mul, abs_of_nonneg hc, Finset.mul_sum]
 
 theorem sqSum_smul (c : ℝ) (x : Fin m → ℝ) : sqSum (c • x) = c ^ 2 * sqSum x := by
   simp [sqSum, mul_pow, Finset.mul_sum]
@@ -63,32 +40,8 @@ theorem abs_trace_le_of_qfBound {Δ : Mat d} (hΔ : QFBound Δ 1) : |Δ.trace| �
         Finset.sum_le_sum fun i _ => diag_le_of_qfBound hΔ i
     _ = d := by simp
 
-theorem abs_frobInner_feature_le_op (g : Fin d → ℝ) {Δ : Mat d} (hΔ : QFBound Δ 1) :
-    |frobInner (feature d g) Δ| ≤ (g ⬝ᵥ g + d) / Real.sqrt d := by
-  rw [frobInner_feature, abs_mul, abs_inv, abs_of_nonneg (Real.sqrt_nonneg _), inv_mul_eq_div]
-  apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
-  have h1 : |g ⬝ᵥ (Δ *ᵥ g)| ≤ g ⬝ᵥ g := by simpa using hΔ.2 g
-  have h2 := abs_trace_le_of_qfBound hΔ
-  calc |g ⬝ᵥ (Δ *ᵥ g) - Δ.trace| ≤ |g ⬝ᵥ (Δ *ᵥ g)| + |Δ.trace| := abs_sub _ _
-    _ ≤ _ := by linarith
-
 /-- KS Proposition 3.4 (ii) event: `‖xᵢ‖² ≤ 2d` for every sample. -/
 def NormGood (v : Fin m → Fin d → ℝ) : Prop := ∀ i, v i ⬝ᵥ v i ≤ 2 * d
-
-/-- **KS Proposition 3.4 (ii).** On `NormGood`, `‖L*_X λ‖_* ≤ 3 √d ‖λ‖₁`. -/
-theorem nucLe_adjMap_l1 (hd : 0 < d) {v : Fin m → Fin d → ℝ} (hv : NormGood v)
-    (x : Fin m → ℝ) : NucLe (adjMap v x) (3 * Real.sqrt d * l1 x) := by
-  intro Δ hΔ
-  rw [frobInner_adjMap_left, mul_comm _ (l1 x)]
-  apply sum_mul_le_l1_mul
-  intro i
-  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
-  have hs : 0 < Real.sqrt d := Real.sqrt_pos.mpr hd0
-  refine (abs_frobInner_feature_le_op (v i) hΔ).trans ?_
-  rw [div_le_iff₀ hs]
-  have := hv i
-  have e : Real.sqrt d * Real.sqrt d = d := Real.mul_self_sqrt hd0.le
-  nlinarith
 
 theorem measurableSet_normBad_point :
     MeasurableSet {x : Fin d → ℝ | ¬ x ⬝ᵥ x ≤ 2 * d} := by

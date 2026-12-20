@@ -13,7 +13,7 @@ open PilotWidth.Shift (law Pair sign clipped prev D)
 variable {d m l : ℕ}
 
 /-- The uncapped prefix at a real level.
-Paper: Removing the operator cap, equation (U1). -/
+Paper: Proposition 5.18. -/
 def free (a : ℝ) (v : Fin m → Fin d → ℝ) : ℕ → SectionCone (MatE d)
   | 0 => stretchedCone 0 (by norm_num)
   | l+1 => if h : l < m then (free a v l).cut (rowVector a (v ⟨l,h⟩)) else free a v l

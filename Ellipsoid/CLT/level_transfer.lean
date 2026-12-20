@@ -126,7 +126,7 @@ private theorem exp_linear {r : ℝ} (hr : |r| ≤ 1) :
 
 /-- Uniform comparison for every Fourier frequency. The change in
 center of the scalar mixture contributes at most twice the absolute
-frequency change. Paper: Coupling the pilot dimensions, Section 2. -/
+frequency change. Paper: Lemma 4.4 (related estimate). -/
 theorem rowTilt_transfer (a : ℝ) (hd : 0 < d) (X G : Mat d) (T : ℝ) (z : ℂ)
     (hA : (realPrecision X G T z).PosDef) (hr : |radialDiff a d T| ≤ 1) :
     ‖rowTilt a X G T z - Complex.exp (logCorrection a X G T z)*RowVariation.rowTilt X G T z‖ ≤

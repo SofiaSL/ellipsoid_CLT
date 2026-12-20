@@ -87,7 +87,7 @@ private theorem coarse_shift {p η e : ℝ} (hp : 10^20 ≤ p) :
 
 /-- A projection at a shifted argument incurs fourth-order error in
 the distance from a capped direction. The operators may be uncapped.
-Paper: Uncapping, (U9). -/
+Paper: Lemma 5.21 (related estimate). -/
 theorem pairEstimate (a : ℝ) : PairEstimate a := by
   intro d K z x w e hd ha hp hl hn hk hg hpg hv hw _ he he'
   obtain ⟨t,h,ht⟩ := nearby hd hp hl hk hg hpg hw he he'

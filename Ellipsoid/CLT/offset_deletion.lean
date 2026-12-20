@@ -127,7 +127,7 @@ theorem offset_fourth {T : Mat d} (hT : T.IsHermitian) :
 
 /-- For the offsets produced by a fixed discarded matrix, the bound holds
 even after deleting a fraction `η²` of the observations.
-Paper: From three fixed levels to an unrestricted upper bound, (S4). -/
+Paper: Lemma 3.10 (related estimate). -/
 theorem rankOne_deletion_tail (j : ℕ) {η : ℝ} (hη : 0 ≤ η)
     {T : Mat d} (hT : T.IsHermitian) (ht : ‖ofMat T‖ ≤ 1) :
     (Measure.pi fun _ : Fin j => stdGaussianPi d).real

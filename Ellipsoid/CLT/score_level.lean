@@ -23,7 +23,7 @@ def Level (v : Cloud d n) (x B ε : ℝ) : Prop :=
   ∃ W : ℝ, 0 ≤ W ∧ W ≤ 2*√(lastBlockSize d) ∧ Width (translated v x) W ∧
     |√(lastBlockSize d)*W - (lastBlockSize d - d*B/2)| ≤ ε*d
 
-def levelDeficit (v : Cloud d n) (x : ℝ) := -pilotSurplusRV v + kappa/4*x^2
+def levelDeficit (v : Cloud d n) (x : ℝ) := -pilotSurplusRV v + levelPrice*x^2
 
 /-- The remaining fixed-level width statement. The common reference
 and a diameter bound are derived from the base pilot estimates. -/

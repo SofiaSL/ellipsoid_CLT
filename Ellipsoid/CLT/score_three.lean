@@ -63,7 +63,7 @@ private theorem single (h : Scales d ε) (hm : m = lastBlockSize d) (he : Functi
   exact score_bounds h hm hr hv (hf y) hx (hfv y) hB hb (le_of_not_gt fun ht => h' (.inl ht))
     hb' (le_of_not_gt fun hs => h' (.inr hs))
 
-theorem conditional (hc : 0 < c) (hcs : c = kappa/4*s^2) (hs : |s| ≤ 1/2)
+theorem conditional (hc : 0 < c) (hcs : c = levelPrice*s^2) (hs : |s| ≤ 1/2)
     (h : Scales d (c/100)) (hm : m = lastBlockSize d) (he : Function.Injective e)
     (hv : Localized v (pilotCount d n)) (hf : ∀ y i, f y (e i) = y (e i))
     (hfv : ∀ y x X, InPilotSlice (f y) x X ↔ InPilotSlice v x X)

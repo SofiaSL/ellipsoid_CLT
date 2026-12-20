@@ -74,7 +74,7 @@ theorem support_integrable (w : Fin m → ℝ) (b : ℝ) :
 /-- An inward spectral bound compares mean supports in either orientation.
 Only the source law pays its second moment on the exceptional set. The target
 needs just an integrable support. The set of directions need not be measurable.
-Paper: One comparison for both signs of support, equation (20). -/
+Paper: Proposition 6.1 (alternative spectral comparison). -/
 theorem support_comparison {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
     {μ : Measure A} {ν : Measure B} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {X : A → Mat d} {Y : B → Mat d} (hd : 2 ≤ d)

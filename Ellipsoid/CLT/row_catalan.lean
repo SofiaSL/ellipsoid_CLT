@@ -132,7 +132,7 @@ private theorem log_rescale_deriv {y : ℝ} (hy : |y| < 1/64) :
 
 /-- The shifted log determinant of the unit-variance semicircle is
 quadratic exactly, so its terms of degree three and higher vanish.
-Paper: Successive sections, Section 3, pure-probe part of equation (6). -/
+Paper: Lemma 3.2 (related estimate). -/
 theorem momentLog_rescale {y : ℝ} (hy : |y| < 1/64) :
     momentLog (rescaleTilt y) = Real.log (1+y^2) - y^2/2 := by
   let F := fun u => momentLog (rescaleTilt u) - Real.log (1+u^2) + u^2/2

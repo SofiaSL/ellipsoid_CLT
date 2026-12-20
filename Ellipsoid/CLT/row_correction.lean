@@ -40,7 +40,7 @@ private theorem cont_imag {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian) (w 
 
 /-- The change of the Gaussian transform under a scalar imaginary shift
 is the exponential of a convergent trace series in the covariance.
-Paper: Successive sections, Section 3, conditional determinant in (6). -/
+Paper: Lemma 4.4 (related estimate). -/
 theorem gaussianTransform_shift {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian)
     {S : CMat d} (hs : precision A B * S = 1) (w : ℝ) (hw : ‖(Complex.I*w) • S‖ < 1/2) :
     gaussianTransform A (B - w • (1:Mat d)) =
@@ -289,7 +289,7 @@ def radialCoefficient (S : CMat d) (q r : ℝ) :=
 /-- Uniform scalar correction to the rank-one transform. Only the
 exponentially small normal tail involves the real determinant in place
 of the complex determinant.
-Paper: Successive sections, Section 3, scalar integral in (6). -/
+Paper: Lemma 4.4 (related estimate). -/
 theorem rowTilt_corrected (hd : 0 < d) (X G : Mat d) (T : ℝ) (z : ℂ)
     (hX : X.IsHermitian) (hA : (realPrecision X G T z).PosDef)
     (hn : ‖1 - precision (realPrecision X G T z) (imagPrecision X z)‖ < 1/2)

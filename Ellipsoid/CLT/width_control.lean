@@ -15,7 +15,7 @@ def bias (C : ℝ) (d m l : ℕ) := C * Real.log d ^ 60 * d * (1 / ((m-l:ℕ):�
 
 /-- The path condition is needed only at the current index. The moment
 bounds quantify over all histories within the stated band.
-Paper: Successive sections, equations (7) and (10). -/
+Paper: Proposition 5.3 (local moment bounds). -/
 def LocalMoments (m : ℕ → ℕ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ᶠ d in atTop, ∀ l < pilotCount d (m d),
     ∀ v : Fin (m d) → Fin d → ℝ, |offset l v| ≤ band d →
@@ -59,7 +59,7 @@ theorem log_atTop : Tendsto (fun d : ℕ => Real.log d) atTop atTop :=
 
 /-- Probability of an early stop vanishes, including for the singular
 one-row envelope inversely proportional to the remaining row count.
-Paper: Successive sections, Section 5. -/
+Paper: Proposition 5.3 (stopping argument). -/
 theorem width_control (hm : CriticalScale m α) (h : LocalMoments m) :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | stop offset (pilotCount d (m d)) (band d) v < pilotCount d (m d)}) atTop (𝓝 0) := by

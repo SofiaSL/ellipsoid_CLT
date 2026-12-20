@@ -55,7 +55,7 @@ private theorem orbit_bound {F : Mat d → ℝ} (hf : Continuous F) (A : Mat d)
   exact hb _
 
 /-- Expected comparison for invariant matrices on an arbitrary coupling.
-Paper: Completing a narrow pilot cone, Section 3, equation (7). -/
+Paper: Lemma 5.2 (comparison under a coupling). -/
 theorem expected_comparison {F : Mat d → ℝ} (hf : Continuous F) (hn : ∀ A, 0 ≤ F A)
     (hc : ConvexOn ℝ Set.univ F) (ha : ∀ (s : ℝ), 0 ≤ s → ∀ A, F (s • A) = s * F A)
     {X Y : Ω → Mat d} (hx : Invariant μ X) (hy : Invariant μ Y)

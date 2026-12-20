@@ -21,7 +21,7 @@ variable {I J : Type*} [Fintype I] [Fintype J] [Nonempty I] [Nonempty J]
 def finiteValue (u : I → J → ℝ) := ⨅ i, ⨆ j, u i j
 
 /-- The two signed bounds keep track of which player pays for each approximation.
-Paper: One comparison for two orders of play, smoothing the extrema. -/
+Paper: Proposition 3.5. -/
 theorem smoothing_bounds {β : ℝ} (hβ : 0 < β) (u : I → J → ℝ) :
     finiteValue u - log (Fintype.card I)/β ≤ minmax β u ∧
     minmax β u ≤ finiteValue u + log (Fintype.card J)/β := by
@@ -39,7 +39,7 @@ theorem smoothing_bounds {β : ℝ} (hβ : 0 < β) (u : I → J → ℝ) :
   linarith only [h,h']
 
 /-- Uniform approximation of a finite game by its smooth min-max.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Proposition 3.5. -/
 theorem smoothing_error {β : ℝ} (hβ : 0 < β) (u : I → J → ℝ) :
     |finiteValue u - minmax β u| ≤ log (Fintype.card I * Fintype.card J : ℝ)/β := by
   obtain ⟨hl,hu⟩ := smoothing_bounds hβ u
@@ -49,7 +49,7 @@ theorem smoothing_error {β : ℝ} (hβ : 0 < β) (u : I → J → ℝ) :
 
 /-- Smoothing before expectation costs the same uniform error. Only coordinate
 integrability is needed, and the entries may be dependent.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Proposition 3.5. -/
 theorem expected_bounds {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {β : ℝ} (hβ : 0 < β) (u : Ω → I → J → ℝ)
     (hi : ∀ i j, Integrable (fun x => u x i j) μ) :
@@ -85,7 +85,7 @@ theorem expected_bounds {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsP
 
 /-- When comparing two games each side pays for only one extremum,
 so the cardinality factor enters once for the entire comparison.
-Paper: One comparison for two orders of play, equation (24). -/
+Paper: Proposition 3.5. -/
 theorem expected_comparison {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {μ : Measure Ω} {ν : Measure Ω'} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {β : ℝ} (hβ : 0 < β) (u : Ω → I → J → ℝ) (v : Ω' → I → J → ℝ)

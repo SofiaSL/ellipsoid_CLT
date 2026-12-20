@@ -94,7 +94,7 @@ private theorem late_control (h : Widths (cone a v j) K r) (hd : 0 < d)
   exact (le_div_iff₀ (by positivity)).mp h8
 
 /-- The uncapped section supplies the same scaled moments by comparison
-with a nearby capped direction. Paper: Removing the cap with the same estimates. -/
+with a nearby capped direction. Paper: Lemma 5.21 (related estimate). -/
 theorem late_scalar (a : ℝ) :
     ∀ᶠ d : ℕ in atTop, ∀ {m j : ℕ}, start d ≤ j →
       ∀ v : Fin m → Fin d → ℝ, history a v ∉ PilotWidth.Late.rare d m j → Band a v j →

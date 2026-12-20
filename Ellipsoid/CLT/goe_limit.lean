@@ -35,7 +35,7 @@ theorem initialEnergyCLT_of_overlap
   exact hd.mixed_error hk v
 
 /-- Gaussian PSD energy fluctuations, including the initial cap.
-Paper: Successive sections, Section 7. -/
+Paper: Lemma 3.3 (stronger Gaussian limit for the initial energy). -/
 theorem initialEnergyCLT : InitialEnergyCLT :=
   initialEnergyCLT_of_overlap goeGradient_overlap
 

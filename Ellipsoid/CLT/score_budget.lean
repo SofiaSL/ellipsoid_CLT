@@ -117,7 +117,7 @@ theorem rowDrift_mean (h : Reference S) (t : ℝ)
   ring
 
 /-- The expected drift costs at most `√(m*(12000000*d+m))` for every sample size.
-Paper: A Gaussian comparison for dependent weights. -/
+Paper: Corollary 6.7 (alternative interpolation estimate). -/
 theorem drift_cost_all_sizes (hd : 0 < d) (h : Reference S) :
     Cost X (Y (m:=m) S) (fieldSum S) √(m*(12000000*d+m)) := by
   intro t

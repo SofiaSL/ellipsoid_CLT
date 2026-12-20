@@ -163,7 +163,7 @@ theorem goeGradient_second (d : ℕ) :
 
 /-- All differential and Gaussian integrability hypotheses for the
 rotation argument, with the exact centering and a uniform L² bound.
-Paper: Successive sections, Section 5, ordinary PSD energy at the start. -/
+Paper: Lemma 3.3 (gradient estimate for the alternative proof by Gaussian rotation). -/
 theorem goeProjection_energy {d : ℕ} (hd : 0 < d) :
     GaussianPath.Energy (goeProjectionFluctuation d) (goeGradient d) := by
   refine ⟨((continuous_coneSup.pow 2).sub continuous_const).div_const _,

@@ -81,7 +81,7 @@ private theorem flatProbe_preserving (d : ℕ) :
   exact hflat.comp hmat
 
 /-- Gaussian Poincaré for the squared projection length of a fixed pilot cone.
-Paper: Successive sections, Section 7. -/
+Paper: Corollary A.2 (related estimate). -/
 theorem probe_variance_bound {d m : ℕ} (v : Fin m → Fin d → ℝ) :
     Integrable (fun z : RowNoise d =>
       (pilotEnergy v (canonicalGaussian z.2.2) - pilotDimension v) ^ 2) (rowNoiseLaw d) ∧
@@ -212,7 +212,7 @@ private theorem joint_probe_bound {A B : Type*} [MeasurableSpace A] [MeasurableS
 
 /-- Subquadratic joint probe energy and the conditional variance bound imply that the
 energy and its conditional mean agree up to a term negligible on the scale d.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2 (alternative proof). -/
 theorem pilotEnergyConcentration_of_variance {m : ℕ → ℕ} (h : SubquadraticEnergy m)
     (hv : ∀ (d : ℕ) (v : Fin (m d) → Fin d → ℝ),
       Integrable (fun z : RowNoise d =>
@@ -289,7 +289,7 @@ private theorem phase_expectations_bound {Ω : Type*} [MeasurableSpace Ω] (μ :
 
 /-- The Gaussian average over the objective may be taken before exponentiating the
 pilot energy if the fluctuations about that average vanish on scale d.
-Paper: Successive sections, Section 7. -/
+Paper: Proposition 1.2 (alternative proof). -/
 theorem PilotEnergyConcentration.phase {m : ℕ → ℕ} (h : PilotEnergyConcentration m) (u : ℝ) :
     Tendsto (fun d =>
       (∫ v, (∫ z : RowNoise d,

@@ -1,3 +1,4 @@
+import Ellipsoid.CLT.gaussian_drift
 import Ellipsoid.CLT.sections
 
 /-! # Exact arithmetic for the fixed-level angular correction -/
@@ -7,58 +8,29 @@ open EllipsoidFitting.CriticalCLT
 
 namespace AngularCoefficient
 
-/-- Formal standard Gaussian moments and the Hermite recurrence for
-E[Z^k Heᵢ(Z)]. Only moments through order four occur. -/
-def moment : ℕ → ℝ
-  | 0 => 1
-  | 1 => 0
-  | k + 2 => (k + 1 : ℝ) * moment k
-
-def weight : ℕ → ℕ → ℝ
-  | 0, k => moment k
-  | 1, k => moment (k + 1)
-  | i + 2, k => weight (i + 1) (k + 1) - (i + 1 : ℝ) * weight i k
-
-/-- A triple (c,i,k) stands for c z^(i+2) t^k. -/
-def terms (b a : ℝ) : List (ℝ × ℕ × ℕ) :=
-  let A : ℝ := 32/15
-  let B : ℝ := -32/5
-  let C : ℝ := 12/5
-  [(2, 2, 0), (-8, 1, 1), (8*(1-b^2), 0, 2),
-   (b^2*a^2, 0, 0), (2*b^2*a*A, 2, 0), (2*b^2*a*B, 1, 1), (2*b^2*a*C, 0, 2),
-   (b^2*A^2, 4, 0), (2*b^2*A*B, 3, 1), (b^2*(B^2+2*A*C), 2, 2),
-   (2*b^2*B*C, 1, 3), (b^2*C^2, 0, 4)]
-
-def drift (b a : ℝ) : ℝ :=
-  ((terms b a).map fun u => u.1 * weight u.2.1 u.2.2).sum
-
-theorem drift_eq (b a : ℝ) :
-    drift b a = b^2 * (88/25 + (a-4)^2) := by
-  norm_num [drift, terms, weight, moment]
-  ring
-
 def correction (a : ℝ) : ℝ := drift (2 * Real.sqrt 2 / (3 * Real.pi)) a / 2
 
-/-- Paper: Fixed-level coupling, equation (3). -/
+/-- The accumulated cost separates into the common drift κ and the level penalty.
+Paper: Lemma 4.10. -/
 theorem correction_eq (a : ℝ) :
-    correction a = 352/(225*Real.pi^2) + kappa/4*(a-4)^2 := by
+    correction a = kappa + levelPrice*(a-4)^2 := by
   rw [correction, drift_eq, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
-  unfold kappa
+  unfold kappa levelPrice
   field_simp
   ring
 
-theorem correction_four : correction 4 = kappaT := by
-  rw [correction_eq, sub_self, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero, kappaT]
+theorem correction_four : correction 4 = kappa := by
+  rw [correction_eq, sub_self, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero]
 
 end AngularCoefficient
 
 namespace EllipsoidFitting.CriticalCLT
 
 /-- The term in the one-row expansion before summing over the pilot.
-Paper: Successive sections, Section 7. -/
+Paper: Lemma 4.10. -/
 def angularDrift : ℝ := AngularCoefficient.drift (2 * Real.sqrt 2 / (3 * Real.pi)) 4
 
-theorem angularDrift_half : angularDrift / 2 = kappaT :=
+theorem angularDrift_half : angularDrift / 2 = kappa :=
   AngularCoefficient.correction_four
 
 open Filter Asymptotics
@@ -70,7 +42,7 @@ def pilotMultiplier (D u : ℝ) (d : ℕ) : ℂ :=
     Complex.ofReal (u * (-(1 / (d : ℝ)) - 2 * D / (d : ℝ) ^ 2)) * Complex.I)
 
 /-- The reciprocal Steiner factor with the drift correction for a single row.
-Paper: Successive sections, Section 7. -/
+Paper: Lemma 4.10. -/
 def rowMultiplier (D u : ℝ) (d : ℕ) : ℂ :=
   (1 - 2 * Complex.I * u / (d : ℂ)) ^ (1 / 2 : ℂ) -
     2 * Complex.I * u * D / (d : ℂ) ^ 2
@@ -117,7 +89,7 @@ private theorem sqrt_second_order (a : ℂ) {t : ℕ → ℂ}
 
 /-- The error of replacing the one-row multiplier by its exponential approximation
 vanishes even after multiplication by d².
-Paper: Successive sections, Section 7. -/
+Paper: Lemma 4.10. -/
 theorem rowMultiplier_error (D u : ℝ) :
     Tendsto (fun d : ℕ => (d : ℝ) ^ 2 * ‖rowMultiplier D u d - pilotMultiplier D u d‖)
       atTop (𝓝 0) := by

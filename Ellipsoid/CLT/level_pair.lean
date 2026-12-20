@@ -58,7 +58,7 @@ theorem rowTilt_neg (X G : Mat d) (T : ℝ) (z : ℂ) :
 /-- Invert an approximation to the two transforms at once. The common
 term D contributes twice and the odd correction P drops out exactly.
 The bound is independent of P, even if P is much larger than ε.
-Paper: Successive sections, Section 4, cancellation before (7) and (9). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem signed_estimate (X G : Mat d) {T : ℝ} (ht : T ≠ 0)
     (D P : ℝ → ℂ) (hD : Integrable (fun u => D u / (line u)^2))
     {ε : ℝ}
@@ -97,7 +97,7 @@ theorem signed_estimate (X G : Mat d) {T : ℝ} (ht : T ≠ 0)
 
 /-- An ε-accurate two-sign transform approximation gives the same ε
 accuracy for the leading positive-part term; no loss of a cutoff factor.
-Paper: Successive sections, Section 4, leading term of (7). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem signed_normal_estimate (X G : Mat d) {T : ℝ} (ht : T ≠ 0)
     (w : ℝ) (P : ℝ → ℂ) {ε : ℝ}
     (hp : ∀ u, ‖rowTilt a X G T (line u) -
@@ -124,7 +124,7 @@ theorem rowPart_meas (X G : Mat d) : Measurable (rowPart a X G) := by
 /-- A uniform signed transform approximation at times through p/r
 implies an explicit one-row drift estimate on the same truncated interval.
 The integration variable here is s = r T.
-Paper: Successive sections, Section 4, truncated part of (7). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem truncated_drift (X G : Mat d) {p r ε : ℝ} (hp : 0 < p) (hr : 0 < r)
     (P : ℝ → ℝ → ℂ)
     (hpos : ∀ s ∈ Ioc (0:ℝ) p, ∀ u,

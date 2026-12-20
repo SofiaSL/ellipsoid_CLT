@@ -52,7 +52,7 @@ private lemma positive_cap {d : ℕ} (hd : 0 < d) (g : MatE d)
 
 /-- At a probe with ordinary PSD projection large in Frobenius norm and small
 in operator norm, the cap is inactive.
-Paper: Successive sections, Section 5. -/
+Paper: Lemma 3.3. -/
 theorem initial_energy_exact {d : ℕ} (hd : 0 < d) (g : MatE d)
     (hop : OpBound (symPart (toMat g)) (3 / 2 * Real.sqrt d))
     (hlarge : 12 / 25 * d ≤ coneSup g) :
@@ -202,7 +202,7 @@ theorem initialProbe_preserving (d : ℕ) :
   exact (show MeasurePreserving e μ (stdGaussian (MatE d)) from ⟨he, heq⟩).comp hmat
 
 /-- Exponential exception bound for equality of the capped and uncapped energies.
-Paper: Successive sections, Section 5. -/
+Paper: Lemma 3.3. -/
 theorem initial_uncap_tail {d : ℕ} (hd : 50 ≤ d) :
     (rowNoiseLaw d).real {z |
       prefixEnergy (0 : Fin 0 → Fin d → ℝ) 0 (canonicalGaussian z.2.2) ≠
@@ -303,7 +303,7 @@ private theorem measurable_initial_second (d : ℕ) :
 
 /-- The characteristic function error from removing the initial cap is
 exponentially small, uniformly in frequency.
-Paper: Successive sections, Section 5. -/
+Paper: Lemma 3.3 (consequence for characteristic functions). -/
 theorem initial_char_error {d : ℕ} (hd : 50 ≤ d) (u : ℝ) :
     dist (Complex.exp (↑(u * ((0 - haarCenter d) / d)) * Complex.I) * initialChar d u)
       (charFun ((stdGaussian (MatE d)).map (goeProjectionFluctuation d)) u)
@@ -315,7 +315,7 @@ theorem initial_char_error {d : ℕ} (hd : 50 ≤ d) (u : ℝ) :
 
 /-- The remaining initial estimate is exactly the ordinary GOE energy CLT,
 centered at d(d+1)/4 and with Gaussian probe variance included.
-Paper: Successive sections, Section 7. -/
+Paper: Lemma 3.3 (reduction of the initial energy CLT to the uncapped case). -/
 theorem initialEnergyCLT_iff_goe :
     InitialEnergyCLT ↔ TendstoInDistribution goeProjectionFluctuation atTop id
       (fun d => stdGaussian (MatE d)) (gaussianReal 0 (sigmaSq + 1/2).toNNReal) := by

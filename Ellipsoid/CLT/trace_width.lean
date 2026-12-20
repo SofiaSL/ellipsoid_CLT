@@ -166,7 +166,7 @@ private lemma envelope_mean {ζ ε : ℝ} (hd : 0 < d) :
   linarith [div_le_div_of_nonneg_right hl (Nat.cast_nonneg d : (0:ℝ) ≤ d)]
 
 /-- Width gap uniform over sets of PSD remainders and their discarded parts.
-Paper: From three fixed levels to an unrestricted upper bound, (S3). -/
+Paper: Lemma 6.3 (width bound for atypical traces). -/
 theorem atypical_trace_width {ζ ε : ℝ} (hd : 0 < d) (hz : 0 ≤ ζ) (he : ε ≤ 1)
     {S : Set (MatE d)} (hS : S.Nonempty)
     (h : ∀ B ∈ S, (toMat B).PosSemidef ∧ ∃ T : MatE d,

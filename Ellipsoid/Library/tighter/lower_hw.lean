@@ -1,7 +1,6 @@
 import Mathlib
 import Ellipsoid.Library.tighter.exactification
 import Ellipsoid.Library.tighter.quadratic_form_matrix
-import Ellipsoid.Library.tighter.rate_asymptotics
 
 /-! # Discharging the leave-one-out Hanson–Wright hypothesis (worker A03) -/
 

@@ -2,48 +2,54 @@
 
 [Challenge](../challenge.lean) · [Solution](../solution.lean) · [Proof guide](critical-clt.md)
 
-## The statistic
+## The stopping index
 
-Let $v_1,v_2,\ldots$ be independent vectors with law $\mathcal N(0,I_d/d)$.
+Let $g_1,g_2,\ldots$ be independent standard Gaussian vectors in $\mathbb R^d$.
 The fitting threshold $N_d$ is the largest $n\in\mathbb N$ for which one
-symmetric positive semidefinite matrix $\Lambda$ satisfies $v_i^\top\Lambda v_i=1$
-for every $i\in[n]$, where $[n]=\lbrace 1,\ldots,n\rbrace$. Singular matrices are
-allowed and the empty system is feasible.
+symmetric positive semidefinite matrix $X$ satisfies $g_i^\top Xg_i=1$
+for every $i\in[n]$, where $[n]=\lbrace 1,\ldots,n\rbrace$. Singular
+matrices are allowed and the empty system is feasible.
 
-The [Lean challenge](../challenge.lean) uses only the first $s=\dim\mathbb S^d$
-points. Its threshold agrees with $N_d$ almost surely. Indeed, the first
-$s$ outer products $v_i v_i^\top$ almost surely form a basis of the symmetric
-matrices. Their determinant in any fixed basis is a nonzero polynomial,
-as witnessed by the coordinate vectors and their pairwise sums. Thus the
-first $s$ equations determine a unique symmetric matrix, and an independent
-Gaussian point satisfies its equation with probability zero.
-
-## Central limit theorem
+[`infinite_threshold_CLT`](../Ellipsoid/CLT.lean) proves Theorem 1.1 of the
+[machinascript](../ellipsoid_blueprint/machinascript.pdf) in this form.
 
 $$
-\frac{N_d-\left(d(d+1)/4-352d/(225\pi^2)\right)}{d}
-\ \Longrightarrow\
-\mathcal N\left(0,\frac4{\pi^2}-\frac14\right).
+\frac{N_d-d^2/4}{d}\Longrightarrow
+\mathcal N\left(\frac14-\kappa,\sigma^2\right),
+\qquad \kappa=\frac{352}{225\pi^2},\quad \sigma^2=\frac4{\pi^2}-\frac14.
 $$
 
-The [machinascript](../ellipsoid_blueprint/machinascript.pdf) writes
-$\kappa=352/(225\pi^2)$ and $\sigma^2=4/\pi^2-1/4$. The center in
-the Lean statement above is $d^2/4+(1/4-\kappa)d$.
-Theorem 1.1 in the machinascript states the equivalent form
-$(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$. The machinascript
-works with standard Gaussian points $g_i=\sqrt d\,v_i$ and a fitting matrix
-$X=\Lambda/d$. The two scalings give the same fitting events.
+## Why a finite sample suffices
 
-In Lean the comparator checks `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`.
-Its terms have the following meanings.
+Put $s=\dim\mathbb S^d$. For fixed rows and $m>s$, the vectors
+$(g_i^\top Xg_i)_{i\in[m]}$ obtained by varying symmetric $X$ lie in a
+proper linear subspace of $\mathbb R^m$. If the rescaled rows
+$g_i/\sqrt{t_i}$ fit, the positive vector $t$ must lie in this null set.
+Fubini gives a fixed invertible rescaling for which almost every sample
+fails. Undoing the rescaling preserves Lebesgue null sets. Gaussian
+absolute continuity then gives $N_d\le s$ almost surely.
+
+Lean proves this bound in [`ae_fits_le_symDim`](../Ellipsoid/CLT/infinite_sample.lean).
+The [challenge](../challenge.lean) uses the first $s$ rows scaled to
+$v_i=g_i/\sqrt d$. Replacing $X$ by $\Lambda=dX$ preserves every fitting
+event. [`map_infiniteLastFit`](../Ellipsoid/CLT/infinite_sample.lean)
+transfers the law of the stopping index to this finite sample.
+Subtracting the limiting mean gives the comparator's theorem
+[`EllipsoidFittingChallenge.ellipsoid_threshold_CLT`](../solution.lean).
+
+$$
+\frac{N_d-\left(d^2/4+(1/4-\kappa)d\right)}{d}
+\Longrightarrow\mathcal N(0,\sigma^2).
+$$
 
 | Lean term | Mathematical meaning |
 |---|---|
-| `Cloud d` | An ordered sample of `symDim d` vectors in $\mathbb R^d$ |
-| `gaussianSample d (symDim d)` | The product law of the sample |
-| `lastFit v` | The largest $k$ satisfying `prefixFits v k` |
+| `infiniteGaussianSample d` | Product law of the infinite standard Gaussian sequence |
+| `infiniteLastFit` | Supremum of all fitting sample sizes, almost surely a maximum |
+| `gaussianSample d (symDim d)` | Law of the finite rescaled sample |
+| `lastFit` | Largest fitting sample size within the finite cloud |
 | `TendstoInDistribution` | Weak convergence as $d\to\infty$ |
-| `gaussianReal 0 (4 / Real.pi ^ 2 - 1 / 4).toNNReal` | The centered normal law with the stated variance |
+| `gaussianReal x sigmaSq.toNNReal` | Normal law with mean $x$ and variance $\sigma^2$ |
 
 [Read off the fitting probability](critical-window.md) ·
 [Inspect the Lean statement check](../scripts/check_main_statements.lean)

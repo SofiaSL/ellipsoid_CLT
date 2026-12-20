@@ -46,33 +46,3 @@ theorem partialPolyMatrix_mul {σ : Type*} {n : ℕ} (i : σ) (G H : PolyMat σ 
 end EllipsoidFitting.Graph.MPInsertion.GaussianIBP
 
 end
-
-section
-
-open Matrix Polynomial MeasureTheory ProbabilityTheory
-open scoped BigOperators Classical
-
-namespace EllipsoidFitting.Graph.MPInsertion.GaussianIBP
-
-variable {d m : ℕ}
-
-end EllipsoidFitting.Graph.MPInsertion.GaussianIBP
-
-namespace EllipsoidFitting.Graph.MPInsertion.GaussianIBP
-
-end EllipsoidFitting.Graph.MPInsertion.GaussianIBP
-
-end
-
-section
-
-open Matrix Polynomial MeasureTheory
-open scoped BigOperators Classical
-namespace EllipsoidFitting.Graph.MPInsertion.GaussianIBP
-open CompressedLiftGram ProperRecursion OriginalEstimatesProof
-
-variable {d m : ℕ}
-
-end EllipsoidFitting.Graph.MPInsertion.GaussianIBP
-
-end

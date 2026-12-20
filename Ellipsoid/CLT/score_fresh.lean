@@ -39,7 +39,7 @@ def pilotBad (d n : ℕ) (s ε : ℝ) : Set (Cloud d n) :=
   {v | log d < -pilotSurplusRV v} ∪ ({v | ¬Localized v (pilotCount d n)} ∪ {v | ¬Three v s ε})
 
 attribute [local irreducible] radius tol slack ζ in
-theorem score_budget (hc : 0 < c) (hcs : c = kappa/4*s^2) (hs : |s| ≤ 1/2)
+theorem score_budget (hc : 0 < c) (hcs : c = levelPrice*s^2) (hs : |s| ≤ 1/2)
     (h : Scales d (c/100)) (hr : lastBlockSize d ≤ n) :
     (pilotLawMeasure d n).real
       {v | 400*c ≤ -pilotSurplusRV v ∧ ¬ScoreTest v s (-pilotSurplusRV v) c} ≤

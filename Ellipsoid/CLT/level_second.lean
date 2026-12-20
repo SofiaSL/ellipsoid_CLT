@@ -22,7 +22,7 @@ theorem pairing_eq (x : MatE d) (g : Fin d → ℝ) :
   ring
 
 /-- Exact level dependence in the second moment.
-Paper: Coupling the pilot dimensions, Section 2. -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem pairing_second (x : MatE d) (hx : (toMat x).IsHermitian) :
     Integrable (fun g => pairing θ x g ^ 2) (standardPointLaw d) ∧
     (∫ g, pairing θ x g ^ 2 ∂standardPointLaw d) =
@@ -92,7 +92,7 @@ theorem truncated_pointwise (hd : 0 < d) {T : ℝ} (hT : 0 ≤ T) (x : MatE d)
 
 /-- Averaging over the probe first retains the pointwise second-moment
 bound. The law may also be that of a perturbed Gaussian objective.
-Paper: Successive sections, Sections 4–5, truncated losses in (7) and (12). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem truncated_second (hd : 0 < d) {T : ℝ} (hT : 0 ≤ T)
     (hs : ∀ x ∈ K, (toMat x).IsHermitian)
     {μ : Measure (MatE d)} [IsProbabilityMeasure μ] (hi : Integrable K.energy μ) :

@@ -228,7 +228,7 @@ private lemma measurements_rows (x : Design (Index d) n → ℝ) (B : MatE d) :
 /-- An offset comparison in probability. A combined radius larger than
 the width by twelve deviations leaves a uniform residual of size at least
 `u` except with the indicated failure probability.
-Paper: From three fixed levels to an unrestricted upper bound, (S5). -/
+Paper: Lemma 3.10 (related estimate). -/
 theorem residual_tail {t u : ℝ} (ht : 0 ≤ t) (hn : 0 < n)
     {S : Set (MatE d)} (hS : S.Nonempty) (hb : ∀ B ∈ S, ‖B‖ ≤ 2)
     (z : V (Fin n))
@@ -279,7 +279,7 @@ private theorem combined_radius {j : ℕ} {r δ b a z : ℝ} (hr : r ≤ d) (hδ
 /-- Gaussian rows restricted to a surviving set of size `n` after deletion.
 The offset may be arbitrary subject to its lower norm bound. The dropped
 part of the PSD direction need only admit the stated deterministic estimates.
-Paper: From three fixed levels to an unrestricted upper bound, (S3)–(S5). -/
+Paper: Lemma 3.10 (related estimate). -/
 theorem atypical_residual {j : ℕ} {r ζ δ ε : ℝ} (hr : r ≤ d) (hn : 0 < n)
     (hδ : 0 ≤ δ) (hsmall : δ ≤ 1/8) (he : ε ≤ 1) (hsep : 2048*δ ≤ ζ^2)
     (hj : r^2 * (1-δ) ≤ j) (hnj : (j:ℝ)*(1-δ) ≤ n)

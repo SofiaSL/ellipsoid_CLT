@@ -109,7 +109,7 @@ private theorem second_cost {a L δ U : ℝ} (h : Regime a L δ r) (hu : U ≤ 1
   exact (by linarith only [h.large] : 4*9*19*2 ≤ L).trans (le_self_pow₀ h.log1 (by decide))
 
 /-- The shifted mean obeys the transport comparison with a summable error.
-Paper: Successive sections, equations (12) and (13). -/
+Paper: Lemma 5.8 (related estimate). -/
 theorem step (θ : ℝ) : Step θ := by
   filter_upwards [Offset.large_log (|θ|+4),tendsto_natCast_atTop_atTop.eventually
     (eventually_ge_atTop (θ^2)),eventually_ge_atTop 1000000,Offset.large_log (10^20)] with d ha haθ hd hl

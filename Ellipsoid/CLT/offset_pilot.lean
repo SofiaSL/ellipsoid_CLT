@@ -119,7 +119,7 @@ def atypical (T B : MatE d) : Prop :=
 /-- Uniform conditional Gaussian bounded-loss estimate at the critical
 pilot size. The estimate holds for every deterministic offset vector
 satisfying the deletion bound.
-Paper: From three fixed levels to an unrestricted upper bound, (S3)–(S5). -/
+Paper: Lemma 3.10 (related estimate). -/
 theorem pilot_gaussian (hm : CriticalScale m α) :
     ∀ᶠ d : ℕ in atTop, let j := pilotCount d (m d)
       ∀ (T : MatE d) (z : Fin j → ℝ), adequate z (η d) ‖T‖ →

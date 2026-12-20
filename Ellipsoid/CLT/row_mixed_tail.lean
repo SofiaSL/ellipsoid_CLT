@@ -93,7 +93,7 @@ theorem traceTerm_mixed {X Y : CMat d} {r : ℝ}
   ring
 
 /-- The complete first variation of the tail, retaining the resolvent.
-Paper: Successive sections, Section 3, term linear in z in the log remainder. -/
+Paper: Lemma 4.6 (related estimate). -/
 def linearTail (X Y : CMat d) := (Y * X^4 * (∑' n : ℕ, X^n)).trace
 
 theorem linearTail_hasSum {X : CMat d} (hx : ‖X‖ < 1) (Y : CMat d) :
@@ -114,7 +114,7 @@ private theorem majorant_sum (C : ℝ) :
 /-- The tail after removing the pure term and the complete linear term
 is quadratic in the smaller perturbation and cubic in the common radius.
 No commutation or spectral assumptions on the two matrices are used.
-Paper: Successive sections, Section 3, mixed terms in the log remainder. -/
+Paper: Lemma 4.6 (related estimate). -/
 theorem traceTail_mixed {X Y : CMat d} {r : ℝ}
     (hx : ‖X‖ ≤ r) (hz : ‖X+Y‖ ≤ r) (hr : r ≤ 1/2) :
     ‖traceTail (X+Y) 4 - traceTail X 4 - linearTail X Y‖ ≤

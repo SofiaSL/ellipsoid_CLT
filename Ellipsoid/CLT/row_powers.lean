@@ -174,7 +174,7 @@ private theorem direction_large (hd : 0 < d) (hp : 0 ≤ log d)
 
 /-- The whole family of centered powers obeys the directional inequality
 outside one event of probability at most 18/d⁴⁹.
-Paper: Successive sections, Section 2, equation (4), second estimate. -/
+Paper: Lemma 5.1 (related estimate). -/
 theorem directional_powers (hd : 1000000 ≤ d) (hp : 32000 ≤ log d)
     (hk : ∀ v ∈ K, (toMat v).IsSymm) :
     ∃ D : Set (MatE d), MeasurableSet D ∧ (stdGaussian (MatE d)).real Dᶜ ≤ 18/(d:ℝ)^49 ∧

@@ -52,7 +52,7 @@ private theorem frequency_error (L : List (ℂ × ℕ × ℕ))
       (by rw [neg_div];exact absorb_gaussian (D := (d:ℝ)) (by linarith) hl le_rfl))
 
 /-- The full scalar excess, in units before dividing by the dimension.
-Paper: Which traces can matter near the end, equations (8)–(9). -/
+Paper: Lemma 4.11 (related estimate). -/
 def traceGap (θ : ℝ) (K : SectionCone (MatE d)) (x : MatE d) : ℂ :=
   let p := probeRadius K x
   let V := traceMatrix (symPart (toMat x))
@@ -174,7 +174,7 @@ private theorem two_lists {D : ℝ} (hd : 2 ≤ D) (c : ℂ) (hc : ‖c‖ ≤ D
 
 /-- Extending the finite rectangle to the whole contour incurs a uniformly
 small error. This bound includes the two terms with a pole at zero.
-Paper: A single scalar test for all mixed traces, page 12. -/
+Paper: Lemma 4.11 (related estimate). -/
 theorem scalarGap_trace (hd : 1000000 ≤ d) (hθ : |θ|+4 ≤ log d) (h : ContourData K x) :
     ‖scalarGap θ K x - traceGap θ K x / d‖ ≤ 1 / (d:ℝ)^4 := by
   let p := probeRadius K x

@@ -66,7 +66,7 @@ theorem corrected_support_int {q p : ℝ} (hd : 2 ≤ d) (hq : |q| ≤ 1) (hp : 
       (support_moment hT hz hd hq hp).1).integrable (by norm_num)
 
 /-- Restore the scalar parts after comparing centered supports.
-Paper: Two applications of the comparison, deterministic weights. -/
+Paper: Corollary 6.6 (restoring scalar parts). -/
 theorem comparison {w : Fin m → ℝ} (hw : ∑ i, w i^2 = 1) (b : ℝ) {q p : ℝ}
     (hd : 2 ≤ d) (hq : |q| ≤ 1) (hp : |p| ≤ 1) {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1)
     (h : (1-x)*(∫ g, support T (correctedGOE q p g) ∂stdGaussian (MatE d)) ≤

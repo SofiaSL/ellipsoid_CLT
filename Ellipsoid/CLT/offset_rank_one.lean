@@ -255,7 +255,7 @@ private lemma row_energy (m d : ℕ) (C : ℝ) :
 
 /-- Simultaneous replacement of all Gaussian measurements by rank-one rows.
 The estimate is uniform in the deterministic shift vector.
-Paper: Diameter estimate, equation (3). -/
+Paper: Proposition 3.5 (related estimate). -/
 theorem quadratic_rows :
     ∃ K : ℝ, 0 < K ∧ ∀ {d : ℕ} (S : Set (MatE d)) [Fintype S],
       S.Nonempty → ∀ (a β : ℝ), 0 ≤ a → 0 < β →

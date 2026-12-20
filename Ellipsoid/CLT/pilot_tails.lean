@@ -11,7 +11,7 @@ namespace EllipsoidFitting.CriticalCLT
 
 section Schedule
 
-/-- Number of pilot equations, denoted by `j` in the manuscript. -/
+/-- Number of pilot equations, denoted by m₀ in the machinascript. -/
 def pilotCount (d m : ℕ) : ℕ := m - lastBlockSize d
 
 /-- Rounding down preserves the subquadratic bound on the reserved block. -/
@@ -34,7 +34,7 @@ theorem lastBlockSize_div_sq :
 
 variable {m : ℕ → ℕ} {α : ℝ}
 
-/-- The normalized slack relative to the Haar center includes the one-leg displacement. -/
+/-- Before the rank-one drift, the normalized slack tends to x + κ. -/
 theorem CriticalScale.haar_slack (hm : CriticalScale m α) :
     Tendsto (fun d : ℕ => (haarCenter d - (m d : ℝ)) / (d : ℝ))
       atTop (𝓝 (α + kappa)) := by
@@ -76,13 +76,6 @@ theorem CriticalScale.pilotCount_div_sq (hm : CriticalScale m α) :
 
 end Schedule
 
-/-- Law of the full Gaussian sample on which the pilot is computed. -/
-abbrev pilotLawMeasure (d m : ℕ) := Measure.pi fun _ : Fin m => standardPointLaw d
-
-/-- Statistical dimension left over after reserving the last block, in units of dimension. -/
-def pilotSurplusRV {d m : ℕ} (v : Fin m → Fin d → ℝ) : ℝ :=
-  (pilotDimension v - (lastBlockSize d : ℝ)) / d
-
 /-- Characteristic function of the normalized pilot surplus. -/
 def pilotChar (d m : ℕ) (u : ℝ) : ℂ :=
   ∫ v, Complex.exp (↑(u * pilotSurplusRV v) * Complex.I) ∂pilotLawMeasure d m
@@ -112,8 +105,8 @@ theorem charFun_pilotSurplusRV (d m : ℕ) (u : ℝ) :
   simp only [pilotChar, Complex.ofReal_mul]
 
 private theorem charFun_sectionGaussian (α u : ℝ) :
-    charFun ((gaussianReal 0 1).map (fun x : ℝ => α + sectionShift + sigma * x)) u =
-      Complex.exp (↑(u * (α + sectionShift)) * Complex.I) *
+    charFun ((gaussianReal 0 1).map (fun x : ℝ => α + sigma * x)) u =
+      Complex.exp (↑(u * α) * Complex.I) *
         charFun (gaussianReal 0 1) (sigma * u) := by
   rw [charFun_apply_real, integral_map (by fun_prop) (by fun_prop),
     charFun_apply_real, ← integral_const_mul]
@@ -124,61 +117,67 @@ private theorem charFun_sectionGaussian (α u : ℝ) :
   ring
 
 private theorem sectionGaussian_tail (α ε : ℝ) :
-    ((gaussianReal 0 1).map (fun x : ℝ => α + sectionShift + sigma * x)).real (Ici ε) =
-      sectionProfile (α - ε) := by
+    ((gaussianReal 0 1).map (fun x : ℝ => α + sigma * x)).real (Ici ε) =
+      profile (α - ε) := by
   have href : (gaussianReal 0 1).map (fun y : ℝ => -y) = gaussianReal 0 1 := by
     simpa using (gaussianReal_map_neg (μ := (0:ℝ)) (v := 1))
-  rw [map_measureReal_apply (by fun_prop) measurableSet_Ici, sectionProfile, profile, Phi,
+  rw [map_measureReal_apply (by fun_prop) measurableSet_Ici, profile, Phi,
     cdf_eq_real, ← href, map_measureReal_apply (by fun_prop) measurableSet_Iic, href]
   congr 1
   ext x
   simp only [mem_preimage, mem_Ici, mem_Iic, le_div_iff₀ sigma_pos]
   constructor <;> intro h <;> linarith
 
-/-- Apply Lévy and Portmanteau to either the joint Gaussian probe or its
-conditional mean over the probe. -/
-theorem section_tails_of_char {Ω : ℕ → Type} [∀ d, MeasurableSpace (Ω d)]
+/-- Both the dimension surplus and the stopping index have the same limiting
+variance. This change of variables retains their respective means. -/
+theorem gaussian_shift_scale (x : ℝ) :
+    (gaussianReal 0 1).map (fun z : ℝ => x + sigma * z) = gaussianReal x sigmaSq.toNNReal := by
+  change (gaussianReal 0 1).map ((x + ·) ∘ (sigma * ·)) = _
+  rw [← Measure.map_map (by fun_prop) (by fun_prop), gaussianReal_map_const_mul,
+    gaussianReal_map_const_add, mul_zero, zero_add, mul_one]
+  congr 1
+  exact NNReal.eq (by simp [sigma_sq, sigmaSq_pos.le])
+
+/-- Lévy's continuity theorem applied to the characteristic function
+of the remaining energy or of its conditional mean. -/
+theorem surplus_limit_of_char {Ω : ℕ → Type} [∀ d, MeasurableSpace (Ω d)]
     (μ : ∀ d, Measure (Ω d)) [∀ d, IsProbabilityMeasure (μ d)] (X : ∀ d, Ω d → ℝ)
     (hX : ∀ d, Measurable (X d)) {α : ℝ}
     (h : ∀ u : ℝ, Tendsto (fun d => charFun ((μ d).map (X d)) u) atTop
-      (𝓝 (Complex.exp (↑(u * (α + sectionShift)) * Complex.I) *
-        charFun (gaussianReal 0 1) (sigma * u)))) (ε : ℝ) :
-    Tendsto (fun d => (μ d).real {v | ε ≤ X d v}) atTop (𝓝 (sectionProfile (α - ε))) := by
-  let Y (x : ℝ) := α + sectionShift + sigma * x
-  have hY : Measurable Y := by unfold Y; fun_prop
-  have hdist : TendstoInDistribution X atTop Y μ (gaussianReal 0 1) := by
-    refine .of_tendsto_charFun (fun d => (hX d).aemeasurable)
-      hY.aemeasurable fun u => ?_
-    simpa only [Y, charFun_sectionGaussian] using h u
-  have : NullSingletonClass (gaussianReal 0 1) :=
-    nullSingletonClass_gaussianReal (by norm_num : (1 : ℝ≥0) ≠ 0)
-  have hb : ((gaussianReal 0 1).map Y) (frontier (Ici ε)) = 0 := by
-    apply measure_mono_null (frontier_Ici_subset ε)
-    rw [Measure.map_apply hY (measurableSet_singleton ε)]
-    refine measure_mono_null ?_ (measure_singleton ((ε - (α + sectionShift)) / sigma))
-    intro x hx
-    change α + sectionShift + sigma * x = ε at hx
-    rw [mem_singleton_iff, eq_div_iff sigma_pos.ne']
-    linarith
-  have hx := ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto' hdist.tendsto hb
-  have ht := (ENNReal.tendsto_toReal (measure_ne_top ((gaussianReal 0 1).map Y) (Ici ε))).comp hx
+      (𝓝 (Complex.exp (↑(u * α) * Complex.I) *
+        charFun (gaussianReal 0 1) (sigma * u)))) :
+    TendstoInDistribution X atTop id μ (gaussianReal α sigmaSq.toNNReal) := by
+  refine .of_tendsto_charFun (fun d => (hX d).aemeasurable) measurable_id.aemeasurable fun u => ?_
+  rw [Measure.map_id, ← gaussian_shift_scale, charFun_sectionGaussian]
+  exact h u
+
+/-- The closed half-line is a continuity set at every threshold ε. -/
+theorem gaussian_surplus_tails {Ω : ℕ → Type} [∀ d, MeasurableSpace (Ω d)]
+    {μ : ∀ d, Measure (Ω d)} [∀ d, IsProbabilityMeasure (μ d)] {X : ∀ d, Ω d → ℝ}
+    (hX : ∀ d, Measurable (X d)) {x : ℝ}
+    (h : TendstoInDistribution X atTop id μ (gaussianReal x sigmaSq.toNNReal)) (ε : ℝ) :
+    Tendsto (fun d => (μ d).real {v | ε ≤ X d v}) atTop (𝓝 (profile (x - ε))) := by
+  let ν := gaussianReal x sigmaSq.toNNReal
+  have : NullSingletonClass ν :=
+    nullSingletonClass_gaussianReal (Real.toNNReal_pos.mpr sigmaSq_pos).ne'
+  have hb : (ν.map id) (frontier (Ici ε)) = 0 := by
+    rw [Measure.map_id]
+    exact measure_mono_null (frontier_Ici_subset ε) (measure_singleton ε)
+  have hx := ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto' h.tendsto hb
+  have ht := (ENNReal.tendsto_toReal (measure_ne_top (ν.map id) (Ici ε))).comp hx
   change Tendsto (fun d => ((μ d).map (X d)).real (Ici ε))
-    atTop (𝓝 (((gaussianReal 0 1).map Y).real (Ici ε))) at ht
-  rw [show ((gaussianReal 0 1).map Y).real (Ici ε) = _ from sectionGaussian_tail α ε] at ht
+    atTop (𝓝 ((ν.map id).real (Ici ε))) at ht
+  unfold ν at ht
+  rw [Measure.map_id, ← gaussian_shift_scale, sectionGaussian_tail] at ht
   exact ht.congr fun d => map_measureReal_apply (hX d) measurableSet_Ici
 
-/-- Pointwise convergence to the shifted Gaussian characteristic function implies
-all the pilot surplus limits, including the threshold at zero.
-Paper: Successive sections, Section 7. -/
-theorem pilotLaw_of_char {m : ℕ → ℕ} {α : ℝ}
-    (h : ∀ u : ℝ, Tendsto (fun d => pilotChar d (m d) u) atTop
-      (𝓝 (Complex.exp (↑(u * (α + sectionShift)) * Complex.I) *
-        charFun (gaussianReal 0 1) (sigma * u)))) : PilotLaw m α := by
+/-- The tail form of Proposition 1.2 used by both sign tests. -/
+theorem pilotLaw_of_surplus_CLT {m : ℕ → ℕ} {x : ℝ}
+    (h : TendstoInDistribution (fun d => pilotSurplusRV (d := d) (m := m d))
+      atTop id (fun d => pilotLawMeasure d (m d)) (gaussianReal x sigmaSq.toNNReal)) :
+    PilotLaw m x := by
   intro ε
-  have ht := section_tails_of_char (fun d => pilotLawMeasure d (m d))
-    (fun _ => pilotSurplusRV) (fun _ => measurable_pilotSurplusRV _ _) (α := α)
-    (fun u => by simpa only [charFun_pilotSurplusRV] using h u) ε
-  apply ht.congr'
+  apply (gaussian_surplus_tails (fun _ => measurable_pilotSurplusRV _ _) h ε).congr'
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with d hd
   unfold surplusProb
   rw [← pilotSurplusRV_preimage_Ici hd]

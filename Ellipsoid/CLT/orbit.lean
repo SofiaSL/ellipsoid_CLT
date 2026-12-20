@@ -134,7 +134,7 @@ theorem orbit_descending {A : Mat d} (hA : A.IsHermitian) (F : Mat d → ℝ) :
 
 /-- Deterministic comparison of the two rotated tests. Neither set of
 eigenvectors enters the hypotheses or the conclusion.
-Paper: Completing a narrow pilot cone, Section 3, equation (7). -/
+Paper: Proposition 6.1 (alternative proof). -/
 theorem orbit_comparison {F : Mat d → ℝ} (hf : Continuous F)
     (hc : ConvexOn ℝ Set.univ F) (ha : ∀ (s : ℝ), 0 ≤ s → ∀ A, F (s • A) = s * F A)
     {X Y : Mat d} (hX : X.IsHermitian) (hY : Y.IsHermitian)
