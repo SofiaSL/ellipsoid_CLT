@@ -76,11 +76,31 @@ def declaration_source(entry, record=None):
     return start + 1, start + len(excerpt.splitlines()), excerpt
 
 
-def markup(text):
-    safe = escape(text)
-    safe = re.sub(r"\^\(([^()<>]+)\)", r"<sup>\1</sup>", safe)
-    safe = re.sub(r"\b(μ|I|n|N|Z|δ|F|b|p|K|B)_([A-Za-z]+|\*)", r"\1<sub>\2</sub>", safe)
-    return re.sub(r"([DK])ₘ₀", r"\1<sub>m<sub>0</sub></sub>", safe)
+def prose_renderer(sections, nodes):
+    """Link numbered references in the guides and explanations to the compiled paper index."""
+    targets = {node["ref"]: key for key, node in nodes.items()}
+    for key, section in sections.items():
+        targets[section["ref"]] = key
+        for part in section["parts"]:
+            targets["Section " + part["number"]] = "part-" + part["number"]
+    references = re.compile(r"\b(?:" + "|".join(map(re.escape, targets)) + r")\b(?!\.\d)")
+
+    def markup(text, current=None):
+        def link(match):
+            label = match.group()
+            target = targets[label]
+            if target == current:
+                return label
+            return f'<a class="cite" href="#{escape(target)}">{label}</a>'
+
+        safe = escape(text)
+        safe = re.sub(r"\^(?:\(([^()<>]+)\)|(\d+|[a-zA-Z]))", r"<sup>\1\2</sup>", safe)
+        # Single-letter subscripts can occur next to each other, as in D_iD_j.
+        safe = re.sub(r"([A-Za-zΑ-Ωα-ωℓ𝔡‖])_(max|[A-Za-zα-ωℓ*])", r"\1<sub>\2</sub>", safe)
+        safe = re.sub(r"([DK])ₘ₀", r"\1<sub>m<sub>0</sub></sub>", safe)
+        return references.sub(link, safe)
+
+    return markup
 
 
 def tag_id(entry):
@@ -129,7 +149,7 @@ def render_sources(catalog, paper):
 <style>{stylesheet()}</style></head><body class="source-files">
 <header><a href="index.html">← Paper blueprint</a> · <a href="sources.html">All source files</a></header>
 {''.join(sections)}
-<nav><h1>Source files</h1><ul>{''.join(links)}</ul></nav></body></html>
+<nav><h1>Source files</h1><p>Start with the proof guide for the main argument or the dependency guide to follow it through the Lean files. Each source file links back to the results it supports in the paper.</p><ul>{''.join(links)}</ul></nav></body></html>
 '''
 
 
@@ -300,24 +320,33 @@ def check_replay(catalog, audit, digest, require_complete):
     return lookup, records, toolchain
 
 
-# A deliberately small view of the dependency graph. Every edge in this
-# projection is also checked against the corresponding paper statement.
+# The homepage shows the first two levels of the paper graph. Only the
+# captions are shortened here. The statement index supplies all the edges.
 BRANCHES = {
-    "prop:surplus-clt": ("The Gaussian surplus law", [
-        ("lem:initial-cap", "Initial variance"),
-        ("prop:covariance-transport", "Variance under cuts"),
-        ("lem:martingale-limit", "Row martingale"),
-    ]),
-    "prop:surplus-fit": ("Completing a fit", [
-        ("prop:uniform-support", "Uniform support"),
-        ("cor:deterministic-weight-mean", "Mean support bound"),
-        ("prop:regular-separator", "Regular separators"),
-    ]),
-    "prop:deficit-fit": ("Excluding a fit", [
-        ("prop:level-coupling", "Nearby trace levels"),
-        ("prop:cap-removal", "Removing the cap"),
-        ("cor:reserved-block-score", "One score for all levels"),
-    ]),
+    "prop:surplus-clt": "The Gaussian surplus law",
+    "prop:surplus-fit": "Completing a fit",
+    "prop:deficit-fit": "Excluding a fit",
+}
+
+LEAF_CAPTIONS = {
+    "lem:residual-geometry": "Residual geometry",
+    "prop:uniform-support": "Uniform support",
+    "lem:reference-cost": "Reference vector and tail cost",
+    "lem:three-evaluations": "Concavity at three points",
+    "lem:signed-supremum": "Signed supremum",
+    "lem:initial-cap": "Initial variance",
+    "prop:regular-separator": "Regular separators",
+    "lem:one-cut": "One rank-one cut",
+    "prop:width-band": "The width band",
+    "cor:verified-cut-inputs": "Summing the cut errors",
+    "prop:covariance-transport": "Variance under cuts",
+    "prop:level-coupling": "Nearby trace levels",
+    "prop:cap-removal": "Removing the cap",
+    "lem:trace-localization": "Trace localization",
+    "cor:direction-diameter": "Diameter of the directions",
+    "cor:deterministic-weight-mean": "Mean support bound",
+    "cor:reserved-block-score": "One score for all levels",
+    "lem:martingale-limit": "Row martingale",
 }
 
 
@@ -338,9 +367,9 @@ GRAPH_ROWS = [
     [("lem:spectrum-start", 2, 2, "Initial dimension"),
      ("thm:main", 7, 3, "Ellipsoid fitting CLT"),
      ("lem:joint-signs", 12, 2, "Uniform sign tests")],
-    [("prop:surplus-clt", 2, 2, BRANCHES["prop:surplus-clt"][0]),
-     ("prop:surplus-fit", 7, 2, BRANCHES["prop:surplus-fit"][0]),
-     ("prop:deficit-fit", 12, 2, BRANCHES["prop:deficit-fit"][0])],
+    [("prop:surplus-clt", 2, 2, BRANCHES["prop:surplus-clt"]),
+     ("prop:surplus-fit", 7, 2, BRANCHES["prop:surplus-fit"]),
+     ("prop:deficit-fit", 12, 2, BRANCHES["prop:deficit-fit"])],
     [("lem:joint-dimension", 2, 2, "Joint dimension"),
      ("prop:regular-separator", 5, 1, "Separator"),
      ("cor:deterministic-weight-mean", 7, 1, "Mean profile"),
@@ -509,9 +538,6 @@ def prepare_paper(paper, catalog):
                     raise ValueError(f"No paper edge from {dep} to {user} in {title}")
     if set(nodes["thm:main"]["needs"]) != BRANCHES.keys():
         raise ValueError("Overview disagrees with the main theorem's prerequisites")
-    for parent, (_, rows) in BRANCHES.items():
-        if any(label not in nodes[parent]["needs"] for label, _ in rows):
-            raise ValueError(f"Overview disagrees with paper prerequisites for {parent}")
     return sections, nodes
 
 
@@ -531,45 +557,51 @@ def pdf(page, caption=None):
 
 
 def paper_link(node, caption=None, cls="result"):
-    return (f'<a class="{cls}" href="#{node["id"]}"><span class="ref">{escape(node["ref"])}</span>'
+    title = f' title="{escape(node["title"])}"' if caption else ""
+    return (f'<a class="{cls}" href="#{node["id"]}"{title}><span class="ref">{escape(node["ref"])}</span>'
             f'<span>{escape(caption or node["title"])}</span></a>')
 
 
 def overview(nodes, lookup):
-    def branch(label, caption, rows):
-        leaves = "".join(f'<li>{paper_link(nodes[k], text, "leaf")}</li>' for k, text in rows)
+    def branch(label, caption):
+        leaves = "".join(f'<li>{paper_link(nodes[k], LEAF_CAPTIONS.get(k), "leaf")}</li>'
+                         for k in nodes[label]["needs"])
         return f'<div class="branch">{paper_link(nodes[label], caption, "fork")}<ul>{leaves}</ul></div>'
 
-    branches = "".join(branch(label, *data) for label, data in BRANCHES.items())
+    branches = "".join(branch(label, caption) for label, caption in BRANCHES.items())
     return f'''<section class="view home" id="dependencies">
 <div class="line"><span class="eyebrow">Proof blueprint</span>{pdf(1, "Machinascript · PDF")}</div>
 <h1>Central limit theorem for ellipsoid fitting</h1>
 <p class="intro">Draw an infinite sequence <math><msub><mi>g</mi><mn>1</mn></msub><mo>,</mo><msub><mi>g</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo></math>
 of independent standard Gaussian points in <math><msup><mi>ℝ</mi><mi>d</mi></msup></math>.
-How many can we fit, in order, on one centered ellipsoid? The fitting threshold
+Add one point at a time. At each step we can choose a new centered ellipsoid, but it must pass through every point so far. How long can we keep going? The fitting threshold
 <math><msub><mi>N</mi><mi>d</mi></msub></math> is the largest <math><mi>n</mi><mo>∈</mo><mi>ℕ</mi></math>
 for which a single positive semidefinite matrix <math><mi>X</mi></math> satisfies
 <math><msubsup><mi>g</mi><mi>i</mi><mo>⊤</mo></msubsup><mi>X</mi><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></math>
 for every <math><mi>i</mi><mo>∈</mo><mo>[</mo><mi>n</mi><mo>]</mo></math>.</p>
+<p class="intro">The answer is close to <i>d</i>²/4. Both the shift in the center and the fluctuations from sample to sample are of order <i>d</i>. <a href="#thm:main">Theorem 1.1</a> gives the limiting law on that scale.</p>
 <div class="formula" aria-label="Limiting law of the fitting threshold">
 <math display="block"><mfrac><mrow><msub><mi>N</mi><mi>d</mi></msub><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>/</mo><mn>4</mn></mrow><mi>d</mi></mfrac>
 <mo>⟹</mo><mi mathvariant="script">𝒩</mi><mo>(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo>
 <mfrac><mn>352</mn><mrow><mn>225</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo>
 <mfrac><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>)</mo></math></div>
-<p class="hint">Read the <a href="#{tag_id(lookup["EllipsoidFitting.CriticalCLT.infinite_threshold_CLT"])}">infinite-sample theorem in Lean</a> or follow the <a href="#{tag_id(lookup["EllipsoidFitting.CriticalCLT.surplus_CLT"])}">Gaussian limit for the surplus</a>.</p>
+<p class="hint">In Lean, start with the <a href="#{tag_id(lookup["EllipsoidFitting.CriticalCLT.infinite_threshold_CLT"])}">infinite-sample theorem</a> or the <a href="#{tag_id(lookup["EllipsoidFitting.CriticalCLT.surplus_CLT"])}">Gaussian limit for the surplus</a>.</p>
+<h2>From points to nested cones</h2>
+<p class="caption">Any common positive value in the fitting equations will do, since we can rescale the matrix afterward. Fix the ratio of that value to the trace. Each equation now cuts out a hyperplane through zero, so the candidate matrices form nested cones like matryoshka dolls.</p>
 <figure class="dolls">
 <a {pdf_destination("page=1")}><img src="matryoshkas.svg" alt="Five nested cones, from the matriarch, the PSD cone, through the capped cone and successive cuts to the baby Kₘ."></a>
-<figcaption>Like matryoshka dolls, the cones nest inside one another. Each new equation reveals the next doll.</figcaption>
+<figcaption>The matriarch is the cone of all positive semidefinite matrices. A bound on the largest eigenvalue gives the next doll. Each point then cuts the cone down further, until we reach the baby Kₘ.</figcaption>
 </figure>
 <div class="line"><h2>Dependency graph</h2><a href="#manuscript">All {len(nodes)} results →</a></div>
-<p class="hint">Start with the theorem and follow its inputs downward. Select any result to see its proof idea, prerequisites and uses.</p>
+<p class="caption">To measure a cone, project an independent GOE matrix onto it. The mean squared length of this projection is the cone’s statistical dimension. Each cut costs about one unit. With <i>r</i> points still unseen, subtract <i>r</i> from the remaining dimension and divide by <i>d</i> to get the surplus <i>Z<sub>d</sub></i>.</p>
+<p class="hint">The first branch gives the law of the surplus. The others explain what each sign tells us about fitting. Each branch lists every direct prerequisite of its proposition. Select any result to follow the proof.</p>
 <div class="tree" aria-label="Main arguments in the paper">
 {paper_link(nodes["thm:main"], "Ellipsoid fitting CLT", "root")}
 <div class="branches">{branches}</div></div>
-<p class="caption">Each cut costs about one unit of statistical dimension. With <i>r</i> equations left, subtract <i>r</i> from the remaining dimension and divide by <i>d</i> to obtain <i>Z<sub>d</sub></i>. The first branch gives its Gaussian limit. The other two show why its sign predicts fitting.</p>
+<p class="caption">The last two branches use the same <i>r</i> points. A positive surplus lets us complete a fit. A negative surplus rules out every possible fit. Both conclusions hold with high probability away from zero. The Gaussian law tells us how often each sign occurs and how rarely the test is too close to call.</p>
 <h2>Beyond the fitting threshold</h2>
-<p class="caption">The <a href="#thm:joint-thresholds">joint threshold theorem</a> compares trace levels on the same sample. Changing the level shifts the threshold by a predictable amount while preserving the Gaussian fluctuation.</p>
-<p class="caption"><a href="#sec:fit-spectrum">Appendix B</a> asks how much the fit itself can vary. At the threshold, all fits share the same <a href="#thm:spectrum-bulk">limiting eigenvalue distribution</a> for <i>dX</i>. Half its mass is at zero, even though a fit maximizing the smallest eigenvalue is positive definite. When we remove a fixed fraction of the rows, the optimal minimum eigenvalue has <a href="#thm:spectrum-macro">Gaussian fluctuations</a>.</p>
+<p class="caption">What if we prescribe the trace of the fitting matrix? Compare two trace levels on the same sample. The <a href="#thm:joint-thresholds">joint threshold theorem</a> shows that their thresholds share the same Gaussian fluctuation. It cancels when we take the difference, leaving a predictable cost that grows quadratically with distance from the optimal level.</p>
+<p class="caption"><a href="#sec:fit-spectrum">Appendix B</a> asks how different two fits can look. At the threshold, every fit has the same <a href="#thm:spectrum-bulk">limiting eigenvalue distribution</a> for <i>dX</i>, with half its mass at zero. A fit minimizing the trace has about half its eigenvalues exactly zero. A fit maximizing the smallest eigenvalue is <a href="#thm:spectrum-rank">positive definite</a>, with about half its eigenvalues equal to that small positive minimum. Removing a fixed fraction of the rows reveals <a href="#thm:spectrum-macro">Gaussian fluctuations of the optimal minimum</a>.</p>
 <a href="#sec:introduction" class="next">Read from Section 1 →</a></section>'''
 
 
@@ -692,7 +724,7 @@ def statement_graph(nodes):
 {"".join(links)}</div></div></details>'''
 
 
-def directory(sections, nodes, paper, lookup):
+def directory(sections, nodes, paper, lookup, markup):
     blocks = []
     for sec in sections.values():
         guide = paper["sections"][sec["id"]]
@@ -711,12 +743,12 @@ def directory(sections, nodes, paper, lookup):
             parts.append(f'<div class="part" id="part-{part["number"]}" tabindex="-1"><h3>{heading}</h3><ul>{"".join(rows)}</ul></div>')
         blocks.append(f'''<section class="chapter" id="{sec["id"]}">
 <div class="line"><span class="eyebrow">{sec["ref"]}</span>{pdf(sec["page"])}</div>
-<h2>{escape(sec["title"])}</h2><p>{markup(guide["lead"])}</p>
+<h2>{escape(sec["title"])}</h2><p>{markup(guide["lead"], sec["id"])}</p>
 <div class="routes"><h3>Proof paths</h3><p>Each arrow points to a result that uses the preceding one.</p>
 <ul>{paths}</ul></div>{"".join(parts)}</section>''')
     return f'''<section id="manuscript" class="view">
 <div id="find"><h1>Statement index</h1>
-<p>Browse the {len(nodes)} results in paper order. Subsection headings open the PDF, including arguments that continue an earlier proof.</p>
+<p>Browse {len(nodes)} results in paper order. Select a statement for its proof idea and dependencies, or follow a subsection heading into the PDF. The section guides explain how each group of results advances the argument.</p>
 <label for="reference-search" hidden>Search by number, title, idea or Lean name
 <input id="reference-search" type="search" autocomplete="off" placeholder="Try {nodes["prop:cap-removal"]["ref"].split()[-1]}, cap removal or pilotLaw"></label>
 <p id="matches" role="status" aria-live="polite"></p>
@@ -729,7 +761,7 @@ def lean_link(entry):
             f'<code>{escape(entry["name"])}</code></a>')
 
 
-def result_view(node, nodes, lookup, previous, following, named_pages):
+def result_view(node, nodes, lookup, previous, following, named_pages, markup):
     sec, part = node["section"], node["part"]
 
     def neighbors(heading, ids, empty):
@@ -756,9 +788,9 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
         if extra:
             decl += f'<h4>Additional formal results</h4><ul class="links">{extra}</ul>'
         sources = f'<h4>Related source files</h4><ul>{files}</ul>' if files else ""
-        note = node.get("formalNote", "These links identify related steps in the formal proof. A Lean result may use different hypotheses or support several parts of the paper.")
+        note = node.get("formalNote", "Follow the related steps in Lean below. Open a declaration to see its precise hypotheses, the argument and the paper results that use it. A single declaration may contribute to several proofs.")
         formal = f'''<details class="formal"><summary>Lean connections</summary>
-<p>{markup(note)}</p>
+<p>{markup(note, node["id"])}</p>
 {decl}{sources}</details>'''
     prev = f'<a href="#{previous["id"]}">← {previous["ref"]}</a>' if previous else '<span></span>'
     nxt = f'<a href="#{following["id"]}">{following["ref"]} →</a>' if following else ''
@@ -775,8 +807,8 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
     return f'''<article class="view statement" id="{node["id"]}" data-section="{sec["id"]}">
 <div class="line"><a class="crumb" href="#part-{part["number"]}">← {part["number"]} &nbsp; {escape(part["title"])}</a>{pdf(node["page"])}</div>
 <div class="focus"><span class="eyebrow">{escape(node["ref"])}</span>
-<h1>{escape(node["title"])}</h1><p>{markup(node["summary"])}</p>
-<p class="idea"><strong>{"Application" if references else "Proof idea"}</strong> {markup(node["idea"])}{proof_link}</p>{references}</div>
+<h1>{escape(node["title"])}</h1><p>{markup(node["summary"], node["id"])}</p>
+<p class="idea"><strong>{"Application" if references else "Proof idea"}</strong> {markup(node["idea"], node["id"])}{proof_link}</p>{references}</div>
 {formal}
 <section class="local"><div class="line"><h2>Dependencies</h2><a href="#dependencies">Overview ↗</a></div>
 {route}<div class="edges">{edges}</div></section>
@@ -784,10 +816,10 @@ def result_view(node, nodes, lookup, previous, following, named_pages):
 </article>'''
 
 
-def lean_view(entry, record, linked, lookup, users):
+def lean_view(entry, record, linked, lookup, users, markup):
     state, label = status(entry, record)
     start, end, code = declaration_source(entry, record)
-    proof = "Definition" if entry["kind"] == "Definition" else "Formal argument"
+    proof = "How it is defined" if entry["kind"] == "Definition" else "Formal argument"
     evidence = ""
     if record:
         axes = ", ".join(sorted(record["axioms"])) or "none"
@@ -839,8 +871,13 @@ def replay_view(catalog, records, toolchain, audit, digest):
     return f'''<section class="view" id="sources">
 <div class="line"><span class="eyebrow">Formal proof</span><a href="sources.html">Source files ↗</a></div>
 <h1>Lean and replay</h1>
-<p>Lean proves Theorem 1.1 for the infinite sample and transfers it to the finite sample checked by the comparator. For Proposition 1.2, Lean applies <a href="#lem:martingale-limit">Lemma 7.1</a> to the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-centered_loss_CLT">centered dimension losses</a>. For <a href="#prop:covariance-transport">Proposition 5.16</a>, the proof tracks the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-diagonal_transport">diagonal covariance at every cut</a> and uses Gaussian Poincaré to recover the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-predictable_variance">variance limit</a>. The <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Shift-perturbation_transport">shifted-energy recurrence (16)</a> uses the probe estimates in Lemmas 5.7 and 5.8. The <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-loss_covariance_uniform">loss covariance (5.4)</a> and <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-mixed_uniform">mixed pairing (17)</a> give the <a href="#lean-EllipsoidFitting-CriticalCLT-Covariance-drift_of_rays">drift in (18)</a> from estimates for each cone separately. Lean also verifies <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">agreement at fixed levels</a> on the pilot sample. The joint threshold theorem in Section 8 and the spectrum theorems in Appendix B remain outside the formal proof.</p>
-<p>The main declaration is <code>{escape(catalog["main"])}</code>. Kernel checks apply to individual Lean declarations. They allow only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>Start with <a href="#thm:main">Theorem 1.1</a> on an infinite sequence of standard Gaussian rows. Lean first proves <a href="#lean-EllipsoidFitting-CriticalCLT-infinite_threshold_CLT">that version of the CLT</a>. The comparator asks about a finite sample with a different normalization. Almost surely the stopping index is small enough to fit inside this sample, and rescaling the points can be absorbed into the fitting matrix. The two formulations therefore give the same law after adjusting the centering.</p>
+<h2>Following the proof in Lean</h2>
+<p>For <a href="#prop:surplus-clt">Proposition 1.2</a>, the key question is how much randomness remains after subtracting the expected cost of every cut. Lean applies <a href="#lem:martingale-limit">Lemma 7.1</a> to the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-centered_loss_CLT">centered losses</a>. Its variance hypothesis comes from <a href="#prop:covariance-transport">Proposition 5.16</a>. Tracking the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-diagonal_transport">diagonal covariance</a> at each step and applying Gaussian Poincaré gives the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-predictable_variance">limiting variance</a>.</p>
+<p>To see how the estimates for one cut enter the argument, follow the <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Shift-perturbation_transport">recurrence (16)</a> for shifted projection energies back to the probe estimates in <a href="#lem:shifted-energy-band">Lemma 5.7</a> and <a href="#lem:shifted-cut">Lemma 5.8</a>. For two systems, the <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-loss_covariance_uniform">loss covariance (5.4)</a> and the <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-mixed_uniform">mixed pairing (17)</a> together determine the <a href="#lean-EllipsoidFitting-CriticalCLT-Covariance-drift_of_rays">drift in (18)</a>. Each of these estimates starts from hypotheses about the individual cones.</p>
+<p>Lean also proves that <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">the centered losses agree asymptotically at fixed levels</a> on the first block. The joint theorem for random thresholds in <a href="#sec:joint-thresholds">Section 8</a> and the spectral results in <a href="#sec:fit-spectrum">Appendix B</a> remain outside the formal proof.</p>
+<h2>Checking the proof</h2>
+<p>The comparator checks <code>{escape(catalog["main"])}</code>. Open any declaration below to inspect its source, dependencies and axiom report. A kernel check allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 {snapshot}
 <p>Using <code>{escape(toolchain)}</code>, run <code>python3 scripts/replay_blueprint.py</code> from the repository root to verify the solution and rebuild the blueprint.</p>
 <nav class="tools">{report} {guides}</nav>
@@ -854,6 +891,7 @@ def replay_view(catalog, records, toolchain, audit, digest):
 def render(catalog, paper, audit, digest, require_complete):
     lookup, records, toolchain = check_replay(catalog, audit, digest, require_complete)
     sections, nodes = prepare_paper(paper, catalog)
+    markup = prose_renderer(sections, nodes)
     nav = "".join(f'<a href="#{sec["id"]}"><b>{sec["ref"].split()[-1]}</b>'
                   f'<span>{escape(sec["title"])}</span></a>' for sec in sections.values())
     reverse = {name: [] for name in lookup}
@@ -863,12 +901,12 @@ def render(catalog, paper, audit, digest, require_complete):
         for name in node["lean"]:
             reverse[name].append(node)
         views.append(result_view(node, nodes, lookup, ordered[i-1] if i else None,
-                                 ordered[i+1] if i+1 < len(ordered) else None, paper["namedPages"]))
+                                 ordered[i+1] if i+1 < len(ordered) else None, paper["namedPages"], markup))
     users = {name: [] for name in lookup}
     for row in records.values():
         for dep in row["dependencies"]:
             users[dep].append(row["name"])
-    declarations = "".join(lean_view(e, records.get(name), reverse[name], lookup, users[name])
+    declarations = "".join(lean_view(e, records.get(name), reverse[name], lookup, users[name], markup)
                            for name, e in lookup.items())
     js = (HERE/"navigation.js").read_text(encoding="utf-8")
     return f'''<!doctype html>
@@ -901,7 +939,7 @@ Ellipsoid fitting</a><button id="menu" aria-controls="contents" aria-expanded="f
 <span class="nav-title">Resources</span>
 <a {pdf_destination("nameddest=notation-index", paper["namedPages"])}>Notation index ↗</a>
 <a href="#sources">Lean and replay</a></nav></aside>
-<main id="main" tabindex="-1">{overview(nodes, lookup)}{directory(sections, nodes, paper, lookup)}
+<main id="main" tabindex="-1">{overview(nodes, lookup)}{directory(sections, nodes, paper, lookup, markup)}
 {"".join(views)}{replay_view(catalog, records, toolchain, audit, digest)}{declarations}</main>
 </div><script>{js}</script></body></html>
 '''

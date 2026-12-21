@@ -43,7 +43,11 @@ const menu = byId("menu");
 const diagram = document.querySelector(".statement-dag");
 const chart = diagram.querySelector(".organogram");
 const chartHint = diagram.querySelector(".hint");
-const instructions = chartHint.textContent;
+const touch = window.matchMedia("(pointer: coarse)");
+const instructions = touch.matches
+  ? "Follow the lines down to prerequisites. Tap a result to open it."
+  : chartHint.textContent;
+chartHint.textContent = instructions;
 const statements = new Map(Array.from(chart.querySelectorAll("a"), a => [a.hash.slice(1), a]));
 const connectors = chart.querySelectorAll("path");
 const flow = chart.querySelector(".flow");
@@ -159,17 +163,24 @@ function navigate() {
   const origin = statements.get(history.state?.statement);
   if (origin?.getClientRects().length) {
     diagram.scrollIntoView({block: "start"});
-    if (diagram.offsetHeight > window.innerHeight) origin.scrollIntoView({block: "nearest"});
+    origin.scrollIntoView({block: "nearest"});
     origin.focus({preventScroll: true});
     return;
   }
   window.scrollTo(0, 0);
-  if (view.id === "manuscript" && !chapter) search.focus({preventScroll: true});
+  if (view.id === "manuscript" && !chapter && !touch.matches) search.focus({preventScroll: true});
   else main.focus({preventScroll: true});
 }
 
 menu.addEventListener("click", () => toggleMenu(byId("contents").hidden));
-mobile.addEventListener("change", () => toggleMenu(false));
+mobile.addEventListener("change", () => {
+  toggleMenu(false);
+  // When rotation moves the contents to the top, keep the graph controls visible.
+  if (diagram.open && diagram.getClientRects().length) {
+    const header = diagram.querySelector(".dag-header").getBoundingClientRect();
+    if (header.bottom > 0 && header.top < header.height) diagram.scrollIntoView({block: "start"});
+  }
+});
 search.parentElement.hidden = false;
 byId("contents").querySelector("kbd").hidden = false;
 search.addEventListener("input", filterIndex);

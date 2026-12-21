@@ -2818,7 +2818,7 @@
   "projectDeclarations": 11836,
   "cltOnly": true,
   "sourceDigest": "eef57fad378609f84e4551335ba2375319cda20058a3aa33af81f1d69d6975b5",
-  "catalogDigest": "ef2283e65b148f0edd8a26a2c7c16213bd3436bca6468d280e6697b111d9a235",
+  "catalogDigest": "2a3e3512c312d3671d7b5d9e5bf9ca800fc832ee3e2f5382697a654d15da7700",
   "toolchain": "leanprover/lean4:v4.36.0",
   "dependencyMode": "transitive-reduction-of-selected-declarations",
   "projectModules": 545,

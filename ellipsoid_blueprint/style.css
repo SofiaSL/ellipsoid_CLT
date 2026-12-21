@@ -104,10 +104,13 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 .pdf { flex-shrink: 0; font-size: .9rem }
 .pdf span { font-size: .86em }
 .intro, .chapter > p, .focus > p, .lean > p, #find > p { margin-top: .88em; hyphens: auto }
+.chapter > p, .focus > p, .lean > p, #sources p { line-height: 1.55; overflow-wrap: anywhere }
+.cite { color: var(--wine); text-decoration-color: var(--line); white-space: nowrap }
+.cite:hover, .cite:focus-visible { text-decoration-color: currentColor }
 .formula { font-size: 1.42rem; padding: .95rem 0 1.2rem; margin: .3rem 0 1.15rem }
 .formula math { margin: 0 auto; font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math }
 .hint, .caption, .empty { color: var(--muted); font-size: .94rem; line-height: 1.5 }
-.home .line + .hint { margin-top: -.4rem }
+.home .hint + h2 { margin-top: 1.8rem }
 .caption { margin: 1.3rem 0 .9rem; font-size: 1rem; color: var(--ink) }
 
 .dolls { max-width: 36rem; margin: 0 auto 2.2rem; text-align: center }
@@ -149,7 +152,9 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 #matches { color: var(--wine); margin-top: .6rem }
 .statement-dag, .statement-dag:not([open]) .dag-panel,
 .statement-dag:not([open]) .hide-graph, .statement-dag[open] .show-graph { display: none }
-@media screen and (min-width: 941px) {
+/* Keep the graph available in both tablet orientations, while leaving
+   narrow phones and short landscape phone screens on the statement list. */
+@media screen and (min-width: 941px), screen and (min-width: 600px) and (min-height: 500px) {
   body:has(.statement-dag[open]) { container-type: inline-size }
   #matches:empty + .statement-dag { display: block; margin-block: 1.5rem 2.5rem }
 }
@@ -188,7 +193,7 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
    a readable minimum in short windows. Each row spans 100 SVG units. */
 .organogram {
   display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); grid-auto-rows: minmax(1.5rem, 1fr);
-  min-height: calc(100vh - var(--bar) - 2px);
+  min-height: calc(100vh - var(--bar) - var(--nav-height, 0px) - 2px);
   position: relative; margin-inline: 4%; place-items: center;
 }
 .organogram svg {
@@ -217,6 +222,34 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 .organogram .current .ref { color: inherit }
 /* Extend the clickable area into the gap without moving the connectors. */
 .organogram a::after { content: ""; position: absolute; inset: -4px 0 }
+/* Keep the SVG rows evenly spaced, with enough room to tap each link.
+   In portrait the reference sits above the caption within the same box. */
+@media screen and (max-width: 940px), screen and (any-pointer: coarse) {
+  .statement-dag[open] { --bar: 4rem }
+  .statement-dag[open] summary { min-height: 2.5rem }
+  .organogram { grid-auto-rows: minmax(2.625rem, 1fr) }
+  .organogram a::after { inset: -.44rem 0 }
+}
+@media screen and (min-width: 941px) and (max-width: 1240px) {
+  .organogram .step { padding-inline: .2em; gap: .25em }
+}
+@media screen and (max-width: 940px) {
+  .statement-dag[open] {
+    --nav-height: 3.75rem;
+    margin-inline: -1rem; width: auto; scroll-margin-top: var(--nav-height);
+  }
+  .dag-header { grid-template-columns: auto minmax(0, 1fr) 8.5rem; gap: .6rem }
+  .organogram { grid-auto-rows: minmax(clamp(2.325rem, 4.85vw, 2.625rem), 1fr) }
+  .organogram a, .organogram .fork, .organogram .root {
+    flex-direction: column; height: 68%; padding: 0 .1em; gap: .05em; white-space: normal;
+    text-align: center; font-size: clamp(.66rem, 1.4vw, .75rem);
+    scroll-margin-top: var(--nav-height);
+  }
+  .organogram a::after { inset: -.36rem 0 }
+}
+@media screen and (max-width: 767px) {
+  .organogram { grid-auto-rows: minmax(3.5rem, 1fr) }
+}
 .organogram a:focus-visible { outline-offset: 1px }
 .organogram a:hover span:last-child, .organogram a:focus-visible span:last-child { text-decoration: underline }
 .organogram .neighbor { border-color: var(--wine); box-shadow: inset 0 0 0 1px var(--wine) }

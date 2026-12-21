@@ -1,7 +1,7 @@
 {
   "sections": {
     "sec:introduction": {
-      "lead": "The PSD cone is the matriarch. Inside it sits K₀ with its spectral cap. Each equation reveals another doll, down to the baby K_m. With r cuts left, compare the statistical dimension of Kₘ₀ with r. The scaled difference Z_d has a Gaussian limit and its sign predicts fitting.",
+      "lead": "Imagine adding Gaussian points one at a time. We may choose a new ellipsoid after every addition. When does even the best choice fail? Fixing the ratio of the common quadratic value to the trace turns the candidates into a cone. Each new point cuts out a smaller cone, like the next doll in a set of matryoshkas. We measure each cone by projecting an independent GOE matrix onto it. The mean squared length of the projection is its statistical dimension. With r points still unseen, we compare this dimension with r to predict whether a fit is possible.",
       "paths": {
         "From the surplus law": [
           "prop:surplus-clt",
@@ -18,7 +18,7 @@
       }
     },
     "sec:geometry": {
-      "lead": "The first m − r rows determine Z_d. Both sign arguments use the same reserved block of r rows. On a surplus we rule out every separator at level 4. On a deficit one separator excludes all trace levels.",
+      "lead": "Pause with r rows still hidden. The first m₀ = m − r equations leave a cone of statistical dimension Dₘ₀ at trace level 4. Can we satisfy the remaining equations too? Each candidate gives a vector of r errors, and a fit makes that vector zero. Proposition 2.6 shows that when Dₘ₀ exceeds r by a fixed multiple of d, every attempt to separate the errors from zero fails with high probability. For a deficit of the same size, Proposition 2.9 constructs one separating direction that works at every trace level. Both arguments use the same reserved rows.",
       "paths": {
         "Cutting a cone": [
           "prop:support-duality",
@@ -51,7 +51,7 @@
       }
     },
     "sec:probability": {
-      "lead": "In which order do we choose the matrix and the weights? Choosing a matrix first lets us rule out families of near-fits with too little Gaussian width. Choosing weights first lets us rule out separators with too much mass on large coordinates. The same comparison with GOE measurements handles both orders.",
+      "lead": "Think of the measurements as a game between a matrix X and a vector y of weights on the equations. If X goes first, the best reply measures how far X is from satisfying the equations. Theorem 3.12 rules out whole families of near-fits this way. If y goes first, a matrix can answer a proposed separator by giving its weighted error the wrong sign. This limits how much weight a separator can put on a few rows. Proposition 3.5 handles both orders by replacing rank-one measurements with GOE measurements, for which the advantage of either player can be read from Gaussian widths.",
       "paths": {
         "Starting variance": [
           "lem:initial-cap",
@@ -91,7 +91,7 @@
       }
     },
     "sec:single": {
-      "lead": "How much smaller is the next doll? A Gaussian hyperplane cuts the mean projection energy by exactly one minus the probability of a zero projection. For a rank-one cut we project the same GOE matrix G onto both cones and compute the extra drift. The GOE normalization has diagonal variance 1 and off-diagonal variance 1/2.",
+      "lead": "Fix the doll left by the equations seen so far. How much statistical dimension will the next equation take away? For a hyperplane with a Gaussian normal, the mean cost is close to one when the probe rarely projects to zero. For a rank-one measurement the cost depends on the trace level a. A correction of order 1/d per cut accumulates to order d across the sample. We follow the projection energy along a line, integrate the speed of its decrease and compute the first correction to the Gaussian answer. The calculation singles out four traces involving the probe and its projection that need special attention when the cone gets small. Section 5 checks them along the random sequence of cones.",
       "paths": {
         "The Gaussian benchmark": [
           "cor:cut-residual",
@@ -123,7 +123,7 @@
       }
     },
     "sec:random": {
-      "lead": "If each cut cost exactly one unit, the surplus after the first block would be D₀ − m. Three terms correct that count. Changing the trace level from 4 to 4 + θ increases the accumulated drift by 4dθ²/(9π²) to leading order. The random fluctuation is shared across levels, and removing the cap costs o(d) in probability.",
+      "lead": "How large is the cone after the first m − r equations? Subtracting one unit per equation gives a first estimate. To decide the sign of the surplus we also need the accumulated drift, the random fluctuation and the effect of removing the spectral cap. We track the cone inside a width band, using a rotation of two probes for the middle cuts and four small perturbations for the late ones. Comparing two trace levels on the same rows then reveals a common fluctuation. For fixed |θ| ≤ 1, moving from 4 to 4 + θ reduces the remaining statistical dimension by 4dθ²/(9π²) + o_P(d), even after removing the cap.",
       "paths": {
         "Keeping the dimension in range": [
           "lem:gaussian-traces",
@@ -163,7 +163,7 @@
       }
     },
     "sec:spectral": {
-      "lead": "Interpolate the expected support of a signed sum directly with that of a GOE matrix. Two polynomial corrections account for the third and fourth moments of the weights. The resulting estimate controls both signs of the surplus.",
+      "lead": "How large can a weighted sum of the last r residuals be among candidates that solve the first block? This maximum is a support function evaluated at a signed sum of rank-one measurements from the reserved rows. We first hold the weights fixed and compare its expected support with that of a GOE probe, keeping two corrections that matter on the fluctuation scale. The old cone’s unit directions lie close together. This lets us use concentration even when the reserved rows themselves determine the weights in the final test.",
       "paths": {
         "Comparing expected support": [
           "lem:signed-velocity",
@@ -192,7 +192,7 @@
       }
     },
     "sec:assembly": {
-      "lead": "Sum the mean losses to get the drift κd. The sum of the probe variance and the accumulated row variances drops by two per cut to leading order. By the reserve, the probe variance is negligible on scale d². The row martingale gives the Gaussian surplus law.",
+      "lead": "Each cut has a cost we can predict from the rows already seen and a random error revealed by the next row. The predictable costs locate the transition. The errors accumulate into the Gaussian fluctuation in Proposition 1.2. To finish the proof of Theorem 1.1, we use the two sign tests from Section 2 and ask how often the surplus falls too close to zero for either test to decide the outcome.",
       "paths": {
         "Controlling the accumulated error": [
           "lem:one-cut",
@@ -214,7 +214,7 @@
       }
     },
     "sec:joint-thresholds": {
-      "lead": "Change the prescribed trace level on each row while keeping the Gaussian sample fixed. The thresholds share one random fluctuation. The loss from changing the levels is a quadratic function of the parameter.",
+      "lead": "How many equations can we still satisfy if we prescribe the trace level on every row? Use the same Gaussian sample throughout and let the levels depend affinely on a parameter u. Changing u can move the threshold by order d, the size of its random fluctuation. Yet the difference between thresholds is predictable to this accuracy. A common ordering of the rows reveals a shared fluctuation and a quadratic penalty. We first compare dimensions at fixed u, then use convexity to test a whole compact set of parameters at once. Finally we vary the sample size to locate all the stopping indices.",
       "paths": {
         "Computing the quadratic loss": [
           "lem:martingale-limit",
@@ -238,7 +238,7 @@
       }
     },
     "sec:standard": {
-      "lead": "These four Gaussian estimates use the normalizations of the paper. Each entry links to the proof in the literature and lists the results that use it.",
+      "lead": "Two sources of Gaussian randomness appear throughout the proof. A fresh sample row tests a quadratic form, while an independent GOE matrix measures the size of the cone left by earlier rows. The estimates here also apply after conditioning on the history, provided the Gaussian input is still independent of it. This lets us use estimates for a fixed matrix or cone at each step of a random sequence.",
       "paths": {
         "Bounding the cost of a reference direction": [
           "lem:quadratic-forms",
@@ -258,7 +258,7 @@
       }
     },
     "sec:fit-spectrum": {
-      "lead": "At the fitting threshold and within O(d) rows below it, all fits have the same limiting eigenvalue distribution for dX. This is the law of the positive part of a semicircular random variable rescaled to mean one. Half its mass is at zero. Optimizing the trace gives a fit of rank about d/2, while maximizing the smallest eigenvalue gives a positive definite fit whose minimum has multiplicity about d/2. Removing a fixed fraction of the rows gives Gaussian fluctuations for this optimum.",
+      "lead": "Two ellipsoids can fit exactly the same sample and have different ranks. How much freedom does that leave in their eigenvalues? At the fitting threshold N_d and within order d rows below it, every fit has the same limiting spectral law. Half the mass accumulates at zero. We ask when these eigenvalues vanish exactly and how far one can lift them while keeping the largest eigenvalue under control. Removing a positive fraction of the rows changes the scale of the answer. The best minimum eigenvalue then has its own Gaussian fluctuation, whose law depends on the joint fluctuations of the constrained threshold and N_d.",
       "paths": {
         "Finding the common spectral law": [
           "lem:spectrum-sc",
@@ -293,8 +293,8 @@
   },
   "statements": {
     "thm:main": {
-      "summary": "For an infinite sequence of independent standard Gaussian vectors, N_d is the largest n ∈ ℕ for which a single PSD matrix X satisfies gᵢᵀXgᵢ = 1 for all i ∈ [n]. The law of (N_d − d²/4)/d tends to a Gaussian with mean 1/4 − κ and variance σ², where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
-      "idea": "The sign tests bound the fitting probability between two tails of the dimension surplus. Let the margin shrink to zero to get P(N_d ≥ m) → Φ(x/σ) for m = d²/4 + (1/4 − κ)d − xd + o(d). These tails determine the law of N_d.",
+      "summary": "Draw independent standard Gaussian points in ℝᵈ. Let N_d be the largest n for which one positive semidefinite matrix X satisfies gᵢᵀXgᵢ = 1 for every i ∈ [n]. The transition occurs near d²/4 points. On the finer scale of d points, (N_d − d²/4)/d converges to a Gaussian with mean 1/4 − κ and variance σ², where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
+      "idea": "Try to fit m = d²/4 + (1/4 − κ)d − xd + o(d) points. Set aside the last r. Subtract r from the statistical dimension of the cone left by the other points and divide by d to obtain Z_d. Proposition 2.6 gives a fit when this surplus exceeds ε, and Proposition 2.9 rules one out below −ε, up to errors of vanishing probability. By Proposition 1.2 the limiting surplus is Gaussian, so the undecided band carries arbitrarily little probability as ε shrinks. Thus P(N_d ≥ m) tends to Φ(x/σ), where Φ is the standard normal distribution function. Varying x gives the whole law.",
       "needs": [
         "prop:surplus-clt",
         "prop:surplus-fit",
@@ -330,11 +330,11 @@
         "EllipsoidFitting.CriticalCLT.cost_of_fixing_trace",
         "EllipsoidFitting.CriticalCLT.surplus_CLT"
       ],
-      "formalNote": "Lean first proves Theorem 1.1 with infinitely many standard Gaussian rows and the displayed centering. The finite comparator follows by equality of the stopping-index laws after rescaling and subtracting the limiting mean. Lean proves finiteness by row rescaling and Fubini."
+      "formalNote": "Begin with the infinite-sample theorem, which has the centering used here. Lean proves finiteness of the stopping index by rescaling the rows and applying Fubini. That bound lets us truncate the sample, rescale its points and subtract the limiting mean to obtain the version checked by the comparator."
     },
     "prop:surplus-clt": {
-      "summary": "Fix x and take m = d²/4 + (1/4 − κ)d − xd + o(d). After the first m₀ = m − r equations, the dimension surplus Z_d = (Dₘ₀ − r)/d converges to 𝒩(x, σ²), where κ = 352/(225π²) and σ² = 4/π² − 1/4.",
-      "idea": "Sum the predictable losses to obtain the shift κd. The variance of the probe energy plus the accumulated row variances drops by two per cut to leading order. At the reserve the probe contributes o(d²), leaving the row martingale with limiting variance 4/π² − 1/4 after scaling.",
+      "summary": "Fix x and take m = d²/4 + (1/4 − κ)d − xd + o(d) rows, with κ = 352/(225π²). After m₀ = m − r cuts at trace level 4, let Dₘ₀ be the statistical dimension of the capped cone. Each remaining row should cost about one unit. The scaled excess Z_d = (Dₘ₀ − r)/d converges to a Gaussian with mean x and variance σ² = 4/π² − 1/4.",
+      "idea": "The initial dimension exceeds m by (x + κ)d + o(d). A correction of order 1/d to the expected cost of each cut adds up to κd, leaving xd. The remaining randomness comes from the differences between predicted and actual losses. Proposition 5.16 relates their accumulated conditional variance to the variance of the initial projection energy. After division by d² the limit is 1/4 + 4/π² − 2 · (1/4) = σ². Lemma 7.1 turns this variance calculation into the Gaussian law.",
       "needs": [
         "cor:verified-cut-inputs",
         "lem:one-cut",
@@ -369,11 +369,11 @@
         "section": "sec:assembly",
         "destination": "proof-surplus-clt"
       },
-      "formalNote": "Lean follows Section 7. It applies Lemma 7.1 to the centered losses of the exposed rows, restores the displacement x and proves weak convergence to N(x, σ²). The proof by direct iteration of energy transforms is also available separately."
+      "formalNote": "The threshold proof follows Section 7. Lean applies Lemma 7.1 to the centered losses from the exposed rows, restores the displacement x and proves weak convergence to 𝒩(x, σ²). A second proof, checked separately, reaches the same limit by iterating transforms of the projection energy."
     },
     "prop:support-duality": {
-      "summary": "The maximum of a linear objective on an affine section of a compact convex set equals the infimum over Lagrange multipliers. The value is concave in the right-hand side of the equations.",
-      "idea": "Apply Sion’s minimax theorem to the Lagrangian with the multiplier in a ball. Let its radius tend to infinity. Compactness gives the constrained value, including −∞ for an empty section.",
+      "summary": "How can we maximize a linear objective subject to additional equations Mx = b? On a compact convex set we can recover the constrained maximum by adding a weighted residual ⟨λ, Mx − b⟩ to the objective, maximizing over the original set, then taking the infimum over λ. The value is concave in b, with value −∞ for impossible right-hand sides. The infimum need not be attained.",
+      "idea": "First allow only multipliers of length at most R. Sion’s minimax theorem lets us choose the multiplier after seeing x. It then points against the residual, subtracting R‖Mx − b‖ from the objective. As R grows, maximizers must approach the feasible set whenever it is nonempty. Compactness gives a feasible limit along a subsequence. If the equations are impossible, the smallest residual stays positive and the penalized value tends to −∞. Mixing two feasible points gives concavity.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -384,8 +384,8 @@
       }
     },
     "cor:cut-residual": {
-      "summary": "Cutting a cone by linear equations minimizes its projection energy over shifts along the equation normals. A compact convex residual set contains zero exactly when its support is nonnegative in every direction.",
-      "idea": "The support of the cone inside the unit ball equals the projection length. Squaring the dual formula gives the cut identity, and strict separation gives the residual test.",
+      "summary": "One geometric observation lets us measure the cost of a cut and test for a fit. After imposing homogeneous equations on a cone K, the squared length of the new projection of G is the infimum of the old projection energy over shifts of G along the equation normals. For a compact convex family of residual vectors, zero belongs to the family exactly when every weighted residual has a nonnegative maximum.",
+      "idea": "Write W for the nearest point in K to G. The remainder G − W is orthogonal to W and pairs nonpositively with every point of K. Thus the largest pairing with G on the unit ball of K is ‖W‖, attained in the direction of W when W is nonzero. Apply Proposition 2.1 to the cut and square the nonnegative supports. For the residual test, strict separation supplies a direction with negative maximum whenever zero lies outside the family.",
       "needs": [
         "prop:support-duality"
       ],
@@ -396,8 +396,8 @@
       ]
     },
     "lem:residual-geometry": {
-      "summary": "When the exposed rows span the space, a fit exists exactly when zero lies in the residual set over all trace levels. The largest weighted residual is concave in the trace offset.",
-      "idea": "Normalize each candidate to trace one and keep its offset as another variable. The equations are then affine, so a single separating direction can test every level.",
+      "summary": "A fit may have any trace, so excluding one trace level leaves a loophole. Give each candidate X trace one and allow its common quadratic value to be 1 − (4 + θ)/d. Among candidates satisfying the first m₀ equations, collect the errors on the last r rows over all offsets θ. If the first rows span the space, this compact convex set contains zero exactly when a fit exists. For fixed weights, the largest weighted error is concave in θ.",
+      "idea": "Keep θ and X together. The old equations are affine in this pair, and one old row determines θ continuously from X. The trace-one PSD matrices form a compact convex set, so the admissible pairs and their residuals inherit compactness and convexity. Mixing pairs proves concavity, allowing value −∞ on empty slices. A common value of zero would put every old row in the kernel of X, impossible under the spanning assumption. We can therefore rescale a zero-residual candidate to give value one.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -405,8 +405,8 @@
       ]
     },
     "prop:uniform-support": {
-      "summary": "For sets containing zero of radius at most h⁴, support differs from its fixed-weight mean by o(h√r) with high probability, uniformly over unit y with √d‖y‖∞ ≤ 1. In the level-four lower bound, a disjoint heavy part costs at most its absolute mass plus o(h√r).",
-      "idea": "Concentrate the support on a net of light weights after conditioning on the heavy rows. Average light entries in bins of width h²/√r. Their counts and sums determine the profile up to permutation, so few supporting functionals suffice to control the shift.",
+      "summary": "The weights may depend on all r fresh rows. Fix h = d/r and a compact set T containing zero in the Frobenius ball of radius h⁴, independently of those rows. Uniformly over unit weights y with √d‖y‖∞ ≤ 1, support in the weighted centered measurement direction differs by o_P(h√r) from its mean with y held fixed. For completion, a second estimate allows a disjoint heavy part v with ‖v‖₁ ≤ √r, assuming √d‖y‖∞ ≤ 4ζ and a bounded Lipschitz lower profile out to 8ζ.",
+      "idea": "For each rounded pair of weight vectors, condition on the rows carrying the large weights v. Their contribution becomes a fixed shift, and the small radius of T makes concentration strong enough to cover all pairs. For the negative level-four measurements, average the light weights in short intervals. Convexity and permutation symmetry can only lower the mean this way. Few distinct lists remain, so one supporting linear functional per list suffices. Their pairings with individual rows are bounded by one. Hence a mean lower bound √D b(y) for the light part loses at most ‖v‖₁ + o(h√r) when we add the heavy part.",
       "needs": [
         "prop:gaussian-functional-inequalities",
         "lem:quadratic-forms"
@@ -422,8 +422,8 @@
       ]
     },
     "lem:reference-cost": {
-      "summary": "At levels 0 and 4, measuring a capped unit reference gives a vector of length √r (1 + o(h)) with maximum entry in absolute value O(√log d). Its normalization y★ satisfies √d‖y★‖∞ = o(ζ), |ω₃| = o(h) and ω₄ = O(h).",
-      "idea": "Use independence to control the empirical moments. The cap keeps the maximum in the Gaussian range of the quadratic form bound, which controls the pairing with any heavy weights.",
+      "summary": "Choose a reference matrix S of Frobenius norm one before seeing the r reserved rows, with operator norm at most 10/√d. At level 0 or 4 its measurement vector ξ has length √r times 1 + o(h), where h = d/r. With high probability its direction y★ lies well below the cutoff for large weights. Its scaled cubic sum √d ∑ᵢ y★ᵢ³ is o(h), and its scaled fourth moment d ∑ᵢ y★ᵢ⁴ is O(h).",
+      "idea": "In an eigenbasis of S, each centered measurement is a weighted sum of independent centered Gaussian squares. Its variance is one and its third moment is O(1/√d) because every eigenvalue is small. Independence across rows then controls the empirical moments before normalization. The same eigenvalue bound gives Gaussian decay out to the scale √log d, so the largest absolute measurement is O(√log d). Consequently |v · ξ| ≤ C√log d ‖v‖₁ even if v is chosen after seeing ξ.",
       "needs": [
         "lem:quadratic-forms"
       ],
@@ -434,8 +434,8 @@
       ]
     },
     "prop:surplus-fit": {
-      "summary": "For every fixed ε > 0, the probability that Z_d ≥ ε but the m rows have no fit tends to zero. This holds even if the fit must satisfy the cap at level 4.",
-      "idea": "Choose a capped reference from the first m₀ rows. A regular separator has little heavy mass. For its normalized light part y, the mean support loss is o(h + ‖y − y★‖²). The surplus and the angular gap absorb that loss, contradicting separation.",
+      "summary": "The first m₀ = m − r rows leave a capped cone at level 4 with statistical dimension Dₘ₀. A positive surplus Z_d = (Dₘ₀ − r)/d means the remaining dimension exceeds the number of equations still to impose. In the critical window, for any fixed ε > 0, the probability that Z_d ≥ ε yet no single matrix fits all m rows tends to zero. We can even require the fit to obey the spectral cap at level 4.",
+      "idea": "Choose a unit reference from the first block and let y★ be the direction of its reserved measurements. If fitting fails, Proposition 3.18 gives weights making every weighted error positive. Their large entries cost very little by Lemma 2.5. For the remaining unit direction y, Proposition 2.4 and Corollary 6.6 bound how far a candidate can move the error in the opposite direction. The surplus gives a gain of order h = d/r. Moving away from y★ gains another 1 − y · y★. Together these gains exceed the errors, producing a negative weighted residual and contradicting separation.",
       "needs": [
         "prop:width-band",
         "prop:regular-separator",
@@ -455,19 +455,19 @@
       "sources": [
         "Ellipsoid/CLT/support_alignment.lean"
       ],
-      "formalNote": "Completion holds for the capped level-four cone. The separate comparison in Section 7 also shows that fixing this trace level costs vanishing probability."
+      "formalNote": "The formal completion result gives a capped fit at level 4. The separate comparison at the end of Section 7 shows that the probability of losing an unrestricted fit by imposing these two restrictions tends to zero in the critical window."
     },
     "lem:three-evaluations": {
-      "summary": "If a concave function agrees with a downward quadratic up to small errors at zero and two symmetric offsets, those three values bound its global supremum.",
-      "idea": "The secant slopes force the function to decrease beyond the outer points and limit any rise in between. This turns estimates at fixed offsets into control over a data-dependent level.",
+      "summary": "The trace level of a possible fit can depend on the entire sample. Fortunately, three fixed evaluations control the best value of a concave score. If the score agrees with z − cθ² at 0 and ±θ₀ up to error ε, with 2ε < cθ₀², its supremum lies between its value at zero and z + cθ₀² + 3ε. This is how Proposition 2.9 passes from fixed trace levels to all levels.",
+      "idea": "Both outer values lie below the central value. Concavity forces the graph to keep falling beyond each outer point. Between 0 and θ₀ the slope from 0 can be no larger than the slope from −θ₀ to 0, which bounds any rise above the center. Reflect the argument on the other half. For random scores, first choose θ₀ small, then take d large enough to control the errors at those three points in probability.",
       "needs": [],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Offset.ScoreTest.excludes"
       ]
     },
     "lem:signed-supremum": {
-      "summary": "Multiplying each score by a positive factor within ε of one changes a finite supremum by at most ε times its absolute value. This holds for either sign of the supremum.",
-      "idea": "The bounds q − ε|q| and q + ε|q| are increasing and continuous. Taking suprema evaluates both bounds at the best score, even when individual scores are much larger in magnitude.",
+      "summary": "When we switch from unit matrices to trace-one matrices, each candidate’s score acquires its own positive scale factor. If every factor lies between 1 − ε and 1 + ε for ε < 1, a finite supremum t moves by at most ε|t|. This is useful in Proposition 2.9 because some losing scores can be much larger in absolute value than the best score.",
+      "idea": "A score q after rescaling lies between q − ε|q| and q + ε|q|. Both bounding functions are increasing and continuous, including at zero. Taking the supremum therefore amounts to evaluating both functions at t, even if no candidate attains t. The estimate works when the best score is negative, precisely the sign needed for exclusion.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -475,8 +475,8 @@
       ]
     },
     "prop:deficit-fit": {
-      "summary": "For every fixed ε > 0, the probability of a deficit Z_d ≤ −ε together with a fit tends to zero. One residual direction excludes every trace level at once.",
-      "idea": "The width bound ensures that the three fixed trace levels have nonempty slices. Use the same reference measurements at all three levels. The resulting score follows Z_d − 4θ²/(9π²) there, so concavity forces its supremum below zero on a deficit.",
+      "summary": "Even though Z_d measures a capped cone at level 4, a deficit rules out fits at every trace, even without the cap. In the critical window, for each fixed ε > 0, the probability of both Z_d ≤ −ε and a fit on all m rows tends to zero. One set of weights on the reserved equations gives negative maximum residual simultaneously at every trace level, including any level chosen from the sample.",
+      "idea": "Choose a unit reference from the first block at level 4. Weight each reserved row by −√(2/d) β⋆ times its centered measurement of that reference, where β⋆ = 4√2/(3π). Keep these weights fixed as the level varies. At each of three offsets θ = 0, ±θ₀, Corollary 6.7 and Lemma 2.8 give the largest weighted error as Z_d − 4θ²/(9π²) + o(1) in probability. Lemma 2.3 makes this score concave. Choosing θ₀ small, Lemma 2.7 keeps even its global maximum negative on a deficit, outside an event of vanishing probability.",
       "needs": [
         "lem:residual-geometry",
         "prop:width-band",
@@ -495,11 +495,11 @@
         "EllipsoidFitting.CriticalCLT.deficitFitProb",
         "EllipsoidFitting.CriticalCLT.PilotExclusion"
       ],
-      "formalNote": "Lean uses the closed event Z_d ≤ −ε. A fit must have a single trace level, so the formal exclusion proof can use different weights for the two signs. The score estimate uses tightness from the surplus law."
+      "formalNote": "Lean proves exclusion on the closed event Z_d ≤ −ε. Since a putative fit has one trace level, the formal proof can test levels above and below 4 using different weights. The bounds for the scores also use tightness of Z_d from Proposition 1.2."
     },
     "cor:quantile-control": {
-      "summary": "Each fixed moment on either half of the GOE spectrum differs from its semicircle limit by O(1/d) in expectation and by O(1/√d) except with exponentially small probability.",
-      "idea": "Use the uniform O(1/d) bound on the bias of the GOE distribution function. Integrate against a truncated test and use Gaussian concentration on the operator norm ball.",
+      "summary": "Projection onto the PSD cone keeps just the positive eigenvalues of a GOE probe G. We therefore need separate estimates on the two halves of the spectrum of H = √(2/d) G. For either half, average the kth powers of the eigenvalue magnitudes over all d positions, counting the other half as zeros. For fixed k, the bias from the semicircle prediction is O(1/d), and the error is O(1/√d) except with exponentially small probability.",
+      "idea": "The expected eigenvalue distribution function is uniformly within C/d of the variance-one semicircle distribution function. Integration by parts converts this into a bias estimate for any compactly supported absolutely continuous test, with cost proportional to the integral of its absolute derivative. Cut off the one-sided power outside [−3, 3]. The GOE norm bound makes the discarded part exponentially small in mean. Matching ordered eigenvalues makes the truncated average Lipschitz in G with constant O(1/d), so Gaussian concentration supplies the probability estimate needed in Lemma 6.3.",
       "needs": [
         "prop:gaussian-functional-inequalities",
         "cor:goe-norm"
@@ -513,8 +513,8 @@
       }
     },
     "lem:gaussian-traces": {
-      "summary": "For H = √(2/d) G with G drawn from the GOE, the normalized trace of every power Hⁿ differs from the corresponding semicircle moment by at most Cⁿ log(d)/d with high probability.",
-      "idea": "Apply the GOE trace bias bound to powers cut off outside the typical spectrum. Concentrate the first log d powers and use the operator norm for larger exponents.",
+      "summary": "The expansion for a single cut involves many powers of the same GOE probe. Put H = √(2/d) G and let mₙ be the nth moment of the variance-one semicircle law. Outside one event of probability O(d^(−18)), the bound |tr(Hⁿ) − d mₙ| ≤ Cⁿ log d holds for every positive integer n at once. For n ≤ log d the bias of the normalized trace is at most Cⁿ/d.",
+      "idea": "For the first log d powers, use the cutoff from Corollary 3.1. Both the integral of the absolute derivative and the Lipschitz constant of the truncated nth power grow at most exponentially in n. This controls the bias and lets us sum the concentration bounds over those exponents. On the same event the spectrum lies in [−3, 3]. For n > log d, the crude bound 2d · 3ⁿ on the trace error already fits inside a larger exponential Cⁿ.",
       "needs": [
         "cor:goe-norm",
         "prop:gaussian-functional-inequalities",
@@ -530,8 +530,8 @@
       }
     },
     "lem:initial-cap": {
-      "summary": "The initial PSD statistical dimension is d(d + 1)/4 and the probe energy variance divided by d² tends to 1/4 + 4/π². Adding the initial cap changes the projection with exponentially small probability.",
-      "idea": "The PSD projection keeps the positive eigenvalues. Norm concentration makes cap violations exponentially rare. McCoy and Tropp compute the variance of its squared norm in the same normalization.",
+      "summary": "Before the first row, the PSD cone has statistical dimension d(d + 1)/4. Imposing the spectral cap changes the GOE projection only with exponentially small probability, so the starting cone K₀ has nearly the same dimension. The variance of its projection energy, divided by d², tends to 1/4 + 4/π². This supplies the initial variance from which the fluctuation in Proposition 1.2 is computed.",
+      "idea": "The PSD projection G₊ keeps the positive eigenvalues of G. Symmetry gives it half the expected squared Frobenius norm of G. Concentration keeps its energy near d²/4 and the largest absolute eigenvalue of G near or below √(2d). Together these estimates bound the largest eigenvalue of G₊ divided by its average by a number close to 8. The cap allows 10. The rare exceptions have negligible effect on the first two energy moments, so the variance computed by McCoy and Tropp for the full PSD cone carries over.",
       "needs": [
         "cor:projection-concentration",
         "cor:goe-norm"
@@ -545,14 +545,14 @@
         "Ellipsoid/CLT/initial_uncap.lean",
         "Ellipsoid/CLT/goe_chebyshev.lean"
       ],
-      "formalNote": "Lean proves the initial Gaussian limit from a Chebyshev expansion. The diagonal variance calculation uses this limit at frequencies one and two.",
+      "formalNote": "Lean obtains the initial Gaussian law by expanding the spectral statistic in Chebyshev polynomials. The later variance argument only needs the resulting characteristic function at frequencies one and two. Both steps are linked below.",
       "references": {
         "McCoy and Tropp, Section 6.2": "https://arxiv.org/pdf/1308.5265#page=14"
       }
     },
     "lem:common-gibbs-third": {
-      "summary": "One distribution on strategy pairs controls the third derivatives in every row. The sum of their entrywise norms is at most 24λ²b, even when the weight vector depends on both strategies.",
-      "idea": "Write the Hessian using one draw twice, two draws sharing the outer strategy and two independent draws. Differentiating their probabilities gives factors 4, 6 and 8 with multiplicities 1, 2 and 1. Sum the cubed coordinates under the same distribution before taking the supremum.",
+      "summary": "To compare two measurement models we smooth a minimum of maxima and bound its third derivatives in each measurement row. A strategy pair may use its own weight vector y with ‖y‖₂ ≤ 1 and ‖y‖∞ ≤ b. With smoothing parameter λ, the sum over rows of the absolute entries of these third derivatives is at most 24λ²b. Keeping the bound independent of the row count is crucial in Proposition 3.5.",
+      "idea": "The smoothed extrema assign exponential probabilities to the outer choice and then to the reply. Together they give a single distribution on strategy pairs. The Hessian involves three ways to draw two pairs, using the same draw twice, sharing only the outer choice, or drawing independently. Differentiating once more bounds the contribution of row r by 24λ² times the expected value of |yᵣ|³. Every row uses the same distribution, so we can sum inside the expectation and use ∑ᵣ |yᵣ|³ ≤ b‖y‖₂².",
       "needs": [],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Offset.Gibbs.moment_bounds",
@@ -564,8 +564,8 @@
       ]
     },
     "prop:rank-one-minimax-detail": {
-      "summary": "Each strategy pair can specify its own matrix, weight vector and offset. In either order of play, replacing centered rank-one measurements by GOE measurements changes the expected game value by at most log(N)/λ + Cλ²Λ³b/√d for N pairs.",
-      "idea": "Apply second-chaos interpolation to the smooth game. The common Gibbs weights bound the row derivatives. Both smoothing errors lie in the same interval of length log(N)/λ, so this cost enters once.",
+      "summary": "Consider a finite game with N strategy pairs and n ≤ d² measurements. Each pair may specify its own matrix X, weight vector y and fixed offset. If ‖X‖ₒₚ ≤ Λ/√d, ‖y‖₂ ≤ 1 and ‖y‖∞ ≤ b, replacing the centered rank-one measurements by GOE measurements changes the expected game value by at most (log N)/λ + Cλ²Λ³b/√d for any λ > 0. Either player can move first.",
+      "idea": "Replace each extremum by a smooth logarithm of a sum of exponentials. The interpolation estimate of Misiakiewicz and Wen compares the two smooth expectations through third derivatives in the measurement rows. Each derivative brings in a rescaled matrix of operator norm at most Λ/√2, and Lemma 3.4 controls the sum over rows. Finally, smoothing the inner maximum increases the value while smoothing the outer minimum decreases it. Both measurement models have smoothing errors in the same interval of length (log N)/λ, so their difference costs that length only once.",
       "needs": [
         "lem:common-gibbs-third"
       ],
@@ -577,11 +577,11 @@
       "references": {
         "Misiakiewicz and Wen, Lemma 3.9 (60)": "https://arxiv.org/pdf/2608.10184#page=23"
       },
-      "formalNote": "The smooth comparison enters the CLT proof. The finite game theorem specializes it to the pair-indexed arrays of Proposition 3.5 with C = 5952."
+      "formalNote": "The CLT proof uses the smooth comparison. A separate declaration specializes it to the finite game here, allowing each pair of strategies to choose its own matrix, weights and shift. The formal bound gives the explicit constant 5952."
     },
     "cor:compact-rank-one-comparison": {
-      "summary": "The comparison extends to compact strategy sets with a fixed or independent offset. The smoothing cost is O(d² log(d)/λ).",
-      "idea": "Condition on the offset and use fine finite nets in the two unit balls. A first-moment bound on the offset makes the rounding error vanish.",
+      "summary": "The escape argument lets a player choose any matrix or weight in a compact subset of the unit ball. Proposition 3.5 still compares the expected game values in either order, with smoothing cost O(d² log d/λ) and the same derivative bound up to constants. The measurement vector may include a fixed shift or an independent random shift η with E‖η‖₂ = O(d²). This allows us to keep the measurements of a fixed spectral component in Lemma 3.10.",
+      "idea": "Approximate both strategy sets by finite nets of mesh d^(−5). The logarithm of the number of pairs is O(d² log d), and the error in each payoff is bounded by the mesh times twice the measurement array’s Frobenius norm plus the mesh times ‖η‖₂. Condition on the independent data before applying the finite comparison. The moment bound makes the rounding error vanish after averaging. A uniform conditional moment bound gives the same conclusion conditionally.",
       "needs": [
         "prop:rank-one-minimax-detail"
       ],
@@ -593,8 +593,8 @@
       ]
     },
     "lem:gaussian-array-comparison-detail": {
-      "summary": "For Gaussian arrays with matching covariances within each row, larger covariances between rows increase the minimum of row maxima in stochastic order.",
-      "idea": "Use Gordon’s array comparison with entrywise thresholds shifted by the offsets. Almost sure continuity lets finite nets recover compact games.",
+      "summary": "In a Gaussian game, let each row represent a first choice and its entries the possible replies. Suppose two centered Gaussian arrays have identical covariances within each row. If the first array has larger or equal covariances across different rows, its minimum of row maxima has at least as large an upper tail at every threshold. We may add the same deterministic offsets to both arrays, and the comparison extends to compact strategy sets with continuous payoffs.",
+      "idea": "The minimum of row maxima reaches a threshold t exactly when every row has a reply reaching t. Subtracting each entry’s offset from t puts this event in the form of Gordon’s comparison theorem. Negating the payoffs reverses the conclusion for a maximum of minima. For compact strategy sets, continuous sample paths are uniformly continuous, so values on finer finite nets converge almost surely. The distributional comparison passes first to continuity points and then to every threshold.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -605,8 +605,8 @@
       }
     },
     "cor:gaussian-game": {
-      "summary": "Adding one scalar Gaussian term makes the bilinear Gaussian game stochastically dominate a game driven by two independent Gaussian vectors. Either player may minimize.",
-      "idea": "The covariance difference factors into two nonnegative terms. On unit spheres the simpler game yields bounds in terms of Gaussian widths.",
+      "summary": "A game with payoff vᵀGu for an independent-entry Gaussian matrix G can be bounded using two independent Gaussian vectors, one for each player. Add a single standard Gaussian Z times ‖u‖‖v‖ to the original payoff. Its minimum of maxima now dominates that of the simpler game in distribution, whichever player minimizes. On unit balls the extra term costs at most E|Z| in expectation. On unit spheres the simpler game separates into two linear objectives.",
+      "idea": "In the simpler game, pair v with its Gaussian vector and multiply by ‖u‖, then pair u with its Gaussian vector and multiply by ‖v‖. The covariance difference between the augmented and simpler payoffs at two strategy pairs factors as (‖u‖‖u′‖ − u · u′)(‖v‖‖v′‖ − v · v′). Both factors are nonnegative, and one vanishes when the first choice is fixed. Lemma 3.7 therefore applies, even with a common continuous offset. Optimizing the linear pairings on spheres gives Gaussian widths.",
       "needs": [
         "lem:gaussian-array-comparison-detail"
       ],
@@ -619,8 +619,8 @@
       ]
     },
     "lem:game-concentration": {
-      "summary": "A rank-one game concentrates about its mean on a scale of order b√n or Λ, set by the largest allowed weight b or the scaled operator norm bound Λ.",
-      "idea": "Bound the payoff gradient on a common high-probability set and extend the game to a Lipschitz function. The cost of leaving that set is paid once across many games.",
+      "summary": "A lower bound on the expected game value must hold for the actual Gaussian rows too. With d ≤ n ≤ d² rows, the rank-one game has Gaussian concentration on either of two scales, up to a small exceptional probability. One scale is b√n when every weight is bounded by b. The other is Λ when the matrices have operator norm at most Λ/√d. Both bounds allow either order of play and fixed continuous offsets.",
+      "idea": "For data matrix P, the gradient of a single payoff is √2 diag(y)PX. Bounding the operator norm of P gives the first scale. Bounding all row lengths and summing squared gradients gives the second. Taking extrema preserves the resulting Lipschitz bound on the chosen event. Extend the value to all data with that bound and apply Gaussian concentration. Subtracting the value at zero controls the mean error uniformly in the offset. Many games can share one exceptional event, which matters when Theorem 3.12 sums over spectral groups.",
       "needs": [
         "prop:gaussian-functional-inequalities"
       ],
@@ -629,8 +629,8 @@
       ]
     },
     "lem:fixed-head-escape": {
-      "summary": "Fix the part of a matrix carrying its large eigenvalues. The expected game value is at least √n minus the width of the remaining family, up to o(dγ).",
-      "idea": "Orthogonal spectral subspaces make the fixed measurements independent of the remaining ones. Treat the fixed measurements as an offset and compare the rest with a Gaussian game.",
+      "summary": "Suppose all candidate matrices share a fixed spectral part H. The varying remainder acts on the kernel of H, has Frobenius norm within 1/d of q = √(1 − ‖H‖_F²) and has operator norm at most (log d)²/(γ√d). Let w be the Gaussian width of these remainders. Even if the responding unit weights have entries bounded by C log d/√n, the expected minimum of their best responses is at least √n − w − o(dγ). Here dγ ≤ √n ≤ d and 1/γ grows at most polylogarithmically.",
+      "idea": "Orthogonal Gaussian coordinates make the measurements of the fixed part independent of all remainder measurements. Keep them as an offset and use Corollary 3.6 to replace just the remainder by GOE measurements. In Corollary 3.8 the minimizing matrix costs w in expectation. The weights respond to the offset plus a Gaussian vector scaled by q. Their variances add to one per coordinate. The resulting vector has length close to √n, and with high probability its normalization obeys the coordinate bound. Taking the fixed part to be zero covers capped matrices directly.",
       "needs": [
         "cor:compact-rank-one-comparison",
         "cor:gaussian-game",
@@ -645,8 +645,8 @@
       ]
     },
     "cor:history-escape": {
-      "summary": "Suppose a GOE probe selects a family of PSD unit matrices with operator norm at most C/√d and an independent probe certifies a width gap dγ. For most row histories, the probability that any candidate has measurement norm at most dγ/2 is exponentially small.",
-      "idea": "Condition on the first probe and use concentration in the second to bound the mean width. The operator cap lets us take the fixed spectral head to be zero and the remaining norm to be one. Concentration of this single game excludes near-fits.",
+      "summary": "Assume dγ ≤ √ℓ ≤ d and that 1/γ grows at most polylogarithmically. A GOE probe G can select a family of capped PSD unit matrices independently of the ℓ sample rows. Suppose an independent probe G′ pairs with every candidate at most √ℓ − dγ, except with exponentially small probability over both probes. Then for all but exponentially few row histories, the conditional probability over G of finding any candidate with centered measurement norm at most dγ/2 is exponentially small. This excludes candidates in any Kℓ(a) with 3 ≤ a ≤ 5.",
+      "idea": "First fix G. For most choices, at least half the second probes certify the gap. The support is Lipschitz in G′, so concentration turns that probability into an upper bound on the family’s mean width. Apply Lemma 3.10 with zero fixed part, then Lemma 3.9 to exclude small measurements over the random rows. Average over G and use Markov’s inequality to put the conditioning back on the row history. A unit matrix satisfying the equations at any indicated level has measurement norm only O(√d), well below dγ/2.",
       "needs": [
         "lem:fixed-head-escape",
         "lem:game-concentration",
@@ -658,8 +658,8 @@
       ]
     },
     "thm:rank-one-escape": {
-      "summary": "If a compact set of unit symmetric matrices has Gaussian width at most √n − dγ, every measurement vector has norm above dγ/4 with exponentially high probability.",
-      "idea": "Group matrices by their large eigenvalues and eigenvectors. The concentration bound for each group is strong enough to sum over all groups, even without an operator norm cap.",
+      "summary": "Let S be a deterministic compact family of symmetric matrices of Frobenius norm one. Its Gaussian width is the expected largest pairing with a GOE probe. If this width is at most √n − dγ, then with probability at least 1 − exp(−cd²γ²/(log d)²), every X in S has centered rank-one measurement vector longer than dγ/4. Here n ≤ d² and 1/γ grows at most polylogarithmically. The family may include indefinite matrices or matrices with large eigenvalues.",
+      "idea": "Group the matrices by approximate values and directions of their largest eigenvalues in absolute value. Lemma 3.13 gives each group a common large-eigenvalue part while preserving the width bound up to a negligible error. Lemma 3.10 then gives a lower bound of dγ − o(dγ) for the expected game value in every group. The cutoff is chosen so that the logarithm of the group count is smaller by a factor of log d than the concentration exponent in Lemma 3.9. A union bound leaves room for rounding errors. Lemma 6.3 uses this to locate the traces of unrestricted near-fits.",
       "needs": [
         "lem:spectral-grouping",
         "lem:fixed-head-escape",
@@ -670,8 +670,8 @@
       ]
     },
     "lem:spectral-grouping": {
-      "summary": "A compact family of unit matrices can be covered by groups with fixed approximate spectral heads. The remaining parts have small operator norm and almost no increase in width.",
-      "idea": "Cover eigenvector frames and eigenvalue lists together. Keeping all admissible frames preserves compactness at repeated eigenvalues.",
+      "summary": "Lemma 3.10 needs a fixed matrix carrying the large eigenvalues, but those directions can vary across a compact family of unit matrices. With cutoff Λ/√d, the family can be covered by at most exp(Cd² log d/Λ²) groups. Within each group one fixed matrix plus a remainder on its kernel approximates every member to Frobenius error O(d^(−3)). The remainders obey the operator norm cutoff, and their Gaussian width exceeds the original width by at most O(d^(−2)).",
+      "idea": "The squared eigenvalues sum to one, so at most d/Λ² of them reach the cutoff in magnitude. Keep every admissible choice of their orthonormal eigenvectors and eigenvalues together with the matrix. This preserves compactness even at repeated eigenvalues. Cover these choices by small balls, select a representative in each ball and compress every remainder onto the orthogonal complement of the representative’s frame. Nearby frames give small compression error. In the width estimate the fixed part has mean pairing zero, leaving only the approximation error times the expected probe norm.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -680,8 +680,8 @@
       ]
     },
     "prop:separator-spread": {
-      "summary": "Every strict separator of absolute mass one satisfies ‖M(v)‖* ≤ C√d L. Under this bound, the K_sp largest coordinates have absolute mass O((L⁵ + F_d L³)/√d). The tail has norm at least c/d and, after normalization, maximum entry at most 1/(√d F_d).",
-      "idea": "Test the separator on a perturbation of the identity using the matrix sign. Apply the uniform nuclear norm estimate of Koehler and Sohn, then enlarge the head by Cauchy–Schwarz.",
+      "summary": "A strict separator assigns weights v to all m equations so that every admissible trace-one matrix has positive weighted residual. Normalize ∑ᵢ |vᵢ| = 1 and write h = d/r. With high probability, even the largest ⌈dF_d²(log d)⁴⌉ weights together have mass o(h²), where F_d = h^(−12). The rest have Euclidean norm at least c/d. After division by that norm every remaining entry has magnitude at most 1/(√d F_d), small enough for the comparison in Proposition 3.16.",
+      "idea": "Form M(v) by summing the centered rank-one matrices gᵢgᵢᵀ − I with weights vᵢ. Perturb the identity against the signs of its eigenvalues. The starting cone allows this perturbation, and separation forces the sum of absolute eigenvalues of M(v) to be O(√d log d). The uniform estimate of Koehler and Sohn turns that into bounds on the absolute mass of the largest coordinates and the squared norm of the rest. Enlarge the first group by Cauchy–Schwarz. Ordering then bounds the largest remaining entry, while the retained absolute mass keeps the remaining norm above c/d.",
       "needs": [
         "lem:quadratic-forms"
       ],
@@ -696,22 +696,22 @@
         "EllipsoidFitting.TighterWindow.ksUpperUniform_of_frob",
         "EllipsoidFitting.TighterWindow.sparseGood_of_ks44GoodLog2"
       ],
-      "formalNote": "The related formal proof estimates blocks of coordinates and proves a separate lower bound for spread tails.",
+      "formalNote": "The formal proof studies the largest coordinates in blocks and separately gives a lower bound on how much mass must remain spread across the tail. The links below include the tests for sparse sets of rows that make these bounds simultaneous.",
       "references": {
         "Koehler and Sohn, Theorem 2.3": "https://arxiv.org/pdf/2608.27372#page=14"
       }
     },
     "lem:exceptional-weight-width": {
-      "summary": "Unit tails with squared mass at least h² on coordinates of magnitude at least (log d)³ᐟ⁴/d have Gaussian width at most √m − cdh².",
-      "idea": "A Gaussian vector has negligible expected squared mass at the corresponding scale. Its squared distance from every rescaled exceptional tail gives the width loss.",
+      "summary": "Remove a fixed set J of the largest weights and normalize the remainder y to length one. Suppose ‖y‖∞ ≤ 1/(√d F_d), where F_d = h^(−12). Call this remainder exceptional if entries of magnitude at least (log d)^(3/4)/d carry squared mass at least h², where h = d/r. When m is of order d², the Gaussian width of these exceptional remainders is at most √m − cdh². This loss gives the matrices an advantage in the game of Proposition 3.16.",
+      "idea": "Compare √m y with a standard Gaussian vector z. Every exceptional y puts substantial energy in coordinates where √m |yᵢ| is at least a constant times (log d)^(3/4). The expected total Gaussian energy above even half that threshold tends to zero. Thus z stays a squared distance of order at least mh² from every such rescaled y, up to a common error of negligible mean. Expanding that squared distance bounds the largest inner product with z. Taking expectations gives the width loss.",
       "needs": [],
       "lean": [
         "EllipsoidFitting.CriticalCLT.Separator.exceptional_width"
       ]
     },
     "prop:exceptional-tail": {
-      "summary": "For each allowed head, each bounded vector of head coefficients and each exceptional unit tail, some capped trace-one matrix gives a strictly negative total weighted residual.",
-      "idea": "Condition on the head rows. Keep their contribution as an offset in the Gaussian game and test it at the support maximizer of an independent GOE probe. The tail width gap pays for the offset, comparison and concentration, uniformly on a net of head coefficients.",
+      "summary": "Suppose the capped unit directions have Gaussian width at least √m − o(dh²), with h = d/r. With high probability, every exceptional unit remainder from Lemma 3.15, combined with any allowed set of large coordinates and coefficients within the bound of Proposition 3.14, admits a trace-one matrix giving strictly negative weighted residual. The matrix may depend on the proposed weights. This rules out all such separators simultaneously, even for bounded deterministic levels that vary by row.",
+      "idea": "Fix the large coordinates and their coefficients, and condition only on those rows. Their measurements stay as an offset in a game where the remaining weights move first and the matrix maximizes the negative residual. In the Gaussian comparison, test the matrix maximizing an independent GOE pairing. Its mean controls the offset, while Lemma 3.15 gives a width advantage of order dh². The rank-one comparison errors are smaller. Concentration allows a union bound over the chosen coordinates and a fine net of coefficients. Restoring the trace levels and scaling to trace one preserve the negative residual.",
       "needs": [
         "lem:exceptional-weight-width",
         "cor:gaussian-game",
@@ -726,11 +726,11 @@
         "EllipsoidFitting.CriticalCLT.Separator.sparseInterpolation_high_probability",
         "EllipsoidFitting.CriticalCLT.Separator.primalWidth_high_probability"
       ],
-      "formalNote": "The related formal argument uses a correction that enforces the head equations before comparing the tail game."
+      "formalNote": "The formal comparison must preserve the equations on the largest coordinates. Lean first corrects the candidate matrix to solve those equations. It then compares the game on the remaining rows and bounds the probability that any sparse choice of the first set fails."
     },
     "lem:separator-tail": {
-      "summary": "For every strict separator v of absolute mass one on the full sample, entries with m|vᵢ| > (log d)³ᐟ² carry total absolute mass O(h²).",
-      "idea": "A strict separator cannot have an exceptional normalized tail, since its witness would make the total residual negative. The remaining mass bound on large coordinates gives a norm bound on the tail. Add the negligible head mass.",
+      "summary": "Normalize a strict separator v on all m rows to have total absolute mass one. With high probability, every such separator puts only O(h²) of that mass on entries with m|vᵢ| > (log d)^(3/2), where h = d/r. This controls all entries above a fixed threshold, including those outside the group of largest coordinates removed in Proposition 3.14. Proposition 3.18 needs exactly this form of control when sampling the reserve.",
+      "idea": "Write the remaining weights as p y, where p is their Euclidean norm and y is a unit vector. If y were exceptional, Proposition 3.16 would produce a matrix contradicting strict separation. Almost all of y’s squared mass therefore lies below (log d)^(3/4)/d. Since p‖y‖₁ ≤ 1, this bounds p by 2(log d)^(3/4)/d. With m/d² tending to a number below 1/2, every remaining entry above the stated cutoff must come from the large coordinates of y. Their squared mass is below h², which gives the desired absolute mass bound.",
       "needs": [
         "prop:separator-spread",
         "prop:exceptional-tail"
@@ -740,8 +740,8 @@
       ]
     },
     "prop:regular-separator": {
-      "summary": "With high probability, failure of a capped level-four fit gives a strict separator on the last r rows. Its absolute mass is asymptotic to √r and its mass above ζ/√d is o(h√r/√(log d)), where ζ = √h (log d)³ᐟ².",
-      "idea": "Choose a full separator before sampling r coordinates without replacement. After rescaling, the expected heavy mass is O(h²√r) and the light mass concentrates near √r. Exchangeability returns the result to the original row order.",
+      "summary": "With high probability, failure of capped fitting at level 4 gives weights w on the last r rows with positive weighted error for every capped candidate satisfying the first m₀ equations. Their total absolute mass is asymptotic to √r. Entries larger in magnitude than (log d)^(3/2)/√r have total mass o(h√r/√log d), where h = d/r. This is the separator that Proposition 2.6 rules out on a surplus.",
+      "idea": "Select a strict separator v of absolute mass one for the full sample before drawing a uniform reserve of r rows. Restrict v to those rows and multiply by m/√r. The other residuals vanish on each candidate, so strict separation survives. Lemma 3.17 bounds the expected mass of the large entries after restriction by O(h²√r). The smaller entries concentrate by sampling without replacement. Exchangeability gives the same conclusion for the original last r rows at any common admissible level. With varying bounded levels the independently sampled reserve is essential to this argument.",
       "needs": [
         "lem:separator-tail",
         "cor:cut-residual"
@@ -752,11 +752,11 @@
       "sources": [
         "Ellipsoid/CLT/separator_dual.lean"
       ],
-      "formalNote": "The Lean proof uses existence of a normalized separator. The manuscript selects one measurably before sampling the reserved rows."
+      "formalNote": "The manuscript selects a separator measurably before sampling the reserved rows. Lean works with the event that a normalized separator exists. The formal conclusion is an existence statement for weights satisfying the required bounds on the last block."
     },
     "prop:gaussian-cut": {
-      "summary": "For any closed convex cone, subtract the original atom at zero from the Laplace transform of projection energy. A Gaussian hyperplane section multiplies this difference by √(1 + 2t) on average. The mean loss is exactly 1 − p_K, where p_K is the mass of that atom.",
-      "idea": "Integrate along the decreasing ray, rotate the independent probe and normal, then scale by the projection length. Evaluate the universal factor on the real line. Differentiating twice gives the mean and total variance of the new energy.",
+      "summary": "Take any closed convex cone K and cut it by a hyperplane with an independent Gaussian normal. Write Q for the squared length of a Gaussian probe’s projection onto K and p_K for the probability that Q vanishes. The cut costs exactly 1 − p_K in expected statistical dimension. Subtract p_K from both the original Laplace transform at t ≥ 0 and the mean transform after the cut. The latter difference is √(1 + 2t) times the former. This also explains why the variance drops by nearly two for large cones.",
+      "idea": "The energy after the cut is the infimum of the old energy along the line through the probe parallel to the normal. By convexity only one ray can decrease. Integrate the increase of exp(−tQ) along that ray and rotate the two Gaussian vectors at each point. Rescaling distance by the projected length separates the cone’s transform, with its atom at zero removed, from a universal factor. Evaluating that factor on the real line gives √(1 + 2t) − 1. Differentiate twice at zero to recover the moment identities.",
       "needs": [
         "cor:cut-residual",
         "cor:projection-concentration"
@@ -769,11 +769,11 @@
         "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_second",
         "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_variance"
       ],
-      "formalNote": "All three identities in Proposition 4.1 are formalized for finite-dimensional real Hilbert spaces. The CLT uses the transform recursion. Its moment consequences follow by differentiation."
+      "formalNote": "The Gaussian section argument in Lean works in any finite-dimensional real Hilbert space. The threshold proof uses the recursion for transforms. The additional results differentiate the Laplace identity to recover the mean, second moment and total variance after the cut."
     },
     "lem:one-cut": {
-      "summary": "One fresh row costs 1 + 2𝔡(a)/d in mean statistical dimension, with a controlled coefficient error. The loss of projection energy has bounded fourth moment, uniformly up to the reserve.",
-      "idea": "Fix the old rows and integrate along the two rays. The polynomial correction gives the drift. Subtract the reciprocal of the mean dimension in the radial term and bound the remaining average by concentration.",
+      "summary": "Fix the old rows and write δ for the remaining statistical dimension. Assume √(d/δ)(log d)^(13) ≤ 1 and the projection, trace and polynomial bounds preceding (9) outside a probe event of probability O(d^(−18)). For bounded trace level a, the conditional mean cost of a fresh equation is 1 + 2b₊²(88/25 + (a − 4)²)/d up to an error controlled by the polynomial discrepancy and d/δ. Here b₊ = 2√2/(3π) is the first positive-part moment of the variance-1/2 semicircle law. The energy loss has bounded fourth moment.",
+      "idea": "Follow the energy along the normal until a cutoff chosen using δ. Lemma 4.3 turns the expected decrease into an integral at the original probe. Summing the two ray directions cancels the leading odd correction. Lemma 4.10 evaluates the surviving terms, one of which contains the centered squared length of the probe divided by its projection energy. Replacing that denominator by δ makes the numerator average to zero, and concentration controls the replacement. For the fourth moment, bound the decrease by initial speed times time spent descending, then use Lemma 4.8 to handle rays still descending at the cutoff.",
       "needs": [
         "lem:ray-transform",
         "lem:integrated-correction",
@@ -791,11 +791,11 @@
         "Ellipsoid/Library/tighter/gordon_stein.lean",
         "Ellipsoid/CLT/stein.lean"
       ],
-      "formalNote": "The related formal argument uses a Gaussian integration by parts identity for the radial term. The manuscript bounds its mean by projection concentration."
+      "formalNote": "The treatment of the radial term differs slightly. Lean uses Gaussian integration by parts to estimate its contribution to the mean loss. The manuscript bounds the same contribution using concentration of the projection length."
     },
     "lem:ray-transform": {
-      "summary": "Twice the mean of the ray integral J is the expected energy loss up to the truncation point. The remaining loss comes from rays still descending at that point.",
-      "idea": "Minimize the projection energy along the row direction. Translate the probe back to its original position and use positive-part inversion on the good probe event.",
+      "summary": "Projecting onto a new hyperplane section seems to require solving a new optimization problem for every row. The ray formula expresses the mean loss along G − tA/d for |t| ≤ T as twice the mean of J(G), an integral involving only the original projection of the GOE probe G. On the good probe event, J has a Fourier representation suited to averaging over the Gaussian vector that generates the row.",
+      "idea": "Differentiate the projection energy along both rays and integrate only the positive part of the decreasing speed. Convexity stops this integral at the minimum automatically. Translate the probe back to G at each time, paying the ratio of two Gaussian densities. The projection is now fixed as the row varies. Writing the positive part as an integral of exponentials on the line z = 1 + iv leaves a quadratic form in the row vector and a term depending on its length. The operator norm bounds ensure the real exponential is integrable.",
       "needs": [
         "cor:cut-residual",
         "cor:projection-concentration"
@@ -809,8 +809,8 @@
       ]
     },
     "lem:radial-factorization": {
-      "summary": "The transform on each ray factors exactly into a determinant term and a Gaussian average that depends on the squared length of the fresh row.",
-      "idea": "Completing the square puts the quadratic terms into a new Gaussian density. The remaining factor can be estimated using only moments of the row length.",
+      "summary": "The row transform in Lemma 4.3 is almost a Gaussian integral. The obstacle is a fourth power of the generating vector’s length. Completing the square in R = ‖g‖² splits the transform exactly into a determinant factor Z_ν and a normalized Gaussian integral of a single function of R. This lets us estimate the spectral and radial contributions separately.",
+      "idea": "Center the square at d + c(a), where c(a) = 1 − a/d. The term linear in R that remains combines with the quadratic form in g to change the Gaussian precision matrix to Ω. Its real part stays above I/2 throughout the expansion region, so the integral converges even at complex frequencies. Normalizing gives the factor det(Ω)^(−1/2), with its branch fixed by continuation from the identity. The remaining exponential is a real damping factor whose first correction is computed in Lemma 4.7.",
       "needs": [
         "lem:ray-transform"
       ],
@@ -821,8 +821,8 @@
       ]
     },
     "prop:transform-expansion": {
-      "summary": "On the good probe event the ray transform has a uniform expansion through the quartic correction. The remainder is O((log d)¹²λ³), where λ = √(d/δ).",
-      "idea": "Combine the determinant and radial expansions. The cubic changes sign between the two rays, so their sum keeps its square and cancels the cubic itself.",
+      "summary": "For each ray sign ν, the transform has leading term exp(z²/2 − zs), with s equal to ray time times the projected length divided by d. The expansion keeps the odd cubic correction, a centered GOE trace and the even polynomial terms that determine the extra cost of a row. Its error is uniform up to the ray cutoff and frequencies |v| ≤ log d, and the same estimate holds at any fixed positive real tilt.",
+      "idea": "Lemma 4.6 expands the logarithm of the determinant factor. The radial correction in Lemma 4.7 cancels a term t²/(2d) and changes the quartic polynomial. Exponentiating now requires keeping the square of the cubic, since it is even in ν and survives summation over the two signs. The linear cubic disappears in that sum. With λ = √(d/δ), cubing the bound on the odd term gives the uniform remainder O((log d)^12 λ³), small enough to integrate.",
       "needs": [
         "lem:log-determinant",
         "lem:radial-correction"
@@ -834,8 +834,8 @@
       ]
     },
     "lem:log-determinant": {
-      "summary": "The logarithm of the determinant factor has explicit terms through degree four. All higher terms together cost O((log d)⁶λ³).",
-      "idea": "Count the projected factors in each matrix product. Chebyshev identities control terms with zero or one, and analytic coefficient bounds handle the rest.",
+      "summary": "Near the end of the first block the ray cutoff grows, so a direct norm bound on the log determinant would leave a factor of d too large. Counting occurrences of the normalized projection U in each product gives a uniform expansion through degree four. The entire higher-degree tail is O((log d)^6 λ³), where λ = √(d/δ) and δ is the current statistical dimension.",
+      "idea": "Products with no U sum into first-kind Chebyshev polynomials of the normalized GOE probe. From degree three onward their semicircle averages vanish, leaving only small trace fluctuations. Differentiating once in the coefficient of U produces second-kind Chebyshev polynomials, now paired with U. The directional trace hypothesis controls these terms. With two or more copies of U, the accompanying powers of 1/√d already absorb the factor d in the analytic coefficient bound. Sum the three tails separately and collect the remaining low degrees.",
       "needs": [
         "lem:radial-factorization"
       ],
@@ -846,8 +846,8 @@
       ]
     },
     "lem:radial-correction": {
-      "summary": "The factor involving the row length contributes an explicit second-order correction to the transform, with error O((log d)⁸λ³).",
-      "idea": "A second moment under the tilted Gaussian law reveals a cancellation with the determinant. A fourth moment bounds the Taylor error.",
+      "summary": "Changing the Gaussian weight in Lemma 4.4 changes both the mean and the variance of the row’s squared length. The remaining radial factor contributes the correction −t²(1 + (τM)²)/(2d), where M is the matrix of the quadratic tilt and τ is normalized trace. Its constant part cancels an equal term in the log determinant, while the squared trace enters the drift calculation.",
+      "idea": "Write Σ for the inverse precision matrix. Under the normalized Gaussian integral, the second moment of the displaced squared length is 2 tr(Σ²) plus the square of the displacement of tr Σ from d + c(a). A resolvent expansion controls these traces even for complex frequencies. Keep the first-order term of the radial exponential. To bound the remainder, take absolute values before normalization and use the real Gaussian precision to estimate a fourth moment. This avoids treating the complex integral as a probability law.",
       "needs": [
         "lem:radial-factorization",
         "lem:log-determinant"
@@ -859,8 +859,8 @@
       ]
     },
     "lem:transform-tails": {
-      "summary": "The inversion error above frequency log d decays exponentially in (log d)². The chance of missing a ray minimum is O(d⁻⁹).",
-      "idea": "A determinant bound suppresses high frequencies. A fixed positive real tilt bounds the probability of missing a minimum on the good probe event.",
+      "summary": "Two truncations enter the row calculation. Frequencies beyond log d contribute only O(exp(−c(log d)²)) on good probes. At ray time dx/√δ, for 0 ≤ x ≤ log d, the probability over the probe and row that either ray is still descending is O(exp(−9x) + d^(−9)). In particular the finite cutoff misses the minimum with probability at most O(d^(−9)).",
+      "idea": "Represent the radial exponential by an auxiliary Gaussian Fourier variable. Integrating the resulting quadratic form gives a determinant whose modulus is tiny at high frequencies, because the projected direction has large Frobenius norm and bounded operator norm. For the ray estimate, translate the probe as in Lemma 4.3. An exponential with real tilt 10 bounds the indicator of continued descent. Its decay gives exp(−9x) on good probes, and Lemma 4.9 controls the probability carried by exceptional probes after translation.",
       "needs": [
         "lem:log-determinant",
         "lem:radial-correction",
@@ -871,8 +871,8 @@
       ]
     },
     "lem:exceptional-probes": {
-      "summary": "After Gaussian translation, exceptional probes contribute O(d⁻³) to the expected ray integral and O(d⁻⁹) to the probability of missing a minimum.",
-      "idea": "Truncate the row length and introduce an independent second row to control the density ratio. Gaussian tails handle the discarded lengths.",
+      "summary": "The geometric estimates fail on a set of GOE probability O(d^(−18)), but translating the probe along a random row changes its law. Uniformly up to the ray cutoff, exceptional probes still contribute only O(d^(−9)) to the translated probability of descent and O(d^(−3)) to the mean ray integral. These bounds justify using the transform expansion only on good probes.",
+      "idea": "First restrict the generating vector g to ‖g‖² ≤ 2d. Square the translation density averaged over rows by introducing a second independent row. Integrating out the probe leaves an exponential of the inner product of the two normals. Conditional on g, a one-dimensional Gaussian estimate bounds this second moment uniformly. Cauchy–Schwarz then gives the probability bound, and Hölder also pays for the speed in the ray integral. For longer vectors undo the translation and use the exponential chi-square tail.",
       "needs": [
         "lem:ray-transform"
       ],
@@ -883,8 +883,8 @@
       ]
     },
     "lem:integrated-correction": {
-      "summary": "On the good probe event the ray integral equals 1/2 + Δ/(8p²) + 𝔡(a)/d up to O(B_pol/d + (log d)¹³λ³). The drift is quadratic in a − 4.",
-      "idea": "Pair the signs to cancel the cubic. The inversion weight has finite moments, so replacing the correction polynomial by z²Fₐ costs O(B_pol/d). Two independent standard normals give the remaining integral.",
+      "summary": "Here the preferred level 4 first appears in the row cost. At a good probe G, the ray integral J(G) equals 1/2 plus a centered GOE energy correction and b₊²(88/25 + (a − 4)²)/d, up to the stated errors. Twice its mean gives the expected truncated loss. Retaining the probe-dependent correction also matters later when the loss is paired with a second energy.",
+      "idea": "Add the ray signs to remove the odd cubic. Integrating the Gaussian part reduces to moments of the positive part of a standard normal. In the remaining polynomial, the coefficient bound allows replacement by z²F_a under an integrable weight. Cancel z² against the inversion denominator and shift the contour to z = s + iv. The weight becomes a two-dimensional Gaussian density. The quadratic expression added to a inside the square has mean −4, and evaluating its centered second moment and the remaining terms gives the constant 88/25.",
       "needs": [
         "prop:transform-expansion",
         "lem:transform-tails",
@@ -900,11 +900,11 @@
         "EllipsoidFitting.CriticalCLT.RowVariation.monomial_weight",
         "AngularCoefficient.modelPolynomial"
       ],
-      "formalNote": "Lean evaluates the same Gaussian model polynomial as the paper. It also identifies the expectation with the Hermite weights in the signed ray integral. Both evaluations enter the drift used by the CLT."
+      "formalNote": "Two formal calculations meet here. One expresses the integral of the model polynomial as the signed sum with Hermite weights from the ray calculation. The other evaluates that integral directly under a pair of independent standard normals. Equating them gives the drift used by the CLT."
     },
     "lem:mixed-trace-identity": {
-      "summary": "After setting t = s/p, the coefficients of the rescaled cubic and quartic depend on four mixed traces M₁, M₂, χ₂, χ₃ and explicit projection terms, up to O((log d)/(dp²)).",
-      "idea": "Group cyclically equivalent matrix products. The first four probe moments control the terms involving only the probe and leave two distinct products with two projected factors in the quartic.",
+      "summary": "As the cone shrinks, p = ‖Π_K G‖/d becomes small and the substitution t = s/p can enlarge several coefficients at once. Rescaling the cubic by p and the quartic by p² isolates four mixed traces to control. The quantities χ₂ and χ₃ pair the normalized projection U with centered probe polynomials. The quantities M₁ and M₂ contain two copies of U.",
+      "idea": "Expand the powers of zU − tV, where V = G/√d, grouping products that agree after cyclic rotation under the trace. In degree four, the six products with two copies of U split into four of type U²V² and two of type UVUV. Combining them with the radial and lower-degree subtractions gives M₂. The first four semicircle moments cancel the pure probe terms up to trace fluctuations. The remaining terms with one U produce the polynomials V² − I/2 and V³ − V.",
       "needs": [],
       "lean": [
         "EllipsoidFitting.CriticalCLT.GOE.Mixed.scalar_exact",
@@ -912,8 +912,8 @@
       ]
     },
     "cor:late-coefficient-error": {
-      "summary": "If p and all four mixed traces are O(1/(log d)²), the coefficient error is O(1/(p²(log d)²)). With Dℓ ≥ (m − ℓ)/2 the late cuts contribute O(1/log d) to the accumulated mean error divided by d.",
-      "idea": "Bound the rescaled cubic and quartic separately before squaring the cubic. Since p² is comparable to Dℓ/d², summing the coefficient errors costs one logarithm.",
+      "summary": "The last cuts of the first block require less precision than a full limiting formula for every coefficient. Once p and the four mixed traces in Lemma 4.11 are O((log d)^(−2)), these cuts contribute only O(d/log d) to the accumulated conditional mean error, provided the remaining dimension at step ℓ is at least (m − ℓ)/2. This is negligible on the fluctuation scale d.",
+      "idea": "The rescaled coefficients in Lemma 4.11 are all O((log d)^(−2)). Undoing the rescaling costs at most 1/p², comparable to d² divided by the remaining dimension. After the factor 1/d in the row correction, summing the errors therefore costs at most d/(log d)² times a harmonic sum. This uses up one logarithm and leaves the other. The separate transform remainder decays as the remaining dimension to the power −3/2, so the reserved block keeps its sum smaller still.",
       "needs": [
         "lem:mixed-trace-identity",
         "lem:one-cut"
@@ -924,8 +924,8 @@
       ]
     },
     "prop:slope-concentration": {
-      "summary": "Bounds at four signed perturbations of the probe force χ₂ and χ₃ to be O(1/(log d)²). For narrow capped cones the two traces M₁ and M₂ satisfy the same bound.",
-      "idea": "Concentrate the four shifted supports, then test all four at the optimizer of the unperturbed probe. A net of feasible directions controls the other two traces.",
+      "summary": "Two of the late mixed traces, χ₂ and χ₃, measure how the support of the cone’s unit ball changes when the probe moves in two polynomial directions. They are the slopes at zero divided by the projection length √Q. Upper bounds on expected support at four signed shifts suffice to make both slopes small after normalization. Separately, when √δ/d = o((log d)^(−4)), the spectral cap gives the required bounds on M₁ and M₂ simultaneously for every unit direction of the cone.",
+      "idea": "Concentrate the four shifted supports and the unshifted projection length around their means. The maximizing direction at zero remains an admissible candidate at both signs of each shift. The resulting secant inequalities trap each slope from above and below. For the two traces with two projection factors, first fix a direction. Their means are tiny and Gaussian concentration gives tails strong enough to cover a fine net of the cone’s unit directions. Sudakov’s inequality bounds the net size by the width, and the cap controls interpolation between net points.",
       "needs": [
         "cor:projection-concentration",
         "prop:gaussian-functional-inequalities",
@@ -939,8 +939,8 @@
       ]
     },
     "cor:coarse-row-loss": {
-      "summary": "The geometric estimates alone give a mean loss of 1 + O(d/δ) and a bounded fourth moment.",
-      "idea": "The coefficients of the rescaled cubic and quartic are bounded. Use B_pol = Cd²/δ in the one-cut lemma and absorb the remainder.",
+      "summary": "Before the precise drift can be computed, we need to know how large the cone stays. The geometric hypotheses alone give an expected loss within Cd/δ of one and a bounded fourth moment for the loss in statistical dimension. This preliminary estimate is enough to establish the width band in Proposition 5.3 without first knowing the limiting mixed traces.",
+      "idea": "The norm and directional trace bounds already keep all four statistics in Lemma 4.11 bounded. The rescaled cubic and quartic therefore have bounded coefficients. Undoing the rescaling gives a coefficient error of order d²/δ, which costs d/δ in Lemma 4.2. The transform remainder and explicit drift fit within the same bound. Jensen’s inequality transfers the fourth moment estimate from the loss at a random probe to its average over probes.",
       "needs": [
         "lem:mixed-trace-identity",
         "lem:one-cut"
@@ -952,8 +952,8 @@
       ]
     },
     "lem:directional-traces": {
-      "summary": "For a fixed cone with δ ≥ d, the pairing of √d times the centered power Vⁿ with any unit direction is at most Cⁿ√δ in absolute value, with high probability for all n ≥ 1.",
-      "idea": "Compare the rotation average with the expected support at a GOE matrix and concentrate the supremum over directions. The resulting bound allows the projected direction to depend on the probe.",
+      "summary": "The direction selected by projecting a GOE probe G depends on G itself. To control its pairing with powers of V = G/√d, this lemma tests every unit direction in a fixed cone at once. For statistical dimension δ ≥ d, the centered nth power, multiplied by √d, pairs with every such direction by at most C^n√δ in absolute value, simultaneously for all n ≥ 1 outside probability O(d^(−18)).",
+      "idea": "Take the supremum of the absolute pairings as a function of the test matrix. It is a Lipschitz support function whose Gaussian mean is bounded by twice the square root of the dimension. On the operator norm ball, Lemma 5.2 compares the centered spectrum of V^n with a centered GOE spectrum, giving the required mean bound. Telescoping the powers provides a Lipschitz constant on that ball. Extend the function to apply Gaussian concentration and sum over n, paying for the exceptional operator norm only once.",
       "needs": [
         "lem:invariant-support-order",
         "cor:cut-residual",
@@ -967,8 +967,8 @@
       ]
     },
     "lem:invariant-support-order": {
-      "summary": "For centered spectra, ordering sums of the largest eigenvalues orders the rotation averages of any support function. A bounded spectrum can thus be compared with a centered GOE spectrum.",
-      "idea": "Rado’s theorem puts the smaller spectrum in the convex hull of permutations of the larger one. The second moment and operator norm bound the sum of positive GOE eigenvalues from below. Concavity extends this bound to every rank.",
+      "summary": "How can a bound for a Gaussian probe control a matrix with a very different spectrum? Average a support function over a uniform orthogonal choice of eigenvectors. For two centered eigenvalue lists, domination of every sum of the largest k entries implies the same comparison of the averaged supports. In particular any centered list can be compared with a normalized, trace-free GOE probe at a cost proportional to its largest absolute entry.",
+      "idea": "The orthogonal average is symmetric, convex and positively homogeneous. Rado’s theorem expresses the dominated list as a convex combination of permutations of the larger list after scaling. For a centered list, the partial sums form a concave graph starting and ending at zero. One height of order d forces all heights to be at least a constant times min(k,d − k). A typical centered GOE spectrum has such a height at the number of positive eigenvalues, by its squared norm and operator norm bounds. Averaging gives the comparison.",
       "needs": [
         "lem:gaussian-traces",
         "cor:goe-norm"
@@ -981,8 +981,8 @@
       ]
     },
     "prop:width-band": {
-      "summary": "For each fixed level the capped dimension is δ_d − ℓ + O(d log d) with high probability, uniformly through m − r rows.",
-      "idea": "Stop at the first exit. The accumulated bias is O(d log d), and the stopped martingale has variance O(d²). By Doob’s inequality the maximum deviation stays below d/η with high probability.",
+      "summary": "Fix a trace level a in [3, 5]. After ℓ rows, write D_ℓ(a) for the statistical dimension of the capped cone and R_ℓ = δ_d − ℓ for the dimension predicted by charging one per row. With high probability D_ℓ(a) stays within O(d log d) of R_ℓ throughout the first block, provided R at the endpoint is at least r/2. This puts every step safely inside the width band.",
+      "idea": "Stop at the first discrepancy larger than d/η, where η = (d/r)^(1/3). Before that stop the cone is large enough for Corollary 4.14 to bound the conditional mean error by Cd/R_ℓ and the conditional second moment by a constant. The mean errors sum to O(d log d). Orthogonality bounds the stopped martingale’s variance by O(d²), so Doob’s inequality controls its entire path on the same d log d scale. Even including the step that would cause an exit, the discrepancy is smaller than d/η with high probability.",
       "needs": [
         "cor:coarse-row-loss",
         "lem:gaussian-traces",
@@ -995,8 +995,8 @@
       ]
     },
     "prop:middle-coefficient-test": {
-      "summary": "At each fixed level, with high probability every capped cone in the middle range and the width band has coefficient error O(η).",
-      "idea": "Test candidate directions with an independent probe. A large pairing forces the direction close to the positive part of a rotated probe. The escape estimate excludes directions with larger coefficient errors.",
+      "summary": "Most rows lie in the middle range, where even a bounded coefficient error in Lemma 4.2 could change the limiting drift. For a fixed trace level a in [3, 5], with high probability over the rows every middle cone in the width band admits coefficient error O(η), where η = (d/r)^(1/3). The bound holds on a probe event with the small exceptional probability needed in the row calculation.",
+      "idea": "Consider directions that pair nearly optimally with the probe G but give the wrong polynomial. Test them against an independent probe G′. A large second pairing forces near optimality for a suitable rotation of G and G′ on the full PSD cone. Its optimizer is explicit, and near optimality forces closeness in Frobenius norm. Lemma 5.5 gives the right coefficients there, a contradiction. The escape estimate now excludes the bad directions from the random section. The width band allows the deterministic projection size in this test to be replaced by its observed value.",
       "needs": [
         "cor:history-escape",
         "lem:rotated-traces",
@@ -1010,8 +1010,8 @@
       ]
     },
     "lem:rotated-traces": {
-      "summary": "For the positive part of a rotated GOE probe, the leading correction polynomial is z²Fₐ for every allowed angle. Each coefficient differs from its limit by O(ε/p_*⁶) outside an exponentially small event.",
-      "idea": "Average the first four traces over the independent component. The substitution t = s/p_* fixes the parallel component at 2s. Moments of the positive half of the semicircle determine the remaining coefficients.",
+      "summary": "The comparison in Proposition 5.4 uses a different rotation at each step. Why does the same drift polynomial work throughout? Let U be twice the positive part of one scaled GOE probe and let V be its rotation with an independent probe. If 2p_* is the coefficient of the first probe in V, substituting t = s/p_* gives the same limiting polynomial z²F_a at every angle. The coefficient error is O(ε p_*^(−6)) for inverse polylogarithmic precision ε.",
+      "idea": "Decompose tV into its component along the first probe and an independent component. The first coefficient is exactly 2s. Condition on the first probe and compute the first four traces by Gaussian pairing in the second. When inserted into the cubic and corrected quartic, the perpendicular variance cancels against the explicit powers of t. Only the positive and negative semicircle moments of the first probe remain. Concentration of the finitely many trace coefficients controls the error before rescaling. Squaring the cubic costs at most six powers of 1/p_*.",
       "needs": [
         "lem:integrated-correction",
         "cor:quantile-control",
@@ -1027,8 +1027,8 @@
       ]
     },
     "lem:hermite-regression": {
-      "summary": "The quadratic and cubic perturbations have pure Hermite components of degrees 2 and 3. Regression on a correlated probe multiplies each by the correlation raised to its degree.",
-      "idea": "The discarded components have bounded mean squared norm. The regression rule then lets energy estimates control the four shifted supports.",
+      "summary": "To measure the cone’s response to quadratic and cubic perturbations, it helps to perturb a second independent GOE probe G′ while keeping G Gaussian. The degree-i Hermite component T_i of each perturbation has a simple conditional mean given the normalized sum G_q = (G + qG′)/√(1 + q²). It is T_i(G_q) multiplied by the ith power of the correlation. The discarded lower-degree part has bounded mean squared Frobenius norm.",
+      "idea": "Contract pairs of Gaussian entries to identify the lower-degree terms. For the quadratic this removes a constant. For the cubic the three contractions give linear terms, including one involving the trace. The remainder lies entirely in the desired Gaussian degree. Condition the Gaussian Hermite generating function on G_q and compare terms of equal degree. Each factor contributes q/√(1 + q²). This gain is especially useful at the small initial q in the backward path of Lemma 5.10.",
       "needs": [
         "lem:gaussian-traces"
       ],
@@ -1039,8 +1039,8 @@
       ]
     },
     "lem:shifted-energy-band": {
-      "summary": "Inside the width band, the shifted energy is close to (1 + q²)R. Its projection has inner product comparable to R with the original GOE probe.",
-      "idea": "Uniform directional tests bound the change in support. Vary the coefficient of the original probe and use two secant slopes to bound the inner product from both sides.",
+      "summary": "Fix a capped cone in the width band with predicted dimension R. Project G + q(G′ ± η Tᵢ(G′)), where G and G′ are independent GOE probes and Tᵢ is a polynomial perturbation. For fixed q in [0, 1], the projected length is close to √((1 + q²)R). Crucially, the projection’s pairing Λ with the first probe G stays between positive constant multiples of R. This makes division by Λ safe on good probes.",
+      "idea": "Lemma 5.1 controls the change in support from the perturbation in every direction of the cone. The unperturbed support concentrates because the sum is a scaled GOE probe. To isolate the pairing with G, replace G by bG and compare projection energies at b = 0, 1 and 2. Their leading values are R(b² + q²). Convexity traps the derivative at one, which equals 2Λ, between adjacent secant slopes asymptotic to R and 3R.",
       "needs": [
         "lem:directional-traces",
         "cor:projection-concentration"
@@ -1052,8 +1052,8 @@
       ]
     },
     "lem:shifted-cut": {
-      "summary": "Up to a controlled error, the mean truncated loss is at least the good-event average of the shifted energy divided by its pairing with the GOE probe. The second moment is O((log d)²).",
-      "idea": "Translate only the original GOE probe. The change of variables in the ray integral now produces the ratio of the energy to the pairing.",
+      "summary": "Condition on the old rows and choose q before drawing the next one. Let F be the energy of the perturbed two-probe sum and Λ the projection’s pairing with the first probe. The conditional mean truncated loss is at least the good-probe average of F/Λ minus O((log d)^10 d/R), with R the predicted dimension. Its conditional second moment is O((log d)²). A lower bound suffices to control how much shifted energy can remain.",
+      "idea": "Translate only the Gaussian probe G in the ray integral, holding the perturbed second probe fixed. The decreasing speed carries a factor √F/d, whereas the exponential decay now sets the time scale through Λ/(d√F). Their ratio is F/Λ. Lemma 5.7 controls both scales and Lemma 5.1 permits the direction to depend on both probes. Summing ray signs cancels the cubic. Positivity allows exceptional probes to be discarded for the lower bound. Bounding the decrease by initial speed times the cutoff gives the second moment.",
       "needs": [
         "lem:shifted-energy-band",
         "lem:directional-traces",
@@ -1070,8 +1070,8 @@
       ]
     },
     "lem:energy-transport": {
-      "summary": "The centered energy at shift q after a cut is bounded by the previous energy at a smaller shift times 1 + q²/R, plus a controlled error and a centered random increment.",
-      "idea": "Choose the smaller shift so that convexity absorbs the ratio in the loss estimate. The centered truncated loss then has conditional second moment O((log d)²).",
+      "summary": "Let E_ℓ(q) be the probe-averaged shifted energy after ℓ cuts minus its reference value R(1 + q²), with R = δ_d − ℓ. The next error at q is bounded above by the old error at q₋ = q − q(1 + q²)/(2R), multiplied by 1 + q²/R, plus a controlled deterministic error and centered row noise. This comparison can be iterated because q is fixed before the fresh row.",
+      "idea": "The ratio F/Λ in Lemma 5.8 involves a random denominator. The identity qF′(q) = 2(F − Λ) explains the small move from q to q₋. By convexity the old energy there supplies a term linear in Λ. Pair that term with F/Λ using the arithmetic–geometric mean inequality. The remaining error is a square of the deviation of √(F/R) from √(1 + q²), small by Lemma 5.7. Averaging over probes leaves the conditional mean truncated loss minus its realization as the noise.",
       "needs": [
         "lem:shifted-cut",
         "lem:shifted-energy-band"
@@ -1085,11 +1085,11 @@
         "Ellipsoid/CLT/level_shift_process.lean",
         "Ellipsoid/CLT/level_shift_step.lean"
       ],
-      "formalNote": "Lean proves (16) at the stated logarithmic scales from the good-probe bounds in (14), the exceptional energy estimate and the mean inequality in (15). The centered second moment is proved from the truncated loss. The fixed-level iteration in the threshold proof uses a separate bound with larger logarithmic powers."
+      "formalNote": "Lean derives (16) with the stated logarithmic powers from the good-probe bounds in (14), the exceptional energy estimate and the mean inequality in (15). The centered second moment comes from the truncated loss. The fixed-level iteration in the threshold proof uses a separate bound with larger logarithmic powers."
     },
     "lem:backward-path": {
-      "summary": "Working backwards from shift 1 at any late step gives an initial shift O(η). Every product of the energy multipliers stays bounded.",
-      "idea": "The backward choice matches consecutive one-step estimates. A telescoping product controls the squared shifts by ratios of remaining dimensions.",
+      "summary": "To estimate the shifted energy at a late step n with full weight q_n = 1, choose each preceding weight by the rule in Lemma 5.9. This deterministic path reaches the initial cone with q₀ = O(η). Along it, the squared weights sum to O(R_n log d), where R_n = δ_d − n, and every product of the error multipliers stays bounded. Thus early errors remain manageable after iteration.",
+      "idea": "Squaring one backward step contracts the weight by a factor at most R_ℓ/(R_ℓ + 1). These bounds telescope because R decreases by exactly one at each row. They give a bound of (R_n + 1)/R_ℓ for the next squared weight. Summing introduces a harmonic factor. Taking logarithms of the error multipliers introduces another factor 1/R_ℓ, and the resulting sum of inverse squares is small enough to keep the product bounded. The late range R_n ≤ 2d²η² gives the small starting weight.",
       "needs": [
         "lem:energy-transport"
       ],
@@ -1100,8 +1100,8 @@
       ]
     },
     "prop:shifted-energy-transport": {
-      "summary": "At every late step the expected energy at shift 1 is at most 2R + O(Rη/(log d)²) with high probability over the rows. This holds for both signs of both perturbations.",
-      "idea": "Follow the backward paths to a deterministic grid of terminal indices. Apply Chebyshev’s inequality on the grid. Nested cones make the uncentered energy nonincreasing, filling the gaps between grid points.",
+      "summary": "For a fixed trace level, with high probability over the rows we can control both signs of both polynomial perturbations at every late index n. At full second-probe weight, the expected shifted energy exceeds its reference 2R_n by at most C R_n η/(log d)², where R_n = δ_d − n. The factor η is essential because recovering a slope from the support estimate will require dividing by the perturbation size.",
+      "idea": "For one endpoint, follow Lemma 5.10 backward and apply Lemma 5.9 forward. The small initial weight and Hermite regression suppress the linear part of the initial perturbation. The deterministic errors sum within the target, and orthogonality controls the noise stopped at the width band boundary. A union bound over all endpoints would be too expensive. Instead choose a grid with spacing proportional to the remaining dimension. Nested cones make the uncentered energy decrease, so each grid point supplies the upper bound until the next one.",
       "needs": [
         "prop:width-band",
         "lem:backward-path",
@@ -1118,8 +1118,8 @@
       ]
     },
     "cor:small-slopes": {
-      "summary": "At every late step the expected support at the two signs of each polynomial perturbation is at most √δ (1 + Cη/(log d)²) + O(η).",
-      "idea": "Condition on the average of two probes. Hermite regression and Jensen’s inequality turn the energy estimates into four support bounds.",
+      "summary": "The four bounds from Proposition 5.11 concern energies of sums of two probes. The mixed traces require supports at perturbations of a single probe. For every late cone the corollary supplies just those four expected supports, using both signs of a shift of size η/(2√2) for i = 2 and η/4 for i = 3. They also serve in the comparison with the reserved rows.",
+      "idea": "Condition on the normalized sum (G + G′)/√2. By Lemma 5.6 the conditional mean of the degree-i perturbation in G′ is 2^(−i/2) times the same perturbation of the normalized sum. Jensen’s inequality for projection energy moves the conditional mean inside. Homogeneity supplies the remaining factor 1/√2 in the shift. Take square roots to bound the expected support and restore the omitted lower-degree terms at a cost O(η). The width band permits replacing the reference dimension by the actual one.",
       "needs": [
         "prop:shifted-energy-transport",
         "lem:hermite-regression",
@@ -1132,8 +1132,8 @@
       ]
     },
     "cor:verified-cut-inputs": {
-      "summary": "For any fixed finite set of levels, the one-cut hypotheses hold through m − r rows with high probability. The absolute errors in the conditional means sum to o(d).",
-      "idea": "Stop before the first cut whose hypotheses fail. The coefficient bounds are O(1) initially, O(η) in the middle and O(d²/(Dℓ(log d)²)) near the end. The last range costs one harmonic sum.",
+      "summary": "The conditional row formula of Lemma 4.2 now applies along the actual random cones. For any fixed finite set of levels in [3, 5], one can stop at the first failed estimate and still reach the end of the first block with high probability. Before stopping, deterministic bounds on the absolute conditional mean errors sum to o(d). This precision lets the explicit drift survive on the same scale as the random fluctuations.",
+      "idea": "Split the rows into three ranges. There are few enough initial cuts to tolerate bounded coefficient errors. Proposition 5.4 makes the middle errors O(η). Late in the block, Corollary 5.12 and Proposition 4.13 control the four mixed traces required by Corollary 4.12. Throughout the width band, replacing the current dimension in denominators by (m − ℓ)/2 makes the bounds deterministic. The late coefficient sum uses one logarithm, and the reserve keeps the sum of the inverse three-halves powers small.",
       "needs": [
         "lem:one-cut",
         "prop:width-band",
@@ -1152,8 +1152,8 @@
       ]
     },
     "lem:spectrum-local": {
-      "summary": "The realized loss of projection energy has bounded fourth moment up to the reserve. Away from the final rows, the energy along the fresh row is asymptotically quadratic on bounded intervals, and the loss differs in mean square by a vanishing amount from the square of the normalized row pairing.",
-      "idea": "Use the ray tail bound to control the minimizing parameter. Isotropy and Gaussian integration by parts show that the curvature along a random row concentrates at twice the dimension divided by d². Transfer this estimate to translated probes, integrate along the ray and minimize the resulting quadratic.",
+      "summary": "A single row has an especially simple effect in the interior, where the statistical dimension D remains comparable to d². Write p = √D/d and h for the pairing of the row normal with the projected probe, divided by √D. Along the line G + tA/d, the energy change is close in mean square to 2tph + t²p², including its derivative on bounded intervals. The full loss is close to h² in the interior. Its fourth moment stays bounded through the end of the first block.",
+      "idea": "The quadratic coefficient comes from the derivative of the projection in the row direction. Gaussian Poincaré concentration in the row brings this random curvature close to the normalized trace of the projection Jacobian. Two Gaussian integrations by parts compare that trace with the projection energy, which concentrates around D. Bounded translations of the probe preserve the estimate. Integrate the curvature along the line to recover the derivative and energy. The quadratic decreases by h² at its minimum, and the ray tail estimate controls the cost of looking beyond a bounded interval.",
       "needs": [
         "lem:one-cut",
         "lem:transform-tails",
@@ -1170,11 +1170,11 @@
         "EllipsoidFitting.CriticalCLT.CovarianceCut.joint_fourth",
         "EllipsoidFitting.CriticalCLT.PilotWidth.fresh_third"
       ],
-      "formalNote": "Lean deduces the squared-loss approximation from the line estimate with its derivative, fourth loss moment and escape bounds. The line estimate and fourth loss moment are inputs. Polarizing fourth moments then gives the loss covariance (5.4), immediately after this lemma. The scalar CLT uses a third moment of the dimension increment."
+      "formalNote": "The formal estimate takes the line approximation, its derivative bound, a fourth moment bound for the loss and escape estimates as inputs. It deduces the squared-loss approximation and uses polarization of fourth moments to derive the loss covariance (5.4). The scalar CLT also uses a third moment bound for the dimension increment."
     },
     "lem:spectrum-mixed": {
-      "summary": "For cones of statistical dimensions Dᵢ and Dⱼ, let q be the normalized projection overlap at probe correlation c. The mean product of the first loss and the second centered energy before the cut is 2cq√(Dⱼ/Dᵢ) up to a vanishing error in the interior of the shared rows. It stays bounded near the start.",
-      "idea": "Translate just the part containing the shifted old energy and use the mean ray expansion. On the original ray, integrate the product of the linearized speed and the quadratic energy difference. The two terms quadratic in the probe correlation cancel.",
+      "summary": "To update a covariance one needs the pairing of a fresh loss in cone i with the centered old energy in cone j. For probes of correlation c, the answer in the common interior is 2bq + o(1), where b = c√(D_j/D_i) and q is the expected inner product of their projections divided by √(D_iD_j). The estimate is uniform in c from 0 to 1 away from the initial time, and the pairing stays bounded near that time.",
+      "idea": "The old energy fluctuates on scale d, so the mean-square approximation of the loss alone lacks precision. Along each ray, split the second energy into its value after the correlated shift and the change back to its original value. Translating the first part gives the ray integral. Gaussian regression and radial homogeneity turn its centered length correction into b²/2. For the change along the original ray, Lemma 5.14 approximates both speed and energy difference by quadratics or their derivatives. Integrating gives 2bq − b²/2. The two b² terms cancel.",
       "needs": [
         "lem:ray-transform",
         "lem:integrated-correction",
@@ -1197,7 +1197,7 @@
         "EllipsoidFitting.CriticalCLT.CovarianceCut.rayDifference_second",
         "EllipsoidFitting.CriticalCLT.CovarianceCut.originalPair_tail"
       ],
-      "formalNote": "Lean derives (17) uniformly in the probe correlation, including both endpoints. The proof uses the single-system geometry, line approximation, ray expansion (5.3), exceptional-probe bound and escape estimates. The initial interval has a separate finite bound."
+      "formalNote": "Lean derives (17) uniformly in the probe correlation, including the endpoints. Its inputs describe each cone separately and include the line approximation, the ray expansion (5.3), and bounds for exceptional probes and escape. A separate estimate bounds the pairing before the interior expansion applies."
     },
     "prop:covariance-transport": {
       "lean": [
@@ -1246,13 +1246,13 @@
         "cor:projection-concentration",
         "prop:gaussian-functional-inequalities"
       ],
-      "idea": "Total covariance restores the covariance of the losses averaged over the probes. For a difference of two systems, the variance sum has drift −4(1 − q)² up to vanishing error, where q is the normalized overlap with a common probe. Nonnegativity forces the accumulated variance of the centered difference to be negligible.",
-      "summary": "For one system the accumulated conditional variance of the row losses divided by d² equals the scaled initial energy variance minus 2ρ up to vanishing error. Two systems with the same leading dimension ρd² and initial energy difference of variance o(d²) have the same centered fluctuation on scale d. For nested initial cones it suffices that their dimension gap be o(d²).",
-      "formalNote": "The drift in (18) follows from (5.4) and both orders of (17). Lean derives those estimates from separate inputs for each system. The martingale and endpoint results also need moment, stopping and tail estimates. At level four the threshold proof uses two probe frequencies and Gaussian Poincaré. For fixed levels in [3, 5], agreement with level four follows by coupling the dimensions."
+      "idea": "Add the remaining probe covariance to the accumulated conditional covariance of the losses, then divide by d². At each fixed probe correlation the martingale term is negligible uniformly on compact time intervals before either endpoint. Lemma 5.14 and Lemma 5.15 evaluate the drift from one loss covariance and two mixed pairings. On the diagonal it costs two units per cut before scaling. For two systems with equal limiting row fractions, the corresponding drift for the variance of their difference is −4(1 − q)² to leading order, where q is their normalized projection overlap. Nonnegativity bounds the accumulated variance of that difference.",
+      "summary": "Where does the variance go as we cut a cone? By the end of the first block, the accumulated conditional variance of the losses equals the initial probe variance minus two units per cut, up to o_P(d²). The comparison also works across two systems on shared rows. If their limiting row fractions agree and the initial energy difference under a common probe has variance o(d²), their centered loss sums differ by o_P(d). This is why different trace levels can share a single Gaussian fluctuation.",
+      "formalNote": "Lean combines (5.4) with the two orders of (17) to derive the drift in (18). Moment bounds and control of stopping and the final cuts enter the martingale and endpoint arguments. At level 4 the CLT proof recovers the variance from two probe frequencies and Gaussian Poincaré. For each fixed level in [3, 5] it also couples the dimension process to the one at level 4."
     },
     "prop:level-coupling": {
-      "summary": "For fixed |θ| ≤ 1, after m − r rows the capped dimension at level 4 + θ minus that at 4, divided by d, converges in probability to −4θ²/(9π²).",
-      "idea": "Subtract the telescoping identities for the two capped levels on the same rows. Their starting dimensions agree and the covariance estimate makes the centered losses cancel on scale d. The accumulated drifts differ by the quadratic penalty.",
+      "summary": "Run the first block twice on the same rows, at level 4 and at a fixed level 4 + θ with |θ| ≤ 1. The second capped cone has 4dθ²/(9π²) less statistical dimension to leading order, with error o_P(d). Thus the random surplus at level 4 also describes the two neighboring levels used to exclude a fit on a deficit.",
+      "idea": "Both processes start from the same capped cone. Corollary 5.13 provides the estimates needed to stop them together with negligible probability of stopping early. Proposition 5.16 with identical probes makes the difference of their centered loss sums negligible on scale d. Subtract the accumulated conditional means. The level-independent drift cancels, and the extra quadratic cost at 4 + θ enters with a minus sign because each loss reduces the dimension left for the reserve.",
       "needs": [
         "cor:verified-cut-inputs",
         "prop:covariance-transport",
@@ -1272,11 +1272,11 @@
         "Ellipsoid/CLT/joint_second.lean",
         "Ellipsoid/CLT/joint_loss.lean"
       ],
-      "formalNote": "For each fixed |θ| ≤ 1, Lean derives the dimension difference on the same rows and the resulting uncapped surplus law. The argument uses a midpoint projection and a comparison of ray speeds."
+      "formalNote": "For each fixed |θ| ≤ 1, Lean runs both dimension processes on the same rows. The projection at the midpoint level controls how far apart the endpoint projections can be. Comparing the speeds along the two rays then bounds the random part of the dimension difference and gives the unrestricted surplus law."
     },
     "prop:cap-removal": {
-      "summary": "At each fixed level, the largest gain in statistical dimension from removing the cap over the first m − r cuts is o(d) in probability.",
-      "idea": "The dimension gap starts exponentially small and stays nonnegative. Up to the first crossing of a fixed fraction of d the two mean losses agree to summable error. The expected gap at the stop is o(d), so a crossing is unlikely.",
+      "summary": "The spectral cap restricts the possible ellipsoids, so a deficit for capped matrices alone could leave room for an unrestricted fit. At each fixed trace level in [3, 5], removing the cap adds only o_P(d) statistical dimension, uniformly through the first block. This lets the deficit argument use the same fluctuation and level penalty established for the capped cones.",
+      "idea": "The dimension gap starts exponentially small and is always nonnegative by inclusion. Stop at its first crossing of εd or when a required estimate fails. Until then Lemma 5.21 gives the same leading conditional mean loss for the unrestricted cone as for the capped cone. The absolute errors sum to o(d), so telescoping the stopped gap in expectation gives o(d). Markov’s inequality makes a crossing unlikely. This uses only nonnegativity at the stop and allows the gap to move in either direction along the way.",
       "needs": [
         "lem:unrestricted-transfer",
         "cor:verified-cut-inputs",
@@ -1289,11 +1289,11 @@
         "EllipsoidFitting.CriticalCLT.Level.free_surplus_coupling",
         "EllipsoidFitting.CriticalCLT.Level.free_surplus_tails"
       ],
-      "formalNote": "Lean controls every first-block cut for each fixed a in [3,5]. The paper states the estimate for any fixed level."
+      "formalNote": "The formal result controls the gain from removing the cap simultaneously at every cut of the first block, for each fixed a in [3, 5]. This interval covers the levels used in the formal exclusion argument. The manuscript allows any fixed level."
     },
     "lem:nearby-capped-witness": {
-      "summary": "While the dimension gap is at most d, the squared distance from the unrestricted shifted direction to a capped direction is O((d/R) log d + qη) with high probability.",
-      "idea": "Concentration bounds the gap between the two supports, and the projection inequality turns a support gap into a distance between unit directions.",
+      "summary": "Suppose the capped cone is in the width band and removing the cap adds at most d to its statistical dimension. For the unrestricted cone, project a probe with the signed polynomial perturbation of size qη. Its normalized projection is close to the capped direction obtained from the unperturbed two-probe sum. The squared Frobenius distance is O((log d)d/δ̂ + qη), where δ̂ is the unrestricted dimension. For each fixed perturbation this bound fails with conditional probe probability O(d^(−18)). Setting q = 0 gives a sharper comparison for ordinary probes.",
+      "idea": "The small dimension gap and concentration put the two unperturbed support values close together. Lemma 5.1 bounds the effect of the shift uniformly over the larger cone, so the capped optimizer remains nearly optimal there after the shift. By the projection inequality its pairing with the shifted probe is at most the unrestricted support times the inner product of the two unit directions. Dividing the support deficit by the unrestricted support therefore bounds half their squared distance.",
       "needs": [
         "lem:directional-traces",
         "lem:shifted-energy-band",
@@ -1307,8 +1307,8 @@
       ]
     },
     "lem:schatten-word-control": {
-      "summary": "If a unit matrix lies within distance e of a capped direction, its third and fourth absolute trace moments are O(1/√d + e³) and O(1/d + e⁴).",
-      "idea": "Use Schatten norms for the first few projected factors of each matrix product. This controls the log determinant even with a large top eigenvalue.",
+      "summary": "An unrestricted maximizing direction can have a few larger eigenvalues than a capped one. If their Frobenius distance is at most e, its absolute cubic and quartic traces are still bounded by C(d^(−1/2) + e³) and C(d^(−1) + e⁴). These powers of e allow the log determinant calculation to survive removing the cap, including at the shifted probes where the distance estimate is weakest.",
+      "idea": "Use the triangle inequality for Schatten norms, bounding the capped contribution by its operator and Frobenius norms and the difference by e. In a trace of an ordered product, use Schatten Hölder on up to four occurrences of the unrestricted direction. Any extra occurrences cost its operator norm, at most C/√d + e. Terms with zero or one occurrence retain the cancellations from Lemma 4.6. Summing the resulting geometric bounds controls the terms from degree four onward, while the cubic remains odd in the ray sign.",
       "needs": [
         "lem:log-determinant"
       ],
@@ -1319,8 +1319,8 @@
       ]
     },
     "lem:unrestricted-transfer": {
-      "summary": "Before stopping, the unrestricted cone retains the late energy and shifted support bounds. Its mean loss has the same drift 1 + 2𝔡(a)/d with errors summable on the scale d.",
-      "idea": "Use a nearby capped direction to control the third and fourth moments. Repeat the energy estimate on the grid, then set the shift to zero to bound each coefficient in the mean loss calculation.",
+      "summary": "Until the dimension gap exceeds d or a required capped estimate fails, the unrestricted process obeys the same useful estimates. With high probability the four shifted support bounds hold at every late step before stopping. For the ordinary probe, assuming those bounds at late steps, the conditional mean row loss has the same drift as in Lemma 4.2 with summable errors on scale d. This supplies the comparison needed to remove the cap.",
+      "idea": "For shifted probes, Lemma 5.19 and Lemma 5.20 make the extra error depend on the fourth power of the distance to a capped direction. It fits the error in Lemma 5.9, so the same backward paths and grid yield the four support bounds. With no shift the directions are closer. Initially and in the middle one can transfer the polynomial coefficients directly. Late in the process, transfer the two traces with two projected factors by Frobenius distance, recover the one-factor traces from shifted supports and bound higher powers by Schatten norms.",
       "needs": [
         "lem:nearby-capped-witness",
         "lem:schatten-word-control",
@@ -1339,8 +1339,8 @@
       ]
     },
     "prop:spectral-support-comparison": {
-      "summary": "For signed unit weights with √d‖w‖∞ ≤ B, a cubic polynomial of a GOE probe approximates the mean support of the traceless sum. The error is at most C(B⁷ᐟ³ + B log(1/B)|ω₃|) times the mean support at the original GOE probe.",
-      "idea": "Average over rotations to control changes in support by the operator norm. Polynomial corrections cancel the leading conditional derivative until cos t = B²ᐟ³. Convexity controls the last part of the path.",
+      "summary": "How accurately can a GOE probe replace a signed sum of centered rank-one measurements? For deterministic unit weights w with √d‖w‖∞ ≤ B and 1/d ≤ B ≤ b₀ for a small constant b₀, add quadratic and cubic corrections to the rescaled probe. For every compact test set, the resulting error in expected support after removing the trace is at most C(B^(7/3) + B log(1/B)|ω₃|) times its GOE mean support. Here ω₃ = √d ∑ᵢ wᵢ³ preserves the effect of the signs.",
+      "idea": "Average the support over orthogonal conjugations. Lemma 5.2 then bounds changes in this average by the operator norm of the perturbation times the original Gaussian width. Along the path from the GOE probe to the signed sum, choose the coefficients of the two corrections to cancel the leading derivatives in Lemma 6.2. Stop this calculation at cos t = B^(2/3). Beyond that point, convexity controls the remaining change in support. The cutoff balances the two errors at order B^(7/3).",
       "needs": [
         "lem:invariant-support-order",
         "lem:signed-velocity"
@@ -1359,24 +1359,24 @@
         "Ellipsoid/CLT/empirical_sample.lean",
         "Ellipsoid/CLT/transport_outward.lean"
       ],
-      "formalNote": "The Lean proof compares spectral laws and transports ordered eigenvalues. The manuscript interpolates expected support directly."
+      "formalNote": "The manuscript interpolates the expected support of the signed sum. The related Lean proof compares the spectral distributions and transports their ordered eigenvalues. Both arguments need enough accuracy to distinguish a surplus from a deficit on the scale d."
     },
     "lem:signed-velocity": {
       "lean": [],
       "sources": [
         "Ellipsoid/CLT/transport_expansion.lean"
       ],
-      "summary": "Given Hₜ, the leading terms of its conditional mean derivative are s²cω₃(Hₜ² − I) and s³cω₄(Hₜ³ − 2Hₜ), with s = sin t and c = cos t. The operator norm error is O(|ω₃|B/c + B³/c²) in each fixed Lᵖ.",
-      "idea": "Integrate by parts repeatedly in the Gaussian rows and the independent probe. Each extra power of a weight reduces the remainder. A net of quadratic forms gives the operator norm estimates.",
+      "summary": "Let Hₜ = cH + sW, where H is a rescaled GOE probe, W is the rescaled signed sum, c = cos t and s = sin t. To differentiate expected support we only need the mean velocity given Hₜ. Its leading terms are s²cω₃(Hₜ² − I) and s³cω₄(Hₜ³ − 2Hₜ). The normalized third and fourth weight sums ω₃ and ω₄ thus determine the two corrections in Proposition 6.1.",
+      "idea": "Test the conditional expectation against a smooth function of Hₜ. Integration by parts in one row differentiates the test function and brings down another power of that row’s weight. A second integration by parts transfers the derivative to the GOE probe. Three repetitions cancel the contribution of the second moment and expose two matrix polynomials. A net of unit vectors controls the remaining weighted sums in operator norm. For c > 0 the error is O(|ω₃|B/c + B³/c²) in each fixed Lᵖ, where B bounds √d‖w‖∞.",
       "needs": [
         "lem:quadratic-forms",
         "cor:goe-norm"
       ],
-      "formalNote": "The related formal expansion obtains the polynomial corrections by spectral transport. The conditional derivative belongs to the interpolation proof in the manuscript."
+      "formalNote": "The conditional derivative here belongs to the manuscript’s interpolation proof. The linked source files give the related formal calculation of the polynomial corrections by transporting eigenvalues."
     },
     "lem:trace-localization": {
-      "summary": "With high probability every positive semidefinite unit matrix that nearly fits the exposed rows has trace divided by √d within ε of 4√2/(3π). The tolerance can shrink as any fixed inverse power of log d.",
-      "idea": "A direction with nearly maximal Gaussian support must be close to the normalized positive part of the probe. Directions with the wrong trace therefore have too little width to survive the exposed equations.",
+      "summary": "After the first block of m − r rows, consider any positive semidefinite X of Frobenius norm one whose quadratic measurement differs from tr X by at most 10 tr X/d on each exposed row. With high probability every such X has tr X/√d within ε of 4√2/(3π). Here m = d²/4 + O(d), and ε can shrink as any fixed inverse power of log d. The tolerance covers several trace levels at once.",
+      "idea": "The positive part G₊ of a GOE probe points in the direction that maximizes its pairing with a positive semidefinite unit matrix. Corollary 3.1 locates the norm and trace of 2G₊/d. A matrix with the wrong trace must stay a definite distance from this direction, losing order dε² in the pairing. That loss pushes the Gaussian width of the exceptional set below √(m − r). Theorem 3.12 then forces a measurement error larger than any near-fit allows.",
       "needs": [
         "cor:quantile-control",
         "thm:rank-one-escape"
@@ -1390,8 +1390,8 @@
       ]
     },
     "cor:direction-diameter": {
-      "summary": "All unit directions in the near-fit cone lie within O(√ε) of each other. This covers the capped reference and the unrestricted slices at every offset with |θ| ≤ 1.",
-      "idea": "The normalized midpoint of two directions satisfies the same trace bounds. Its unnormalized length must be near one, so the two directions must be close.",
+      "summary": "The near-fits from Lemma 6.3 also lie close together in Frobenius norm. Any two unit directions are within O(√ε), even when one belongs to the capped cone at level 4 and the other to an unrestricted cone at any level 4 + θ with |θ| ≤ 1. Translating by one reference direction therefore leaves a small set on which support concentrates uniformly over the reserved weights.",
+      "idea": "Take the midpoint of the two unit matrices. The near-fit inequalities survive averaging and positive rescaling, so the normalized midpoint obeys the same trace bound as both endpoints. Linearity of the trace gives a lower bound on the midpoint’s trace before normalization. Comparing the two bounds shows its norm is at least 1 − O(ε). The parallelogram identity turns that small loss of length into the squared distance bound.",
       "needs": [
         "lem:trace-localization"
       ],
@@ -1402,8 +1402,8 @@
       ]
     },
     "lem:shifted-support": {
-      "summary": "Four shifted supports give a lower bound for the mean support of the perturbed GOE probe. When both moment corrections are O(h), it agrees with √δ to relative error o(h).",
-      "idea": "Interpolate the expected support at the four perturbations with the value at zero. Reflect along a line through zero for the lower bound.",
+      "summary": "Fix a first-block history satisfying the four shifted support bounds, with statistical dimension δ ∼ r. Consider the support of the translated unit directions together with zero, evaluated at the traceless part of the perturbed GOE probe in Proposition 6.1. For |ω₃| + ω₄ ≤ b₀ its mean is at least √δ up to relative loss O((|ω₃| + ω₄)/(log d)²) and an additive O(1). If the corrections are O(h), with h = d/r, the mean is √δ[1 + o(h)] + O(1).",
+      "idea": "The trace of the probe and its pairing with the fixed reference direction cost only O(1) in expectation. After removing these terms, mean support is convex in the two polynomial coefficients. Corollary 5.12 or Lemma 5.21 gives upper bounds at the positive and negative ends of each coordinate axis. Interpolate them with the unperturbed value for an upper bound near zero. For a lower bound, extend the line through zero to the opposite side and apply convexity there. This direction of the argument works even outside the interpolation region.",
       "needs": [
         "cor:small-slopes",
         "lem:unrestricted-transfer",
@@ -1420,8 +1420,8 @@
       ]
     },
     "cor:deterministic-weight-mean": {
-      "summary": "For each fixed unit y with √d‖y‖∞ ≤ B, mean support on the translated capped directions is at least √D b(y), where 1 − b(y) = C(B⁷ᐟ³ + (|ω₃| + ω₄)/(log d)²).",
-      "idea": "Reverse the weights to match the residual sign and bound the scalar shift. Apply the support comparison and the shifted support bounds, using B log(1/B) ≤ 1/(log d)².",
+      "summary": "For a positive surplus, Proposition 2.4 needs a lower bound on expected support for every fixed unit vector y with √d‖y‖∞ ≤ B = 8√(d/r)(log d)^(3/2). On first-block histories satisfying Lemma 6.5 and Corollary 6.4, the reserved rows give at least √D b(y), where D is the capped statistical dimension at level 4. The relative loss 1 − b(y) is controlled by B^(7/3) and the normalized third and fourth weight sums divided by (log d)².",
+      "idea": "Reverse the weights to match the sign of the residual used in the fit test. This changes the sign of the third weight sum and preserves the fourth. The level-four correction adds a scalar matrix whose Frobenius norm is O(√(r/d)). Apply Proposition 6.1 and then Lemma 6.5. Since D is asymptotic to r, the allowed B^(7/3)√D error absorbs both the scalar correction and the bounded cost of removing the trace.",
       "needs": [
         "prop:spectral-support-comparison",
         "lem:shifted-support",
@@ -1435,8 +1435,8 @@
       ]
     },
     "cor:reserved-block-score": {
-      "summary": "Using weights computed from the same rows, the support at each fixed |θ| ≤ 1 equals √(rδ) up to o(d) in probability, where δ is the unrestricted statistical dimension at 4 + θ. This gives r + (d/2)(Z_d − 4θ²/(9π²)) to the same accuracy.",
-      "idea": "Uniform concentration allows substitution of the normalized reference measurements into the fixed-weight estimate. Their small moments control the comparison error. Couple nearby levels, remove the cap and expand the square root using the width bound.",
+      "summary": "Give each reserved row a weight equal to the negative of its own centered measurement of a reference direction S chosen from the first block. Fix |θ| ≤ 1. Consider zero together with all differences X − S for unrestricted Frobenius-unit directions X at level 4 + θ. The support of this set at the weighted measurement sum is r + (d/2)(Z_d − 4θ²/(9π²)) + o_P(d), where Z_d = (Dₘ₀(4) − r)/d. This quadratic loss favors level 4.",
+      "idea": "Fix an admissible first block and compute the mean support for deterministic weights using an independent copy of the reserved rows. Lemma 2.5 puts the normalized reference measurements in the range of the comparison. Simultaneous concentration lets us substitute those random weights despite their dependence on the rows. Restoring their length gives √(rδ) + o_P(d), with δ the unrestricted statistical dimension. Finally include the randomness of the first block. Proposition 5.17 and Proposition 5.18 identify δ, and expanding the square root gives the factor 1/2.",
       "needs": [
         "prop:uniform-support",
         "lem:reference-cost",
@@ -1457,7 +1457,7 @@
         "Ellipsoid/CLT/score_support.lean",
         "Ellipsoid/CLT/score_mean.lean"
       ],
-      "formalNote": "The Lean proof starts with independent Gaussian weights and transfers the estimate by interpolation. Uniform concentration in the manuscript allows the weights to depend directly on their own rows."
+      "formalNote": "Lean first bounds the score for Gaussian weights independent of the rows. Interpolation controls the cost of replacing them by weights computed from those same rows. The manuscript uses a uniform concentration bound that permits this dependence directly."
     },
     "lem:martingale-limit": {
       "lean": [
@@ -1483,13 +1483,13 @@
         "prop:covariance-transport",
         "lem:spectrum-local"
       ],
-      "idea": "For any fixed linear combination, compensate the exponential of the martingale by its predictable variance. The bounded third moments make the Taylor errors summable. Telescope the mean losses on survival to obtain the surplus.",
-      "summary": "The centered row losses divided by d converge jointly to a Gaussian vector when the accumulated conditional covariances converge to a deterministic matrix. Systems with the same leading dimension and negligible initial energy difference variance share one Gaussian fluctuation.",
-      "formalNote": "The threshold proof applies the scalar theorem to the actual dimension losses. Lean verifies the Taylor error bounds, convergence of the predictable variance and survival. The joint theorem and common surplus formula are also checked, with agreement of the centered sums supplied as a hypothesis for the latter."
+      "idea": "Take any linear combination of the sums. At each step, correct its characteristic function by the exponential factor that cancels the conditional variance term in the Taylor expansion. The remaining error is O(d⁻³) per row, so even O(d²) rows contribute a vanishing error. Removing the correction gives the Gaussian characteristic function. In the common case Proposition 5.16 shows that the centered sums agree up to a term tending to zero in probability. Summing the dimension losses restores the deterministic terms in each surplus.",
+      "summary": "For each of finitely many systems, add the predicted loss minus the actual loss at each cut up to its stopping time and divide by d. Under the hypotheses of Section 5.7, convergence in probability of the summed conditional covariances to a deterministic matrix Γ gives a centered Gaussian limit with covariance Γ. Systems with the same leading dimension ρd² and initial energy differences of variance o(d²) under a common probe share one fluctuation. Their surpluses then differ only through the initial sizes, row counts and accumulated drifts, up to vanishing errors.",
+      "formalNote": "The threshold proof applies the scalar limit to the actual dimension losses. Lean checks the Taylor errors, the predictable variance limit and the probability of reaching the end of the first block. The joint Gaussian limit and the common surplus formula are checked separately. The latter takes agreement of the centered sums as a hypothesis."
     },
     "thm:joint-thresholds": {
-      "summary": "For levels 4 + bᵀu with uniformly bounded row coefficients, the threshold drops from N_d by d times the quadratic penalty in (8.2), up to an error negligible compared with d in probability. This holds uniformly over compact parameter sets, with or without the cap. Every finite list of corrected thresholds shares one Gaussian fluctuation.",
-      "idea": "Use one random ordering to compare the dimensions at a finite grid of sample sizes. The sign tests bracket every prescribed threshold and the original threshold using the same level-four surplus. Subtraction cancels that surplus. The limit law for N_d then gives the joint limit.",
+      "summary": "Prescribe levels 4 + bᵢᵀu on the same sample, with uniformly bounded coefficients bᵢ. With or without the spectral cap, the last feasible sample size is N_d − d q_d(u) + o_P(d), uniformly on compact parameter sets. Here N_d is the original fitting threshold and q_d is 16/(9π²d²) times the sum of squared level changes over the first ⌊d²/4⌋ rows. After correction, every fixed finite list of thresholds, centered at d²/4 and scaled by d, shares one Gaussian limit with mean 1/4 − κ and variance σ². The penalties need not converge.",
+      "idea": "Take a finite grid of sample sizes spaced by a small fraction of d. Lemma 8.2 and Lemma 8.3 locate each prescribed threshold between grid points on opposite sides of a common surplus minus its penalty. Proposition 2.6 and Proposition 2.9 bracket N_d using the same surplus. Tightness lets us cover all the predicted crossings with a sufficiently large grid. Subtraction cancels the common fluctuation, and refining the grid proves uniformity. Theorem 1.1 then gives the joint law. Conditioning also allows bounded random coefficients independent of the sample.",
       "needs": [
         "lem:joint-dimension",
         "lem:joint-signs",
@@ -1505,8 +1505,8 @@
       }
     },
     "lem:joint-dimension": {
-      "summary": "At ⌊d²/4⌋ + ⌊td⌋ rows, the dimension surplus for a fixed parameter equals the level-four surplus at ⌊d²/4⌋ minus t and the quadratic penalty, up to an error vanishing in probability. Removing the cap gives the same answer.",
-      "idea": "Condition on the row priorities and apply the common fluctuation formula to the perturbed levels and the constant level 4. The linear terms in the drift vanish, and the average of the quadratic terms gives the penalty. Transfer the estimate through cap removal.",
+      "summary": "Write n⋆ = ⌊d²/4⌋ and take m = n⋆ + ⌊td⌋. After reserving r of these rows, subtract r from the statistical dimension of the cone left by the others and divide by d. For fixed t and u, the result is Z_d(n⋆) − t − q_d(u) + o_P(1), with or without the cap. Here Z_d(n⋆) is the corresponding level-four surplus. This separates the cost of adding rows from the cost of prescribing their levels.",
+      "idea": "Assign independent uniform priorities to the rows. Reserving the r lowest priorities at each size gives a uniform reserve and nested first blocks. Conditional on the priorities the rows remain independent Gaussians. Lemma 7.1 gives a common centered fluctuation because all parameters start from the same cone. Subtracting cancels this term. The drift has no linear term about level 4, and the squared deviations sum to q_d(u). The priority ordering changes only o(d²) bounded summands. The argument of Proposition 5.18 then removes the cap.",
       "needs": [
         "lem:martingale-limit",
         "lem:initial-cap",
@@ -1523,8 +1523,8 @@
       "lean": []
     },
     "lem:joint-signs": {
-      "summary": "At a fixed displacement td from ⌊d²/4⌋, subtract the quadratic penalty from the level-four surplus divided by d. With high probability a value above ε gives a capped fit and a value below −ε excludes every PSD fit, simultaneously over the compact parameter set.",
-      "idea": "At the vertices of a finite grid, complete fits using level-four columns and restore the prescribed levels in the final pairing. Interpolate trace-one fits inside each cell. For exclusion use the same weights everywhere. Reflect a parameter across a nearby vertex and use concavity to bound its score from above.",
+      "summary": "Fix a sample size m = ⌊d²/4⌋ + ⌊td⌋ and a positive margin ε. Let z_m(u) be the level-four surplus Z_d(m) minus the quadratic penalty q_d(u). With high probability both tests hold simultaneously throughout a compact parameter set. Where z_m(u) > ε there is a capped fit. Where z_m(u) < −ε no nonzero positive semidefinite matrix satisfies the prescribed equations at u, even without the cap. This turns a comparison at fixed parameters into a uniform feasibility test.",
+      "idea": "At grid vertices, use the level-four support estimate and restore the prescribed row levels in the last pairing. The correction is smaller than the positive margin. Convex combinations of trace-one solutions then give exact capped fits throughout a cell. For exclusion, use a single reference direction to choose the same reserved weights for every u. The best weighted residual is concave in u and must be nonnegative for a fit. Reflecting u across a nearby vertex converts lower bounds from interpolation into the upper bound needed to rule out a fit.",
       "needs": [
         "lem:joint-dimension",
         "cor:direction-diameter",
@@ -1540,8 +1540,8 @@
       "lean": []
     },
     "prop:gaussian-functional-inequalities": {
-      "summary": "For a standard Gaussian vector Z, the variance of f(Z) is at most the mean squared norm of its gradient. If f is L-Lipschitz, either tail at distance t from the mean is at most exp(−t²/(2L²)).",
-      "idea": "Apply the concentration bound to f and −f for the two tails. In the space of symmetric matrices, use Frobenius coordinates for the GOE probe.",
+      "summary": "How much can a function of a standard Gaussian vector Z fluctuate? For a locally Lipschitz function f with f and its gradient square integrable, the Gaussian Poincaré inequality bounds Var f(Z) by the mean squared length of the gradient. If f is globally L-Lipschitz with L > 0, the probability of a deviation of size t > 0 in either specified direction is at most exp(−t²/(2L²)).",
+      "idea": "For a projection onto a cone, the length is 1-Lipschitz and the squared length has a gradient that grows with the projection. This is why Corollary A.2 uses concentration for the length and Poincaré for the energy. Both estimates apply to a GOE probe by taking coordinates in an orthonormal basis for the Frobenius inner product.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -1554,8 +1554,8 @@
       }
     },
     "cor:projection-concentration": {
-      "summary": "For a closed convex cone K of statistical dimension δ, the projection energy has gradient twice the projection and variance at most 4δ. The mean projection length lies between √(max(δ − 1, 0)) and √δ.",
-      "idea": "Projection is nonexpansive, so the variance of the projection length is at most one. Its second moment is δ.",
+      "summary": "Project a standard Gaussian vector Z onto a closed convex cone K. Its squared projection length Q_K(Z) has mean δ, the statistical dimension of K, and variance at most 4δ. The mean length lies between √(max(δ − 1, 0)) and √δ. In particular, squaring the mean length recovers the statistical dimension to within one unit.",
+      "idea": "Projection cannot increase distances, so the length is 1-Lipschitz and has variance at most one by Proposition A.1. Subtracting this variance from δ gives the square of the mean length. For the energy, the gradient at Z is twice the projection itself. Its mean squared norm is therefore 4δ. These two estimates let us pass between the statistical dimension tracked along the cuts and the lengths used in support comparisons.",
       "needs": [
         "prop:gaussian-functional-inequalities"
       ],
@@ -1573,8 +1573,8 @@
       }
     },
     "lem:quadratic-forms": {
-      "summary": "For a standard Gaussian vector Z and a fixed symmetric matrix M, the centered quadratic form ZᵀMZ − tr M has variance twice the squared Frobenius norm of M. The Frobenius norm controls moderate deviations and the operator norm controls larger ones.",
-      "idea": "Apply the tail estimate conditionally when M depends on data independent of Z. Integration gives fixed moments at the Frobenius scale.",
+      "summary": "For a fixed nonzero symmetric matrix M and a standard Gaussian vector Z, the centered quadratic form ZᵀMZ − tr M has variance 2‖M‖_F². Two features of the spectrum govern its tails. The sum of squared eigenvalues sets the scale of moderate fluctuations, while the largest absolute eigenvalue controls the exponential decay for large deviations.",
+      "idea": "After diagonalizing M, the centered form is a sum of independent centered squares weighted by the eigenvalues. This gives the variance directly. Integrating the Hanson–Wright tail bounds every fixed absolute moment of order p ≥ 1 by a constant times the pth power of the Frobenius norm. In a cut we can first fix the earlier rows and an independent probe, then apply this bound to the fresh row.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -1586,8 +1586,8 @@
       }
     },
     "cor:goe-norm": {
-      "summary": "For a GOE matrix G, put H = √(2/d) G. Its expected largest eigenvalue is at most 2, and the probability that its operator norm exceeds 2 + t is at most 2 exp(−dt²/4) for t > 0.",
-      "idea": "Davidson and Szarek use the normalization of H. Apply their upper tail to both H and −H.",
+      "summary": "Write H = √(2/d) G for a GOE matrix G in the paper’s normalization. The expected largest eigenvalue of H is at most 2. For every t > 0, the probability that any eigenvalue lies outside [−2 − t, 2 + t] is at most 2 exp(−dt²/4).",
+      "idea": "The factor √(2/d) gives the off-diagonal entries variance 1/d, matching the normalization in Davidson and Szarek. Apply their upper bound to H and −H to control both ends of the spectrum. In the original scale this bounds the largest eigenvalue of the positive part of G, one of the estimates used to show that imposing the initial spectral cap costs very little.",
       "needs": [],
       "lean": [],
       "sources": [
@@ -1599,8 +1599,8 @@
       }
     },
     "thm:spectrum-bulk": {
-      "summary": "At N_d − ⌊td⌋ rows for fixed t ≥ 0, the spectra of dX and dX/tr X approach the positive part of a semicircle variable scaled to mean one. Convergence in quadratic Wasserstein distance is uniform over all fits and faster than any inverse power of log d. Half the limiting mass is at zero, the second moment is 9π²/32, and the top half eigenspaces agree up to vanishing normalized Frobenius error.",
-      "idea": "First bound the trace levels by comparing thresholds at nearby sample sizes. A direction with an atypical spectrum stays far from the positive part of a GOE probe, losing enough width for escape to exclude it. Apply the common second moment to two fits and their midpoint, then approximate the spectral projectors by continuous ramps.",
+      "summary": "Remove ⌊td⌋ rows from the fitting threshold N_d, with t ≥ 0 fixed. Even if we choose a fit X after seeing the whole sample, both dX and S_X = dX/tr X have the same limiting spectral law. Take the positive part of a semicircle variable and scale it to have mean one. Half the mass sits at zero and the second moment is 9π²/32. Uniformly over all fits, the quadratic Wasserstein error vanishes in probability faster than any fixed inverse power of log d.",
+      "idea": "Theorem 8.1 confines every fit’s trace to 1 + O(1/d) with high probability. By Lemma B.5, a unit direction with atypical eigenvalues stays far from the rescaled positive part of a GOE probe. Its pairing with the probe drops enough for Theorem 3.12 to exclude all such directions at once. The common second moment also applies to the midpoint of two normalized fits, so their squared Frobenius distance is o_P(d). Approximating the projector onto the largest ⌊d/2⌋ eigenvalues by a continuous ramp gives the same distance bound for these projectors.",
       "needs": [
         "thm:joint-thresholds",
         "thm:main",
@@ -1614,8 +1614,8 @@
       }
     },
     "thm:spectrum-rank": {
-      "summary": "At N_d − ⌊td⌋ rows, all ranks from the minimum through d occur. The minimum rank and the ranks at either trace endpoint are asymptotic to d/2 in probability. Every fit maximizing the smallest eigenvalue has a positive minimum with multiplicity asymptotic to d/2.",
-      "idea": "Condition on the row directions. Sard’s theorem and the implicit function theorem let one replace zero eigenvalues by arbitrary small nonnegative values. Supporting functionals yield positive dual matrices whose ranges lie in the kernel at a trace endpoint or in the minimum eigenspace at an optimum. Combine the dual rank bound with the bulk law and the size of the optimal minimum.",
+      "summary": "Which of the small eigenvalues in Theorem B.1 can be exactly zero? At N_d − ⌊td⌋ rows for fixed t ≥ 0, the minimum attainable rank and the ranks at both trace extremes are d/2 + o_P(d). Almost surely every integer rank from the minimum to d occurs. Every fit maximizing the smallest eigenvalue is positive definite, and that eigenvalue has multiplicity d/2 + o_P(d) uniformly over the optimizers.",
+      "idea": "Condition on the row directions. The inverse squared lengths have a density, so Sard’s theorem gives a regular value on every fixed-rank manifold, simultaneously for all sample sizes. The implicit function theorem now lets us replace the zero eigenvalues by arbitrary sufficiently small nonnegative values. A supporting functional at a trace extreme gives a positive semidefinite matrix whose range lies in the kernel. For the optimal minimum, its range lies in the minimum eigenspace. The scale from Theorem B.3 lets us use Lemma B.6 in this second case too. Theorem B.1 supplies the opposite bounds.",
       "needs": [
         "thm:spectrum-bulk",
         "lem:spectrum-dual",
@@ -1628,8 +1628,8 @@
       }
     },
     "thm:spectrum-edges": {
-      "summary": "After removing ⌊td⌋ rows from N_d, the best minimum eigenvalue multiplied by d² tends to 9π²t/16. For t > 0 the best condition number divided by d tends to 8/(3πt), and the best upper cap on dX/tr X falls below 3π/2 by order d^(−2/7). At t = 0 the cap estimate is one-sided and the scaled condition number diverges.",
-      "idea": "Compare the joint cost of the two constraints with the number of removed rows. Imposing both bounds on one fit gives the sharp condition number. At N_d, averages of the smallest eigenvalues control every quantile below one half. A total variation bound for the rescaled row lengths shows that the reciprocal of d³ times the optimal minimum stays tight.",
+      "summary": "Let ξ_m be the largest attainable minimum eigenvalue with m = N_d − ⌊td⌋ rows. For fixed t ≥ 0, d²ξ_m tends in probability to 9π²t/16. For t > 0, the best condition number divided by d tends to 8/(3πt), and the smallest attainable upper bound on the spectrum of dX/tr X falls below 3π/2 by order d^(−2/7). At N_d the scaled condition number diverges. Whether individual fits can have outliers above 3π/2 on the normalized scale remains open.",
+      "idea": "Compare the row cost in Theorem B.8 with the ⌊td⌋ rows removed. Varying one constraint at a time locates each optimum. To attain the sharp condition number, impose both constraints on the same fit. At t = 0 the bound on the average of the lowest eigenvalues forces every fixed quantile below one half to be o_P(d^(−2)) uniformly over fits. For a lower bound on ξ_m, condition on row directions. A small positive floor changes the distribution of the inverse squared lengths by little in total variation. Summing over likely threshold locations gives tightness of 1/(d³ξ_m).",
       "needs": [
         "thm:spectrum-price",
         "thm:spectrum-bulk",
@@ -1642,8 +1642,8 @@
       }
     },
     "thm:spectrum-macro": {
-      "summary": "Remove ⌊t₂d² + t₁d⌋ rows from N_d with 0 < t₂ < 1/4. The best minimum eigenvalue times d tends to u, determined by a semicircle integral. After subtracting u/d and multiplying by d², the optimum has a nondegenerate Gaussian limit. At fixed t₂, the same random term appears for every fixed t₁.",
-      "idea": "Compute the initial projection overlap in the semicircle basis. Integrating the covariance drift along paths of probe correlations and completing the square gives a maximum over one scalar. Apply the joint martingale limit, then invert the sign tests on a grid to recover the optimum and its fluctuation.",
+      "summary": "Remove ⌊t₂d² + t₁d⌋ rows from N_d, with 0 < t₂ < 1/4 and t₁ fixed. The largest attainable minimum eigenvalue ξ_m now satisfies dξ_m → u(t₂) in probability, where a semicircle integral determines u. The correction d²(ξ_m − u/d) has a nondegenerate Gaussian limit. The convergence is joint for any finite list of pairs on the same rows. At fixed t₂ the random term is identical, so changing t₁ by Δ shifts the limit by Δu′(t₂).",
+      "idea": "First ask how many equations admit a fit with minimum eigenvalue at least u/d + w/d². On a trace-one slice the corresponding relative bound depends on the trace level. Lemma B.9 and Lemma B.10 give a quadratic surplus in that level. Evaluate its peak and apply the reserved row tests to locate the constrained threshold. Lemma B.11 starts the covariance calculation for two bounds. Completing a square along paths of probe correlations reduces it to a scalar maximum. The joint martingale limit then gives the fluctuation of the constrained threshold minus N_d. Inverting in w gives the optimum.",
       "needs": [
         "thm:main",
         "thm:rank-one-escape",
@@ -1669,8 +1669,8 @@
       }
     },
     "lem:spectrum-sc": {
-      "summary": "The mean empirical distribution of G/√d differs from the variance-1/2 semicircle law by O(1/d) in Kolmogorov distance. With failure probability below every fixed inverse power of d, the quadratic Wasserstein error is O(d^(−1/8)) and the normalized positive trace has error O((log d)/d).",
-      "idea": "The uniform bound on the mean distribution controls the bias. Concentrate the positive trace and a grid of smoothed half-line tests, then pass from distribution functions to quadratic transport on the norm ball.",
+      "summary": "For a GOE probe G, how closely do the eigenvalues of V = G/√d follow the variance-1/2 semicircle law? The expected empirical distribution function is uniformly accurate to O(1/d). Except with probability smaller than every inverse power of d, the quadratic Wasserstein error is O(d^(−1/8)), and the mean of the positive parts differs from 2√2/(3π) by O((log d)/d). These estimates control both the bulk of a fit and the cost of clipping its largest eigenvalues.",
+      "idea": "A quantitative semicircle theorem gives the distribution function bias. Corollary 3.1 controls the bias of the positive trace, whose normalized value is 1/d-Lipschitz in G. For the empirical distribution, bracket each half-line indicator by linear ramps on a grid of spacing d^(−1/4). Gaussian concentration applies simultaneously to all their empirical averages. The bounded semicircle density controls the smoothing error, and monotonicity fills the grid gaps. On the event that all eigenvalues lie in [−4,4], integrating the resulting uniform error bounds the squared Wasserstein distance.",
       "needs": [
         "cor:quantile-control",
         "prop:gaussian-functional-inequalities",
@@ -1682,8 +1682,8 @@
       }
     },
     "lem:spectrum-dual": {
-      "summary": "Use ⌈d²/4 + d log d⌉ centered row matrices. With high probability every PSD linear combination with coefficients of absolute sum one and an added scalar shift of size at most C/d has rank above (1/2 − ε)d for fixed C and ε > 0.",
-      "idea": "Separate the largest coefficients and compare the remaining game with a Gaussian game. Pair a probe with its negative to cancel the fixed contribution of the large coefficients. Two matrices of rank at most k can account for at most 2k singular directions. The resulting nuclear distance gives a gain in width that survives concentration over all choices of large coefficients.",
+      "summary": "A supporting functional can locate eigenvectors of an extremal fit only if its associated matrix has large rank. Take ⌈d²/4 + d log d⌉ rows and form any linear combination of (gᵢgᵢᵀ − I)/√2 whose coefficients have absolute values summing to one. Allow a scalar shift of magnitude at most C/d. For fixed C and 0 < ε < 1/2, with high probability every positive semidefinite matrix obtained this way has rank above (1/2 − ε)d.",
+      "idea": "Separate the largest coefficients and condition on their rows. If a rank-k matrix worked, the remaining weighted sum would approximate it up to the fixed contribution and a small shift. Proposition 3.5 compares the residual with a Gaussian optimization problem. Pair a probe G with −G to cancel the fixed contribution. Two rank-k candidates have difference of rank at most 2k, leaving many singular values of G unmatched. Tilting a test direction toward the sign of the residual turns this nuclear norm error into a gain of order d. Concentration makes the contradiction uniform over the separated coefficients.",
       "needs": [
         "prop:separator-spread",
         "cor:compact-rank-one-comparison",
@@ -1696,8 +1696,8 @@
       "lean": []
     },
     "prop:spectrum-price": {
-      "summary": "Restrict fits to a deterministic closed convex PSD cone containing the operator norm ball of radius 1/2 about the identity. If its capped initial dimension loss is O(d) and the auxiliary cap costs o(d), the loss of feasible rows equals that initial dimension loss up to an error negligible compared with d in probability.",
-      "idea": "For nested initial cones, Gaussian Poincaré bounds the variance of the energy difference by four times the dimension gap. Common cuts preserve the shared fluctuation. Apply both sign tests and invert the resulting thresholds.",
+      "summary": "Restrict the fit to a deterministic closed convex cone K of positive semidefinite matrices. Suppose K contains the operator norm ball of radius 1/2 about I. Assume that adding the bound λ_max(dX/tr X) ≤ 10 costs o(d) in statistical dimension and that the total initial loss relative to the PSD cone is O(d). This total loss predicts the decrease in the fitting threshold on the same sample up to o_P(d) rows. The comparison holds jointly for any fixed finite list of such cones.",
+      "idea": "Cut the ordinary and restricted cones by the same rows. Their capped versions start nested, with a gap small enough for the width estimates of Section 5. The conditional mean losses have the same drift, and Proposition 5.16 makes the centered losses agree to o_P(d). Thus the original gap persists through the first block. Stopping the nonnegative gap between the capped and uncapped versions shows that removing the cap still costs o_P(d). The reserved row tests bracket both thresholds on one grid of sample sizes. Subtraction cancels their shared fluctuation.",
       "needs": [
         "prop:width-band",
         "prop:shifted-energy-transport",
@@ -1715,8 +1715,8 @@
       "lean": []
     },
     "thm:spectrum-price": {
-      "summary": "For dX/tr X, require the mean of the k smallest eigenvalues to be at least s/d and the largest to be at most 3π/2 − γd^(−2/7). For k = 1 or k = ⌊αd⌋ with 0 < α < 1/2, the row cost divided by d is asymptotically the sum of a term linear in s and a term proportional to γ^(7/2). The cap 3π/2 alone costs o(d) rows in probability.",
-      "idea": "Order the eigenvalues of the probe and minimize the extra squared distance from the PSD projection. A single upward step in the ordered spectrum attains the linear lower bound. Clipping a strip of width w incurs squared error of order w² on semicircle mass of order w^(3/2). The two changes can be made together at negligible extra cost.",
+      "summary": "For S_X = dX/tr X, require the average of the k smallest eigenvalues to be at least s/d and the largest to be at most 3π/2 − γd^(−2/7). Take k = 1 with α = 0, or k = ⌊αd⌋ with 0 < α < 1/2. For fixed s, γ ≥ 0, the decrease in threshold divided by d tends in probability to 2s b₊ B_α + A⋆ γ^(7/2). The cap 3π/2 itself costs only o_P(d) rows.",
+      "idea": "By Proposition B.7 it suffices to project one GOE probe onto the constrained cone. Match ordered eigenvectors and compare with the positive part of the probe, whose limiting mean after rescaling is b₊. Raising zero eigenvalues incurs a linear cost against its negative part. Writing the ordered spectrum as a sum of upward steps identifies the cheapest step and the coefficient B_α. Clipping the top incurs squared error of order w² on semicircle mass of order w^(3/2) in a strip of width w. This gives the power 7/2. Both changes fit together with negligible additional cost.",
       "needs": [
         "lem:spectrum-sc",
         "cor:goe-norm",
@@ -1726,8 +1726,8 @@
       "lean": []
     },
     "lem:spectrum-start": {
-      "summary": "For a lower bound of u + w/d + O(d^(−2)) on the minimum eigenvalue relative to the mean, the starting statistical dimension is ρᵤd² + d(μᵤ − ℓᵤw) + o(d). Any sufficiently large fixed upper cap gives the same expansion.",
-      "idea": "Use strong convexity to evaluate the scalar objective at its deterministic minimizer. The GOE expectation expansion gives the bias of the squared hinge at a fixed threshold. The uniform distribution estimate controls the moving threshold and the linear hinge.",
+      "summary": "Require the smallest eigenvalue to be at least a fraction u_d = u + w/d + O(d^(−2)) of the mean eigenvalue, with u_d, u in [0, 1). Before any rows are imposed the cone’s statistical dimension is ρ_u d² + d(μ_u − ℓ_u w) + o(d). Here ρ_u is the limiting dimension fraction, −ℓ_u its derivative, and μ_u the GOE bias. A sufficiently large fixed upper bound relative to the mean leaves this expansion unchanged.",
+      "idea": "Projecting the probe amounts to shifting all its eigenvalues by a scalar, taking positive parts, and adding back a common offset. Evaluate the scalar objective at the deterministic minimizer from the semicircle law. Gaussian concentration controls the derivative there, so strong convexity makes the expected gain from further minimization negligible at scale d. The GOE expectation formula for the squared positive part gives the bias μ_u. Corollary 3.1 allows the shift to vary with u_d. Finally expand ρ at u and use the exponentially small probability that the projection violates the upper bound.",
       "needs": [
         "lem:spectrum-sc",
         "prop:gaussian-functional-inequalities",
@@ -1740,8 +1740,8 @@
       }
     },
     "lem:spectrum-track": {
-      "summary": "At a fixed trace level and minimum eigenvalue constraint, with high probability the dimension stays within d/η of ρᵤd² minus the row count until the reserve. The absolute errors in the predicted mean losses sum to o(d), and the largest gap caused by the upper cap is negligible compared with d in probability.",
-      "idea": "Start the width and perturbation estimates at the new dimension. In the middle range rotate two GOE probes to identify the optimizer with a shifted positive part. Use the resulting cubic and quartic corrections in both cones. The term proportional to zs³ has inversion weight 3/4. Stop the nonnegative dimension gap to remove the cap.",
+      "summary": "Start with the lower eigenvalue constraint of Lemma B.9 and a sufficiently large fixed upper cap. Process rows at trace level a until r rows remain out of ⌊ρ_u d² + zd⌋. With high probability the statistical dimension after ℓ cuts stays within d/η of ρ_u d² − ℓ, where η = (d/r)^(1/3). The predicted mean loss 1 + 2𝔡_u(a)/d per cut has total absolute error o(d). Removing the cap changes all dimensions by o_P(d), jointly for finitely many fixed parameter choices.",
+      "idea": "The initial error of order d fits inside the width band of Proposition 5.3. Near the end, the shifted probe estimates still apply with the new starting dimension. In the middle, rotate two independent GOE probes. A direction pairing well with both must lie near the initial cone’s projection of the rotated probe. Its shifted positive part determines the cubic and quartic corrections to the mean loss. The quartic term proportional to zs³ now contributes with weight 3/4. Use the same corrections without the cap and stop the nonnegative dimension gap before it becomes large.",
       "needs": [
         "lem:spectrum-start",
         "prop:width-band",
@@ -1763,8 +1763,8 @@
       "lean": []
     },
     "lem:semicircle-overlap": {
-      "summary": "At correlation t the limiting normalized overlap of semicircle polynomials of degrees j and k is tʲ if j = k and zero otherwise. For two spectral floors the resulting series gives their initial projection overlap.",
-      "idea": "Integrate the product of the two generating functions by parts and use concentration of fixed trace words. Approximate the spectral projections by polynomials in the semicircle basis.",
+      "summary": "Two different lower eigenvalue bounds give different projections even before the first cut. Their overlap determines the initial data for the covariance calculation in Theorem B.4. Take two GOE probes with correlation t ∈ [0, 1], scaled to the standard semicircle law. Apply semicircle orthonormal polynomials of fixed degrees j and k. The normalized trace of the product converges in mean square to tʲ if j = k and zero otherwise. This gives a convergent series for the projection overlap.",
+      "idea": "Encode the two polynomial families by generating functions in z and w. Gaussian integration by parts on the first probe differentiates both functions. The derivative through the second probe carries the correlation t. Every normalized trace of a fixed matrix product concentrates by Gaussian Poincaré, so products of traces factor in the limit. The resulting equation gives 1/(1 − tzw) for the limiting expected trace of the product. Comparing coefficients proves the polynomial identity. Approximate the two projection functions in semicircle L² and bound the remaining trace errors by Cauchy–Schwarz.",
       "needs": [
         "lem:gaussian-traces",
         "prop:gaussian-functional-inequalities"
@@ -1776,7 +1776,7 @@
         "Ellipsoid/CLT/goe_polynomial.lean",
         "Ellipsoid/CLT/goe_overlap.lean"
       ],
-      "formalNote": "The linked formal result uses polynomial overlap for the initial PSD fluctuation. The extension to spectral floors is part of Appendix B."
+      "formalNote": "The linked Lean result uses polynomial overlap to analyze the initial fluctuation for the full PSD cone. The extension to cones with prescribed lower eigenvalue bounds belongs to Appendix B and remains outside the formal proof."
     }
   },
   "manuscriptIndex": {
