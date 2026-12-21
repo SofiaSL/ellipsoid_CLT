@@ -258,14 +258,14 @@
       }
     },
     "sec:fit-spectrum": {
-      "lead": "Two ellipsoids can fit exactly the same sample and have different ranks. How much freedom does that leave in their eigenvalues? At the fitting threshold N_d and within order d rows below it, every fit has the same limiting spectral law. Half the mass accumulates at zero. We ask when these eigenvalues vanish exactly and how far one can lift them while keeping the largest eigenvalue under control. Removing a positive fraction of the rows changes the scale of the answer. The best minimum eigenvalue then has its own Gaussian fluctuation, whose law depends on the joint fluctuations of the constrained threshold and N_d.",
+      "lead": "Two ellipsoids can fit exactly the same sample and have different ranks. At the fitting threshold N_d and within order d rows below it, every fit has the same limiting spectral law. Half the mass accumulates at zero, yet a fit can still be positive definite. Section B.4 shows how optimizing the trace forces exact zeros and how maximizing the smallest eigenvalue forces many eigenvalues to equal it. Both counts follow from the rank bound in Section B.5. We then ask how far one can lift the small eigenvalues while keeping the largest under control. After removing a positive fraction of the rows, the best minimum eigenvalue has its own Gaussian fluctuation.",
       "paths": {
         "Finding the common spectral law": [
           "lem:spectrum-sc",
           "thm:spectrum-bulk",
           "thm:spectrum-rank"
         ],
-        "Bounding the rank of a dual matrix": [
+        "From the rank of a witness to exact multiplicities": [
           "prop:separator-spread",
           "lem:spectrum-dual",
           "thm:spectrum-rank"
@@ -1616,16 +1616,17 @@
     },
     "thm:spectrum-rank": {
       "summary": "Which of the small eigenvalues in Theorem B.1 can be exactly zero? At N_d − ⌊td⌋ rows for fixed t ≥ 0, the minimum attainable rank and the ranks at both trace extremes are d/2 + o_P(d). Almost surely every integer rank from the minimum to d occurs. Every fit maximizing the smallest eigenvalue is positive definite, and that eigenvalue has multiplicity d/2 + o_P(d) uniformly over the optimizers.",
-      "idea": "Condition on the row directions. The inverse squared lengths have a density, so Sard’s theorem gives a regular value on every fixed-rank manifold, simultaneously for all sample sizes. The implicit function theorem now lets us replace the zero eigenvalues by arbitrary sufficiently small nonnegative values. A supporting functional at a trace extreme gives a positive semidefinite matrix whose range lies in the kernel. For the optimal minimum, its range lies in the minimum eigenspace. The scale from Theorem B.3 lets us use Lemma B.6 in this second case too. Theorem B.1 supplies the opposite bounds.",
+      "idea": "Weight the fitting equations by w and let H be the weighted sum of the row matrices gᵢgᵢᵀ. If Y = I − H is positive semidefinite, the sum of the weights is a lower bound on the trace of every fit. A supporting hyperplane makes this bound sharp. At equality YX = 0, so the rank of Y counts directions forced into the kernel of every minimizer. The same argument works at the other trace endpoint. For the optimal minimum, the witness instead satisfies Y(X − ξ_m I) = 0. Theorem B.3 controls the scale of ξ_m, letting Lemma B.6 give both lower bounds on multiplicity. Theorem B.1 gives the upper bounds. A separate perturbation of the kernel produces all larger ranks, including a positive definite fit used in the supporting argument.",
       "needs": [
         "thm:spectrum-bulk",
         "lem:spectrum-dual",
-        "thm:spectrum-edges"
+        "thm:spectrum-edges",
+        "thm:main"
       ],
       "lean": [],
       "proof": {
         "section": "sec:fit-spectrum",
-        "destination": "subsection.B.5"
+        "destination": "subsection.B.4"
       }
     },
     "thm:spectrum-edges": {
@@ -1683,7 +1684,7 @@
       }
     },
     "lem:spectrum-dual": {
-      "summary": "A supporting functional can locate eigenvectors of an extremal fit only if its associated matrix has large rank. Take ⌈d²/4 + d log d⌉ rows and form any linear combination of (gᵢgᵢᵀ − I)/√2 whose coefficients have absolute values summing to one. Allow a scalar shift of magnitude at most C/d. For fixed C and 0 < ε < 1/2, with high probability every positive semidefinite matrix obtained this way has rank above (1/2 − ε)d.",
+      "summary": "The dual witnesses in Section B.4 can depend on every row, so we need one rank bound that holds for all choices of weights at once. Take ⌈d²/4 + d log d⌉ rows and form any linear combination of (gᵢgᵢᵀ − I)/√2 whose coefficients have absolute values summing to one. Allow a scalar shift of magnitude at most C/d. For fixed C and 0 < ε < 1/2, with high probability every positive semidefinite matrix obtained this way has rank above (1/2 − ε)d.",
       "idea": "Separate the largest coefficients and condition on their rows. If a rank-k matrix worked, the remaining weighted sum would approximate it up to the fixed contribution and a small shift. Proposition 3.5 compares the residual with a Gaussian optimization problem. Pair a probe G with −G to cancel the fixed contribution. Two rank-k candidates have difference of rank at most 2k, leaving many singular values of G unmatched. Tilting a test direction toward the sign of the residual turns this nuclear norm error into a gain of order d. Concentration makes the contradiction uniform over the separated coefficients.",
       "needs": [
         "prop:separator-spread",
@@ -1781,8 +1782,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "10a22009e575bfd54ef9aaf3a69fbb96df5dfa6a7c3f4a7868e87f923ad3291e",
-    "pdfDigest": "7915eee029e48ab81fd51a2dd6f623985e96f92f1128ad7a9ec726a1392238ed",
+    "sourceDigest": "bb08c6ce49f09887cc67781f0c4f99bca2350223e768f3b6b9b5fa50e745147f",
+    "pdfDigest": "596f3655d58207b5ee6819d4a63c73ac2a300032fc9b29d232d2de24faca35e1",
     "references": {
       "fig:matryoshka": {
         "ref": "Figure 1",
@@ -2639,64 +2640,64 @@
         "page": 81,
         "title": "Empirical distribution of the rescaled GOE probe"
       },
-      "sec:spectrum-rank": {
+      "sec:spectrum-mult": {
         "ref": "Section B.4",
         "page": 82
       },
+      "sec:spectrum-rank": {
+        "ref": "Section B.5",
+        "page": 84
+      },
       "lem:spectrum-dual": {
         "ref": "Lemma B.6",
-        "page": 82,
+        "page": 84,
         "title": "Rank of a positive dual matrix"
       },
       "eq:spectrum-game": {
         "ref": "Equation (B.5)",
-        "page": 82
+        "page": 84
       },
       "eq:spectrum-aux": {
         "ref": "Equation (B.6)",
-        "page": 83
-      },
-      "sec:spectrum-mult": {
-        "ref": "Section B.5",
-        "page": 83
+        "page": 84
       },
       "sec:spectrum-cones": {
         "ref": "Section B.6",
-        "page": 84
+        "page": 85
       },
       "prop:spectrum-price": {
         "ref": "Proposition B.7",
-        "page": 85,
+        "page": 86,
         "title": "Transfer of the initial dimension loss"
       },
       "eq:spectrum-compare": {
         "ref": "Equation (B.7)",
-        "page": 85
+        "page": 86
       },
       "sec:spectrum-prices": {
         "ref": "Section B.7",
-        "page": 86
+        "page": 87
       },
       "thm:spectrum-price": {
         "ref": "Theorem B.8",
-        "page": 86,
+        "page": 87,
         "title": "Joint cost of a lower and an upper constraint"
       },
       "eq:spectrum-price": {
         "ref": "Equation (B.8)",
-        "page": 86
+        "page": 87
       },
       "eq:spectrum-clip": {
         "ref": "Equation (B.9)",
-        "page": 87
+        "page": 88
       },
       "sec:spectrum-opt": {
         "ref": "Section B.8",
-        "page": 88
+        "page": 89
       },
       "eq:spectrum-bottom": {
         "ref": "Equation (B.10)",
-        "page": 88
+        "page": 89
       },
       "sec:spectrum-first": {
         "ref": "Section B.9",
@@ -2704,19 +2705,19 @@
       },
       "eq:spectrum-proj": {
         "ref": "Equation (B.11)",
-        "page": 89
+        "page": 90
       },
       "eq:spectrum-min": {
         "ref": "Equation (B.12)",
-        "page": 89
+        "page": 90
       },
       "sec:spectrum-constants": {
         "ref": "Section B.10",
-        "page": 89
+        "page": 90
       },
       "eq:spectrum-drift": {
         "ref": "Equation (B.13)",
-        "page": 89
+        "page": 90
       },
       "eq:spectrum-mu": {
         "ref": "Equation (B.14)",
@@ -2728,50 +2729,50 @@
       },
       "eq:spectrum-coeff": {
         "ref": "Equation (B.16)",
-        "page": 90
+        "page": 91
       },
       "eq:spectrum-cov": {
         "ref": "Equation (B.18)",
-        "page": 90
+        "page": 91
       },
       "sec:spectrum-drift": {
         "ref": "Section B.11",
-        "page": 90
+        "page": 91
       },
       "lem:spectrum-start": {
         "ref": "Lemma B.9",
-        "page": 90,
+        "page": 91,
         "title": "Initial dimension with a lower spectral bound"
       },
       "lem:spectrum-track": {
         "ref": "Lemma B.10",
-        "page": 91,
+        "page": 92,
         "title": "Width and mean loss at a fixed level"
       },
       "eq:spectrum-track": {
         "ref": "Equation (B.19)",
-        "page": 91
+        "page": 92
       },
       "eq:spectrum-remove": {
         "ref": "Equation (B.20)",
-        "page": 91
+        "page": 92
       },
       "sec:spectrum-joint": {
         "ref": "Section B.12",
-        "page": 92
+        "page": 93
       },
       "lem:semicircle-overlap": {
         "ref": "Lemma B.11",
-        "page": 92,
+        "page": 93,
         "title": "Correlated semicircle overlap"
       },
       "sec:spectrum-transport": {
         "ref": "Section B.13",
-        "page": 93
+        "page": 94
       },
       "sec:spectrum-jointrows": {
         "ref": "Section B.14",
-        "page": 94
+        "page": 95
       },
       "sec:spectrum-invert": {
         "ref": "Section B.15",
@@ -2783,7 +2784,7 @@
       },
       "eq:spectrum-parabola": {
         "ref": "Equation (B.22)",
-        "page": 95
+        "page": 96
       }
     }
   },
@@ -2796,9 +2797,9 @@
     "subsection.A.1": 78,
     "subsection.A.2": 78,
     "subsection.B.3": 81,
-    "subsection.B.5": 83,
-    "subsection.B.8": 88,
+    "subsection.B.4": 82,
+    "subsection.B.8": 89,
     "subsection.B.9": 89,
-    "notation-index": 98
+    "notation-index": 99
   }
 }

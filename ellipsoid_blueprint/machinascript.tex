@@ -5800,9 +5800,11 @@ $t_1\ge0$ the Gaussian difference vanishes. Theorem~\ref{thm:spectrum-edges}
 gives the limit with $1/\ell_0=9\pi^2/16$.
 
 \lead{Order of proof}
-We first bound the width of directions with atypical spectra and use
-duality to control exact multiplicities. We next calculate the cost
-of simultaneous constraints on the two edges. For smaller sample sizes
+We first exclude directions with atypical spectra by bounding their
+width. Section~\ref{sec:spectrum-mult} reduces both multiplicity claims
+to a single rank bound, which we prove in Section~\ref{sec:spectrum-rank}.
+We next calculate the cost of
+simultaneous constraints on the two edges. For smaller sample sizes
 we track the covariance of two projections as we process the rows
 common to both systems. This gives \eqref{eq:spectrum-second}, from which
 \eqref{eq:spectrum-first} follows by tightness.
@@ -5889,13 +5891,150 @@ $\|f_c(A)-f_c(B)\|_F\le\|A-B\|_F/c$. Let $c$ decrease to zero.
 
 \end{proof}
 
+\subsection{Dual witnesses for ranks and multiplicities}\label{sec:spectrum-mult}
+
+Theorem~\ref{thm:spectrum-bulk} puts half the limiting mass at zero.
+This allows all the small eigenvalues to be strictly positive. How can
+optimizing the trace force so many of them to vanish \emph{exactly}?
+
+For weights $w\in\R^m$ write
+\[
+ \mathcal M Z=(g_i^\top Zg_i)_{i\in[m]},\qquad
+ H(w)=\mathcal M^*w=\sum_{i\in[m]}w_i g_i g_i^\top .
+\]
+Every fit satisfies $\sprod{H(w)}X=\sum_i w_i$. Thus if $Y=I_d-H(w)\succeq0$,
+\[
+ \tr X-\sum_i w_i=\sprod Y X\ge0.
+\]
+If this bound is sharp, every minimizing fit satisfies $YX=0$. This is
+\emph{complementary slackness}. For any $Y,Z\succeq0$,
+\[
+ \sprod Y Z=\|Z^{1/2}Y^{1/2}\|_F^2,\qquad
+ \sprod Y Z=0\ \Longrightarrow\ \operatorname{range}Y\subseteq\ker Z .
+\]
+A dual witness $Y$ of rank $r$ therefore forces at least $r$ exact zeros.
+With $Z=X-\xi_m I_d$ the same argument forces at least $r$ copies of $\xi_m$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum-rank}]
+\lead{Where the weights come from}
+We first assume that a positive definite fit exists, as we verify below.
+Consider the two objectives
+\[
+ \begin{array}{lll}
+  \text{minimize} & F(Z)=\eta\tr Z,\quad \eta=\pm1 &\text{over } Z\succeq0,\\
+  \text{minimize} & F(Z)=-\lambda_1(Z) &\text{over } Z\in\mathbb S^d,
+ \end{array}
+ \qquad \mathcal M Z=\boldsymbol1 .
+\]
+The second minimum is $-\xi_m$ since a positive definite fit rules out
+any optimizer with $\lambda_1(Z)\le0$.
+
+Let $f$ be the optimal value in either problem. The set of pairs
+$(\mathcal M Z,r)$ with $Z$ in the indicated domain and $r\ge F(Z)$
+is a convex cone, since $F$ is convex and positively homogeneous.
+Lowering $r$ at $(\boldsymbol1,f)$ leaves the cone, so take a supporting
+hyperplane there. It passes through zero by scaling. Orient its normal
+$(-w,\alpha)$ so that $\alpha r\ge w\cdot\mathcal M Z$ on the cone.
+Since $r$ can increase freely, $\alpha\ge0$. If $\alpha=0$, then $w$
+supports the image of the domain at $\boldsymbol1$. This is impossible
+since $\mathcal M$ is onto by Section~1.1 and small perturbations of a
+positive definite fit map onto a neighborhood of $\boldsymbol1$.
+Rescaling to $\alpha=1$ gives the sharp bound
+\[
+ F(Z)\ge\sprod{H(w)}Z\quad\text{throughout the domain},\qquad
+ \sum_i w_i=f .
+\]
+
+\lead{The trace endpoints}
+Let $T$ be the minimum trace for $\eta=1$ or the maximum for $\eta=-1$.
+Testing the bound on rank-one PSD matrices gives
+\[
+ Y=\eta I_d-H(w)\succeq0,\qquad \sum_i w_i=\eta T .
+\]
+Every fit of trace $T$ therefore satisfies $\sprod Y X=0$. One witness
+works for all fits at that endpoint, and
+$\dim\ker X\ge\operatorname{rank}Y$.
+
+\lead{The largest minimum eigenvalue}
+For the second problem reverse the sign of the weights. Now
+$\sprod{H(w)}Z\ge\lambda_1(Z)$ for every symmetric $Z$ and
+$\sum_i w_i=\xi_m$. Testing on PSD matrices and then on $\pm I_d$
+gives $Y=H(w)\succeq0$ and $\tr Y=1$. At every optimizer,
+\[
+ X-\xi_m I_d\succeq0,\qquad
+ \sprod Y{X-\xi_m I_d}=\sum_i w_i-\xi_m\tr Y=0 .
+\]
+Hence $\dim\ker(X-\xi_m I_d)\ge\operatorname{rank}Y$.
+
+\lead{Opening the kernel}
+We verify the existence of a positive definite fit by showing that
+we can lift the zero eigenvalues of any fit independently.
+Condition on $u_i=g_i/\|g_i\|_2$. For each fixed sample size $m$, the map
+$Z\mapsto\mathcal L Z=(u_i^\top Zu_i)_{i\in[m]}$ is smooth on each manifold
+of PSD matrices of a given rank. In a chart with an invertible principal
+block $P$, the complementary block is $Q^\top P^{-1}Q$, where $Q$ is
+the cross block. The right-hand side $b=(\|g_i\|_2^{-2})_{i\in[m]}$ has
+a density independent of the directions. By Sard's theorem,
+almost surely $b$ is a regular value on every stratum, simultaneously over
+all sample sizes. In particular this holds at the random sample size $m$.
+
+Near any fit $X$ of rank $r<d$, take a smooth orthonormal frame $U(Z)$
+of the kernel in this chart. The equation
+\[
+ \mathcal L\big(Z+U(Z)\diag(s)U(Z)^\top\big)=b
+\]
+has surjective derivative in $Z$ at $(X,0)$. The implicit function theorem
+gives a solution $Z(s)$ on the same stratum for all sufficiently small
+$s\in\R^{d-r}$. For $s\ge0$ the added eigenvalues are precisely the entries
+of $s$. The old positive eigenvalues stay separated from zero locally.
+Thus every larger rank occurs arbitrarily close to $X$.
+In particular a positive definite fit exists, so $\xi_m>0$ and the
+supporting argument applies.
+
+\lead{One rank bound suffices}
+We now put both witnesses in the same form. With
+$A_i=(g_i g_i^\top-I_d)/\sqrt2$ as in Section~\ref{sec:p33}, write
+\[
+ \frac{Y}{\sqrt2\|w\|_1}=\mathcal A^*v+\zeta_0 I_d,\qquad
+ \mathcal A^*v=\sum_{i\in[m]}v_i A_i,\qquad
+ \|v\|_1=1.
+\]
+Centering each measurement gives
+\[
+ \begin{array}{lll}
+  \text{trace endpoint} & v=-w/\|w\|_1,
+       & \zeta_0=\eta(1-T)/(\sqrt2\|w\|_1),\\[3pt]
+  \text{optimal minimum} & v=w/\|w\|_1,
+       & \zeta_0=\xi_m/(\sqrt2\|w\|_1).
+ \end{array}
+\]
+At a trace endpoint $\|w\|_1\ge T$, so $|\zeta_0|\le|1/T-1|/\sqrt2=O(1/d)$
+with high probability by the trace localization in Section~\ref{sec:spectrum-bulk}.
+For the other witness,
+$1=\tr Y\le\|w\|_1\max_{i\in[m]}\|g_i\|_2^2$, so $\|w\|_1\ge c/d$
+with high probability. Theorem~\ref{thm:spectrum-edges} gives
+$\xi_m\le C_t/d^2$ with high probability, so again $|\zeta_0|=O(1/d)$.
+The proof of this estimate in \eqref{eq:spectrum-bottom} with $k=1$
+is independent of the multiplicity argument.
+
+By Theorem~\ref{thm:main}, with high probability we can pad $v$ by zeros
+to $n=\lceil d^2/4+dL\rceil$ coordinates. For fixed $0<\eps<1/2$,
+Lemma~\ref{lem:spectrum-dual} below gives $\operatorname{rank}Y>(1/2-\eps)d$
+with high probability. This bounds both multiplicities from below.
+Conversely, Theorem~\ref{thm:spectrum-bulk} puts $d/2+o_{\Pp}(d)$
+eigenvalues of $S_X$ at or below $L^{-1}$ uniformly over all fits.
+These include all zeros and, for any optimizer of the minimum,
+every copy of $d\xi_m/\tr X=O(1/d)$ with high probability.
+Thus both multiplicities are $d/2+o_{\Pp}(d)$. Every fit has rank at least
+$d/2-o_{\Pp}(d)$, and the trace optimizers give the matching upper bound
+on the minimum rank.
+\end{proof}
+
 \subsection{Rank of a positive dual matrix}\label{sec:spectrum-rank}
 
-We will use a single rank bound for two different supporting
-functionals. At a trace endpoint the range of the dual matrix lies in the kernel of
-the fit. At a fit attaining $\xi_m$ the corresponding range lies
-in its minimum eigenspace. We use $A_i=(g_i g_i^\top-I_d)/\sqrt2$
-and $\mathcal A^*v=\sum_i v_i A_i$ as in Section~\ref{sec:p33}.
+The weights above depend on the entire sample. We therefore rule out
+low rank simultaneously for every choice of weights and every allowed
+scalar shift.
 
 \begin{lemma}[Rank of a positive dual matrix]\label{lem:spectrum-dual}
 Let $n=\lceil d^2/4+dL\rceil$. For any fixed $C>0$ and
@@ -5908,6 +6047,11 @@ has rank greater than $k=\lfloor(1/2-\eps)d\rfloor$.
 \end{lemma}
 
 \begin{proof}
+The factor $1/2$ comes from comparing a GOE probe $G$ with $-G$.
+Two matrices of rank at most $k$ have a difference of rank at most
+$2k$. When $2k$ is well below $d$, this difference cannot approximate
+$G$ closely. We first reduce the problem to that comparison.
+
 \lead{Bounding the large coefficients}
 Set $h=d/\lfloor dL^{60}\rfloor$ and $F_d=h^{-12}$. With high
 probability $\max_i|\tr A_i|\le C'\sqrt d\,L$ and
@@ -6013,78 +6157,6 @@ $c''_\eps d/2$ on the good row event, since the Lipschitz constant is
 absolute. Integrate over the head, sum the exponential bounds and charge
 the common row failure only once. This excludes \eqref{eq:spectrum-game} having
 value $O(\sqrt d)$ and proves the lemma.
-\end{proof}
-
-\subsection{Trace endpoints and the minimum eigenspace}\label{sec:spectrum-mult}
-
-\begin{proof}[Proof of Theorem~\ref{thm:spectrum-rank}]
-\lead{Opening the kernel}
-Condition on $u_i=g_i/\|g_i\|_2$. For each fixed sample size $m$, the map
-$Z\mapsto\mathcal L Z=(u_i^\top Zu_i)_{i\in[m]}$ is smooth on each manifold
-of PSD matrices of a given rank. In a chart with an invertible principal
-block $P$, the complementary block is $Q^\top P^{-1}Q$, where $Q$ is
-the cross block. The right-hand side $w=(\|g_i\|_2^{-2})_{i\in[m]}$ has
-a density independent of the directions. By Sard's theorem,
-almost surely $w$ is a regular value on every stratum, simultaneously over
-all sample sizes. In particular this holds at the random sample size $m$.
-
-Near any fit $X$ of rank $r<d$, take a smooth orthonormal frame $U(Z)$
-of the kernel in this chart. The equation
-\[
- \mathcal L\big(Z+U(Z)\diag(v)U(Z)^\top\big)=w
-\]
-has surjective derivative in $Z$ at $(X,0)$. The implicit function theorem
-gives a solution $Z(v)$ on the same stratum for all sufficiently small
-$v\in\R^{d-r}$. For $v\ge0$ the added eigenvalues are precisely the entries
-of $v$. The old positive eigenvalues stay separated from zero locally.
-Thus every larger rank occurs arbitrarily close to $X$.
-
-\lead{An endpoint supplies a dual matrix}
-The lower bound on every rank follows from Theorem~\ref{thm:spectrum-bulk}.
-For the upper bound consider the compact convex image of
-$\{Z\succeq0:\tr Z=1\}$ under $Z\mapsto(g_i^\top Zg_i)_{i\in[m]}$.
-Its intersection with the constant line consists of the points
-$s\boldsymbol1$, $s=1/\tr X$, $X\in\mathcal X_m$, since the rows span.
-Either endpoint lies on the boundary. A supporting functional $v$,
-oriented toward the image and normalized by $\|v\|_1=1$, gives
-\[
- Y=\sum_{i\in[m]}v_i A_i+\zeta_0 I_d\succeq0,\qquad
- A_i=(g_i g_i^\top-I_d)/\sqrt2,\qquad
- \zeta_0=\frac{1-s}{\sqrt2}\sum_{i\in[m]}v_i .
-\]
-Indeed the pairing is nonnegative on the trace-one PSD slice. At any
-corresponding endpoint fit $\sprod Y X=0$, hence $YX=0$.
-The trace localization above gives $|\zeta_0|\le C/d$ with high probability.
-Lemma~\ref{lem:spectrum-dual} now proves the upper bound, since we can pad $v$
-by zeros to $\lceil d^2/4+dL\rceil$ rows with high probability.
-
-\lead{Multiplicity of the optimal minimum}
-The perturbation on the kernel gives a positive definite fit.
-For the multiplicity assertion we use the limit for $\xi_m$ in
-Theorem~\ref{thm:spectrum-edges}, proved independently below.
-Writing $X=Z+\xi I_d$, maximize $\xi$ over $Z\succeq0$ subject to
-$g_i^\top Zg_i+\xi\|g_i\|_2^2=1$. A dual optimum gives
-\[
- Y=\sum_{i\in[m]}v_i g_i g_i^\top\succeq0,\quad
- \tr Y=1,\qquad \sum_i v_i=\xi_m,\qquad Y(X-\xi_m I_d)=0 .
-\]
-Indeed the endpoint $\boldsymbol1-\xi_m(\|g_i\|_2^2)_{i\in[m]}$ lies
-on the boundary of the cone of images of $Z\succeq0$. This cone is closed
-since the rows span, and $I_d$ maps to an interior point since the
-rank-one measurement matrices are linearly independent almost surely.
-Indeed $m\le N_d\le\dim\mathbb S^d$ and the first $\dim\mathbb S^d$
-such matrices form a basis almost surely by Section~1.1. A supporting
-functional therefore has strictly positive pairing with the image of
-$I_d$ and can be scaled to give the stated equalities.
-
-Now $\|v\|_1\ge1/\max_i\|g_i\|_2^2\ge c/d$ with high probability.
-Since $d^2\xi_m\to 9\pi^2t/16$ in probability, a deterministic bound
-$\xi_m\le C_t/d^2$ holds with high probability.
-Thus $Y/(\sqrt2\|v\|_1)$ meets Lemma~\ref{lem:spectrum-dual} with shift
-$\xi_m/(\sqrt2\|v\|_1)$, taking the constant sufficiently large and
-padding with zeros. Its range lies in the minimum eigenspace of
-every optimizer. Theorem~\ref{thm:spectrum-bulk} bounds the dimension of that
-eigenspace from above since $d\xi_m=o_{\Pp}(1)$.
 \end{proof}
 
 \subsection{Restricting the spectrum near the threshold}\label{sec:spectrum-cones}
@@ -7382,7 +7454,8 @@ $\lambda_i(T)$, $\mu_T$, $W_2$ & Eigenvalues in increasing order, empirical law 
 $\nu$, $b_+$, $C_\star$, $\mu_\star$ & Variance-$1/2$ semicircle, its positive-part mean, $3\pi/2$ and the law of $x_+/b_+$ for $x\sim\nu$.\\
 $t$, $t_1$, $t_2$, $u$ & Row deletions on scales $d$ and $d^2$. The limiting value of $d\xi_m$ for $0<t_2<1/4$ is given by \eqref{eq:spectrum-inverse}.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.B.4}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}B.4--B.8\quad Ranks and spectral constraints}}\\*
-$Y$, $v$, $\zeta_0$, $H_J$ & Positive dual matrix, coefficients of the centered measurements, scalar shift and rescaled contribution on the removed coordinates.\\
+$\mathcal M$, $H(w)$, $Y$ & Measurement map, weighted sum $\sum_i w_i g_i g_i^\top$ and PSD dual witness.\\
+$v$, $\zeta_0$, $H_J$ & Normalized weights on centered measurements, scalar shift and rescaled contribution on the removed coordinates.\\
 $\mathcal K^0$, $p_d$ & Cone with the auxiliary upper cap and loss of initial statistical dimension divided by $d$.\\
 $\overline\lambda_k$, $B_\alpha$, $A_\star$, $\Delta_d$ & Average of the smallest $k$ eigenvalues, two cost coefficients in \eqref{eq:spectrum-price} and the scale $d^{-2/7}$.\\
 \multicolumn{2}{@{}l}{\hyperlink{subsection.B.9}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}B.9--B.11\quad Projection with a minimum eigenvalue constraint}}\\*
