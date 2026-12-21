@@ -1,5 +1,6 @@
 # LaTeX intermediates. Keep the source and compiled PDF in version control.
 /*.aux
+/*.brf
 /*.fdb_latexmk
 /*.fls
 /*.lof

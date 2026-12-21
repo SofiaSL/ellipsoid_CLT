@@ -91,11 +91,11 @@
       }
     },
     "sec:single": {
-      "lead": "Fix the doll left by the equations seen so far. How much statistical dimension will the next equation take away? For a hyperplane with a Gaussian normal, the mean cost is close to one when the probe rarely projects to zero. For a rank-one measurement the cost depends on the trace level a. A correction of order 1/d per cut accumulates to order d across the sample. We follow the projection energy along a line, integrate the speed of its decrease and compute the first correction to the Gaussian answer. The calculation singles out four traces involving the probe and its projection that need special attention when the cone gets small. Section 5 checks them along the random sequence of cones.",
+      "lead": "Fix the doll left by the equations seen so far. How much statistical dimension will the next equation take away? Proposition 4.1 gives an exact answer for a uniformly oriented hyperplane. Its mean cost is close to one when the probe rarely projects to zero. Our rank-one measurements favor some directions over others. To compute the extra cost at trace level a, we follow the projection energy along the normal and integrate the rate at which it decreases. A correction of order 1/d per cut accumulates to order d across the sample. The calculation singles out four traces involving the probe and its projection that need special attention when the cone gets small. Section 5 checks them along the random sequence of cones.",
       "paths": {
-        "The Gaussian benchmark": [
+        "From a cut to a ray integral": [
           "cor:cut-residual",
-          "prop:gaussian-cut"
+          "lem:ray-transform"
         ],
         "Expanding the transform": [
           "lem:ray-transform",
@@ -756,11 +756,8 @@
     },
     "prop:gaussian-cut": {
       "summary": "Take any closed convex cone K and cut it by a hyperplane with an independent Gaussian normal. Write Q for the squared length of a Gaussian probe’s projection onto K and p_K for the probability that Q vanishes. The cut costs exactly 1 − p_K in expected statistical dimension. Subtract p_K from both the original Laplace transform at t ≥ 0 and the mean transform after the cut. The latter difference is √(1 + 2t) times the former. This also explains why the variance drops by nearly two for large cones.",
-      "idea": "The energy after the cut is the infimum of the old energy along the line through the probe parallel to the normal. By convexity only one ray can decrease. Integrate the increase of exp(−tQ) along that ray and rotate the two Gaussian vectors at each point. Rescaling distance by the projected length separates the cone’s transform, with its atom at zero removed, from a universal factor. Evaluating that factor on the real line gives √(1 + 2t) − 1. Differentiate twice at zero to recover the moment identities.",
-      "needs": [
-        "cor:cut-residual",
-        "cor:projection-concentration"
-      ],
+      "idea": "The master Steiner formula describes Q as a mixture of chi-square laws. The weight on j degrees of freedom is the jth conic intrinsic volume of K. By the conic kinematic formula, averaging over the cut moves the weight at each j ≥ 1 to j − 1. In particular the weight at 1 joins the original mass p_K at zero. Each term that moves gains a factor √(1 + 2t) in the Laplace transform. Differentiating twice at zero gives the first two moments. The law of total variance separates the randomness of the probe from that of the cut.",
+      "needs": [],
       "lean": [
         "EllipsoidFitting.CriticalCLT.SectionCone.laplace_step",
         "EllipsoidFitting.CriticalCLT.SectionCone.characteristic_step",
@@ -769,7 +766,11 @@
         "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_second",
         "EllipsoidFitting.CriticalCLT.SectionCone.gaussian_cut_variance"
       ],
-      "formalNote": "The Gaussian section argument in Lean works in any finite-dimensional real Hilbert space. The threshold proof uses the recursion for transforms. The additional results differentiate the Laplace identity to recover the mean, second moment and total variance after the cut."
+      "references": {
+        "McCoy and Tropp, Corollary 3.2": "https://arxiv.org/pdf/1308.5265#page=5",
+        "Amelunxen and Bürgisser, Theorem 2.3 (20)–(21)": "https://arxiv.org/pdf/1205.1863#page=9"
+      },
+      "formalNote": "Lean proves the transform identity directly. It follows the projection energy along the two rays parallel to the cutting normal, then rotates the independent Gaussian probe and normal to evaluate the integral. The threshold proof uses this recursion. The additional results recover the mean, second moment and total variance by differentiation."
     },
     "lem:one-cut": {
       "summary": "Fix the old rows and write δ for the remaining statistical dimension. Assume √(d/δ)(log d)^(13) ≤ 1 and the projection, trace and polynomial bounds preceding (9) outside a probe event of probability O(d^(−18)). For bounded trace level a, the conditional mean cost of a fresh equation is 1 + 2b₊²(88/25 + (a − 4)²)/d up to an error controlled by the polynomial discrepancy and d/δ. Here b₊ = 2√2/(3π) is the first positive-part moment of the variance-1/2 semicircle law. The energy loss has bounded fourth moment.",
@@ -1780,8 +1781,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "3c3b4882eb8ded7055561d316e2c77785041a97e92d5e32dcc0ef6ec1c19e980",
-    "pdfDigest": "89063c7872f9d3582f631c4c5d6f7f5de50df659d07e21ead592fd44e0ce9c1f",
+    "sourceDigest": "10a22009e575bfd54ef9aaf3a69fbb96df5dfa6a7c3f4a7868e87f923ad3291e",
+    "pdfDigest": "7915eee029e48ab81fd51a2dd6f623985e96f92f1128ad7a9ec726a1392238ed",
     "references": {
       "fig:matryoshka": {
         "ref": "Figure 1",
@@ -2096,7 +2097,7 @@
       },
       "eq:original3": {
         "ref": "Equation (8)",
-        "page": 32
+        "page": 31
       },
       "lem:one-cut": {
         "ref": "Lemma 4.2",
@@ -2109,16 +2110,16 @@
       },
       "sec:p8": {
         "ref": "Section 4.2",
-        "page": 33
+        "page": 32
       },
       "lem:ray-transform": {
         "ref": "Lemma 4.3",
-        "page": 33,
+        "page": 32,
         "title": "Ray integral for one equation"
       },
       "lem:radial-factorization": {
         "ref": "Lemma 4.4",
-        "page": 34,
+        "page": 33,
         "title": "Exact radial factorization"
       },
       "prop:transform-expansion": {
@@ -2136,7 +2137,7 @@
       },
       "lem:log-determinant": {
         "ref": "Lemma 4.6",
-        "page": 35,
+        "page": 34,
         "title": "Log-determinant expansion by projected factors"
       },
       "eq:original6": {
@@ -2145,11 +2146,11 @@
       },
       "sec:p10": {
         "ref": "Section 4.4",
-        "page": 36
+        "page": 35
       },
       "lem:radial-correction": {
         "ref": "Lemma 4.7",
-        "page": 36,
+        "page": 35,
         "title": "Radial correction"
       },
       "lem:transform-tails": {
@@ -2159,11 +2160,11 @@
       },
       "sec:p11": {
         "ref": "Section 4.5",
-        "page": 37
+        "page": 36
       },
       "lem:exceptional-probes": {
         "ref": "Lemma 4.9",
-        "page": 37,
+        "page": 36,
         "title": "Exceptional-probe contributions"
       },
       "lem:integrated-correction": {
@@ -2173,7 +2174,7 @@
       },
       "sec:p12": {
         "ref": "Section 4.6",
-        "page": 38
+        "page": 37
       },
       "sec:p13": {
         "ref": "Section 4.7",
@@ -2181,12 +2182,12 @@
       },
       "lem:mixed-trace-identity": {
         "ref": "Lemma 4.11",
-        "page": 39,
+        "page": 38,
         "title": "Coefficients of the rescaled corrections"
       },
       "cor:late-coefficient-error": {
         "ref": "Corollary 4.12",
-        "page": 39,
+        "page": 38,
         "title": "A sufficient late coefficient bound"
       },
       "sec:p14": {
@@ -2195,7 +2196,7 @@
       },
       "prop:slope-concentration": {
         "ref": "Proposition 4.13",
-        "page": 40,
+        "page": 39,
         "title": "Shifted support and mixed traces"
       },
       "cor:coarse-row-loss": {
@@ -2205,12 +2206,12 @@
       },
       "sec:random": {
         "ref": "Section 5",
-        "page": 41,
+        "page": 40,
         "title": "What remains after the first block?"
       },
       "eq:first-block": {
         "ref": "Equation (5.1)",
-        "page": 41
+        "page": 40
       },
       "sec:p15": {
         "ref": "Section 5.1",
@@ -2218,12 +2219,12 @@
       },
       "lem:directional-traces": {
         "ref": "Lemma 5.1",
-        "page": 42,
+        "page": 41,
         "title": "Uniform directional power tests"
       },
       "eq:original11": {
         "ref": "Equation (12)",
-        "page": 42
+        "page": 41
       },
       "lem:invariant-support-order": {
         "ref": "Lemma 5.2",
@@ -2232,7 +2233,7 @@
       },
       "prop:width-band": {
         "ref": "Proposition 5.3",
-        "page": 43,
+        "page": 42,
         "title": "The coarse width band"
       },
       "sec:ranges": {
@@ -2241,7 +2242,7 @@
       },
       "sec:p23": {
         "ref": "Section 5.3",
-        "page": 44
+        "page": 43
       },
       "prop:middle-coefficient-test": {
         "ref": "Proposition 5.4",
@@ -2250,7 +2251,7 @@
       },
       "eq:original19": {
         "ref": "Equation (13)",
-        "page": 45
+        "page": 44
       },
       "lem:rotated-traces": {
         "ref": "Lemma 5.5",
@@ -2263,7 +2264,7 @@
       },
       "lem:hermite-regression": {
         "ref": "Lemma 5.6",
-        "page": 47,
+        "page": 46,
         "title": "Polynomial Gaussian components and regression"
       },
       "lem:shifted-energy-band": {
@@ -2277,12 +2278,12 @@
       },
       "lem:shifted-cut": {
         "ref": "Lemma 5.8",
-        "page": 48,
+        "page": 47,
         "title": "Shifted-probe cut loss"
       },
       "eq:original13": {
         "ref": "Equation (15)",
-        "page": 48
+        "page": 47
       },
       "lem:energy-transport": {
         "ref": "Lemma 5.9",
@@ -2291,11 +2292,11 @@
       },
       "eq:original14": {
         "ref": "Equation (16)",
-        "page": 50
+        "page": 49
       },
       "sec:p18": {
         "ref": "Section 5.5",
-        "page": 50
+        "page": 49
       },
       "lem:backward-path": {
         "ref": "Lemma 5.10",
@@ -2304,7 +2305,7 @@
       },
       "prop:shifted-energy-transport": {
         "ref": "Proposition 5.11",
-        "page": 51,
+        "page": 50,
         "title": "Simultaneous shifted-energy bounds"
       },
       "cor:small-slopes": {
@@ -2314,7 +2315,7 @@
       },
       "sec:drift-sum": {
         "ref": "Section 5.6",
-        "page": 52
+        "page": 51
       },
       "cor:verified-cut-inputs": {
         "ref": "Corollary 5.13",
@@ -2323,11 +2324,11 @@
       },
       "eq:drift-total": {
         "ref": "Equation (5.2)",
-        "page": 53
+        "page": 52
       },
       "sec:p19": {
         "ref": "Section 5.7",
-        "page": 53
+        "page": 52
       },
       "eq:interior-ray": {
         "ref": "Equation (5.3)",
@@ -2335,7 +2336,7 @@
       },
       "lem:spectrum-local": {
         "ref": "Lemma 5.14",
-        "page": 54,
+        "page": 53,
         "title": "Quadratic approximation of the loss"
       },
       "eq:spectrum-rowcov": {
@@ -2353,12 +2354,12 @@
       },
       "prop:covariance-transport": {
         "ref": "Proposition 5.16",
-        "page": 56,
+        "page": 55,
         "title": "Covariance under common cuts"
       },
       "eq:covariance-step": {
         "ref": "Equation (18)",
-        "page": 56
+        "page": 55
       },
       "sec:common-levels": {
         "ref": "Section 5.8",
@@ -2379,7 +2380,7 @@
       },
       "prop:cap-removal": {
         "ref": "Proposition 5.18",
-        "page": 58,
+        "page": 57,
         "title": "Removal of the operator cap"
       },
       "lem:nearby-capped-witness": {
@@ -2421,7 +2422,7 @@
       },
       "sec:p26": {
         "ref": "Section 6.2",
-        "page": 64
+        "page": 63
       },
       "lem:signed-velocity": {
         "ref": "Lemma 6.2",
@@ -2479,7 +2480,7 @@
       },
       "sec:assembly": {
         "ref": "Section 7",
-        "page": 70,
+        "page": 69,
         "title": "Assembly of the fluctuation theorem"
       },
       "sec:p43": {

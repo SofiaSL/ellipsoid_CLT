@@ -8,10 +8,17 @@
 \usepackage{tikz}
 \usepackage{caption}
 \usepackage[margin=1in,top=1in,bottom=.95in,headheight=18pt,headsep=19pt]{geometry}
-\usepackage[hidelinks,pdftitle={Central limit theorem for ellipsoid fitting}]{hyperref}
+\usepackage[hidelinks,pagebackref,pdftitle={Central limit theorem for ellipsoid fitting}]{hyperref}
 \definecolor{ink}{HTML}{152E40}
 \definecolor{sea}{HTML}{006963}
 \definecolor{muted}{HTML}{455D6B}
+% List each citing page once, with a link back from the bibliography.
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+\renewcommand*{\backrefalt}[4]{%
+  \ifnum#1>0\relax
+    \mbox{\footnotesize\sffamily\color{sea}Cited on \ifnum#1=1 p.\else pp.\fi~#2.}%
+  \fi}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ink}ELLIPSOID FITTING\hspace{8pt}\textcolor{sea}{/}\hspace{8pt}\normalfont\sffamily\small\color{muted}Research machinascript}
 \fancyhead[R]{\small\sffamily\color{muted}Central limit theorem for ellipsoid fitting}
@@ -425,7 +432,9 @@ The subscript counts the equations already imposed. On these cones
 and dimensions we omit the argument only at level $4$, so
 $K_\ell=K_\ell(4)$ and $D_\ell=D_\ell(4)$.
 
-\lead{The matryoshka dolls}Picture the nested cones in Figure~\ref{fig:matryoshka}.
+\lead{The matryoshka dolls}Picture the nested cones in Figure~\ref{fig:matryoshka}.%
+\footnote{Fuentes \cite[Section~3.3]{Fuentes10} used the same analogy for
+successive coordinate sections of autocorrelation cones.}
 The matriarch is the entire PSD cone $\mathbb S^d_+$. Tucked inside her
 is $K_0$, already wearing the spectral cap. Each new equation reveals
 the next doll, down to the baby $K_m$. We measure the size of each
@@ -2263,13 +2272,12 @@ by Lemma~\ref{lem:initial-cap}. We will use the escape estimate to
 study its projections after many cuts.
 
 \section{The size of the next doll}\label{sec:single}
-How much statistical dimension does one equation remove? We express
-the mean loss as an integral of the speed at which the projection
-energy decreases along a line. For a Gaussian normal we can evaluate
-the integral exactly. For rank-one measurements its expansion gives
-the drift at level $a$. The error depends on traces of products of the
-probe matrix and its projection, called mixed traces. We verify the required bounds for
-the random cones in Section~\ref{sec:random}.
+How much statistical dimension does one equation remove? A uniform
+hyperplane costs almost one unit on average when the cone is large.
+Our rank-one cuts favor some directions over others. To compute the extra
+drift at level $a$, we integrate the rate of decrease of the projection
+energy along the normal. Section~\ref{sec:random} bounds the mixed traces
+of the probe and its projection that control the error.
 
 \subsection{One new equation at any fixed trace level}\label{sec:p7}
 
@@ -2296,50 +2304,20 @@ Writing $V(K)=\Var_G Q_K(G)$, we also have
 \]
 \end{proposition}
 \begin{proof}
-By Corollary~\ref{cor:cut-residual},
+Write $v_j(K)$ for the conic intrinsic volumes and set $w=(1+2t)^{-1/2}$.
+The master Steiner formula \cite[Corollary~3.2]{MT14} gives
+$L_K(t)=\sum_{j\ge0}v_j(K)w^j$ and $p_K=v_0(K)$.
+Since $A^\perp$ is uniform, the conic kinematic formula
+\cite[Theorem~2.3, (20)--(21)]{AB12} shifts each positive index down by
+one in expectation, leaving the original mass at zero in place. Thus
 \[
- Q_{K_A}(G)=\inf_{u\in\R}Q_K(G+uA).
+ \E_A L_{K_A}(t)=v_0(K)+\sum_{j\ge1}v_j(K)w^{j-1}
+ =p_K+w^{-1}\big(L_K(t)-p_K\big).
 \]
-The function $u\mapsto Q_K(G+uA)$ is convex, being the square of a
-nonnegative support function along a line. Its derivative is
-$2\sprod A{\Pi_K(G+uA)}$ by
-Corollary~\ref{cor:projection-concentration}. At most one of the two rays
-from $G$ decreases in energy. Integrate the increase of $e^{-tQ_K}$
-along that ray up to the minimum, taking a limit if the infimum is
-unattained. By symmetry of $A$ and Tonelli's theorem,
-\[
- \E_A L_{K_A}(t)-L_K(t)
- =4t\int_0^\infty\E\!\left[
- e^{-tQ_K(G+uA)}\big(-\sprod A{\Pi_K(G+uA)}\big)_+\right]du .
-\]
-For each $u$ rotate the two Gaussian vectors by setting
-\[
- X=\frac{G+uA}{\sqrt{1+u^2}},\qquad Y=\frac{A-uG}{\sqrt{1+u^2}}.
-\]
-They remain independent standard Gaussians. Conditional on $X$, put
-$R=\|\Pi_KX\|$. By homogeneity and $\sprod X{\Pi_KX}=R^2$,
-\[
- Q_K(G+uA)=(1+u^2)R^2,\qquad
- \sprod A{\Pi_K(G+uA)}=uR^2+\sprod Y{\Pi_KX}.
-\]
-The last inner product has law $RZ$ for $Z\sim\mathcal N(0,1)$.
-The contribution at $R=0$ vanishes. For $R>0$ change variables to
-$s=uR$, giving
-\[
- \E_A L_{K_A}(t)-L_K(t)
- =\big(L_K(t)-p_K\big)
- \underbrace{4t\int_0^\infty e^{-ts^2}\E_Z(Z-s)_+\,ds}_{c(t)}.
-\]
-The factor $c(t)$ is independent of the cone. Taking $K=\R$ gives
-$K_A=\{0\}$ almost surely, $p_K=0$ and $L_K(t)=(1+2t)^{-1/2}$.
-Hence $c(t)=\sqrt{1+2t}-1$.
-
-Both energies are bounded by $\|G\|^2$, so we can differentiate twice
-at zero. The first derivative gives the mean identity and the second gives
-\[
- \E_{A,G}Q_{K_A}(G)^2=\E_G Q_K(G)^2-2\delta(K)-(1-p_K).
-\]
-Subtracting $(\E_A\delta(K_A))^2$ and using total variance proves the claim.
+In ambient dimension at most one this holds directly since $K_A=\{0\}$
+almost surely. Differentiate at zero for the mean. A second derivative
+gives $\E_{A,G}Q_{K_A}(G)^2=\E_G Q_K(G)^2-2\delta(K)-(1-p_K)$,
+so the variance identity follows by total variance.
 \end{proof}
 
 \lead{What a Gaussian cut costs}
@@ -6945,7 +6923,7 @@ then send that density to zero. With no equations the maximum is unbounded.
 
 \newpage
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{3pt}
+\linespread{1}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \addcontentsline{toc}{section}{\protect\numberline{}\refname}
 \bibitem{KTT08}
 A. A. Kholopov, A. N. Tikhomirov, and D. A. Timushev,
@@ -6985,6 +6963,11 @@ F. Koehler and Y. Sohn, \emph{Universality and sharp thresholds for ellipsoid fi
 arXiv:2608.27372 (2026).
 \url{https://arxiv.org/abs/2608.27372}.
 
+\bibitem{AB12}
+D. Amelunxen and P. B\"urgisser, \emph{Intrinsic volumes of symmetric cones},
+arXiv:1205.1863 (2012).
+\url{https://arxiv.org/abs/1205.1863}.
+
 \bibitem{ALMT14}
 D. Amelunxen, M. Lotz, M. B. McCoy, and J. A. Tropp,
 \emph{Living on the edge: Phase transitions in convex programs with random data},
@@ -7002,6 +6985,12 @@ K. R. Davidson and S. J. Szarek,
 \emph{Local operator theory, random matrices and Banach spaces},
 Handbook of the Geometry of Banach Spaces, vol.~1, 2001, 317--366.
 \href{https://doi.org/10.1016/S1874-5849(01)80010-3}{doi:10.1016/S1874-5849(01)80010-3}.
+
+\bibitem{Fuentes10}
+M. Fuentes, \emph{Properties of the convex cone of vectors with
+autocorrelated components}, Journal of Convex Analysis \textbf{17} (2010),
+no.~2, 381--403.
+\href{https://doi.org/10.68381/jca17027}{doi:10.68381/jca17027}.
 
 \bibitem{Gordon85}
 Y. Gordon, \emph{Some inequalities for Gaussian processes and applications},
@@ -7048,6 +7037,7 @@ A. Maillard and D. Kunisky,
 \emph{Fitting an ellipsoid to random points: predictions using the replica method},
 arXiv:2310.01169 (2023).
 \url{https://arxiv.org/abs/2310.01169}.
+
 \end{thebibliography}
 
 \clearpage
@@ -7213,6 +7203,7 @@ $u_i$ & Light population value $m\lvert v_i\rvert$ below or at that full-sample 
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{4. The size of the next doll}{notation-4}\hyperlink{section.4}{\large\sffamily\bfseries\color{ink}4\quad The size of the next doll}}\\*
 \multicolumn{2}{@{}l}{\hyperlink{subsection.4.1}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}4.1\quad A fixed cone and one new row}}\\*
+$v_j(K)$, $L_K(t)$, $p_K$ & Conic intrinsic volumes, Laplace transform of the projection energy and its mass at zero in Proposition~\ref{prop:gaussian-cut}.\\
 $A=A(a)$, $W$, $Q$, $\delta$ & Fresh normal $(gg^\top-c(a) I_d)/\sqrt2$, projection $\Pi_KG$, energy $Q_K(G)$ and mean $\delta(K)$.\\
 $V$, $H$, $m_n^{\mathrm{sc}}$ & Probe $G/\sqrt d$, its rescaling $H=\sqrt2 V$ and the order-$n$ moment of the variance-one semicircle law for $H$.\\
 $p$, $p_0$, $U$ & Observed size $\sqrt Q/d$, deterministic size $\sqrt\delta/d$ and scaled projected direction $W/(p\sqrt d)$, set to zero if $Q=0$.\\
