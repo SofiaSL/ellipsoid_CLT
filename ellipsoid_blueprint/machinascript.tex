@@ -2281,50 +2281,49 @@ of the probe and its projection that control the error.
 
 \subsection{One new equation at any fixed trace level}\label{sec:p7}
 
-\begin{proposition}[A Gaussian cut]\label{prop:gaussian-cut}
-Let $K$ be a closed convex cone in a finite-dimensional real Hilbert
-space and let $G,A$ be independent standard Gaussian vectors. Put
+\begin{proposition}[Conic Crofton formula]\label{prop:gaussian-cut}
+Let $K$ be a closed convex cone in a real Hilbert space of finite positive
+dimension, with conic intrinsic volumes $v_j(K)$. Let $A$ be a standard
+Gaussian vector, so $A^\perp$ is a uniformly random hyperplane. Then
 \[
- K_A=K\cap A^\perp,\qquad Q_K(G)=\|\Pi_KG\|^2,\qquad
- p_K=\Pp\{Q_K(G)=0\}.
+ \E_A v_j(K\cap A^\perp)=v_{j+1}(K)\quad(j\ge1),\qquad
+ \E_A v_0(K\cap A^\perp)=v_0(K)+v_1(K).
 \]
-Write $\delta(K)=\E_G Q_K(G)$ and $L_K(t)=\E_G e^{-tQ_K(G)}$ for $t\ge0$. Then
+Equivalently, let $N_K$ be a random index with $\Pp\{N_K=j\}=v_j(K)$.
+Averaged over $A$, the law of $N_{K\cap A^\perp}$ is the law of
+$(N_K-1)_+$. In particular,
 \[
- \boxed{\E_A L_{K_A}(t)-p_K
-       =\sqrt{1+2t}\,\big(L_K(t)-p_K\big).}
-\]
-In particular,
-\[
- \boxed{\E_A\delta(K_A)=\delta(K)-1+p_K.}
-\]
-Writing $V(K)=\Var_G Q_K(G)$, we also have
-\[
- \E_A V(K_A)+\Var_A\delta(K_A)
- =V(K)-2\delta(K)p_K-(1-p_K)(2-p_K).
+ \boxed{\E_A\delta(K\cap A^\perp)=\delta(K)-1+v_0(K).}
 \]
 \end{proposition}
 \begin{proof}
-Write $v_j(K)$ for the conic intrinsic volumes and set $w=(1+2t)^{-1/2}$.
-The master Steiner formula \cite[Corollary~3.2]{MT14} gives
-$L_K(t)=\sum_{j\ge0}v_j(K)w^j$ and $p_K=v_0(K)$.
-Since $A^\perp$ is uniform, the conic kinematic formula
-\cite[Theorem~2.3, (20)--(21)]{AB12} shifts each positive index down by
-one in expectation, leaving the original mass at zero in place. Thus
-\[
- \E_A L_{K_A}(t)=v_0(K)+\sum_{j\ge1}v_j(K)w^{j-1}
- =p_K+w^{-1}\big(L_K(t)-p_K\big).
-\]
-In ambient dimension at most one this holds directly since $K_A=\{0\}$
-almost surely. Differentiate at zero for the mean. A second derivative
-gives $\E_{A,G}Q_{K_A}(G)^2=\E_G Q_K(G)^2-2\delta(K)-(1-p_K)$,
-so the variance identity follows by total variance.
+In dimension at least two the first display is the conic kinematic formula
+\cite[Theorem~2.3, (20)--(21)]{AB12} for a hyperplane. In dimension one
+$A^\perp=\{0\}$ almost surely and $v_0(K)+v_1(K)=1$. The intrinsic
+volumes sum to one, which gives the statement about $N_K$. By the master
+Steiner formula \cite[Corollary~3.2]{MT14}, $Q_K(G)$ is a chi-square
+variable with a random number $N_K$ of degrees of freedom. Hence
+$\delta(K)=\E N_K$, and the last identity follows from
+$\E(N_K-1)_+=\E N_K-1+\Pp\{N_K=0\}$.
 \end{proof}
 
-\lead{What a Gaussian cut costs}
-Corollary~\ref{cor:projection-concentration} gives
-$p_K\le e^{-(\delta(K)-1)_+/2}$. Thus for large statistical dimension
-a Gaussian cut costs one unit of mean and two units of total variance
-up to exponentially small errors. The rank-one cuts will have the same
+\lead{What a uniform cut costs}
+The same description of $Q_K(G)$ gives
+$v_0(K)=\Pp\{\Pi_KG=0\}$ and
+\[
+ \Var_G Q_K(G)=\Var N_K+2\delta(K).
+\]
+If $v_0(K)=0$, a uniform cut lowers $N_K$ by exactly one in law. The
+variance of $N_K$ is unchanged and $2\delta(K)$ falls by two, so
+\[
+ \E_A\Var_G Q_{K\cap A^\perp}(G)+\Var_A\delta(K\cap A^\perp)
+ =\Var_G Q_K(G)-2.
+\]
+In general Corollary~\ref{cor:projection-concentration} gives
+$v_0(K)\le e^{-(\delta(K)-1)_+/2}$. Thus for large statistical dimension
+a uniform cut costs one unit of mean and two units of total variance
+up to exponentially small errors. We use this only as a benchmark, and no
+later proof depends on it. The rank-one cuts will have the same
 leading costs. The correction to the mean accumulates over the sample
 and shifts the fitting threshold.
 
@@ -3881,10 +3880,12 @@ deterministic, but its projection energy fluctuates with the GOE probe.
 As we cut the cone, the energy left in the probe becomes smaller and
 the centered losses in \eqref{eq:first-block} accumulate. We will add
 the conditional variance of the remaining energy to the sum of the
-conditional variances of the losses. For a Gaussian cut,
-Proposition~\ref{prop:gaussian-cut} gives the expected change in this
-sum, since the loss of statistical dimension and the new statistical
-dimension have the same conditional variance. For a rank-one cut in
+conditional variances of the losses. The loss of statistical dimension
+and the new statistical dimension have the same conditional variance.
+For a uniform cut, the calculation after
+Proposition~\ref{prop:gaussian-cut} therefore shows that this sum drops
+by two in expectation, up to exponentially small errors when the
+statistical dimension is large. For a rank-one cut in
 the interior of the first block we will recover the same leading drop
 of two in conditional expectation.
 
@@ -7036,8 +7037,11 @@ arXiv:2608.27372 (2026).
 \url{https://arxiv.org/abs/2608.27372}.
 
 \bibitem{AB12}
-D. Amelunxen and P. B\"urgisser, \emph{Intrinsic volumes of symmetric cones},
-arXiv:1205.1863 (2012).
+D. Amelunxen and P. B\"urgisser,
+\emph{Intrinsic volumes of symmetric cones and applications in convex programming},
+Mathematical Programming \textbf{149} (2015), no.~1--2, 105--130.
+\href{https://doi.org/10.1007/s10107-013-0740-2}{doi:10.1007/s10107-013-0740-2}.
+Theorem and equation numbers refer to the arXiv version,
 \url{https://arxiv.org/abs/1205.1863}.
 
 \bibitem{ALMT14}
@@ -7275,7 +7279,7 @@ $u_i$ & Light population value $m\lvert v_i\rvert$ below or at that full-sample 
 \noalign{\vskip 6pt}
 \multicolumn{2}{@{}l}{\pdfbookmark[2]{4. The size of the next doll}{notation-4}\hyperlink{section.4}{\large\sffamily\bfseries\color{ink}4\quad The size of the next doll}}\\*
 \multicolumn{2}{@{}l}{\hyperlink{subsection.4.1}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}4.1\quad A fixed cone and one new row}}\\*
-$v_j(K)$, $L_K(t)$, $p_K$ & Conic intrinsic volumes, Laplace transform of the projection energy and its mass at zero in Proposition~\ref{prop:gaussian-cut}.\\
+$v_j(K)$, $N_K$ & Conic intrinsic volumes and a random index equal to $j$ with probability $v_j(K)$, in Proposition~\ref{prop:gaussian-cut}.\\
 $A=A(a)$, $W$, $Q$, $\delta$ & Fresh normal $(gg^\top-c(a) I_d)/\sqrt2$, projection $\Pi_KG$, energy $Q_K(G)$ and mean $\delta(K)$.\\
 $V$, $H$, $m_n^{\mathrm{sc}}$ & Probe $G/\sqrt d$, its rescaling $H=\sqrt2 V$ and the order-$n$ moment of the variance-one semicircle law for $H$.\\
 $p$, $p_0$, $U$ & Observed size $\sqrt Q/d$, deterministic size $\sqrt\delta/d$ and scaled projected direction $W/(p\sqrt d)$, set to zero if $Q=0$.\\

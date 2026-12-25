@@ -437,7 +437,7 @@ GRAPH_ROWS = [
     [("lem:initial-cap", 1.5, 1.5, "Initial cap"),
      ("cor:quantile-control", 4, 1, "Moments"),
      ("lem:ray-transform", 7, 1.5, "Ray integral"),
-     ("prop:gaussian-cut", 9.5, 1, "Gaussian cut"),
+     ("prop:gaussian-cut", 9.5, 1, "Crofton"),
      ("lem:quadratic-forms", 12.5, 1.5, "Quadratic forms")],
     [("cor:goe-norm", 1.5, 1.5, "GOE norm"),
      ("cor:projection-concentration", 4.5, 1.5, "Projection"),
@@ -513,7 +513,7 @@ def prepare_paper(paper, catalog):
     # Keep the CLT proof independent of its applications. A shorter path
     # into Appendix B should not displace the path back to Theorem 1.1.
     extensions = {"sec:joint-thresholds", "sec:fit-spectrum"}
-    # The exact Gaussian cut is a benchmark for the rank-one calculation.
+    # The conic Crofton formula is a benchmark for the rank-one calculation.
     # Keep the path to the CLT for their shared prerequisites.
     benchmarks = {"prop:gaussian-cut"}
     core = {k: n for k, n in nodes.items()

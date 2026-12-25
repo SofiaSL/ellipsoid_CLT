@@ -666,7 +666,7 @@
       "title": "The Gaussian section identity at t ≥ 0",
       "kind": "Proof step",
       "description": "Cut a closed convex cone K by a hyperplane with an independent Gaussian normal. For t ≥ 0, subtract p_K, the original probability of projection to zero, from the Laplace transform of the projection energy. The expected transform after the cut, with the same p_K subtracted, is √(1 + 2t) times this difference.",
-      "proof": "The one-step identity is expressed in a scale parameter s between zero and one. Substitute s = 1/√(1 + 2t) and isolate the average over the cutting normal. Keeping the original atom at zero separate gives a formula whose derivatives yield both moment identities of Proposition 4.1.",
+      "proof": "The one-step identity is expressed in a scale parameter s between zero and one. Substitute s = 1/√(1 + 2t) and isolate the average over the cutting normal. Keeping the original atom at zero separate gives a formula whose derivatives yield the mean in Proposition 4.1 and the exact second moment.",
       "additional": true
     },
     {

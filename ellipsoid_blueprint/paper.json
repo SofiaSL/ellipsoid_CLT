@@ -91,7 +91,7 @@
       }
     },
     "sec:single": {
-      "lead": "Fix the doll left by the equations seen so far. How much statistical dimension will the next equation take away? Proposition 4.1 gives an exact answer for a uniformly oriented hyperplane. Its mean cost is close to one when the probe rarely projects to zero. Our rank-one measurements favor some directions over others. To compute the extra cost at trace level a, we follow the projection energy along the normal and integrate the rate at which it decreases. A correction of order 1/d per cut accumulates to order d across the sample. The calculation singles out four traces involving the probe and its projection that need special attention when the cone gets small. Section 5 checks them along the random sequence of cones.",
+      "lead": "Fix the doll left by the equations seen so far. How much statistical dimension will the next equation take away? For a uniformly oriented hyperplane, the classical conic Crofton formula in Proposition 4.1 gives an exact answer. Its mean cost is close to one when the probe rarely projects to zero. Our rank-one measurements favor some directions over others. To compute the extra cost at trace level a, we follow the projection energy along the normal and integrate the rate at which it decreases. A correction of order 1/d per cut accumulates to order d across the sample. The calculation singles out four traces involving the probe and its projection that need special attention when the cone gets small. Section 5 checks them along the random sequence of cones.",
       "paths": {
         "From a cut to a ray integral": [
           "cor:cut-residual",
@@ -755,8 +755,8 @@
       "formalNote": "The manuscript selects a separator measurably before sampling the reserved rows. Lean works with the event that a normalized separator exists. The formal conclusion is an existence statement for weights satisfying the required bounds on the last block."
     },
     "prop:gaussian-cut": {
-      "summary": "Take any closed convex cone K and cut it by a hyperplane with an independent Gaussian normal. Write Q for the squared length of a Gaussian probe’s projection onto K and p_K for the probability that Q vanishes. The cut costs exactly 1 − p_K in expected statistical dimension. Subtract p_K from both the original Laplace transform at t ≥ 0 and the mean transform after the cut. The latter difference is √(1 + 2t) times the former. This also explains why the variance drops by nearly two for large cones.",
-      "idea": "The master Steiner formula describes Q as a mixture of chi-square laws. The weight on j degrees of freedom is the jth conic intrinsic volume of K. By the conic kinematic formula, averaging over the cut moves the weight at each j ≥ 1 to j − 1. In particular the weight at 1 joins the original mass p_K at zero. Each term that moves gains a factor √(1 + 2t) in the Laplace transform. Differentiating twice at zero gives the first two moments. The law of total variance separates the randomness of the probe from that of the cut.",
+      "summary": "Cut a closed convex cone K by a uniformly random hyperplane. On average, the conic intrinsic volume of index j + 1 becomes the one of index j for every j ≥ 1, and the volumes of index 0 and 1 are added together. The intrinsic volumes are the probabilities of a random dimension N attached to K, so the cut replaces N by N − 1 unless N is already zero. The expected statistical dimension therefore falls by exactly 1 − v₀(K), where v₀(K) is the probability that a Gaussian probe projects to zero.",
+      "idea": "This is the classical conic kinematic formula for a hyperplane. By the master Steiner formula, the squared length of the projected probe is a chi-square variable with N degrees of freedom, so the statistical dimension is the mean of N. The variance of the squared length is the variance of N plus twice its mean. When v₀(K) = 0 the first term does not change and the second falls by two. For cones of large statistical dimension, a uniform cut thus costs one unit of mean and two units of total variance up to exponentially small errors. The paper uses these costs only as a benchmark for the rank-one cuts.",
       "needs": [],
       "lean": [
         "EllipsoidFitting.CriticalCLT.SectionCone.laplace_step",
@@ -770,7 +770,7 @@
         "McCoy and Tropp, Corollary 3.2": "https://arxiv.org/pdf/1308.5265#page=5",
         "Amelunxen and Bürgisser, Theorem 2.3 (20)–(21)": "https://arxiv.org/pdf/1205.1863#page=9"
       },
-      "formalNote": "Lean proves the transform identity directly. It follows the projection energy along the two rays parallel to the cutting normal, then rotates the independent Gaussian probe and normal to evaluate the integral. The threshold proof uses this recursion. The additional results recover the mean, second moment and total variance by differentiation."
+      "formalNote": "Lean proves an equivalent identity for the Laplace transform of the projection energy and does not define intrinsic volumes. Let p be the probability that the energy is zero. For t ≥ 0, the mean transform after the cut minus p is √(1 + 2t) times the original transform minus p. The proof follows the energy along the two rays parallel to the cutting normal, then rotates the independent Gaussian probe and normal to evaluate the integral. Although no later proof in the paper uses Proposition 4.1, the formal threshold proof uses this recursion. The additional results recover the mean by differentiation, along with exact formulas for the second moment and total variance that hold for every p."
     },
     "lem:one-cut": {
       "summary": "Fix the old rows and write δ for the remaining statistical dimension. Assume √(d/δ)(log d)^(13) ≤ 1 and the projection, trace and polynomial bounds preceding (9) outside a probe event of probability O(d^(−18)). For bounded trace level a, the conditional mean cost of a fresh equation is 1 + 2b₊²(88/25 + (a − 4)²)/d up to an error controlled by the polynomial discrepancy and d/δ. Here b₊ = 2√2/(3π) is the first positive-part moment of the variance-1/2 semicircle law. The energy loss has bounded fourth moment.",
@@ -1782,8 +1782,8 @@
     }
   },
   "manuscriptIndex": {
-    "sourceDigest": "bb08c6ce49f09887cc67781f0c4f99bca2350223e768f3b6b9b5fa50e745147f",
-    "pdfDigest": "596f3655d58207b5ee6819d4a63c73ac2a300032fc9b29d232d2de24faca35e1",
+    "sourceDigest": "dfc2a677375cf22832f7483e1b9d77a82e7c33f2e4453ae502e1abba44df8948",
+    "pdfDigest": "2f6a6472103776c5e0793b5c8d4980a597804ccf544bba77c7700f04d208fdb4",
     "references": {
       "fig:matryoshka": {
         "ref": "Figure 1",
@@ -2094,7 +2094,7 @@
       "prop:gaussian-cut": {
         "ref": "Proposition 4.1",
         "page": 30,
-        "title": "A Gaussian cut"
+        "title": "Conic Crofton formula"
       },
       "eq:original3": {
         "ref": "Equation (8)",
@@ -2115,7 +2115,7 @@
       },
       "lem:ray-transform": {
         "ref": "Lemma 4.3",
-        "page": 32,
+        "page": 33,
         "title": "Ray integral for one equation"
       },
       "lem:radial-factorization": {
@@ -2161,11 +2161,11 @@
       },
       "sec:p11": {
         "ref": "Section 4.5",
-        "page": 36
+        "page": 37
       },
       "lem:exceptional-probes": {
         "ref": "Lemma 4.9",
-        "page": 36,
+        "page": 37,
         "title": "Exceptional-probe contributions"
       },
       "lem:integrated-correction": {
@@ -2175,7 +2175,7 @@
       },
       "sec:p12": {
         "ref": "Section 4.6",
-        "page": 37
+        "page": 38
       },
       "sec:p13": {
         "ref": "Section 4.7",
@@ -2188,7 +2188,7 @@
       },
       "cor:late-coefficient-error": {
         "ref": "Corollary 4.12",
-        "page": 38,
+        "page": 39,
         "title": "A sufficient late coefficient bound"
       },
       "sec:p14": {
@@ -2212,7 +2212,7 @@
       },
       "eq:first-block": {
         "ref": "Equation (5.1)",
-        "page": 40
+        "page": 41
       },
       "sec:p15": {
         "ref": "Section 5.1",
@@ -2220,12 +2220,12 @@
       },
       "lem:directional-traces": {
         "ref": "Lemma 5.1",
-        "page": 41,
+        "page": 42,
         "title": "Uniform directional power tests"
       },
       "eq:original11": {
         "ref": "Equation (12)",
-        "page": 41
+        "page": 42
       },
       "lem:invariant-support-order": {
         "ref": "Lemma 5.2",
@@ -2243,7 +2243,7 @@
       },
       "sec:p23": {
         "ref": "Section 5.3",
-        "page": 43
+        "page": 44
       },
       "prop:middle-coefficient-test": {
         "ref": "Proposition 5.4",
@@ -2284,7 +2284,7 @@
       },
       "eq:original13": {
         "ref": "Equation (15)",
-        "page": 47
+        "page": 48
       },
       "lem:energy-transport": {
         "ref": "Lemma 5.9",
@@ -2293,11 +2293,11 @@
       },
       "eq:original14": {
         "ref": "Equation (16)",
-        "page": 49
+        "page": 50
       },
       "sec:p18": {
         "ref": "Section 5.5",
-        "page": 49
+        "page": 50
       },
       "lem:backward-path": {
         "ref": "Lemma 5.10",
@@ -2316,7 +2316,7 @@
       },
       "sec:drift-sum": {
         "ref": "Section 5.6",
-        "page": 51
+        "page": 52
       },
       "cor:verified-cut-inputs": {
         "ref": "Corollary 5.13",
@@ -2325,11 +2325,11 @@
       },
       "eq:drift-total": {
         "ref": "Equation (5.2)",
-        "page": 52
+        "page": 53
       },
       "sec:p19": {
         "ref": "Section 5.7",
-        "page": 52
+        "page": 53
       },
       "eq:interior-ray": {
         "ref": "Equation (5.3)",
@@ -2337,7 +2337,7 @@
       },
       "lem:spectrum-local": {
         "ref": "Lemma 5.14",
-        "page": 53,
+        "page": 54,
         "title": "Quadratic approximation of the loss"
       },
       "eq:spectrum-rowcov": {
@@ -2346,21 +2346,21 @@
       },
       "lem:spectrum-mixed": {
         "ref": "Lemma 5.15",
-        "page": 54,
+        "page": 55,
         "title": "Pairing a loss with an old energy"
       },
       "eq:spectrum-mixed": {
         "ref": "Equation (17)",
-        "page": 54
+        "page": 55
       },
       "prop:covariance-transport": {
         "ref": "Proposition 5.16",
-        "page": 55,
+        "page": 56,
         "title": "Covariance under common cuts"
       },
       "eq:covariance-step": {
         "ref": "Equation (18)",
-        "page": 55
+        "page": 56
       },
       "sec:common-levels": {
         "ref": "Section 5.8",
@@ -2377,11 +2377,11 @@
       },
       "sec:p21": {
         "ref": "Section 5.9",
-        "page": 57
+        "page": 58
       },
       "prop:cap-removal": {
         "ref": "Proposition 5.18",
-        "page": 57,
+        "page": 58,
         "title": "Removal of the operator cap"
       },
       "lem:nearby-capped-witness": {
@@ -2405,7 +2405,7 @@
       },
       "sec:spectral": {
         "ref": "Section 6",
-        "page": 62,
+        "page": 63,
         "title": "Support comparison for the reserved equations"
       },
       "sec:p25": {
@@ -2423,7 +2423,7 @@
       },
       "sec:p26": {
         "ref": "Section 6.2",
-        "page": 63
+        "page": 64
       },
       "lem:signed-velocity": {
         "ref": "Lemma 6.2",
@@ -2444,7 +2444,7 @@
       },
       "lem:trace-localization": {
         "ref": "Lemma 6.3",
-        "page": 66,
+        "page": 67,
         "title": "Trace localization of near-fits"
       },
       "cor:direction-diameter": {
@@ -2481,7 +2481,7 @@
       },
       "sec:assembly": {
         "ref": "Section 7",
-        "page": 69,
+        "page": 70,
         "title": "Assembly of the fluctuation theorem"
       },
       "sec:p43": {

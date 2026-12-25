@@ -86,10 +86,10 @@ only on an event of exponentially small probability. Lemma 3.3 uses
 McCoy and Tropp's variance formula to obtain
 $d^{-2}\operatorname{Var}_G Q_{K_0}(G)\to 1/4+4/\pi^2$.
 
-For comparison, a Gaussian hyperplane removes exactly
+For comparison, a uniformly random hyperplane removes exactly
 $1-\mathbb P\{\Pi_KG=0\}$ units of statistical dimension on average.
-Proposition 4.1 obtains this by differentiating the
-[section identity](../Ellipsoid/CLT/section_transform.lean).
+This is the mean in the conic Crofton formula, Proposition 4.1. Lean proves
+an equivalent [Laplace transform identity](../Ellipsoid/CLT/section_transform.lean).
 Lean derives the [mean, second moment and total variance](../Ellipsoid/CLT/gaussian_section.lean)
 as supplementary results. The CLT uses the
 [characteristic function identity](../Ellipsoid/CLT/section_characteristic.lean)
