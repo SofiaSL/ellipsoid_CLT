@@ -131,7 +131,7 @@ open Spectral
 
 /-- In the truncated row estimate it suffices to deduce the deterministic
 trace tests from simultaneous control of the powers for an ordinary probe.
-Paper: Lemma 4.2 (related estimate). -/
+Paper: Lemma 4.1 (related estimate). -/
 theorem truncatedEstimate_of_powers {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
     (ht : ∀ᶠ d in atTop, ∀ l < pilotCount d (m d), ∀ v : Fin (m d) → Fin d → ℝ,
       |offset l v| ≤ band d → ∀ x ∈ lengthWindow (prefixCone v l),

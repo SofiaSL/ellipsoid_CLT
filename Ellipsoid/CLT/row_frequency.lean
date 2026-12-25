@@ -103,7 +103,7 @@ private theorem determinant_lower {A L B : Mat d} {b : Fin d → ℝ}
 
 /-- Uniform determinant damping from the two norms of the imaginary
 precision. The estimate does not require counting large eigenvalues.
-Paper: Lemma 4.8 (related estimate). -/
+Paper: Lemma 4.7 (related estimate). -/
 theorem gaussianTransform_decay {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian)
     (ha : ‖1-A‖ ≤ 1/2) :
     ‖gaussianTransform A B‖ ≤ ‖gaussianTransform A 0‖ *
@@ -212,7 +212,7 @@ theorem rowNormalizer_eq (X G : Mat d) (T : ℝ) (z : ℂ) :
 
 /-- A pointwise high-frequency estimate, uniform all the way to infinity.
 It can be used directly with the absolutely integrable inversion kernel.
-Paper: Lemma 4.8 (related estimate). -/
+Paper: Lemma 4.7 (related estimate). -/
 theorem rowTilt_frequency (hd : 0 < d) (X G : Mat d) (T : ℝ) (z : ℂ)
     (hX : X.IsHermitian) (hf : ‖ofMat X‖ = d) (hx : ‖X‖ ≤ 10*Real.sqrt d)
     (hA : (realPrecision X G T z).PosDef) (ha : ‖1-realPrecision X G T z‖ ≤ 1/2)

@@ -38,7 +38,7 @@ private theorem pointwise {R x y : ℝ} (hx : |R*x| ≤ 1) (hy : |R*y| ≤ 1) :
 /-- The loss from aligning the light coordinates is quadratic in distance.
 The signed cubic of the residual is allowed to be much smaller than its
 absolute third moment.
-Paper: Proposition 2.6 (alignment of the light weights). -/
+Paper: Proposition 2.5 (alignment of the light weights). -/
 theorem moment_bounds {R a h M : ℝ} {x y : Fin m → ℝ}
     (ha : 2*a ≤ 1) (hh : 0 ≤ h) (hM : 1 ≤ M)
     (hx : ∀ i, |R*x i| ≤ 2*a) (hy : ∀ i, |R*y i| ≤ 2*a)
@@ -135,7 +135,7 @@ private theorem normalize {v : Fin m → Fin d → ℝ} {w : Fin m → ℝ} {X :
 /-- A simultaneous support and pairing estimate before absorbing angular losses.
 Here x is the negative residual direction, y the normalized light coefficients,
 S the product of their unnormalized length and the square root of the block size.
-Paper: Proposition 2.6 (support and pairing bounds). -/
+Paper: Proposition 2.5 (support and pairing bounds). -/
 def FlatBounds (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ) (ε M K a : ℝ) : Prop :=
   let h := (d : ℝ) / lastBlockSize d
   let R := Real.sqrt d

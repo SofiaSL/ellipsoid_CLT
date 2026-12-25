@@ -25,7 +25,7 @@ def traceH3 (p : ℂ) (M : ℕ → ℂ) := (M 3 - p)/p
 def traceN (M : ℕ → ℂ) := 2*M 9 + M 10 - 1 - (M 0)^2/2
 
 /-- The statistic which may survive a late cut. Here `M 7 = τ(U²V)`.
-Paper: Lemma 4.11 (related estimate). -/
+Paper: Lemma 4.10 (related estimate). -/
 def traceJ (p : ℂ) (M : ℕ → ℂ) :=
   traceN M - 3/2*traceH3 p M + 3*(traceH2 p M - M 7)^2 - (M 7)^2
 
@@ -111,7 +111,7 @@ theorem scalarTerms_eq (a p : ℂ) (M P : ℕ → ℂ) (hp : p ≠ 0) (h1 : M 1 
 
 /-- Exact scalar test. Only the pure probe deviations contribute to
 `scalarRemainder`. The terms containing `τ(U⁴)` and `τ(U³)²` disappear.
-Paper: Lemma 4.11 (related estimate). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem scalar_exact (a p : ℂ) (M P : ℕ → ℂ) (hp : p ≠ 0) (h1 : M 1 = p)
     (h4 : M 4 = 1) :
     p^2 * scalarTest (scalarPolynomial a p M P) = scalarMain a p M + scalarRemainder a p M P := by
@@ -196,7 +196,7 @@ theorem measured_endpoint (K : SectionCone (MatE d)) (x : MatE d) (hd : 0 < d)
 
 /-- The full signed correction for a projected probe. This equality precedes
 the truncation of the two integration ranges in the row comparison.
-Paper: Lemma 4.11 (related estimate). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem scalar_at_probe (a : ℝ) (K : SectionCone (MatE d)) (x : MatE d) (hd : 0 < d)
     (hs : (toMat (K.proj x)).IsSymm) (hn : 0 < ‖K.proj x‖) :
     let p := probeRadius K x

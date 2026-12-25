@@ -66,7 +66,7 @@ private lemma trace_window (ha : |a|+4 ≤ log d) (hd : 1000000 ≤ d)
 
 /-- A single late-row argument for both choices of section. The geometric
 estimates enter only through the scaled moments in `Control`.
-Paper: Corollary 4.12 (related estimate). -/
+Paper: Corollary 4.11 (related estimate). -/
 theorem window_of_control (ha : |a|+4 ≤ log d) (hd : 1000000 ≤ d)
     (h : ContourData K g) (hr : √K.dimension/d ≤ (log d^80)⁻¹)
     (hc : Control (measured (normalized g) (scaled (unitProj K g))) (ordinary (normalized g))
@@ -101,7 +101,7 @@ private lemma capped_control (hd : 0 < d) (hl : 10^20 ≤ log d)
     (ordinary_late hd hl hδ hp) hh.1 hh.2
 
 /-- In the last capped rows only the signed scalar trace estimate is needed.
-Paper: Corollary 4.12 (related estimate). -/
+Paper: Corollary 4.11 (related estimate). -/
 theorem late_scalar (a : ℝ) :
     ∀ᶠ d : ℕ in atTop, ∀ {m j : ℕ}, start d ≤ j →
       ∀ v : Fin m → Fin d → ℝ, history a v ∉ PilotWidth.Late.rare d m j → |offset j (history a v)| ≤ band d →

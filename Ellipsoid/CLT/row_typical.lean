@@ -126,7 +126,7 @@ private theorem typical_drift (hd : 0 < (d:ℝ)) (hp : 4 ≤ log d)
 
 /-- Both inputs to the truncated pilot estimate follow from the
 trace and width tests on typical translated probes.
-Paper: Lemma 4.9 (related estimate). -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem TypicalProbes.truncated (h : TypicalProbes K) (hd : 2 ≤ d)
     (hp : 32000 ≤ log d) (hk : ∀ x ∈ K, (toMat x).IsSymm)
     (hl : (d:ℝ)*log d ^ 126 ≤ K.dimension) {r : ℝ} (hr : 0 < r)
@@ -158,7 +158,7 @@ theorem TypicalProbes.truncated (h : TypicalProbes K) (hd : 2 ≤ d)
 /-- A uniform typical-probe theorem suffices for the truncated pilot
 estimate. No separate hypotheses on conditional loss means or escape
 probabilities are required.
-Paper: Lemma 4.9 (related estimate). -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem truncatedEstimate_of_typical {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
     (ht : ∀ᶠ d in atTop, ∀ l < pilotCount d (m d), ∀ v : Fin (m d) → Fin d → ℝ,
       |offset l v| ≤ band d → TypicalProbes (prefixCone v l)) :

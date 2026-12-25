@@ -66,7 +66,7 @@ private theorem convex_pilot_slice (v : Fin m → Fin d → ℝ) (l : ℕ) :
 /-- Separate the full target from the image of the trace-one slice after any
 number of equations. The first ℓ residuals vanish on the slice, so we can
 discard their weights. Taking ℓ = 0 gives a separator on the entire sample.
-Paper: Corollary 2.2. -/
+Paper: Lemma 2.1. -/
 theorem separator_after {v : Fin m → Fin d → ℝ} (ℓ : ℕ) (hv : ¬ CappedFit v) :
     ∃ w : Fin m → ℝ, (∀ i, i.val < ℓ → w i = 0) ∧
       ∀ X, InSectionCone v ℓ X → X.trace = 1 → 0 < lastScore v w X := by
@@ -95,14 +95,14 @@ theorem separator_after {v : Fin m → Fin d → ℝ} (ℓ : ℕ) (hv : ¬ Cappe
 
 /-- If no trace-one capped witness satisfies the full sample, strict separation
 is possible using weights on the final block alone.
-Paper: Corollary 2.2. -/
+Paper: Lemma 2.1. -/
 theorem lastSeparator_of_not_cappedFit {v : Fin m → Fin d → ℝ} (hv : ¬ CappedFit v) :
     LastSeparator v :=
   separator_after (pilotCount d m) hv
 
 /-- Bounds on normalized weights on the reserved block. The tail cutoff gains a
 factor of the square root of log L over the scale required for the support estimate.
-Paper: Proposition 3.18. -/
+Paper: Proposition 3.17. -/
 def RegularWeight (d : ℕ) {m : ℕ} (C a : ℝ) (w : Fin m → ℝ) : Prop :=
   let r : ℝ := lastBlockSize d
   let L := r / d
@@ -125,7 +125,7 @@ def SeparatorSpread (m : ℕ → ℕ) : Prop :=
 
 /-- On a surplus, every regular weight has a negative score somewhere on the pilot
 slice, outside an event of vanishing probability.
-Paper: Proposition 2.6. -/
+Paper: Proposition 2.5. -/
 def PilotSupport (m : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ C : ℝ, 0 < C → ∃ a : ℝ, 0 < a ∧ Tendsto (fun d =>
     (Measure.pi fun _ : Fin (m d) => standardPointLaw d).real
@@ -135,7 +135,7 @@ def PilotSupport (m : ℕ → ℕ) : Prop :=
 
 /-- A regular strict separator contradicts the support estimate in the direction
 of its negative. Outer subadditivity suffices for the two exceptional events.
-Paper: Proposition 2.6. -/
+Paper: Proposition 2.5. -/
 theorem pilotCompletion_of_support {m : ℕ → ℕ} (hspread : SeparatorSpread m)
     (hsupport : PilotSupport m) : PilotCompletion m := by
   intro ε hε
@@ -171,7 +171,7 @@ def SlicePoint {d m : ℕ} (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ) (x 
   ∃ X, InPilotSlice v x X ∧ sliceScore v w x X = y
 
 /-- Normalizing a fit to trace one gives common level `1 / trace X` on every row.
-Paper: Lemma 2.3. -/
+Paper: Lemma 2.2. -/
 theorem slicePoint_of_fit {d m : ℕ} {v : Fin m → Fin d → ℝ} (hd : 0 < d) (hm : 0 < m)
     (hv : HasEllipsoidFit v) : ∃ x, ∀ w, SlicePoint v w x 0 := by
   obtain ⟨X, hX, hfit⟩ := hv
@@ -193,7 +193,7 @@ theorem slicePoint_of_fit {d m : ℕ} {v : Fin m → Fin d → ℝ} (hd : 0 < d)
   · simp [sliceScore, he]
 
 /-- Mixing two witnesses mixes both their levels and their scores.
-Paper: Lemma 2.3. -/
+Paper: Lemma 2.2. -/
 theorem slicePoint_mix {d m : ℕ} (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ)
     {x y x' y' a b : ℝ} (h : SlicePoint v w x y) (h' : SlicePoint v w x' y')
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :

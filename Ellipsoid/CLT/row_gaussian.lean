@@ -120,7 +120,7 @@ theorem fourier_measurable (v : Fin m → Fin d → ℝ) (l : ℕ) (u : ℝ) (A 
 
 /-- The translated function of time for one orientation of the new row.
 The ratio of Gaussian densities is taken at the original unshifted probe.
-Paper: Lemma 4.3 (alternative proof). -/
+Paper: Lemma 4.2 (alternative proof). -/
 def translated (v : Fin m → Fin d → ℝ) (l : ℕ) (u : ℝ) (A : Mat d) (t : ℝ) : ℂ :=
   ∫ z : RowNoise d, Real.exp (t * frobInner A (canonicalGaussian z.2.2) -
       t^2 * frobInner A A / 2) • fourier v l u A (canonicalGaussian z.2.2) ∂rowNoiseLaw d
@@ -277,7 +277,7 @@ open RowVariation in
 /-- The exact one-row loss of the probe characteristic function. Both terms
 on the right evaluate the projection at the original Gaussian probe. The
 new row enters through one linear functional and a density ratio.
-Paper: Lemma 4.3 (alternative proof). -/
+Paper: Lemma 4.2 (alternative proof). -/
 theorem energyChar_loss_gaussian (hd : 0 < d) (v : Fin m → Fin d → ℝ)
     (i : Fin m) (u : ℝ) :
     energyChar u i.val v - energyChar u (i.val+1) v =
@@ -326,7 +326,7 @@ private theorem translated_update (v : Fin m → Fin d → ℝ) (i : Fin m) (g :
 
 /-- Expected translated loss integrand with a specified incoming row g.
 The pilot cone and all of its projections use only rows strictly before l.
-Paper: Lemma 4.3 (alternative proof). -/
+Paper: Lemma 4.2 (alternative proof). -/
 def rowLoss (v : Fin m → Fin d → ℝ) (l : ℕ) (u : ℝ) (g : Fin d → ℝ) : ℂ :=
   ∫ t in Ioi (0 : ℝ), translated v l u (pilotRowDirection g) t +
     translated v l u (-(pilotRowDirection g)) t

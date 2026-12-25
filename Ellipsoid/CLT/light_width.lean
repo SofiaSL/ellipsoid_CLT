@@ -249,7 +249,7 @@ private lemma width_of_bad (hd : 0 < d) (v : Fin m → Fin d → ℝ) (H : Finse
   exact le_of_eq (by ring)
 
 /-- The full symmetric test space retains a positive width gap over the
-weight sphere, uniformly in the data on the head. Paper: Proposition 3.14 (related estimate). -/
+weight sphere, uniformly in the data on the head. Paper: Proposition 3.13 (related estimate). -/
 theorem tests_width : ∀ᶠ d : ℕ in atTop, ∀ {m : ℕ} (v : Fin m → Fin d → ℝ)
     (H : Finset (Fin m)), (H.card:ℝ) ≤ (d:ℝ) * log d ^ 2 →
       (tests v H).Nonempty ∧ 3 * (d:ℝ) / 5 ≤ gaussWidth (tests v H) := by

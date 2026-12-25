@@ -71,7 +71,7 @@ theorem budgets (hm : CriticalScale m α) (C K : ℝ) (hK : 0 ≤ K) :
 /-- Atypical PSD directions in a finite family over one frame have
 large empirical loss under the original rank-one sample. No comparison
 estimate remains as a hypothesis.
-Paper: Lemma 3.10 (related estimate). -/
+Paper: Lemma 3.9 (related estimate). -/
 theorem pilot_net (hm : CriticalScale m α) (C : ℝ) :
     ∀ᶠ d : ℕ in atTop, let j := pilotCount d (m d)
       ∀ (P T : Mat d), Pᵀ = P → P*P = P → T.IsHermitian → ‖ofMat T‖ ≤ 1 → P*T = T →

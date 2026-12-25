@@ -7,7 +7,7 @@ import Ellipsoid.Library.tighter.exact_upper44b_conditional
 
 Conditioning on the head preserves the joint row law. The probability of
 irregular rows is charged once, outside the union over possible heads.
-Paper: Proposition 3.16 (conditioning on the head). -/
+Paper: Proposition 3.15 (conditioning on the head). -/
 
 noncomputable section
 open Real MeasureTheory ProbabilityTheory Filter Matrix WithLp

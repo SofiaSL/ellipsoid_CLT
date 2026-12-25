@@ -338,7 +338,7 @@ private lemma monomial_zero (k : ℕ) (h : Even k) :
   exact mul_left_cancel₀ (hn k) (mul_left_cancel₀ (hn (k+1)) he)
 
 /-- The scalar test of `z^j s^k`, without assuming divisibility by `z²`.
-Paper: Lemma 4.10 (general monomial calculation). -/
+Paper: Lemma 4.9 (general monomial calculation). -/
 theorem monomial_weight (j k : ℕ) (h : Even (j+k)) :
     2 * (∫ s in Ioi (0:ℝ), monomialMode j k s) = (monomialWeight j k : ℂ) := by
   induction j generalizing k with
@@ -433,7 +433,7 @@ theorem testSeries_int (L : List (ℂ × ℕ × ℕ)) : IntegrableOn (testSeries
   testSeries_integrable L fun _ _ => monomialMode_int _ _
 
 /-- Evaluate an even polynomial without requiring a common factor of `z²`.
-Paper: Lemma 4.10 (extension to even polynomials). -/
+Paper: Lemma 4.9 (extension to even polynomials). -/
 theorem scalarTest_polynomial (L : List (ℂ × ℕ × ℕ)) (h : ∀ c ∈ L, Even (c.2.1 + c.2.2)) :
     scalarTest (testPolynomial L) =
       (L.map fun c => c.1 * (monomialWeight c.2.1 c.2.2 : ℂ)).sum := by

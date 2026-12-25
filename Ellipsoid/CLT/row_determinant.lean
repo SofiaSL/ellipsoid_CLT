@@ -136,7 +136,7 @@ private theorem diagonal_gaussian (b : Fin d → ℝ) :
 
 /-- Squaring the Gaussian integral resolves the potential sign ambiguity
 of a square root of the complex determinant.
-Paper: Lemma 4.4 (related estimate). -/
+Paper: Lemma 4.3 (related estimate). -/
 theorem gaussianIntegral_sq_det {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian) :
     gaussianIntegral A B ^ 2 * (precision A B).det = (2*(π:ℂ))^d := by
   obtain ⟨L,b,hL,hr,hi⟩ := complex_diagonalization hA hB
@@ -194,7 +194,7 @@ theorem integral_quadExp (A B : Mat d) :
 
 /-- Exact determinant formula for a complex Gaussian tilt of the original
 vector, with positive definite real precision.
-Paper: Lemma 4.4 (related estimate). -/
+Paper: Lemma 4.3 (related estimate). -/
 theorem quadExp_sq_det {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian) :
     (∫ x, quadExp A B x ∂standardPointLaw d) ^ 2 * (precision A B).det = 1 := by
   rw [integral_quadExp,mul_pow,mul_assoc, gaussianIntegral_sq_det hA hB,

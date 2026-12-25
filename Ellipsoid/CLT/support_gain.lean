@@ -64,7 +64,7 @@ variable {n : ℕ → ℕ} {α : ℝ}
 
 /-- Simultaneous pairing and signed moments for every regular weight, for the
 canonical matrix chosen before the final block.
-Paper: Lemma 2.5 (related pairing estimate). -/
+Paper: Lemma 2.4 (related pairing estimate). -/
 theorem pairing_limit (hn : CriticalScale n α) {C ε a : ℝ} (hC : 0 < C) (ha : 0 < a)
     (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (n d)).real
@@ -81,7 +81,7 @@ theorem pairing_limit (hn : CriticalScale n α) {C ε a : ℝ} (hC : 0 < C) (ha 
   exact ⟨hv,fun ht => hb (aligned hC ha hs hm hdim ht hw)⟩
 
 /-- Increase of the support relative to the canonical pilot reference.
-Paper: Proposition 2.6 (support gain over the reference). -/
+Paper: Proposition 2.5 (support gain over the reference). -/
 def Gain {m d : ℕ} (v : Fin m → Fin d → ℝ) (w : Fin m → ℝ) (ε K a : ℝ) : Prop :=
   let h := (d:ℝ)/lastBlockSize d
   ∃ X, InSectionCone v (pilotCount d m) X ∧

@@ -2,7 +2,7 @@ import Ellipsoid.CLT.light_game
 
 /-! # Detection with the head held fixed
 
-Paper: Proposition 3.14 (related estimate). Choose the mesh first. Then set the inverse temperature
+Paper: Proposition 3.13 (related estimate). Choose the mesh first. Then set the inverse temperature
 to a fixed multiple of d and make the allowed coordinate bound small enough
 for the simultaneous row comparison. No net for the head values is needed. -/
 
@@ -16,7 +16,7 @@ open private mean_gap miss from Ellipsoid.CLT.light_game
 variable {d m : ℕ} {δ R A : ℝ}
 
 /-- The same entropy bound covers the weight net and the matrix net.
-Paper: Proposition 3.14 (related estimate). -/
+Paper: Proposition 3.13 (related estimate). -/
 theorem entropy (hd : 0 < d) (hδ : 0 < δ) (hr : R = 1000*(1+2/δ))
     {q N : ℕ} (hq : q ≤ d^2) (hn : (N:ℝ) ≤ (1+2/δ)^q) :
     log N / (R*d) ≤ (d:ℝ)/1000 := by
@@ -94,7 +94,7 @@ private theorem frozen_nets (hd : 0 < d) (hm : (m:ℝ) ≤ 3 * (d:ℝ)^2 / 10)
   · exact Or.inl (by simpa only [redraw,ite_eq_right h] using hreg i)
 
 /-- Uniform conditional failure estimate. The test net may depend arbitrarily
-on the frozen data. The outer net is chosen independently. Paper: Proposition 3.14 (related estimate). -/
+on the frozen data. The outer net is chosen independently. Paper: Proposition 3.13 (related estimate). -/
 theorem frozen_bound (hd : 0 < d) (hm : (m:ℝ) ≤ 3 * (d:ℝ)^2 / 10)
     (hδ : 0 < δ) (hc : δ ≤ 1/1000) (hr : R = 1000*(1+2/δ))
     (ha : A = 6000000000*R^2) (ht : deviation d ≤ (d:ℝ)/1000)

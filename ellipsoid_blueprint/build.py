@@ -82,7 +82,8 @@ def prose_renderer(sections, nodes):
     for key, section in sections.items():
         targets[section["ref"]] = key
         for part in section["parts"]:
-            targets["Section " + part["number"]] = "part-" + part["number"]
+            if part["number"]:
+                targets["Section " + part["number"]] = "part-" + part["number"]
     references = re.compile(r"\b(?:" + "|".join(map(re.escape, targets)) + r")\b(?!\.\d)")
 
     def markup(text, current=None):
@@ -207,7 +208,7 @@ def named_pages(refs, statements):
     names.update(row["proof"]["destination"] for row in statements.values() if "proof" in row)
     for section in sections.values():
         for part in section["parts"]:
-            if part["target"].startswith("nameddest="):
+            if part["number"] and part["target"].startswith("nameddest="):
                 names.add(part["target"].removeprefix("nameddest="))
     listing = subprocess.check_output(
         ["pdfinfo", "-dests", MANUSCRIPT_PDF], text=True)
@@ -354,24 +355,11 @@ LEAF_CAPTIONS = {
 # label, horizontal center and half-width on a 0–14 scale, and a short title.
 # Numbers, full titles and all edges come from the manuscript index.
 GRAPH_ROWS = [
-    [("thm:spectrum-macro", 3.5, 3, "Optimal minimum eigenvalue"),
-     ("thm:spectrum-rank", 10.5, 3, "Ranks and multiplicities")],
-    [("lem:semicircle-overlap", 2, 2, "Initial overlap"),
-     ("thm:spectrum-edges", 8, 2.5, "The two spectral edges"),
-     ("lem:spectrum-dual", 12.5, 1.5, "Dual rank")],
-    [("thm:spectrum-bulk", 4, 3, "Spectrum of all fits"),
-     ("thm:spectrum-price", 11, 2, "Joint spectral cost")],
-    [("lem:spectrum-track", 2, 2, "Width and mean loss"),
-     ("thm:joint-thresholds", 6, 2, "Joint thresholds"),
-     ("prop:spectrum-price", 11, 2, "Initial loss")],
-    [("lem:spectrum-start", 2, 2, "Initial dimension"),
-     ("thm:main", 7, 3, "Ellipsoid fitting CLT"),
-     ("lem:joint-signs", 12, 2, "Uniform sign tests")],
+    [("thm:main", 7, 3, "Ellipsoid fitting CLT")],
     [("prop:surplus-clt", 2, 2, BRANCHES["prop:surplus-clt"]),
      ("prop:surplus-fit", 7, 2, BRANCHES["prop:surplus-fit"]),
      ("prop:deficit-fit", 12, 2, BRANCHES["prop:deficit-fit"])],
-    [("lem:joint-dimension", 2, 2, "Joint dimension"),
-     ("prop:regular-separator", 5, 1, "Separator"),
+    [("prop:regular-separator", 5, 1, "Separator"),
      ("cor:deterministic-weight-mean", 7, 1, "Mean profile"),
      ("cor:reserved-block-score", 9, 1, "Block score"),
      ("lem:three-evaluations", 11, 1, "Concavity"),
@@ -381,9 +369,9 @@ GRAPH_ROWS = [
      ("lem:reference-cost", 5, 1, "Tail cost"),
      ("prop:spectral-support-comparison", 7, 1, "Signed sum"),
      ("cor:direction-diameter", 9, 1, "Diameter"),
-     ("lem:shifted-support", 12, 2, "Shifted support")],
-    [("lem:spectrum-sc", 2, 2, "GOE law"),
-     ("lem:separator-tail", 5, 1, "Heavy tails"),
+     ("lem:shifted-support", 11, 1, "Shifts"),
+     ("lem:residual-geometry", 13, 1, "Residuals")],
+    [("lem:separator-tail", 5, 1, "Heavy tails"),
      ("lem:signed-velocity", 7, 1, "Derivative"),
      ("lem:trace-localization", 9, 1, "Trace"),
      ("prop:cap-removal", 11, 1, "Cap removal"),
@@ -402,8 +390,7 @@ GRAPH_ROWS = [
      ("lem:spectrum-local", 12.5, 1.5, "Local loss")],
     [("prop:shifted-energy-transport", 2, 2, "Energy transport"),
      ("lem:rotated-traces", 8, 2, "Rotation"),
-     ("cor:history-escape", 11, 1, "Capped escape"),
-     ("lem:residual-geometry", 13, 1, "Residuals")],
+     ("cor:history-escape", 11, 1, "Capped escape")],
     [("lem:hermite-regression", 1, 1, "Hermite"),
      ("lem:backward-path", 3, 1, "Path"),
      ("prop:width-band", 6, 2, "Width band"),
@@ -425,11 +412,10 @@ GRAPH_ROWS = [
     [("lem:directional-traces", 3, 1, "Power tests"),
      ("lem:exceptional-probes", 5, 1, "Probes"),
      ("lem:radial-correction", 7, 1, "Radial term"),
-     ("cor:gaussian-game", 11, 1, "Game"),
+     ("lem:gaussian-game", 11, 1, "Min–max"),
      ("prop:rank-one-minimax-detail", 13, 1, "GOE game")],
     [("lem:invariant-support-order", 3, 1, "Order"),
      ("lem:log-determinant", 7, 1, "Log det"),
-     ("lem:gaussian-array-comparison-detail", 11, 1, "Arrays"),
      ("lem:common-gibbs-third", 13, 1, "Weights")],
     [("lem:gaussian-traces", 2, 2, "GOE traces"),
      ("lem:radial-factorization", 7, 1.5, "Radial law"),
@@ -437,13 +423,11 @@ GRAPH_ROWS = [
     [("lem:initial-cap", 1.5, 1.5, "Initial cap"),
      ("cor:quantile-control", 4, 1, "Moments"),
      ("lem:ray-transform", 7, 1.5, "Ray integral"),
-     ("prop:gaussian-cut", 9.5, 1, "Crofton"),
      ("lem:quadratic-forms", 12.5, 1.5, "Quadratic forms")],
     [("cor:goe-norm", 1.5, 1.5, "GOE norm"),
      ("cor:projection-concentration", 4.5, 1.5, "Projection"),
-     ("cor:cut-residual", 8.5, 2, "Residual test")],
-    [("prop:gaussian-functional-inequalities", 4.5, 2, "Concentration"),
-     ("prop:support-duality", 8.5, 2, "Support duality")],
+     ("lem:cut-residual", 8.5, 2, "Residual test")],
+    [("prop:gaussian-functional-inequalities", 4.5, 2, "Concentration")],
 ]
 
 
@@ -457,8 +441,9 @@ def outline(refs):
             if not sub:
                 section = sections[key] = {**refs[key], "parts": [], "id": key}
                 section_no = section["ref"].split()[-1]
+                part = None
                 continue
-            number = f'{section_no}.{len(section["parts"]) + 1}'
+            number = f'{section_no}.{sum(bool(p["number"]) for p in section["parts"]) + 1}'
             heading = re.sub(r"~\\ref\{([^}]+)\}", lambda m: " " + refs[m[1]]["ref"].split()[-1], heading)
             part = {"number": number, "title": heading, "labels": [],
                     "target": f'page={refs[key]["page"]}' if key else f'nameddest=subsection.{number}'}
@@ -466,6 +451,10 @@ def outline(refs):
         for label in re.findall(r"\\label\{((?:thm|lem|cor|prop):[^}]+)\}", line):
             if not refs[label]["ref"].split()[-1].startswith(section_no + "."):
                 raise ValueError(f"Section mismatch for {label}")
+            if part is None:
+                # Results outside any subsection are listed directly under their section.
+                part = {"number": "", "labels": []}
+                section["parts"].append(part)
             order[label] = (section, part)
             part["labels"].append(label)
     return sections, order
@@ -510,21 +499,10 @@ def prepare_paper(paper, catalog):
     # The direction of a citation matters, especially for proofs resumed later.
     # These edges are independent of the kernel's reduction of Lean dependencies.
     topo = list(TopologicalSorter({k: n["needs"] for k, n in nodes.items()}).static_order())
-    # Keep the CLT proof independent of its applications. A shorter path
-    # into Appendix B should not displace the path back to Theorem 1.1.
-    extensions = {"sec:joint-thresholds", "sec:fit-spectrum"}
-    # The conic Crofton formula is a benchmark for the rank-one calculation.
-    # Keep the path to the CLT for their shared prerequisites.
-    benchmarks = {"prop:gaussian-cut"}
-    core = {k: n for k, n in nodes.items()
-            if n["section"]["id"] not in extensions and k not in benchmarks}
-    check_reachability(["thm:main"], core, "needs")
-    goals = benchmarks | {"thm:main", "thm:joint-thresholds", "thm:spectrum-rank",
-             "thm:spectrum-edges", "thm:spectrum-macro"}
-    check_reachability(goals, nodes, "needs")
+    # Every statement must be used on the way to Theorem 1.1.
+    check_reachability(["thm:main"], nodes, "needs")
     for key in reversed(topo):
-        users = (u for u in nodes[key]["users"] if key not in core or u in core)
-        onward = [] if key in goals else min((nodes[u]["route"] for u in users), key=len)
+        onward = [] if key == "thm:main" else min((nodes[u]["route"] for u in nodes[key]["users"]), key=len)
         nodes[key]["route"] = [key, *onward]
     for sec in sections:
         # A proof path can pass through a result stated earlier and proved here.
@@ -600,8 +578,8 @@ for every <math><mi>i</mi><mo>∈</mo><mo>[</mo><mi>n</mi><mo>]</mo></math>.</p>
 <div class="branches">{branches}</div></div>
 <p class="caption">The last two branches use the same <i>r</i> points. A positive surplus lets us complete a fit. A negative surplus rules out every possible fit. Both conclusions hold with high probability away from zero. The Gaussian law tells us how often each sign occurs and how rarely the test is too close to call.</p>
 <h2>Beyond the fitting threshold</h2>
-<p class="caption">What if we prescribe the trace of the fitting matrix? Compare two trace levels on the same sample. The <a href="#thm:joint-thresholds">joint threshold theorem</a> shows that their thresholds share the same Gaussian fluctuation. It cancels when we take the difference, leaving a predictable cost that grows quadratically with distance from the optimal level.</p>
-<p class="caption"><a href="#sec:fit-spectrum">Appendix B</a> asks how different two fits can look. At the threshold, every fit has the same <a href="#thm:spectrum-bulk">limiting eigenvalue distribution</a> for <i>dX</i>, with half its mass at zero. A fit minimizing the trace has about half its eigenvalues exactly zero. A fit maximizing the smallest eigenvalue is <a href="#thm:spectrum-rank">positive definite</a>, with about half its eigenvalues equal to that small positive minimum. Removing a fixed fraction of the rows reveals <a href="#thm:spectrum-macro">Gaussian fluctuations of the optimal minimum</a>.</p>
+<p class="caption">What if we prescribe the trace of the fitting matrix? Compare two trace levels on the same sample. Section 2 of the companion paper <a href="machinascript2.pdf">Spectrum of ellipsoid fits</a> shows that their thresholds share the same Gaussian fluctuation. It cancels when we take the difference, leaving a predictable cost that grows quadratically with distance from the optimal level.</p>
+<p class="caption">How different can two fits look? The same paper shows that at the threshold every fit has the same limiting eigenvalue distribution for <i>dX</i>. It also determines the attainable ranks and the largest possible minimum eigenvalue.</p>
 <a href="#sec:introduction" class="next">Read from Section 1 →</a></section>'''
 
 
@@ -738,6 +716,9 @@ def directory(sections, nodes, paper, lookup, markup):
                 terms = " ".join([node["summary"], node["idea"], *node.get("references", {}), *node["lean"],
                                   *(lookup[name]["title"] for name in node["lean"]), *node.get("sources", [])])
                 rows.append(f'<li data-terms="{escape(terms)}">{paper_link(node)}{pdf(node["page"], "p. "+str(node["page"]))}</li>')
+            if not part["number"]:
+                parts.append(f'<div class="part"><ul>{"".join(rows)}</ul></div>')
+                continue
             heading = (f'<a {pdf_destination(part["target"], paper["namedPages"])}>{part["number"]} &nbsp;'
                        f'{escape(part["title"])} <span aria-hidden="true">↗</span></a>')
             parts.append(f'<div class="part" id="part-{part["number"]}" tabindex="-1"><h3>{heading}</h3><ul>{"".join(rows)}</ul></div>')
@@ -763,6 +744,9 @@ def lean_link(entry):
 
 def result_view(node, nodes, lookup, previous, following, named_pages, markup):
     sec, part = node["section"], node["part"]
+    crumb = (f'<a class="crumb" href="#part-{part["number"]}">← {part["number"]} &nbsp; {escape(part["title"])}</a>'
+             if part["number"] else
+             f'<a class="crumb" href="#{sec["id"]}">← {sec["ref"]} &nbsp; {escape(sec["title"])}</a>')
 
     def neighbors(heading, ids, empty):
         items = "".join(f'<li>{paper_link(nodes[key])}</li>' for key in ids)
@@ -805,7 +789,7 @@ def result_view(node, nodes, lookup, previous, following, named_pages, markup):
         target = pdf_destination("nameddest=" + name, named_pages)
         proof_link = f' <a class="pdf" {target}>Proof · p. {named_pages[name]} <span aria-hidden="true">↗</span></a>'
     return f'''<article class="view statement" id="{node["id"]}" data-section="{sec["id"]}">
-<div class="line"><a class="crumb" href="#part-{part["number"]}">← {part["number"]} &nbsp; {escape(part["title"])}</a>{pdf(node["page"])}</div>
+<div class="line">{crumb}{pdf(node["page"])}</div>
 <div class="focus"><span class="eyebrow">{escape(node["ref"])}</span>
 <h1>{escape(node["title"])}</h1><p>{markup(node["summary"], node["id"])}</p>
 <p class="idea"><strong>{"Application" if references else "Proof idea"}</strong> {markup(node["idea"], node["id"])}{proof_link}</p>{references}</div>
@@ -875,7 +859,7 @@ def replay_view(catalog, records, toolchain, audit, digest):
 <h2>Following the proof in Lean</h2>
 <p>For <a href="#prop:surplus-clt">Proposition 1.2</a>, the key question is how much randomness remains after subtracting the expected cost of every cut. Lean applies <a href="#lem:martingale-limit">Lemma 7.1</a> to the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-centered_loss_CLT">centered losses</a>. Its variance hypothesis comes from <a href="#prop:covariance-transport">Proposition 5.16</a>. Tracking the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-diagonal_transport">diagonal covariance</a> at each step and applying Gaussian Poincaré gives the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-predictable_variance">limiting variance</a>.</p>
 <p>To see how the estimates for one cut enter the argument, follow the <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Shift-perturbation_transport">recurrence (16)</a> for shifted projection energies back to the probe estimates in <a href="#lem:shifted-energy-band">Lemma 5.7</a> and <a href="#lem:shifted-cut">Lemma 5.8</a>. For two systems, the <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-loss_covariance_uniform">loss covariance (5.4)</a> and the <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-mixed_uniform">mixed pairing (17)</a> together determine the <a href="#lean-EllipsoidFitting-CriticalCLT-Covariance-drift_of_rays">drift in (18)</a>. Each of these estimates starts from hypotheses about the individual cones.</p>
-<p>Lean also proves that <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">the centered losses agree asymptotically at fixed levels</a> on the first block. The joint theorem for random thresholds in <a href="#sec:joint-thresholds">Section 8</a> and the spectral results in <a href="#sec:fit-spectrum">Appendix B</a> remain outside the formal proof.</p>
+<p>Lean also proves that <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">the centered losses agree asymptotically at fixed levels</a> on the first block. The joint theorem for random thresholds in Section 2 of the <a href="machinascript2.pdf">companion paper</a> remains outside the formal proof.</p>
 <h2>Checking the proof</h2>
 <p>The comparator checks <code>{escape(catalog["main"])}</code>. Open any declaration below to inspect its source, dependencies and axiom report. A kernel check allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 {snapshot}

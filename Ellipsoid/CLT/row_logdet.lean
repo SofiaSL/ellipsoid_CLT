@@ -156,7 +156,7 @@ private theorem path_continuous {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitia
 
 /-- The convergent trace expansion of the exact Gaussian transform, with
 the sign of the square root fixed by continuation from the identity.
-Paper: Lemma 4.6 (related estimate). -/
+Paper: Lemma 4.5 (related estimate). -/
 theorem gaussianTransform_traceSeries {A B : Mat d} (hA : A.PosDef) (hB : B.IsHermitian)
     (h : ‖1 - precision A B‖ < 1/2) :
     gaussianTransform A B = Complex.exp (traceSeries (1 - precision A B) 1 / 2) := by

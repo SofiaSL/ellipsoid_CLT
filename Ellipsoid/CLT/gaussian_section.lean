@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (K : SectionCone E)
 
 /-- The polar atom must be removed before multiplying by the Gaussian factor.
-Paper: Proposition 4.1. -/
+Paper: Section 4.1 (conic Crofton formula). -/
 theorem gaussian_cut_laplace {t : ℝ} (ht : 0 ≤ t) :
     (∫ a, (K.cut a).laplace t ∂stdGaussian E) - K.zeroMass =
       √(1 + 2*t) * (K.laplace t - K.zeroMass) := by
@@ -133,7 +133,7 @@ private lemma gaussian_cut_moments :
   simp
 
 /-- The expected loss of statistical dimension is one minus the polar solid angle.
-Paper: Proposition 4.1. -/
+Paper: Section 4.1 (conic Crofton formula). -/
 theorem gaussian_cut_mean :
     (∫ a, ∫ g, (K.cut a).energy g ∂stdGaussian E ∂stdGaussian E) =
       (∫ g, K.energy g ∂stdGaussian E) - 1 + K.zeroMass := by
@@ -142,7 +142,7 @@ theorem gaussian_cut_mean :
   exact h
 
 /-- The second moment of the projection energy after a Gaussian cut.
-Paper: Proposition 4.1. -/
+Paper: Section 4.1 (conic Crofton formula). -/
 theorem gaussian_cut_second :
     (∫ a, ∫ g, (K.cut a).energy g ^ 2 ∂stdGaussian E ∂stdGaussian E) =
       (∫ g, K.energy g ^ 2 ∂stdGaussian E) - 2 * (∫ g, K.energy g ∂stdGaussian E) -
@@ -162,7 +162,7 @@ private lemma mean_cut_memLp :
 
 /-- The total variance after a Gaussian cut separates into fluctuations of the probe
 at fixed cut and fluctuations of the statistical dimension over cuts.
-Paper: Proposition 4.1. -/
+Paper: Section 4.1 (conic Crofton formula). -/
 theorem gaussian_cut_variance :
     (∫ a, variance (K.cut a).energy (stdGaussian E) ∂stdGaussian E) +
       variance (fun a => ∫ g, (K.cut a).energy g ∂stdGaussian E) (stdGaussian E) =

@@ -1,4 +1,5 @@
-"""Verify selected polynomial identities in Sections 4, 5, 7 and Appendix B.
+"""Verify selected polynomial identities in Sections 4, 5 and 7
+of machinascript.tex and Sections 6 and 7 of machinascript2.tex.
 
 Run with Python and SymPy. These checks cover the algebra in the manuscript.
 The analytic error bounds and probability estimates require separate proofs.
@@ -84,7 +85,7 @@ def check_covariance():
     initial = rho + 4/pi**2
     assert expand(initial + rho*diagonal - (4/pi**2 - rho)) == 0
 
-    # Section B.13. Take the derivative along c = x/P with P = p_i p_j.
+    # Section 7.2 of machinascript2.tex. Take the derivative along c = x/P with P = p_i p_j.
     P = p_i*p_j
     dP = -p_j/(2*p_i) - p_i/(2*p_j)
     dx = Symbol("dx")
@@ -94,7 +95,7 @@ def check_covariance():
 
 
 def check_center(psd_drift):
-    """Sections B.10 and B.15. Optimize the trace level for an absolute floor."""
+    """Sections 6.1 and 7.4 of machinascript2.tex. Optimize the trace level for an absolute floor."""
     M, rho, B, C1, D, K = symbols("M rho B C_1 D K")
     A = a*M/2
     # K denotes the level-independent first numerator in the drift.
@@ -136,7 +137,7 @@ def check_rotation(F):
 
 
 def check_gaussian_cut():
-    """Proposition 4.1. Differentiate the averaged transform through order two."""
+    """Section 4.1, uniform cuts. Differentiate the averaged transform through order two."""
     t, atom, mean, second = symbols("t atom mean second")
     laplace = 1 - t*mean + t**2*second/2
     cut = atom + sqrt(1 + 2*t)*(laplace - atom)
@@ -168,7 +169,7 @@ def check():
     H3 = (trace("UVVV") - p)/p
     M = trace("UUV")
     N = 2*trace("UUVV") + trace("UVUV") - 1 - trace("U")**2/2
-    # Lemma 4.11 with the pure probe moments set to their limits.
+    # Lemma 4.10 with the pure probe moments set to their limits.
     h = a*p*trace("U")/2
     cubic_coeffs = h*z + p*trace("UUU")*z**3/3 - M*z**2*s + H2*z*s**2
     quartic_coeffs = (p**2*trace("UUUU")*z**4/2 - 2*p*trace("UUUV")*z**3*s

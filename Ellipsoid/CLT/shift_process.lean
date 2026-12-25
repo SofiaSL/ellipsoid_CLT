@@ -54,7 +54,7 @@ def Step : Prop :=
       d*log (d:ℝ)^90/r + q^2/log (d:ℝ)^60
 
 /-- Terminal comparison gives the two signed angular estimates.
-Paper: Proposition 4.13 (related mixed trace estimate). -/
+Paper: Proposition 4.12 (related mixed trace estimate). -/
 def Terminal : Prop :=
   ∀ᶠ d : ℕ in atTop, ∀ {m : ℕ} (l : ℕ) (v : Fin m → Fin d → ℝ),
     (d:ℝ)*log d^900 ≤ D d l → |offset l v| ≤ band d →

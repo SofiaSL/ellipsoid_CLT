@@ -4,7 +4,7 @@ import Ellipsoid.CLT.light_width_base
 
 /-! # The Gaussian game for a light tail
 
-Paper: Proposition 3.14 (related estimate). Lean works in the full symmetric space. First take
+Paper: Proposition 3.13 (related estimate). Lean works in the full symmetric space. First take
 a fixed mesh of the operator-capped sphere and estimate its Gaussian
 width. Gordon's comparison then applies to two finite sets. This order
 avoids multiplying the mesh by the norm of the entire row array. -/
@@ -20,7 +20,7 @@ open private smooth_le le_smooth from Ellipsoid.CLT.offset_smoothing
 variable {d m : ℕ}
 
 /-- The cost of minimizing over any unit family, in the regime of
-Lemma 6.18. The bound uses just the second moment of the probe. -/
+Proposition 3.13. The bound uses just the second moment of the probe. -/
 theorem unit_width (hd : 0 < d) (hm : (m:ℝ) ≤ 3 * (d:ℝ)^2 / 10)
     {U : Set (Fin m → ℝ)} (hne : U.Nonempty) (hu : U ⊆ unitSphere m) :
     (∫ g, supOn U g ∂stdGaussianOn (Fin m)) ≤ 11*(d:ℝ)/20 := by
@@ -46,7 +46,7 @@ theorem unit_width (hd : 0 < d) (hm : (m:ℝ) ≤ 3 * (d:ℝ)^2 / 10)
   linarith only [hm]
 
 /-- The finite test set loses at most twice the mesh times the dimension
-parameter in Gaussian width. Paper: Proposition 3.14 (related estimate). -/
+parameter in Gaussian width. Paper: Proposition 3.13 (related estimate). -/
 theorem width_net (hd : 0 < d) {δ : ℝ} (hδ : 0 ≤ δ)
     {T S : Set (MatE d)} (ht : T.Nonempty) (hu : ∀ B ∈ T, ‖B‖ = 1)
     (hs : S ⊆ T) (hnet : ∀ B ∈ T, ∃ C ∈ S, ‖B-C‖ ≤ δ) :

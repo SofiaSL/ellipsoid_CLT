@@ -2,7 +2,7 @@ import Ellipsoid.CLT.light_game
 
 /-! # Turning a win on a light-tail net into a nuclear norm certificate
 
-Paper: Proposition 3.14 (related estimate). The chosen matrix kills the head exactly. Only the
+Paper: Proposition 3.13 (related estimate). The chosen matrix kills the head exactly. Only the
 normalized tail is rounded, so the mesh error is uniform in the head. -/
 
 noncomputable section
@@ -38,7 +38,7 @@ private theorem scaled_pairing (hd : 0 < d) (z : Fin m → ℝ) (B : MatE d) :
   field_simp
 
 /-- The matrix winning at a net point remains a certificate after rounding
-the tail and restoring arbitrary values on the head. Paper: Proposition 3.14 (related estimate). -/
+the tail and restoring arbitrary values on the head. Paper: Proposition 3.13 (related estimate). -/
 theorem certify {C K δ : ℝ} (hd : 0 < d) (hc : 0 < C) (hb : C*δ ≤ 1/4000)
     (hv : UpperGood C v) {U : Set (Fin m → ℝ)}
     (hn : ∀ z ∈ lightSphere K d H, ∃ u ∈ U, l2 (z-u) ≤ δ) (hw : Wins v H U)

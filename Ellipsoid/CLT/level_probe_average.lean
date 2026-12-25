@@ -172,7 +172,7 @@ private theorem complement_error (ha : |θ|+4 ≤ log d) {E : Set (MatE d)} (hd 
 /-- The sole mixed-trace input to the weighted mean. The norm is taken after
 both integrations and after the expectation over the Gaussian probe. The
 factor `1/d` is included in `scalarGap`.
-Paper: Lemma 4.11 (related estimate). -/
+Paper: Lemma 4.10 (related estimate). -/
 def ScalarControl (K : SectionCone (MatE d)) (u A : ℝ) : Prop :=
   ∃ E : Set (MatE d), MeasurableSet E ∧ (stdGaussian (MatE d)).real Eᶜ ≤ 3/(d:ℝ)^18 ∧
     (∀ x ∈ E, SampleData K x) ∧
@@ -274,7 +274,7 @@ private theorem centered_integral (hT : 0 < cutoffTime K) (u : ℝ) :
   rfl
 
 /-- The variance fluctuation contributes the quadratic term of the
-Gaussian multiplier. Paper: Lemma 4.10 (related estimate). -/
+Gaussian multiplier. Paper: Lemma 4.9 (related estimate). -/
 theorem weightedMean_scalar (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m → Fin d → ℝ) (l : ℕ)
     (hd : 1000000 ≤ d) (hp : 64000 ≤ log d)
     (hl : (d:ℝ)*log d^126 ≤ (prefixCone v l).dimension)
@@ -314,7 +314,7 @@ theorem weightedMean_scalar (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m → Fi
 /-- The full scalar hypothesis only bounds one complex expectation on a
 good event. Cancellation across probes is allowed. The explicit residual
 accounts for the two discarded tails.
-Paper: Lemma 4.11 (related estimate). -/
+Paper: Lemma 4.10 (related estimate). -/
 theorem weightedMean_of_traces (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m → Fin d → ℝ) (l : ℕ)
     (hd : 1000000 ≤ d) (hp : 64000 ≤ log d)
     (hl : (d:ℝ)*log d^126 ≤ (prefixCone v l).dimension)
@@ -352,7 +352,7 @@ theorem weightedMean_of_traces (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m →
   exact div_le_div_of_nonneg_right hA (by positivity)
 
 /-- The variance fluctuation contributes the quadratic term of the
-Gaussian multiplier. Paper: Lemma 4.10 (related estimate). -/
+Gaussian multiplier. Paper: Lemma 4.9 (related estimate). -/
 theorem weightedMean_bound (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m → Fin d → ℝ) (l : ℕ)
     (hd : 1000000 ≤ d) (hp : 64000 ≤ log d)
     (hl : (d:ℝ)*log d^126 ≤ (prefixCone v l).dimension)
@@ -368,7 +368,7 @@ theorem weightedMean_bound (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m → Fin
   ring
 
 /-- The unweighted estimate is obtained by setting the frequency to
-zero. Paper: Lemma 4.2 (related estimate). -/
+zero. Paper: Lemma 4.1 (related estimate). -/
 theorem mean_loss_refined (hθ : |θ|+4 ≤ log d) {m : ℕ} (v : Fin m → Fin d → ℝ) (l : ℕ)
     (hd : 1000000 ≤ d) (hp : 64000 ≤ log d)
     (hl : (d:ℝ)*log d^126 ≤ (prefixCone v l).dimension)

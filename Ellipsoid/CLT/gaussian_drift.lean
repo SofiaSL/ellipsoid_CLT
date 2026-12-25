@@ -38,7 +38,7 @@ def drift (b a : ℝ) : ℝ :=
   ((terms b a).map fun u => u.1 * weight u.2.1 u.2.2).sum
 
 /-- The polynomial `F_a(z,s)` after canceling the double pole.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 def modelPolynomial (b a : ℝ) (z s : ℂ) : ℂ :=
   2*(z - 2*s)^2 - 8*(b:ℂ)^2*s^2 +
     (b:ℂ)^2*((a:ℂ) + 32/15*z^2 - 32/5*z*s + 12/5*s^2)^2
@@ -110,7 +110,7 @@ private theorem sum_terms (L : List (ℝ × ℕ × ℕ)) (hL : ∀ t ∈ L, t.2.
 
 /-- The expected model polynomial on two independent standard normals
 is the coefficient obtained by the Hermite recurrence.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 theorem gaussian_mean_eq_drift (b a : ℝ) :
     (∫ p : ℝ × ℝ, modelPolynomial b a (p.1 + Complex.I*p.2) p.1
       ∂(gaussianReal 0 1).prod (gaussianReal 0 1)) = (drift b a : ℂ) := by
@@ -161,7 +161,7 @@ private theorem remainder_mean (b : ℝ) :
 
 /-- The square contributes the level penalty and `288/25`. The two
 remaining terms subtract eight from that constant.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 theorem gaussian_mean_eq (b a : ℝ) :
     (∫ p : ℝ × ℝ, modelPolynomial b a (p.1 + Complex.I*p.2) p.1
       ∂(gaussianReal 0 1).prod (gaussianReal 0 1)) =
@@ -175,7 +175,7 @@ theorem gaussian_mean_eq (b a : ℝ) :
   · ring
 
 /-- Recover the closed form of the angular drift by Gaussian integration.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 theorem drift_eq (b a : ℝ) :
     drift b a = b^2 * (88/25 + (a-4)^2) := by
   apply Complex.ofReal_inj.mp

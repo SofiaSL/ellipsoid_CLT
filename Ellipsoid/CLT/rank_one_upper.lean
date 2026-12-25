@@ -31,7 +31,7 @@ theorem Offset.scoreEstimate (hm : CriticalScale m α) : Offset.ScoreEstimate m 
   Offset.scoreEstimate_of_free hm (Offset.freeEstimate hm)
 
 /-- On a fixed deficit, the two signed tests exclude a fit at any trace level.
-Paper: Proposition 2.9. -/
+Paper: Proposition 2.8. -/
 theorem pilotExclusion (hm : CriticalScale m α) : PilotExclusion m :=
   Offset.exclusion_of_scores hm (Offset.scoreEstimate hm)
 

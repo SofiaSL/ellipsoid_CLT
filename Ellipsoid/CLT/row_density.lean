@@ -284,7 +284,7 @@ open Filter
 /-- The entire truncated row estimate reduces to trace tests for an
 ordinary Gaussian probe. The exceptional set need not be stable under
 translation by a rank-one matrix.
-Paper: Lemma 4.2 (related estimate). -/
+Paper: Lemma 4.1 (related estimate). -/
 theorem truncatedEstimate_of_gaussian {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α)
     (ht : ∀ᶠ d in atTop, ∀ l < pilotCount d (m d), ∀ v : Fin (m d) → Fin d → ℝ,
       |offset l v| ≤ band d → GaussianTraces (prefixCone v l)) :

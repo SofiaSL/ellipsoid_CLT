@@ -31,7 +31,7 @@ for (const link of document.querySelectorAll('a[target="ellipsoid-machinascript"
 const searchRows = new Map();
 for (const section of chapters) {
   for (const part of section.querySelectorAll(".part")) {
-    const heading = section.querySelector("h2").textContent + " " + part.querySelector("h3").textContent;
+    const heading = section.querySelector("h2").textContent + " " + (part.querySelector("h3")?.textContent ?? "");
     for (const item of part.querySelectorAll("li")) {
       const result = Array.from(item.querySelectorAll(".result span"), s => s.textContent).join(" ");
       searchRows.set(item, (heading + " " + result + " " + item.dataset.terms).toLowerCase());

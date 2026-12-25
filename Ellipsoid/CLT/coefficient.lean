@@ -11,7 +11,7 @@ namespace AngularCoefficient
 def correction (a : ℝ) : ℝ := drift (2 * Real.sqrt 2 / (3 * Real.pi)) a / 2
 
 /-- The accumulated cost separates into the common drift κ and the level penalty.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 theorem correction_eq (a : ℝ) :
     correction a = kappa + levelPrice*(a-4)^2 := by
   rw [correction, drift_eq, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
@@ -27,7 +27,7 @@ end AngularCoefficient
 namespace EllipsoidFitting.CriticalCLT
 
 /-- The term in the one-row expansion before summing over the pilot.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 def angularDrift : ℝ := AngularCoefficient.drift (2 * Real.sqrt 2 / (3 * Real.pi)) 4
 
 theorem angularDrift_half : angularDrift / 2 = kappa :=
@@ -42,7 +42,7 @@ def pilotMultiplier (D u : ℝ) (d : ℕ) : ℂ :=
     Complex.ofReal (u * (-(1 / (d : ℝ)) - 2 * D / (d : ℝ) ^ 2)) * Complex.I)
 
 /-- The reciprocal Steiner factor with the drift correction for a single row.
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 def rowMultiplier (D u : ℝ) (d : ℕ) : ℂ :=
   (1 - 2 * Complex.I * u / (d : ℂ)) ^ (1 / 2 : ℂ) -
     2 * Complex.I * u * D / (d : ℂ) ^ 2
@@ -89,7 +89,7 @@ private theorem sqrt_second_order (a : ℂ) {t : ℕ → ℂ}
 
 /-- The error of replacing the one-row multiplier by its exponential approximation
 vanishes even after multiplication by d².
-Paper: Lemma 4.10. -/
+Paper: Lemma 4.9. -/
 theorem rowMultiplier_error (D u : ℝ) :
     Tendsto (fun d : ℕ => (d : ℝ) ^ 2 * ‖rowMultiplier D u d - pilotMultiplier D u d‖)
       atTop (𝓝 0) := by

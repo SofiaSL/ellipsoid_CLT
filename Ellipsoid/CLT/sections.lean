@@ -43,12 +43,12 @@ def PilotLaw (m : ℕ → ℕ) (x : ℝ) : Prop :=
 
 /-- The final block admits a capped witness given a fixed positive surplus,
 up to a joint error of vanishing probability.
-Paper: Proposition 2.6. -/
+Paper: Proposition 2.5. -/
 def PilotCompletion (m : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → Tendsto (fun d => completionError d (m d) ε) atTop (𝓝 0)
 
 /-- An unrestricted fit on the closed deficit event has vanishing probability.
-Paper: Proposition 2.9. -/
+Paper: Proposition 2.8. -/
 def PilotExclusion (m : ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → Tendsto (fun d => deficitFitProb d (m d) ε) atTop (𝓝 0)
 

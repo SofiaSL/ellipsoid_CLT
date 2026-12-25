@@ -12,7 +12,7 @@ variable {d : ℕ}
 
 /-- Fourth-order part of minus log determinant of I − M + q I,
 counting M as degree one and q as degree two.
-Paper: Lemma 4.6 (related estimate). -/
+Paper: Lemma 4.5 (related estimate). -/
 def traceQuartic (M : CMat d) (q : ℂ) :=
   M.trace - d*q + (M^2).trace/2 - q*M.trace + d*q^2/2 +
     (M^3).trace/3 - q*(M^2).trace + (M^4).trace/4
@@ -116,7 +116,7 @@ private theorem correction_bound (H Y : CMat d) (q : ℂ) {r : ℝ}
 
 /-- The whole weighted remainder is controlled by exactly two pure-data
 trace quantities and a dimension-explicit, quadratic Fourier error.
-Paper: Lemma 4.6 (related estimate). -/
+Paper: Lemma 4.5 (related estimate). -/
 theorem quartic_mixed {H Y : CMat d} {q : ℂ} {r : ℝ}
     (hh : ‖H‖ ≤ r) (hy : ‖Y‖ ≤ r) (hq : ‖q‖ ≤ r^2)
     (hx : ‖H-q • (1:CMat d)‖ ≤ r) (hz : ‖H-q • (1:CMat d)+Y‖ ≤ r) (hr : r ≤ 1/2) :
@@ -188,7 +188,7 @@ private theorem coeff_algebra (b s D t u v w y : ℂ)
 
 /-- Expanding the shifted trace polynomial gives exactly J, P, and
 the non-radial part of R. No commutation of V and H is assumed.
-Paper: Lemma 4.6 (related estimate). -/
+Paper: Lemma 4.5 (related estimate). -/
 theorem quarticLog_eq (hd : 0 < d) (A : CMat d) (T : ℝ) :
     logBase A T + traceQuartic (precisionScale d • A) (precisionShift d T)/2 =
       quarticLog A T := by

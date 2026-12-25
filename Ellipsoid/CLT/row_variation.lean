@@ -106,7 +106,7 @@ private theorem energy_upper_of_polar (hz : 0 ∈ K) (u a q : E) (hq : q ∈ pol
 
 /-- A single homogeneous equation costs exactly the infimal loss along
 the line. No condition on the range of the new functional is needed.
-Paper: Proposition 2.1 (related estimate). -/
+Paper: Lemma 2.1 (related estimate). -/
 theorem energy_inter [CompleteSpace E] (hz : 0 ∈ K) (hc : IsClosed K) (hv : Convex ℝ K)
     (hd : ∀ x ∈ K, x + x ∈ K) (u a : E) :
     energy {x | x ∈ K ∧ ⟪a, x⟫ = 0} u = ⨅ t : ℝ, energy K (u + t • a) := by
@@ -194,7 +194,7 @@ private theorem energy_eq (v : Fin m → Fin d → ℝ) (l : ℕ) (H : Mat d) :
 end RowVariation
 
 /-- The actual row divided by d, with the fixed level of the pilot cone.
-Paper: Lemma 4.2 (related estimate). -/
+Paper: Lemma 4.1 (related estimate). -/
 def pilotRowDirection {d : ℕ} (g : Fin d → ℝ) : Mat d :=
   ((Real.sqrt 2 * d)⁻¹ : ℝ) • (vecMulVec g g - (1 - 4 / (d : ℝ)) • (1 : Mat d))
 
@@ -237,7 +237,7 @@ end RowVariation
 open RowVariation in
 /-- Inserting the next equation is exactly minimization over one scalar
 shift of the objective. This holds pointwise even at degenerate prefixes.
-Paper: Lemma 4.3 (related estimate). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem prefixEnergy_succ_eq_iInf {d m : ℕ} (hd : 0 < d) (v : Fin m → Fin d → ℝ)
     (i : Fin m) (H : Mat d) :
     prefixEnergy v (i.val+1) H =
@@ -331,7 +331,7 @@ theorem prefixEnergy_variation (v : Fin m → Fin d → ℝ) (l : ℕ) (H A : Ma
 
 /-- Differentiating the squared energy gives twice the projection paired with
 the direction. This includes probes at which the active PSD face changes.
-Paper: Lemma 4.3 (related estimate). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem prefixEnergy_line_deriv (v : Fin m → Fin d → ℝ) (l : ℕ) (H A : Mat d) (t : ℝ) :
     HasDerivAt (fun s : ℝ => prefixEnergy v l (H + s • A))
       (2 * frobInner A (prefixProjection v l (H + t • A))) t := by
@@ -464,7 +464,7 @@ private theorem inf_tendsto (hb : BddBelow (Set.range e)) :
 
 /-- Integrate the negative part of the slope on both rays to recover the
 loss in a differentiable scalar test, even when the infimum is not attained.
-Paper: Lemma 4.3 (related estimate). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem integral_loss (he : ∀ t, HasDerivAt e (D t) t)
     (htan : ∀ x y, D x * (y-x) ≤ e y - e x) (hb : BddBelow (Set.range e))
     (hf : ∀ t, HasDerivAt f (f' t) t) (hc : Continuous f') :
@@ -502,7 +502,7 @@ theorem prefixSlope_monotone (v : Fin m → Fin d → ℝ) (l : ℕ) (H A : Mat 
 /-- Pointwise two-ray integral for the loss from inserting one pilot equation.
 The test acts on squared projection length, so the factor of two is included
 in the slope. Complex tests are allowed for characteristic functions.
-Paper: Lemma 4.3 (related estimate). -/
+Paper: Lemma 4.2 (related estimate). -/
 theorem prefixEnergy_loss_integral {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (hd : 0 < d) (v : Fin m → Fin d → ℝ) (i : Fin m) (H : Mat d)
     {f f' : ℝ → F} (hf : ∀ t, HasDerivAt f (f' t) t) (hc : Continuous f') :

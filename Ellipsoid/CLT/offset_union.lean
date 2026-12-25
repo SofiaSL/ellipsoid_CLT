@@ -183,7 +183,7 @@ theorem pilot_badTrace_bound (hm : CriticalScale m α) :
 
 /-- Simultaneous pilot trace control for all unit PSD directions with
 small centered measurements. The reference trace is deterministic.
-Paper: Lemma 3.10 (related estimate). -/
+Paper: Lemma 3.9 (related estimate). -/
 theorem pilot_badTrace (hm : CriticalScale m α) :
     Tendsto (fun d => (pilotLawMeasure d (pilotCount d (m d))).real
       (badTrace d (pilotCount d (m d)))) atTop (𝓝 0) := by

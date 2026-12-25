@@ -24,8 +24,8 @@ to Theorem 1.1,
 $(N_d-d^2/4)/d\Rightarrow\mathcal N(1/4-\kappa,\sigma^2)$.
 
 The proof combines three results. Proposition 1.2 gives the Gaussian law
-of the dimension surplus. Proposition 2.6 gives a fit on a surplus, and
-Proposition 2.9 excludes a fit on a deficit, up to vanishing error for
+of the dimension surplus. Proposition 2.5 gives a fit on a surplus, and
+Proposition 2.8 excludes a fit on a deficit, up to vanishing error for
 each fixed positive margin.
 
 ## Expose the first rows and reserve the rest
@@ -65,7 +65,7 @@ Z_d=\frac{D_{m_0}-r}{d}.
 $$
 
 Here $\Pi_K$ is nearest-point projection. On a linear subspace, $\delta(K)$
-is its ordinary dimension. On a cone, Corollary 2.2 relates the length
+is its ordinary dimension. On a cone, Lemma 2.1 relates the length
 of the projection to the largest value of a linear functional,
 
 $$
@@ -88,7 +88,10 @@ $d^{-2}\operatorname{Var}_G Q_{K_0}(G)\to 1/4+4/\pi^2$.
 
 For comparison, a uniformly random hyperplane removes exactly
 $1-\mathbb P\{\Pi_KG=0\}$ units of statistical dimension on average.
-This is the mean in the conic Crofton formula, Proposition 4.1. Lean proves
+This is the mean in the conic Crofton formula (Section 4.1). If all the
+rows are replaced by Gaussian matrices with the same mean and covariance,
+known results give the limit $\mathcal N(1/4,\sigma^2)$ (Section 4.1). The
+rank-one rows keep the variance and lower the mean by $\kappa$. Lean proves
 an equivalent [Laplace transform identity](../Ellipsoid/CLT/section_transform.lean).
 Lean derives the [mean, second moment and total variance](../Ellipsoid/CLT/gaussian_section.lean)
 as supplementary results. The CLT uses the
@@ -96,7 +99,7 @@ as supplementary results. The CLT uses the
 to compare the Gaussian and rank-one cuts.
 
 A fresh row $g$ cuts the cone by the hyperplane orthogonal to
-$A=A(a)=(gg^\top-c(a) I_d)/\sqrt2$. By Corollary 2.2 the new energy is
+$A=A(a)=(gg^\top-c(a) I_d)/\sqrt2$. By Lemma 2.1 the new energy is
 
 $$
 Q_{K\cap A^\perp}(G)=\inf_{t\in\mathbb R}Q_K(G+tA/d).
@@ -106,7 +109,7 @@ The loss is the decrease from $t=0$ to this infimum. Convexity
 means only one ray can give a strict decrease. Integrating the negative
 part of the derivative on both rays $A$ and $-A$ gives that loss. Pairing the rays in the
 [Fourier expansion](../Ellipsoid/CLT/fourier_correction.lean) cancels
-the odd correction. Lemma 4.2 gives a mean cost per row of
+the odd correction. Lemma 4.1 gives a mean cost per row of
 $1+2\mathfrak d(a)/d$ up to a controlled error, where
 
 $$
@@ -114,7 +117,7 @@ $$
         \left(\frac{88}{25}+(a-4)^2\right).
 $$
 
-In Lemma 4.10, [Gaussian integration](../Ellipsoid/CLT/gaussian_drift.lean)
+In Lemma 4.9, [Gaussian integration](../Ellipsoid/CLT/gaussian_drift.lean)
 of the model polynomial gives the constant $88/25$. The square
 contributes $(a-4)^2+288/25$ and the remaining terms subtract eight,
 after factoring out $8/(9\pi^2)$. The minimum is at $a=4$.
@@ -322,13 +325,13 @@ The weights of this separator can depend on all the data.
 
 To control these weights, first take a separator for all $m$ equations
 and normalize it to have absolute mass one.
-Proposition 3.14 uses a nuclear norm estimate of Koehler and Sohn to
+Proposition 3.13 uses a nuclear norm estimate of Koehler and Sohn to
 split off its largest coordinates. They carry little absolute mass,
 and the normalized remainder has small maximum entry. Condition on the
 rows of those large coordinates and keep their contribution fixed in
 the Gaussian comparison. If the remainder concentrates too much mass
-on large entries, Proposition 3.16 gives a capped matrix with negative
-total weighted residual, contradicting separation. Lemma 3.17 bounds
+on large entries, Proposition 3.15 gives a capped matrix with negative
+total weighted residual, contradicting separation. Lemma 3.16 bounds
 the resulting tail mass. The [formal proof](overview.md#how-lean-uses-the-two-games)
 constructs a correction that satisfies the selected equations exactly.
 For the smoothed separator, [Lemma 3.4](../Ellipsoid/CLT/game_rows.lean)
@@ -336,16 +339,16 @@ bounds the sum of the third derivative costs over all rows using one
 set of weights on strategy pairs. This gives the smooth comparison
 behind [Proposition 3.5](../Ellipsoid/CLT/separator_transfer.lean).
 
-Proposition 3.18 restricts the separator to a random block of $r$ rows,
+Proposition 3.17 restricts the separator to a random block of $r$ rows,
 then uses exchangeability to handle the last block in the original order.
 The spectral cap bounds the largest reference measurement by
 $O(\sqrt{\log d})$ with high probability. For the rescaled separator
 the total absolute mass of the large weights times this bound
 is $o(d/\sqrt r)$, so these coordinates cannot erase the surplus.
 On $Z_d\ge\varepsilon$, the uniform support bound
-of Proposition 2.4 contradicts strict separation for those weights except
+of Proposition 2.3 contradicts strict separation for those weights except
 on an event of vanishing probability. This proves [completion](../Ellipsoid/CLT/rank_one_lower.lean)
-for each fixed $\varepsilon>0$ (Proposition 2.6).
+for each fixed $\varepsilon>0$ (Proposition 2.5).
 
 ### Exclusion on a deficit
 
@@ -353,7 +356,7 @@ At level $a=4+\theta$, let $\mathcal X_\theta$ be the trace-one slice
 of $\widehat K_{m_0}(4+\theta)$. Define $f_w(\theta)$ as the supremum of
 $\sum_{i\in[m]\setminus[m_0]}w_i(g_i^\top Xg_i-c(4+\theta))$ over $\mathcal X_\theta$,
 with value $-\infty$ for an empty slice.
-Keeping the weights fixed makes $f_w$ concave (Lemma 2.3).
+Keeping the weights fixed makes $f_w$ concave (Lemma 2.2).
 A fit would give $f_w(\theta)\ge0$ at some level. Coupling the levels
 on the same sample, removing the cap and evaluating the reserved-block
 score (Propositions 5.17 and 5.18 and Corollary 6.7) yield weights for
@@ -363,10 +366,10 @@ $$
 f_w(\theta)=Z_d-\frac{4\theta^2}{9\pi^2}+o_{\mathbb P}(1).
 $$
 
-On a deficit $Z_d\le-\varepsilon$, Lemma 2.7 needs this estimate only at
+On a deficit $Z_d\le-\varepsilon$, Lemma 2.6 needs this estimate only at
 $0$ and $\pm\theta_0$ for a small fixed $\theta_0>0$. Concavity then forces $f_w$ below
 zero at **every** level with vanishing probability of error. This is the
-[exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.9.
+[exclusion step](../Ellipsoid/CLT/rank_one_upper.lean) of Proposition 2.8.
 
 Lean uses the surplus CLT here as well. [`Score.pilot_tight`](../Ellipsoid/CLT/score_complete.lean)
 shows that $\Pr(|Z_d|>\log d)\to0$, so the width estimates only need to

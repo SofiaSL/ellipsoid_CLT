@@ -53,8 +53,8 @@ dimension and divide by $d$ to get $Z_d$. Three results finish the proof.
 | Result | Role in the proof |
 | --- | --- |
 | [Proposition 1.2](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-clt) | Gives a Gaussian limit for $Z_d$. |
-| [Proposition 2.6](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) | Constructs a fit when $Z_d$ is positive. |
-| [Proposition 2.9](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) | Rules out every fit when $Z_d$ is negative. |
+| [Proposition 2.5](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) | Constructs a fit when $Z_d$ is positive. |
+| [Proposition 2.8](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) | Rules out every fit when $Z_d$ is negative. |
 
 As in Section 7, Lean applies a [martingale CLT](Ellipsoid/CLT/loss_limit.lean)
 to the centered losses of statistical dimension. Following Proposition 5.16,
@@ -65,21 +65,20 @@ For any fixed margin from zero, the two sign tests hold with probability
 tending to one. Letting the margin shrink transfers the Gaussian limit
 from $Z_d$ to $N_d$.
 
-## Further results in the machinascript
+## Further results
 
-**[Joint thresholds · Section 8](https://sofia.lc/blog/ellipsoid_blueprint/#thm:joint-thresholds).**
+**[Joint thresholds · companion paper, Section 2 (PDF)](ellipsoid_blueprint/machinascript2.pdf).**
 Prescribing different trace levels on the same sample shifts the fitting
 thresholds by predictable amounts. They share a single Gaussian fluctuation.
 
-**[Spectrum of ellipsoid fits · Appendix B](https://sofia.lc/blog/ellipsoid_blueprint/#sec:fit-spectrum).**
+**[Spectrum of ellipsoid fits · companion paper (PDF)](ellipsoid_blueprint/machinascript2.pdf).**
 At the threshold, every fit has the same limiting eigenvalue distribution
 for $dX$. It is the law of the positive part of a semicircular random variable
 rescaled to mean one. Half its mass is at zero.
 
 A trace minimizer has rank about $d/2$, while a fit maximizing the smallest
 eigenvalue is positive definite with about $d/2$ eigenvalues at that minimum.
-Appendix B also determines
-[how the optimum grows as rows are removed](https://sofia.lc/blog/ellipsoid_blueprint/#thm:spectrum-edges).
+The paper also determines how the optimum grows as rows are removed.
 
 ## Verify the Lean proof
 

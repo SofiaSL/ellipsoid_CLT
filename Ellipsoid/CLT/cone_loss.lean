@@ -239,7 +239,7 @@ theorem ray_integrable (c : ℝ) (g a : E) : IntegrableOn (K.ray c g a) (Ioi 0) 
 
 /-- Exact exponential loss including both orientations and no transversality
 hypothesis. The integrals exist for every real parameter c.
-Paper: Proposition 4.1 (ray integral before averaging). -/
+Paper: Section 4.1 (ray integral before averaging). -/
 theorem loss_integral (c : ℝ) (g a : E) :
     Real.exp (-c * (K.cut a).energy g) - Real.exp (-c * K.energy g) =
       2*c*((∫ t in Ioi (0:ℝ), K.ray c g a t) + ∫ t in Ioi (0:ℝ), K.ray c g (-a) t) := by

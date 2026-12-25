@@ -66,7 +66,7 @@ end Score
 
 open Score in
 /-- Width control at each fixed level suffices for the three-level upper test.
-Paper: Proposition 2.9 (directional score test). -/
+Paper: Proposition 2.8 (directional score test). -/
 theorem scoreEstimate_of_width (hm : CriticalScale m α) (hW : Score.Estimate m) : ScoreEstimate m := by
   intro s hs' hs
   let c := levelPrice*s^2

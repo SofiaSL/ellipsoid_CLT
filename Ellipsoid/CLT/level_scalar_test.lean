@@ -71,7 +71,7 @@ theorem windowMean_int (X G : Mat d) (r b : ℝ) :
   ((mean_cont θ).comp (show Continuous (fun s : ℝ => (X, G, s/r, s)) by fun_prop)).integrableOn_Ioc
 
 /-- The excess over the model, after integrating over both variables.
-Paper: Lemma 4.11 (related estimate). -/
+Paper: Lemma 4.10 (related estimate). -/
 def scalarGap (K : SectionCone (MatE d)) (x : MatE d) : ℂ :=
   ∫ s in Ioc 0 (probeRadius K x * cutoffTime K),
     windowMean θ (endpointMatrix K x) (symPart (toMat x)) (s / probeRadius K x) s

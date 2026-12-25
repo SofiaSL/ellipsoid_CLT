@@ -131,7 +131,7 @@ private theorem approximation_exp (A : CMat d) (T : ℝ) (w : ℂ) {e : ℝ}
 
 /-- A quantitative central estimate, with the determinant at the real
 tilt appearing only in the exponentially small scalar tail.
-Paper: Proposition 4.5 (related estimate). -/
+Paper: Proposition 4.4 (related estimate). -/
 theorem rowTilt_expansion (hd : 0 < d) (X G : Mat d) (T : ℝ) (z : ℂ)
     (hX : X.IsHermitian) (hA : (realPrecision X G T z).PosDef)
     {S : CMat d} (hs : precision (realPrecision X G T z) (imagPrecision X z) * S = 1)
@@ -187,7 +187,7 @@ private theorem radial_algebra (b k D c t a w y : ℂ) (hb : b^2 = 2) (hk : k^2 
 
 /-- The leading conditional mean cancels the last term in R. The only
 remaining matrix estimates concern the first two traces of the covariance.
-Paper: Lemma 4.7 (related estimate). -/
+Paper: Lemma 4.6 (related estimate). -/
 theorem radialError_eq (hd : 0 < d) (A S : CMat d) (T : ℝ) :
     let c := (1-4/(d:ℂ))
     let m := covarianceMean S

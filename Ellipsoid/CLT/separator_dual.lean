@@ -32,7 +32,7 @@ theorem eventually_size {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
   nlinarith [mul_nonneg (sub_nonneg.mpr hd) hp.le]
 
 /-- Uniform control of every dual functional in the critical window, including those
-with nonzero component along the constant vector. Paper: Proposition 3.14 (related dual estimate). -/
+with nonzero component along the constant vector. Paper: Proposition 3.13 (related dual estimate). -/
 theorem dualBound_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale n α) :
     ∃ D : ℝ, 0 < D ∧
       Tendsto (fun d => stdGaussianSample d (n d) {v | ¬ DualBound v D}) atTop (𝓝 0) := by

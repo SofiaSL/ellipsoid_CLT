@@ -141,7 +141,7 @@ theorem UnitCap.variance (h : UnitCap A) :
   norm_num
 
 /-- A signed third moment, with an explicit dimension gain.
-Paper: Lemma 2.5 (related estimate). -/
+Paper: Lemma 2.4 (related estimate). -/
 theorem UnitCap.third (h : UnitCap A) (hd : 0 < d) :
     |∫ g, residual A g ^ 3 ∂standardPointLaw d| ≤ 80 / √d := by
   have hs : ∑ i, h.psd.1.eigenvalues i ^ 2 = 1 :=

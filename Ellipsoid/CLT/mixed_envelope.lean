@@ -234,7 +234,7 @@ theorem scalarTerms_degree (a p : ℂ) (M P : ℕ → ℂ) :
   rintro t (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> dsimp only <;> decide
 
 /-- A uniform envelope for the polynomial before dividing by the squared
-probe radius. Paper: Lemma 4.11 (related estimate). -/
+probe radius. Paper: Lemma 4.10 (related estimate). -/
 theorem scalarTerms_bound (h : ContourData K x) (ha : |a|+4 ≤ log d) :
     let p := probeRadius K x
     let X := endpointMatrix K x

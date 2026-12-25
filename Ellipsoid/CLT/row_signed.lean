@@ -178,7 +178,7 @@ private theorem signed_tail {s u p e : ℝ} (hs : 0 ≤ s) (hu : p ≤ |u|) (hp 
 
 /-- The error is uniform for every real frequency, so no estimates
 on a Fourier inversion integral are needed beyond this step.
-Paper: Lemma 4.10 (related estimate). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem signed_segment (hd : 0 < d) (X G : Mat d)
     (hX : X.IsSymm) (hG : G.IsSymm) (hx : ‖ofMat X‖ = d)
     (hop : ‖X‖ ≤ 10*Real.sqrt d) {T s p e σ : ℝ}

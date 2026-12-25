@@ -68,7 +68,7 @@ def package_replay(report):
              "docs/critical-window.md", "docs/signed-angular-sections.md", "readme.md"]
     files.extend(f"{BLUEPRINT.name}/{file}" for file in (
         "catalog.json", "paper.json", "audit.json", "build.py", "style.css", "navigation.js",
-        "README.md", "machinascript.tex", "machinascript.pdf", "check_sections.py", "matryoshkas.svg", "favicon.svg"
+        "README.md", "machinascript.tex", "machinascript.pdf", "machinascript2.tex", "machinascript2.pdf", "check_sections.py", "matryoshkas.svg", "favicon.svg"
     ))
     files.extend(path.relative_to(ROOT).as_posix() for path in sorted((BLUEPRINT / "fonts").iterdir())
                  if path.suffix == ".woff2" or path.name == "OFL.txt")

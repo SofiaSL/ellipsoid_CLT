@@ -126,7 +126,7 @@
       "file": "Ellipsoid/CLT/fourier_correction.lean",
       "title": "A scalar test for monomials",
       "kind": "Proof step",
-      "description": "The signed integral in Lemma 4.10 can be evaluated one monomial at a time. For zʲsᵏ of even total degree, put q = (k + 2 − j)/2. The weight is k!/(2^(q) q!) when q ≥ 0 and zero otherwise. In particular z⁴ and z⁶ contribute nothing.",
+      "description": "The signed integral in Lemma 4.9 can be evaluated one monomial at a time. For zʲsᵏ of even total degree, put q = (k + 2 − j)/2. The weight is k!/(2^(q) q!) when q ≥ 0 and zero otherwise. In particular z⁴ and z⁶ contribute nothing.",
       "proof": "Integration by parts lowers j and k together, multiplying the result by k. Lean proves that the proposed weights obey the same recurrence. The boundary cases reduce to Gaussian moments when j = 0, and a separate evaluation when k = 0. This also covers monomials that leave a denominator after division by z²."
     },
     {
@@ -134,7 +134,7 @@
       "file": "Ellipsoid/CLT/mixed_scalar.lean",
       "title": "Which trace terms survive",
       "kind": "Proof step",
-      "description": "This exact polynomial identity isolates which mixed traces matter for Lemma 4.11. With p ≠ 0 and normalized traces τ(UV) = p and τ(U²) = 1, multiplying the signed integral by p² gives a main term and an explicit remainder tracking deviations of pure probe moments. Neither τ(U⁴) nor τ(U³)² survives.",
+      "description": "This exact polynomial identity isolates which mixed traces matter for Lemma 4.10. With p ≠ 0 and normalized traces τ(UV) = p and τ(U²) = 1, multiplying the signed integral by p² gives a main term and an explicit remainder tracking deviations of pure probe moments. Neither τ(U⁴) nor τ(U³)² survives.",
       "proof": "Expand the quartic correction and the square of the cubic into a finite list of monomials. Apply the signed weight of each monomial, keeping the pure moments symbolic. The fourth projection moment and the square of the third multiply z⁴ and z⁶, both of weight zero. Collecting the remaining terms gives the identity without having to bound those canceled moments."
     },
     {
@@ -376,7 +376,7 @@
       "title": "Width of exceptional weights",
       "kind": "Proof step",
       "description": "Suppose a unit weight vector vanishes on a chosen set of rows and its other coordinates are small, yet too much of its squared norm sits on the larger ones. In the critical window, any nonempty family of these exceptional directions has Gaussian width at most d/2 − d/(32(log d)^(2200)) for all sufficiently large d.",
-      "proof": "Split the Gaussian vector at a cutoff. Very large Gaussian coordinates contribute little on average. Among the remaining coordinates a direction that puts excessive weight on a small set cannot align well with the probe. The resulting loss in the inner product gives the gap needed in Lemma 3.15, even for a finite net of directions."
+      "proof": "Split the Gaussian vector at a cutoff. Very large Gaussian coordinates contribute little on average. Among the remaining coordinates a direction that puts excessive weight on a small set cannot align well with the probe. The resulting loss in the inner product gives the gap needed in Lemma 3.14, even for a finite net of directions."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Separator.frozen_bound",
@@ -432,7 +432,7 @@
       "title": "Completion on a surplus",
       "kind": "Proof step",
       "description": "In the critical window, fix ε > 0. The probability that Z_d ≥ ε yet no capped fit exists at trace level 4 tends to zero. This gives the lower bound on fitting probability in Theorem 1.1, since a nonzero solution at this level rescales to a fit of the original equations.",
-      "proof": "If completion fails, separation supplies a weighted sum of the last r residuals that is strictly positive for every candidate. Proposition 3.18 lets us choose weights with controlled tails. The uniform support estimate then gives a candidate contradicting strict positivity. Lean combines the two estimates, charging their exceptional events to the probability of failed completion."
+      "proof": "If completion fails, separation supplies a weighted sum of the last r residuals that is strictly positive for every candidate. Proposition 3.17 lets us choose weights with controlled tails. The uniform support estimate then gives a candidate contradicting strict positivity. Lean combines the two estimates, charging their exceptional events to the probability of failed completion."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Level.Joint.close",
@@ -528,7 +528,7 @@
       "title": "Matching the two probability bounds",
       "kind": "Proof step",
       "description": "For any sequence of sample sizes m = d²/4 + (1/4 − κ)d − xd + o(d), the probability of fitting all m rows tends to Φ(x/σ), where Φ is the standard normal distribution function. In particular, fitting at the corrected center has limiting probability one half.",
-      "proof": "Apply the general probability bounds to the actual surplus law from Proposition 1.2 and the two sign tests from Proposition 2.6 and Proposition 2.9. The same choice of sample sizes enters all three statements. This gives the transition probability before we turn to the random stopping index."
+      "proof": "Apply the general probability bounds to the actual surplus law from Proposition 1.2 and the two sign tests from Proposition 2.5 and Proposition 2.8. The same choice of sample sizes enters all three statements. This gives the transition probability before we turn to the random stopping index."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf",
@@ -666,7 +666,7 @@
       "title": "The Gaussian section identity at t ≥ 0",
       "kind": "Proof step",
       "description": "Cut a closed convex cone K by a hyperplane with an independent Gaussian normal. For t ≥ 0, subtract p_K, the original probability of projection to zero, from the Laplace transform of the projection energy. The expected transform after the cut, with the same p_K subtracted, is √(1 + 2t) times this difference.",
-      "proof": "The one-step identity is expressed in a scale parameter s between zero and one. Substitute s = 1/√(1 + 2t) and isolate the average over the cutting normal. Keeping the original atom at zero separate gives a formula whose derivatives yield the mean in Proposition 4.1 and the exact second moment.",
+      "proof": "The one-step identity is expressed in a scale parameter s between zero and one. Substitute s = 1/√(1 + 2t) and isolate the average over the cutting normal. Keeping the original atom at zero separate gives a formula whose derivatives yield the mean in the conic Crofton formula and the exact second moment.",
       "additional": true
     },
     {
@@ -709,7 +709,7 @@
       "file": "Ellipsoid/CLT/gaussian_drift.lean",
       "title": "Hermite weights as a Gaussian integral",
       "kind": "Proof step",
-      "description": "Let Z₁ and Z₂ be independent standard normals. The expectation of Fₐ(Z₁ + iZ₂, Z₁) equals the signed sum of monomial coefficients used to define the drift. The imaginary argument packages the alternating signs from the integral in Lemma 4.10.",
+      "description": "Let Z₁ and Z₂ be independent standard normals. The expectation of Fₐ(Z₁ + iZ₂, Z₁) equals the signed sum of monomial coefficients used to define the drift. The imaginary argument packages the alternating signs from the integral in Lemma 4.9.",
       "proof": "For a monomial, integrating the imaginary coordinate first gives the Hermite polynomial associated with its power of the complex argument. The remaining Gaussian integral supplies the corresponding weight. Lean sums these identities over the finite list of monomials and checks that their expansion recovers the model polynomial."
     },
     {
@@ -834,7 +834,7 @@
       "file": "Ellipsoid/CLT/capped.lean",
       "title": "A capped fit at level four",
       "kind": "Definition",
-      "description": "A capped fit is a trace-one positive semidefinite matrix X satisfying all level-four equations, including the reserved rows, with operator norm at most 10/d. It is the witness constructed on a positive surplus in Proposition 2.6.",
+      "description": "A capped fit is a trace-one positive semidefinite matrix X satisfying all level-four equations, including the reserved rows, with operator norm at most 10/d. It is the witness constructed on a positive surplus in Proposition 2.5.",
       "proof": "The matrix inequality 10I − dX ⪰ 0 encodes the spectral cap. Trace one fixes the scale, so every quadratic measurement must equal 1 − 4/d. For d > 4 this common value is positive and one rescaling gives a fit with measurements equal to one."
     },
     {

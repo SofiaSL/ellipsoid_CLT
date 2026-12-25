@@ -29,7 +29,7 @@ theorem pilotLaw (hm : CriticalScale m α) : PilotLaw m α :=
   pilotLaw_of_surplus_CLT (surplus_CLT hm)
 
 /-- A positive surplus permits a capped fit at level four.
-Paper: Proposition 2.6. -/
+Paper: Proposition 2.5. -/
 theorem pilotCompletion (hm : CriticalScale m α) : PilotCompletion m :=
   pilotCompletion_of_support (Separator.separatorSpread hm)
     (Spectral.pilotSupport hm Spectral.inwardEstimate

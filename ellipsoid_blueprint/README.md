@@ -11,18 +11,18 @@ Gaussian law.
 For a first reading, follow the three branches below the theorem.
 [Proposition 1.2](index.html#prop:surplus-clt) measures the size of the
 cone left when only the last block of points remains unseen.
-[Proposition 2.6](index.html#prop:surplus-fit) explains how a surplus
-permits completion. [Proposition 2.9](index.html#prop:deficit-fit) shows
+[Proposition 2.5](index.html#prop:surplus-fit) explains how a surplus
+permits completion. [Proposition 2.8](index.html#prop:deficit-fit) shows
 why a deficit rules out every possible trace. The
 [statement index](index.html#manuscript) gives a guide to each section.
 Open a result to read its statement and proof idea, follow the numbered
 references, or jump to the full argument in the PDF.
 
-[Section 8](index.html#sec:joint-thresholds) compares fitting thresholds
-on the same sample. [Appendix B](index.html#sec:fit-spectrum) shows that
-all fits at the threshold have the same limiting eigenvalue distribution
-after rescaling, even though their ranks can differ. It also determines
-how large the smallest eigenvalue can be.
+The companion paper [Spectrum of ellipsoid fits](machinascript2.pdf)
+compares the fitting thresholds at different trace levels on the same
+sample. It shows that all fits at the threshold have the same limiting
+eigenvalue distribution after rescaling, even though their ranks can
+differ. It also determines how large the smallest eigenvalue can be.
 
 ## Following the formal proof
 
@@ -30,8 +30,8 @@ how large the smallest eigenvalue can be.
 threshold proof from additional checked results. Select a declaration to
 inspect its type, proof, axioms and links to the other selected declarations.
 The [infinite-sample theorem](index.html#lean-EllipsoidFitting-CriticalCLT-infinite_threshold_CLT)
-uses the centering of Theorem 1.1. The joint threshold theorem and the
-spectral results in Appendix B remain outside the formal proof.
+uses the centering of Theorem 1.1. The companion
+paper, including its joint threshold theorem, remains outside the formal proof.
 
 The [surplus law](index.html#lean-EllipsoidFitting-CriticalCLT-surplus_CLT)
 uses [Lemma 7.1](index.html#lem:martingale-limit) for the
@@ -70,11 +70,14 @@ Run these commands from the repository root with LaTeX, TikZ, Poppler
 and SymPy installed.
 
 ```bash
-(cd ellipsoid_blueprint && latexmk -pdf machinascript.tex)
+(cd ellipsoid_blueprint && latexmk -pdf machinascript.tex && latexmk -pdf machinascript2.tex)
 python3 ellipsoid_blueprint/check_sections.py
 python3 ellipsoid_blueprint/build.py --sync-manuscript
 python3 ellipsoid_blueprint/build.py --require-complete
 ```
+
+The companion paper `machinascript2.tex` reads the numbers it cites from
+`machinascript.aux`, so compile it second.
 
 If the TikZ figure changes, add `--export-dolls` to the `--sync-manuscript`
 command. It uses `pdflatex`, the `preview` package and `dvisvgm` with PDF

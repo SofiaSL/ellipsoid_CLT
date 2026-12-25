@@ -95,7 +95,7 @@ private theorem damped_inversion (y : ℝ) :
     Complex.exp_zero, mul_one]
 
 /-- Absolute Fourier inversion on the line with real part one.
-Paper: Lemma 4.10 (related estimate). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem positivePart_eq_integral (y : ℝ) :
     (↑(max y 0) : ℂ) = (2*π : ℝ)⁻¹ •
       ∫ u, Complex.exp (line u*y) / (line u)^2 := by
@@ -146,7 +146,7 @@ theorem tilt_int (hy : Measurable Y) (hw : Measurable W)
 
 /-- Fourier inversion can be applied to the tilted transform itself,
 with no density assumption on the row law.
-Paper: Lemma 4.10 (related estimate). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem weightedPart_eq (hy : Measurable Y) (hw : Measurable W)
     (hi : Integrable (fun g => Real.exp (Y g + W g)) μ) :
     weightedPart μ Y W = (2*π : ℝ)⁻¹ • ∫ u, tilt μ Y W (line u) / (line u)^2 := by
@@ -174,7 +174,7 @@ def rowWeight (G : Mat d) (T : ℝ) (g : Fin d → ℝ) :=
   -(T * rowPair G g) - T^2 * frobInner (pilotRowDirection g) (pilotRowDirection g) / 2
 
 /-- The exponential transform for the incoming Gaussian vector, before inversion.
-Paper: Lemma 4.4 (related estimate). -/
+Paper: Lemma 4.3 (related estimate). -/
 def rowTilt (X G : Mat d) (T : ℝ) :=
   tilt (standardPointLaw d) (rowPair X) (rowWeight G T)
 
@@ -240,7 +240,7 @@ theorem rowTilt_neg (X G : Mat d) (T : ℝ) (z : ℂ) :
 /-- Invert an approximation to the two transforms at once. The common
 term D contributes twice and the odd correction P drops out exactly.
 The bound is independent of P, even if P is much larger than ε.
-Paper: Lemma 4.10 (related estimate). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem signed_estimate (X G : Mat d) {T : ℝ} (ht : T ≠ 0)
     (D P : ℝ → ℂ) (hD : Integrable (fun u => D u / (line u)^2))
     {ε : ℝ}
@@ -299,7 +299,7 @@ theorem normalPart_integral (w : ℝ) :
 
 /-- An ε-accurate two-sign transform approximation gives the same ε
 accuracy for the leading positive-part term; no loss of a cutoff factor.
-Paper: Lemma 4.10 (related estimate). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem signed_normal_estimate (X G : Mat d) {T : ℝ} (ht : T ≠ 0)
     (w : ℝ) (P : ℝ → ℂ) {ε : ℝ}
     (hp : ∀ u, ‖rowTilt X G T (line u) -
@@ -457,7 +457,7 @@ theorem rowPart_meas (X G : Mat d) : Measurable (rowPart X G) := by
 /-- A uniform signed transform approximation at times through p/r
 implies an explicit one-row drift estimate on the same truncated interval.
 The integration variable here is s = r T.
-Paper: Lemma 4.10 (related estimate). -/
+Paper: Lemma 4.9 (related estimate). -/
 theorem truncated_drift (X G : Mat d) {p r ε : ℝ} (hp : 0 < p) (hr : 0 < r)
     (P : ℝ → ℝ → ℂ)
     (hpos : ∀ s ∈ Ioc (0:ℝ) p, ∀ u,

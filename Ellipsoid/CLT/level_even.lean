@@ -180,7 +180,7 @@ theorem leading_bound {s : ℝ} (hs : 0 ≤ s) (u : ℝ) : ‖leading s u‖ ≤
   linarith [sq_nonneg u]
 
 /-- Both signs of the Fourier transform have a cubic uniform error
-after the change of level. Paper: Lemma 4.10 (related estimate). -/
+after the change of level. Paper: Lemma 4.9 (related estimate). -/
 theorem even_segment (h : DirectionData K g v X η) (ha : |a|+4 ≤ log d)
     {σ : ℝ} (hσ : σ^2 = 1) (hs : 0 ≤ s)
     (hx : ‖ofMat X‖ = d) (hv : T*frobInner X (symPart (toMat g))/(d:ℝ)^2 = s)

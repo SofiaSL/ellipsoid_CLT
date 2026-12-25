@@ -27,7 +27,7 @@ private theorem early_size {D p η : ℝ} (hp : 64000 ≤ p) (h : D*η^2 ≤ 16)
   linarith only [h1,h2,h3]
 
 /-- At the pilot level the rescaled history is the original sample.
-Paper: Lemma 4.2 (related estimate). -/
+Paper: Lemma 4.1 (related estimate). -/
 private theorem history_four {n : ℕ} (hd : 4 < d) (v : Fin n → Fin d → ℝ) :
     Level.history 4 v = v := by
   have h : 4 < (d:ℝ) := by exact_mod_cast hd

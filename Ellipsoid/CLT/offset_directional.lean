@@ -61,7 +61,7 @@ def ScoreEstimate (m : ℕ → ℕ) : Prop :=
 
 /-- A fit at level `t*s` gives a zero score there. Interpolate from the witness
 at `-s` to this fit. When `t ≤ 2` the chord is too high at zero. Otherwise it
-is too high at `2*s`. Paper: Proposition 2.9. -/
+is too high at `2*s`. Paper: Proposition 2.8. -/
 theorem ScoreTest.excludes (h : ScoreTest v s D c) (hc : 0 < c) (hD : 400*c ≤ D)
     {t : ℝ} (ht : 0 ≤ t) (fit : ∀ w, SlicePoint v w (t*s) 0) : False := by
   obtain ⟨w, Y, hY, hlo, hzero, htwo⟩ := h
@@ -86,7 +86,7 @@ theorem ScoreTest.excludes (h : ScoreTest v s D c) (hc : 0 < c) (hD : 400*c ≤ 
     linarith only [h2, hc, hD, mul_nonneg ht hc.le]
 
 /-- A single trace normalization works for both signs, even when the tests
-choose different weights. Paper: Proposition 2.9. -/
+choose different weights. Paper: Proposition 2.8. -/
 private theorem no_fit_of_scores (hd : 0 < d) (hn : 0 < n)
     {h : ℝ} (hh : 0 < h) (hc : 0 < c) (hD : 400*c ≤ D)
     (hp : ScoreTest v h D c) (hm : ScoreTest v (-h) D c) :
@@ -100,7 +100,7 @@ private theorem no_fit_of_scores (hd : 0 < d) (hn : 0 < n)
     rwa [mul_neg, div_mul_cancel₀ _ hh.ne', neg_neg]
 
 /-- The two signed score tests suffice for unrestricted exclusion.
-Paper: Proposition 2.9. -/
+Paper: Proposition 2.8. -/
 theorem exclusion_of_scores (hm : CriticalScale m α)
     (ht : ScoreEstimate m) : PilotExclusion m := by
   intro ε hε

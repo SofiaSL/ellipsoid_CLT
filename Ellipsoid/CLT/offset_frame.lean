@@ -153,7 +153,7 @@ private lemma remainder_bound (hd : 1 ≤ d) (P T : Mat d) :
 /-- Probability of any atypical direction for one fixed frame. The
 trial set may be uncountable. The norm restriction in `frameEvent`
 only needs to be removed once after taking the union over frames.
-Paper: Lemma 3.10 (related estimate). -/
+Paper: Lemma 3.9 (related estimate). -/
 theorem pilot_frame (hm : CriticalScale m α) :
     ∀ᶠ d : ℕ in atTop, let j := pilotCount d (m d)
       ∀ (P T : Mat d), Pᵀ = P → P*P = P → T.IsHermitian → ‖ofMat T‖ ≤ 1 → P*T = T →

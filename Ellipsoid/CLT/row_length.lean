@@ -213,7 +213,7 @@ private theorem length_coordinate_center {n : ℕ} (e : (Fin n → ℝ) ≃L[ℝ
 
 /-- A two-sided dimension-independent concentration bound around the
 root mean square length of the projection of a Gaussian probe.
-Paper: Lemma 4.9 (related estimate). -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem projection_length_tail {t : ℝ} (ht : 0 ≤ t) :
     (stdGaussian (MatE d)).real {x | t+10 ≤ |‖K.proj x‖-√K.dimension|} ≤
       2*Real.exp (-(t^2/8)) := by

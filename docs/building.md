@@ -85,7 +85,7 @@ or indirectly. The replay records the selected declarations, their dependencies
 and axioms in `audit.json` and packages the Lean tree and manuscript in
 `replay.zip`. The second command checks the report against the current checkout
 and regenerates the static pages. The formal audit
-covers Theorem 1.1. The paper graph also covers Section 8 and Appendix B.
+covers Theorem 1.1. The companion paper is outside the paper graph.
 
 ### Editing the paper graph
 
@@ -128,11 +128,14 @@ Poppler's `pdfinfo -dests` to record page numbers for browsers that cannot
 follow named PDF destinations. Ordinary builds use the saved numbers.
 
 ```bash
-(cd ellipsoid_blueprint && latexmk -pdf machinascript.tex)
+(cd ellipsoid_blueprint && latexmk -pdf machinascript.tex && latexmk -pdf machinascript2.tex)
 python3 ellipsoid_blueprint/check_sections.py
 python3 ellipsoid_blueprint/build.py --sync-manuscript
 python3 scripts/replay_blueprint.py
 ```
+
+The companion paper [machinascript2.tex](../ellipsoid_blueprint/machinascript2.tex)
+reads the numbers it cites from `machinascript.aux`, so compile it second.
 
 The symbolic checks use SymPy. If the TikZ drawing changes, add
 `--export-dolls` to the `--sync-manuscript` command to regenerate
@@ -146,6 +149,7 @@ entries, paths and Lean links.
 Open [the local blueprint](../ellipsoid_blueprint/index.html) to preview it.
 For static hosting, serve the generated pages alongside
 [machinascript.pdf](../ellipsoid_blueprint/machinascript.pdf),
+[machinascript2.pdf](../ellipsoid_blueprint/machinascript2.pdf),
 [matryoshkas.svg](../ellipsoid_blueprint/matryoshkas.svg),
 [favicon.svg](../ellipsoid_blueprint/favicon.svg),
 `audit.json` and `replay.zip` from the same directory. The HTML embeds

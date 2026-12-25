@@ -105,7 +105,7 @@ private theorem signed_exterior (K : SectionCone (MatE d)) {T σ ε : ℝ}
 
 /-- The only cost of excluding bad translated probes is their actual
 probability under the joint law of a fresh probe and a fresh row.
-Paper: Lemma 4.9 (related estimate). -/
+Paper: Lemma 4.8 (related estimate). -/
 theorem escapeProbability_bound (K : SectionCone (MatE d)) {T ε : ℝ}
     (ht : T ≠ 0) {D : Set (MatE d)} (hD : MeasurableSet D) (he : 0 ≤ ε)
     (hp : EndpointTest θ K D 1 T ε) (hn : EndpointTest θ K D (-1) (-T) ε) :

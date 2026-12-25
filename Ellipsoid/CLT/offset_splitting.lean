@@ -212,7 +212,7 @@ open Filter
 
 /-- On the pilot schedule a single simultaneous comparison suffices
 for a uniform bound over all members of each finite remainder family.
-Paper: Lemma 3.10 (related estimate). -/
+Paper: Lemma 3.9 (related estimate). -/
 theorem pilot_fixed_frame {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α) :
     ∀ᶠ d : ℕ in atTop, let j := pilotCount d (m d)
       ∀ (P T : Mat d), Pᵀ = P → P*P = P → T.IsHermitian → ‖ofMat T‖ ≤ 1 → P*T = T →

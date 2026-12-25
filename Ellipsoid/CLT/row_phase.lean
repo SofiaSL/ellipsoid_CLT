@@ -272,7 +272,7 @@ private theorem phaseDrop_remainder (u : ℝ) {T : ℝ} (ht : 0 ≤ T) (g : Fin 
 
 /-- Averaging the phase-weighted projection loss over ordinary probes
 gives the characteristic decrement up to the escape probability.
-Paper: Lemma 4.3 (alternative proof). -/
+Paper: Lemma 4.2 (alternative proof). -/
 theorem rankOneStep_approx (u : ℝ) {T : ℝ} (ht : 0 ≤ T) :
     ‖(∫ g, rankOneStep K u g ∂standardPointLaw d) - K.characteristic (u/d) +
       phaseFactor d u * (∫ x, probePhase K u x*(pairedMean K T x:ℂ) ∂stdGaussian (MatE d))‖ ≤

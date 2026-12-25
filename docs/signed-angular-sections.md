@@ -14,7 +14,7 @@ $$
 The trace is positive. Dividing by it yields a trace-one witness
 $Y=X/\operatorname{tr}(X)$ with $dY\preceq10I$. Conversely any such witness
 is nonzero and belongs to the section. For the unrestricted version,
-see Lemma 2.3 of the [machinascript](../ellipsoid_blueprint/machinascript.pdf).
+see Lemma 2.2 of the [machinascript](../ellipsoid_blueprint/machinascript.pdf).
 
 Set $\Lambda=dY/c$. Then $\Lambda\succeq0$ and
 $v_i^\top\Lambda v_i=g_i^\top Yg_i/c=1$. Lean uses

@@ -12,7 +12,7 @@ open RowVariation
 variable {m : ℕ → ℕ} {α : ℝ}
 
 /-- The truncated row moment and the probability that truncation matters.
-Paper: Corollary 4.14 (truncated loss estimate). -/
+Paper: Corollary 4.13 (truncated loss estimate). -/
 def TruncatedEstimate (n : ℕ → ℕ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ᶠ d in atTop, ∀ l < pilotCount d (n d), ∀ v : Fin (n d) → Fin d → ℝ,
     |offset l v| ≤ band d →
