@@ -152,9 +152,7 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 #matches { color: var(--wine); margin-top: .6rem }
 .statement-dag, .statement-dag:not([open]) .dag-panel,
 .statement-dag:not([open]) .hide-graph, .statement-dag[open] .show-graph { display: none }
-/* Keep the graph available in both tablet orientations, while leaving
-   narrow phones and short landscape phone screens on the statement list. */
-@media screen and (min-width: 941px), screen and (min-width: 600px) and (min-height: 500px) {
+@media screen {
   body:has(.statement-dag[open]) { container-type: inline-size }
   #matches:empty + .statement-dag { display: block; margin-block: 1.5rem 2.5rem }
 }
@@ -249,6 +247,32 @@ main { min-width: 0; padding: 1.45rem 0 4.5rem }
 }
 @media screen and (max-width: 767px) {
   .organogram { grid-auto-rows: minmax(3.5rem, 1fr) }
+}
+/* On phones the whole graph fits one screen. Each box shows its number and
+   the header names the selected result. Nothing here scrolls, pans or zooms
+   by itself, so every swipe and pinch still moves the page. Keep this query
+   in step with `compact` in navigation.js. */
+@media screen and (max-width: 599px), screen and (max-width: 940px) and (max-height: 499px) {
+  .dag-header { position: sticky; top: var(--nav-height); z-index: 2; grid-template-columns: minmax(0, 1fr) 5.9rem; padding-inline: .8rem; background: var(--paper) }
+  .dag-header strong { display: none }
+  .dag-header .hint { display: block; height: auto; text-align: left; font-size: .78rem; line-height: 1.25 }
+  .dag-header .hint a { color: var(--link); white-space: nowrap; font-weight: bold; padding-block: .5rem }
+  .statement-dag[open] { --bar: 4.25rem }
+  .statement-dag[open] summary { z-index: 3 }
+  .statement-dag[open] summary svg { display: none }
+  .organogram {
+    grid-auto-rows: minmax(1.5rem, 1fr); margin-inline: 3%;
+    min-height: calc(100svh - var(--bar) - var(--nav-height) - 2px);
+  }
+  .organogram a, .organogram .fork, .organogram .root {
+    height: 74%; min-width: 0; width: calc(100% - 6px); font-size: .74rem; touch-action: manipulation;
+  }
+  .organogram .fork { font-size: .68rem }
+  .organogram a span:last-child { display: none }
+  .organogram a::after { inset: -.2rem -3px }
+  /* Lines this close together blur. Show the lighter ones on selection. */
+  .organogram .shared:not(.connected) { display: none }
+  .organogram .flow polyline { stroke-width: 3 }
 }
 .organogram a:focus-visible { outline-offset: 1px }
 .organogram a:hover span:last-child, .organogram a:focus-visible span:last-child { text-decoration: underline }

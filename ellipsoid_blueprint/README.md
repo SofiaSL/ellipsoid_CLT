@@ -51,11 +51,14 @@ using the coupled dimension processes.
 
 ## Reading the graph
 
-On desktops and tablets, select **Show dependency graph** in the
+Select **Show dependency graph** in the
 [statement index](index.html#manuscript) to open the full-width graph.
 Tap or click a result to read it. Follow the lines down to prerequisites.
 When several results use the same prerequisite, one branch is drawn darker
 to make it easier to follow.
+On a phone the graph fits one screen and shows only numbers. The first tap
+on a number gives its name and traces its links. Tap it again, or tap
+**Open**, to read it. Swiping and pinching move the page as usual.
 Hover over a statement or focus it with Tab to see its full title.
 Alternating burgundy and teal squares move from each prerequisite up
 to the result that uses it. They stay still with reduced motion enabled.

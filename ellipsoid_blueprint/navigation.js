@@ -44,10 +44,18 @@ const diagram = document.querySelector(".statement-dag");
 const chart = diagram.querySelector(".organogram");
 const chartHint = diagram.querySelector(".hint");
 const touch = window.matchMedia("(pointer: coarse)");
-const instructions = touch.matches
-  ? "Follow the lines down to prerequisites. Tap a result to open it."
-  : chartHint.textContent;
-chartHint.textContent = instructions;
+// A phone shows numbers only. There the first tap names a result and traces
+// its links, so a stray tap while scrolling never leaves the page.
+const compact = window.matchMedia(
+  "(max-width: 599px), (max-width: 940px) and (max-height: 499px)");
+const noHover = window.matchMedia("(hover: none)");
+const tapFirst = () => compact.matches && noHover.matches;
+const hoverHint = chartHint.textContent;
+const instructions = () => tapFirst()
+  ? "Tap a number to see its name and links. Tap it again to open it."
+  : touch.matches ? "Follow the lines down to prerequisites. Tap a result to open it." : hoverHint;
+let selected = null;
+let traced;
 const statements = new Map(Array.from(chart.querySelectorAll("a"), a => [a.hash.slice(1), a]));
 const connectors = chart.querySelectorAll("path");
 const flow = chart.querySelector(".flow");
@@ -59,8 +67,18 @@ diagram.addEventListener("toggle", () => {
 });
 
 function trace(link) {
+  // Tapping "Open" blurs the selected box first. Keep that link in place.
+  if (link === traced) return;
+  traced = link;
   const key = link?.hash.slice(1);
-  chartHint.textContent = link?.getAttribute("aria-label") || instructions;
+  chartHint.textContent = link?.getAttribute("aria-label") || instructions();
+  if (link && tapFirst()) {
+    chartHint.textContent = chartHint.textContent.replace("Proposition", "Prop.");
+    const open = document.createElement("a");
+    open.href = link.hash;
+    open.textContent = "Open →";
+    chartHint.append(" ", open);
+  }
   chart.classList.toggle("tracing", Boolean(link));
   const neighbors = new Set();
   const stripes = [];
@@ -87,11 +105,32 @@ function trace(link) {
 }
 
 for (const link of statements.values()) {
-  link.addEventListener("mouseenter", () => trace(link));
-  link.addEventListener("mouseleave", () => trace(chart.querySelector("a:focus-visible")));
+  // Touch browsers imitate these before a click. Leave the tap to the click.
+  link.addEventListener("mouseenter", () => { if (!tapFirst()) trace(link); });
+  link.addEventListener("mouseleave", () => { if (!tapFirst()) trace(chart.querySelector("a:focus-visible")); });
   link.addEventListener("focus", () => trace(link));
-  link.addEventListener("blur", () => trace(null));
+  link.addEventListener("blur", () => trace(selected));
 }
+
+function select(link) {
+  selected = link;
+  trace(link);
+}
+
+chart.addEventListener("click", event => {
+  // Keyboard activation has no click count and opens the result directly.
+  if (!tapFirst() || event.detail === 0) return;
+  const link = event.target.closest("a");
+  if (link && link === selected) return;
+  event.preventDefault();
+  event.stopPropagation();
+  select(link);
+});
+for (const query of [compact, noHover]) query.addEventListener("change", () => {
+  traced = undefined;
+  select(null);
+});
+trace(null);
 
 function toggleMenu(open) {
   menu.hidden = !mobile.matches;
@@ -205,7 +244,7 @@ document.addEventListener("keydown", event => {
 });
 document.addEventListener("click", event => {
   const link = event.target.closest('a[href^="#"]');
-  if (link && chart.contains(link)) history.replaceState({statement: link.hash.slice(1)}, "");
+  if (link && diagram.contains(link)) history.replaceState({statement: link.hash.slice(1)}, "");
   if (link && link.hash === location.hash && link.hash !== "#main") {
     event.preventDefault();
     navigate();
