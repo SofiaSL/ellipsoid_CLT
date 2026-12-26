@@ -58,6 +58,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -119,6 +120,12 @@ given by a Hopf--Lax formula.
 We also compare fitting thresholds when the trace of $X$ is prescribed.
 On the same sample they share one Gaussian fluctuation, and moving the
 trace away from its optimal value costs a predictable number of rows.
+
+Finally, we ask whether minimizing the nuclear norm finds a fit without
+imposing positivity. Within a small constant multiple of $d$ rows of the
+threshold it does not. With high probability every minimizer has a negative
+eigenvalue although a positive semidefinite fit exists. We conjecture
+that positivity is lost at $d+o_{\Pp}(d)$ rows below the threshold.
 \end{abstract}
 
 \tableofcontents
@@ -313,6 +320,66 @@ Indeed the same $Z_u-Z_0$ occurs in both limits. At $t_2=0$ and
 $t_1\ge0$ the Gaussian difference vanishes. Theorem~\ref{thm:spectrum-edges}
 gives the limit with $1/\ell_0=9\pi^2/16$.
 
+\subsection{Can the nuclear norm replace positivity?}\label{sec:spectrum-nuclear}
+
+Suppose we drop the constraint $X\succeq0$ and minimize $\|X\|_*$ over all
+symmetric solutions of $g_i^\top Xg_i=1$, $i\in[m]$. Is the minimizer a fit?
+Maillard and Kunisky predicted that it is, with high probability, whenever
+$m/d^2$ has a limit below $1/4$ \cite[Section~3.5]{MK23}. Koehler and Sohn proved that in this
+range the negative part of every minimizer has nuclear norm $O_{\Pp}(d^{-1/2})$ in our
+normalization \cite[Corollary~A.8]{KS26}. We consider sample sizes within $O(d)$
+of the threshold, where the answer changes.
+
+For $\beta>0$ and symmetric $X=X_+-X_-$ put
+\[
+ F_\beta(X)=\tr X_++\beta\tr X_-=\tr X+(1+\beta)\tr X_- .
+\]
+Thus $F_1$ is the nuclear norm, and a larger $\beta$ penalizes
+negative eigenvalues more. On PSD matrices every $F_\beta$ is the trace.
+
+\begin{theorem}[Loss of positivity near the threshold]\label{thm:nuclear}
+For each fixed $\beta>0$ there is $t_0=t_0(\beta)>0$ such that, with
+probability tending to one, the following holds for all integers $m$
+with $N_d-t_0d\le m\le N_d$ simultaneously. No minimizer of $F_\beta$
+over $\{X\in\mathbb S^d:g_i^\top Xg_i=1,\ i\in[m]\}$ is positive semidefinite.
+In particular no fit at the threshold minimizes the nuclear norm.
+\end{theorem}
+
+\begin{corollary}[A gap in probability]\label{cor:nuclear-gap}
+Let $m=d^2/4+(1/4-\kappa)d-xd+o(d)$ with $x\in\R$ fixed. Then
+\[
+ \limsup_{d\to\infty}\Pp\{\text{some minimizer of }F_\beta\text{ is PSD}\}
+ \le\Phi\!\left(\frac{x-t_0}\sigma\right)<\Phi\!\left(\frac x\sigma\right)
+ =\lim_{d\to\infty}\Pp\{\text{a fit exists}\}.
+\]
+\end{corollary}
+\begin{proof}
+A PSD minimizer is a fit, so $m\le N_d$. By Theorem~\ref{thm:nuclear},
+$N_d-m>t_0d$ off an event of probability $o(1)$. Apply Theorem~\Mref{thm:main}.
+\end{proof}
+
+A heuristic calculation in Section~\ref{sec:nuclear-price} suggests the exact location.
+
+\begin{conjecture}[Where positivity is lost]\label{conj:nuclear}
+Fix $\beta>0$ and $\eps>0$, and put $t_\beta=4/(1+\beta)^2$. With probability tending to one,
+\begin{enumerate}
+\item every minimizer of $F_\beta$ is PSD for all $m$ with $d\le m\le N_d-(t_\beta+\eps)d$, and
+\item no minimizer of $F_\beta$ is PSD for any $m$ with $N_d-(t_\beta-\eps)d\le m\le N_d$.
+\end{enumerate}
+\end{conjecture}
+
+For the nuclear norm $t_1=1$. Let $N_d^{(\beta)}$ be the largest
+$m\le N_d$ for which some minimizer of $F_\beta$ is PSD. The conjecture would give
+$(N_d-N_d^{(\beta)})/d\to t_\beta$ in probability, and Theorem~\Mref{thm:main} would then yield
+\[
+ \frac1d\left(N_d^{(\beta)}-\frac{d^2}4\right)\Longrightarrow
+ \mathcal N\left(\frac14-\kappa-\frac4{(1+\beta)^2},\ \sigma^2\right).
+\]
+At the sample size in Corollary~\ref{cor:nuclear-gap} the probability of a PSD
+minimizer would tend to $\Phi((x-t_\beta)/\sigma)$. We state the conjecture through
+ranges of $m$ since we do not know whether positivity of the minimizer
+is monotone in $m$.
+
 \subsection{Order of proof}\label{sec:spectrum-order}
 
 Section~\ref{sec:joint-thresholds} compares the fitting thresholds
@@ -327,6 +394,9 @@ simultaneous constraints on the two edges. For smaller sample sizes
 we track the covariance of two projections as we process the rows
 common to both systems. This gives \eqref{eq:spectrum-second}, from which
 \eqref{eq:spectrum-first} follows by tightness.
+Section~\ref{sec:nuclear} proves Theorem~\ref{thm:nuclear}. It uses only
+Theorem~\ref{thm:joint-thresholds} and a lower bound of Koehler and Sohn
+for weighted sums of the measurements.
 
 \section{A joint law for the fitting thresholds}\label{sec:joint-thresholds}
 
@@ -1900,6 +1970,248 @@ gives the upper bound $d/\|g_1\|_2^2$. For the lower bound use
 monotonicity and \eqref{eq:spectrum-first} at any small positive row density,
 then send that density to zero. With no equations the maximum is unbounded.
 
+\section{Minimizing the nuclear norm}\label{sec:nuclear}
+
+Why does minimizing the nuclear norm almost produce a fit, and why does it fail
+$O(d)$ rows before the fits disappear? We answer both questions
+with the dual weights of Section~\ref{sec:spectrum-mult}. The first and third
+subsections explain the mechanism and the constant in Conjecture~\ref{conj:nuclear}. The second
+proves Theorem~\ref{thm:nuclear}.
+
+\subsection{The price of a negative eigenvalue}\label{sec:nuclear-dual}
+
+\lead{The trace is almost determined}
+Average the equations and write $\widehat\Sigma=m^{-1}\sum_{i\in[m]}g_i g_i^\top$.
+Every symmetric solution satisfies
+\[
+ 1=\sprod{\widehat\Sigma}X=\tr X+\sprod{\widehat\Sigma-I_d}X .
+\]
+When $m$ is of order $d^2$, $\|\widehat\Sigma-I_d\|_{\op}=O_{\Pp}(d^{-1/2})$. All solutions with
+bounded nuclear norm therefore have trace $1+O_{\Pp}(d^{-1/2})$, whether or not they are PSD.
+Since $\|X\|_*=\tr X+2\tr X_-$, the first term can hardly move and the second charges a
+fixed price for negative mass. This is the argument of \cite[Proposition~A.7]{KS26}.
+Exact positivity depends on how the small remaining freedom in the trace
+compares with that price.
+
+\lead{The exchange rate}
+Suppose $d\le m\le N_d$ and let $T$ be the minimum trace of a fit. By
+Section~\ref{sec:spectrum-mult} there are weights $w$ with
+\[
+ P=I_d-H(w)\succeq0,\qquad H(w)=\sum_{i\in[m]}w_i g_i g_i^\top,\qquad
+ \sum_{i\in[m]}w_i=T .
+\]
+Call such a $P$ a trace dual.
+
+\begin{lemma}[Dual test for positivity]\label{lem:nuclear-dual}
+Almost surely the following holds for all $d\le m\le N_d$ and $\beta>0$.
+\begin{enumerate}
+\item If some trace dual has $\lambda_d(P)<1+\beta$, then every minimizer of $F_\beta$ is PSD.
+\item If some minimizer of $F_\beta$ is PSD, then some trace dual has $\lambda_d(P)\le1+\beta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a symmetric solution $X$, $\sprod{H(w)}X=\sum_iw_i=T$. Hence
+\[
+ F_\beta(X)-T=\sprod P{X_+}+\sprod{(1+\beta)I_d-P}{X_-}.
+\]
+In the first case both terms are nonnegative, and the second is positive unless
+$X_-=0$. A fit of trace $T$ has $F_\beta=T$, so every minimizer is PSD.
+
+In the second case let $X\succeq0$ minimize $F_\beta$. Since $F_\beta$ is finite
+and convex on $\mathbb S^d$, the optimality condition on an affine
+subspace gives a subgradient of $F_\beta$ at $X$ of the form $H(w)$.
+As $F_\beta$ is the support function of $\{W:-\beta I_d\preceq W\preceq I_d\}$, this means
+\begin{equation}\label{eq:nuclear-certificate}
+ -\beta I_d\preceq H(w)\preceq I_d,\qquad
+ \sum_{i\in[m]}w_i=\sprod{H(w)}X=F_\beta(X)=\tr X .
+\end{equation}
+Every fit $Y$ has $\tr Y=F_\beta(Y)\ge\tr X$, so $\tr X=T$ and $I_d-H(w)$ is the required dual.
+\end{proof}
+
+The test has a direct meaning. For a unit vector $v$ and small $\delta>0$, allow
+$X\succeq-\delta vv^\top$. Then $Z=X+\delta vv^\top$ is PSD and
+$g_i^\top Zg_i=1+\delta\sprod{g_i}v^2$. Weak duality for $Z$ gives
+\[
+ \tr X=\tr Z-\delta\ge T+\delta v^\top H(w)v-\delta=T-\delta\,v^\top Pv .
+\]
+If the dual is unique this is sharp to first order in $\delta$. Thus a unit of negative mass in direction $v$
+\emph{earns} $v^\top Pv$ in trace and \emph{costs} $1+\beta$. It pays to go
+negative when $\lambda_d(P)>1+\beta$.
+
+\subsection{Proof near the threshold}\label{sec:nuclear-proof}
+
+Deleting a few rows permits a visibly smaller trace. We delete many
+different blocks of rows from the same sample. Together they force the dual weights to be large,
+which contradicts \eqref{eq:nuclear-certificate}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nuclear}]
+Constants $c,C$ below may depend on $\beta$ but not on $s$ or $d$. Fix $0<s\le1/10$
+and put
+\[
+ A=\frac{3\pi}2,\qquad t_0=s^2,\qquad k=\lceil3s^2d\rceil,\qquad
+ a'=4-(A+1)s,\qquad \tau=\frac1{1-a'/d}.
+\]
+By Theorem~\ref{thm:joint-thresholds}, prescribing level $a$ costs
+$(a-4)^2d/A^2+o_{\Pp}(d)$ rows, with or without the cap.
+
+\lead{Two trace levels}
+Let $m_0=\lceil N_d-t_0d\rceil$. We claim that with high probability every fit to the
+first $m_0$ rows has level in $4+(-(A+\tfrac12)s,(A+\tfrac12)s)$. The levels of the fits form
+an interval. For a sufficiently small fixed $\eta>0$, the levels $4\pm(A+\frac12)s$ cost more than
+$(s^2+2\eta)d$ rows with high probability, while level $4$ costs $o_{\Pp}(d)$. At sample size
+$m_0-\lfloor\eta d\rfloor$ the interval therefore contains $4$ and neither
+of these levels. Adding rows only shrinks it.
+
+On the other hand $(A+1)^2/A^2<3/2$. With high probability there is a
+fit of level $a'$ to the first $N_d-k$ rows that satisfies the cap $dX\preceq10(\tr X)I_d$.
+
+\lead{Deleting any block}
+For each deterministic $n$ divide $[n]$ into $\lfloor n/k\rfloor$ consecutive blocks of $k$ rows,
+starting from the end, and leave out the remaining rows. Call a block $B$ good for $n$ if the
+rows in $[n]\setminus B$ have a capped fit of level $a'$. If so let $X_B$ be
+such a fit, chosen as a measurable function of those rows.
+
+The event $\{N_d=n\}$ is invariant under permutations of the first $n$ rows. Given this event
+those rows are exchangeable, so every block is good with the same conditional probability as the
+last one. Averaging over $n$, the expected proportion of bad blocks for $n=N_d$ is $o(1)$.
+With high probability at least half of the blocks are good for $n=N_d$.
+
+\lead{Small residuals}
+Put $e_i=g_i^\top X_Bg_i-1$ for $i$ in a good block $B$. For deterministic $n$ and $B$ the matrix $X_B$ is
+independent of $(g_i)_{i\in B}$. It has trace $\tau=1+O(1/d)$,
+operator norm $O(1/d)$ and Frobenius norm $O(d^{-1/2})$. By
+Lemma~\Mref{lem:quadratic-forms}, conditionally on $X_B$ the variables $\sqrt d\,e_i$, $i\in B$, are
+independent with tails at most $Ce^{-cu}$ at every $u\ge0$. In particular
+$|e_i|\le CL/\sqrt d$ except with probability $d^{-10}$. Bernstein's inequality for
+the squares $d e_i^2$ truncated at $C^2L^2$ gives $\sum_{i\in B}e_i^2\le Ck/d$ except with
+probability $\exp(-ck/L^2)$ and the previous exceptions. A union bound over the $O(d^2)$ rows, the blocks and
+all $n$ with $|n-d^2/4|\le dL$ shows that with high probability
+\begin{equation}\label{eq:nuclear-residuals}
+ \max_i|e_i|\le\frac{CL}{\sqrt d},\qquad \sum_i e_i^2\le Cd
+\end{equation}
+for $n=N_d$, where $i$ ranges over all the good blocks.
+
+\lead{A certificate has small weights}
+Suppose that for some $m\in[m_0,N_d]$ a minimizer $X$ of $F_\beta$ is PSD. Take $w$ from
+\eqref{eq:nuclear-certificate} and put $T=\tr X$. Since $X$ is a fit to the first $m_0$ rows,
+$T=1+O(1/d)$. Thus
+\[
+ \sum_{i\in[m]}w_i(g_i g_i^\top-I_d)=H(w)-TI_d
+\]
+has operator norm at most $C$ and nuclear norm at most $Cd$. Extend $w$ by zero to
+$\lceil d^2/4+dL\rceil$ coordinates and apply \cite[Theorem~2.3]{KS26}. With high
+probability, simultaneously for all such $m$ and $w$, there is a set $I$ of
+coordinates with
+\begin{equation}\label{eq:nuclear-weights}
+ \frac{\sqrt d}{L^4}\|w_I\|_1+d\|w_{I^c}\|_2\le C\sqrt d,
+ \qquad\text{so}\qquad
+ \|w_I\|_1\le CL^4,\quad \|w_{I^c}\|_2\le\frac C{\sqrt d}.
+\end{equation}
+
+\lead{Every good block needs some weight}
+Let $B\subset[m]$ be good for $N_d$. Then $X_B$ satisfies the equations in $[m]\setminus B$.
+Since $I_d-H(w)$ and $X_B$ are PSD,
+\[
+ \tau=\tr X_B\ge\sprod{H(w)}{X_B}=T+\sum_{i\in B}w_ie_i .
+\]
+The level of $X$ exceeds $a'+s/2$, so $T-\tau\ge s/(2d)$ and
+\[
+ -\sum_{i\in B}w_ie_i\ge\frac s{2d}.
+\]
+Only the last block can meet $[N_d]\setminus[m]$, since $N_d-m\le s^2d<k$. There remain at
+least $cd/s^2$ good blocks in $[m]$. Summing over them and using
+\eqref{eq:nuclear-residuals} and \eqref{eq:nuclear-weights},
+\[
+ \frac cs\le\Big|\sum_B\sum_{i\in B}w_ie_i\Big|
+ \le\|w_I\|_1\max_i|e_i|+\|w_{I^c}\|_2\Big(\sum_i e_i^2\Big)^{1/2}
+ \le\frac{CL^5}{\sqrt d}+C .
+\]
+This is false for large $d$ once $s$ is a sufficiently small constant.
+No PSD minimizer exists for any $m\in[m_0,N_d]$ on the intersection of these events.
+\end{proof}
+
+\subsection{Why the scale is $d$}\label{sec:nuclear-price}
+
+The rest of this section is heuristic. By Lemma~\ref{lem:nuclear-dual} we need the size of
+$\lambda_d(P)$ when $r=N_d-m$ rows remain before the threshold.
+
+\lead{The scale}
+Three facts determine it.
+\begin{itemize}
+\item \emph{Freedom in the trace.} Moving the level by $x$ from its optimum $4$ costs
+$4x^2d/(9\pi^2)$ rows. With $r$ rows to spare the level can move by order $\sqrt{r/d}$,
+so the traces of the fits fill an interval of length of order $d^{-1}\sqrt{r/d}$.
+\item \emph{Room inside the cone.} For $r$ of order $d$, Theorem~\ref{thm:spectrum-edges} says that the largest attainable
+minimum eigenvalue is of order $r/d^3$.
+\item \emph{Duality.} Every fit satisfies $\sprod PX=\tr X-T$.
+\end{itemize}
+If $P$ has order $d$ eigenvalues of size $\lambda$, test it against a fit with
+the most room. The two sides balance when
+\[
+ \frac r{d^3}\cdot d\lambda\ \asymp\ \frac1d\sqrt{\frac rd},
+ \qquad\text{that is}\qquad \lambda\asymp\sqrt{\frac dr}.
+\]
+As $r$ decreases, the room in the cone shrinks like $r$ but the freedom in the trace only like
+$\sqrt r$. The fits become so rigid that a tiny violation of positivity
+buys a disproportionate drop in trace. When $m$ and $r$ are both of order $d^2$ the rate is of order
+$d^{-1/2}$, far below the price $1+\beta$. The two become comparable when $r$ is of order $d$.
+This is also the scale on which $N_d$ fluctuates, so the
+loss of positivity changes the limiting probabilities in Corollary~\ref{cor:nuclear-gap}.
+
+\lead{The constant}
+Let $r=td$ with $t>0$ fixed. The minimum trace is $T\approx1+(4-A\sqrt t)/d$ with
+$A=3\pi/2$, so one more row raises it by about $A/(2\sqrt t\,d^2)$ on average.
+A trace minimizer $X$ has $\|X\|_F^2\approx9\pi^2/(32d)=A^2/(8d)$ by Theorem~\ref{thm:spectrum-bulk}.
+Its residual $e$ on a fresh row is therefore nearly centered with variance $2\|X\|_F^2\approx A^2/(4d)$.
+Suppose that imposing this row costs $\chi e^2/2$ in trace with a nearly deterministic $\chi$.
+Then the new row receives weight $-\chi e$, and matching the average increase gives
+\[
+ \frac\chi2\cdot\frac{A^2}{4d}=\frac A{2\sqrt t\,d^2},\qquad
+ \chi=\frac4{A\sqrt t\,d},\qquad
+ \E w_i^2\approx\chi^2\frac{A^2}{4d}=\frac4{td^3},\qquad
+ \|w\|_2\approx\frac1{\sqrt{td}} .
+\]
+All rows should look alike, which gives the last step. Up to a negligible multiple of the identity,
+$P$ is $-\sqrt2\,\mathcal A^*w$. The Gaussian comparison in Lemma~\ref{lem:spectrum-dual}
+suggests that near the threshold a PSD matrix of this form looks like
+$\sqrt2\,\|w\|_2\,G_+$ for a GOE probe $G$. Since $\lambda_d(G)\approx\sqrt{2d}$,
+\begin{equation}\label{eq:nuclear-rate}
+ \lambda_d(P)\approx\frac2{\sqrt t}=2\sqrt{\frac dr}.
+\end{equation}
+This equals $1+\beta$ at $t=4/(1+\beta)^2$. As $\beta\to\infty$ the
+loss of positivity moves up to the threshold, consistent with the PSD constraint
+recovered in this limit.
+
+\lead{A numerical check}
+We computed the minimizers for $\beta=1$ on 48 independent samples with $d=40$, locating $N_d$
+separately on each sample and taking $m=N_d-\lfloor td\rceil$. The last column is \eqref{eq:nuclear-rate}.
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$t$ & fraction with a PSD minimizer & median of $\lambda_d(P)$ & $2/\sqrt t$\\
+\midrule
+0.25 & 0.00 & 4.08 & 4.00\\
+0.50 & 0.02 & 2.74 & 2.83\\
+0.75 & 0.25 & 2.29 & 2.31\\
+1.00 & 0.48 & 2.01 & 2.00\\
+1.25 & 0.79 & 1.82 & 1.79\\
+1.50 & 1.00 & 1.64 & 1.63\\
+2.00 & 1.00 & 1.43 & 1.41\\
+3.00 & 1.00 & 1.20 & 1.15\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $t=0$ we used 24 samples, and every minimizer was indefinite. By Lemma~\ref{lem:nuclear-dual} the third column also tests
+other values of $\beta$.
+
+\lead{What remains}
+The second part of Conjecture~\ref{conj:nuclear} needs the exact size of $w$ and the bulk of the
+spectrum of $P$. The first part also needs control of its largest eigenvalue.
+An outlier could come, for example, from a single row with an unusually large negative weight. The rank
+bound in Lemma~\ref{lem:spectrum-dual} does not exclude outliers.
+
+
 \newpage
 \begin{thebibliography}{99}
 \linespread{1}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
@@ -1933,6 +2245,11 @@ A. Maillard and D. Kunisky,
 \emph{Fitting an ellipsoid to random points: predictions using the replica method},
 arXiv:2310.01169 (2023).
 \url{https://arxiv.org/abs/2310.01169}.
+
+\bibitem{KS26}
+F. Koehler and Y. Sohn, \emph{Universality and sharp thresholds for ellipsoid fitting},
+arXiv:2608.27372 (2026).
+\url{https://arxiv.org/abs/2608.27372}.
 
 \bibitem{Pollard91}
 D. Pollard, \emph{Asymptotics for least absolute deviation regression estimators},
@@ -1995,6 +2312,12 @@ $P(s)$, $R_{ij}$ & Product $\sqrt{(\rho_i-s)(\rho_j-s)}$ and its value at zero.\
 $U(s,c)$, $q(s,c)$, $\Psi(s,x)$ & Subsequential limits of $U_\ell(c)$ and $q_\ell(c)$ at time $s$, and $U$ in the variable $x=cP(s)$.\\
 $a(s)$, $q_{ij}(s)$, $\Gamma_{ij}$ & Maximizer at time $s$, the value $q(s,0)=q^0_{ij}(a(s))$ and limiting covariance in \eqref{eq:spectrum-cov}.\\
 $N_d[u,w]$, $\mathfrak m_u$, $Z_u$ & Threshold for $d\lambda_1(X)\ge u+w/d$, center in \eqref{eq:spectrum-center} and Gaussian fluctuation in \eqref{eq:spectrum-second}.\\
+\multicolumn{2}{@{}l}{\hyperlink{section.9}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}9\quad Minimizing the nuclear norm}}\\*
+$F_\beta$, $t_\beta$, $N_d^{(\beta)}$ & Objective $\tr X_++\beta\tr X_-$, conjectured loss $4/(1+\beta)^2$ in units of $d$ rows and largest sample size with a PSD minimizer.\\
+$P$, $H(w)$, $T$ & Trace dual $I_d-H(w)$, weighted sum $\sum_iw_i g_i g_i^\top$ and minimum trace of a fit.\\
+$A$, $s$, $k$, $a'$, $\tau$ & Constant $3\pi/2$, displacement of the trace level, block length, level after deleting a block and the corresponding trace.\\
+$X_B$, $e_i$ & Capped fit to the rows outside the block $B$ and its residual on row $i\in B$.\\
+$r$, $\chi$ & Rows remaining before the threshold and response of the minimum trace to one new row.\\
 \end{longtable}
 \endgroup
 
