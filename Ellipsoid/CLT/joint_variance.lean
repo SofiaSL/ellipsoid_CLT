@@ -99,6 +99,8 @@ lemma wide_second (h : Large d) (ha : a ∈ Icc (3:ℝ) 5) (hK : Sym K) (hM : Sy
   simp only [Pi.sub_apply] at he
   linarith only [he,inc_second h ha hK hu,inc_second h (by norm_num : (4:ℝ) ∈ Icc 3 5) hM hv]
 
+/-- Combine the comparison for nearby projections with the tail bound outside the middle range.
+Paper: Proposition 5.17. -/
 theorem spread_second (ha : a ∈ Icc (3:ℝ) 5) :
     ∀ᶠ d : ℕ in atTop, ∀ {m j l : ℕ} (v : Offset.Cloud d m), Stage d j l →
       Regular a v l → Regular 4 v l → |offset l (history ((a+4)/2) v)| ≤ band d →

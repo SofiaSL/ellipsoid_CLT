@@ -70,8 +70,8 @@
       "file": "Ellipsoid/CLT/coefficient.lean",
       "title": "Why half the drift appears",
       "kind": "Proof step",
-      "description": "The angular drift 𝔡(4) in the cost of one cut is twice the displacement coefficient κ in Theorem 1.1. The factor of two comes from summing the correction over the first block.",
-      "proof": "Each cut costs an extra 2𝔡(4)/d to first order, and m₀/d² tends to 1/4. After division by d, the total extra cost tends to 𝔡(4)/2. The exact identity follows by setting a = 4 in the formula 𝔡(a)/2 = κ + 4(a − 4)²/(9π²)."
+      "description": "The angular drift μ(4) in the cost of one cut is twice the displacement coefficient κ in Theorem 1.1. The factor of two comes from summing the correction over the first block.",
+      "proof": "Each cut costs an extra 2μ(4)/d to first order, and m₀/d² tends to 1/4. After division by d, the total extra cost tends to μ(4)/2. The exact identity follows by setting a = 4 in the formula μ(a)/2 = κ + 4(a − 4)²/(9π²)."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.center",
@@ -142,7 +142,7 @@
       "file": "Ellipsoid/CLT/level_profile.lean",
       "title": "The drift at any trace level",
       "kind": "Proof step",
-      "description": "At trace level a the limiting angular profile is integrable over positive ray lengths, and its integral is 𝔡(a) = 8((a − 4)² + 88/25)/(9π²). Both ray signs are already included. This quadratic explains why level 4 minimizes the extra cost of a cut.",
+      "description": "At trace level a the limiting angular profile is integrable over positive ray lengths, and its integral is μ(a) = 8((a − 4)² + 88/25)/(9π²). Both ray signs are already included. This quadratic explains why level 4 minimizes the extra cost of a cut.",
       "proof": "Expand the limiting polynomial into its finite list of signed terms. Each term gives a Gaussian integral after the frequency calculation, so the sum is integrable. Evaluating the terms with the monomial weights gives the drift at coefficient 2√2/(3π). The closed form follows from the separate calculation of that polynomial sum."
     },
     {
@@ -158,7 +158,7 @@
       "file": "Ellipsoid/CLT/late_scalar.lean",
       "title": "The small radius estimate",
       "kind": "Proof step",
-      "description": "Near the end of the first block, let r denote the small reference radius and p the observed radius, with r/2 ≤ p ≤ 2r. Under the trace bounds and r ≤ L^(−80), the normalized scalar correction differs from 𝔡(a) by at most 1/(L^(18)r²) for |a| ≤ L. In the application L = log d.",
+      "description": "Near the end of the first block, let r denote the small reference radius and p the observed radius, with r/2 ≤ p ≤ 2r. Under the trace bounds and r ≤ L^(−80), the normalized scalar correction differs from μ(a) by at most 1/(L^(18)r²) for |a| ≤ L. In the application L = log d.",
       "proof": "Rescale the mixed and pure traces separately. The two mixed terms with three projection factors are controlled after multiplication by r, and the fourth projection moment has canceled. The formal estimate bounds the scalar expression and the drift separately. The assumption that r is small makes their sum fit inside the stated allowance."
     },
     {
@@ -190,7 +190,7 @@
       "file": "Ellipsoid/CLT/level_probe_average.lean",
       "title": "A signed average for one row",
       "kind": "Proof step",
-      "description": "For a sufficiently large cone, average the truncated two-ray contribution against the phase of its projection energy at frequency u/d. The main term is the energy characteristic function times 1/2 + 𝔡(a)/d + iu/(4d). A single bound on the signed mean correction suffices for this estimate when |u| ≤ d.",
+      "description": "For a sufficiently large cone, average the truncated two-ray contribution against the phase of its projection energy at frequency u/d. The main term is the energy characteristic function times 1/2 + μ(a)/d + iu/(4d). A single bound on the signed mean correction suffices for this estimate when |u| ≤ d.",
       "proof": "Split the probe integral into the event where the transform estimates hold and its complement. On the first event, keep the complex phase through both integrations and the average over probes. Only then take the absolute value of the discrepancy. The radial variance fluctuation gives the term iu/(4d). A separate tail estimate controls the complementary event. Setting u = 0 recovers the mean contribution."
     },
     {
@@ -198,17 +198,24 @@
       "file": "Ellipsoid/CLT/goe_limit.lean",
       "title": "Initial projection energy",
       "kind": "Proof step",
-      "description": "Before any rows are imposed, center the capped projection energy at d(d + 1)/4 and divide by d. Its characteristic functions converge to those of a centered Gaussian with variance σ² + 1/2 = 1/4 + 4/π². This strengthens the initial variance calculation in Lemma 3.3.",
-      "proof": "Rotate two independent GOE probes to produce a pair with a chosen correlation. The inner product of the energy gradients converges in mean to an explicit function of that correlation. Integrating this function gives the variance, and the characteristic function equation gives the Gaussian limit. The initial cap changes the projection so rarely that the same limit holds after imposing it."
+      "description": "Before imposing any rows, center the capped projection energy at d(d + 1)/4 and divide by d. Its limit is Gaussian with variance σ² + 1/2 = 1/4 + 4/π². Section 4.1 and the proof of Proposition 1.2 obtain the initial law from the intrinsic volumes of the PSD cone. Lean proves the energy limit directly.",
+      "proof": "Rotate two independent GOE probes to produce a pair with a chosen correlation. The inner product of their energy gradients converges in mean to an explicit function of the correlation. Integrating gives the variance, and the differential equation for the characteristic function gives the Gaussian limit. Lemma 3.3 lets us impose the initial cap at negligible cost."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.PilotStepEstimate",
+      "file": "Ellipsoid/CLT/pilot_law.lean",
+      "title": "The error needed to iterate one cut",
+      "kind": "Definition",
+      "description": "At each fixed frequency, choose a stopping index that reaches the end of the first block with probability tending to one. For each row, average the discrepancy in the characteristic function recursion over histories still active at that row. The sum of the absolute values of these averages must tend to zero.",
+      "proof": "The stopped sum in Proposition 1.2 uses the expected change at each row. Thus one can average before taking absolute values. This formulation retains cancellation and suffices to telescope the weighted characteristic functions."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.pilotStep",
       "file": "Ellipsoid/CLT/rank_one_lower.lean",
-      "title": "Row estimate for the alternative energy proof",
+      "title": "One cut of the projection energy",
       "kind": "Proof step",
-      "description": "The alternative proof of Proposition 1.2 follows the characteristic function of the projection energy through the first block. At each fixed frequency it gives a stopping rule that is unlikely to interrupt the block. Up to that rule the summed errors in the one-row transform recursion tend to zero.",
-      "proof": "Combine the estimate for truncating the ray integral with the local comparison obtained from simultaneous shifted-probe bounds. For each row the recursion error is integrated over histories that have reached that row before taking its absolute value. This order preserves cancellation. Summability lets the transform be iterated over a number of cuts of order d².",
-      "additional": true
+      "description": "For each fixed frequency t, Lemma 5.14 predicts the change in the characteristic function of the energy at frequency t/d. The Gaussian section factor removes one degree of freedom. The rank-one cut adds a shift of −2μ(4)/d to the energy. Lean proves the summed error estimate needed to iterate this formula.",
+      "proof": "Truncate the ray integral, then apply the local comparison on the histories where the shifted probes satisfy the required bounds. Lean writes the multiplier as √(1 − 2it/d) − 2itμ(4)/d². It agrees with equation (17) through order d^(−2), so the discrepancy is negligible even after O(d²) cuts."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.pilotLaw",
@@ -435,12 +442,44 @@
       "proof": "If completion fails, separation supplies a weighted sum of the last r residuals that is strictly positive for every candidate. Proposition 3.17 lets us choose weights with controlled tails. The uniform support estimate then gives a candidate contradicting strict positivity. Lean combines the two estimates, charging their exceptional events to the probability of failed completion."
     },
     {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.midpoint_mem",
+      "file": "Ellipsoid/CLT/joint_projection.lean",
+      "title": "Equal traces give the midpoint level",
+      "kind": "Proof step",
+      "description": "Let X and Y satisfy the capped equations for the same rows at fixed levels a and b. Then tr(Y)X + tr(X)Y satisfies the capped equations at (a + b)/2. This is the algebraic step in Lemma 5.15.",
+      "proof": "The two summands are positive semidefinite and satisfy the cap. Their traces both equal tr(X)tr(Y), so each row evaluates their sum using the arithmetic mean of the two coefficients. The coefficient is affine in the trace level."
+    },
+    {
       "name": "EllipsoidFitting.CriticalCLT.Level.Joint.close",
       "file": "Ellipsoid/CLT/joint_distance.lean",
       "title": "Three widths control two projections",
       "kind": "Proof step",
-      "description": "Consider two levels a and b in [3, 5] during the middle range of cuts. Suppose the width band holds at both levels and their midpoint. For a common GOE probe, the distance between the two projections is then at most d/(log d)^(200), except with probability at most 2/d¹⁸.",
-      "proof": "Mix the endpoint projections with weights chosen so that each contributes the same trace. The resulting matrix satisfies the midpoint equations. If the projections were far apart, the squared norm of the mixture would be small enough to improve the midpoint projection objective beyond its allowed range. Concentration bounds the exceptional probes."
+      "description": "For the fixed levels a and b in [3, 5], Lean gives a quantitative version of Lemma 5.15. Suppose the width band holds at both levels and their midpoint in the middle range of cuts. For a common Gaussian probe the two projections are within d/(log d)^(200) of each other, except with probability at most 2/d¹⁸.",
+      "proof": "Concentration puts all three projection lengths close to the same value. The trace weights in the midpoint construction are comparable by the spectral cap. Apply the projection inequality at the midpoint to the weighted sum. It bounds the weighted squared distances from the two projections to the midpoint projection by the gaps between their energies. The triangle inequality finishes the comparison."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.second",
+      "file": "Ellipsoid/CLT/joint_second.lean",
+      "title": "A common row has nearly equal costs",
+      "kind": "Proof step",
+      "description": "For the fixed levels a in [3, 5] and 4, assume the projections are close as in Lemma 5.15, both ray cutoffs are at most (log d)^6 and the tails satisfy the truncation bounds. Lean obtains a quantitative version of Lemma 5.16. The mean squared difference of the two dimension losses is at most 1/(log d)².",
+      "proof": "Integrate the difference of the two ray speeds up to a common cutoff. Changing the normal costs little because the projections are Lipschitz. For the common normal, translate the probe back to compare the two projections. The exceptional probes and the omitted ray tails have small enough integrals to control the squared loss difference."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.spread_second",
+      "file": "Ellipsoid/CLT/joint_variance.lean",
+      "title": "Summing the loss comparison over the first block",
+      "kind": "Proof step",
+      "description": "For regular histories at levels a and 4 with the midpoint in the width band, the conditional second moment of the loss difference admits a bound whose sum over the first block is O(d²/log d).",
+      "proof": "In the middle range use Lemma 5.15 to compare the projections, then apply the bound for a common fresh row. Near the endpoints bound the two second moments separately. The resulting bound has a constant term of order 1/log d and two terms inversely proportional to the distances from the endpoints. Summing the two harmonic series gives the stated order."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.coupling",
+      "file": "Ellipsoid/CLT/joint_coupling.lean",
+      "title": "One step of the level comparison",
+      "kind": "Proof step",
+      "description": "For Proposition 5.17 subtract the accumulated predicted drift from the difference of the capped dimensions at a and 4. While the absolute value of this centered difference is at most d and the geometric estimates hold, the expected increase of its square has an upper bound of total order d²/log d over the first block.",
+      "proof": "Expand the square after adding the next centered increment. The cross term uses the one-row drift error and the bound d on the current difference. For the squared increment use the second moment of the loss difference and the deterministic drift correction. Both contributions obey the same bound up to a constant."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Level.Joint.transport_limit",
@@ -448,7 +487,7 @@
       "title": "Coupling two trace levels",
       "kind": "Proof step",
       "description": "Run the capped cones at a fixed level a in [3, 5] and at level 4 on precisely the same rows. At the end of the first block, their dimension difference, after subtracting the accumulated difference in predicted drifts, is negligible in probability on the scale d.",
-      "proof": "The common sample makes it possible to bound the change in the squared difference of the centered processes. Stop while the required width and regularity estimates hold, and sum the conditional second moment bounds. The width estimates at both levels and the coupling estimate make the probability of an error of order d vanish."
+      "proof": "Stop the squared difference of the two centered dimensions if it exceeds (εd)² or a drift bound fails. The sum of its conditional expected increases is O(d²/log d). Dividing by (εd)² bounds the chance of crossing that threshold, up to the probability that the controls at either endpoint or the midpoint fail. Both terms vanish."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Level.Joint.uncap_limit",
@@ -633,7 +672,7 @@
       "title": "Proposition 1.2 for the dimension surplus",
       "kind": "Proof step",
       "description": "For sample sizes in the critical window with displacement x, the scaled surplus Z_d converges in distribution to a Gaussian of mean x and variance σ². This gives the law needed to compute the probabilities of the two sign tests before revealing the reserved rows.",
-      "proof": "Subtract the predictable cost of each first-block cut. The deterministic part of the resulting expression tends to x. Lemma 7.1 gives a centered Gaussian limit for the stopped sum of predicted minus actual losses divided by d. Stopping changes the sum with vanishing probability, and the remaining approximation error tends to zero in probability."
+      "proof": "Start with the Gaussian limit for the initial projection energy. Use Lemma 5.14 to follow its characteristic function through the first block. At the reserve, the probe contributes only o_P(d) to the energy beyond its conditional mean, the statistical dimension. Removing the accumulated multiplier cancels the extra 1/2 in the initial variance, and the drift cancels κ in the centering."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CriticalScale.pilotSlack_limit",
@@ -641,7 +680,7 @@
       "title": "The drift cancels κ",
       "kind": "Proof step",
       "description": "The initial statistical dimension of the PSD cone minus m, divided by d, approaches x + κ in the critical window. The accumulated correction to the cost of the first block contributes exactly κ in the limit. Subtracting it leaves the displacement x in Proposition 1.2.",
-      "proof": "The number m₀ of exposed equations satisfies m₀/d² → 1/4. The level-four drift coefficient 𝔡(4) equals 2κ, so the total correction after normalization is 2𝔡(4)m₀/d² → κ. Combine this with the critical window hypothesis to fix the sign and value of the limiting mean."
+      "proof": "The number m₀ of exposed equations satisfies m₀/d² → 1/4. The level-four drift coefficient μ(4) equals 2κ, so the total correction after normalization is 2μ(4)m₀/d² → κ. Combine this with the critical window hypothesis to fix the sign and value of the limiting mean."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Separator.Soft.common_weight_bound",
@@ -778,7 +817,8 @@
       "title": "A finite bound for the compensated sum",
       "kind": "Proof step",
       "description": "For one finite row of a martingale array, compensate the characteristic function by the accumulated predictable variance. Its expected change over the whole row is bounded by 4|t|³ times the sum of third absolute moments plus 3(t²/2)² times the sum of second moments of the variance increments.",
-      "proof": "At partial sum S and cumulative variance V, the weight is exp(itS + t²(V − B)/2). The deterministic bound V ≤ B keeps its modulus at most one. The single-step Taylor estimate uses conditional centering and the conditional variance identity to cancel the first two terms. Telescope the expected weights from time zero to the endpoint and sum the remaining bounds."
+      "proof": "At partial sum S and cumulative variance V, the weight is exp(itS + t²(V − B)/2). The deterministic bound V ≤ B keeps its modulus at most one. The single-step Taylor estimate uses conditional centering and the conditional variance identity to cancel the first two terms. Telescope the expected weights from time zero to the endpoint and sum the remaining bounds.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.gaussian_limit",
@@ -786,7 +826,8 @@
       "title": "Gaussian limit for one linear combination",
       "kind": "Proof step",
       "description": "Consider an array of centered increments with uniformly bounded accumulated predictable variance. If that variance converges in probability to q and both Taylor error sums vanish, the row sums converge in law to N(0,q). The probability space can vary with the row, as it does when the dimension changes.",
-      "proof": "The finite compensation estimate gives the limit of the weighted characteristic function. Convergence in probability and the deterministic variance bound let us replace the terminal variance in the weight by q. Divide by the resulting nonzero exponential. The ratio of the initial and terminal factors is exp(−t²q/2), so Lévy’s continuity theorem gives the Gaussian limit."
+      "proof": "The finite compensation estimate gives the limit of the weighted characteristic function. Convergence in probability and the deterministic variance bound let us replace the terminal variance in the weight by q. Divide by the resulting nonzero exponential. The ratio of the initial and terminal factors is exp(−t²q/2), so Lévy’s continuity theorem gives the Gaussian limit.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.joint_gaussian_limit",
@@ -875,7 +916,8 @@
       "title": "Moment assumptions for one row of the array",
       "kind": "Definition",
       "description": "One row of the martingale array consists of n measurable increments Xᵢ and nonnegative predictable variances vᵢ, with cumulative variance bounded by B. The structure also records the integrability and cancellation identities needed for the compensated characteristic function argument.",
-      "proof": "Test both Xᵢ and vᵢ − Xᵢ² against a bounded continuous function of the preceding sum and the cumulative variance through step i. Those arguments are already known before drawing the next row. The weighted integrals vanish, including for complex linear combinations. Integrable |Xᵢ|³ and vᵢ² control the Taylor remainders. Setting both increments to zero after a stop preserves the identities."
+      "proof": "Test both Xᵢ and vᵢ − Xᵢ² against a bounded continuous function of the preceding sum and the cumulative variance through step i. Those arguments are already known before drawing the next row. The weighted integrals vanish, including for complex linear combinations. Integrable |Xᵢ|³ and vᵢ² control the Taylor remainders. Setting both increments to zero after a stop preserves the identities.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.Shift.simultaneous",
@@ -898,8 +940,9 @@
       "file": "Ellipsoid/CLT/loss_drift.lean",
       "title": "The predictable cost of the cuts",
       "kind": "Proof step",
-      "description": "At level four the conditional mean loss of statistical dimension is close to 1 + 2𝔡(4)/d. Summed over the first block, the absolute deviations are o_P(d). This permits replacing the predictable part of the random loss by its explicit drift on the fluctuation scale.",
-      "proof": "The tracked offset is dimension minus the prediction that each cut costs one. Its conditional increment is therefore one minus the mean loss, which explains the plus sign on the correction inside the absolute value. On regular histories the normalized sum is at most 1300/log d. Eventually this is below any fixed tolerance, leaving only the vanishing probability of an exceptional history."
+      "description": "At level four the conditional mean loss of statistical dimension is close to 1 + 2μ(4)/d. Summed over the first block, the absolute deviations are o_P(d). This permits replacing the predictable part of the random loss by its explicit drift on the fluctuation scale.",
+      "proof": "The tracked offset is dimension minus the prediction that each cut costs one. Its conditional increment is therefore one minus the mean loss, which explains the plus sign on the correction inside the absolute value. On regular histories the normalized sum is at most 1300/log d. Eventually this is below any fixed tolerance, leaving only the vanishing probability of an exceptional history.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_decomposition",
@@ -907,7 +950,8 @@
       "title": "An exact decomposition on survival",
       "kind": "Proof step",
       "description": "If the sample contains the reserve and every first-block increment is included, the surplus Z_d splits exactly into deterministic slack after the leading drift, the normalized sum of centered losses, the initial cap correction and the remaining drift error. The identity holds sample by sample.",
-      "proof": "On this event each inclusion indicator is one. Summing the increments of the dimension offset telescopes to the terminal offset minus the initial one. Insert the conditional means, then add and subtract the explicit drift per cut. Finally use m₀ = m − r to express the terminal dimension relative to the reserve. The initial offset is negative by the cost of the cap."
+      "proof": "On this event each inclusion indicator is one. Summing the increments of the dimension offset telescopes to the terminal offset minus the initial one. Insert the conditional means, then add and subtract the explicit drift per cut. Finally use m₀ = m − r to express the terminal dimension relative to the reserve. The initial offset is negative by the cost of the cap.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_approximation",
@@ -915,7 +959,8 @@
       "title": "Restoring the displacement x",
       "kind": "Proof step",
       "description": "In the critical window, Z_d equals x plus the sum of normalized centered losses up to o_P(1). This works for any inclusion rule that keeps every first-block increment with probability tending to one, so it also applies to the variance cutoff used in the CLT.",
-      "proof": "On histories keeping all increments, apply the exact surplus decomposition. The deterministic slack converges to x, and the initial cap correction is at most 1/d in absolute value for large d. Bound the remaining drift by the sum of its absolute errors. Splitting ε into thirds leaves only two exceptional events, an omitted increment or excessive accumulated drift."
+      "proof": "On histories keeping all increments, apply the exact surplus decomposition. The deterministic slack converges to x, and the initial cap correction is at most 1/d in absolute value for large d. Bound the remaining drift by the sum of its absolute errors. Splitting ε into thirds leaves only two exceptional events, an omitted increment or excessive accumulated drift.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.stoppedX",
@@ -923,23 +968,26 @@
       "title": "One normalized centered loss",
       "kind": "Definition",
       "description": "For an active step i this increment is the change in the tracked process minus its fresh-row mean, divided by d. For the dimension offset this equals the predictable loss minus the actual loss, divided by d. An unexpectedly expensive cut therefore decreases the surplus.",
-      "proof": "Multiply the centered difference by the indicator of the inclusion event for step i. An excluded step contributes zero. The deterministic allowance of one dimension per cut cancels when the conditional mean is subtracted."
+      "proof": "Multiply the centered difference by the indicator of the inclusion event for step i. An excluded step contributes zero. The deterministic allowance of one dimension per cut cancels when the conditional mean is subtracted.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.stoppedV",
       "file": "Ellipsoid/CLT/loss_row.lean",
       "title": "Predictable variance of a single loss",
       "kind": "Definition",
-      "description": "The predictable variance at step i measures the contribution of that row to the fluctuations of the stopped sum. Its running total is the quantity tracked through the covariance calculation in Proposition 5.16.",
-      "proof": "Square the normalized stopped increment and average over a fresh draw of row i with the other coordinates fixed. For an adapted process with a predictable inclusion rule the fresh mean is zero, so the second moment equals the conditional variance."
+      "description": "The predictable variance at step i measures the contribution of that row to the fluctuations of the stopped sum. Its running total is the quantity tracked through the covariance calculation in Proposition 8.3 of the companion paper.",
+      "proof": "Square the normalized stopped increment and average over a fresh draw of row i with the other coordinates fixed. For an adapted process with a predictable inclusion rule the fresh mean is zero, so the second moment equals the conditional variance.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.Adapted.row",
       "file": "Ellipsoid/CLT/loss_row.lean",
       "title": "A martingale array from independent rows",
       "kind": "Definition",
-      "description": "An adapted process on independent Gaussian rows and a predictable inclusion rule give a row of the martingale array in Lemma 7.1. One supplies the number of steps and a deterministic bound on cumulative predictable variance.",
-      "proof": "The construction uses the stopped increments and their fresh second moments. To verify the cancellation identities, replace the current row by an independent draw. The earlier partial sum is unchanged, as is the cumulative variance including the current step. The test function is therefore fixed during the fresh integral. Centering and the definition of variance make both terms integrate to zero."
+      "description": "An adapted process on independent Gaussian rows and a predictable inclusion rule give a row of the martingale array in Lemma 8.4 of the companion paper. One supplies the number of steps and a deterministic bound on cumulative predictable variance.",
+      "proof": "The construction uses the stopped increments and their fresh second moments. To verify the cancellation identities, replace the current row by an independent draw. The earlier partial sum is unchanged, as is the cumulative variance including the current step. The test function is therefore fixed during the fresh integral. Centering and the definition of variance make both terms integrate to zero.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.fresh_third",
@@ -947,7 +995,8 @@
       "title": "A third moment on the width band",
       "kind": "Proof step",
       "description": "In the critical window, whenever the current dimension is in the width band, the fresh third absolute moment of one minus the next dimension loss is at most (log d)^20 for large d. The bound is uniform in the step and the old sample.",
-      "proof": "The width estimate gives a deterministic lower bound on the current statistical dimension. At that size the level-four ray tail bound applies. Feed it into the single-cone third moment estimate, which controls the finite ray integral and charges the remaining loss to rays still descending at the cutoff. Dividing by d³ later makes this logarithmic growth affordable."
+      "proof": "The width estimate gives a deterministic lower bound on the current statistical dimension. At that size the level-four ray tail bound applies. Feed it into the single-cone third moment estimate, which controls the finite ray integral and charges the remaining loss to rays still descending at the cutoff. Dividing by d³ later makes this logarithmic growth affordable.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.stopped_errors",
@@ -955,7 +1004,8 @@
       "title": "Vanishing errors in the martingale expansion",
       "kind": "Proof step",
       "description": "For an adapted inclusion rule confined to the width band, both Taylor errors in the martingale CLT vanish. These are the sum of the third absolute moments of normalized increments and the sum of the second moments of their predictable variances.",
-      "proof": "Refresh one row inside each integral to apply the conditional moment bounds. Each third moment is at most 16(log d)^20/d³, and each predictable variance is at most 17(log d)^20/d². Square the latter bound before summing. Since the number of first-block rows divided by d² tends to 1/4, both sums go to zero."
+      "proof": "Refresh one row inside each integral to apply the conditional moment bounds. Each third moment is at most 16(log d)^20/d³, and each predictable variance is at most 17(log d)^20/d². Square the latter bound before summing. Since the number of first-block rows divided by d² tends to 1/4, both sums go to zero.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.lossEvent",
@@ -963,40 +1013,67 @@
       "title": "When a centered loss is included",
       "kind": "Definition",
       "description": "A centered loss is included only while the process remains in the width band and the cumulative predictable variance through the proposed step is at most four. This gives the deterministic variance bound required by the martingale CLT.",
-      "proof": "Intersect the event of surviving the width check with the event that the next value of the variance sum is at most four. Both are known before the new row is drawn. The sum is nondecreasing and its terminal limit is strictly below four, making the extra cutoff asymptotically harmless."
+      "proof": "Intersect the event of surviving the width check with the event that the next value of the variance sum is at most four. Both are known before the new row is drawn. The sum is nondecreasing and its terminal limit is strictly below four, making the extra cutoff asymptotically harmless.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.centered_loss_CLT",
       "file": "Ellipsoid/CLT/loss_limit.lean",
-      "title": "Lemma 7.1 for the ellipsoid losses",
+      "title": "The centered losses at level four",
       "kind": "Proof step",
-      "description": "For critical sample sizes, the sum of the stopped level-four losses, centered as predicted minus realized and divided by d, converges in law to N(0,σ²). This identifies the random part of the first-block surplus.",
-      "proof": "Apply the scalar martingale CLT to the row built from the width and variance checks. Its two Taylor errors vanish by the stopped moment estimates. If the width-stopped variance sum finishes at most four, it agrees exactly with the doubly stopped sum. Otherwise it is separated from σ² by a fixed gap. Convergence of the width-stopped variance makes either source of discrepancy negligible."
+      "description": "In the critical window, Lemma 8.4 of the companion paper predicts that the sum of the stopped level-four losses, centered as predicted minus realized and divided by d, converges in law to N(0,σ²). This identifies the random part of the first-block surplus.",
+      "proof": "Apply the scalar martingale CLT to the row built from the width and variance checks. Its two Taylor errors vanish by the stopped moment estimates. If the width-stopped variance sum finishes at most four, it agrees exactly with the doubly stopped sum. Otherwise it is separated from σ² by a fixed gap. Convergence of the width-stopped variance makes either source of discrepancy negligible.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_of_centered_losses",
       "file": "Ellipsoid/CLT/loss_limit.lean",
-      "title": "From centered losses to the surplus",
+      "title": "A second proof from centered losses",
       "kind": "Proof step",
-      "description": "The normalized first-block surplus Z_d converges to N(x,σ²) for sample sizes in the critical window. The centered losses supply the variance, while the placement of the window and the accumulated drift determine the mean x.",
-      "proof": "Translate the centered loss sum by x and use continuity of translation to obtain the shifted Gaussian limit. The surplus approximation and the negligible probability of stopping early make the difference from Z_d tend to zero in probability. Compare their characteristic functions at each frequency to transfer convergence even though the underlying sample spaces change with d."
+      "description": "The centered losses also give the limit N(x, σ²) for the first-block surplus. This proof uses the variance calculation and the Gaussian limit for centered losses in Section 8 of the companion paper. The proof of Proposition 1.2 in the main paper follows the projection energy.",
+      "proof": "Translate the centered loss sum by x and use continuity of translation to obtain the shifted Gaussian limit. The surplus approximation and the negligible probability of stopping early make the difference from Z_d tend to zero in probability. Compare their characteristic functions at each frequency to transfer convergence even though the underlying sample spaces change with d.",
+      "additional": true
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.subquadraticEnergy_of_step",
+      "file": "Ellipsoid/CLT/pilot_law.lean",
+      "title": "The terminal energy is small compared with d²",
+      "kind": "Proof step",
+      "description": "At the reserve let Q be the projection energy, with both the rows and the probe random. The energy recursion gives tightness of (Q − r)/d, where r is the number of reserved rows. In particular Q/d² tends to zero in probability.",
+      "proof": "Weight the characteristic function at each step to cancel the predicted multiplier. The weights have modulus at most one, so the stopped errors telescope to o(1). Early stopping has vanishing probability. Removing the terminal weight gives a Gaussian limit for (Q − r)/d. Since r = o(d²), tightness gives the claim."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.pilotEnergyConcentration_of_step",
+      "file": "Ellipsoid/CLT/pilot_law.lean",
+      "title": "Replacing the probe by its conditional mean",
+      "kind": "Proof step",
+      "description": "At the end of the first block the difference between the projection energy Q and the statistical dimension D is o_P(d). This lets us transfer the characteristic function estimate to the random variable defined by the rows alone.",
+      "proof": "Given the rows, Gaussian Poincaré bounds the variance of Q by a constant times D. When D ≤ ηd², Chebyshev bounds the chance of an error above εd by a constant times η/ε². When D > ηd², the same variance bound makes Q > ηd²/2 likely. The latter event has vanishing probability by the energy estimate. Let η tend to zero."
+    },
+    {
+      "name": "EllipsoidFitting.CriticalCLT.pilotChar_limit",
+      "file": "Ellipsoid/CLT/pilot_law.lean",
+      "title": "Characteristic function at the reserve",
+      "kind": "Proof step",
+      "description": "The characteristic function of the surplus tends to exp(itx − σ²t²/2). This is the limit in the proof of Proposition 1.2 after equation (18).",
+      "proof": "The weighted characteristic function tends to the initial Gaussian transform with variance σ² + 1/2. Replacing the energy by its conditional mean changes the transform by o(1). With the reserve subtracted, the terminal weight tends to exp(−t²/4 − itx). Dividing by this nonzero factor leaves variance σ² and mean x."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.surplus_CLT_of_energy",
       "file": "Ellipsoid/CLT/pilot_law.lean",
-      "title": "Alternative proof of the surplus limit",
+      "title": "Weak convergence from the energy recursion",
       "kind": "Proof step",
-      "description": "This alternative route to Proposition 1.2 uses a limit law for the initial projection energy and a stopped estimate for its characteristic function after each cut. Given those two inputs and the critical scaling, the surplus on the sample rows converges to the Gaussian with the prescribed displacement and variance σ².",
-      "proof": "The energy recursion gives the limiting characteristic function at each fixed frequency. The terminal comparison integrates out the independent probe, replacing its energy by the conditional mean that defines the statistical dimension. Identify the resulting transform with that of the measurable surplus random variable and apply the characteristic function criterion for convergence in law.",
-      "additional": true
+      "description": "The law of the initial energy and the summed errors in Lemma 5.14 suffice for Proposition 1.2. Under the critical scaling, the surplus computed from the exposed rows converges in distribution to N(x, σ²).",
+      "proof": "The limiting characteristic function is exp(itx − σ²t²/2). Once the probe has been removed this is a limit for the measurable surplus on the row sample alone. Apply Lévy’s continuity theorem."
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.predictable_variance",
       "file": "Ellipsoid/CLT/covariance_pilot.lean",
       "title": "The diagonal variance limit at level four",
       "kind": "Proof step",
-      "description": "For the level-four process stopped at the width band, the sum of predictable variances of the normalized centered losses tends in probability to σ² = 4/π² − 1/4. This computes the variance input of the martingale CLT from Proposition 5.16.",
-      "proof": "The diagonal covariance estimate at time zero gives initial probe variance σ² + 1/2 after scaling by d². At the reserve the residual probe variance vanishes, and the drift of two units per cut removes 1/2 on this scale. Compare the accumulated variance first with the initial probe variance minus 1/2 and then with σ², giving each comparison half the tolerance."
+      "description": "For the level-four process stopped at the width band, the sum of predictable variances of the normalized centered losses tends in probability to σ² = 4/π² − 1/4. This computes the variance input of the martingale CLT from Proposition 8.3 of the companion paper.",
+      "proof": "The diagonal covariance estimate at time zero gives initial probe variance σ² + 1/2 after scaling by d². At the reserve the residual probe variance vanishes, and the drift of two units per cut removes 1/2 on this scale. Compare the accumulated variance first with the initial probe variance minus 1/2 and then with σ², giving each comparison half the tolerance.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Level.Shift.perturbation_transport",
@@ -1046,9 +1123,9 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.loss_covariance_uniform",
       "file": "Ellipsoid/CLT/covariance_product.lean",
-      "title": "The product of two losses (5.4)",
+      "title": "Covariance of two losses",
       "kind": "Proof step",
-      "description": "For two systems cut by the same row, the covariance of the realized energy losses differs from 2q² by a quantity tending to zero uniformly over all probe correlations c in [0, 1]. Here q is the normalized expected projection overlap at c. The result assumes vanishing regularity parameter and mean-square loss approximation errors in each system separately.",
+      "description": "Equation (8.4) of the companion paper compares two systems cut by the same row. For these systems, the covariance of the realized energy losses differs from 2q² by a quantity tending to zero uniformly over all probe correlations c in [0, 1]. Here q is the normalized expected projection overlap at c. The result assumes vanishing regularity parameter and mean-square loss approximation errors in each system separately.",
       "proof": "Choose a single tolerance equal to the square root of the sum of the two marginal squared errors. Its square dominates either error, and the tolerance tends to zero. The finite covariance bound then tends to zero with the regularity parameter. Since neither input depends on c, the same dimension threshold works for every correlation, including the endpoints.",
       "additional": true
     },
@@ -1082,9 +1159,9 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.mixed_uniform",
       "file": "Ellipsoid/CLT/covariance_local.lean",
-      "title": "Pairing a loss with an old energy (17)",
+      "title": "Pairing a loss with an old energy",
       "kind": "Proof step",
-      "description": "For two sequences of cones in the common interior, the expectation of the first loss times the second centered old energy is 2bq + o(1), uniformly for probe correlations c in [0, 1]. Here b = c√(D_j/D_i) and q is the normalized projection overlap. The hypotheses supply regularity, positive lower bounds on the two radii, local ray approximations, translated estimates and escape bounds.",
+      "description": "Equation (8.5) of the companion paper concerns two sequences of cones in the common interior. In this regime, the expectation of the first loss times the second centered old energy is 2bq + o(1), uniformly for probe correlations c in [0, 1]. Here b = c√(D_j/D_i) and q is the normalized projection overlap. The hypotheses supply regularity, positive lower bounds on the two radii, local ray approximations, translated estimates and escape bounds.",
       "proof": "First choose a fixed interval [0,R] long enough to control the ray tail and the moment remainder. With R fixed, the cutoff eventually exceeds R and the approximation errors on that interval vanish uniformly in c. The translated and missed-ray errors also vanish. Apply the finite bound after the b²/2 terms have canceled, allocating one fifth of the tolerance to each of the five contributions.",
       "additional": true
     },
@@ -1093,7 +1170,7 @@
       "file": "Ellipsoid/CLT/covariance_mixed.lean",
       "title": "Cancellation before taking the limit",
       "kind": "Proof step",
-      "description": "This is the finite error estimate behind Lemma 5.15. For two regular cones with radii at least p > 0, fix 0 < R ≤ T and assume the translated estimate and escape bounds at cutoff T. The error in the mixed pairing relative to 2bq is controlled by five explicit terms, where b is the correlation times the radius ratio and q the normalized overlap.",
+      "description": "This is the finite error estimate behind Lemma 8.2 of the companion paper. For two regular cones with radii at least p > 0, fix 0 < R ≤ T and assume the translated estimate and escape bounds at cutoff T. The error in the mixed pairing relative to 2bq is controlled by five explicit terms, where b is the correlation times the radius ratio and q the normalized overlap.",
       "proof": "Split the pairing into translated, original and missed contributions. The translated part gives b²/2 up to its window error. Restrict the original integral to [0,R], charging the intervening tail up to T. Comparing the two local factors with their quadratic models and evaluating their moments gives 2bq − b²/2 with two more errors. The opposite quadratic terms cancel exactly. The missed contribution costs at most 11√(C/d) for cutoff probability at most C/d⁹.",
       "additional": true
     },
@@ -1138,7 +1215,7 @@
       "file": "Ellipsoid/CLT/covariance_radial.lean",
       "title": "Radial regression for symmetric probes",
       "kind": "Proof step",
-      "description": "The radial correction in Lemma 5.15 pairs the centered squared norm of one GOE probe with the centered projection energy of a second probe of correlation c. For a cone of symmetric matrices with statistical dimension D the expectation is exactly 2c²D. This explains the dependence on c² in the mixed covariance.",
+      "description": "The radial correction in Lemma 8.2 of the companion paper pairs the centered squared norm of one GOE probe with the centered projection energy of a second probe of correlation c. For a cone of symmetric matrices with statistical dimension D the expectation is exactly 2c²D. This explains the dependence on c² in the mixed covariance.",
       "proof": "Rotate the independent Gaussian inputs so the second probe is the first coordinate. Conditioning on it multiplies the centered squared norm of the symmetric part by c². The projection energy is homogeneous of degree two, so its pairing with its own centered squared probe norm is 2D. Subtracting D from the energy changes nothing because the radial factor has mean zero.",
       "additional": true
     },
@@ -1190,9 +1267,9 @@
     {
       "name": "EllipsoidFitting.CriticalCLT.Covariance.drift_of_rays",
       "file": "Ellipsoid/CLT/covariance_transport.lean",
-      "title": "Equation (18) from separate estimates for each cone",
+      "title": "The covariance drift from estimates for each cone",
       "kind": "Proof step",
-      "description": "Choose one active step in each dimension along two histories using the same fresh row. If each current cone satisfies the individual ray and moment estimates with radius bounded below, the conditional drift of the normalized covariance process, multiplied by d², is 2q² − 2cq(p₂/p₁ + p₁/p₂) + o(1). Here q is the normalized projection overlap, pᵢ are the cone radii and the error is uniform in c ∈ [0, 1].",
+      "description": "For equation (8.6) of the companion paper, choose one active step in each dimension along two histories using the same fresh row. If each current cone satisfies the individual ray and moment estimates with radius bounded below, the conditional drift of the normalized covariance process, multiplied by d², is 2q² − 2cq(p₂/p₁ + p₁/p₂) + o(1). Here q is the normalized projection overlap, pᵢ are the cone radii and the error is uniform in c ∈ [0, 1].",
       "proof": "At an active step, resampling the next row leaves both old cones and their prescribed levels unchanged. The finite drift estimate then bounds the absolute error by the local errors in the loss covariance and the two mixed pairings. Apply the uniform estimate obtained from the individual hypotheses to make their sum smaller than any chosen tolerance.",
       "additional": true
     },
@@ -1210,7 +1287,7 @@
       "file": "Ellipsoid/CLT/covariance_inputs.lean",
       "title": "What each system must supply",
       "kind": "Definition",
-      "description": "SingleInputs collects the hypotheses on one sequence of cones and levels used for the interior drift in Proposition 5.16. It records regularity and a lower bound p on √D/d, a quadratic line approximation with derivative, a bounded fourth loss moment and the ray estimates through a growing cutoff. The choices can be made before selecting the other system.",
+      "description": "SingleInputs collects the hypotheses on one sequence of cones and levels used for the interior drift in Proposition 8.3 of the companion paper. It records regularity and a lower bound p on √D/d, a quadratic line approximation with derivative, a bounded fourth loss moment and the ray estimates through a growing cutoff. The choices can be made before selecting the other system.",
       "proof": "Each sequence supplies its own cutoff T, ray expansion error e and tail error δ. The cutoff tends to infinity while e, δ and |δ|(T + T³) tend to zero. The last condition controls the accumulated tail estimate. Storing the estimates for each cone separately allows a pair to use different cutoffs and exceptional sets in the two mixed covariances.",
       "additional": true
     },
@@ -1220,7 +1297,7 @@
       "title": "Combining the three covariance estimates",
       "kind": "Proof step",
       "description": "The single-cut drift contains a loss covariance and two mixed covariances, each pairing a loss with the other cone’s old energy. Under the interior regularity bounds, vanishing L² loss errors and ray estimates in both orders, the sum of their absolute approximation errors tends to zero uniformly over all probe correlations c ∈ [0, 1].",
-      "proof": "Give one third of the tolerance to the loss covariance estimate and one third to each application of Lemma 5.15. Swapping the correlated Gaussian probes identifies the right mixed covariance with the left one in the reversed order. The normalized overlap is unchanged by this swap. All three estimates then hold for every c once d is sufficiently large.",
+      "proof": "Give one third of the tolerance to the loss covariance estimate and one third to each application of Lemma 8.2 of the companion paper. Swapping the correlated Gaussian probes identifies the right mixed covariance with the left one in the reversed order. The normalized overlap is unchanged by this swap. All three estimates then hold for every c once d is sufficiently large.",
       "additional": true
     },
     {
@@ -1229,15 +1306,17 @@
       "title": "Probe covariance and the accumulated row covariance",
       "kind": "Definition",
       "description": "Follow two cones through the same rows. After k cuts, Uₖ(c) adds the covariance of their remaining projection energies at probe correlation c to the predictable covariance already accumulated by their dimension losses, then divides by d². At c = 0 the probes are independent, so Uₖ(0) isolates the accumulated row covariance on this scale.",
-      "proof": "The definition evaluates the two current cones on the observed history. For each earlier active step, it averages both dimension losses against the same fresh row to form a conditional covariance. The sum of these covariances compensates for the change in the conditional means of the probe energies, giving a simple expression for the drift of U."
+      "proof": "The definition evaluates the two current cones on the observed history. For each earlier active step, it averages both dimension losses against the same fresh row to form a conditional covariance. The sum of these covariances compensates for the change in the conditional means of the probe energies, giving a simple expression for the drift of U.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.four_bracket",
       "file": "Ellipsoid/CLT/covariance_four.lean",
       "title": "The diagonal bracket at level four",
       "kind": "Proof step",
-      "description": "When both histories use level 4, the predictable covariance in Proposition 5.16 becomes the variance accumulated by the stopped centered losses in the first block. After division by d² the two definitions agree exactly at every cut index through the sample, including on paths that have left the width band.",
-      "proof": "Distribute division by d² across the sum and compare one term at a time. On an active row, the covariance of its dimension loss with itself is the same as the second moment of the centered loss. Dividing that loss by d accounts for the factor d² in the variance. Outside the band both terms vanish."
+      "description": "When both histories use level 4, the predictable covariance in Proposition 8.3 of the companion paper becomes the variance accumulated by the stopped centered losses in the first block. After division by d² the two definitions agree exactly at every cut index through the sample, including on paths that have left the width band.",
+      "proof": "Distribute division by d² across the sum and compare one term at a time. On an active row, the covariance of its dimension loss with itself is the same as the second moment of the centered loss. Dividing that loss by d accounts for the factor d² in the variance. Outside the band both terms vanish.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.diagonal_transport",
@@ -1245,7 +1324,8 @@
       "title": "Uniform diagonal covariance transport",
       "kind": "Proof step",
       "description": "At level 4, add the normalized remaining probe variance to the predictable variance accumulated by the rows. Uniformly over k through the first block, this sum is σ² + 1/2 − 2k/d² + o_P(1) in the critical sample regime. The deterministic decrease connects the initial probe variance to the variance of the final row fluctuation.",
-      "proof": "At frequency one the real part of the compensated characteristic function is close to the exponential of minus half this sum minus k/d². The Gaussian approximation bounds the error by 800/d at every history. The test stays uniformly near a fixed positive target with high probability. Continuity of the logarithm near that target converts a deviation of the variance sum into an unlikely deviation of the test."
+      "proof": "At frequency one the real part of the compensated characteristic function is close to the exponential of minus half this sum minus k/d². The Gaussian approximation bounds the error by 800/d at every history. The test stays uniformly near a fixed positive target with high probability. Continuity of the logarithm near that target converts a deviation of the variance sum into an unlikely deviation of the test.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.four_variance_limit",
@@ -1253,15 +1333,17 @@
       "title": "The variance formula at the reserve",
       "kind": "Proof step",
       "description": "Let V be the predictable variance accumulated by the normalized losses through the level-four first block, and C₀ the variance of the initial probe energy. At critical sample size, V = C₀/d² − 1/2 + o_P(1). The subtraction is twice the limiting fraction of rows already processed. This identifies the variance available to the martingale central limit theorem.",
-      "proof": "Apply the uniform diagonal estimate at time zero and just before the reserved rows. Subtract the two identities to cancel the common constant. The accumulated variance starts at zero, the remaining normalized probe variance tends to zero, and the number of processed rows divided by d² tends to 1/4. The resulting drop is 2 × 1/4."
+      "proof": "Apply the uniform diagonal estimate at time zero and just before the reserved rows. Subtract the two identities to cancel the common constant. The accumulated variance starts at zero, the remaining normalized probe variance tends to zero, and the number of processed rows divided by d² tends to 1/4. The resulting drop is 2 × 1/4.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.SectionCone.nested_variance",
       "file": "Ellipsoid/CLT/covariance_nested.lean",
       "title": "Variance of a nested energy difference",
       "kind": "Proof step",
-      "description": "Project the same Gaussian probe onto two nested cones M ⊆ K. The variance of the difference between their squared projection norms is at most four times the gap in their statistical dimensions. Thus a small initial dimension gap gives the variance hypothesis required for the comparison of centered losses in Proposition 5.16.",
-      "proof": "Gaussian Poincaré bounds this variance by the expected squared norm of the gradient difference. Each energy has gradient twice its projection. By inclusion, the projection onto M is an admissible competitor for the projection onto K. The projection inequality bounds their squared distance by the difference of their energies. Taking expectations gives the dimension gap."
+      "description": "Project the same Gaussian probe onto two nested cones M ⊆ K. The variance of the difference between their squared projection norms is at most four times the gap in their statistical dimensions. Thus a small initial dimension gap gives the variance hypothesis required for the comparison of centered losses in Proposition 8.3 of the companion paper.",
+      "proof": "Gaussian Poincaré bounds this variance by the expected squared norm of the gradient difference. Each energy has gradient twice its projection. By inclusion, the projection onto M is an admissible competitor for the projection onto K. The projection inequality bounds their squared distance by the difference of their energies. Taking expectations gives the dimension gap.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CovarianceCut.step_eq",
@@ -1277,16 +1359,16 @@
       "file": "Ellipsoid/CLT/covariance_four.lean",
       "title": "The pilot drift as a common cut",
       "kind": "Proof step",
-      "description": "At a level-four step inside the width band, multiplying the conditional drift of the normalized diagonal process by d² gives exactly the common-cut expression of Proposition 5.16. Both inputs are the current cone, the cut levels are 4 and the probe correlation is one.",
+      "description": "At a level-four step inside the width band, multiplying the conditional drift of the normalized diagonal process by d² gives exactly the common-cut expression of Proposition 8.3 of the companion paper. Both inputs are the current cone, the cut levels are 4 and the probe correlation is one.",
       "proof": "Resample the current row while holding the earlier rows fixed. The diagonal increment then consists of the change of the conditional probe variance and the new predictable variance term. Their average is the single-cut expression. Pull the common factor 1/d² outside the fresh-row integral and cancel it using d > 0.",
       "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.Covariance.transport_step",
       "file": "Ellipsoid/CLT/covariance_transport.lean",
-      "title": "Equation (18) with a finite error bound",
+      "title": "A finite error bound for the covariance drift",
       "kind": "Proof step",
-      "description": "At an active common cut, let U be the sum of probe and accumulated row covariance divided by d². Write pᵢ = √Dᵢ/d for the cone radii and q for the normalized overlap at correlation c. The discrepancy between d² times the drift of U and 2q² − 2cq(p₂/p₁ + p₁/p₂) is bounded by the sum of three explicit errors.",
+      "description": "For the drift in equation (8.6) of the companion paper, consider an active common cut. Let U be the sum of probe and accumulated row covariance divided by d². Write pᵢ = √Dᵢ/d for the cone radii and q for the normalized overlap at correlation c. The discrepancy between d² times the drift of U and 2q² − 2cq(p₂/p₁ + p₁/p₂) is bounded by the sum of three explicit errors.",
       "proof": "Hold the old cones and the levels fixed as the next row is redrawn. The increment of the accumulated covariance restores the covariance of the conditional means. Apply the resulting common-cut identity, substitute the estimate for the loss covariance and subtract the estimates for the two mixed terms. The triangle inequality retains the three absolute errors, so the statement is valid at finite d.",
       "additional": true
     },
@@ -1295,7 +1377,7 @@
       "file": "Ellipsoid/CLT/covariance_transport.lean",
       "title": "Uniform drift on an interior interval",
       "kind": "Proof step",
-      "description": "Fix a probe correlation c and an interval of cut indices that may depend on dimension. Suppose the sum of the three local covariance errors has a common upper bound r_d → 0 on every active history there. Then the drift formula in equation (18) is uniformly accurate throughout that interval, including when the lower endpoint skips the first rows.",
+      "description": "Fix a probe correlation c and an interval of cut indices that may depend on dimension. Suppose the sum of the three local covariance errors has a common upper bound r_d → 0 on every active history there. Then the drift formula in equation (8.6) of the companion paper is uniformly accurate throughout that interval, including when the lower endpoint skips the first rows.",
       "proof": "Choose d large enough that r_d is smaller than the desired tolerance and both histories satisfy the cut and adaptedness assumptions. At each eligible index and history the finite drift inequality bounds the discrepancy by the same r_d. This yields a single choice of dimension for the entire interval.",
       "additional": true
     },
@@ -1349,7 +1431,7 @@
       "file": "Ellipsoid/CLT/covariance_pair.lean",
       "title": "Agreement from a dimension gap",
       "kind": "Proof step",
-      "description": "Suppose the two initial cones are nested and their statistical dimensions differ by o(d²). Under the common-cut and tail estimates of Proposition 5.16, with rare stopping and total error o(d²), the centered loss sums at their respective endpoints agree on scale d in probability. This only requires nesting at the start.",
+      "description": "Suppose the two initial cones are nested and their statistical dimensions differ by o(d²). Under the common-cut and tail estimates of Proposition 8.3 of the companion paper, with rare stopping and total error o(d²), the centered loss sums at their respective endpoints agree on scale d in probability. This only requires nesting at the start.",
       "proof": "With a common Gaussian probe, the variance of the initial energy difference is at most four times the dimension gap. After division by d² it tends to zero. Substitute this bound into the general comparison of two histories, keeping each history fixed beyond its own endpoint. The subsequent cuts may use different trace levels.",
       "additional": true
     },
@@ -1395,7 +1477,8 @@
       "title": "Accumulated conditional variance",
       "kind": "Definition",
       "description": "The bracket records how much conditional variance the level-four dimension losses have accumulated through i cuts. The losses are centered and divided by d before squaring, so the bracket already includes the d² normalization. Its terminal value determines the variance in the central limit theorem for the first block.",
-      "proof": "At each step, hold the history fixed and redraw the next row to average the square of the stopped increment. Add these conditional second moments over all earlier steps. Each term is nonnegative, and terms after leaving the width band are zero. Consequently the bracket is nondecreasing and stops growing at exit."
+      "proof": "At each step, hold the history fixed and redraw the next row to average the square of the stopped increment. Add these conditional second moments over all earlier steps. Each term is nonnegative, and terms after leaving the width band are zero. Consequently the bracket is nondecreasing and stops growing at exit.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF",
@@ -1403,7 +1486,8 @@
       "title": "The two probe tests",
       "kind": "Definition",
       "description": "The test at frequency t combines the projection energy still present after ℓ cuts with the predictable variance already accumulated by the rows. It compensates for the expected drop in their sum. At frequencies one and two, the pair of tests will identify the realized variance using only stopped expectations.",
-      "proof": "Take the conditional characteristic function of the centered projection energy divided by d. Multiply it by exp(−t²(V/2 + ℓ/d²)), where V is the bracket of the normalized losses. The term ℓ/d² compensates for the predicted decrease of two per cut in unscaled variance. The multiplier lies in [0, 1], so the test stays bounded in modulus by one."
+      "proof": "Take the conditional characteristic function of the centered projection energy divided by d. Multiply it by exp(−t²(V/2 + ℓ/d²)), where V is the bracket of the normalized losses. The term ℓ/d² compensates for the predicted decrease of two per cut in unscaled variance. The multiplier lies in [0, 1], so the test stays bounded in modulus by one.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.probe_gaussian_bound",
@@ -1411,7 +1495,8 @@
       "title": "Uniform Gaussian approximation of the probe",
       "kind": "Proof step",
       "description": "Fix any closed convex cone in the matrix space, with d > 0. Center its Gaussian projection energy and divide by d. At every frequency u, its characteristic function differs from that of a centered Gaussian with the same variance by at most 800u²/d. Uniformity over cones allows the estimate to be used conditionally at every observed history.",
-      "proof": "Apply the Gaussian interpolation estimate to the centered energy divided by 2d. Its gradient is the projection divided by d. Polarization expresses the overlap of two such gradients using norms of sums and differences. These norms concentrate because projection is nonexpansive. Evaluate the resulting characteristic function inequality at 2u and use that halving the random variable divides its variance by four."
+      "proof": "Apply the Gaussian interpolation estimate to the centered energy divided by 2d. Its gradient is the projection divided by d. Polarization expresses the overlap of two such gradients using norms of sums and differences. These norms concentrate because projection is nonexpansive. Evaluate the resulting characteristic function inequality at 2u and use that halving the random variable divides its variance by four.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_initial",
@@ -1419,7 +1504,8 @@
       "title": "The two initial expectations",
       "kind": "Proof step",
       "description": "Before the first cut, the expected real part of the compensated test tends to exp(−t²(σ² + 1/2)/2) at every fixed frequency t. This gives the common starting value for the two expectations tracked through the first block, independently of the chosen sample size sequence.",
-      "proof": "At time zero the accumulated row variance and the number of processed rows both vanish. The test is therefore the characteristic function of the initial centered projection energy and is constant in the sample. Apply the initial energy limit of Lemma 3.3. The small difference in centering from the capped dimension contributes a phase tending to one. Taking real parts preserves the limit."
+      "proof": "At time zero the accumulated row variance and the number of processed rows both vanish. The test is therefore the characteristic function of the initial centered projection energy and is constant in the sample. Apply the initial energy CLT for the capped cone of Lemma 3.3. The small difference in centering from the capped dimension contributes a phase tending to one. Taking real parts preserves the limit.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.frequency_step",
@@ -1427,7 +1513,8 @@
       "title": "The fresh row and the conditional probe",
       "kind": "Proof step",
       "description": "At an active level-four cut let X be the predictable loss minus the actual loss, divided by d, and v its conditional variance. For t = 1 or 2, the fresh-row average of the new test times exp(itX) is close to the old test times exp(−t²v/2). An explicit bound separates the local comparison and drift errors from a deterministic multiplier error.",
-      "proof": "Redraw the current row. The phase of X cancels the random change in centering of the new probe energy. Factor out the terms known from the old rows and apply the conditional characteristic function estimate for the uncentered energy. The predictable shift contributes the drift error. Comparing the two deterministic row multipliers and using that characteristic functions have modulus at most one gives the remaining bound."
+      "proof": "Redraw the current row. The phase of X cancels the random change in centering of the new probe energy. Factor out the terms known from the old rows and apply the conditional characteristic function estimate for the uncentered energy. The predictable shift contributes the drift error. Comparing the two deterministic row multipliers and using that characteristic functions have modulus at most one gives the remaining bound.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.balance",
@@ -1435,7 +1522,8 @@
       "title": "Controlling the change in the real part",
       "kind": "Proof step",
       "description": "The fresh loss X and the new complex test Z depend on the same row. A comparison for the mean of exp(itX)Z nevertheless controls the change in the expected real part of the test. For a centered X of variance v, bounded tests, small old imaginary part and |t| ≤ 2, the bound separates summable errors, a term proportional to δv and two differences that telescope.",
-      "proof": "For each sign of the real part, subtract weighted squares of the imaginary part and the modulus before linearizing at the old test. The exact quadratic remainders control the dependence between X and the change of test. Centering cancels the linear term in X, and the Gaussian multiplier cancels the variance term. The remaining Taylor errors involve the third absolute moment and v². Combining the two signs bounds the absolute change."
+      "proof": "For each sign of the real part, subtract weighted squares of the imaginary part and the modulus before linearizing at the old test. The exact quadratic remainders control the dependence between X and the change of test. Centering cancels the linear term in X, and the Gaussian multiplier cancels the variance term. The remaining Taylor errors involve the third absolute moment and v². Combining the two signs bounds the absolute change.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_transport",
@@ -1443,7 +1531,8 @@
       "title": "Expectations at any earlier stopping index",
       "kind": "Proof step",
       "description": "At critical sample size, stop at any admissible index no later than the auxiliary width, error and variance cutoffs. For t = 1 and t = 2, the expected real part of the compensated test still tends to exp(−t²(σ² + 1/2)/2), the initial limit. The decision to take a row must be unchanged by redrawing it.",
-      "proof": "Sum the one-step real-part inequalities through the chosen stopping index. The two quadratic differences telescope, and the auxiliary cutoffs bound the accumulated variance and comparison errors. The uniform Gaussian approximation keeps the imaginary part small. First choose the parameter in the inequalities to make the variance contribution small. Then let d grow so the moment, comparison and multiplier errors vanish. This leaves the initial expectation."
+      "proof": "Sum the one-step real-part inequalities through the chosen stopping index. The two quadratic differences telescope, and the auxiliary cutoffs bound the accumulated variance and comparison errors. The uniform Gaussian approximation keeps the imaginary part small. First choose the parameter in the inequalities to make the variance contribution small. Then let d grow so the moment, comparison and multiplier errors vanish. This leaves the initial expectation.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_fourth",
@@ -1451,7 +1540,8 @@
       "title": "The second test determines the fourth moment",
       "kind": "Proof step",
       "description": "Uniformly over sample sizes, observed histories and cut indices, the real part of the compensated test at frequency two differs by o(1) from the fourth power of its real part at frequency one. This converts the expectation of the second test into a fourth moment estimate for the first, even at a random stopping index.",
-      "proof": "Approximate both tests by the Gaussian expression with the current probe variance and the same accumulated bracket. The exponent is proportional to the square of the frequency, so doubling the frequency takes the approximating value to its fourth power. Both real parts have absolute value at most one. Applying the Lipschitz bound for squaring twice therefore multiplies the first approximation error by at most four."
+      "proof": "Approximate both tests by the Gaussian expression with the current probe variance and the same accumulated bracket. The exponent is proportional to the square of the frequency, so doubling the frequency takes the approximating value to its fourth power. Both real parts have absolute value at most one. Applying the Lipschitz bound for squaring twice therefore multiplies the first approximation error by at most four.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.testCF_concentration",
@@ -1459,7 +1549,8 @@
       "title": "Concentration at a stopping index",
       "kind": "Proof step",
       "description": "Suppose the expected real parts of the stopped tests at frequencies one and two tend to c and c⁴, where c = exp(−(σ² + 1/2)/2). Then the real part of the first stopped test converges in probability to c. This supplies concentration at any admissible stopping index for which the two expectations have been established.",
-      "proof": "The real parts are measurable and bounded by one. The second test approximates the fourth power of the first uniformly, so the first test has limiting first and fourth moments c and c⁴. The graph of x⁴ lies strictly above its tangent at c away from that point. The expected gap tends to zero, forcing the probability of every fixed deviation from c to vanish."
+      "proof": "The real parts are measurable and bounded by one. The second test approximates the fourth power of the first uniformly, so the first test has limiting first and fourth moments c and c⁴. The graph of x⁴ lies strictly above its tangent at c away from that point. The expected gap tends to zero, forcing the probability of every fixed deviation from c to vanish.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.terminal_variance",
@@ -1467,7 +1558,8 @@
       "title": "Vanishing probe variance at the reserve",
       "kind": "Proof step",
       "description": "At critical sample size, the conditional variance of the remaining projection energy, scaled by 1/d², tends to zero in probability just before the reserved rows. At that point the row bracket therefore accounts for the full normalized variance in the diagonal process, up to a vanishing error.",
-      "proof": "With high probability the statistical dimension stays inside its width band up to the last step of the first block. The dimension just before that step is o(d²), and the last cut can only decrease it. Gaussian Poincaré bounds the variance of the projection energy by four times the remaining statistical dimension. Any fixed violation for large d therefore requires an earlier exit."
+      "proof": "With high probability the statistical dimension stays inside its width band up to the last step of the first block. The dimension just before that step is o(d²), and the last cut can only decrease it. Gaussian Poincaré bounds the variance of the projection energy by four times the remaining statistical dimension. Any fixed violation for large d therefore requires an earlier exit.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.PilotWidth.halt_rare",
@@ -1475,14 +1567,15 @@
       "title": "The extra stopping rules rarely fire",
       "kind": "Proof step",
       "description": "At critical sample size, assume the real part of the first test at the auxiliary stop concentrates at its positive target. Then the probability of stopping before the end of the first block tends to zero. This allows the bounds proved with extra cutoffs on the accumulated approximation error and predictable variance to apply through the reserve.",
-      "proof": "The width and accumulated error estimates already exclude those two causes of early stopping with high probability. Each variance increment is also less than one with high probability. If the next increment would take the bracket above four, its current value must exceed three. The first test then has modulus at most exp(−3/2), strictly below its target. Concentration at the stopping index rules this out."
+      "proof": "The width and accumulated error estimates already exclude those two causes of early stopping with high probability. Each variance increment is also less than one with high probability. If the next increment would take the bracket above four, its current value must exceed three. The first test then has modulus at most exp(−3/2), strictly below its target. Concentration at the stopping index rules this out.",
+      "additional": true
     },
     {
       "name": "EllipsoidFitting.CriticalCLT.CenteredLoss.System",
       "file": "Ellipsoid/CLT/loss_common.lean",
       "title": "One member of a family of cuts",
       "kind": "Definition",
-      "description": "A system in Lemma 7.1 represents one sequence of cuts in a family sharing leading dimension ρd² and reserve r. It records a first-block length n, the displacement z of the total sample size on scale d, an initial dimension correction b_d, and a martingale array for the centered row losses. The systems can use different trace levels and endpoints.",
+      "description": "A system in Lemma 8.4 of the companion paper represents one sequence of cuts in a family sharing leading dimension ρd² and reserve r. It records a first-block length n, the displacement z of the total sample size on scale d, an initial dimension correction b_d, and a martingale array for the centered row losses. The systems can use different trace levels and endpoints.",
       "proof": "The structure links the dimension process to the array by requiring that, with high probability, d times each centered increment equals the predicted loss minus the actual loss. The predictable losses are 1 + 2cᵢ/d up to errors whose absolute sum is o_P(d), with uniformly bounded coefficients cᵢ. The schedule and initial dimension assumptions fix the order-d terms that remain after telescoping.",
       "additional": true
     },
@@ -1510,7 +1603,7 @@
       "title": "One Gaussian fluctuation for a family of cuts",
       "kind": "Proof step",
       "description": "A family of cut systems with leading dimension ρd² and reserve o(d²) can share one Gaussian fluctuation. Assume every centered sum agrees in probability with a reference sum whose predictable variance tends to v − 2ρ ≥ 0 and whose moment errors vanish. The reference sum converges in law to N(0, v − 2ρ). Each system’s surplus equals its own shift plus this reference sum up to o_P(1).",
-      "proof": "Apply the scalar martingale limit to the reference array. Its error bounds use the sum of expected absolute third powers of the increments and the sum of expected squares of their conditional variances. Then apply the common surplus formula to each system. Proposition 5.16 supplies the variance and agreement hypotheses in the application. For a fixed finite family the individual probability estimates hold simultaneously by a union bound.",
+      "proof": "Apply the scalar martingale limit to the reference array. Its error bounds use the sum of expected absolute third powers of the increments and the sum of expected squares of their conditional variances. Then apply the common surplus formula in equation (8.7) of the companion paper to each system. Proposition 8.3 of the companion paper supplies the variance and agreement hypotheses in the application. For a fixed finite family the individual probability estimates hold simultaneously by a union bound.",
       "additional": true
     }
   ]

@@ -92,7 +92,7 @@ lemma stat_second (hd : 0 < d) (h : Regular r a K)
 
 /-- The fourth moment of every linear combination in a fixed box agrees
 with the Gaussian model up to a uniform error.
-Paper: Section 5.7, equation (5.4). -/
+Paper: Companion Section 8.2, equation (8.4). -/
 theorem joint_fourth (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K) (hy : Regular r b M)
     (hc : c ∈ Icc (0:ℝ) 1) (hs : |s| ≤ 2) (ht : |t| ≤ 2) :
     Integrable (fun p => (s * leftStat a K p + t * rightStat c b M p)^4) (jointLaw d) ∧

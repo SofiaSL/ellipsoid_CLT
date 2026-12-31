@@ -59,7 +59,7 @@ lemma Checkpoint.bounds (τ : Checkpoint d n) (v : Sample d n) :
 /-- The real part of the first stopped test function converges in probability
 to its initial limit. Only its expectation and that of the second test need
 to be transported along the cuts.
-Paper: Proposition 5.16 (diagonal variance). -/
+Paper: Companion Proposition 8.3 (diagonal variance). -/
 theorem testCF_concentration (τ : ∀ d, Checkpoint d (m d))
     (h : ∀ t : ℝ, t = 1 ∨ t = 2 →
       Tendsto (fun d => ∫ v, (testCF t ((τ d).time v) v).re ∂pilotLawMeasure d (m d))

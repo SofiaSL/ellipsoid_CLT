@@ -40,7 +40,7 @@ private lemma floor_scale {ρ : ℝ} (hρ : 0 ≤ ρ) :
 
 /-- Replacing the first-block length by the common deterministic horizon
 changes the normalized drift by a uniformly vanishing amount.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 theorem common_schedule {ρ z : ℝ} (hρ : 0 ≤ ρ) {n r : ℕ → ℕ}
     (hr : Tendsto (fun d => (r d : ℝ) / (d : ℝ)^2) atTop (𝓝 0))
     (hn : Tendsto (fun d => ((n d : ℝ) + r d - ρ * (d : ℝ)^2) / d) atTop (𝓝 z))

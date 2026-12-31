@@ -13,7 +13,7 @@ See the [proof map](https://sofia.lc/blog/ellipsoid_blueprint/) for the main ste
 
 ## CLT proof
 
-449 modules and 74,722 source lines.
+449 modules and 74,728 source lines.
 
 - [`adaptive`](../Ellipsoid/CLT/adaptive.lean) — From cumulative row comparisons in probability to the stopped pilot CLT
 - [`capped`](../Ellipsoid/CLT/capped.lean) — A restricted fitting event for the critical window

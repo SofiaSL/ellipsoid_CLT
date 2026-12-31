@@ -3,7 +3,7 @@ import Ellipsoid.CLT.covariance_pilot
 /-! # From centered losses to the surplus CLT
 
 On the width band the third moments cost o(1). Stop also before the
-predictable variance exceeds four, so Lemma 7.1 applies at every dimension.
+predictable variance exceeds four, so Companion Lemma 8.4 applies at every dimension.
 The limiting variance lies strictly below the cutoff. The centered sum
 therefore gives the surplus after adding the deterministic drift.
 -/
@@ -19,7 +19,7 @@ variable {d n : ℕ} {m : ℕ → ℕ} {x : ℝ}
 /-! ## A bounded predictable variance -/
 
 /-- Decide whether to include row i before drawing it.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 def lossEvent (i : ℕ) : Set (Sample d n) :=
   inBand i ∩ {v | bracket (i+1) v ≤ 4}
 
@@ -106,9 +106,9 @@ private lemma variance_exit :
   exact .inl ⟨l, hl, hab⟩
 
 include hm in
-/-- Lemma 7.1 applied to the actual dimension losses. The extra variance
+/-- Lemma 8.4 applied to the actual dimension losses. The extra variance
 cutoff leaves the normalized sum unchanged with probability tending to one.
-Paper: Section 7, proof of Proposition 1.2. -/
+Paper: Companion Section 8.5. -/
 theorem centered_loss_CLT :
     TendstoInDistribution
       (fun d => total (stoppedX offset lossEvent) (pilotCount d (m d)))
@@ -160,7 +160,7 @@ private lemma comparison {Ω : ℕ → Type*} [∀ d, MeasurableSpace (Ω d)]
 include hm in
 /-- Restore the drift and discard the exceptional histories. This identifies
 the law of the surplus, with the same displacement as the fitting window.
-Paper: Proposition 1.2, Section 7. -/
+Paper: Proposition 1.2 (via Companion Section 8.5). -/
 theorem surplus_of_centered_losses :
     TendstoInDistribution (fun d => pilotSurplusRV (d := d) (m := m d))
       atTop id (fun d => pilotLawMeasure d (m d)) (gaussianReal x sigmaSq.toNNReal) := by

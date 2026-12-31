@@ -289,7 +289,7 @@ private lemma mean_change (τ : Checkpoint d n) (hd : 0 < d) (hδ : 0 < δ) (hδ
 
 /-- For each of the two frequencies, the expected test at any earlier stop tends
 to the characteristic function of the initial centered projection energy.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem testCF_transport (τ : ∀ d, Checkpoint d (m d))
     (hm : CriticalScale m x) (t : ℝ) (ht : t = 1 ∨ t = 2) :
     Tendsto (fun d => ∫ v, (testCF t ((τ d).time v) v).re ∂pilotLawMeasure d (m d)) atTop

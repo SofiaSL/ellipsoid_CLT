@@ -4,7 +4,7 @@ import Ellipsoid.CLT.width_stop
 /-! # Centering the losses on an exposed Gaussian sample
 
 Refresh one equation while fixing the other rows. This computes the predictable
-mean and variance, and proves both conditional identities of Lemma 7.1 against
+mean and variance, and proves both conditional identities of Lemma 8.4 against
 functions of the preceding increments and the current predictable variance.
 -/
 
@@ -23,12 +23,12 @@ def drift (U : ℕ → (Fin m → Fin d → ℝ) → ℝ) (i : ℕ) :=
   fresh (fun v => U (i+1) v - U i v) i
 
 /-- The sign for a decreasing dimension is predictable loss minus actual loss.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 def stoppedX (U : ℕ → (Fin m → Fin d → ℝ) → ℝ) (A : ℕ → Set (Fin m → Fin d → ℝ)) (i : ℕ) :=
   (A i).indicator (fun v => (U (i+1) v - U i v - drift U i v) / d)
 
 /-- Predictable variance of the stopped centered loss.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 def stoppedV (U : ℕ → (Fin m → Fin d → ℝ) → ℝ) (A : ℕ → Set (Fin m → Fin d → ℝ)) (i : ℕ) :=
   fresh (fun v => stoppedX U A i v ^ 2) i
 
@@ -250,7 +250,7 @@ lemma integral_linear (i : Fin m) (f : (Fin m → Fin d → ℝ) → ℂ) (hf : 
 /-- Refreshing a single row leaves the test function unchanged. The mean
 and centered second moment then vanish under the fresh integral, so these
 increments form a row of the array in the martingale limit.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 def row (h : Adapted U A) (hn : n ≤ m) (hb : ∀ i ≤ n, ∀ v, total (stoppedV U A) i v ≤ B) :
     Row (pilotLawMeasure d m) n B where
   X := stoppedX U A

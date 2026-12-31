@@ -62,7 +62,7 @@ variable (hm : CriticalScale m x)
 include hm h in
 /-- The additional stopping rules have vanishing probability of firing.
 The width rule and accumulated errors are controlled independently.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem halt_rare :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | haltAt v < pilotCount d (m d)}) atTop (𝓝 0) := by

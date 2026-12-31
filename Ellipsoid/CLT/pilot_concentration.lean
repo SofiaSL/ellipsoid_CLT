@@ -212,7 +212,7 @@ private theorem joint_probe_bound {A B : Type*} [MeasurableSpace A] [MeasurableS
 
 /-- Subquadratic joint probe energy and the conditional variance bound imply that the
 energy and its conditional mean agree up to a term negligible on the scale d.
-Paper: Proposition 1.2 (alternative proof). -/
+Paper: Proposition 1.2. -/
 theorem pilotEnergyConcentration_of_variance {m : ℕ → ℕ} (h : SubquadraticEnergy m)
     (hv : ∀ (d : ℕ) (v : Fin (m d) → Fin d → ℝ),
       Integrable (fun z : RowNoise d =>
@@ -289,7 +289,7 @@ private theorem phase_expectations_bound {Ω : Type*} [MeasurableSpace Ω] (μ :
 
 /-- The Gaussian average over the objective may be taken before exponentiating the
 pilot energy if the fluctuations about that average vanish on scale d.
-Paper: Proposition 1.2 (alternative proof). -/
+Paper: Proposition 1.2. -/
 theorem PilotEnergyConcentration.phase {m : ℕ → ℕ} (h : PilotEnergyConcentration m) (u : ℝ) :
     Tendsto (fun d =>
       (∫ v, (∫ z : RowNoise d,

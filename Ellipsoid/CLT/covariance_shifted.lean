@@ -182,7 +182,7 @@ private lemma denominator_error {x y w q D σ : ℝ} (hd : 0 < D) (hq : D / 2 �
 
 /-- On the symmetric radial window, Gaussian Poincaré and Cauchy–Schwarz
 bound the cost of replacing the energy denominator by the dimension.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem shifted_pair_window (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
     (K M : SectionCone (MatE d)) (hK : 0 < K.dimension)
     (hM : ∀ X ∈ M, (toMat X).IsHermitian)

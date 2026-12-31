@@ -58,7 +58,7 @@ private lemma fourth_bound {Ω : Type*} [MeasurableSpace Ω]
     mul_comm (μ.real B)] using h
 
 /-- The two frequencies identify the realized variance in probability.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem fourth_concentration {Ω : ℕ → Type*} [∀ d, MeasurableSpace (Ω d)]
     (μ : ∀ d, Measure (Ω d)) [∀ d, IsProbabilityMeasure (μ d)]
     (R S : ∀ d, Ω d → ℝ) {c : ℝ} (hc : 0 < c)

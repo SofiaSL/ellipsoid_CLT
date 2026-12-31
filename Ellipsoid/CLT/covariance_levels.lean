@@ -89,7 +89,7 @@ private lemma centered_identity (a : ℝ) (j : ℕ) (v : Sample d n)
 
 /-- Telescoping the two centered sums leaves the coupled process and the
 two errors in replacing predictable drift by deterministic bias.
-Paper: Proposition 5.16, two systems. -/
+Paper: Companion Proposition 8.3, two systems. -/
 private lemma centered_difference (a : ℝ) (j : ℕ) (v : Sample d n)
     (A B : ℕ → Set (Sample d n)) (ha : ∀ l < j, v ∈ A l) (hb : ∀ l < j, v ∈ B l) :
     total (stoppedX (levelOffset a) A) j v - total (stoppedX (levelOffset 4) B) j v =
@@ -105,7 +105,7 @@ private lemma centered_difference (a : ℝ) (j : ℕ) (v : Sample d n)
 /-- The two systems can use different stopping rules as long as both
 reach the reserve on regular paths. All probabilities use the original
 joint sample of rows.
-Paper: Proposition 5.16, two fixed levels. -/
+Paper: Companion Proposition 8.3, two fixed levels. -/
 theorem centered_loss_agreement_of_routine (hm : CriticalScale m x) (ha : a ∈ Icc (3:ℝ) 5)
     (A B : ∀ d, ℕ → Set (Sample d (m d)))
     (hs : ∀ᶠ d in atTop, ∀ v : Sample d (m d), Routine a v → Routine 4 v →
@@ -152,7 +152,7 @@ theorem centered_loss_agreement_of_routine (hm : CriticalScale m x) (ha : a ∈ 
     (add_le_add hc ((da v hva).trans he))) ((d4 v hv4).trans he))).trans_lt hη')
 
 /-- The normalized centered sums at levels `a` and four agree in probability.
-Paper: Proposition 5.16, two fixed levels. -/
+Paper: Companion Proposition 8.3, two fixed levels. -/
 theorem centered_loss_agreement (hm : CriticalScale m x) (ha : a ∈ Icc (3:ℝ) 5)
     (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real {v |
@@ -167,7 +167,7 @@ private lemma routine_inBand {v : Sample d n} (h : Routine a v) {l : ℕ}
 
 /-- Agreement persists when each system stops at its own first exit
 from the width band.
-Paper: Proposition 5.16, two fixed levels. -/
+Paper: Companion Proposition 8.3, two fixed levels. -/
 theorem centered_loss_agreement_stopped (hm : CriticalScale m x) (ha : a ∈ Icc (3:ℝ) 5)
     (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real {v |

@@ -198,7 +198,7 @@ theorem pilotStep_of_total {m : ℕ → ℕ}
 
 /-- Compare the rank-one cut and the Gaussian cut on the same pilot
 cone. This estimate need only hold in probability over the original data.
-Paper: Proposition 1.2 (alternative proof by characteristic functions). -/
+Paper: Lemma 5.14. -/
 def CumulativeComparison (m : ℕ → ℕ) : Prop :=
   ∀ u ε : ℝ, 0 < ε → Tendsto (fun d => (pilotLawMeasure d (m d)).real
     {v | ε < ∑ l ∈ Finset.range (pilotCount d (m d)),

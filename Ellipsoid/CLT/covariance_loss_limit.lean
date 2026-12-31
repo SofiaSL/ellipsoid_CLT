@@ -91,7 +91,7 @@ private lemma pointwise (hp : 0 < p) (hk : p ≤ radius K) (hR : 0 < R) (hn : 1 
 
 /-- The error on the finite interval, the moment tails and the missed
 rays each contribute separately to the mean square.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 theorem lossError_le (hd : 0 < d) (hr : r ≤ 1) (hreg : Regular r a K)
     (hp : 0 < p) (hk : p ≤ radius K) (hR : 0 < R) (hn : 1 ≤ p*R)
     (h4 : (∫ z, leftLoss a K z ^ 4 ∂jointLaw d) ≤ B)
@@ -138,7 +138,7 @@ private lemma tail_limit {u p : ℝ} (hu : 0 < u) (hp : 0 < p) (B : ℝ) :
 /-- On each compact interior interval the realized loss converges to
 the square of the normalized statistic in L². A fixed R suffices until
 the final limit, so the compact approximation needs no rate.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 theorem lossError_small {p B C u : ℝ} {r a T δ : ℕ → ℝ} {K : ∀ d, SectionCone (MatE d)}
     (hp : 0 < p) (hr : Tendsto r atTop (𝓝 0))
     (hreg : ∀ᶠ d in atTop, Regular (r d) (a d) (K d))

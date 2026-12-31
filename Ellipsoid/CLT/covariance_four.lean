@@ -66,7 +66,7 @@ private lemma four_bracket_term (hd : 0 < d) (i : Fin n) (v : Sample d n) :
 
 /-- The covariance bracket is the variance bracket of the normalized
 pilot losses after division by d², including paths that exit the band.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem four_bracket (hd : 0 < d) {k : ℕ} (hk : k ≤ n) (v : Sample d n) :
     Covariance.bracketCov four four inBand k v / (d:ℝ)^2 = bracket k v := by
   rw [bracketCov, sum_div, bracket, total]
@@ -89,7 +89,7 @@ private lemma four_change (hd : 0 < d) (i : Fin n) {v : Sample d n}
 
 /-- On active rows, only the next cut enters the fresh expectation.
 The actual history may continue to evolve after leaving the band.
-Paper: Proposition 5.16, covariance identity. -/
+Paper: Companion Proposition 8.3, covariance identity. -/
 theorem four_step (hd : 0 < d) (i : Fin n) {v : Sample d n} (hv : v ∈ inBand i.val) :
     drift (unscaled four four inBand 1) i.val v =
       CovarianceCut.step 1 4 4 (prefixCone v i.val) (prefixCone v i.val) := by
@@ -98,7 +98,7 @@ theorem four_step (hd : 0 < d) (i : Fin n) {v : Sample d n} (hv : v ∈ inBand i
   exact integral_increment (by simp) _ _ _ _
 
 /-- The scaled drift in the normalization of the transport process.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem four_transport_step (hd : 0 < d) (i : Fin n) {v : Sample d n}
     (hv : v ∈ inBand i.val) :
     (d:ℝ)^2 * drift (Covariance.transport four four inBand 1) i.val v =

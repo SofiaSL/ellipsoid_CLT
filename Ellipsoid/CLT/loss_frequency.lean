@@ -129,7 +129,7 @@ private lemma factor_error (t : ℝ) (l : ℕ) (v : Sample d n) :
 
 /-- A fresh row changes the centered probe transform by a multiplier determined
 by its predictable variance. The extra phase is the normalized centered loss.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem frequency_step (hd : 0 < d) (ht : t = 1 ∨ t = 2)
     (v : Sample d n) (i : Fin n) (hi : v ∈ inBand i.val) :
     ‖(∫ g, Complex.exp (↑(t * stoppedX offset inBand i.val (Function.update v i g)) * Complex.I) *

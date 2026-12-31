@@ -19,7 +19,7 @@ open TighterWindow
 
 variable {d : ℕ} {a b c r R T : ℝ} {K M : SectionCone (MatE d)}
 
-/-- The ratio b in (17), with K the cone on which the loss is taken. -/
+/-- The ratio b in (8.5), with K the cone on which the loss is taken. -/
 def ratio (c : ℝ) (K M : SectionCone (MatE d)) := c * radius M / radius K
 
 def modelPair (c a b R : ℝ) (K M : SectionCone (MatE d)) :=
@@ -46,7 +46,7 @@ private lemma cancel_fourth {B q u v e : ℝ} (hu : |u - 3*q| ≤ e) (hv : |v - 
 
 /-- Integrate the model and evaluate its two moments. The sign of the
 quadratic term is opposite to that of the translated contribution.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem model_pair_bound (hd : 0 < d) (hr : r ≤ 1)
     (hx : Regular r a K) (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1) (hR : 0 < R)
     (hi : MemLp (leftStat a K) 6 (jointLaw d)) (hj : MemLp (rightStat c b M) 6 (jointLaw d)) :
@@ -175,7 +175,7 @@ private lemma cost_bound (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K)
 
 /-- The two L² approximations on [0,R] determine the original-ray
 contribution up to a sixth-moment tail and a fourth-moment error.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem original_compact (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K)
     (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1) (hR : 0 < R)
     {p : ℝ} (hp : 0 < p) (hk : p ≤ radius K) (hm : p ≤ radius M) :

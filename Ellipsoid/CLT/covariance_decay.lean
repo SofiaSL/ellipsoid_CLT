@@ -14,7 +14,7 @@ open scoped Topology
 namespace EllipsoidFitting.CriticalCLT.CovarianceCut
 
 /-- Integrated tail bound for the two signs of the original ray.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 def tailIntegral (C u δ R T : ℝ) :=
   ∫ t in Ioc R T, 4*C*(1+t^2)*Real.sqrt (Real.exp (-u*t) + δ^2)
 
@@ -71,7 +71,7 @@ private lemma tail_split {C u δ R T : ℝ} (hC : 0 ≤ C) (hu : 0 < u) (hR : 0 
 
 /-- First take the dimension large with a fixed lower time R, then take
 R large. The upper time T may depend on the dimension.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem tailIntegral_small {C u : ℝ} {T δ : ℕ → ℝ} (hC : 0 ≤ C) (hu : 0 < u)
     (h : Tendsto (fun d => |δ d| * (T d + (T d)^3)) atTop (𝓝 0)) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ R in atTop, ∀ᶠ d in atTop, tailIntegral C u (δ d) R (T d) < ε := by

@@ -47,12 +47,6 @@ run_cmd do
     pending := decl.getUsedConstantsAsSet.toList ++ pending
   for name in [``ellipsoid_threshold_CLT, ``infinite_threshold_CLT, ``map_infiniteLastFit,
       ``tail_infiniteLastFit, ``fitting_window, ``fit_limit_of_pilot, ``surplus_CLT,
-      ``PilotWidth.surplus_of_centered_losses, ``PilotWidth.surplus_approximation,
-      ``PilotWidth.loss_drift, ``PilotWidth.centered_loss_CLT, ``PilotWidth.predictable_variance,
-      ``PilotWidth.four_variance_limit, ``PilotWidth.diagonal_transport,
-      ``PilotWidth.four_bracket, ``PilotWidth.terminal_variance, ``SectionCone.nested_variance,
-      ``PilotWidth.testCF_transport, ``PilotWidth.testCF_concentration, ``PilotWidth.stopped_errors,
-      ``CenteredLoss.gaussian_limit, ``CenteredLoss.Row.compensated, ``CenteredLoss.Adapted.row,
       ``pilotCompletion, ``pilotExclusion, ``Offset.ScoreTest.excludes,
       ``Separator.Soft.common_weight_bound, ``AngularCoefficient.gaussian_mean_eq,
       ``AngularCoefficient.gaussian_mean_eq_drift,
@@ -65,14 +59,22 @@ run_cmd do
       ``Separator.Light.tests_width, ``Separator.Light.frozen_bound, ``Separator.Light.condition_bound,
       ``Separator.Light.certify, ``Separator.Light.uniform, ``Separator.marginEstimate,
       ``Separator.Soft.smooth_comparison, ``Separator.Soft.game_derivatives, ``Separator.Soft.pay_rows,
-      ``Level.Joint.close, ``Spectral.binMean_jensen, ``Spectral.support_fine,
+      ``Level.Joint.transport, ``Spectral.binMean_jensen, ``Spectral.support_fine,
       ``Offset.Score.drift_cost_all_sizes] do
     unless visited.contains name do throwError "CLT proof does not use {name}"
-  for name in [``surplus_CLT_of_energy, ``pilotChar_limit, ``pilotStep] do
+  -- These limits and covariance estimates belong to the supplementary argument.
+  -- They remain subject to the axiom check above.
+  for name in [``PilotWidth.surplus_of_centered_losses, ``PilotWidth.centered_loss_CLT,
+      ``PilotWidth.predictable_variance, ``PilotWidth.diagonal_transport, ``Covariance.transport,
+      ``CenteredLoss.gaussian_limit, ``CenteredLoss.joint_gaussian_limit] do
     if visited.contains name then
-      throwError "Section 7 unexpectedly uses the alternative energy proof {name}"
+      throwError "CLT proof unexpectedly uses the companion centered-loss argument {name}"
   -- Each branch must use the common theorem. Merely importing it is insufficient.
   for (roots, shared) in [
+      ([``surplus_CLT], [``surplus_CLT_of_energy, ``initialEnergyCLT, ``pilotStep, ``pilotChar_limit,
+        ``pilotEnergyConcentration_of_step, ``PilotWidth.pilotStep_of_truncation]),
+      ([``Level.Joint.coupling], [``Level.Joint.spread_second, ``Level.Joint.second, ``Level.Joint.close,
+        ``Level.Joint.midpoint_mem, ``Level.Joint.mixture_gap]),
       ([``lastSeparator_of_not_cappedFit, ``Separator.exists_normalized], [``separator_after]),
       -- Check each conditional game before the second argument imports
       -- the first via the dual bound and the corrected cone's width.

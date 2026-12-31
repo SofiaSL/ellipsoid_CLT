@@ -26,7 +26,7 @@ variable {d : ℕ} {K M : SectionCone (MatE d)} {a b c r u p R T C δ ε : ℝ}
 /-- The ray expansion on the good probes and the exceptional-probe error.
 The constant absorbs the drift since the old energy is centered. Near
 zero ε may stay bounded. In the interior it tends to zero.
-Paper: Section 5.7, equation (5.3). -/
+Paper: Companion Section 8.1, equation (8.2). -/
 def RayWindow (c a T ε : ℝ) (K M : SectionCone (MatE d)) : Prop :=
   ∃ (S : Set (MatE d)) (m : ℝ), MeasurableSet S ∧
     (∀ x ∈ S, K.dimension / 2 ≤ K.energy x) ∧
@@ -53,7 +53,7 @@ private lemma window_scale {D x y : ℝ}
   field_simp
 
 /-- The translated contribution after replacing the denominator by Dᵢ.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem shifted_estimate (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
     (hx : Regular r a K) (hy : Regular r b M) (hp : 0 < p)
     (hk : p ≤ radius K) (hT : 0 ≤ T) (he : 0 ≤ ε) (hw : RayWindow c a T ε K M) :
@@ -68,7 +68,7 @@ theorem shifted_estimate (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
 /-! ## Splitting the two rays at a fixed time -/
 
 /-- Tail estimates at the cutoff and along the ray.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 structure RayTails (a T C u δ : ℝ) (K : SectionCone (MatE d)) : Prop where
   cutoff : Level.escapeProbability a K T ≤ C / (d:ℝ)^9
   escape : ∀ t ∈ Ioc 0 T, Level.escapeProbability a K t ≤ Real.exp (-u*t) + δ^2
@@ -91,9 +91,9 @@ private lemma tail_bound (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K)
     (fun _ ht _ hσ => rayDifference_second hd hr hx hy hc (hR.trans ht.1.le) hσ)
     (fun t ht => hs.escape t ⟨hR.trans_lt ht.1,ht.2⟩)
 
-/-- Finite-dimensional form of (17). R is fixed first and the full ray
+/-- Finite-dimensional form of (8.5). R is fixed first and the full ray
 is cut off at T. The two b²/2 terms have already canceled.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem mixed_estimate (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K)
     (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1)
     (hp : 0 < p) (hk : p ≤ radius K) (hm : p ≤ radius M)
@@ -110,7 +110,7 @@ theorem mixed_estimate (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K)
 
 /-- Near zero, integrate the absolute bound from time zero. No quadratic
 approximation on a compact interval is needed here.
-Paper: Lemma 5.15, near zero. -/
+Paper: Companion Lemma 8.2, near zero. -/
 theorem mixed_bounded (hd : 0 < d) (hr : r ≤ 1) (hx : Regular r a K) (hy : Regular r b M)
     (hc : c ∈ Icc (0:ℝ) 1) (hp : 0 < p) (hk : p ≤ radius K)
     (hu : 0 < u) (ht : 0 ≤ T) (he : 0 ≤ ε) (hw : RayWindow c a T ε K M)

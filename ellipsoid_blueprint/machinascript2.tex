@@ -391,8 +391,10 @@ width. Section~\ref{sec:spectrum-mult} reduces both multiplicity claims
 to a single rank bound, which we prove in Section~\ref{sec:spectrum-rank}.
 We next calculate the cost of
 simultaneous constraints on the two edges. For smaller sample sizes
-we track the covariance of two projections as we process the rows
-common to both systems. This gives \eqref{eq:spectrum-second}, from which
+Section~\ref{sec:spectrum-first} computes the starting dimension and the
+expected cost of each cut. Section~\ref{sec:p19} tracks the covariance
+of two projection energies under common cuts. Section~\ref{sec:spectrum-fluctuations}
+uses this calculation to prove \eqref{eq:spectrum-second}, from which
 \eqref{eq:spectrum-first} follows by tightness.
 Section~\ref{sec:nuclear} proves Theorem~\ref{thm:nuclear}. It uses only
 Theorem~\ref{thm:joint-thresholds} and a lower bound of Koehler and Sohn
@@ -489,7 +491,9 @@ statistical dimension on average, where
  \ddrift(a)=\frac8{9\pi^2}\left(\frac{88}{25}+(a-4)^2\right).
 \]
 Write $\beta_\star=4\sqrt2/(3\pi)$ for the limiting normalized trace of a
-unit near-fit.
+unit near-fit. We use $\ddrift$ for the function denoted by $\mu$ in
+Section~\Mref{sec:p7}, reserving $\mu_u$ below for a correction to the
+starting dimension.
 
 We compare the sample sizes $m=n_\star+\lfloor td\rfloor$ for
 several fixed values of $t$. At each $m$ we use one reserved block,
@@ -555,12 +559,25 @@ $o(d)$ in the conditional means before stopping, with failure
 probability $o(1)$.
 
 \lead{One fluctuation for all these levels}
-The initial cones agree. Apply Lemma~\Mref{lem:martingale-limit} with
-$\rho=1/4$ to $u$ and $0$, including the sample size $n_\star$ at
-level $4$. The preceding estimates give the mean errors and the
-interior expansion \Meqref{eq:interior-ray}. Use Lemma~\Mref{lem:initial-cap}
-for the initial variance. Subtracting \Meqref{eq:common-surplus} at the
-two parameters gives
+Compare $\boldsymbol a(u)$ with $\boldsymbol a(0)$, using the same rows
+and the same probe. Their rowwise midpoint is $\boldsymbol a(u/2)$.
+Apply the preceding estimates to all three choices, stopping at the first
+failure for any of them. Up to $\ell\le(1/4-\eps)d^2$ for fixed
+$0<\eps<1/4$, their dimensions before the stop agree to $o(d^2)$ and
+are of order $d^2$. Lemma~\Mref{lem:midpoint-projections} therefore
+bounds the expected squared distance of the two projections by $o(d^2)$.
+Lemma~\Mref{lem:nearby-losses} gives a conditional second moment of
+$o(1)$ for the difference of the two dimension losses. For the
+remaining $\eps d^2+o(d^2)$ steps it is $O(1)$ by
+Corollary~\Mref{cor:coarse-row-loss}.
+
+The conditionally centered differences, set to zero after the common
+stop, are orthogonal by conditioning on the past of the later row.
+Thus their sum has second moment $o(d^2)+O(\eps d^2)$. Letting
+$d\to\infty$ and then $\eps\downarrow0$, and removing the stop on
+the event of no failure, shows that the sum is $o_{\Pp}(d)$.
+The initial cones agree. Subtracting the conditional mean losses and
+extending the bounded drift sum by at most $r+O(d)=o(d^2)$ terms gives
 \[
  \frac{D_{m_0}(\boldsymbol a(u))-D_{m_0}(4)}d
  =-\frac2{d^2}\sum_{k\in[n_\star]}
@@ -569,9 +586,17 @@ two parameters gives
 \]
 Here we continue the priority ordering if necessary. Its first
 $n_\star$ indices differ from $[n_\star]$ in at most $2r=o(d^2)$
-places as sets, with all summands bounded. At level $4$ changing
-$n_\star$ to $m$ only changes the term $-z_i$ in \Meqref{eq:common-surplus},
-giving $Z_d(m)=Z_d(n_\star)-t+o_{\Pp}(1)$.
+places as sets, with all summands bounded.
+
+Finally, the two level-four first blocks at $m$ and $n_\star$
+differ by $|m-n_\star|=O(d)$ rows at the end of the ordering.
+By the same orthogonality argument, the sum of the centered losses
+on these extra rows, stopped at the first failure, has variance $O(d)$.
+With probability $1-o(1)$ the estimates hold through both endpoints,
+and the conditional means on the extra rows sum to $|m-n_\star|+o(d)$.
+Since each extra loss reduces the dimension, this proves
+$Z_d(m)=Z_d(n_\star)-t+o_{\Pp}(1)$. This last argument also works in
+the original row order.
 
 For the comparison with the
 unrestricted cone both processes use the same level at each cut.
@@ -1171,16 +1196,29 @@ predictable errors. No fluctuation theorem for the starting projection
 onto $\mathcal K^0$ is used.
 
 \lead{Coupling by inclusion}
-The two capped cones start nested with dimension gap $O(d)$.
-Thus Proposition~\Mref{prop:covariance-transport} applies by the
-estimates just verified. The centered losses agree up to $o_{\Pp}(d)$, and the
-predictable losses have the same drift. The initial dimension difference
-is $-dp_d+o(d)$ by Lemma~\Mref{lem:initial-cap}, giving the first line
-of \eqref{eq:spectrum-compare}.
+At each step the restricted capped cone lies in the ordinary capped
+cone. Write $P'$ and $P$ for the respective projections of the same
+probe $G$. Since $\sprod{G-P}{P'}\le0$ and
+$\sprod G{P'}=\|P'\|_F^2$,
+\begin{equation}\label{eq:nested-directions}
+ \|P-P'\|_F^2\le\|P\|_F^2-\|P'\|_F^2.
+\end{equation}
+Taking probe expectations bounds the squared distance in mean by
+the dimension gap, which is $O(d/\eta)=o(d^2)$ before the common
+stop by the two dimension bands. As in Lemma~\ref{lem:joint-dimension},
+Lemma~\Mref{lem:nearby-losses} now applies up to
+$\ell\le(1/4-\eps)d^2$, and the bounded second moments control the
+remaining steps. The centered losses therefore agree in sum up to
+$o_{\Pp}(d)$. The predictable losses have the same drift, and the
+initial dimension difference is $-dp_d+o(d)$ by
+Lemma~\Mref{lem:initial-cap}. This proves the first line of
+\eqref{eq:spectrum-compare}.
 
 \lead{Removing the auxiliary cap}
-Apply Proposition~\Mref{prop:cap-removal} through Lemma~\Mref{lem:unrestricted-transfer} to the new nested pair. The proof of Lemma~\Mref{lem:nearby-capped-witness} uses
-the projection inequality in Proposition~\Mref{prop:covariance-transport}. The nearby direction lies in
+Apply the proof of Proposition~\Mref{prop:cap-removal} to the new
+nested pair. Lemma~\Mref{lem:nearby-capped-witness} uses the same
+polar inequality that gave \eqref{eq:nested-directions}.
+The nearby direction lies in
 the smaller cone, so the Schatten estimates in Lemma~\Mref{lem:schatten-word-control} and the shifted
 support and mean estimates of Lemma~\Mref{lem:unrestricted-transfer} use exactly the cap and bounds
 verified above. The stopped gap stays nonnegative, starts at $o(d)$
@@ -1216,7 +1254,7 @@ up to probability $o(1)$.
 
 \lead{Inverting on the same sample}
 For bounded fixed $z$, $Z_d(n)=Z_d(n_\star)-z+o_{\Pp}(1)$ by
-\Meqref{eq:common-surplus} at the two endpoints in the original order.
+Lemma~\ref{lem:joint-dimension} in the original row order.
 Apply the sign implications on a
 fixed finite grid in $z$ to the restricted and unrestricted thresholds.
 Tightness by Proposition~\Mref{prop:surplus-clt}, bounded $p_d$, and monotonicity bracket their
@@ -1647,18 +1685,588 @@ has expectation $o(d)$ by summing the mean differences, proving
 \eqref{eq:spectrum-remove}.
 \end{proof}
 
+\section{Covariances under common cuts}\label{sec:p19}
+
+Section~\Mref{sec:p19} follows the characteristic function of a
+single projection energy. For two spectral floors we also need the
+covariance of the fluctuations produced by their common rows.
+The midpoint comparison of Section~\Mref{sec:common-levels} assumes
+that the cones have the same leading dimension. Here their dimensions
+may differ by order $d^2$, so we track the covariance through the cuts
+up to the earlier of the two reserves.
+
+\subsection{Dimension losses on the same rows}\label{sec:covariance-setup}
+
+Consider a fixed finite family of deterministic capped PSD cones
+$K_0^i$. The index $i$ labels a system, as in the calculation of
+$\Gamma_{ij}$ in \eqref{eq:spectrum-cov}. In system $i$, cut the
+current cone $K_\ell^i$ at trace level $a_{\ell+1}^i$ with the next
+row $g=g_{\ell+1}$. The levels are bounded and chosen before the
+row is drawn. Every active system uses this same row. Write
+\[
+ A_i=\frac{gg^\top-(1-a_{\ell+1}^i/d)I_d}{\sqrt2},\qquad
+ K_{\ell+1}^i=K_\ell^i\cap A_i^\perp,\qquad
+ D_\ell^i=\delta(K_\ell^i),\qquad Y_\ell^i=D_\ell^i-D_{\ell+1}^i.
+\]
+Let $\Fil_\ell=\sigma(g_1,\ldots,g_\ell)$ and write $\E_\ell$,
+$\Var_\ell$ and $\Cov_\ell$ for conditional moments given $\Fil_\ell$.
+
+\lead{The fluctuation in dimension}
+Once we have seen the first $\ell$ rows, the probe average defining
+$D_\ell^i$ is fixed. The new row alone determines the loss $Y_\ell^i$.
+A loss smaller than its conditional mean leaves more dimension than
+predicted. The sum of these prediction errors is the martingale
+\[
+ M_k^i=\sum_{\ell< k\wedge\tau_i}(\E_\ell Y_\ell^i-Y_\ell^i),
+ \qquad
+ D_{k\wedge\tau_i}^i=D_0^i-\sum_{\ell< k\wedge\tau_i}\E_\ell Y_\ell^i+M_k^i .
+\]
+Here $\tau_i\le n_{i,0}$ stops system $i$ at its first failed estimate
+or at the deterministic end $n_{i,0}$ of its first block. The event
+$\{\ell<\tau_i\}$ belongs to $\Fil_\ell$, so each increment has
+conditional mean zero. To prove a joint Gaussian limit for the
+variables $M_{n_{i,0}}^i/d$ we will compute their predictable covariations,
+which are the sums
+\begin{equation}\label{eq:predictable-covariance}
+ \frac{B_k^{ij}}{d^2}
+ =\frac{1}{d^2}\sum_{\ell< k\wedge\tau_i\wedge\tau_j}
+     \Cov_\ell(Y_\ell^i,Y_\ell^j)
+\end{equation}
+at the final step $k=\min(n_{i,0},n_{j,0})$.
+
+\lead{Hypotheses}
+We state the estimates needed from the preceding section so that the
+same calculation applies to other initial cones. Each system has
+$n_{i,0}=\rho_i d^2-r+O(d)$ with $\rho_i>0$ fixed and
+$\Pp(\tau_i<n_{i,0})=o(1)$. In a single step abbreviate
+$D_i=D_\ell^i$, $P_i(G)=\Pi_{K_\ell^i}G$, $Q_i(G)=\|P_i(G)\|_F^2$ and
+$p_i=\sqrt{D_i}/d$. With $s=\ell/d^2$, assume the following bounds
+uniformly before $\tau_i$.
+\begin{itemize}
+\item $D_i=\rho_i d^2-\ell+O(d/\eta)$ and the unit directions of
+$K_\ell^i$ have operator norm at most $C/\sqrt d$. The geometric
+hypotheses of Lemma~\Mref{lem:one-cut} hold with fixed constants.
+In particular $D_i\gtrsim r$ gives $\sqrt{d/D_i}\,(\log d)^{13}=o(1)$.
+\item On compact subintervals of $0<s<\rho_i$, the ray integral of
+Lemma~\Mref{lem:ray-transform} satisfies, on the good probe event,
+\begin{equation}\label{eq:interior-ray}
+ 2J_i(G)=1+\frac{\|G\|_F^2-2\delta_d}{4Q_i(G)}
+            +\frac{2\ddrift_i(a_{\ell+1}^i)}d+o(d^{-1})
+\end{equation}
+with bounded drift coefficient. Near $s=0$ it suffices that the
+terms after the fraction together are $O(d^{-1})$.
+\end{itemize}
+An estimate in the \emph{interior} holds uniformly on each compact
+subinterval of $[0,\rho_i)$ for one system or $[0,s_*)$ for a pair,
+where $s_*=\min(\rho_i,\rho_j)$. We specify when we also stay away
+from zero. For the spectral floors
+these hypotheses follow from Lemma~\ref{lem:spectrum-track} and the
+integration in Lemma~\Mref{lem:integrated-correction}. In the interior
+$D_i\asymp d^2$, and the coefficient error is bounded near zero and
+$O(\eta)$ away from zero.
+
+\lead{From a row loss to a projection loss}
+To see the difficulty in \eqref{eq:predictable-covariance}, consider
+a single system. At a fresh probe $G$, write
+\[
+ L_i(G)=Q_i(G)-Q_{K_{\ell+1}^i}(G),\qquad Y_\ell^i=\E_G L_i(G).
+\]
+With the old rows fixed, the variance of $L_i$ includes randomness
+from the probe. What we need is the variance of its probe average.
+The new energy $Q_i-L_i$ has mean $D_i-Y_\ell^i$ for given $g$, so
+total variance gives
+\[
+ \Var_{g,G}(Q_i-L_i)=\E_g\Var_G(Q_i-L_i)+\Var_\ell Y_\ell^i.
+\]
+Thus we can recover the desired variance by keeping track of the
+probe variance left in the cone. The same idea works for a pair.
+
+\lead{Two probes}
+Let $G,G'$ be independent GOE probes and put $H=cG+\sqrt{1-c^2}G'$,
+$0\le c\le1$. All probe expectations condition on the old rows.
+The normalized overlap
+\[
+ q_\ell(c)=\frac{\E_{G,G'}\sprod{P_i(G)}{P_j(H)}}{\sqrt{D_iD_j}}
+\]
+measures the alignment of the projections. Positivity and
+Cauchy--Schwarz give $0\le q_\ell(c)\le1$. Put
+\[
+ C_\ell^{ij}(c)=\Cov_{G,G'}(Q_i(G),Q_j(H)),\qquad
+ U_\ell(c)=d^{-2}\big(C_\ell^{ij}(c)+B_\ell^{ij}\big).
+\]
+For each pair, freeze $C^{ij}$ at $\tau_i\wedge\tau_j$, just as for
+$B^{ij}$. At $c=0$ the probes are independent, so $U_\ell(0)$ is
+exactly $B_\ell^{ij}/d^2$. We vary $c$ because the change in $U_\ell$
+depends on the overlap, which we can recover by differentiating with
+respect to $c$ in Section~\ref{sec:spectrum-transport}.
+
+\lead{The covariance identity}
+Write $\Delta$ for the next value minus the current value. Before
+either stop, evaluate $Q_i,L_i$ at $G$ and $Q_j,L_j$ at $H$. For fixed
+$g$ the new probe means are $D_i-Y_\ell^i$ and $D_j-Y_\ell^j$. Their
+covariance over $g$ is $\Delta B_\ell^{ij}$. Total covariance gives
+\begin{equation}\label{eq:covariance-identity}
+ \begin{aligned}
+ d^2\E_\ell\Delta U_\ell(c)
+ &=\Cov_{g,G,G'}(Q_i-L_i,Q_j-L_j)-C_\ell^{ij}(c)\\
+ &=\Cov_{g,G,G'}(L_i,L_j)-\Cov_{g,G,G'}(L_i,Q_j)-\Cov_{g,G,G'}(Q_i,L_j).
+ \end{aligned}
+\end{equation}
+We estimate the first term by a quadratic approximation to each loss.
+The two mixed terms will require a more accurate calculation.
+
+\subsection{The product of two losses}\label{sec:loss-product}
+
+\begin{lemma}[Quadratic approximation of the loss]\label{lem:spectrum-local}
+At every step before $\tau_i$ we have $\E_{g,G} L_i^4=O(1)$ uniformly. In the interior, writing
+$h_i=\sprod{A_i}{P_i(G)}/(dp_i)$, we have
+\[
+ L_i=h_i^2+o_{L^2}(1),\qquad
+ Q_i(G+tA_i/d)-Q_i(G)=2tp_i h_i+t^2p_i^2+o_{L^2}(1).
+\]
+The second approximation holds together with its first derivative
+in $t$, uniformly on bounded intervals.
+\end{lemma}
+\begin{proof}
+The fourth moment bound is the second estimate in \Meqref{eq:original4}. Its
+proof uses only the geometric hypotheses of Lemma~\Mref{lem:one-cut}, which
+are assumed up to the reserve.
+
+For the approximations put $\varphi(t)=Q_i(G+tA_i/d)$. Since $Q_i$ has
+gradient $2P_i$,
+\[
+ \varphi'(t)=\frac2d\sprod{A_i}{P_i(G+tA_i/d)},\qquad
+ \varphi'(0)=2p_ih_i,
+\]
+and Lemma~\Mref{lem:cut-residual} gives $L_i=\varphi(0)-\inf_t\varphi(t)$.
+We will show that the curvature along this line is close to $2p_i^2$.
+Write $J_i^P=DP_i$. This Jacobian is a positive contraction almost
+everywhere since $P_i$ is the nonexpansive gradient of $Q_i/2$.
+
+For fixed $G$, the conditional mean of
+$d^{-2}\sprod{A_i}{J_i^P(G) A_i}$ is $d^{-2}\operatorname{Tr} J_i^P(G)+O(d^{-3})$,
+by isotropy and the mean shift of $A_i$. Its conditional variance is
+$O(1/d)$ by Gaussian Poincar\'e in $g$, since the gradient is bounded by
+$C\|g\|\|A_i\|_F/d^2$. The second-order Stein formula of Bellec and Zhang
+\cite[Theorem~2.1(ii)]{BZ21} applies to the Lipschitz map $P_i$, whose
+derivative is symmetric, and gives
+\[
+ \E_G(\sprod G{P_i}-\operatorname{Tr} J_i^P)^2
+ =\E_G(\|P_i\|_F^2+\operatorname{Tr} (J_i^P)^2)\le2D_i.
+\]
+Here $0\preceq J_i^P\preceq I$ and $\E_G\operatorname{Tr}J_i^P=D_i$
+by Gaussian integration by parts. Since $\sprod G{P_i}=Q_i$ and
+$\Var Q_i\le4D_i$, we obtain
+\[
+ d^{-2}\sprod{A_i}{J_i^P(G) A_i}=D_i/d^2+o_{L^2}(1)=p_i^2+o_{L^2}(1).
+\]
+This persists at $G+tA_i/d$ uniformly for bounded $t$. Indeed, on
+$\|g\|\le2\sqrt d$ the translating density has bounded conditional second
+moment $e^{t^2\|A_i\|_F^2/d^2}$, so convergence in probability transfers.
+The bound $\|A_i\|_F^2/d^2$ has uniformly bounded fourth moment.
+
+For fixed $g$ and $t$, the law of $G+tA_i/d$ has a density, so this point
+almost surely avoids the null set where $P_i$ is not differentiable. By
+Fubini, almost surely this holds for almost every $t$. Since $\varphi'$ is
+Lipschitz, its increments are integrals of
+$\varphi''(t)=2d^{-2}\sprod{A_i}{J_i^P(G+tA_i/d)A_i}$. For fixed $R$ this gives
+\[
+ \sup_{|t|\le R}|\varphi'(t)-2p_ih_i-2tp_i^2|
+ \le\int_{-R}^R|\varphi''(u)-2p_i^2|\,du=o_{L^2}(1)
+\]
+by Minkowski's inequality. Integrating once more proves the second
+approximation, uniformly on $[-R,R]$ and together with its derivative.
+
+After subtracting $\varphi(0)$, the minima on $[-R,R]$ differ by
+$o_{L^2}(1)$. In the interior $p_i$ is bounded below. By convexity and
+Lemma~\Mref{lem:transform-tails}, the unrestricted infimum falls below
+the restricted minimum with probability at most $O(e^{-9Rp_i}+d^{-9})$,
+and the difference is bounded by $L_i$. The quadratic decreases by
+$h_i^2$ at $-h_i/p_i$, so truncation costs at most
+$h_i^2\ind_{\{|h_i|>Rp_i\}}$. By the fourth moment bound for $L_i$ and
+the eighth moment bound for $h_i$ in the proof of Lemma~\Mref{lem:one-cut},
+both costs vanish in $L^2$ as $d\to\infty$ and then $R\to\infty$.
+\end{proof}
+
+\lead{Joint moments}
+Take $h_i$ as in Lemma~\ref{lem:spectrum-local} and
+$h_j=\sprod{A_j}{P_j(H)}/(dp_j)$ with the correlated probe $H$.
+In the common interior the fixed joint moments of $h_i,h_j$ differ by
+$o(1)$ from those of standard Gaussians with correlation $q_\ell(c)$. The conditional covariance given the probes is
+$\sprod{P_i(G)}{P_j(H)}/\sqrt{D_iD_j}$, concentrating within $O_{L^2}(1/d)$
+of its mean by Proposition~\Mref{prop:gaussian-functional-inequalities}. The two conditional variances tend to one.
+The means are $O_{L^2}(d^{-1/2})$.
+
+It remains to bound the higher cumulants. Each fixed linear combination of
+the normalized matrices has bounded Frobenius norm and operator norm
+$O(d^{-1/2})$ on the good norm event. Diagonalization and expansion of
+the Gaussian quadratic-form transform show that cumulants of order
+$k\ge3$ are $O_k(d^{1-k/2})$. The exponential norm tails justify taking moments. This proves the moment
+comparison. The squares of two standard Gaussians with correlation $q$ have
+covariance $2q^2$. Since each loss is $h_i^2$ or $h_j^2$ up to $o_{L^2}(1)$
+by the quadratic approximation, we obtain
+\begin{equation}\label{eq:spectrum-rowcov}
+ \Cov_{g,G,G'}(L_i(G),L_j(H))=2q_\ell(c)^2+o(1).
+\end{equation}
+
+For a single system, taking $c=1$ gives $q_\ell(1)=1$ and recovers
+the variance $2+o(1)$ of the loss over both row and probe.
+Taking $c=0$ explains what a direct calculation of the row variance
+would require. Given the shared row, the losses at independent probes
+are independent and both have mean $Y_\ell^i$. Hence \eqref{eq:spectrum-rowcov}
+gives
+\[
+ \Var_\ell Y_\ell^i
+ =\Cov_{g,G,G'}(L_i(G),L_i(G'))
+ =2q_\ell(0)^2+o(1),\qquad
+ q_\ell(0)=\frac{\|\E_G P_i(G)\|_F^2}{D_i}.
+\]
+This overlap depends on the shape of the current cone. In a
+single system, tracking $C^{ii}(1)+B^{ii}$ avoids having to determine it.
+For different floors we recover the relevant overlap in
+Section~\ref{sec:spectrum-transport}.
+
+\subsection{Pairing a loss with an old energy}\label{sec:mixed-covariance}
+
+\begin{lemma}[Mixed covariance]\label{lem:spectrum-mixed}
+In the common interior away from $s=0$, uniformly for $0\le c\le1$,
+\begin{equation}\label{eq:spectrum-mixed}
+ \E_{g,G,G'} L_i(G)(Q_j(H)-D_j)=2b q_\ell(c)+o(1),
+ \qquad b=cp_j/p_i.
+\end{equation}
+The left side stays bounded near $s=0$.
+\end{lemma}
+\begin{proof}
+The old energy fluctuates by order $d$. Applying Cauchy--Schwarz
+to $L_i=h_i^2+o_{L^2}(1)$ would give an error of $o(d)$ in the pairing,
+where we need $o(1)$. We return to the ray integral. On the ray $G-\sigma tA_i/d$,
+$\sigma=\pm1$, put
+\[
+ S_\sigma(t)=(\sigma\sprod{A_i}{P_i(G-\sigma tA_i/d)}/d)_+,\qquad
+ H_t=H-\sigma ct A_i/d .
+\]
+The proof of Lemma~\Mref{lem:ray-transform} shows that the loss up to the
+cutoff $(\log d)/p_i$ is $2\sum_\sigma\int_0^{(\log d)/p_i}S_\sigma(t)\,dt$.
+The full loss
+exceeds it by at most $Q_i(G)$, and only if a ray is still decreasing at the
+cutoff. By Lemma~\Mref{lem:transform-tails} this has probability $O(d^{-9})$.
+Since $Q_i(G)$ and $Q_j(H)-D_j$ have fourth moments $O(d^8)$, H\"older's
+inequality bounds the cost of these missed rays by $O(d^{-9/2}d^4)=o(1)$.
+
+In the truncated loss, split $Q_j(H)-D_j$ at each $t$ into
+$Q_j(H_t)-D_j$ and $Q_j(H)-Q_j(H_t)$.
+
+\lead{Translate one term}In the first term translate
+$G-\sigma t A_i/d$ back to $G$, leaving $G'$ fixed. The argument
+$H_t$ becomes $H$, so the contribution equals
+$\E[2J_i(G)(Q_j(H)-D_j)]$. We will insert \eqref{eq:interior-ray}, which
+holds only on the good probe event.
+
+Consider first the bad probes. Where $\|G\|_F,\|G'\|_F\le2d$ the centered
+energy is $O(d^2)$, so by Lemma~\Mref{lem:exceptional-probes} they cost
+$O(d^{-1})$. Where one of these norms exceeds $2d$, undo the translation. For
+$\|g\|\le2\sqrt d$ the shift $tA_i/d$ has norm $O(\log d)$, so one of the original
+probes has norm at least $2d-O(\log d)$ and Gaussian tails make the cost $o(1)$.
+Rows with $\|g\|>2\sqrt d$ have exponentially small probability, while the
+other factors have polynomially bounded moments.
+
+On the good event the centered energy has $L^2$ norm $O(d)$, so the error
+$o(d^{-1})$ in \eqref{eq:interior-ray} costs $o(1)$. The constant terms vanish
+against the centered energy, up to $o(1)$ from the bad event. In the fraction,
+$Q_i\ge D_i/2$ on the good event, and $Q_i-D_i$, $\|G\|_F^2-2\delta_d$ and
+$Q_j(H)-D_j$ have $L^4$ norms $O(d)$ by
+Corollary~\Mref{cor:projection-concentration}. Replacing the denominator $Q_i$
+by $D_i$ therefore costs $O(d^{-1})$, and we may then drop the restriction to
+the good event at a cost of $o(1)$. Regression on $H$, followed by Gaussian
+integration by parts and the degree-two homogeneity of $Q_j$, gives
+\[
+ \E[(\|G\|_F^2-2\delta_d)Q_j(H)]=
+ c^2\E[(\|H\|_F^2-2\delta_d)Q_j(H)]=2c^2D_j.
+\]
+Dividing by $4D_i$ shows that this contribution is $b^2/2+o(1)$. Near $s=0$
+the last two terms of \eqref{eq:interior-ray} are only $O(d^{-1})$, and the
+contribution is $O(1)$.
+
+\lead{Keep the difference on the original ray}
+Here $h_j=\sprod{A_j}{P_j(H)}/(dp_j)$. For bounded $t$,
+Lemma~\ref{lem:spectrum-local} and its derivative estimate give
+\[
+ S_\sigma(t)=(\sigma p_i h_i-tp_i^2)_++o_{L^2}(1),\qquad
+ Q_j(H)-Q_j(H_t)=2\sigma ct p_jh_j-c^2t^2p_j^2+o_{L^2}(1).
+\]
+The lemma gives the second approximation with $A_j$ in place of $A_i$ in
+$H_t$. This change costs $o_{L^2}(1)$ in energy since
+$\|A_i-A_j\|_F=O(d^{-1/2})$ and $\|\nabla Q_j(X)\|_F\le2\|X\|_F$.
+
+To pass to the whole ray, we bound the integrand for large $t$. By convexity
+the speed is at most its initial value, so $S_\sigma(t)\le p_i|h_i|$, and it
+vanishes unless the ray is still decreasing at $t$. Since $\nabla Q_j=2P_j$ is
+2-Lipschitz, the energy difference is at most
+$2t|\sprod{A_i}{P_j(H)}|/d+t^2\|A_i\|_F^2/d^2$ in absolute value.
+The factors multiplying the powers of $t$ have bounded fourth moments by
+Lemma~\Mref{lem:quadratic-forms}. Cauchy--Schwarz and
+Lemma~\Mref{lem:transform-tails} therefore bound the expected absolute integrand by
+$C(1+t^2)(e^{-9p_i t}+d^{-9})^{1/2}$ up to the cutoff. The product of the
+two approximations vanishes unless $tp_i\le|h_i|$, and $h_i,h_j$ have bounded
+moments of every fixed order. Hence for both integrands the part beyond $t=R$
+tends to zero as $R\to\infty$, uniformly in large $d$, and we may integrate the
+approximations over all $t\ge0$ with error $o(1)$.
+
+Set $x=tp_i$. The positive part in the approximating speed selects
+$\sigma=\operatorname{sign}(h_i)$ and $0\le x\le |h_i|$, so twice the integral
+of the product over $t$ is
+\[
+ 2\int_0^{|h_i|}(|h_i|-x)
+ \big(2b\operatorname{sign}(h_i)h_jx-b^2x^2\big)\,dx
+ =\frac{2b}{3}h_i^3h_j-\frac{b^2}{6}h_i^4 .
+\]
+By the moment comparison before \eqref{eq:spectrum-rowcov},
+$\E[h_i^3h_j]=3q_\ell(c)+o(1)$ and $\E[h_i^4]=3+o(1)$. The second
+contribution is therefore $2bq_\ell(c)-b^2/2+o(1)$, and adding the first
+cancels the terms in $b^2$. The second calculation holds down to $s=0$, where
+the first contribution is $O(1)$, so the left side stays bounded there.
+\end{proof}
+
+\subsection{Accumulating the covariance}\label{sec:adding-covariance}
+We can now combine the loss covariance \eqref{eq:spectrum-rowcov} and
+the two mixed covariances of Lemma~\ref{lem:spectrum-mixed}. To sum
+their contributions over cuts we must also control fluctuations around
+the conditional drift.
+
+\begin{proposition}[Covariance under common cuts]\label{prop:covariance-transport}
+Under the hypotheses of Section~\ref{sec:covariance-setup}, before stopping and
+on compact subintervals of $0<s<s_*$,
+\begin{equation}\label{eq:covariance-step}
+ d^2\E_\ell\Delta U_\ell(c)
+ =2q_\ell(c)^2-2c\left(\frac{p_j}{p_i}+\frac{p_i}{p_j}\right)q_\ell(c)+o(1).
+\end{equation}
+The left side is bounded down to $s=0$. For each $c$ the martingale
+part of $U_\ell(c)$ is $o_{\Pp}(1)$ uniformly for $0\le s\le S<s_*$.
+In particular,
+\[
+ \frac{B_{n_{i,0}}^{ii}}{d^2}
+ =\frac{C_0^{ii}(1)}{d^2}-2\rho_i+o_{\Pp}(1).
+\]
+If $\rho_i=\rho_j$ and $\Var_G(Q_{K_0^i}(G)-Q_{K_0^j}(G))=o(d^2)$,
+then the two sums of centered losses through their respective endpoints
+differ by $o_{\Pp}(d)$. For nested initial cones it suffices that
+their statistical dimensions differ by $o(d^2)$.
+\end{proposition}
+\begin{proof}
+\lead{Conditional drift}In \eqref{eq:covariance-identity}, the first term on the last line
+is $2q_\ell(c)^2+o(1)$ by \eqref{eq:spectrum-rowcov}. The second
+covariance is $2c(p_j/p_i)q_\ell(c)+o(1)$ by Lemma~\ref{lem:spectrum-mixed}.
+Exchanging $i$ and $j$ gives the third since $(H,G)$ has the same law as
+$(G,H)$. This proves
+\eqref{eq:covariance-step}. Near $s=0$ the lemma still bounds the two mixed
+terms, and the fourth moments of the losses bound the first.
+
+\lead{Fluctuations about the drift}We need the realized value of
+$U_k(c)$ to be close to its initial value plus the sum of the conditional
+drifts. The error is itself a martingale. Since $\Delta B_\ell^{ij}$
+is known before row $\ell+1$ is drawn, this error is
+\[
+ \begin{aligned}
+ N_k(c)&=U_k(c)-U_0(c)-\sum_{\ell<k}\E_\ell\Delta U_\ell(c)\\
+ &=\frac1{d^2}\sum_{\ell<k}
+   \big(\Delta C_\ell^{ij}(c)-\E_\ell\Delta C_\ell^{ij}(c)\big).
+ \end{aligned}
+\]
+The martingales $M_k^i/d$ describe the fluctuations in dimension.
+To compute their covariances we will show that the error $N_k(c)$
+in the recursion for $U_k(c)$ is negligible
+uniformly for $k\le Sd^2$ with any fixed $0<S<s_*$.
+
+By Doob's inequality and orthogonality,
+\[
+ \E\max_{k\le Sd^2}|N_k(c)|^2
+ \le \frac4{d^4}\sum_{\ell<\lfloor Sd^2\rfloor}
+             \E|\Delta C_\ell^{ij}(c)|^2 .
+\]
+There are $O(d^2)$ terms. It suffices to bound each conditional second
+moment by $o(d^2)$ uniformly before stopping, since subsequent increments
+are zero. For fixed $g$ the change in $C^{ij}(c)$ is the same combination
+of three covariances as in the drift calculation, now taken over the
+probes alone.
+
+By Lemma~\ref{lem:spectrum-local} and Cauchy--Schwarz, the covariance
+of the losses over the probes has bounded second moment in $g$.
+For a mixed term the same bound gives only $O(d^2)$. Here we can
+use the quadratic approximation that was too coarse in
+Lemma~\ref{lem:spectrum-mixed}. There we needed an $o(1)$ error in the
+mean. Here an $o(d)$ error in root mean square suffices. Indeed,
+Cauchy--Schwarz and $\Var_G Q_j(G)\le4D_j$ give
+\[
+ \E_g\big|\Cov_{G,G'}(L_i-h_i^2,Q_j)\big|^2
+ \le 4D_j\,\E_{g,G}(L_i-h_i^2)^2=o(d^2).
+\]
+
+It remains to bound the covariance of $h_i^2$ and $Q_j(H)$ over the probes.
+It vanishes when the two probes are independent, so we interpolate their
+correlation from zero to $c$ at fixed row. Gaussian integration by parts, first for
+smooth approximations and then by convergence of the gradients in
+Gaussian $L^2$, gives the derivative at $0<c'<1$ as
+\[
+ \frac4{D_i}\E_{G,G'}
+  \left[\sprod{A_i}{P_i(G)}
+        \sprod{A_i}{J_i^P(G)P_j(c'G+\sqrt{1-(c')^2}\,G')}\right].
+\]
+Fix the probes and average over the row. By Lemma~\Mref{lem:quadratic-forms} the
+fourth moments of the two pairings are bounded by constant multiples of
+$\|P_i\|_F^4$ and $\|P_j\|_F^4$. Here we use that $J_i^P$ is a contraction and
+that the mean of $A_i$ has Frobenius norm $O(d^{-1/2})$. The projected norms
+have fourth moments $O(d^4)$ over the probes, and $D_i\asymp d^2$ for $s\le S$. The derivative therefore has bounded second moment
+in the row, uniformly in $c'$, and so does the covariance. The other mixed term
+is the same with $i$ and $j$ exchanged.
+
+\lead{One system}Take $i=j$ and $c=1$. Then $q_\ell(1)=1$,
+so \eqref{eq:covariance-step} gives
+$d^2\E_\ell\Delta U_\ell(1)=-2+o(1)$ in the interior.
+The estimates for $N_k(1)$ hold only away from the right endpoint.
+Fix $0<\eps<\rho_i/2$ and take $k=\lfloor(\rho_i-\eps)d^2\rfloor$.
+With probability $1-o(1)$ the system reaches $k$. The first
+$\eps d^2$ steps have bounded unscaled drift. The remaining steps
+through $k$ have the stated interior drift, and $N_k(1)=o_{\Pp}(1)$.
+Consequently
+\[
+ \frac{C_k^{ii}(1)+B_k^{ii}}{d^2}
+ =\frac{C_0^{ii}(1)}{d^2}-2\rho_i+O(\eps)+o_{\Pp}(1).
+\]
+We can now discard $C_k^{ii}(1)$ and finish summing $B^{ii}$ alone.
+Indeed, on reaching $k$, Corollary~\Mref{cor:projection-concentration}
+gives $C_k^{ii}(1)\le4D_k^i=O(\eps d^2)+o(d^2)$.
+At most $\eps d^2+O(d)$ increments of $B^{ii}$ remain, each bounded by
+Lemma~\ref{lem:spectrum-local} and Jensen. Taking $d\to\infty$ and then
+$\eps\downarrow0$ gives the variance assertion.
+
+\lead{Two systems}Take $c=1$ with the same probe for both systems and
+$\rho_i=\rho_j=\rho$. Up to their common stop consider
+\[
+ V_\ell=\Var_G(Q_i(G)-Q_j(G))+
+             \sum_{k<\ell}\Var_k(Y_k^i-Y_k^j).
+\]
+Expanding the variances writes $V_\ell$ as the sum of $d^2U_\ell(1)$ for each
+system alone, minus twice $d^2U_\ell(1)$ for the pair. In the interior away
+from zero $p_i/p_j=1+o(1)$, so \eqref{eq:covariance-step} gives the drift
+$-2-2-2(2q_\ell(1)^2-4q_\ell(1))+o(1)$, that is
+\[
+ \boxed{\E_\ell\Delta V_\ell=-4(1-q_\ell(1))^2+o(1).}
+\]
+Here we only need an upper bound in expectation, since both terms of
+$V_\ell$ are nonnegative. Stop both systems at the first failure of
+either system's hypotheses. For $k=\lfloor(\rho-\eps)d^2\rfloor$,
+sum the drift bound up to $k$, using the bounded drift on the first
+$\eps d^2$ steps and zero drift after stopping. The expected sum of
+conditional variances of the differences through $k$ is then at most
+\[
+ \E V_k\le V_0+O(\eps d^2)+o(d^2),\qquad V_0=o(d^2).
+\]
+After $k$, continue to use this common stop for failures, and set
+each system's increments to zero once it reaches its own deterministic
+endpoint. There are only $O(\eps d^2)+o(d^2)$ further rows, each
+contributing at most a constant by the fourth moment bound.
+
+By orthogonality, the second moment of the difference between the
+two stopped martingales at the last endpoint equals the expected sum
+of conditional variances just bounded. Letting $d\to\infty$ and then $\eps\downarrow0$ shows
+that it is $o(d^2)$. With probability $1-o(1)$ neither system fails
+before its endpoint. On this event the commonly stopped sums agree
+with the individually stopped sums, so the latter differ by $o_{\Pp}(d)$.
+
+For nested initial cones let $P$ and $P'$ be the projections of the same
+probe $G$ on the larger and the smaller cone. The energy difference has gradient
+$2(P-P')$, so by Gaussian Poincar\'e its variance is at most
+$4\E\|P-P'\|_F^2$, which is at most four times the dimension gap
+by \eqref{eq:nested-directions}.
+\end{proof}
+
+\subsection{The joint Gaussian limit}\label{sec:p43}
+
+It remains to pass from the sums in \eqref{eq:predictable-covariance}
+to the joint law. We state this step for any limiting covariance matrix.
+Section~\ref{sec:spectrum-transport} identifies that matrix for the
+spectral floors.
+
+\begin{lemma}[Gaussian limit for the centered losses]\label{lem:martingale-limit}
+Consider a fixed finite family as in Section~\ref{sec:covariance-setup}.
+For each system $i$ put
+\[
+ X_{\ell+1}^i=\frac{\ind_{\{\ell<\tau_i\}}}{d}
+       (\E_\ell Y_\ell^i-Y_\ell^i),\qquad
+ Z_{i,d}=\frac{M^i_{n_{i,0}}}{d}=\sum_{\ell<n_{i,0}}X_{\ell+1}^i ,
+\]
+and extend $X_{\ell+1}^i$ by zero past the endpoint. If for each $i,j$
+\[
+ \sum_{\ell\ge0}\E_\ell[X_{\ell+1}^i X_{\ell+1}^j]
+ =\frac{B_{n_{i,0}\wedge n_{j,0}}^{ij}}{d^2}
+ \xrightarrow{\Pp}\Gamma_{ij}
+\]
+for a deterministic matrix $\Gamma$, then $(Z_{i,d})_i$ converges in
+law to a centered Gaussian vector with covariance $\Gamma$.
+
+If the systems have common $\rho$, the initial energy
+differences have variance $o(d^2)$ under a common probe, and
+$d^{-2}\Var_G Q_{K_0^1}(G)\to v$, they share one fluctuation,
+\[
+ Z_{\rho,d}:=Z_{1,d}\Rightarrow\mathcal N(0,v-2\rho),\qquad
+ Z_{i,d}=Z_{\rho,d}+o_{\Pp}(1)\quad\text{for every }i.
+\]
+
+Suppose also that $D_0^i=\rho d^2+d b_d^i+o(d)$ with $b_d^i=O(1)$,
+$n_{i,0}=\rho d^2+z_i d-r+o(d)$, and the predictable losses are
+$1+2\ddrift_i(a_k^i)/d$ on row $k$ up to errors summing absolutely to
+$o(d)$ on survival. For bounded drift coefficients $\ddrift_i(a_k^i)$ we have
+\begin{equation}\label{eq:common-surplus}
+ \frac{D_{n_{i,0}}^i-r}d
+ = b_d^i-z_i-\frac2{d^2}\sum_{k\in[\lfloor\rho d^2\rfloor]}
+       \ddrift_i(a_k^i)+Z_{\rho,d}+o_{\Pp}(1).
+\end{equation}
+Here the levels may be extended by any bounded values past the last cut.
+\end{lemma}
+\begin{proof}
+For fixed real coefficients $\beta_i$ put $X_k=\sum_i\beta_i X_k^i$.
+These are martingale differences for the common row filtration.
+By Jensen and Lemma~\ref{lem:spectrum-local}, each probe average $Y_{k-1}^i$
+has bounded conditional fourth moment before its stop. Since the family
+is fixed, $\E_{k-1}X_k^4=O_\beta(d^{-4})$. For every $\eps>0$ the
+conditional Lindeberg sum thus satisfies
+\[
+ \sum_k\E_{k-1}\big[X_k^2\ind_{\{|X_k|>\eps\}}\big]
+ \le\eps^{-2}\sum_k\E_{k-1}X_k^4=O_{\beta,\eps}(d^{-2}).
+\]
+The conditional variances sum to $v_\beta+o_{\Pp}(1)$ with
+$v_\beta=\beta^\top\Gamma\beta$. If $v_\beta>0$, the martingale
+central limit theorem \cite[Theorem~4]{Lalley14} applied to
+$X_k/\sqrt{v_\beta}$ gives a centered normal limit with variance
+$v_\beta$ for $\sum_kX_k$. If $v_\beta=0$, the sum of conditional variances is uniformly
+bounded by the fourth moment estimate and the $O(d^2)$ row count. It
+therefore tends to zero in mean, so the martingale tends to zero in $L^2$.
+Cram\'er--Wold gives the joint limit.
+
+For systems with the same $\rho$ we can deduce the common fluctuation
+directly from the first system and the comparison of centered losses.
+The diagonal formula of
+Proposition~\ref{prop:covariance-transport} gives
+$B_{n_{1,0}}^{11}/d^2\to v-2\rho$ in probability. The scalar case gives
+$Z_{1,d}\Rightarrow\mathcal N(0,v-2\rho)$. The comparison of centered losses
+in the same proposition, applied to systems $i$ and $1$, gives
+$Z_{i,d}-Z_{1,d}=o_{\Pp}(1)$.
+On survival, telescope the losses and insert the predictable drift.
+Subtracting $r$ and dividing by $d$ gives \eqref{eq:common-surplus},
+since extending the drift sum by $r+O(d)=o(d^2)$ bounded terms
+changes the result by $o(1)$.
+\end{proof}
+
 \section{Joint fluctuations of the optimal minimum}\label{sec:spectrum-fluctuations}
 
 \subsection{The initial overlap for two spectral floors}\label{sec:spectrum-joint}
 
-We compare any fixed finite list of the capped systems of
-Lemma~\ref{lem:spectrum-track} on the same rows. The hypotheses
-of Section~\Mref{sec:p19} hold by that lemma. In particular the interior
-estimate \Meqref{eq:interior-ray} uses the polynomial computed in
-Lemma~\ref{lem:spectrum-track}, integrated as in
-Lemma~\Mref{lem:integrated-correction}. The coefficient error is $O(\eta)$
-in the middle range. The only new input for the covariance is the
-overlap of the two initial projections.
+We compare a fixed finite list of the capped systems of
+Lemma~\ref{lem:spectrum-track} on the same rows. To evaluate
+\eqref{eq:predictable-covariance} we first compute the initial
+overlap of two projections. Then we use the recursion
+\eqref{eq:covariance-step} to recover the covariance at the end of
+their common block.
 
 Define the semicircle orthonormal polynomials $P_j^{\rm sc}$ by
 \[
@@ -1710,14 +2318,13 @@ by the GOE norm moments. The coefficients are exactly $c_{i,n},c_{j,n}$.
 \end{proof}
 
 \subsection{A Hopf--Lax formula for the covariance}\label{sec:spectrum-transport}
-Return to the notation of Section~\Mref{sec:p19}.
-Thus $H=cG+\sqrt{1-c^2}G'$ is now the second probe. For systems $i,j$
-after $\ell$ cuts, $P_i$ is the projection onto the current cone,
-$J_i^P$ its Jacobian, $D_i$ the statistical dimension and $p_i=\sqrt{D_i}/d$.
-The normalized overlap is $q_\ell(c)=\E\sprod{P_i(G)}{P_j(H)}/\sqrt{D_iD_j}$.
-Further, $C_\ell^{ij}(c)=\Cov(\|P_i(G)\|_F^2,\|P_j(H)\|_F^2)$ given the rows,
-$B_\ell^{ij}$ is the sum of the conditional covariances of the losses
-$Y_k^i,Y_k^j$ over $k<\ell$, and $U_\ell(c)=d^{-2}(C_\ell^{ij}(c)+B_\ell^{ij})$.
+Recall from Section~\ref{sec:covariance-setup} that $U_\ell(c)$ is the
+sum of the probe covariance and the accumulated conditional covariance
+of the row losses, divided by $d^2$. Only the first term depends on $c$.
+Differentiating that term recovers the overlap $q_\ell(c)$ in
+\eqref{eq:covariance-step}. We again use $H=cG+\sqrt{1-c^2}G'$ for the
+second probe, $P_i$ for the current projection, $J_i^P$ for its Jacobian
+and $p_i=\sqrt{D_i}/d$.
 Put $P(s)=\sqrt{(\rho_i-s)(\rho_j-s)}$, $R=R_{ij}=P(0)$ and
 $s_*=\min(\rho_i,\rho_j)$. Gaussian integration by parts gives
 \[
@@ -1738,7 +2345,7 @@ probes are independent at $c=0$, $U_0(0)=0$ and integration gives
 $U_0(c)\to F^0_{ij}(c)$.
 
 \lead{Pass to a limit}Linearly interpolate $U_\ell(c)$ in $s=\ell/d^2$.
-On $0\le s\le S<s_*$, Proposition~\Mref{prop:covariance-transport}
+On $0\le s\le S<s_*$, Proposition~\ref{prop:covariance-transport}
 gives bounded drift and a uniformly vanishing martingale part in
 probability for each fixed $c$. From any subsequence extract a further
 one along which the martingale maxima vanish almost surely for all
@@ -1750,7 +2357,7 @@ using one-sided differences at the boundary. Thus the derivatives
 also converge along every uniformly convergent subsequence.
 The width band gives $p_i p_j=P(s)+o(1)$ there, so we obtain limits
 $U,q$ of the interpolated functions and overlaps. Summing
-\Meqref{eq:covariance-step}, first away from zero and then using bounded
+\eqref{eq:covariance-step}, first away from zero and then using bounded
 drift near zero, gives
 \[
  U_s=2q^2+4cP'(s)q,\qquad U_c=4P(s)q,\qquad
@@ -1798,28 +2405,31 @@ equality in Cauchy--Schwarz, so $x'$ and hence $q$ are constant on this path.
 Every limit therefore has the same endpoint, so
 $B_{\lfloor sd^2\rfloor}^{ij}/d^2$ converges in probability to that
 maximum. The remaining conditional covariances contribute
-$O(s_*-s)+o(1)$ after normalization by Lemma~\Mref{lem:spectrum-local}.
+$O(s_*-s)+o(1)$ after normalization by Lemma~\ref{lem:spectrum-local}.
 Letting $s\uparrow s_*$ and using $R^2/s_*=\max(\rho_i,\rho_j)$
 proves \eqref{eq:spectrum-cov}.
 
 For $i=j$, $q_{ii}^0(1)=1$ and the Lipschitz bound gives
 $q_{ii}^0(a)\ge a$. The objective in \eqref{eq:spectrum-cov} therefore
 has nonnegative derivative $4\rho_i(q_{ii}^0(a)-a)$, so the maximum
-is $F^0_{ii}(1)-2\rho_i$, as in Proposition~\Mref{prop:covariance-transport}.
+is $F^0_{ii}(1)-2\rho_i$, as in Proposition~\ref{prop:covariance-transport}.
 
 \subsection{The joint row fluctuations}\label{sec:spectrum-jointrows}
 
 For each member of the finite list take
 $n_{i,0}=\lfloor\rho_i d^2+z_i d\rfloor-r$ with $z_i$ fixed.
-Lemma~\Mref{lem:martingale-limit} gives joint Gaussian convergence
+Lemma~\ref{lem:martingale-limit} gives joint Gaussian convergence
 of the centered sums $Z_{i,d}$ to $(Z_i)_i$ with the covariance just found.
 Repeated floors give the same fluctuation even if $a,w,z$ differ.
 Indeed for the same limiting floor choose the same cap and compare
 the nested initial cones. Their dimension gap is $O(d)$ by Lemma~\ref{lem:spectrum-start}.
-Hence Proposition~\Mref{prop:covariance-transport} gives the variance
-hypothesis of \Meqref{eq:common-surplus} for each group of repeated floors. In particular
+By Proposition~\ref{prop:covariance-transport} their initial energy
+difference has variance $o(d^2)$. The initial variance of each system
+divided by $d^2$ converges to $F^0_{ii}(1)$ by
+Section~\ref{sec:spectrum-transport}. Thus \eqref{eq:common-surplus}
+holds within each group of repeated floors. In particular
 $\Var Z_0=4/\pi^2-1/4$ by Lemma~\Mref{lem:initial-cap} and
-Proposition~\Mref{prop:covariance-transport}.
+Proposition~\ref{prop:covariance-transport}.
 
 \lead{An integral form and strict positivity}
 Write $q_{ij}(s)=q(s,0)$ for $0<s<s_*$. At $c=0$ the first limit equation is
@@ -1866,7 +2476,7 @@ surplus after $n_0=n-r$ cuts in $\mathcal K_{u_d(a)}$, capped or uncapped, is
  \label{eq:spectrum-parabola}
 \end{align}
 The first line follows from Lemmas~\ref{lem:spectrum-start} and~\ref{lem:spectrum-track} and
-\Meqref{eq:common-surplus}. The second is completion of the square. To identify the
+\eqref{eq:common-surplus}. The second is completion of the square. To identify the
 optimizing level, write $\lambda=\beta b_u$. Expanding
 $f_u(v)=\lambda+(v-\theta)_+$ gives
 \[
@@ -2130,7 +2740,7 @@ This is false for large $d$ once $s$ is a sufficiently small constant.
 No PSD minimizer exists for any $m\in[m_0,N_d]$ on the intersection of these events.
 \end{proof}
 
-\subsection{Why the scale is $d$}\label{sec:nuclear-price}
+\subsection{Why the scale is \texorpdfstring{$d$}{d}}\label{sec:nuclear-price}
 
 The rest of this section is heuristic. By Lemma~\ref{lem:nuclear-dual} we need the size of
 $\lambda_d(P)$ when $r=N_d-m$ rows remain before the threshold.
@@ -2233,6 +2843,17 @@ G. Cipolloni, L. Erd\H os, and D. Schr\"oder,
 arXiv:2012.13218v7 (2023).
 \url{https://arxiv.org/abs/2012.13218v7}.
 
+\bibitem{BZ21}
+P. C. Bellec and C.-H. Zhang,
+\emph{Second-order Stein: SURE for SURE and other applications in high-dimensional inference},
+Annals of Statistics \textbf{49} (2021), no.~4, 1864--1903.
+\href{https://doi.org/10.1214/20-AOS2005}{doi:10.1214/20-AOS2005}.
+
+\bibitem{Lalley14}
+S. P. Lalley, \emph{The Martingale Central Limit Theorem},
+University of Chicago, 27 May 2014.
+\url{https://galton.uchicago.edu/~lalley/Courses/383/Lindeberg.pdf}.
+
 \bibitem{Mourrat21}
 J.-C. Mourrat, \emph{Hamilton--Jacobi equations for mean-field disordered systems},
 Annales Henri Lebesgue \textbf{4} (2021), 453--484.
@@ -2305,14 +2926,21 @@ $\overline\lambda_k$, $B_\alpha$, $A_\star$, $\Delta_d$ & Average of the smalles
 \multicolumn{2}{@{}l}{\hyperlink{section.7}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}7\quad Projection with a minimum eigenvalue constraint}}\\*
 $\mathcal K_u$, $\theta_u$, $f_u$, $M_u$ & Cone with minimum eigenvalue at least $u$ times the mean eigenvalue, scalar shift, limiting projection function and its mean.\\
 $\rho_u$, $\ell_u$, $\mu_u$, $\ddrift_u(a)$ & Limiting dimension divided by $d^2$, negative derivative in $u$, initial bias coefficient and drift in \eqref{eq:spectrum-drift}.\\
-\multicolumn{2}{@{}l}{\hyperlink{section.8}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}8\quad Overlaps and joint fluctuations}}\\*
+\multicolumn{2}{@{}l}{\hyperlink{section.8}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}8\quad Covariances under common cuts}}\\*
+$\rho_i$, $n_{i,0}$, $\tau_i$ & Leading dimension in units of $d^2$, end of the first block and stopping time for system $i$.\\
+$D_\ell^i$, $Y_\ell^i$, $M_k^i$ & Statistical dimension after $\ell$ cuts, loss at the next cut and sum of predicted minus realized losses through cut $k$, stopped at $\tau_i$.\\
+$P_i$, $Q_i$, $L_i$, $p_i$ & Current projection, projection energy, energy loss and $\sqrt{D_\ell^i}/d$.\\
+$q_\ell(c)$, $C_\ell^{ij}(c)$ & Normalized overlap of two projections and covariance of the two probe energies at probe correlation $c$.\\
+$B_\ell^{ij}$, $U_\ell(c)$ & Sum of conditional covariances of the dimension losses and $(C_\ell^{ij}(c)+B_\ell^{ij})/d^2$.\\
+$Z_{i,d}$ & Stopped sum $M^i_{n_{i,0}}/d$ giving the fluctuation of the surplus.\\
+\multicolumn{2}{@{}l}{\hyperlink{section.9}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}9\quad Overlaps and joint fluctuations}}\\*
 $P_j^{\rm sc}$, $G(t)$, $H(t)$ & Semicircle orthonormal polynomial, correlated GOE probe and its variance-one semicircle scaling.\\
 $c_{i,n}$, $q^0_{ij}$, $F^0_{ij}$ & Semicircle coefficients, initial normalized overlap and initial covariance divided by $d^2$ in the limit.\\
 $P(s)$, $R_{ij}$ & Product $\sqrt{(\rho_i-s)(\rho_j-s)}$ and its value at zero.\\
 $U(s,c)$, $q(s,c)$, $\Psi(s,x)$ & Subsequential limits of $U_\ell(c)$ and $q_\ell(c)$ at time $s$, and $U$ in the variable $x=cP(s)$.\\
 $a(s)$, $q_{ij}(s)$, $\Gamma_{ij}$ & Maximizer at time $s$, the value $q(s,0)=q^0_{ij}(a(s))$ and limiting covariance in \eqref{eq:spectrum-cov}.\\
 $N_d[u,w]$, $\mathfrak m_u$, $Z_u$ & Threshold for $d\lambda_1(X)\ge u+w/d$, center in \eqref{eq:spectrum-center} and Gaussian fluctuation in \eqref{eq:spectrum-second}.\\
-\multicolumn{2}{@{}l}{\hyperlink{section.9}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}9\quad Minimizing the nuclear norm}}\\*
+\multicolumn{2}{@{}l}{\hyperlink{section.10}{\rule{0pt}{1.5em}\sffamily\bfseries\color{sea}10\quad Minimizing the nuclear norm}}\\*
 $F_\beta$, $t_\beta$, $N_d^{(\beta)}$ & Objective $\tr X_++\beta\tr X_-$, conjectured loss $4/(1+\beta)^2$ in units of $d$ rows and largest sample size with a PSD minimizer.\\
 $P$, $H(w)$, $T$ & Trace dual $I_d-H(w)$, weighted sum $\sum_iw_i g_i g_i^\top$ and minimum trace of a fit.\\
 $A$, $s$, $k$, $a'$, $\tau$ & Constant $3\pi/2$, displacement of the trace level, block length, level after deleting a block and the corresponding trace.\\

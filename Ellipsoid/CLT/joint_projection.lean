@@ -15,7 +15,7 @@ open TighterWindow Spectral GOE.Mixed PilotWidth
 variable {d j m : ℕ} {a b : ℝ} {v : Offset.Cloud d m} {x y : MatE d}
 
 /-- Equal trace contributions turn the two equations into their midpoint.
-Paper: Proposition 5.17 (alternative midpoint argument). -/
+Paper: Lemma 5.15. -/
 theorem midpoint_mem (hd : 4 < (d:ℝ)) (ha : a < d) (hb : b < d)
     (hx : x ∈ cone a v j) (hy : y ∈ cone b v j) :
     (toMat y).trace • x + (toMat x).trace • y ∈ cone ((a+b)/2) v j := by
@@ -58,7 +58,7 @@ lemma trace_range (hx : x ∈ cone a v j) (hn : 0 < ‖x‖) (hd : 0 < d) :
 /-- The midpoint polar inequality penalizes both squared distances.
 This keeps the residual at the midpoint projection and clears the denominator
 in the trace weights.
-Paper: Proposition 5.17 (alternative midpoint argument). -/
+Paper: Lemma 5.15. -/
 theorem mixture_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {g x y z : E} {u w : ℝ}
     (hx : ⟪g,x⟫ = ‖x‖^2) (hy : ⟪g,y⟫ = ‖y‖^2)

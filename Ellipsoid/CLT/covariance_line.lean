@@ -17,7 +17,7 @@ open TighterWindow
 
 /-- Uniform quadratic approximation, with its derivative, at a single
 probe and the system's own row level.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 def LineApprox (a : ℕ → ℝ) (K : ∀ d, SectionCone (MatE d)) : Prop :=
   ∀ R : ℝ, 0 < R → ∃ E : ∀ d, Joint d → ℝ,
     Tendsto (fun d => ∫ p, E d p ^ 2 ∂jointLaw d) atTop (𝓝 0) ∧
@@ -188,7 +188,7 @@ private lemma square_pair {x y z : ℝ} (h : |x| ≤ |y| + z) :
 
 /-- A single-probe estimate at each of the two original levels is enough
 for both signs and all correlations, including the endpoints.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem compactRays_of_line {a b r : ℕ → ℝ} {K M : ∀ d, SectionCone (MatE d)}
     (hr : Tendsto r atTop (𝓝 0))
     (hx : ∀ᶠ d in atTop, Regular (r d) (a d) (K d))

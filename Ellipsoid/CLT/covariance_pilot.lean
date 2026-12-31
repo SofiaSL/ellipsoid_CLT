@@ -79,7 +79,7 @@ end Crossing
 
 /-- The diagonal process U at correlation one. The bracket already includes
 the normalization by d².
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def diagonal (k : ℕ) (v : Sample d n) :=
   Covariance.transport four four inBand 1 k v
 
@@ -101,7 +101,7 @@ private lemma diagonal_error (hd : 0 < d) {k : ℕ} (hk : k ≤ n) (v : Sample d
 /-- Uniformly through the reserve, the probe covariance plus the bracket
 drops by two per row on the unscaled level. The initial limit for the
 level-four cone is σ² + 1/2.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem diagonal_transport (hm : CriticalScale m x) (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | ∃ k ≤ pilotCount d (m d),
@@ -127,7 +127,7 @@ theorem diagonal_transport (hm : CriticalScale m x) (ε : ℝ) (hε : 0 < ε) :
 
 /-- At the reserve, the bracket equals the initial probe variance
 on scale d minus twice the limiting fraction of rows. Here ρ = 1/4.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem four_variance_limit (hm : CriticalScale m x) (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | ε ≤ |bracket (pilotCount d (m d)) v - (probeVariance (prefixCone v 0) - 1/2)|})
@@ -158,7 +158,7 @@ theorem four_variance_limit (hm : CriticalScale m x) (ε : ℝ) (hε : 0 < ε) :
 /-- The sum of conditional variances of the normalized centered losses
 converges in probability to σ². At the reserve, C/d² vanishes and the
 number of cuts divided by d² tends to 1/4.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem predictable_variance (hm : CriticalScale m x) :
     ∀ ε > 0, Tendsto (fun d => (pilotLawMeasure d (m d)).real
       {v | ε ≤ dist (bracket (pilotCount d (m d)) v) sigmaSq}) atTop (𝓝 0) := by

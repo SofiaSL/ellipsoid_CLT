@@ -137,7 +137,7 @@ private lemma time_lp (R : ℝ) :
 
 /-- Square integrability of both factors and both of their approximations,
 for every finite cutoff and both orientations of the ray.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem ray_lp (hc : c ∈ Icc (0:ℝ) 1) (a b : ℝ) (K M : SectionCone (MatE d)) (σ R : ℝ) :
     MemLp (raySpeed a K σ) 2 ((jointLaw d).prod (volume.restrict (Ioc 0 R))) ∧
     MemLp (rayChange c a M σ) 2 ((jointLaw d).prod (volume.restrict (Ioc 0 R))) ∧

@@ -77,7 +77,7 @@ private lemma coordinate_twelfth (i : Fin d) :
 
 /-- The scaled rank-one direction has bounded sixth moment at every
 level satisfying the small shift hypothesis.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem row_six {d : ℕ} {a : ℝ} (hd : 0 < d) (ha : |a| / Real.sqrt d ≤ 1) :
     (∫ g, ‖Level.rowVector a g‖^6 ∂standardPointLaw d) ≤ 1000000000 := by
   have hi (i : Fin d) : Integrable (fun g : Fin d → ℝ => (g i ^ 2)^6) (standardPointLaw d) := by

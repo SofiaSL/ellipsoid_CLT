@@ -4,8 +4,8 @@ import Ellipsoid.CLT.covariance_fluctuation
 
 /-! # The product of the two losses
 
-The quadratic approximation of Lemma 5.14 and the two marginal geometry
-bounds imply equation (5.4), with an explicit error uniform in correlation.
+The quadratic approximation of Lemma 8.1 and the two marginal geometry
+bounds imply equation (8.4), with an explicit error uniform in correlation.
 The approximation is required only at a single Gaussian probe per cone.
 -/
 
@@ -59,7 +59,7 @@ variable {d : ℕ} {a b c r ε : ℝ} {K M : SectionCone (MatE d)}
 
 /-- Mean square of the quadratic approximation error for one loss.
 The independent second probe is integrated out.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 def lossError (a : ℝ) (K : SectionCone (MatE d)) :=
   ∫ p, (leftLoss a K p - leftStat a K p ^ 2)^2 ∂jointLaw d
 
@@ -85,7 +85,7 @@ lemma proxy_lp {e : ℝ} (hc : c ∈ Icc (0:ℝ) 1)
 
 /-- The two squared row statistics have covariance 2q² to leading order.
 Only the geometry of the two individual cones is used.
-Paper: Section 5.7, equation (5.4). -/
+Paper: Companion Section 8.2, equation (8.4). -/
 theorem square_covariance (hd : 0 < d) (hr : r ≤ 1)
     (hx : Regular r a K) (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1) :
     |covariance (fun p => leftStat a K p ^ 2) (fun p => rightStat c b M p ^ 2) (jointLaw d)
@@ -99,10 +99,10 @@ theorem square_covariance (hd : 0 < d) (hr : r ≤ 1)
   have hu := h.product
   constructor <;> linarith only [abs_le.mp hu, abs_le.mp hs]
 
-/-- Quantitative form of (5.4), uniform over the whole correlation interval.
-The error consists of the two L² errors in Lemma 5.14 and an O(r²) term
+/-- Quantitative form of (8.4), uniform over the whole correlation interval.
+The error consists of the two L² errors in Lemma 8.1 and an O(r²) term
 from the projected norms, trace shifts, and fourth cumulants.
-Paper: Section 5.7, equation (5.4). -/
+Paper: Companion Section 8.2, equation (8.4). -/
 theorem loss_covariance (hd : 0 < d) (hr : r ≤ 1)
     (hx : Regular r a K) (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1)
     (he : 0 ≤ ε) (hK : lossError a K ≤ ε^2) (hM : lossError b M ≤ ε^2) :
@@ -123,9 +123,9 @@ theorem loss_covariance (hd : 0 < d) (hr : r ≤ 1)
   · simp only [← pow_mul, show 2*2 = (4:ℕ) by decide]
     nlinarith only [(abs_le.mp h.right).2, pow_le_one₀ hx.pos.le hr (n:=2)]
 
-/-- Uniform convergence in (5.4) from the marginal square approximations.
+/-- Uniform convergence in (8.4) from the marginal square approximations.
 Both the levels and the histories may vary with dimension.
-Paper: Section 5.7, equation (5.4). -/
+Paper: Companion Section 8.2, equation (8.4). -/
 theorem loss_covariance_uniform {a b r : ℕ → ℝ} {K M : ∀ d, SectionCone (MatE d)}
     (hx : ∀ᶠ d in atTop, Regular (r d) (a d) (K d))
     (hy : ∀ᶠ d in atTop, Regular (r d) (b d) (M d))

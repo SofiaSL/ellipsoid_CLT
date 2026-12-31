@@ -20,7 +20,7 @@ variable {d : ℕ}
 /-! ## Normalization and linearity -/
 
 /-- A quadratic statistic with the matrix coefficient and the mean separated.
-Paper: Proposition 5.16, equation (5.4). -/
+Paper: Companion Proposition 8.3, equation (8.4). -/
 def quadratic (P : MatE d) (m : ℝ) (g : Fin d → ℝ) :=
   (g ⬝ᵥ (toMat P *ᵥ g) - (toMat P).trace) / √2 + m
 
@@ -105,7 +105,7 @@ private lemma residual_second (P : MatE d) (hs : (toMat P).IsHermitian) :
   ring
 
 /-- The shift contributes its square to the second moment.
-Paper: Proposition 5.16, equation (5.4). -/
+Paper: Companion Proposition 8.3, equation (8.4). -/
 theorem quadratic_second (P : MatE d) (m : ℝ) (hs : (toMat P).IsHermitian) :
     (∫ g, quadratic P m g ^ 2 ∂standardPointLaw d) = ‖P‖^2 + m^2 := by
   rw [shifted_moment]
@@ -204,7 +204,7 @@ private lemma residual_fourth (P : MatE d) (hs : (toMat P).IsHermitian) :
   ring
 
 /-- The exact fourth moment, with its third- and fourth-cumulant corrections.
-Paper: Proposition 5.16, equation (5.4). -/
+Paper: Companion Proposition 8.3, equation (8.4). -/
 theorem quadratic_fourth_eq (P : MatE d) (m : ℝ) (hs : (toMat P).IsHermitian) :
     (∫ g, quadratic P m g ^ 4 ∂standardPointLaw d) =
       3*(‖P‖^2)^2 + 12 * (∑ i, hs.eigenvalues i ^ 4) +
@@ -230,7 +230,7 @@ private lemma eigenvalue_sum (P : MatE d) (hs : (toMat P).IsHermitian) (j : ℕ)
 
 /-- Uniform control of the fourth moment error by the operator norm
 and the mean shift, also valid for indefinite tests.
-Paper: Proposition 5.16, equation (5.4). -/
+Paper: Companion Proposition 8.3, equation (8.4). -/
 theorem quadratic_fourth (P : MatE d) (m : ℝ) (hs : (toMat P).IsHermitian) :
     |(∫ g, quadratic P m g ^ 4 ∂standardPointLaw d) - 3*(‖P‖^2)^2| ≤
       12 * ‖toMat P‖^2 * ‖P‖^2 + 8*√2 * |m| * ‖toMat P‖*‖P‖^2 +

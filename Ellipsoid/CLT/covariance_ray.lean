@@ -27,7 +27,7 @@ def shiftedPair (c a T : ℝ) (K M : SectionCone (MatE d)) :=
 
 /-- Keep the difference on the original ray. The factor 1/d is already
 included in the row vector.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 def rayDifference (c a : ℝ) (K M : SectionCone (MatE d)) (p : Joint d) (σ t : ℝ) :=
   Level.rise a K p.1 σ (p.2.1 - (σ*t) • Level.rowVector a p.1) *
     (M.energy (mix c p.2) - M.energy (mix c p.2 - (σ*c*t) • Level.rowVector a p.1))
@@ -414,7 +414,7 @@ lemma missed_eq_zero {a : ℝ} {K : SectionCone (MatE d)} (hT : 0 ≤ T) {p : Jo
 
 /-- Exact decomposition at any nonnegative deterministic cutoff, for
 both endpoints of the correlation interval as well as its interior.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem mixedLeft_ray (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : SectionCone (MatE d))
     (hT : 0 ≤ T) :
     mixedLeft c a K M = shiftedPair c a T K M + originalPair c a T K M +

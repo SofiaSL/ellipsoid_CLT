@@ -58,7 +58,7 @@ private lemma conditional_bound (hc : c ∈ Icc (0:ℝ) 1)
 
 /-- A single-probe bound suffices for the exceptional part of the
 translated pairing, including the endpoint correlations.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem badPair_le (hc : c ∈ Icc (0:ℝ) 1) (K M : SectionCone (MatE d))
     {F : MatE d → ℝ} {m : ℝ} {S : Set (MatE d)}
     (hi : IntegrableOn (fun x => |F x - radialApprox K m x| *
@@ -83,7 +83,7 @@ theorem badPair_le (hc : c ∈ Icc (0:ℝ) 1) (K M : SectionCone (MatE d))
 /-- The interior expansion with a weighted exceptional-set bound for one
 probe. Both the good set and the constant are independent of the correlation
 and the comparison cone.
-Paper: Section 5.7, equation (5.3). -/
+Paper: Companion Section 8.1, equation (8.2). -/
 def SingleRayWindow (a T ε : ℝ) (K : SectionCone (MatE d)) : Prop :=
   ∃ (S : Set (MatE d)) (m : ℝ), MeasurableSet S ∧
     (∀ x ∈ S, K.dimension / 2 ≤ K.energy x) ∧

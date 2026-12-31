@@ -96,7 +96,7 @@ private lemma pairing_replica_eq (hh : MemLp H 4 (μ.prod ν)) (hy : MemLp Y 2 �
 /-- At a fixed row take two independent probes. In the squared pairing the
 centered probe product has mean zero, so any constant k can be removed
 from the row average. Its L² norm is the energy variance.
-Paper: Proposition 5.16, fluctuations of the conditional covariance. -/
+Paper: Companion Proposition 8.3, fluctuations of the conditional covariance. -/
 theorem pairing_second_replica (hh : MemLp H 4 (μ.prod ν)) (hy : MemLp Y 2 ν) (k : ℝ) :
     (∫ a, pairing ν H Y a ^ 2 ∂μ) ≤
       Real.sqrt (∫ z, (replica μ H z - k)^2 ∂ν.prod ν) * Var[Y; ν] := by
@@ -114,7 +114,7 @@ theorem pairing_second_replica (hh : MemLp H 4 (μ.prod ν)) (hy : MemLp Y 2 ν)
 
 /-- Direct one-loss contribution using only the fourth moment, the proxy
 approximation, the old variance bound and the replica error.
-Paper: Proposition 5.16, fluctuations of the conditional covariance. -/
+Paper: Companion Proposition 8.3, fluctuations of the conditional covariance. -/
 theorem cost_le_replica (F : A × B → ℝ) (hh : MemLp H 4 (μ.prod ν))
     (hy : MemLp Y 2 ν) {v : ℝ} (hv : Var[Y; ν] ≤ v) (k : ℝ) :
     cost μ ν F H Y v ≤ (∫ p, F p ^ 4 ∂μ.prod ν) +

@@ -122,7 +122,7 @@ private lemma second_sub {f g : A → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 �
 
 /-- The error from replacing a loss in a mixed term costs only the old
 energy variance times the squared approximation error.
-Paper: Proposition 5.16, fluctuations of the conditional covariance. -/
+Paper: Companion Proposition 8.3, fluctuations of the conditional covariance. -/
 theorem pairing_replacement (hf : MemLp F 2 (μ.prod ν)) (hh : MemLp H 2 (μ.prod ν))
     (hy : MemLp Y 2 ν) {v : ℝ} (hv : Var[Y; ν] ≤ v) :
     (∫ a, pairing ν F Y a ^ 2 ∂μ) ≤ 2 * (v * (∫ p, (F p - H p)^2 ∂μ.prod ν) +
@@ -158,7 +158,7 @@ private lemma second_four {f g h : A → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 
 /-- Generic second moment bound for a corrected conditional covariance.
 Here F and G are the losses, X and Y the old energies, H and T two
 approximations to the losses, and u and v energy variance bounds.
-Paper: Proposition 5.16, fluctuations of the conditional covariance. -/
+Paper: Companion Proposition 8.3, fluctuations of the conditional covariance. -/
 theorem corrected_second {I : A → ℝ} {u v : ℝ}
     (hx : MemLp X 2 ν) (hy : MemLp Y 2 ν) (hu : Var[X; ν] ≤ u) (hv : Var[Y; ν] ≤ v)
     (hf : MemLp F 2 (μ.prod ν)) (hg : MemLp G 2 (μ.prod ν))
@@ -193,7 +193,7 @@ open TighterWindow
 variable {d : ℕ} {c : ℝ} {U : Probe d → MatE d}
 
 /-- The unscaled increment at a single fresh row, before averaging the row.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def increment (c a b : ℝ) (K M : SectionCone (MatE d)) (g : Fin d → ℝ) :=
   probeCov c (K.cut (Level.rowVector a g)) (M.cut (Level.rowVector b g)) -
     probeCov c K M + covariance (dimensionLoss a K) (dimensionLoss b M) (standardPointLaw d)
@@ -274,7 +274,7 @@ private lemma loss_fourth (K : SectionCone (MatE d)) (a : ℝ)
 /-- The two fourth moments, the errors of the two approximations and
 the conditional covariances of the proxies control the unscaled increment.
 In the paper H and T are the two normalized squared linear statistics.
-Paper: Proposition 5.16, fluctuations of the conditional covariance. -/
+Paper: Companion Proposition 8.3, fluctuations of the conditional covariance. -/
 theorem increment_second (hc : c ∈ Icc (0:ℝ) 1) (a b : ℝ) (K M : SectionCone (MatE d))
     {H T : Joint d → ℝ}
     (hh : MemLp H 2 (jointLaw d)) (ht : MemLp T 2 (jointLaw d)) :

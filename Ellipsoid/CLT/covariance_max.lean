@@ -22,7 +22,7 @@ def innovation (U : ℕ → Sample d n → ℝ) (A : ℕ → Set (Sample d n)) (
   (A i).indicator (fun v => U (i+1) v - U i v - drift U i v)
 
 /-- The martingale part through the first k cuts.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def martingale (U : ℕ → Sample d n → ℝ) (A : ℕ → Set (Sample d n)) (k : ℕ) (v : Sample d n) :=
   ∑ i ∈ range k, innovation U A i v
 
@@ -150,7 +150,7 @@ private lemma martingale_square (hj : j ≤ n) :
 
 /-- The second moment of the martingale equals the expected accumulated
 conditional variance, even when the processes have different stopping times.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem martingale_second (hj : j ≤ n) :
     (∫ v, martingale U A j v ^ 2 ∂pilotLawMeasure d n) =
       ∑ i ∈ range j, ∫ v, fresh (fun w => innovation U A i w ^ 2) i v ∂pilotLawMeasure d n := by
@@ -224,7 +224,7 @@ private lemma cross_meas (j : ℕ) (ε : ℝ) :
     (measurableSet_le measurable_const (martingale_meas h k).abs)
 
 /-- First-passage bound by the expected sum of the conditional variances.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem martingale_max_centered (hj : j ≤ n) (hε : 0 < ε) :
     ε^2 * (pilotLawMeasure d n).real {v | ∃ k ≤ j, ε ≤ |martingale U A k v|} ≤
       ∑ i ∈ range j, ∫ v, fresh (fun w => innovation U A i w ^ 2) i v ∂pilotLawMeasure d n := by
@@ -244,7 +244,7 @@ theorem martingale_max_centered (hj : j ≤ n) (hε : 0 < ε) :
   exact sq_nonneg _
 
 /-- It suffices to bound the second moment of the uncentered change.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem martingale_max (hj : j ≤ n) (hε : 0 < ε) :
     ε^2 * (pilotLawMeasure d n).real {v | ∃ k ≤ j, ε ≤ |martingale U A k v|} ≤
       ∑ i ∈ range j, ∫ v, ((A i).indicator (fun w => U (i+1) w - U i w) v)^2
@@ -302,7 +302,7 @@ private lemma scale_limit {b : ℕ → ℝ}
 
 /-- A bound on the sum of expected conditional variances suffices for
 uniform control of the scaled martingale.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem martingale_small_of_variances
     (h : ∀ᶠ d in atTop, Adapted (U d) (A d)) (hj : ∀ᶠ d in atTop, j d ≤ n d)
     (hsmall : Tendsto (fun d => (∑ i ∈ range (j d), ∫ v,
@@ -314,7 +314,7 @@ theorem martingale_small_of_variances
   filter_upwards [h, hj] with d hd hdj using fun _ ht => martingale_max_centered hd hdj ht
 
 /-- One may instead bound the integrated second moments before centering.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem martingale_small_of_sum
     (h : ∀ᶠ d in atTop, Adapted (U d) (A d)) (hj : ∀ᶠ d in atTop, j d ≤ n d)
     (hsmall : Tendsto (fun d => (∑ i ∈ range (j d), ∫ v,
@@ -327,7 +327,7 @@ theorem martingale_small_of_sum
 
 /-- A uniform o(d²) conditional second moment per surviving cut yields a
 vanishing scaled martingale maximum on any O(d²) interval.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem martingale_small {C : ℝ} {b : ℕ → ℝ}
     (h : ∀ᶠ d in atTop, Adapted (U d) (A d))
     (hj : ∀ᶠ d in atTop, j d ≤ n d ∧ (j d : ℝ) ≤ C * (d:ℝ)^2)

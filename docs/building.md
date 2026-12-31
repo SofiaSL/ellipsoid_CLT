@@ -54,11 +54,13 @@ the stopping rule for the finite sample. It prints the fitting
 predicate, Gaussian law and solution axioms. The [axiom audit](../scripts/check_axioms.lean)
 checks all declarations from the solution and its project imports, including
 private declarations. It checks that the CLT uses the infinite-sample theorem,
-the surplus CLT, the Gaussian drift calculation, the midpoint, score,
-averaging and final probability arguments. For Section 7 it requires the
-predictable variance limit and the scalar martingale CLT in the proof
-of the threshold. A dependency on the older direct energy proof fails
-the audit. It also checks that the Lean bounds for light tails and
+the surplus CLT, the Gaussian drift calculation, the score, averaging
+and final probability arguments. For Section 5.7 the audit requires the
+initial projection energy law, the one-row estimate and the limiting
+characteristic function. For Section 5.8 it checks the midpoint comparison
+and the bound on the difference of losses. It rejects a threshold proof
+that depends on the supplementary predictable variance and martingale
+CLT results. It also checks that the Lean bounds for light tails and
 exceptional weights use the same Gaussian game estimate and concentration
 inequality. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -85,7 +87,10 @@ or indirectly. The replay records the selected declarations, their dependencies
 and axioms in `audit.json` and packages the Lean tree and manuscript in
 `replay.zip`. The second command checks the report against the current checkout
 and regenerates the static pages. The formal audit
-covers Theorem 1.1. The companion paper is outside the paper graph.
+covers Theorem 1.1. The paper graph follows the main manuscript.
+The companion paper uses the covariance and centered-loss results in
+Sections 8 and 9. Their Lean counterparts are listed as additional
+results in the formal audit.
 
 ### Editing the paper graph
 
@@ -101,7 +106,7 @@ prerequisite to a result that uses it.
   and map source titles to HTTPS links in `references`.
 - Put the mathematical inputs of the proof in `needs`, including
   those used when a proof resumes later. The renderer derives the reverse
-  links and a path to the CLT or one of the extension theorems. An explanatory reference to a later
+  links and a path to the CLT. An explanatory reference to a later
   application belongs in the prose.
 - List related declaration names in `lean` and additional file
   paths in `sources`. Use `formalNote` to explain a

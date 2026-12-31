@@ -36,19 +36,19 @@ section SingleStep
 variable (X Y : History d n) (A : ℕ → Set (Sample d n)) (c : ℝ)
 
 /-- The predictable covariance of the two dimension losses through cut k.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def bracketCov (k : ℕ) (v : Sample d n) :=
   ∑ l ∈ range k, (A l).indicator (fun w =>
     covariance (dimensionLoss (X.level l w) (X.cone l w))
       (dimensionLoss (Y.level l w) (Y.cone l w)) (standardPointLaw d)) v
 
 /-- C+B before dividing by d².
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def unscaled (k : ℕ) (v : Sample d n) :=
   probeCov c (X.cone k v) (Y.cone k v) + bracketCov X Y A k v
 
 /-- The process U at correlation c.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def transport (k : ℕ) (v : Sample d n) := unscaled X Y A c k v / (d:ℝ)^2
 
 variable {X Y A c} {j : ℕ}
@@ -79,7 +79,7 @@ lemma change_row (hx : Follows X A j) (hy : Follows Y A j)
 
 /-- Each fresh drift equals the joint loss covariance less the two mixed
 covariances. The predictable bracket restores the covariance of the means.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem drift_eq_step (hc : c ∈ Icc (0:ℝ) 1) (hx : Follows X A j) (hy : Follows Y A j)
     (h : Adapted (unscaled X Y A c) A) {i : Fin n} (hi : i.val < j)
     {v : Sample d n} (hv : v ∈ A i.val) :
@@ -103,9 +103,9 @@ theorem scaled_drift (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
     simp only [drift, transport, fresh, dite_eq_left i.isLt, ← sub_div, integral_div]
   rw [he, mul_div_cancel₀ _ (by positivity), drift_eq_step hc hx hy h hi hv]
 
-/-- Equation (18) with the absolute errors of (5.4) and both instances
-of (17) kept explicit, so it also controls the bounded initial interval.
-Paper: Proposition 5.16. -/
+/-- Equation (8.6) with the absolute errors of (8.4) and both instances
+of (8.5) kept explicit, so it also controls the bounded initial interval.
+Paper: Companion Proposition 8.3. -/
 theorem transport_step (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
     (hx : Follows X A j) (hy : Follows Y A j)
     (h : Adapted (unscaled X Y A c) A) {i : Fin n} (hi : i.val < j)
@@ -118,7 +118,7 @@ theorem transport_step (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
 
 /-- On the initial interval the two mixed terms need only be bounded.
 No asymptotic approximation is used there.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem initial_bound (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
     (hx : Follows X A j) (hy : Follows Y A j)
     (h : Adapted (unscaled X Y A c) A) {i : Fin n} (hi : i.val < j)
@@ -132,10 +132,10 @@ theorem initial_bound (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
 
 end SingleStep
 
-/-- Uniformity of (5.4) and of (17) in both orders passes to (18) on
+/-- Uniformity of (8.4) and of (8.5) in both orders passes to (8.6) on
 the same interval of active histories. A lower cutoff can exclude the
 initial rows where only a bounded estimate is available.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem interior_drift {n l j : ℕ → ℕ} {X Y : ∀ d, History d (n d)}
     {A : ∀ d, ℕ → Set (Sample d (n d))} {c : ℝ} {r : ℕ → ℝ}
     (hc : c ∈ Icc (0:ℝ) 1)
@@ -153,9 +153,9 @@ theorem interior_drift {n l j : ℕ → ℕ} {X Y : ∀ d, History d (n d)}
   exact (transport_step hp hc hd.1 hd.2.1 hd.2.2 hi hv).trans_lt ((he i hl hi v hv).trans_lt hs')
 
 /-- Choose an active history in each dimension. It suffices to check
-the hypotheses separately for each cone. The resulting error in (18)
+the hypotheses separately for each cone. The resulting error in (8.6)
 is uniform in the probe correlation.
-Paper: Proposition 5.16, equation (18). -/
+Paper: Companion Proposition 8.3, equation (8.6). -/
 theorem drift_of_rays {n k j : ℕ → ℕ} {X Y : ∀ d, History d (n d)}
     {A : ∀ d, ℕ → Set (Sample d (n d))} {v : ∀ d, Sample d (n d)}
     {r : ℕ → ℝ} {p : ℝ}
@@ -191,7 +191,7 @@ def Approximation (c a b : ℝ) (K M : SectionCone (MatE d)) (r : ℝ) : Prop :=
         (fun z => K.energy z.1) (4*K.dimension)) ≤ r
 
 /-- An alternative way to obtain the mixed-pairing input from the conditional
-fourth moments in the proof of (5.4). Average the product of the squared
+fourth moments in the proof of (8.4). Average the product of the squared
 statistics at two independent probes over the common row. The comparison
 constant can be any number since the old energies are centered. -/
 def momentCost (F H : Joint d → ℝ) (D k : ℝ) :=
@@ -205,7 +205,7 @@ open private CovarianceCut.probe_variance from Ellipsoid.CLT.covariance_fluctuat
 /-- A fourth moment bound and vanishing errors for the squared statistic
 and its conditional product suffice for the fluctuation estimate. This
 version does not require differentiating the projection.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem Approximation.of_moments {c a b k l r : ℝ} {K M : SectionCone (MatE d)}
     {H T : Joint d → ℝ} (hc : c ∈ Icc (0:ℝ) 1)
     (hh : MemLp H 4 (jointLaw d)) (ht : MemLp T 4 (jointLaw d))
@@ -223,7 +223,7 @@ theorem Approximation.of_moments {c a b k l r : ℝ} {K M : SectionCone (MatE d)
 
 /-- A uniform subquadratic error in the mixed-pairing estimate makes
 the entire martingale part of U negligible up to the common cutoff.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem transport_max {n j : ℕ → ℕ} {X Y : ∀ d, History d (n d)}
     {A : ∀ d, ℕ → Set (Sample d (n d))} {c B : ℝ} {r : ℕ → ℝ}
     (hc : c ∈ Icc (0:ℝ) 1)
@@ -296,7 +296,7 @@ private lemma tail_eq (hj : j ≤ m) (hv : ∀ i < m, v ∈ A i) :
 /-- Choose a common interior cutoff j close to ρd². The first sum allows
 bounded errors on the initial interval and small errors in the interior.
 Only the variances of dimension losses are needed in the tail.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 structure Interior (X : History d n) (A : ℕ → Set (Sample d n)) (j m : ℕ) (ρ δ : ℝ) : Prop where
   before : j ≤ m
   length : m ≤ n
@@ -332,7 +332,7 @@ theorem Interior.bound {ρ δ : ℝ} (h : Interior X A j m ρ δ) (hd : 0 < d)
 /-- The diagonal variance formula for any history admitting the interior
 estimates. For each tolerance choose the interior cutoff first, then send d
 to infinity. No estimate of a mixed covariance is needed in the tail.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem one_system {n m : ℕ → ℕ} {ρ : ℝ} {X : ∀ d, History d (n d)}
     {A : ∀ d, ℕ → Set (Sample d (n d))}
     (hexit : Tendsto (fun d => (pilotLawMeasure d (n d)).real

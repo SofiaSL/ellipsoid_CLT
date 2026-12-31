@@ -19,14 +19,14 @@ variable {K M : ∀ d, SectionCone (MatE d)} {a b r : ℕ → ℝ} {p : ℝ}
 
 /-- Interior geometry for one system. The small parameter r controls
 the cap, inverse projection length and normalized trace shift.
-Paper: Section 5.7. -/
+Paper: Companion Section 8. -/
 structure Interior (p : ℝ) (r a : ℕ → ℝ) (K : ∀ d, SectionCone (MatE d)) : Prop where
   regular : ∀ᶠ d in atTop, Regular (r d) (a d) (K d)
   radius_lower : ∀ᶠ d in atTop, p ≤ radius (K d)
 
 /-- Inputs on the ray of the first system. A pair of systems may have
 different cutoffs, good sets and constants in the two orders.
-Paper: Section 5.7, Lemma 5.15. -/
+Paper: Companion Section 8.3, Lemma 8.2. -/
 def RayInputs (a b : ℕ → ℝ) (K M : ∀ d, SectionCone (MatE d)) : Prop :=
   CompactRays a b K M ∧ ∃ (T δ e : ℕ → ℝ) (C u : ℝ), 0 < u ∧
     Tendsto T atTop atTop ∧ Tendsto e atTop (𝓝 0) ∧
@@ -53,7 +53,7 @@ private lemma shifted_small {e : ℕ → ℝ} (he : Tendsto e atTop (𝓝 0)) (p
 /-- The full mixed estimate, uniformly up to and including the endpoints
 of the correlation interval. The fourth moments give 2bq − b²/2 on the
 original ray, and radial regression restores b²/2.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem mixed_uniform (hp : 0 < p) (hr : Tendsto r atTop (𝓝 0))
     (hx : Interior p r a K) (hy : Interior p r b M) (hi : RayInputs a b K M)
     (ε : ℝ) (hε : 0 < ε) :
@@ -79,9 +79,9 @@ theorem mixed_uniform (hp : 0 < p) (hr : Tendsto r atTop (𝓝 0))
   exact (add_lt_add (add_lt_add (add_lt_add he' ht') (add_lt_add (hc' c h) hf')) hg').trans_eq
     (by ring)
 
-/-- Sum the error in (5.4) and the errors in both orders of (17) for
+/-- Sum the error in (8.4) and the errors in both orders of (8.5) for
 the same pair of old cones. Neither history depends on the fresh row.
-Paper: Proposition 5.16, equation (18). -/
+Paper: Companion Proposition 8.3, equation (8.6). -/
 theorem localError_uniform (hp : 0 < p) (hr : Tendsto r atTop (𝓝 0))
     (hx : Interior p r a K) (hy : Interior p r b M)
     (hK : Tendsto (fun d => lossError (a d) (K d)) atTop (𝓝 0))

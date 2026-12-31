@@ -81,7 +81,7 @@ theorem loss_drift (hm : CriticalScale m x) (ε : ℝ) (hε : 0 < ε) :
 
 /-- On survival the first-block decomposition is an exact identity. The initial
 offset is the cost of the cap, with a negative sign.
-Paper: Lemma 7.1 and the proof of Proposition 1.2. -/
+Paper: Companion Lemma 8.4 and equation (8.7). -/
 theorem surplus_decomposition (hr : lastBlockSize d ≤ n)
     (A : ℕ → Set (Fin n → Fin d → ℝ)) (v : Fin n → Fin d → ℝ)
     (ha : ∀ l < pilotCount d n, v ∈ A l) :
@@ -115,7 +115,7 @@ private lemma approximation_bound {z t s x e f : ℝ} (he : z = s + t + e + f) :
 /-- The surplus differs from the shifted sum of stopped centered losses by
 a term tending to zero in probability, for any stop that reaches the reserve
 with probability tending to one.
-Paper: Section 7, proof of Proposition 1.2. -/
+Paper: Companion Section 8.5. -/
 theorem surplus_approximation (hm : CriticalScale m x)
     (A : ∀ d, ℕ → Set (Fin (m d) → Fin d → ℝ))
     (hA : Tendsto (fun d => (pilotLawMeasure d (m d)).real

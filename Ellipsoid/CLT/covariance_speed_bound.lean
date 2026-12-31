@@ -92,7 +92,7 @@ open private row_memLp from Ellipsoid.CLT.covariance_ray_tail
 
 /-- Bounding the row norm in L⁶ is enough for the quadratic energy
 remainder. The projection factors use the same fresh row in both terms.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem rayDifference_second_of_row (hd : 0 < d) (hr : r ≤ 1)
     (hx : Regular r a K) (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1)
     (hrow : (∫ g, ‖Level.rowVector a g‖^6 ∂standardPointLaw d) ≤ 1000000000)
@@ -119,7 +119,7 @@ theorem rayDifference_second_of_row (hd : 0 < d) (hr : r ≤ 1)
 /-- Uniform second moment for either sign of the original ray. The
 normalizations of the two row statistics cancel their sixth-moment
 denominators, so no lower bound on either radius appears.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem rayDifference_second (hd : 0 < d) (hr : r ≤ 1)
     (hx : Regular r a K) (hy : Regular r b M) (hc : c ∈ Icc (0:ℝ) 1)
     (ht : 0 ≤ t) (hs : σ = 1 ∨ σ = -1) :

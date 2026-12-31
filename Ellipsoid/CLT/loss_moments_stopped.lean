@@ -145,7 +145,7 @@ theorem stoppedV_small :
 include hm ha hb in
 /-- The two accumulated Taylor errors for the first block vanish for any
 predictable stopping rule confined to the width band.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 theorem stopped_errors :
     Tendsto (fun d => ∑ l ∈ Finset.range (pilotCount d (n d)),
       ∫ v, |stoppedX offset (A d) l v| ^ 3 ∂pilotLawMeasure d (n d)) atTop (𝓝 0) ∧

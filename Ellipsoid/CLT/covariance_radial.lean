@@ -78,7 +78,7 @@ theorem overlap_comm (hc : c ∈ Icc (0:ℝ) 1) (K M : SectionCone (MatE d)) :
   simp_rw [real_inner_comm (K.proj _) (M.proj _)]
 
 /-- Swapping the probes lets the same estimate handle both mixed terms.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem mixedRight_eq_mixedLeft (hc : c ∈ Icc (0:ℝ) 1) (b : ℝ)
     (K M : SectionCone (MatE d)) :
     mixedRight c b K M = mixedLeft c b M K := by
@@ -214,7 +214,7 @@ private lemma radial_fiber (hd : 0 < d) (hM : ∀ X ∈ M, (toMat X).IsHermitian
 
 /-- Integration by parts in the symmetric radial direction. Only symmetric
 coordinates contribute when the cone consists of symmetric matrices.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem radial_energy (hd : 0 < d) (hM : ∀ X ∈ M, (toMat X).IsHermitian) :
     (∫ x, noise x * M.energy x ∂stdGaussian (MatE d)) = 2 * M.dimension := by
   obtain ⟨hi, he⟩ := radial_deriv_integral M
@@ -266,7 +266,7 @@ theorem radial_regression_of_memLp (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1) {F : 
   simp only [integral_mul_const, mix_radius_mean hd hc, mul_assoc, integral_const_mul]
 
 /-- The radial term of the translated ray paired with the old energy.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem radial_regression (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1) (M : SectionCone (MatE d))
     (hM : ∀ X ∈ M, (toMat X).IsHermitian) :
     (∫ z, noise z.1 * M.energy (mix c z) ∂probes d) =
@@ -275,7 +275,7 @@ theorem radial_regression (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1) (M : SectionCo
   ring
 
 /-- Centering the old energy leaves the radial contribution unchanged.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem radial_regression_centered (hd : 0 < d) (hc : c ∈ Icc (0:ℝ) 1)
     (M : SectionCone (MatE d)) (hM : ∀ X ∈ M, (toMat X).IsHermitian) :
     (∫ z, noise z.1 * (M.energy (mix c z) - M.dimension) ∂probes d) =

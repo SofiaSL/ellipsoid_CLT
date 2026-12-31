@@ -57,7 +57,7 @@ private lemma terminal_scale (hm : CriticalScale n x) :
 
 set_option maxRecDepth 4096 in
 /-- The normalized variance of the terminal probe tends to zero in probability.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem terminal_variance (hm : CriticalScale n x) (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (n d)).real
       {v | ε ≤ probeVariance (prefixCone v (pilotCount d (n d)))}) atTop (𝓝 0) := by

@@ -35,7 +35,7 @@ def allowance (d l : ℕ) (δ ε : ℝ) :=
 
 /-- The three ranges of the row comparison with one extra log factor
 available for constants. No simultaneous estimates over all data are needed.
-Paper: Corollary 5.13 (characteristic function estimates). -/
+Paper: Lemma 5.14. -/
 def LocalComparison (m : ℕ → ℕ) : Prop :=
   ∀ u ε : ℝ, 0 < ε → Tendsto (fun d => (pilotLawMeasure d (m d)).real
     {v | ∃ l < pilotCount d (m d), |offset l v| ≤ band d ∧
@@ -153,7 +153,7 @@ private lemma allowance_sum {d n : ℕ} (hd : 0 < d) (hp : 1 ≤ log d)
   exact le_of_eq (by ring)
 
 /-- The three-range bounds are summable in probability.
-Paper: Corollary 5.13 (summation of characteristic function errors). -/
+Paper: Lemma 5.14 (summation of characteristic function errors). -/
 theorem cumulative (hm : CriticalScale m α) (hw : LocalMoments m) (hc : LocalComparison m) :
     CumulativeComparison m := by
   intro u ε hε

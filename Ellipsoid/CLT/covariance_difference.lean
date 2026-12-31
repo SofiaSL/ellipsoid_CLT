@@ -35,7 +35,7 @@ end Integrability
 /-! ## The difference variance and its drift -/
 
 /-- Conditional variance of the difference of the two energies at the same probe.
-Paper: Proposition 5.16, two systems. -/
+Paper: Companion Proposition 8.3, two systems. -/
 def gap (K M : SectionCone (MatE d)) :=
   Var[fun g => K.energy g - M.energy g; stdGaussian (MatE d)]
 
@@ -59,7 +59,7 @@ lemma gap_cut_integrable (a b : ℝ) (K M : SectionCone (MatE d)) :
 /-- The predictable change in the variance of the difference, compensated
 by the variance of the new loss difference, is the sum of the two diagonal
 changes less twice the cross term.
-Paper: Proposition 5.16, two systems. -/
+Paper: Companion Proposition 8.3, two systems. -/
 theorem gap_step (a b : ℝ) (K M : SectionCone (MatE d)) :
     (∫ g, gap (K.cut (Level.rowVector a g)) (M.cut (Level.rowVector b g))
         ∂standardPointLaw d) - gap K M +
@@ -81,7 +81,7 @@ def diffError (a b : ℝ) (K M : SectionCone (MatE d)) :=
     4 * |(radius M / radius K + radius K / radius M - 2) * overlap 1 K M|
 
 /-- The common-probe drift is −4(1−q)² up to the stated error.
-Paper: Proposition 5.16, two systems. -/
+Paper: Companion Proposition 8.3, two systems. -/
 theorem gap_step_bound (a b : ℝ) {K M : SectionCone (MatE d)}
     (hd : 0 < d) (hk : 0 < K.dimension) (hm : 0 < M.dimension) :
     |(∫ g, gap (K.cut (Level.rowVector a g)) (M.cut (Level.rowVector b g))
@@ -92,7 +92,7 @@ theorem gap_step_bound (a b : ℝ) {K M : SectionCone (MatE d)}
   exact step_diff_bound a b hd hk hm
 
 /-- Dropping the nonpositive drift gives the bound used for summation.
-Paper: Proposition 5.16, two systems. -/
+Paper: Companion Proposition 8.3, two systems. -/
 theorem gap_step_le (a b : ℝ) {K M : SectionCone (MatE d)}
     (hd : 0 < d) (hk : 0 < K.dimension) (hm : 0 < M.dimension) :
     (∫ g, gap (K.cut (Level.rowVector a g)) (M.cut (Level.rowVector b g))

@@ -50,7 +50,7 @@ lemma fiber_covariance (hf : MemLp F 2 (μ.prod ν)) (hg : MemLp G 2 (μ.prod ν
 
 /-- Law of total covariance on a product space with the first coordinate
 observed and the second integrated out.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem total_covariance (hf : MemLp F 2 (μ.prod ν)) (hg : MemLp G 2 (μ.prod ν)) :
     (∫ a, covariance (fun b => F (a,b)) (fun b => G (a,b)) ν ∂μ) +
       covariance (average ν F) (average ν G) μ = covariance F G (μ.prod ν) := by
@@ -78,7 +78,7 @@ private lemma covariance_lift (μ : Measure A) [IsProbabilityMeasure μ] (X Y : 
 /-- Exact three-term change in the conditional covariance plus the
 predictable covariance. The old energies X and Y depend only on the
 probe, the new energies F and G also depend on the new row.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem change {X Y : B → ℝ} (hx : MemLp X 2 ν) (hy : MemLp Y 2 ν)
     (hf : MemLp F 2 (μ.prod ν)) (hg : MemLp G 2 (μ.prod ν)) :
     let x := fun p : A × B => X p.2
@@ -148,7 +148,7 @@ def mixedRight (c b : ℝ) (K M : SectionCone (MatE d)) :=
 
 /-- Conditional mean of the change in probe covariance plus the covariance
 of the dimension losses, before division by d².
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def step (c a b : ℝ) (K M : SectionCone (MatE d)) :=
   (∫ g, probeCov c (K.cut (Level.rowVector a g)) (M.cut (Level.rowVector b g))
     ∂standardPointLaw d) - probeCov c K M +
@@ -220,7 +220,7 @@ theorem dimensionLoss_lp (a : ℝ) : MemLp (dimensionLoss a K) 2 (standardPointL
 /-- At a common rank-one cut the change of covariance is precisely the
 loss-loss covariance minus both mixed terms, including at correlation
 zero and one.
-Paper: Proposition 5.16, covariance identity. -/
+Paper: Companion Proposition 8.3, covariance identity. -/
 theorem step_eq (hc : c ∈ Icc (0:ℝ) 1) (a b : ℝ) (K M : SectionCone (MatE d)) :
     step c a b K M = lossCov c a b K M - mixedLeft c a K M - mixedRight c b K M := by
   have hu := mix_preserving (d := d) hc
@@ -234,7 +234,7 @@ theorem step_eq (hc : c ∈ Icc (0:ℝ) 1) (a b : ℝ) (K M : SectionCone (MatE 
 /-! ## Error in the one-step drift -/
 
 /-- Total absolute error in the loss-loss estimate and both mixed estimates.
-Paper: Proposition 5.16, equations (5.4) and (17). -/
+Paper: Companion Proposition 8.3, equations (8.4) and (8.5). -/
 def localError (c a b : ℝ) (K M : SectionCone (MatE d)) :=
   |lossCov c a b K M - 2 * (overlap c K M)^2| +
     |mixedLeft c a K M - 2 * (c * radius M / radius K) * overlap c K M| +
@@ -244,7 +244,7 @@ private lemma three_errors (x y z : ℝ) : |x - y - z| ≤ |x| + |y| + |z| :=
   (abs_sub _ _).trans (add_le_add_left (abs_sub _ _) _)
 
 /-- One-step drift at arbitrary levels and probe correlation.
-Paper: Proposition 5.16, equation (18). -/
+Paper: Companion Proposition 8.3, equation (8.6). -/
 theorem step_bound (hc : c ∈ Icc (0:ℝ) 1) (a b : ℝ) (K M : SectionCone (MatE d)) :
     |step c a b K M - (2 * (overlap c K M)^2 -
       2*c*(radius M / radius K + radius K / radius M) * overlap c K M)| ≤
@@ -256,7 +256,7 @@ theorem step_bound (hc : c ∈ Icc (0:ℝ) 1) (a b : ℝ) (K M : SectionCone (Ma
   ring
 
 /-- The compensation on the diagonal has constant drift −2.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem step_diag_bound (a : ℝ) {K : SectionCone (MatE d)}
     (hd : 0 < d) (hk : 0 < K.dimension) :
     |step 1 a a K K + 2| ≤ localError 1 a a K K := by
@@ -279,7 +279,7 @@ private lemma diff_errors {x y z q t u v w : ℝ}
 
 /-- For two levels and a common probe the drift of the difference is
 −4(1−q)², up to the three local errors and a correction for unequal radii.
-Paper: Proposition 5.16, difference case. -/
+Paper: Companion Proposition 8.3, difference case. -/
 theorem step_diff_bound (a b : ℝ) {K M : SectionCone (MatE d)}
     (hd : 0 < d) (hk : 0 < K.dimension) (hm : 0 < M.dimension) :
     |step 1 a a K K + step 1 b b M M - 2*step 1 a b K M + 4*(1-overlap 1 K M)^2| ≤
@@ -305,7 +305,7 @@ private lemma joint_mean (hu : MeasurePreserving U (probes d) (stdGaussian (MatE
   rw [integral_fun_snd (fun z => K.energy (U z)), probReal_univ, one_smul, average_energy K hu]
 
 /-- Mixed term with the old energy centered over the probes.
-Paper: Proposition 5.16, equation (17). -/
+Paper: Companion Proposition 8.3, equation (8.5). -/
 theorem mixedLeft_eq (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : SectionCone (MatE d)) :
     mixedLeft c a K M =
       ∫ p, leftLoss a K p * (M.energy (mix c p.2) - M.dimension) ∂jointLaw d := by
@@ -317,7 +317,7 @@ theorem mixedLeft_eq (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : SectionCone (Ma
     (standardPointLaw d)) (joint_mean M hu)
 
 /-- Mixed term in the opposite order.
-Paper: Proposition 5.16, equation (17). -/
+Paper: Companion Proposition 8.3, equation (8.5). -/
 theorem mixedRight_eq (hc : c ∈ Icc (0:ℝ) 1) (b : ℝ) (K M : SectionCone (MatE d)) :
     mixedRight c b K M =
       ∫ p, rightLoss c b M p * (K.energy p.2.1 - K.dimension) ∂jointLaw d := by

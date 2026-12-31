@@ -335,19 +335,18 @@ LEAF_CAPTIONS = {
     "lem:reference-cost": "Reference vector and tail cost",
     "lem:three-evaluations": "Concavity at three points",
     "lem:signed-supremum": "Signed supremum",
-    "lem:initial-cap": "Initial variance",
+    "lem:initial-cap": "The initial cone",
     "prop:regular-separator": "Regular separators",
-    "lem:one-cut": "One rank-one cut",
     "prop:width-band": "The width band",
     "cor:verified-cut-inputs": "Summing the cut errors",
-    "prop:covariance-transport": "Variance under cuts",
+    "lem:energy-characteristic": "Energy after one cut",
+    "cor:projection-concentration": "Removing the probe",
     "prop:level-coupling": "Nearby trace levels",
     "prop:cap-removal": "Removing the cap",
     "lem:trace-localization": "Trace localization",
     "cor:direction-diameter": "Diameter of the directions",
     "cor:deterministic-weight-mean": "Mean support bound",
     "cor:reserved-block-score": "One score for all levels",
-    "lem:martingale-limit": "Row martingale",
 }
 
 
@@ -361,30 +360,29 @@ GRAPH_ROWS = [
     [("prop:surplus-clt", 2, 2, BRANCHES["prop:surplus-clt"]),
      ("prop:surplus-fit", 7, 2, BRANCHES["prop:surplus-fit"]),
      ("prop:deficit-fit", 12, 2, BRANCHES["prop:deficit-fit"])],
-    [("lem:martingale-limit", 2, 1, "Martingale"),
-     ("cor:deterministic-weight-mean", 6.5, 1, "Mean profile"),
+    [("cor:deterministic-weight-mean", 6.5, 1, "Mean profile"),
      ("cor:reserved-block-score", 9, 1, "Block score"),
      ("lem:signed-supremum", 11, 1, "Sign"),
      ("lem:residual-geometry", 13, 1, "Residuals")],
-    [("prop:level-coupling", 2.5, 1, "Coupling"),
-     ("lem:shifted-support", 4.5, 1, "Shifts"),
-     ("prop:cap-removal", 6.5, 1, "Cap removal"),
-     ("lem:reference-cost", 8.5, 1, "Tail cost"),
-     ("prop:uniform-support", 10.5, 1, "Support"),
+    [("prop:level-coupling", 4.5, 1, "Coupling"),
+     ("lem:shifted-support", 6.5, 1, "Shifts"),
+     ("prop:cap-removal", 8.5, 1, "Cap removal"),
+     ("lem:reference-cost", 10.5, 1, "Tail cost"),
      ("lem:three-evaluations", 12.5, 1, "Concavity")],
-    [("prop:covariance-transport", 1.5, 1, "Covariance"),
-     ("lem:unrestricted-transfer", 4.5, 1, "Uncapped loss"),
-     ("cor:direction-diameter", 8.5, 1, "Diameter")],
-    [("lem:spectrum-mixed", 1.5, 1.5, "Loss and energy"),
+    [("lem:energy-characteristic", 2, 1.5, "Energy recursion"),
+     ("lem:midpoint-projections", 4.5, 1, "Midpoint"),
+     ("lem:nearby-losses", 6.5, 1, "Loss gap"),
+     ("lem:unrestricted-transfer", 8.5, 1, "Uncapped loss"),
+     ("cor:direction-diameter", 10.5, 1, "Diameter"),
+     ("prop:uniform-support", 12.5, 1, "Support")],
+    [("cor:verified-cut-inputs", 2, 1.5, "Summing cut errors"),
      ("lem:nearby-capped-witness", 6, 1.5, "Capped witness"),
      ("prop:regular-separator", 8.5, 1, "Separator"),
      ("lem:trace-localization", 11, 1, "Trace")],
-    [("lem:schatten-word-control", 2, 1, "Schatten"),
-     ("cor:verified-cut-inputs", 4.5, 1.5, "Summing cut errors"),
+    [("lem:schatten-word-control", 4.5, 1, "Schatten"),
      ("prop:spectral-support-comparison", 8.5, 1, "Signed sum"),
      ("thm:rank-one-escape", 12, 2, "Escape without the cap")],
-    [("lem:spectrum-local", 1, 1, "Local loss"),
-     ("cor:small-slopes", 3.5, 1, "Four shifts"),
+    [("cor:small-slopes", 3.5, 1, "Four shifts"),
      ("prop:middle-coefficient-test", 6, 1, "Middle cuts"),
      ("lem:signed-velocity", 8.5, 1, "Derivative"),
      ("lem:separator-tail", 10.5, 1, "Heavy tails"),
@@ -574,7 +572,7 @@ for every <math><mi>i</mi><mo>∈</mo><mo>[</mo><mi>n</mi><mo>]</mo></math>.</p>
 </figure>
 <div class="line"><h2>Dependency graph</h2><a href="#manuscript">All {len(nodes)} results →</a></div>
 <p class="caption">To measure a cone, project an independent GOE matrix onto it. The mean squared length of this projection is the cone’s statistical dimension. Each cut costs about one unit. With <i>r</i> points still unseen, subtract <i>r</i> from the remaining dimension and divide by <i>d</i> to get the surplus <i>Z<sub>d</sub></i>.</p>
-<p class="hint">The first branch gives the law of the surplus. The others explain what each sign tells us about fitting. Each branch lists every direct prerequisite of its proposition. Select any result to follow the proof.</p>
+<p class="hint">The first branch follows the projection energy through the cuts to find the law of the surplus. The other two explain what each sign tells us about fitting. Each branch lists every direct prerequisite of its proposition. Select any result to follow the proof.</p>
 <div class="tree" aria-label="Main arguments in the paper">
 {paper_link(nodes["thm:main"], "Ellipsoid fitting CLT", "root")}
 <div class="branches">{branches}</div></div>
@@ -772,7 +770,9 @@ def result_view(node, nodes, lookup, previous, following, named_pages, markup):
     if attached or extra or files:
         decl = f'<ul class="links">{attached}</ul>' if attached else ""
         if extra:
-            decl += f'<h4>Additional formal results</h4><ul class="links">{extra}</ul>'
+            decl += ('<details><summary>Additional formal results</summary>'
+                     '<p>Lean checks these related results separately. The threshold proof does not use them.</p>'
+                     f'<ul class="links">{extra}</ul></details>')
         sources = f'<h4>Related source files</h4><ul>{files}</ul>' if files else ""
         note = node.get("formalNote", "Follow the related steps in Lean below. Open a declaration to see its precise hypotheses, the argument and the paper results that use it. A single declaration may contribute to several proofs.")
         formal = f'''<details class="formal"><summary>Lean connections</summary>
@@ -820,12 +820,13 @@ def lean_view(entry, record, linked, lookup, users, markup):
             if names:
                 items = "".join(f'<li>{lean_link(lookup[name])}</li>' for name in names)
                 related += f'<details><summary>{heading} ({len(names)})</summary><ul class="links">{items}</ul></details>'
+    heading = "Related results in the main paper" if entry.get("additional") else "In the paper"
     refs = "".join(f'<li>{paper_link(node)}</li>' for node in linked)
     return f'''<article class="view lean" id="{tag_id(entry)}">
 <div class="line"><a href="#sources">← Lean and replay</a><span class="state {state}">{escape(label)}</span></div>
 <h1>{escape(entry["title"])}</h1><code class="fullname">{escape(entry["name"])}</code>
 <p>{markup(entry["description"])}</p><p class="idea"><strong>{proof}</strong> {markup(entry["proof"])}</p>
-<h2>In the paper</h2><ul class="backlinks">{refs}</ul>
+<h2>{heading}</h2><ul class="backlinks">{refs}</ul>
 {related}
 <h2>Lean declaration</h2>{evidence}
 <p><a href="{source_url(entry['file'])}">{escape(entry["file"])} ↗</a> &nbsp; Lines {start}–{end}</p>
@@ -859,9 +860,9 @@ def replay_view(catalog, records, toolchain, audit, digest):
 <h1>Lean and replay</h1>
 <p>Start with <a href="#thm:main">Theorem 1.1</a> on an infinite sequence of standard Gaussian rows. Lean first proves <a href="#lean-EllipsoidFitting-CriticalCLT-infinite_threshold_CLT">that version of the CLT</a>. The comparator asks about a finite sample with a different normalization. Almost surely the stopping index is small enough to fit inside this sample, and rescaling the points can be absorbed into the fitting matrix. The two formulations therefore give the same law after adjusting the centering.</p>
 <h2>Following the proof in Lean</h2>
-<p>For <a href="#prop:surplus-clt">Proposition 1.2</a>, the key question is how much randomness remains after subtracting the expected cost of every cut. Lean applies <a href="#lem:martingale-limit">Lemma 7.1</a> to the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-centered_loss_CLT">centered losses</a>. Its variance hypothesis comes from <a href="#prop:covariance-transport">Proposition 5.16</a>. Tracking the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-diagonal_transport">diagonal covariance</a> at each step and applying Gaussian Poincaré gives the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-predictable_variance">limiting variance</a>.</p>
-<p>To see how the estimates for one cut enter the argument, follow the <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Shift-perturbation_transport">recurrence (16)</a> for shifted projection energies back to the probe estimates in <a href="#lem:shifted-energy-band">Lemma 5.7</a> and <a href="#lem:shifted-cut">Lemma 5.8</a>. For two systems, the <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-loss_covariance_uniform">loss covariance (5.4)</a> and the <a href="#lean-EllipsoidFitting-CriticalCLT-CovarianceCut-mixed_uniform">mixed pairing (17)</a> together determine the <a href="#lean-EllipsoidFitting-CriticalCLT-Covariance-drift_of_rays">drift in (18)</a>. Each of these estimates starts from hypotheses about the individual cones.</p>
-<p>Lean also proves that <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">the centered losses agree asymptotically at fixed levels</a> on the first block. The joint theorem for random thresholds in Section 2 of the <a href="machinascript2.pdf">companion paper</a> remains outside the formal proof.</p>
+<p>To prove <a href="#prop:surplus-clt">Proposition 1.2</a>, project a fresh Gaussian matrix onto the cone left by the first few rows. The squared length of the projection is the energy. Its conditional mean given the rows is the statistical dimension. We track the energy because each cut multiplies its characteristic function by an <a href="#lem:energy-characteristic">explicit factor</a>, up to a small error.</p>
+<p>Lean starts with the <a href="#lean-EllipsoidFitting-CriticalCLT-initialEnergyCLT">initial energy law</a>. It divides out the <a href="#lean-EllipsoidFitting-CriticalCLT-pilotStep">factor at each cut</a> and <a href="#cor:verified-cut-inputs">sums the errors</a> until only the reserved rows remain. By then the cone is small enough to <a href="#lean-EllipsoidFitting-CriticalCLT-pilotEnergyConcentration_of_step">replace the energy by its conditional mean</a> on the scale of the fluctuations. This gives the <a href="#lean-EllipsoidFitting-CriticalCLT-pilotChar_limit">limiting characteristic function of the surplus</a> and hence the <a href="#lean-EllipsoidFitting-CriticalCLT-surplus_CLT_of_energy">Gaussian limit</a>.</p>
+<p>To <a href="#prop:deficit-fit">exclude a fit</a>, we also need to compare trace levels on the same sample. In <a href="#lem:midpoint-projections">Lemma 5.15</a> the two projections can be combined to satisfy the equations at the <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-midpoint_mem">midpoint level</a>. Comparing the three widths shows that the projections are close. <a href="#lem:nearby-losses">Lemma 5.16</a> then bounds the <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-second">mean square difference of the losses</a> on the next row. After summation, <a href="#prop:level-coupling">Proposition 5.17</a> leaves only the difference in drift.</p>
 <h2>Checking the proof</h2>
 <p>The comparator checks <code>{escape(catalog["main"])}</code>. Open any declaration below to inspect its source, dependencies and axiom report. A kernel check allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 {snapshot}
@@ -870,7 +871,7 @@ def replay_view(catalog, records, toolchain, audit, digest):
 <h2>Selected declarations</h2><p>{count}</p>
 <h3>Used in the threshold proof</h3><ul class="links">{rows(False)}</ul>
 <h3>Additional formal results</h3>
-<p>These declarations have their own proofs and axiom checks. The comparator theorem does not depend on them.</p>
+<p>These declarations have their own proofs and axiom checks. The comparator theorem does not depend on them. They include the <a href="#lean-EllipsoidFitting-CriticalCLT-PilotWidth-centered_loss_CLT">Gaussian limit for centered losses</a> and <a href="#lean-EllipsoidFitting-CriticalCLT-Level-Joint-centered_loss_agreement_stopped">agreement of the centered sums at two fixed levels</a>. The <a href="machinascript2.pdf#nameddest=section.8">companion paper</a> uses covariances to treat multiple systems of cuts. Its joint theorem for random thresholds remains outside the formal proof.</p>
 <ul class="links">{rows(True)}</ul></section>'''
 
 

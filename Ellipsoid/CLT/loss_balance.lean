@@ -237,7 +237,7 @@ open Balance
 /-- One step of the variance calculation at a fixed frequency. The two
 potential differences telescope. The remaining error from the variance
 is arbitrarily small compared to the total predictable variance.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 theorem balance {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → ℝ} {Z : Ω → ℂ} {Y : ℂ} {δ v t e : ℝ} (hx : MemLp X 3 μ) (hz : Measurable Z)
     (hZ : ∀ w, ‖Z w‖ ≤ 1) (hY : ‖Y‖ ≤ 1) (hi : |Y.im| ≤ δ^2)

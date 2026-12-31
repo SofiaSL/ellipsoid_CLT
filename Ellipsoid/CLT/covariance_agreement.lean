@@ -21,7 +21,7 @@ with zero increments for a finished system. On survival `A`, `C` is the
 variance of the difference of probe energies. Both comparisons use the
 same unscaled error bounds `e`. The first follows by dropping the term
 `-4(1-q)²` in the transport identity.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 structure Agreement {d n : ℕ} (U C : ℕ → Sample d n → ℝ) (A : ℕ → Set (Sample d n))
     (j m : ℕ) (e : ℕ → ℝ) : Prop where
   adapted : Adapted U A
@@ -110,7 +110,7 @@ private lemma tail_step {i : ℕ} (hi : j ≤ i) (him : i < m) :
 
 /-- Telescoping the expected transport inequality and adding the last
 few rows controls the terminal second moment on the whole interval.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem second :
     (∫ v, martingale U A m v ^ 2 ∂pilotLawMeasure d n) ≤
       (∫ v, C 0 v ∂pilotLawMeasure d n) + ∑ i ∈ range m, e i := by
@@ -253,7 +253,7 @@ include h hsmall
 
 /-- The two centered loss sums through the respective endpoints differ
 by oₚ(d) after stopping.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem agreement (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (n d)).real
       {v | ε ≤ |martingale (U d) (A d) (m d) v / d|}) atTop (𝓝 0) := by
@@ -264,7 +264,7 @@ theorem agreement (ε : ℝ) (hε : 0 < ε) :
 
 /-- Negligible early stopping gives the same conclusion for the two
 original sums.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem agreement_unstopped (hexit : Tendsto (fun d =>
     (pilotLawMeasure d (n d)).real {v | ∃ i < m d, v ∉ A d i}) atTop (𝓝 0))
     (ε : ℝ) (hε : 0 < ε) :
@@ -283,7 +283,7 @@ theorem agreement_unstopped (hexit : Tendsto (fun d =>
 omit h in
 /-- Agreement of the original centered sums, each at its own endpoint.
 Extend a finished process by constant values until the last row.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem centered_agreement {V : ∀ d, ℕ → Sample d (n d) → ℝ} {p q : ℕ → ℕ}
     (hu : ∀ᶠ d in atTop, Adapted (U d) (A d) ∧ p d ≤ m d ∧
       ∀ i, p d ≤ i → i < m d → U d (i+1) = U d i)

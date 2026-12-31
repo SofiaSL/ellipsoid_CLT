@@ -195,7 +195,7 @@ private lemma increment_third (h : Large d) (hK : 0 < K.dimension)
 /-- Before the pilot exits its band, the third absolute moment of the next
 dimension increment grows at most polylogarithmically. This is sufficient
 for the Taylor error after dividing by d.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 theorem fresh_third {m : ℕ → ℕ} {α : ℝ} (hm : CriticalScale m α) :
     ∀ᶠ d in atTop, ∀ l < pilotCount d (m d), ∀ v : Fin (m d) → Fin d → ℝ,
       |offset l v| ≤ band d →

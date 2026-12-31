@@ -56,10 +56,19 @@ dimension and divide by $d$ to get $Z_d$. Three results finish the proof.
 | [Proposition 2.5](https://sofia.lc/blog/ellipsoid_blueprint/#prop:surplus-fit) | Constructs a fit when $Z_d$ is positive. |
 | [Proposition 2.8](https://sofia.lc/blog/ellipsoid_blueprint/#prop:deficit-fit) | Rules out every fit when $Z_d$ is negative. |
 
-As in Section 7, Lean applies a [martingale CLT](Ellipsoid/CLT/loss_limit.lean)
-to the centered losses of statistical dimension. Following Proposition 5.16,
-Lean [tracks the probe variance together with the accumulated row variances](docs/critical-clt.md#how-lean-computes-the-predictable-variance).
-At the reserve the probe variance vanishes on the scale of the CLT.
+To prove the [surplus law](docs/critical-clt.md#the-surplus-law-from-the-projection-energy),
+project a fresh Gaussian matrix onto the cone. The squared length of
+the projection has conditional mean equal to the statistical dimension.
+Section 5.7 follows its characteristic function through the cuts. By
+the time only $r$ rows remain, the probe contributes fluctuations of
+order at most $\sqrt r=o(d)$. The Gaussian limit therefore describes
+the dimension itself.
+
+For exclusion we must also allow the trace of the fit to vary. Section 5.8
+[compares two trace levels](docs/critical-clt.md#why-the-levels-share-one-fluctuation)
+by projecting the same probe at both levels and at their midpoint.
+The two levels share the same random fluctuation, so only the difference
+in their mean costs survives on the scale of $d$.
 
 For any fixed margin from zero, the two sign tests hold with probability
 tending to one. Letting the margin shrink transfers the Gaussian limit

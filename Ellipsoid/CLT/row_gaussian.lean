@@ -397,7 +397,7 @@ def frozenError (v : Fin m → Fin d → ℝ) (l : ℕ) (u : ℝ) : ℂ :=
 
 /-- The stopped energy increment equals the integral of the frozen-prefix
 error whenever the survival event is unchanged by redrawing the next row.
-Paper: Proposition 1.2 (alternative proof). -/
+Paper: Lemma 5.14. -/
 theorem stopped_step_eq (hd : 0 < d) (i : Fin m) (u : ℝ)
     {S : Set (Fin m → Fin d → ℝ)} (hs : MeasurableSet S)
     (hind : ∀ v g, Function.update v i g ∈ S ↔ v ∈ S) :

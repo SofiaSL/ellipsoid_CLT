@@ -72,7 +72,7 @@ private lemma conditional_sixth (hd : 0 < d) (hr : r ≤ 1) (h : Regular r a K)
 
 /-- A single statistic at either probe has uniformly bounded sixth moment
 when the radius is bounded below.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem stat_sixth (hd : 0 < d) (hr : r ≤ 1) (h : Regular r a K)
     (hu : MeasurePreserving U (probes d) (stdGaussian (MatE d))) :
     (∫ z, |statistic a K U z| ^ 6 ∂jointLaw d) ≤ 3000000000 / (radius K)^6 := by

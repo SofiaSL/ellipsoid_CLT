@@ -128,7 +128,7 @@ lemma activeRay_le (a : ℝ) (K : SectionCone (MatE d)) (t : ℝ) (hs : σ = 1 �
   exact Or.inr (by simpa [activeRay, Level.rise] using h)
 
 /-- Cauchy–Schwarz on the support of the speed.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem rayDifference_mean_le (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : SectionCone (MatE d))
     (σ t : ℝ) {B : ℝ} (hb : 0 ≤ B)
     (hv : (∫ p, rayDifference c a K M p σ t ^ 2 ∂jointLaw d) ≤ B^2) :
@@ -195,7 +195,7 @@ private lemma originalPair_time (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : Sect
 
 /-- Bound the truncation error by the two absolute means on the
 removed time interval.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem originalPair_tail_means (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ)
     (K M : SectionCone (MatE d)) (hR : 0 ≤ R) (hRT : R ≤ T) :
     |originalPair c a T K M - originalPair c a R K M| ≤
@@ -220,7 +220,7 @@ theorem originalPair_tail_means (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ)
 
 /-- A second moment envelope and a tail bound for each active sign
 control the original-ray term after truncation.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem originalPair_tail_of_active (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ)
     (K M : SectionCone (MatE d)) (hR : 0 ≤ R) (hRT : R ≤ T) (hC : 0 ≤ C)
     (hv : ∀ t ∈ Ioc R T, ∀ σ : ℝ, σ = 1 ∨ σ = -1 →
@@ -243,7 +243,7 @@ theorem originalPair_tail_of_active (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ)
 
 /-- The two signs can both use the escape estimate already established
 for the one-cut argument.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem originalPair_tail (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ)
     (K M : SectionCone (MatE d)) (hR : 0 ≤ R) (hRT : R ≤ T) (hC : 0 ≤ C)
     (hv : ∀ t ∈ Ioc R T, ∀ σ : ℝ, σ = 1 ∨ σ = -1 →
@@ -276,7 +276,7 @@ private lemma tail_primitive (δ : ℝ) {v : ℝ} (hv : 0 < v) (t : ℝ) :
 
 /-- The exponential part is controlled uniformly in T, while the
 residual δ contributes at most a cubic in the upper cutoff.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem rayTail_integral_le (δ : ℝ) (hR : 0 ≤ R) (hRT : R ≤ T) (hC : 0 ≤ C) (hu : 0 < u) :
     (∫ t in Ioc R T, 4*C*(1+t^2)*Real.sqrt (Real.exp (-u*t) + δ^2)) ≤
       4*C*(exponentialTail (u/2) R + |δ| * (T + T^3/3)) := by

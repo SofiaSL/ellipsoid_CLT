@@ -68,7 +68,7 @@ private theorem transport_rate (hd : Large d) (hj : (j:ℝ) ≤ (d:ℝ)^2)
 
 /-- The two centered capped dimensions follow the same trajectory at
 the final pilot index.
-Paper: Proposition 5.17 (alternative proof by transport). -/
+Paper: Proposition 5.17. -/
 theorem transport {n : ℕ → ℕ} {α : ℝ} (hm : CriticalScale n α)
     (_ha : a ∈ Icc (3:ℝ) 5) (hc : Coupled a)
     (hb : Level.Shift.BandEstimate a n) (h4 : Level.Shift.BandEstimate 4 n) :

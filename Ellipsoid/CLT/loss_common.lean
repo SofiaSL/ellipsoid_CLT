@@ -3,7 +3,7 @@ import Ellipsoid.CLT.loss_schedule
 
 /-! # One fluctuation for several systems of cuts
 
-The last assertion of Proposition 5.16 supplies agreement of the centered
+The last assertion of Companion Proposition 8.3 supplies agreement of the centered
 sums. For each system we keep its own endpoint, dimension correction and
 predictable drift. The drift can be extended to the same deterministic
 index for every system, even when the chosen levels depend on the past.
@@ -18,10 +18,10 @@ variable {Ω : ℕ → Type*} [∀ d, MeasurableSpace (Ω d)]
   {P : ∀ d, Measure (Ω d)} [∀ d, IsProbabilityMeasure (P d)]
   {ρ : ℝ} {r : ℕ → ℕ}
 
-/-- One system in the common case of Lemma 7.1. The array gives the
+/-- One system in the common case of Companion Lemma 8.4. The array gives the
 normalized centered losses. At every cut before stopping, the predictable
 loss minus the actual loss equals the entry of the array times d.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 structure System (P : ∀ d, Measure (Ω d)) (ρ : ℝ) (r : ℕ → ℕ) where
   n : ℕ → ℕ
   B : ℝ
@@ -68,8 +68,8 @@ private lemma telescope {d : ℕ} (hd : 0 < d) (ω : Ω d)
 
 /-- The predictable drift can be summed through the common index ⌊ρd²⌋.
 The agreement hypothesis is the centered-difference conclusion of
-Proposition 5.16 for this system and the reference system.
-Paper: Lemma 7.1, common surplus formula. -/
+Proposition 8.3 for this system and the reference system.
+Paper: Companion Lemma 8.4, common surplus formula. -/
 theorem common_surplus (hρ : 0 ≤ ρ)
     (hr : Tendsto (fun d => (r d : ℝ) / (d : ℝ)^2) atTop (𝓝 0))
     (Z : ∀ d, Ω d → ℝ)
@@ -108,8 +108,8 @@ end System
 
 /-- With common leading dimension ρd², one reference sum supplies the
 fluctuation of every surplus. The diagonal variance and agreement of
-the centered sums are the two inputs from Proposition 5.16.
-Paper: Lemma 7.1. -/
+the centered sums are the two inputs from Proposition 8.3.
+Paper: Companion Lemma 8.4. -/
 theorem common_fluctuation {ι : Type*} (S : ι → System P ρ r) (ref : ι)
     (hρ : 0 ≤ ρ) (hr : Tendsto (fun d => (r d : ℝ) / (d : ℝ)^2) atTop (𝓝 0))
     {v : ℝ} (hv : 2 * ρ ≤ v)

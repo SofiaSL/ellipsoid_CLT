@@ -154,7 +154,7 @@ def Row.thirdSum := ∑ i ∈ range n, ∫ ω, |R.X i ω|^3 ∂μ
 def Row.squareSum := ∑ i ∈ range n, ∫ ω, R.v i ω ^ 2 ∂μ
 
 /-- The error in the compensated characteristic function is controlled by two moment sums.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 theorem Row.compensated (t : ℝ) :
     ‖(∫ ω, weight B t (total R.X n ω) (total R.v n ω) ∂μ) - weight B t 0 0‖ ≤
       4 * |t|^3 * R.thirdSum + 3 * (t^2/2)^2 * R.squareSum := by
@@ -252,7 +252,7 @@ private lemma comparison_limit
 /-- Scalar martingale CLT for a fixed linear combination of the stopped centered losses.
 The total predictable variance converges in probability to `q`. Both sums of Taylor errors
 vanish in expectation. Different rows may live on different probability spaces.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 theorem gaussian_limit
     (hv : ∀ δ > 0, Tendsto (fun d => (P d).real
       {ω | δ ≤ dist (total (D d).v (m d) ω) (q : ℝ)}) atTop (𝓝 0))
@@ -278,7 +278,7 @@ open scoped RealInnerProductSpace
 direction t, the projected sum comes from a row of centered losses, and its
 predictable variance tends to the variance of that projection of the target.
 The target can have singular covariance, including identical coordinates.
-Paper: Lemma 7.1. -/
+Paper: Companion Lemma 8.4. -/
 theorem joint_gaussian_limit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
     {Z : ∀ d, Ωd d → E} (hZ : ∀ d, AEMeasurable (Z d) (P d))

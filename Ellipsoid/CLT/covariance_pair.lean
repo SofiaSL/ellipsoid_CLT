@@ -43,7 +43,7 @@ lemma History.cone_zero (v : Sample d n) : X.cone 0 v = X.initial := by
 def History.dimension (k : ℕ) (v : Sample d n) := (X.cone k v).dimension
 
 /-- The centered loss sum divided by d, with the sign predictable minus actual.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 def History.centered (k : ℕ) := total (stoppedX X.dimension (fun _ => Set.univ)) k
 
 /-- A finished history contributes zero loss on every remaining row. -/
@@ -88,7 +88,7 @@ def probeGap (X Y : History d n) (k : ℕ) (v : Sample d n) :=
 
 /-- The nonpositive part of the drift can be discarded. Only the local
 errors and the correction for unequal radii remain.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem probeGap_step (hd : 0 < d) (hx : Follows X A j) (hy : Follows Y A j)
     (hu : Adapted X.dimension A) (hw : Adapted Y.dimension A)
     {i : Fin n} (hi : i.val < j) {v : Sample d n} (hv : v ∈ A i.val)
@@ -102,7 +102,7 @@ theorem probeGap_step (hd : 0 < d) (hx : Follows X A j) (hy : Follows Y A j)
 
 /-- Use the common-cut error through j, and a direct variance bound from
 j to m. The first few rows may have larger error bounds than the interior.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 structure PairEstimate (X Y : History d n) (A : ℕ → Set (Sample d n)) (j m : ℕ)
     (e : ℕ → ℝ) : Prop where
   left : Follows X A j
@@ -143,7 +143,7 @@ lemma initial_probeGap (X Y : History d n) :
 
 /-- The sum of the error bounds and the initial variance control the
 second moment of the stopped martingale difference.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem PairEstimate.second (h : PairEstimate X Y A j m e) (hd : 0 < d) :
     (∫ v, martingale (X.dimension - Y.dimension) A m v ^ 2 ∂pilotLawMeasure d n) ≤
       gap X.initial Y.initial + ∑ i ∈ range m, e i := by
@@ -179,7 +179,7 @@ include h hx hy he hexit
 
 /-- Subquadratic initial variance and total error imply agreement of the
 two centered sums divided by d, each through its own endpoint.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem pair_agreement (hgap : Tendsto (fun d =>
     gap (X d).initial (Y d).initial / (d:ℝ)^2) atTop (𝓝 0)) (ε : ℝ) (hε : 0 < ε) :
     Tendsto (fun d => (pilotLawMeasure d (n d)).real
@@ -193,7 +193,7 @@ theorem pair_agreement (hgap : Tendsto (fun d =>
   · filter_upwards [h, eventually_gt_atTop (0:ℕ)] with d ha hd using ha.agreement hd
 
 /-- For nested initial cones the dimension gap alone suffices.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem nested_pair_agreement
     (hn : ∀ d, (Y d).initial.carrier ⊆ (X d).initial.carrier)
     (hdim : Tendsto (fun d =>
@@ -232,7 +232,7 @@ theorem PairEstimate.probability {d n j m p q : ℕ} {X Y : History d n}
 /-- For each tolerance, choose a common interior cutoff before sending d
 to infinity. This allows errors on a short initial and final interval to
 be controlled separately from the interior.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem two_systems {n m p q : ℕ → ℕ} {X Y : ∀ d, History d (n d)}
     {A : ∀ d, ℕ → Set (Sample d (n d))}
     (hx : ∀ᶠ d in atTop, (X d).Padded (p d) (m d))

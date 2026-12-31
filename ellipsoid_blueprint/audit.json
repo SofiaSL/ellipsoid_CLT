@@ -11,8 +11,8 @@
         "EllipsoidFitting.CriticalCLT.map_infiniteLastFit",
         "EllipsoidFitting.CriticalCLT.thresholdFluctuation"
       ],
-      "endLine": 144,
-      "line": 119,
+      "endLine": 145,
+      "line": 120,
       "module": "Ellipsoid.CLT",
       "name": "EllipsoidFitting.CriticalCLT.ellipsoid_threshold_CLT",
       "type": "MeasureTheory.TendstoInDistribution EllipsoidFitting.CriticalCLT.thresholdFluctuation Filter.atTop id\n  (fun d => EllipsoidFitting.gaussianSample d (EllipsoidFitting.CriticalCLT.symDim d))\n  (ProbabilityTheory.gaussianReal 0 EllipsoidFitting.CriticalCLT.sigmaSq.toNNReal)"
@@ -155,8 +155,8 @@
         "EllipsoidFitting.CriticalCLT.center",
         "EllipsoidFitting.CriticalCLT.lastFit"
       ],
-      "endLine": 117,
-      "line": 115,
+      "endLine": 118,
+      "line": 116,
       "module": "Ellipsoid.CLT",
       "name": "EllipsoidFitting.CriticalCLT.thresholdFluctuation",
       "type": "(d : ℕ) → EllipsoidFitting.CriticalCLT.Cloud d → ℝ"
@@ -377,16 +377,33 @@
         "Quot.sound"
       ],
       "dependencies": [
+        "EllipsoidFitting.CriticalCLT.InSectionCone",
+        "EllipsoidFitting.CriticalCLT.lastBlockSize"
+      ],
+      "endLine": 212,
+      "line": 201,
+      "module": "Ellipsoid.CLT.pilot_law",
+      "name": "EllipsoidFitting.CriticalCLT.PilotStepEstimate",
+      "type": "(ℕ → ℕ) → Prop"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
         "EllipsoidFitting.CriticalCLT.Level.late_scalar",
         "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar",
         "EllipsoidFitting.CriticalCLT.Offset.Gibbs.moment_bounds",
         "EllipsoidFitting.CriticalCLT.Offset.Lift.compare",
         "EllipsoidFitting.CriticalCLT.Offset.adequate_loss_tail",
+        "EllipsoidFitting.CriticalCLT.PilotStepEstimate",
         "EllipsoidFitting.CriticalCLT.PilotWidth.Shift.simultaneous",
         "EllipsoidFitting.CriticalCLT.frozen_total_of_local"
       ],
-      "endLine": 17,
-      "line": 13,
+      "endLine": 19,
+      "line": 15,
       "module": "Ellipsoid.CLT.rank_one_lower",
       "name": "EllipsoidFitting.CriticalCLT.pilotStep",
       "type": "∀ {m : ℕ → ℕ} {α : ℝ}, EllipsoidFitting.CriticalCLT.CriticalScale m α → EllipsoidFitting.CriticalCLT.PilotStepEstimate m"
@@ -401,8 +418,8 @@
         "EllipsoidFitting.CriticalCLT.PilotLaw",
         "EllipsoidFitting.CriticalCLT.surplus_CLT"
       ],
-      "endLine": 29,
-      "line": 26,
+      "endLine": 31,
+      "line": 28,
       "module": "Ellipsoid.CLT.rank_one_lower",
       "name": "EllipsoidFitting.CriticalCLT.pilotLaw",
       "type": "∀ {m : ℕ → ℕ} {α : ℝ}, EllipsoidFitting.CriticalCLT.CriticalScale m α → EllipsoidFitting.CriticalCLT.PilotLaw m α"
@@ -807,8 +824,8 @@
         "EllipsoidFitting.CriticalCLT.Spectral.binMean_jensen",
         "EllipsoidFitting.CriticalCLT.Spectral.support_fine"
       ],
-      "endLine": 36,
-      "line": 31,
+      "endLine": 38,
+      "line": 33,
       "module": "Ellipsoid.CLT.rank_one_lower",
       "name": "EllipsoidFitting.CriticalCLT.pilotCompletion",
       "type": "∀ {m : ℕ → ℕ} {α : ℝ}, EllipsoidFitting.CriticalCLT.CriticalScale m α → EllipsoidFitting.CriticalCLT.PilotCompletion m"
@@ -822,6 +839,21 @@
       "dependencies": [
         "EllipsoidFitting.CriticalCLT.InSectionCone"
       ],
+      "endLine": 42,
+      "line": 17,
+      "module": "Ellipsoid.CLT.joint_projection",
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.midpoint_mem",
+      "type": "∀ {d j m : ℕ} {a b : ℝ} {v : EllipsoidFitting.CriticalCLT.Offset.Cloud d m}\n  {x y : EllipsoidFitting.TighterWindow.MatE d},\n  4 < ↑d →\n    a < ↑d →\n      b < ↑d →\n        x ∈ EllipsoidFitting.CriticalCLT.Level.cone a v j →\n          y ∈ EllipsoidFitting.CriticalCLT.Level.cone b v j →\n            Matrix.trace (EllipsoidFitting.TighterWindow.toMat y) • x +\n                Matrix.trace (EllipsoidFitting.TighterWindow.toMat x) • y ∈\n              EllipsoidFitting.CriticalCLT.Level.cone ((a + b) / 2) v j"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
+        "EllipsoidFitting.CriticalCLT.Level.Joint.midpoint_mem"
+      ],
       "endLine": 141,
       "line": 103,
       "module": "Ellipsoid.CLT.joint_distance",
@@ -834,11 +866,55 @@
         "Classical.choice",
         "Quot.sound"
       ],
+      "dependencies": [],
+      "endLine": 70,
+      "line": 49,
+      "module": "Ellipsoid.CLT.joint_second",
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.second",
+      "type": "∀ {d : ℕ} {a : ℝ} {K M : EllipsoidFitting.CriticalCLT.SectionCone (EllipsoidFitting.TighterWindow.MatE d)},\n  EllipsoidFitting.CriticalCLT.Level.Joint.Large d →\n    a ∈ Set.Icc 3 5 →\n      EllipsoidFitting.CriticalCLT.Level.Joint.Sym K →\n        EllipsoidFitting.CriticalCLT.Level.Joint.Sym M →\n          EllipsoidFitting.CriticalCLT.Level.Joint.Close K M →\n            EllipsoidFitting.CriticalCLT.Level.Joint.Tail a K →\n              EllipsoidFitting.CriticalCLT.Level.Joint.Tail 4 M →\n                EllipsoidFitting.CriticalCLT.PilotWidth.cutoffTime K ≤ Real.log ↑d ^ 6 →\n                  EllipsoidFitting.CriticalCLT.PilotWidth.cutoffTime M ≤ Real.log ↑d ^ 6 →\n                    ∫ (g : Fin d → ℝ),\n                        (EllipsoidFitting.CriticalCLT.Level.increment a K g -\n                            EllipsoidFitting.CriticalCLT.Level.increment 4 M g) ^\n                          2 ∂EllipsoidFitting.CriticalCLT.standardPointLaw d ≤\n                      1 / Real.log ↑d ^ 2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
+        "EllipsoidFitting.CriticalCLT.Level.Joint.close",
+        "EllipsoidFitting.CriticalCLT.Level.Joint.second"
+      ],
+      "endLine": 124,
+      "line": 102,
+      "module": "Ellipsoid.CLT.joint_variance",
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.spread_second",
+      "type": "∀ {a : ℝ},\n  a ∈ Set.Icc 3 5 →\n    ∀ᶠ (d : ℕ) in Filter.atTop,\n      ∀ {m j l : ℕ} (v : EllipsoidFitting.CriticalCLT.Offset.Cloud d m),\n        EllipsoidFitting.CriticalCLT.Level.Joint.Stage d j l →\n          EllipsoidFitting.CriticalCLT.Level.Joint.Regular a v l →\n            EllipsoidFitting.CriticalCLT.Level.Joint.Regular 4 v l →\n              |EllipsoidFitting.CriticalCLT.PilotWidth.offset l\n                      (EllipsoidFitting.CriticalCLT.Level.history ((a + 4) / 2) v)| ≤\n                  EllipsoidFitting.CriticalCLT.PilotWidth.band d →\n                ∫ (g : Fin d → ℝ),\n                    EllipsoidFitting.CriticalCLT.Level.Joint.spread a (EllipsoidFitting.CriticalCLT.Level.cone a v l)\n                        (EllipsoidFitting.CriticalCLT.Level.cone 4 v l) g ^\n                      2 ∂EllipsoidFitting.CriticalCLT.standardPointLaw d ≤\n                  400 * (↑d * EllipsoidFitting.CriticalCLT.Level.Joint.rate d j l)"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
+        "EllipsoidFitting.CriticalCLT.Level.Joint.spread_second",
+        "EllipsoidFitting.CriticalCLT.Level.late_scalar",
+        "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar"
+      ],
+      "endLine": 92,
+      "line": 79,
+      "module": "Ellipsoid.CLT.joint_coupling",
+      "name": "EllipsoidFitting.CriticalCLT.Level.Joint.coupling",
+      "type": "∀ {a : ℝ},\n  a ∈ Set.Icc 3 5 →\n    ∀ᶠ (d : ℕ) in Filter.atTop,\n      ∀ {m j : ℕ} (v : EllipsoidFitting.CriticalCLT.Offset.Cloud d m) (i : Fin m),\n        EllipsoidFitting.CriticalCLT.Level.Joint.Stage d j ↑i →\n          EllipsoidFitting.CriticalCLT.Level.Joint.Regular a v ↑i →\n            EllipsoidFitting.CriticalCLT.Level.Joint.Regular 4 v ↑i →\n              |EllipsoidFitting.CriticalCLT.PilotWidth.offset (↑i)\n                      (EllipsoidFitting.CriticalCLT.Level.history ((a + 4) / 2) v)| ≤\n                  EllipsoidFitting.CriticalCLT.PilotWidth.band d →\n                |EllipsoidFitting.CriticalCLT.Level.Joint.changeAt a (↑i) v| ≤ ↑d →\n                  EllipsoidFitting.CriticalCLT.Level.Joint.Process.drift\n                      (fun l v => EllipsoidFitting.CriticalCLT.Level.Joint.changeAt a l v ^ 2) i v ≤\n                    2000 * (↑d * EllipsoidFitting.CriticalCLT.Level.Joint.rate d j ↑i)"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "dependencies": [
         "EllipsoidFitting.CriticalCLT.CriticalScale",
-        "EllipsoidFitting.CriticalCLT.Level.Joint.close",
-        "EllipsoidFitting.CriticalCLT.Level.late_scalar",
-        "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar",
+        "EllipsoidFitting.CriticalCLT.Level.Joint.coupling",
         "EllipsoidFitting.CriticalCLT.Offset.Gibbs.moment_bounds",
         "EllipsoidFitting.CriticalCLT.Offset.Lift.compare",
         "EllipsoidFitting.CriticalCLT.Offset.adequate_loss_tail",
@@ -1134,8 +1210,8 @@
         "EllipsoidFitting.CriticalCLT.fitProfile",
         "EllipsoidFitting.CriticalCLT.tail_infiniteLastFit"
       ],
-      "endLine": 29,
-      "line": 22,
+      "endLine": 30,
+      "line": 23,
       "module": "Ellipsoid.CLT",
       "name": "EllipsoidFitting.CriticalCLT.fitting_window",
       "type": "∀ {m : ℕ → ℕ} {x : ℝ},\n  EllipsoidFitting.CriticalCLT.CriticalScale m x →\n    Filter.Tendsto\n      (fun d =>\n        (EllipsoidFitting.CriticalCLT.infiniteGaussianSample d).real\n          {v | m d ≤ EllipsoidFitting.CriticalCLT.infiniteLastFit v})\n      Filter.atTop (nhds (EllipsoidFitting.CriticalCLT.Phi (x / EllipsoidFitting.CriticalCLT.sigma)))"
@@ -1149,8 +1225,8 @@
       "dependencies": [
         "EllipsoidFitting.CriticalCLT.fitting_window"
       ],
-      "endLine": 88,
-      "line": 73,
+      "endLine": 89,
+      "line": 74,
       "module": "Ellipsoid.CLT",
       "name": "EllipsoidFitting.CriticalCLT.threshold_cdf",
       "type": "∀ (z : ℝ),\n  Filter.Tendsto\n    (fun d =>\n      (EllipsoidFitting.CriticalCLT.infiniteGaussianSample d).real\n        {v | EllipsoidFitting.CriticalCLT.standardizedThreshold d v ≤ z})\n    Filter.atTop (nhds (EllipsoidFitting.CriticalCLT.Phi z))"
@@ -1165,8 +1241,8 @@
         "EllipsoidFitting.CriticalCLT.gaussian_weak_of_cdf",
         "EllipsoidFitting.CriticalCLT.threshold_cdf"
       ],
-      "endLine": 113,
-      "line": 90,
+      "endLine": 114,
+      "line": 91,
       "module": "Ellipsoid.CLT",
       "name": "EllipsoidFitting.CriticalCLT.infinite_threshold_CLT",
       "type": "MeasureTheory.TendstoInDistribution (fun d v => (↑(EllipsoidFitting.CriticalCLT.infiniteLastFit v) - ↑d ^ 2 / 4) / ↑d)\n  Filter.atTop id EllipsoidFitting.CriticalCLT.infiniteGaussianSample\n  (ProbabilityTheory.gaussianReal (1 / 4 - EllipsoidFitting.CriticalCLT.kappa)\n    EllipsoidFitting.CriticalCLT.sigmaSq.toNNReal)"
@@ -1180,8 +1256,8 @@
       "dependencies": [
         "EllipsoidFitting.CriticalCLT.fitProfile"
       ],
-      "endLine": 62,
-      "line": 31,
+      "endLine": 63,
+      "line": 32,
       "module": "Ellipsoid.CLT",
       "name": "EllipsoidFitting.CriticalCLT.cost_of_fixing_trace",
       "type": "∀ {m : ℕ → ℕ} {x : ℝ},\n  EllipsoidFitting.CriticalCLT.CriticalScale m x →\n    Filter.Tendsto\n      (fun d =>\n        (EllipsoidFitting.CriticalCLT.pilotLawMeasure d (m d)).real\n          {v | EllipsoidFitting.HasEllipsoidFit v ∧ ¬EllipsoidFitting.CriticalCLT.CappedFit v})\n      Filter.atTop (nhds 0)"
@@ -1208,10 +1284,12 @@
         "Quot.sound"
       ],
       "dependencies": [
-        "EllipsoidFitting.CriticalCLT.PilotWidth.surplus_of_centered_losses"
+        "EllipsoidFitting.CriticalCLT.initialEnergyCLT",
+        "EllipsoidFitting.CriticalCLT.pilotStep",
+        "EllipsoidFitting.CriticalCLT.surplus_CLT_of_energy"
       ],
-      "endLine": 24,
-      "line": 19,
+      "endLine": 26,
+      "line": 21,
       "module": "Ellipsoid.CLT.rank_one_lower",
       "name": "EllipsoidFitting.CriticalCLT.surplus_CLT",
       "type": "∀ {m : ℕ → ℕ} {x : ℝ},\n  EllipsoidFitting.CriticalCLT.CriticalScale m x →\n    MeasureTheory.TendstoInDistribution (fun d => EllipsoidFitting.CriticalCLT.pilotSurplusRV) Filter.atTop id\n      (fun d => EllipsoidFitting.CriticalCLT.pilotLawMeasure d (m d))\n      (ProbabilityTheory.gaussianReal x EllipsoidFitting.CriticalCLT.sigmaSq.toNNReal)"
@@ -1874,8 +1952,55 @@
       ],
       "dependencies": [
         "EllipsoidFitting.CriticalCLT.CriticalScale.pilotSlack_limit",
-        "EllipsoidFitting.CriticalCLT.pilotSurplusRV",
+        "EllipsoidFitting.CriticalCLT.PilotStepEstimate",
         "EllipsoidFitting.CriticalCLT.sigmaSq"
+      ],
+      "endLine": 328,
+      "line": 294,
+      "module": "Ellipsoid.CLT.pilot_law",
+      "name": "EllipsoidFitting.CriticalCLT.subquadraticEnergy_of_step",
+      "type": "∀ {m : ℕ → ℕ} {α : ℝ},\n  EllipsoidFitting.CriticalCLT.CriticalScale m α →\n    EllipsoidFitting.CriticalCLT.InitialEnergyCLT →\n      EllipsoidFitting.CriticalCLT.PilotStepEstimate m → EllipsoidFitting.CriticalCLT.SubquadraticEnergy m"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
+        "EllipsoidFitting.CriticalCLT.pilotDimension",
+        "EllipsoidFitting.CriticalCLT.subquadraticEnergy_of_step"
+      ],
+      "endLine": 336,
+      "line": 330,
+      "module": "Ellipsoid.CLT.pilot_law",
+      "name": "EllipsoidFitting.CriticalCLT.pilotEnergyConcentration_of_step",
+      "type": "∀ {m : ℕ → ℕ} {α : ℝ},\n  EllipsoidFitting.CriticalCLT.CriticalScale m α →\n    EllipsoidFitting.CriticalCLT.InitialEnergyCLT →\n      EllipsoidFitting.CriticalCLT.PilotStepEstimate m → EllipsoidFitting.CriticalCLT.PilotEnergyConcentration m"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
+        "EllipsoidFitting.CriticalCLT.pilotEnergyConcentration_of_step",
+        "EllipsoidFitting.CriticalCLT.pilotSurplusRV"
+      ],
+      "endLine": 376,
+      "line": 368,
+      "module": "Ellipsoid.CLT.pilot_law",
+      "name": "EllipsoidFitting.CriticalCLT.pilotChar_limit",
+      "type": "∀ {m : ℕ → ℕ} {α : ℝ},\n  EllipsoidFitting.CriticalCLT.CriticalScale m α →\n    EllipsoidFitting.CriticalCLT.InitialEnergyCLT →\n      EllipsoidFitting.CriticalCLT.PilotStepEstimate m →\n        ∀ (u : ℝ),\n          Filter.Tendsto (fun d => EllipsoidFitting.CriticalCLT.pilotChar d (m d) u) Filter.atTop\n            (nhds\n              (Complex.exp (↑(u * α) * Complex.I) *\n                MeasureTheory.charFun (ProbabilityTheory.gaussianReal 0 1) (EllipsoidFitting.CriticalCLT.sigma * u)))"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependencies": [
+        "EllipsoidFitting.CriticalCLT.pilotChar_limit"
       ],
       "endLine": 386,
       "line": 378,
@@ -2512,9 +2637,7 @@
       "dependencies": [
         "EllipsoidFitting.CriticalCLT.CenteredLoss.stoppedX",
         "EllipsoidFitting.CriticalCLT.CriticalScale",
-        "EllipsoidFitting.CriticalCLT.Level.Joint.close",
-        "EllipsoidFitting.CriticalCLT.Level.late_scalar",
-        "EllipsoidFitting.CriticalCLT.Level.weightedMean_scalar",
+        "EllipsoidFitting.CriticalCLT.Level.Joint.coupling",
         "EllipsoidFitting.CriticalCLT.Offset.Gibbs.moment_bounds",
         "EllipsoidFitting.CriticalCLT.Offset.Lift.compare",
         "EllipsoidFitting.CriticalCLT.Offset.adequate_loss_tail",
@@ -2817,8 +2940,8 @@
   "directAdmissions": [],
   "projectDeclarations": 11836,
   "cltOnly": true,
-  "sourceDigest": "3dbab78b9738d325f16f40b3cdf7abfb563bba860913e26d8a8095d612793fc8",
-  "catalogDigest": "3d398b62e64ecca524c3a34596207d366dbdcd13e3b3f14398cf3d3fc38798d6",
+  "sourceDigest": "f79cc470c41a63ff120279b309d4cbc0918236114cb8e3df6061c8a2e0ed5db2",
+  "catalogDigest": "7ce174bbc9f10a3dfaed8eee13db69a13e7a82d5837b98ae21a008effc255b4c",
   "toolchain": "leanprover/lean4:v4.36.0",
   "dependencyMode": "transitive-reduction-of-selected-declarations",
   "projectModules": 545,

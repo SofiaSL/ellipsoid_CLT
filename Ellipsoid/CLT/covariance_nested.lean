@@ -181,7 +181,7 @@ theorem energy_diff_variance_le :
 
 /-- For nested sections, the variance of the energy gap costs at most
 four times their dimension gap.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem nested_variance (h : M.carrier ⊆ K.carrier) :
     Var[fun g => K.energy g - M.energy g; stdGaussian (MatE d)] ≤
       4 * (K.dimension - M.dimension) := by
@@ -209,7 +209,7 @@ theorem probe_variance_le :
   exact div_le_div_of_nonneg_right hu (sq_nonneg _)
 
 /-- A subquadratic loss in dimension has subquadratic energy variance.
-Paper: Proposition 5.16. -/
+Paper: Companion Proposition 8.3. -/
 theorem nested_variance_limit (K M : ∀ d, SectionCone (MatE d))
     (h : ∀ d, (M d).carrier ⊆ (K d).carrier)
     (hs : Tendsto (fun d => ((K d).dimension - (M d).dimension) / (d:ℝ)^2) atTop (𝓝 0)) :

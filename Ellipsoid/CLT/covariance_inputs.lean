@@ -18,7 +18,7 @@ open TighterWindow
 
 /-- Estimates for a single cone sequence in the interior. The good probe
 sets and cutoffs can be chosen before the other system is specified.
-Paper: Section 5.7, equation (5.3) and Lemma 5.14. -/
+Paper: Companion Section 8.1, equation (8.2) and Lemma 8.1. -/
 structure SingleInputs (p : ℝ) (r a : ℕ → ℝ) (K : ∀ d, SectionCone (MatE d)) : Prop
     extends Interior p r a K where
   line : LineApprox a K
@@ -32,7 +32,7 @@ structure SingleInputs (p : ℝ) (r a : ℕ → ℝ) (K : ∀ d, SectionCone (Ma
 variable {K M : ∀ d, SectionCone (MatE d)} {a b r : ℕ → ℝ} {p : ℝ}
 
 /-- The quadratic loss approximation in L².
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 theorem SingleInputs.loss_small (hx : SingleInputs p r a K)
     (hp : 0 < p) (hr : Tendsto r atTop (𝓝 0)) :
     Tendsto (fun d => lossError (a d) (K d)) atTop (𝓝 0) := by
@@ -43,7 +43,7 @@ theorem SingleInputs.loss_small (hx : SingleInputs p r a K)
 
 /-- The first system supplies the translated ray expansion and the tail.
 Only the bounded time interval needs both line approximations.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem SingleInputs.rayInputs (hx : SingleInputs p r a K) (hy : SingleInputs p r b M)
     (hr : Tendsto r atTop (𝓝 0)) : RayInputs a b K M := by
   obtain ⟨T,δ,e,C,u,hu,hT,_,he,hδ,ht⟩ := hx.rays
@@ -52,9 +52,9 @@ theorem SingleInputs.rayInputs (hx : SingleInputs p r a K) (hy : SingleInputs p 
   filter_upwards [ht] with d h
   exact ⟨h.1,h.2.1,fun _ hc => h.2.2.rayWindow hc (M d)⟩
 
-/-- The loss covariance (5.4) and both mixed pairings (17) together
-give the uniform drift error in (18) from the two separate systems.
-Paper: Proposition 5.16, equation (18). -/
+/-- The loss covariance (8.4) and both mixed pairings (8.5) together
+give the uniform drift error in (8.6) from the two separate systems.
+Paper: Companion Proposition 8.3, equation (8.6). -/
 theorem single_inputs_uniform (hp : 0 < p) (hr : Tendsto r atTop (𝓝 0))
     (hx : SingleInputs p r a K) (hy : SingleInputs p r b M) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ d in atTop, ∀ c ∈ Icc (0:ℝ) 1, localError c (a d) (b d) (K d) (M d) < ε :=

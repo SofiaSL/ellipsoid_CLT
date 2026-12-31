@@ -50,18 +50,18 @@ dimension is $4\theta^2/(9\pi^2)$. Lean calls the coefficient `levelPrice`.
 | §3.8, Proposition 3.15 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
 | §3.9, Proposition 3.17 | [Control the mass of large weights](../Ellipsoid/CLT/separator_complete.lean), then [sample the reserved block](../Ellipsoid/CLT/sampling.lean). |
 | §4.1, uniform cuts | The [Laplace form of the conic Crofton formula](../Ellipsoid/CLT/section_transform.lean) gives [`characteristic_step`](../Ellipsoid/CLT/section_characteristic.lean) for the CLT. [`gaussian_cut_laplace` and its moment consequences](../Ellipsoid/CLT/gaussian_section.lean) are supplementary results. |
-| §§4.1–4.5, Lemma 4.1 and Proposition 4.4 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. |
+| §§4.1–4.5, Lemmas 4.1–4.2 and Proposition 4.4 | [Pair the two rays](../Ellipsoid/CLT/level_inversion.lean) before averaging. The [exposed rows](../Ellipsoid/CLT/row_comparison.lean) use the general fixed-level estimate at level four. Frequency zero gives the mean loss. The [exponential test function](../Ellipsoid/CLT/row_phase.lean) gives the change in the characteristic function. |
 | §§4.5–4.7, Lemmas 4.9 and 4.10 | [Integrate each monomial](../Ellipsoid/CLT/fourier_correction.lean) and evaluate the [Gaussian model](../Ellipsoid/CLT/gaussian_drift.lean) and [surviving mixed traces](../Ellipsoid/CLT/mixed_scalar.lean). The [finite rectangle estimate](../Ellipsoid/CLT/level_contour.lean) transfers the calculation back to the actual probes. |
 | §5.4, Lemma 5.9 | [Equation (16)](../Ellipsoid/CLT/level_shift_transport.lean) compares consecutive shifted energies at different shifts and isolates the centered truncated loss. |
-| §5.6, Corollary 5.13 | [Sum absolute drift errors](../Ellipsoid/CLT/loss_drift.lean) on regular histories using one deterministic bound for all three ranges. |
-| §5.7, Lemmas 5.14–5.15 | [Minimize the quadratic](../Ellipsoid/CLT/covariance_loss_limit.lean) to get the loss approximation. The [fourth moments](../Ellipsoid/CLT/covariance_statistics.lean) enter both the [product of losses (5.4)](../Ellipsoid/CLT/covariance_product.lean) and the [mixed pairing (17)](../Ellipsoid/CLT/covariance_mixed.lean). |
-| §5.7, Proposition 5.16 | [Track probe covariance and the bracket](../Ellipsoid/CLT/covariance_transport.lean) under common cuts. At level four the [uniform estimate](../Ellipsoid/CLT/covariance_pilot.lean) gives the variance limit at the reserve. |
-| §5.8, Proposition 5.17 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three ordinary width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
+| §5.6, Corollary 5.13 | Control the [drift error](../Ellipsoid/CLT/joint_estimates.lean) on regular histories by one [summable bound](../Ellipsoid/CLT/joint_rate.lean) for all three ranges. |
+| §5.7, Lemma 5.14 | Combine the [radial correction](../Ellipsoid/CLT/row_radial_average.lean) and [comparison with a Gaussian cut](../Ellipsoid/CLT/row_comparison.lean) to get the multiplier in (17) through second order. |
+| §5.7, Proposition 1.2 | [Telescope the weighted characteristic functions](../Ellipsoid/CLT/pilot_law.lean), [remove the probe](../Ellipsoid/CLT/pilot_concentration.lean) and use the [initial energy law](../Ellipsoid/CLT/goe_limit.lean). |
+| §5.8, Lemma 5.15 | Scale two projections so they contribute equal trace. The [midpoint](../Ellipsoid/CLT/joint_projection.lean) belongs to the middle cone. [Three width bounds](../Ellipsoid/CLT/joint_distance.lean) then control the distance between the projections. |
+| §5.8, Lemma 5.16 and Proposition 5.17 | Bound the [second moment of the loss difference](../Ellipsoid/CLT/joint_second.lean) and [track the squared dimension difference after correcting for drift](../Ellipsoid/CLT/joint_transport.lean). |
 | §5.9, Proposition 5.18 | [Capped rows](../Ellipsoid/CLT/level_late.lean) and [uncapped rows](../Ellipsoid/CLT/level_free_late.lean) supply the same [radius-weighted trace conditions](../Ellipsoid/CLT/late_polynomial.lean). |
 | §§6.1–6.5, Proposition 6.1 | Compare [mean support under two invariant laws](../Ellipsoid/CLT/spectral_support.lean) in either direction. Completion and exclusion each apply the [same inward estimate](../Ellipsoid/CLT/inward.lean). |
 | §6.5, Corollary 6.7 | Use the [second moment of one row](../Ellipsoid/CLT/score_moment.lean) and its exact mean. [Independence](../Ellipsoid/CLT/score_budget.lean) controls the drift of the sum for every sample size. |
-| §7.1, Lemma 7.1 and Proposition 1.2 | [Apply the scalar martingale CLT](../Ellipsoid/CLT/loss_limit.lean) to the stopped dimension losses and restore the drift. |
-| Theorem 1.1 from Propositions 1.2, 2.5 and 2.8 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/profile.lean) recovers the CDF on the infinite sample. |
+| §7, Theorem 1.1 from Propositions 1.2, 2.5 and 2.8 | [Bound the fitting probability](../Ellipsoid/CLT/sections.lean) from both sides at fixed positive tolerance, then use continuity. The [integer cutoff](../Ellipsoid/CLT/profile.lean) recovers the CDF on the infinite sample. |
 
 ## What cancels in the row calculation
 
@@ -79,7 +79,7 @@ values gives `drift_eq`. With $b_+=2\sqrt 2/(3\pi)$,
 [`correction_eq`](../Ellipsoid/CLT/coefficient.lean) gives
 
 $$
-\frac{\mathfrak d(a)}2=\frac{b_+^2}2\left(\frac{88}{25}+(a-4)^2\right)
+\frac{\mu(a)}2=\frac{b_+^2}2\left(\frac{88}{25}+(a-4)^2\right)
 =\kappa+\frac{4}{9\pi^2}(a-4)^2.
 $$
 
@@ -96,7 +96,7 @@ On the event defined by `ContourData`, the [frequency tail](../Ellipsoid/CLT/fou
 [ray tail](../Ellipsoid/CLT/fourier_tail.lean) and
 [coefficient bounds](../Ellipsoid/CLT/mixed_envelope.lean) give
 $$
-\left|\mathrm{scalarGap}-\frac{\mathcal L\mathcal W_a-\mathfrak d(a)}{d}\right|\le d^{-4}
+\left|\mathrm{scalarGap}-\frac{\mathcal L\mathcal W_a-\mu(a)}{d}\right|\le d^{-4}
 $$
 for $d\ge 10^6$ and $|a|+4\le\log d$. The event also requires
 $\log d\ge 64000$.
@@ -195,11 +195,16 @@ simultaneous interpolation, with a shifted bounded loss and a frame.
 
 ## Size of the Lean proof
 
-The counts start at `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`
-in `solution.lean`. They exclude Lean and Mathlib. The [module index](module-index.md)
-also lists the challenge, which compiles separately.
+With the energy and midpoint arguments, the [axiom audit](building.md#inspect-the-checks)
+reaches 8,612 project declarations covering 65,399 lines. The full solution
+imports 545 project modules including the solution itself, with 91,611 lines
+and 11,836 declarations. This larger count includes the supplementary
+results. The [module index](module-index.md) also lists the separate challenge.
 
-| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator games | After cleanup | Energy proof | Section 7 |
+The historical counts below start at `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`
+in `solution.lean`. They exclude Lean and Mathlib and the separately compiled challenge.
+
+| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator games | After cleanup | Earlier energy proof | Centered losses at `3e7e97a` |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Imported modules, including the solution | 2,136 | 490 | 497 | 492 | 486 | 491 | 508 |
 | All lines in those modules | 743,640 | 81,846 | 82,727 | 80,462 | 79,747 | 80,922 | 84,049 |
@@ -213,16 +218,6 @@ estimates. This reduced the imported source by 2,265 lines relative to
 `ca22fb7`. The cleanup combined the separation arguments, used
 Gaussian symmetry for the two tails, and removed unused auxiliary results.
 
-The threshold proof uses the scalar case of
-[Lemma 7.1](../Ellipsoid/CLT/centered_losses.lean). The same build also
-checks the joint martingale limit, the [common surplus formula](../Ellipsoid/CLT/loss_common.lean), the
-[Gaussian section moments](../Ellipsoid/CLT/gaussian_section.lean) and the
-[nearby-level laws](../Ellipsoid/CLT/level_coupling.lean) as separate results.
-
-The active proof has 67,313 lines in `Ellipsoid/CLT.lean` and
-`Ellipsoid/CLT/`, 16,660 in `Ellipsoid/Library/`, and 76 in `main.lean`
-and `solution.lean`.
-
 The [audit](../scripts/check_axioms.lean) checks from the proof terms
 that both games use the common estimates. The last row counts each line
 in a declaration range once per file. It skips constants without a range
@@ -230,46 +225,55 @@ and excludes surrounding context.
 
 ## The law of the dimension surplus
 
-Let $Y_\ell=D_\ell-D_{\ell+1}$ and write $\mathbb E_\ell$ for expectation
-given the first $\ell$ rows. [Redrawing the next row](../Ellipsoid/CLT/loss_row.lean)
-gives the conditional mean and variance. On survival the
-[drift calculation](../Ellipsoid/CLT/loss_drift.lean) gives
+The theorem [`surplus_CLT`](../Ellipsoid/CLT/rank_one_lower.lean)
+applies [`surplus_CLT_of_energy`](../Ellipsoid/CLT/pilot_law.lean)
+to two inputs. [`initialEnergyCLT`](../Ellipsoid/CLT/goe_limit.lean)
+gives the starting distribution and [`pilotStep`](../Ellipsoid/CLT/rank_one_lower.lean)
+controls the cumulative error of the one-row recursion.
+
+Let $r$ be the number of reserved rows and $m_0=m-r$. For each $\ell$,
+let $Q_{K_\ell}(G)$ be the squared length of the projection of a fresh
+GOE matrix onto the capped level-four cone after $\ell$ rows.
+The surplus is $Z_d=(\mathbb E_G Q_{K_{m_0}}(G)-r)/d$.
+
+The paper evaluates (18) using the intrinsic-volume index of the PSD cone.
+Lean computes the initial energy law from
+[overlaps of correlated GOE projections](../Ellipsoid/CLT/goe_overlap.lean).
+The centered energy divided by $d$ converges to a Gaussian with variance
+$\sigma^2+1/2$. The extra $1/2$ is the contribution of the Gaussian probe.
+
+For fixed $t$, write $\xi=\mathrm i t/d$ and
+$\phi_\ell=\mathbb E_G e^{\xi Q_{K_\ell}(G)}$. In [`rowMultiplier`](../Ellipsoid/CLT/coefficient.lean)
+Lean takes the one-cut factor to be
+$\sqrt{1-2\xi}-2\mu(4)\xi/d$. This agrees with (17) up to $O_t(d^{-3})$.
+[`PilotStepEstimate`](../Ellipsoid/CLT/pilot_law.lean) integrates
+each error over the histories still running before taking its absolute
+value. The [local comparison](../Ellipsoid/CLT/row_local.lean) and
+[truncation bounds](../Ellipsoid/CLT/summation.lean) give a sum of
+$o(1)$ and the probability of an early stop tends to zero.
+
+With $\delta_d=d(d+1)/4$, Lean multiplies $\phi_\ell$ by
 
 $$
-Z_d=x+\sum_{\ell<m_0}X_\ell+o_{\mathbb P}(1),\qquad
-X_\ell=\frac{\mathbb E_\ell Y_\ell-Y_\ell}{d}.
+\exp\left(-\frac{t^2\ell}{d^2}
+ +\xi\left(\ell-\delta_d+\frac{2\mu(4)\ell}{d}\right)\right).
 $$
 
-For Proposition 5.16, [single-system estimates](../Ellipsoid/CLT/covariance_inputs.lean)
-imply the three covariance estimates uniformly in the probe correlation.
-The [one-cut identity](../Ellipsoid/CLT/covariance_cut.lean) then gives
-[equation (18)](../Ellipsoid/CLT/covariance_transport.lean). The
-[general variance and comparison arguments](critical-clt.md#two-systems-on-the-same-rows)
-also require moment, tail and stopping bounds.
+This cancels the one-cut factor through second order. The expected
+increments telescope. At the reserve, $m_0/d^2\to1/4$, so the real factor
+tends to $e^{-t^2/4}$. Dividing by it cancels the extra $1/2$ in the
+initial variance. The phase contributes the limiting mean $x$.
 
-At level four, [`PilotWidth.diagonal_transport`](../Ellipsoid/CLT/covariance_pilot.lean)
-tracks the sum of the scaled probe and row variances uniformly through
-the reserve. The proof uses [two frequencies of a fresh probe](critical-clt.md#how-lean-computes-the-predictable-variance)
-at a first crossing. The [terminal probe variance](../Ellipsoid/CLT/loss_terminal.lean)
-vanishes on scale $d^2$, so the row variances sum to $\sigma^2$ in probability.
-For each fixed level in $[3,5]$, Lean also proves
-[agreement with level four](../Ellipsoid/CLT/covariance_levels.lean)
-by subtracting the accumulated drift from the coupled dimension difference.
-
-[`PilotWidth.surplus_of_centered_losses`](../Ellipsoid/CLT/loss_limit.lean)
-combines this limit and the [moment estimates](../Ellipsoid/CLT/loss_moments_stopped.lean)
-to apply [`CenteredLoss.gaussian_limit`](../Ellipsoid/CLT/centered_losses.lean)
-to the stopped sum. Early stopping has vanishing probability. Restoring
-$x$ gives $Z_d\Rightarrow\mathcal N(x,\sigma^2)$. The Gaussian has no atoms,
-so $\Pr(Z_d\ge\varepsilon)\to\Phi((x-\varepsilon)/\sigma)$ for every
+Lean first obtains tightness of the energy centered at $r$ on scale
+$d$. Hence the energy is $o_{\mathbb P}(d^2)$. Together with the
+[conditional variance bound](../Ellipsoid/CLT/pilot_concentration.lean)
+this permits replacing the probe energy by its conditional mean at
+cost $o_{\mathbb P}(d)$. Thus [`pilotChar_limit`](../Ellipsoid/CLT/pilot_law.lean)
+gives the limiting characteristic function of $Z_d$. Lévy's continuity
+theorem yields Proposition 1.2. The Gaussian has no atoms, so
+[`pilotLaw`](../Ellipsoid/CLT/rank_one_lower.lean) gives
+$\Pr(Z_d\ge\varepsilon)\to\Phi((x-\varepsilon)/\sigma)$ for every
 fixed $\varepsilon$.
-
-The [common case of Lemma 7.1](../Ellipsoid/CLT/loss_common.lean) takes
-the diagonal variance and agreement of the centered sums as inputs
-from Proposition 5.16. It uses one reference sum for all systems.
-Their drift coefficients can depend on the past. Boundedness lets Lean
-[extend the sums](../Ellipsoid/CLT/loss_schedule.lean) to the same index
-$\lfloor\rho d^2\rfloor$.
 
 ## Completing a fit
 
@@ -291,11 +295,18 @@ exists tends to zero.
 
 ## Excluding a fit
 
-The [coupling](../Ellipsoid/CLT/joint_coupling.lean) compares the
-dimensions of two sections at different trace levels on the same sample
-(Proposition 5.17). In the machinascript the centered losses cancel by
-the covariance calculation in Proposition 5.16. In Lean the
-[stopping argument](../Ellipsoid/CLT/joint_stop.lean) charges a
+The two trace levels $4$ and $a=4+\theta$, with $|\theta|\le1$, use the same rows.
+[The midpoint argument](../Ellipsoid/CLT/joint_projection.lean)
+and a bound on the [distance between projections](../Ellipsoid/CLT/joint_distance.lean)
+let Lean control the [second moment of the difference of the losses](../Ellipsoid/CLT/joint_variance.lean).
+Lean subtracts the deterministic drift from the difference of the
+statistical dimensions and [bounds the expected change in its square](../Ellipsoid/CLT/joint_coupling.lean)
+conditional on the old rows. Summing this bound
+[up to the first crossing](../Ellipsoid/CLT/joint_transport.lean)
+gives [`Level.Joint.transport_limit`](../Ellipsoid/CLT/rank_one_upper.lean),
+the comparison needed for Proposition 5.17.
+
+The [stopping argument](../Ellipsoid/CLT/joint_stop.lean) charges a
 failed history only once. Applied to the nonnegative increase in dimension
 when the cap is removed, it gives
 [`Level.Joint.uncap`](../Ellipsoid/CLT/joint_uncap.lean) (Proposition 5.18).
@@ -321,6 +332,37 @@ at $0$ if $t\le2$ and the bound at $2s$ otherwise. Taking both signs
 of $s$ covers all possible traces. The two tests may use different
 weights because the trace level of a fit is the same for every choice of
 weights. The machinascript uses a single direction across levels.
+
+## Supplementary Lean results
+
+The [companion paper](../ellipsoid_blueprint/machinascript2.pdf)
+uses covariance estimates from Section 8 to prove a joint law for the
+optimal minimum eigenvalue in Section 9. Lean checks the following
+ingredients separately. The [proof guide](critical-clt.md#additional-results-on-common-cuts)
+describes their hypotheses.
+
+- For companion Lemmas 8.1–8.2, [minimize the quadratic](../Ellipsoid/CLT/covariance_loss_limit.lean)
+  and use [fourth moments](../Ellipsoid/CLT/covariance_statistics.lean)
+  in the [product of losses (8.4)](../Ellipsoid/CLT/covariance_product.lean)
+  and the [mixed pairing (8.5)](../Ellipsoid/CLT/covariance_mixed.lean).
+  The [one-cut identity](../Ellipsoid/CLT/covariance_cut.lean) then gives
+  [the drift (8.6)](../Ellipsoid/CLT/covariance_transport.lean) of companion
+  Proposition 8.3 under [single-system hypotheses](../Ellipsoid/CLT/covariance_inputs.lean).
+- At level four the [sum of the probe and row variances](../Ellipsoid/CLT/covariance_pilot.lean)
+  is controlled by [two frequencies of a fresh probe](critical-clt.md#how-lean-computes-the-predictable-variance).
+  The [terminal probe variance](../Ellipsoid/CLT/loss_terminal.lean)
+  vanishes on scale $d^2$. The [moment estimates](../Ellipsoid/CLT/loss_moments_stopped.lean)
+  and [scalar martingale CLT](../Ellipsoid/CLT/centered_losses.lean)
+  yield [a second proof of Proposition 1.2](../Ellipsoid/CLT/loss_limit.lean).
+- The [common case of companion Lemma 8.4](../Ellipsoid/CLT/loss_common.lean)
+  takes the diagonal variance and agreement of the centered sums as inputs.
+  Bounded drift coefficients let Lean [extend the sums](../Ellipsoid/CLT/loss_schedule.lean)
+  to the same index $\lfloor\rho d^2\rfloor$. For fixed levels in $[3,5]$,
+  Lean proves [agreement with level four](../Ellipsoid/CLT/covariance_levels.lean)
+  by subtracting the accumulated drift from the coupled dimension difference.
+
+The build also checks [Gaussian section moments](../Ellipsoid/CLT/gaussian_section.lean)
+and [nearby-level laws](../Ellipsoid/CLT/level_coupling.lean) separately.
 
 [Read the mathematical argument](critical-clt.md) ·
 [Inspect the dependency graph](https://sofia.lc/blog/ellipsoid_blueprint/) · [Verify locally](building.md)

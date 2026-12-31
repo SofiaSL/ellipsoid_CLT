@@ -40,7 +40,7 @@ private lemma initial_offset_small (m : ℕ → ℕ) :
 
 /-- The initial value records the variance of the PSD energy. The initial cap
 changes its phase by a vanishing amount.
-Paper: Lemma 3.3 and Proposition 5.16. -/
+Paper: Lemma 3.3 and Companion Proposition 8.3. -/
 theorem testCF_initial (m : ℕ → ℕ) (t : ℝ) :
     Tendsto (fun d => ∫ v, (testCF t 0 v).re ∂pilotLawMeasure d (m d)) atTop
       (𝓝 (Real.exp (-t^2 * ((sigmaSq + 1/2)/2)))) := by
@@ -83,7 +83,7 @@ private lemma two_frequencies (ε : ℝ) (hε : 0 < ε) :
   exact (rescale_error l v).trans h2
 
 /-- Both weighted test functions have uniformly vanishing imaginary parts.
-Paper: Proposition 5.16 (alternative estimate). -/
+Paper: Companion Proposition 8.3 (alternative estimate). -/
 theorem testCF_im (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ d : ℕ in atTop, ∀ {n : ℕ} (v : Sample d n) (l : ℕ) (t : ℝ),
       t = 1 ∨ t = 2 → |(testCF t l v).im| ≤ ε := by
@@ -103,7 +103,7 @@ private lemma sq_lip {x y : ℝ} (hx : |x| ≤ 1) (hy : |y| ≤ 1) :
 /-- The second real test function is uniformly approximated by the fourth
 power of the first. This allows two stopped expectation estimates to give
 concentration of the variance.
-Paper: Proposition 5.16 (alternative estimate). -/
+Paper: Companion Proposition 8.3 (alternative estimate). -/
 theorem testCF_fourth (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ d : ℕ in atTop, ∀ {n : ℕ} (v : Sample d n) (l : ℕ),
       |(testCF 2 l v).re - (testCF 1 l v).re ^ 4| ≤ ε := by

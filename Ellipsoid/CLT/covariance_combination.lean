@@ -36,7 +36,7 @@ private lemma sum_fourth_bound (x y : ℝ) :
 
 /-- Every bounded linear combination has the Gaussian fourth moment up to
 a uniform error of order r² times the two fourth powers.
-Paper: Proposition 5.16, equation (5.4). -/
+Paper: Companion Proposition 8.3, equation (8.4). -/
 theorem quadratic_combination (X Y : MatE d) (m n s t r : ℝ)
     (hx : (toMat X).IsHermitian) (hy : (toMat Y).IsHermitian)
     (hX : ‖toMat X‖ ≤ r*‖X‖) (hY : ‖toMat Y‖ ≤ r*‖Y‖)

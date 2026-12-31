@@ -46,7 +46,7 @@ theorem band_exit (hm : CriticalScale m x) :
   exact (not_lt.mp h).trans_lt hi
 
 /-- Predictable variance accumulated by the stopped, normalized losses.
-Paper: Proposition 5.16, diagonal case. -/
+Paper: Companion Proposition 8.3, diagonal case. -/
 def bracket (i : ℕ) (v : Sample d n) := total (stoppedV offset inBand) i v
 
 lemma bracket_nonneg (i : ℕ) (v : Sample d n) : 0 ≤ bracket i v :=

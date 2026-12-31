@@ -46,6 +46,8 @@ private lemma size (h : Large d) :
       mul_le_mul_of_nonneg_right he (Nat.cast_nonneg d),sq_nonneg (log d)]
   exact (add_le_add h1 h2).trans_eq (by ring)
 
+/-- Nearby projections give a small second moment for the difference of the two losses.
+Paper: Lemma 5.16. -/
 theorem second (h : Large d) (ha : a ∈ Icc (3:ℝ) 5) (hK : Sym K) (hM : Sym M)
     (hc : Close K M) (hu : Tail a K) (hv : Tail 4 M)
     (ht : cutoffTime K ≤ log d^6) (hs : cutoffTime M ≤ log d^6) :

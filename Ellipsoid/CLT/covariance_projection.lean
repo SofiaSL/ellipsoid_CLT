@@ -21,7 +21,7 @@ variable {d : ℕ} {c r a b : ℝ} {K M : SectionCone (MatE d)}
 
 /-- Common small parameter for the inverse projection length, the operator
 norm of a unit direction and the mean shift of the fresh quadratic form.
-Paper: Section 5.7. -/
+Paper: Companion Section 8. -/
 structure Regular (r a : ℝ) (K : SectionCone (MatE d)) : Prop where
   dim : 0 < K.dimension
   size : (Real.sqrt K.dimension)⁻¹ ≤ r
@@ -255,7 +255,7 @@ theorem combo_mean (hx : Regular r a K) (hy : Regular r b M)
 
 /-- The fourth moment of the conditional norm differs from the square
 of the deterministic variance by a uniform O(r²).
-Paper: Section 5.7, equation (5.4). -/
+Paper: Companion Section 8.2, equation (8.4). -/
 theorem combo_fourth (hx : Regular r a K) (hy : Regular r b M)
     (hc : c ∈ Icc (0:ℝ) 1) (hs : |s| ≤ 2) (ht : |t| ≤ 2) :
     |(∫ z, (combo c s t K M z ^ 2)^2 ∂probes d) -

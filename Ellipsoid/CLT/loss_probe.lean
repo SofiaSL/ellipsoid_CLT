@@ -378,7 +378,7 @@ theorem probeVariance_nonneg : 0 ≤ probeVariance K :=
 
 /-- Uniform Gaussian approximation for the conditional probe, at its own
 variance. No regularity assumption on the section is required.
-Paper: Proposition 5.16 (alternative estimate). -/
+Paper: Companion Proposition 8.3 (alternative estimate). -/
 theorem probe_gaussian_bound (hd : 0 < d) (u : ℝ) :
     ‖probeChar K u - (↑(Real.exp (-(u^2) * probeVariance K / 2)) : ℂ)‖ ≤
       800 * u^2 / d := by
@@ -410,7 +410,7 @@ theorem probe_gaussian_bound (hd : 0 < d) (u : ℝ) :
 
 /-- At the two test frequencies the real Gaussian factors are a and a⁴, with
 a single error bound uniform in the choice of cone.
-Paper: Proposition 5.16 (alternative estimate). -/
+Paper: Companion Proposition 8.3 (alternative estimate). -/
 theorem probe_gaussian (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ d : ℕ in atTop, ∀ K : SectionCone (MatE d),
       ∃ a : ℝ, 0 ≤ a ∧ a ≤ 1 ∧ ‖probeChar K 1 - (a : ℂ)‖ ≤ ε ∧

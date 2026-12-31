@@ -19,7 +19,7 @@ variable {d : ℕ} {a b c σ R : ℝ} {K M : SectionCone (MatE d)}
 /-! ## From the factor bounds to the product bound -/
 
 /-- Control each sign separately. The two errors may have different rates.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem compactCost_le {η ζ B : ℝ} (hη : 0 ≤ η) (hB : 0 ≤ B)
     (h : ∀ σ, σ = 1 ∨ σ = -1 →
       rms R (raySpeed a K σ - proxySpeed a K σ) ≤ η ∧
@@ -37,7 +37,7 @@ theorem compactCost_le {η ζ B : ℝ} (hη : 0 ≤ η) (hB : 0 ≤ B)
 
 /-- For each bounded interval the two L² errors vanish uniformly over the
 correlation and both signs. The other two factors have bounded L² norms.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 def CompactRays (a b : ℕ → ℝ) (K M : ∀ d, SectionCone (MatE d)) : Prop :=
   ∀ R : ℝ, 0 < R → ∃ B : ℝ, 0 ≤ B ∧ ∀ η : ℝ, 0 < η →
     ∀ᶠ d in atTop, ∀ c ∈ Icc (0:ℝ) 1, ∀ σ, σ = 1 ∨ σ = -1 →
@@ -61,7 +61,7 @@ theorem CompactRays.small {a b : ℕ → ℝ} {K M : ∀ d, SectionCone (MatE d)
 
 /-- Remainder after subtracting the linear term and the deterministic
 curvature in the quadratic approximation.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 def lineRemainder (K : SectionCone (MatE d)) (x A : MatE d) (t : ℝ) :=
   K.energy (x + t • A) - K.energy x - 2*t * ⟪A,K.proj x⟫ - t^2 * radius K ^ 2
 
@@ -77,7 +77,7 @@ lemma lineRemainder_deriv (K : SectionCone (MatE d)) (x A : MatE d) (t : ℝ) :
 
 /-- The speed discrepancy is at most half the derivative discrepancy on
 the same oriented ray, even if the actual and predicted stops differ.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem raySpeed_error (hk : 0 < radius K) (hs : σ = 1 ∨ σ = -1)
     (a : ℝ) (z : Joint d × ℝ) :
     |raySpeed a K σ z - proxySpeed a K σ z| ≤
@@ -99,7 +99,7 @@ theorem raySpeed_error (hk : 0 < radius K) (hs : σ = 1 ∨ σ = -1)
 
 /-- The common rank-one part cancels. The identity component of the
 normalized row changes by order d to the power −3/2 at fixed levels.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 lemma rowVector_distance (hd : 0 < d) (a b : ℝ) (g : Fin d → ℝ) :
     ‖Level.rowVector a g - Level.rowVector b g‖ =
       |a-b| / (Real.sqrt 2 * d * Real.sqrt d) := by
@@ -151,7 +151,7 @@ private lemma modelChange_eq (hk : 0 < radius K) (hm : 0 < radius M) (hs : σ = 
 /-- For the old energy the model uses its own level `b`, while the
 translation uses the level `a` of the loss. Separate the quadratic
 remainder at level `b` from the cost of changing the translation.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem rayChange_error (hd : 0 < d) (hk : 0 < radius K) (hm : 0 < radius M)
     (hs : σ = 1 ∨ σ = -1) (c a b : ℝ) (z : Joint d × ℝ) :
     let x := mix c z.1.2

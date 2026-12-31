@@ -130,7 +130,7 @@ private lemma missed_bound (c a : ℝ) (K M : SectionCone (MatE d)) (hT : 0 ≤ 
 /-- The mean missed-ray error costs at most eleven times d⁴ times the
 square root of the probability of missing either sign. The second probe
 need not be independent of the first one.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem missedPair_le (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : SectionCone (MatE d))
     (hT : 0 ≤ T) :
     |missedPair c a T K M| ≤ 11 * (d:ℝ)^4 * Real.sqrt (Level.escapeProbability a K T) := by
@@ -164,7 +164,7 @@ lemma missedPair_bound (hc : c ∈ Icc (0:ℝ) 1) (a : ℝ) (K M : SectionCone (
   field_simp
 
 /-- The O(d⁻⁹) escape estimate from the one-cut calculation suffices.
-Paper: Lemma 5.15. -/
+Paper: Companion Lemma 8.2. -/
 theorem missedPair_small {c a T : ℕ → ℝ} {K M : ∀ d, SectionCone (MatE d)} {C : ℝ}
     (hc : ∀ᶠ d in atTop, c d ∈ Icc (0:ℝ) 1) (ht : ∀ᶠ d in atTop, 0 ≤ T d)
     (hp : ∀ᶠ d in atTop, Level.escapeProbability (a d) (K d) (T d) ≤ C / (d:ℝ)^9) :
@@ -205,7 +205,7 @@ theorem leftStat_loss_lower (a : ℝ) (K : SectionCone (MatE d)) (p : Joint d) :
 /-- A uniform quadratic approximation on a ray interval controls its
 minimum, provided the quadratic minimizer lies in the interval and
 neither sign escapes.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 theorem quadratic_loss_bound (K : SectionCone (MatE d)) (x A : MatE d)
     {r h e : ℝ} (hr : 0 < r) (hT : 0 ≤ T) (hh : |h| ≤ r*T)
     (hs : ¬ K.escapes T x A)
@@ -232,7 +232,7 @@ theorem quadratic_loss_bound (K : SectionCone (MatE d)) (x A : MatE d)
     by linarith only [hd, hl]⟩
 
 /-- Evaluate the loss estimate at the normalized row statistic.
-Paper: Lemma 5.14. -/
+Paper: Companion Lemma 8.1. -/
 theorem leftLoss_quadratic (a : ℝ) (K : SectionCone (MatE d)) (p : Joint d)
     {e : ℝ} (hr : 0 < radius K) (hT : 0 ≤ T) (hh : |leftStat a K p| ≤ radius K*T)
     (hs : ¬ K.escapes T p.2.1 (Level.rowVector a p.1))

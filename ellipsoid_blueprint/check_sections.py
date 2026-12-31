@@ -1,12 +1,13 @@
-"""Verify selected polynomial identities in Sections 4, 5 and 7
-of machinascript.tex and Sections 6 and 7 of machinascript2.tex.
+"""Verify selected identities in Sections 4 and 5 of machinascript.tex
+and Sections 7–9 of machinascript2.tex.
 
 Run with Python and SymPy. These checks cover the algebra in the manuscript.
 The analytic error bounds and probability estimates require separate proofs.
 """
 from itertools import product
 
-from sympy import I, Poly, Rational, Symbol, cancel, expand, factorial2, integrate, pi, sqrt, symbols
+from sympy import (I, Poly, Rational, Symbol, cancel, exp, expand, factorial2,
+                   integrate, log, pi, series, sqrt, symbols)
 
 z, s, a, b, p = symbols("z s a b p")
 
@@ -59,8 +60,25 @@ def check_radial_expansion():
         assert all(j >= 3 for (j,), _ in Poly(expand(log_z-target), alpha).terms())
 
 
+def check_energy_and_midpoint():
+    """Sections 5.7 and 5.8. Check the one-cut factor and the midpoint weights."""
+    h, t, mu, q = symbols("h t mu q")
+    # With h = 1/d, the radial correction supplies the quadratic term in (17).
+    xi = I*t*h
+    psi = 1/sqrt(1-2*xi)
+    factor = exp(-2*mu*xi*h)/psi
+    assert expand(series(factor, h, 0, 3).removeO() - (1-xi-xi**2/2-2*mu*xi*h)) == 0
+    # This second-order term controls the effect of the inverse power in (18).
+    assert expand(series(log(psi), h, 0, 3).removeO() - (xi+xi**2)) == 0
+
+    # The normalized projections have traces p and q.
+    w = q/(p+q)
+    level = w*p*(1-a*h) + (1-w)*q*(1-b*h)
+    assert cancel(level - (w*p+(1-w)*q)*(1-(a+b)*h/2)) == 0
+
+
 def check_covariance():
-    """Section 5.7. Integrate the ray and combine the covariance terms."""
+    """Companion Section 8. Integrate the ray and combine the covariance terms."""
     h, j, x, y, q = symbols("h j x y q")
     # For h < 0 the active ray replaces (h,j) by (-h,-j).
     ray = integrate(2*(h-x)*(2*b*x*j - b**2*x**2), (x, 0, h))
@@ -80,12 +98,12 @@ def check_covariance():
     assert diagonal == -2
     assert expand(2*diagonal - 2*common + 4*(1-q)**2) == 0
 
-    # Section 7. Each of the d²/4 cuts contributes the diagonal drift.
+    # Companion Section 8.5. Each of the d²/4 cuts contributes the diagonal drift.
     rho = Rational(1, 4)
     initial = rho + 4/pi**2
     assert expand(initial + rho*diagonal - (4/pi**2 - rho)) == 0
 
-    # Section 7.2 of machinascript2.tex. Take the derivative along c = x/P with P = p_i p_j.
+    # Companion Section 9.2. Take the derivative along c = x/P with P = p_i p_j.
     P = p_i*p_j
     dP = -p_j/(2*p_i) - p_i/(2*p_j)
     dx = Symbol("dx")
@@ -95,7 +113,7 @@ def check_covariance():
 
 
 def check_center(psd_drift):
-    """Sections 6.1 and 7.4 of machinascript2.tex. Optimize the trace level for an absolute floor."""
+    """Companion Sections 7.1 and 9.4. Optimize the trace level for an absolute floor."""
     M, rho, B, C1, D, K = symbols("M rho B C_1 D K")
     A = a*M/2
     # K denotes the level-independent first numerator in the drift.
@@ -153,6 +171,7 @@ def check_gaussian_cut():
 def check():
     check_gaussian_cut()
     check_radial_expansion()
+    check_energy_and_midpoint()
     check_covariance()
     F = 2*(z-2*s)**2 - 8*b**2*s**2 + b**2*(
         a + 32*z**2/15 - 32*z*s/5 + 12*s**2/5
@@ -190,7 +209,7 @@ def check():
 
     check_rotation(F)
     print("Passed Gaussian section moments, radial expansion, Gaussian drift, trace coefficients, perturbation step, "
-          "mixed ray, covariance drift, rotation cancellation, model polynomial, "
+          "energy recursion, midpoint weights, mixed ray, covariance drift, rotation cancellation, model polynomial, "
           "CLT variance, covariance path and spectral floor centering.")
 
 

@@ -16,11 +16,11 @@ namespace EllipsoidFitting.CriticalCLT.CovarianceCut
 /-! ## The two signs and the cutoff -/
 
 /-- Descending speed of the quadratic approximation on the ray with sign σ.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 def modelSpeed (p x σ t : ℝ) := max (σ * p * x - t * p^2) 0
 
 /-- Old energy minus shifted energy in the quadratic approximation.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 def modelChange (p b y σ t : ℝ) := 2*σ*t*p*b*y - t^2*p^2*b^2
 
 def modelProduct (p b x y σ t : ℝ) := modelSpeed p x σ t * modelChange p b y σ t
@@ -68,7 +68,7 @@ private lemma reverse_sign (p b x y σ t : ℝ) :
   ring
 
 /-- Integrating the original-ray term yields a mixed cubic and a quartic.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem model_integral {p : ℝ} (hp : 0 < p) (b x y : ℝ) :
     2 * (∫ t in Ioc 0 (|x|/p), modelProduct p b x y 1 t + modelProduct p b x y (-1) t) =
       2*b/3 * (x^3*y) - b^2/6 * x^4 := by
@@ -91,7 +91,7 @@ lemma modelProduct_zero {p x t : ℝ} (hp : 0 < p) (ht : |x|/p ≤ t) (b y : ℝ
   rw [modelProduct, modelSpeed, max_eq_right h, zero_mul]
 
 /-- Any cutoff past the minimum gives the full model contribution.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem model_integral_cutoff {p : ℝ} (hp : 0 < p) (b x y : ℝ)
     {T : ℝ} (hT : |x|/p ≤ T) :
     2 * (∫ t in Ioc 0 T, modelProduct p b x y 1 t + modelProduct p b x y (-1) t) =
@@ -126,7 +126,7 @@ private lemma integral_product_bound {f g : Ω → ℝ} (hf : MemLp f 2 μ) (hg 
   exact abs_real_inner_le_norm _ _
 
 /-- Replace the two factors one at a time in a product integral.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem integral_product_error {F G f g : Ω → ℝ}
     (hF : MemLp F 2 μ) (hG : MemLp G 2 μ) (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     |(∫ w, F w * G w ∂μ) - ∫ w, f w * g w ∂μ| ≤
@@ -146,7 +146,7 @@ theorem integral_product_error {F G f g : Ω → ℝ}
 
 /-- Error on a bounded interval from the four integrated squared norms.
 Here F and f are the actual and model speeds, G and g the energy changes.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem bounded_product_error [SFinite μ] {R : ℝ} {F G f g : Ω × ℝ → ℝ} {e₁ e₂ u v : ℝ}
     (hF : MemLp F 2 (μ.prod (volume.restrict (Ioc 0 R))))
     (hG : MemLp G 2 (μ.prod (volume.restrict (Ioc 0 R))))
@@ -175,7 +175,7 @@ theorem bounded_product_error [SFinite μ] {R : ℝ} {F G f g : Ω × ℝ → �
 /-! ## Removing the finite cutoff -/
 
 /-- Twice the time integral of the two model products at cutoff R.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 def modelAt (p b x y R : ℝ) :=
   2 * (∫ t in Ioc 0 R, modelProduct p b x y 1 t + modelProduct p b x y (-1) t)
 
@@ -234,7 +234,7 @@ private lemma model_tail_raw {p R : ℝ} (hp : 0 < p) (hR : 0 < R) (b x y : ℝ)
 
 /-- The missing part of the ray is supported on large x. The sixth powers
 pay for it with a factor (pR)⁻².
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem model_tail_pointwise {p R : ℝ} (hp : 0 < p) (hR : 0 < R) (b x y : ℝ) :
     |modelAt p b x y R - (2*b/3 * (x^3*y) - b^2/6 * x^4)| ≤
       4 * (2*|b| + b^2) * (|x|^6 + |y|^6) / (p*R)^2 := by
@@ -264,7 +264,7 @@ private lemma measurable_modelAt (p b R : ℝ) :
 
 /-- The error after averaging the finite model integral is controlled by
 the two sixth moments, uniformly for dependent statistics.
-Paper: Lemma 5.15, equation (17). -/
+Paper: Companion Lemma 8.2, equation (8.5). -/
 theorem model_tail [IsProbabilityMeasure μ] {X Y : Ω → ℝ} {p R : ℝ}
     (hp : 0 < p) (hR : 0 < R) (b : ℝ) (hx : MemLp X 6 μ) (hy : MemLp Y 6 μ) :
     Integrable (fun w => modelAt p b (X w) (Y w) R) μ ∧
