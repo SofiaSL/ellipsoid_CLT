@@ -771,15 +771,20 @@ Proposition 3.13 uses a nuclear norm estimate of Koehler and Sohn to
 split off its largest coordinates. They carry little absolute mass,
 and the normalized remainder has small maximum entry. Condition on the
 rows of those large coordinates and keep their contribution fixed in
-the Gaussian comparison. If the remainder concentrates too much mass
-on large entries, Proposition 3.15 gives a capped matrix with negative
+the Gaussian comparison. If the remaining weights concentrate too much
+mass on large entries, their Gaussian width falls below the width of
+the test matrices. By [Gordon’s inequality](../ellipsoid_blueprint/index.html#lem:gaussian-game),
+the expected minimum of the support function is at least this width gap
+minus the cost of fixing the large coordinates. Corollary 3.7 transfers
+the bound to rank-one measurements.
+Proposition 3.15 then gives a capped matrix with negative
 total weighted residual, contradicting separation. Lemma 3.16 bounds
-the resulting tail mass. The [formal proof](overview.md#how-lean-uses-the-two-games)
+the resulting tail mass. The [formal proof](overview.md#how-lean-bounds-separating-weights)
 constructs a correction that satisfies the selected equations exactly.
-For the smoothed separator, [Lemma 3.4](../Ellipsoid/CLT/game_rows.lean)
+For the smoothed separator, [Lemma 3.5](../Ellipsoid/CLT/game_rows.lean)
 bounds the sum of the third derivative costs over all rows using one
-set of weights on strategy pairs. This gives the smooth comparison
-behind [Proposition 3.5](../Ellipsoid/CLT/separator_transfer.lean).
+set of weights on index pairs. This gives the smooth comparison
+behind [Proposition 3.6](../Ellipsoid/CLT/separator_transfer.lean).
 
 Proposition 3.17 restricts the separator to a random block of $r$ rows,
 then uses exchangeability to handle the last block in the original order.
@@ -1051,7 +1056,8 @@ dimension is $4\theta^2/(9\pi^2)$. Lean calls the coefficient `levelPrice`.
 |---|---|
 | §§2.3–2.5, Proposition 2.3 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
 | §2.6, Lemma 2.6 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
-| §3.3, Lemma 3.4 and Proposition 3.5 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
+| §3.3, Lemma 3.4 | Use [Gordon’s inequality on unit spheres](../Ellipsoid/Library/tighter/gordon_escape_compact.lean) to compare widths and [pass to a finite net](../Ellipsoid/CLT/separator_gaussian_net.lean). |
+| §3.4, Lemma 3.5 and Proposition 3.6 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
 | §§3.5–3.6, Corollary 3.10 and Theorem 3.11 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$ for $j$ equations in Lean. |
 | §3.7, Proposition 3.13 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
 | §3.8, Proposition 3.15 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
@@ -1118,23 +1124,43 @@ The small-radius hypothesis only controls the two cubic direction traces
 after multiplication by the radius scale. No separate late-row bound
 on the fourth direction moment appears in `Control`.
 
-## One finite game for both orders of play
+## Gordon’s inequality and the rank-one comparison
+
+For nonempty compact sets $U,V$ of unit vectors, let
+$h_V(z)=\max_{v\in V}v^\top z$ and write $w(V)$ for its Gaussian mean.
+For a matrix $G$ of independent standard Gaussians, Lean’s
+[`gordon_bilinear_compact`](../Ellipsoid/Library/tighter/gordon_escape_compact.lean)
+gives the unit sphere case of Lemma 3.4,
+
+$$
+\mathbb E\min_{u\in U}h_V(Gu)\ge w(V)-w(U).
+$$
+
+For escape the inputs $U$ are matrices and the tests $V$ are weights.
+For separation the negative adjoint takes weights to matrices, so the
+widths exchange roles. The manuscript keeps the contribution of fixed
+rows or eigenspaces as a shift of the support function. Lean handles
+the selected rows by correcting the matrices before comparing widths.
+
+### From Gaussian to rank-one measurements
 
 The [finite comparison](../Ellipsoid/CLT/separator_transfer.lean)
-assigns each pair of strategies $(i,j)$ a matrix $X_{ij}$, a vector
-$y_{ij}$ and a constant $w_{ij}$. Its payoff against a measurement map
+assigns each index pair $(i,j)$ a matrix $X_{ij}$, a vector
+$y_{ij}$ and a constant $w_{ij}$. The entry for a measurement map
 $\mathcal B$ with rows $B_r$ is
+
 $$
 w_{ij}+\sum_r y_{ij,r}\langle B_r,X_{ij}\rangle.
 $$
-Let $\mathsf v(\mathcal B)$ be the minimum over $i$ of the maximum over $j$. To minimize
-over matrices, choose $X_{ij}=X_i$ and $y_{ij}=y_j$. To minimize over
-vectors, choose $X_{ij}=X_j$ and $y_{ij}=y_i$. In either case
-$w_{ij}=y_{ij}\cdot\eta$ incorporates a fixed shift $\eta$.
 
-For nonempty finite strategy sets with $N$ pairs, at most $d^2$ rows,
+Let $\mathsf v(\mathcal B)$ be the minimum over $i$ of the maximum over $j$.
+For escape, choose $X_{ij}=X_i$ and $y_{ij}=y_j$. For the negative
+adjoint, choose $X_{ij}=X_j$ and $y_{ij}=-y_i$. A shift $a$ contributes
+$y_j\cdot a$ in the first case and $\langle X_j,a\rangle$ in the second.
+
+For a finite array of $N$ entries, at most $d^2$ rows,
 symmetric matrices of operator norm at most $\Lambda/\sqrt d$, and
-$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, the bound in Proposition 3.5 becomes
+$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, the bound in Proposition 3.6 becomes
 $$
 |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|\le
 \frac{\log N}{\lambda}+5952\,\frac{\lambda^2 b\Lambda^3}{\sqrt d},\qquad \lambda&gt;0.
@@ -1145,9 +1171,9 @@ $(\mathcal G X)_i=\operatorname{tr}(\Gamma_i X)$ for independent
 uses $K,\varepsilon,\beta$ for $\Lambda,b,\lambda$, respectively.
 The [one-sided smoothing inequalities](../Ellipsoid/CLT/game_discrete.lean)
 charge the entropy term once. The [third derivatives](../Ellipsoid/CLT/game_derivatives.lean)
-use the same Gibbs weights on strategy pairs for every row.
+use the same Gibbs weights on index pairs for every row.
 [`common_weight_bound`](../Ellipsoid/CLT/game_rows.lean) sums the
-third derivative bounds to at most $24\lambda^2b$ (Lemma 3.4).
+third derivative bounds to at most $24\lambda^2b$ (Lemma 3.5).
 Both the exact finite theorem and the separator proof use
 [`smooth_comparison`](../Ellipsoid/CLT/separator_transfer.lean).
 The separator proof applies the smooth bound directly.
@@ -1155,11 +1181,11 @@ The separator proof applies the smooth bound directly.
 In the machinascript, Proposition 3.13 uses a nuclear norm estimate of
 Koehler and Sohn to bound the mass of the largest weights. Proposition 3.15
 conditions on their rows and keeps their contribution as a fixed offset
-in the Gaussian game. Lean uses a Gaussian game for both stages.
+in the width bound. Lean uses Gaussian comparison at both stages.
 
-### How Lean uses the two games
+### How Lean bounds separating weights
 
-In the first game, let $g_i$ be the standard Gaussian rows. Lean uses
+For the first bound, let $g_i$ be the standard Gaussian rows. Lean uses
 the full centered adjoint
 $$
 A(w)=\frac{1}{\sqrt d}\sum_i w_i(g_i g_i^\top-I).
@@ -1192,10 +1218,10 @@ The spread estimate plays the role of Proposition 3.13. Sparse
 interpolation lets Lean impose the head equations exactly, including
 the trace term.
 
-In the second game, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
+For the second bound, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
 uses the corrected cone to rule out exceptional weights (the conclusion
 needed in Lemma 3.16).
-Both games invoke the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
+Both bounds use the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
 and [same concentration inequality](../Ellipsoid/CLT/separator_concentration.lean).
 The [escape argument](../Ellipsoid/CLT/offset_loss.lean) also uses the
 simultaneous interpolation, with a shifted bounded loss and a frame.
@@ -1211,7 +1237,7 @@ results. The [module index](module-index.md) also lists the separate challenge.
 The historical counts below start at `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`
 in `solution.lean`. They exclude Lean and Mathlib and the separately compiled challenge.
 
-| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator games | After cleanup | Earlier energy proof | Centered losses at `3e7e97a` |
+| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator bounds | After cleanup | Earlier energy proof | Centered losses at `3e7e97a` |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Imported modules, including the solution | 2,136 | 490 | 497 | 492 | 486 | 491 | 508 |
 | All lines in those modules | 743,640 | 81,846 | 82,727 | 80,462 | 79,747 | 80,922 | 84,049 |
@@ -1219,14 +1245,14 @@ in `solution.lean`. They exclude Lean and Mathlib and the separately compiled ch
 | Distinct lines covered by those declarations | 68,058 | 66,805 | 67,271 | 65,070 | 65,016 | 65,389 | 67,290 |
 
 The first standalone proof isolated the needed lemmas from larger files.
-Sharing the Gaussian comparison between the two separator games
+Sharing the Gaussian comparison between the two separator estimates
 removed the separate six-block proof, including its covering and small-ball
 estimates. This reduced the imported source by 2,265 lines relative to
 `ca22fb7`. The cleanup combined the separation arguments, used
 Gaussian symmetry for the two tails, and removed unused auxiliary results.
 
 The [audit](../scripts/check_axioms.lean) checks from the proof terms
-that both games use the common estimates. The last row counts each line
+that both arguments use the common estimates. The last row counts each line
 in a declaration range once per file. It skips constants without a range
 and excludes surrounding context.
 
@@ -9070,7 +9096,7 @@ theorem angularDrift_integral :
   signedPolynomial_integral _ _
 
 end EllipsoidFitting.CriticalCLT.RowVariation
-</code></pre></section><section id="Ellipsoid/CLT/game_derivatives.lean"><h2>Ellipsoid/CLT/game_derivatives.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:common-gibbs-third">Lemma 3.4</a></p><pre><code>import Ellipsoid.CLT.separator_soft_rows
+</code></pre></section><section id="Ellipsoid/CLT/game_derivatives.lean"><h2>Ellipsoid/CLT/game_derivatives.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:common-gibbs-third">Lemma 3.5</a></p><pre><code>import Ellipsoid.CLT.separator_soft_rows
 
 /-! # Third derivatives of a finite affine game
 
@@ -9145,7 +9171,7 @@ private def payoff [DecidableEq K] (c a : ℝ) (j : K) : SoftTest K where
 
 /-- The total third derivative is bounded by a Gibbs average of the cubed
 slopes. The coordinate and its slope may depend on both players' choices.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem game_derivatives [Nonempty K] [DecidableEq K] (w a : I → J → ℝ) (k : I → J → K) {β : ℝ}
     (hβ : 0 &lt; β) (ha : ∀ i j, |a i j| ≤ 1) :
     ∃ D : Offset.Derivatives K (24*(1+β^2)),
@@ -9186,7 +9212,7 @@ theorem game_derivatives [Nonempty K] [DecidableEq K] (w a : I → J → ℝ) (k
     h2.trans (by nlinarith only [sq_nonneg β,sq_nonneg (β-1)]),h3.trans (by linarith)⟩
 
 end EllipsoidFitting.CriticalCLT.Separator.Soft
-</code></pre></section><section id="Ellipsoid/CLT/game_rows.lean"><h2>Ellipsoid/CLT/game_rows.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:common-gibbs-third">Lemma 3.4</a></p><pre><code>import Ellipsoid.CLT.game_derivatives
+</code></pre></section><section id="Ellipsoid/CLT/game_rows.lean"><h2>Ellipsoid/CLT/game_rows.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:common-gibbs-third">Lemma 3.5</a></p><pre><code>import Ellipsoid.CLT.game_derivatives
 import Ellipsoid.CLT.offset_rank_one
 
 /-! # A simultaneous comparison for both orders of finite play
@@ -9240,7 +9266,7 @@ variable [Nonempty I] [Nonempty J]
 
 /-- The same Gibbs law is used in every row. Summing before bounding
 the mean therefore incurs no factor depending on the number of rows.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem mass3_sum {β ε : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1)
     (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (b : Fin m → K → ℝ) :
     (∑ r, mass3 w a k β b r) ≤ 24*β^2*ε := by
@@ -9296,7 +9322,7 @@ variable [Nonempty K]
 
 /-- Both orders of the finite game use a single comparison. A partial
 row is affine, since all other rows contribute to its constant term.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 &lt; β) :
     RowTest (fun b =&gt; minmax β (pay w a k b)) (mass3 w a k β) (24*(1+β^2)) := by
   classical
@@ -9334,7 +9360,7 @@ theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 
 /-- The row restrictions of a smooth finite game admit third derivative
 bounds whose sum is at most `24*β^2*ε` at every array. Taking `k i j = (i,j)`
 gives the full array of the paper. Repeated coordinates are allowed.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem common_weight_bound {β ε : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1)
     (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (hβ : 0 &lt; β) :
     RowTest (fun b =&gt; minmax β (pay w a k b)) (mass3 w a k β) (24*(1+β^2)) ∧
@@ -21915,7 +21941,7 @@ theorem pilot_frame (hm : CriticalScale m α) :
   positivity
 
 end EllipsoidFitting.CriticalCLT.Offset
-</code></pre></section><section id="Ellipsoid/CLT/offset_gibbs_bounds.lean"><h2>Ellipsoid/CLT/offset_gibbs_bounds.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:common-gibbs-third">Lemma 3.4</a></p><pre><code>import Ellipsoid.CLT.offset_gibbs
+</code></pre></section><section id="Ellipsoid/CLT/offset_gibbs_bounds.lean"><h2>Ellipsoid/CLT/offset_gibbs_bounds.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:common-gibbs-third">Lemma 3.5</a></p><pre><code>import Ellipsoid.CLT.offset_gibbs
 
 /-! # Bounds for the total absolute derivatives of smooth extrema -/
 
@@ -22431,7 +22457,7 @@ theorem bestLoss_mean {η : ℝ} (hS : S.Nonempty) (hj : 0 &lt; j)
   linarith only [mul_le_mul_of_nonneg_left hp (by positivity : 0 ≤ (j:ℝ)*η^6)]
 
 end EllipsoidFitting.CriticalCLT.Offset
-</code></pre></section><section id="Ellipsoid/CLT/offset_rank_one.lean"><h2>Ellipsoid/CLT/offset_rank_one.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:rank-one-minimax-detail">Proposition 3.5</a></p><pre><code>import Ellipsoid.CLT.offset_rows
+</code></pre></section><section id="Ellipsoid/CLT/offset_rank_one.lean"><h2>Ellipsoid/CLT/offset_rank_one.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:rank-one-minimax-detail">Proposition 3.6</a></p><pre><code>import Ellipsoid.CLT.offset_rows
 import Ellipsoid.CLT.offset_smooth_jets
 import Ellipsoid.CLT.offset_splitting
 import Ellipsoid.Library.tighter.ks_prop_2_16_inputs
@@ -22688,7 +22714,7 @@ private lemma row_energy (m d : ℕ) (C : ℝ) :
 
 /-- Simultaneous replacement of all Gaussian measurements by rank-one rows.
 The estimate is uniform in the deterministic shift vector.
-Paper: Proposition 3.5 (related estimate). -/
+Paper: Proposition 3.6 (related estimate). -/
 theorem quadratic_rows :
     ∃ K : ℝ, 0 &lt; K ∧ ∀ {d : ℕ} (S : Set (MatE d)) [Fintype S],
       S.Nonempty → ∀ (a β : ℝ), 0 ≤ a → 0 &lt; β →
@@ -30882,7 +30908,7 @@ theorem frozen_bound (hs : NetScales d m δ β L t)
     exact (exp_pos _).le
 
 end EllipsoidFitting.CriticalCLT.Separator
-</code></pre></section><section id="Ellipsoid/CLT/separator_gaussian_net.lean"><h2>Ellipsoid/CLT/separator_gaussian_net.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.7</a></p><pre><code>import Ellipsoid.CLT.separator_concentration
+</code></pre></section><section id="Ellipsoid/CLT/separator_gaussian_net.lean"><h2>Ellipsoid/CLT/separator_gaussian_net.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.4</a></p><pre><code>import Ellipsoid.CLT.separator_concentration
 import Ellipsoid.Library.tighter.gaussian_width_fit
 import Ellipsoid.Library.tighter.gordon_escape_bridge
 
@@ -31322,7 +31348,7 @@ theorem spread_high_probability {n : ℕ → ℕ} {α : ℝ} (hn : CriticalScale
     (h.bulk_norm hp ha hC hw).trans (div_le_div_of_nonneg_right (by nlinarith) (by positivity))⟩
 
 end EllipsoidFitting.CriticalCLT.Separator
-</code></pre></section><section id="Ellipsoid/CLT/separator_transfer.lean"><h2>Ellipsoid/CLT/separator_transfer.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:rank-one-minimax-detail">Proposition 3.5</a> · <a href="index.html#cor:compact-rank-one-comparison">Corollary 3.6</a></p><pre><code>import Ellipsoid.CLT.game_discrete
+</code></pre></section><section id="Ellipsoid/CLT/separator_transfer.lean"><h2>Ellipsoid/CLT/separator_transfer.lean</h2><p>Related paper results &nbsp; <a href="index.html#prop:rank-one-minimax-detail">Proposition 3.6</a> · <a href="index.html#cor:compact-rank-one-comparison">Corollary 3.7</a></p><pre><code>import Ellipsoid.CLT.game_discrete
 import Ellipsoid.CLT.game_rows
 import Ellipsoid.Library.tighter.comparison_variance
 
@@ -31431,7 +31457,7 @@ private theorem rank_int (B : MatE d) :
   exact ((KS216.integrable_quadForm_std (toMat B)).sub (integrable_const _)).const_mul _
 
 /-- Smooth comparison in either order of play.
-Paper: Proposition 3.5. -/
+Paper: Proposition 3.6. -/
 theorem smooth_comparison (hd : 0 &lt; d) (hm : m ≤ d^2) {a ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (k : I → J → S)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -31456,7 +31482,7 @@ theorem smooth_comparison (hd : 0 &lt; d) (hm : m ≤ d^2) {a ε β : ℝ}
 /-- Finite min-max comparison with explicit entropy and interpolation costs.
 The matrix can depend on the minimizing strategy, the maximizing strategy
 or both. A shift `z` contributes `w i j = ∑ r, y i j r * z r`.
-Paper: Proposition 3.5. -/
+Paper: Proposition 3.6. -/
 theorem finite_comparison (hd : 0 &lt; d) (hm : m ≤ d^2) {K ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (k : I → J → S)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -31476,7 +31502,7 @@ theorem finite_comparison (hd : 0 &lt; d) (hm : m ≤ d^2) {K ε β : ℝ}
 /-- Rank-one versus GOE comparison for the exact finite game. Each strategy
 pair chooses its own matrix, direction and shift. Transposing the table
 exchanges the players, and negating both `w` and `y` reverses the extrema.
-Paper: Proposition 3.5. -/
+Paper: Proposition 3.6. -/
 theorem finite_game_comparison (hd : 0 &lt; d) (hm : m ≤ d^2) {K ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (X : I → J → MatE d)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -35956,7 +35982,7 @@ theorem gNorm_upper_tail (k : ℕ) {t : ℝ} (ht : 0 ≤ t) :
   nlinarith
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/exact_lighttail.lean"><h2>Ellipsoid/Library/tighter/exact_lighttail.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:compact-rank-one-comparison">Corollary 3.6</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/exact_lighttail.lean"><h2>Ellipsoid/Library/tighter/exact_lighttail.lean</h2><p>Related paper results &nbsp; <a href="index.html#cor:compact-rank-one-comparison">Corollary 3.7</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.linalg.psd
 import Ellipsoid.Library.tighter.exact_sparse
 import Ellipsoid.Library.tighter.lower_hw
@@ -36852,7 +36878,7 @@ theorem integral_coneSup_sq :
   unfold muD; linarith
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/gordon_escape_bilinear.lean"><h2>Ellipsoid/Library/tighter/gordon_escape_bilinear.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.7</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/gordon_escape_bilinear.lean"><h2>Ellipsoid/Library/tighter/gordon_escape_bilinear.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.4</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.tighter.gordon_escape_expect
 
 /-! # Gordon's min-max inequality for bilinear Gaussian forms (finite index sets) -/
@@ -37221,7 +37247,7 @@ theorem gordon_bilinear_finite {n₁ n₂ : ℕ} (r : I → Fin n₁ → ℝ) (c
   exact hG
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/gordon_escape_compact.lean"><h2>Ellipsoid/Library/tighter/gordon_escape_compact.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.7</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/gordon_escape_compact.lean"><h2>Ellipsoid/Library/tighter/gordon_escape_compact.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.4</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.tighter.gordon_escape_bilinear
 import Ellipsoid.Library.tighter.gordon_escape_tis
 
@@ -38575,7 +38601,7 @@ theorem kahane_comparison (F : (ι → ℝ) → ℝ)
 end Kahane
 
 end EllipsoidFitting.TighterWindow
-</code></pre></section><section id="Ellipsoid/Library/tighter/gordon_minmax.lean"><h2>Ellipsoid/Library/tighter/gordon_minmax.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.7</a></p><pre><code>import Mathlib
+</code></pre></section><section id="Ellipsoid/Library/tighter/gordon_minmax.lean"><h2>Ellipsoid/Library/tighter/gordon_minmax.lean</h2><p>Related paper results &nbsp; <a href="index.html#lem:gaussian-game">Lemma 3.4</a></p><pre><code>import Mathlib
 import Ellipsoid.Library.tighter.gordon_kahane
 
 /-! # Gordon's Gaussian min-max comparison -/

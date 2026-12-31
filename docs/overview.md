@@ -44,7 +44,8 @@ dimension is $4\theta^2/(9\pi^2)$. Lean calls the coefficient `levelPrice`.
 |---|---|
 | §§2.3–2.5, Proposition 2.3 | [Average coefficients](../Ellipsoid/Library/support_bins.lean) inside finite bins by Birkhoff's theorem. Count profiles by multiplicities and sums. The [same bound on the design](../Ellipsoid/CLT/support_mesh.lean) controls rounding. |
 | §2.6, Lemma 2.6 | A fit has one level for all weights. The [chord from the opposite slice](../Ellipsoid/CLT/offset_directional.lean) violates the score bound at zero or twice the step. Apply this to the two signs. |
-| §3.3, Lemma 3.4 and Proposition 3.5 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
+| §3.3, Lemma 3.4 | Use [Gordon’s inequality on unit spheres](../Ellipsoid/Library/tighter/gordon_escape_compact.lean) to compare widths and [pass to a finite net](../Ellipsoid/CLT/separator_gaussian_net.lean). |
+| §3.4, Lemma 3.5 and Proposition 3.6 | [Interpolate all rows together](../Ellipsoid/CLT/offset_rows.lean). Both the escape loss and the smoothed separator use [the same comparison](../Ellipsoid/CLT/offset_rank_one.lean) and [Gibbs moment bounds](../Ellipsoid/CLT/offset_gibbs_bounds.lean). |
 | §§3.5–3.6, Corollary 3.10 and Theorem 3.11 | [One escape estimate](../Ellipsoid/CLT/offset_loss.lean) accepts a reference radius. The [exposed rows](../Ellipsoid/CLT/offset_pilot.lean) use $d/2$ and [general directions](../Ellipsoid/CLT/offset_general.lean) use $\sqrt j$ for $j$ equations in Lean. |
 | §3.7, Proposition 3.13 | [Annihilate the head](../Ellipsoid/CLT/light_width_base.lean), [detect any light tail](../Ellipsoid/CLT/light_uniform.lean) and [split the weights](../Ellipsoid/Library/tighter/lower_exactifier.lean) to bound their pairing with a test vector. |
 | §3.8, Proposition 3.15 | [Correct sparse constraints](../Ellipsoid/CLT/separator_correction.lean) and [condition on those rows](../Ellipsoid/CLT/separator_heads.lean) to obtain a margin against exceptional weights. |
@@ -111,23 +112,43 @@ The small-radius hypothesis only controls the two cubic direction traces
 after multiplication by the radius scale. No separate late-row bound
 on the fourth direction moment appears in `Control`.
 
-## One finite game for both orders of play
+## Gordon’s inequality and the rank-one comparison
+
+For nonempty compact sets $U,V$ of unit vectors, let
+$h_V(z)=\max_{v\in V}v^\top z$ and write $w(V)$ for its Gaussian mean.
+For a matrix $G$ of independent standard Gaussians, Lean’s
+[`gordon_bilinear_compact`](../Ellipsoid/Library/tighter/gordon_escape_compact.lean)
+gives the unit sphere case of Lemma 3.4,
+
+$$
+\mathbb E\min_{u\in U}h_V(Gu)\ge w(V)-w(U).
+$$
+
+For escape the inputs $U$ are matrices and the tests $V$ are weights.
+For separation the negative adjoint takes weights to matrices, so the
+widths exchange roles. The manuscript keeps the contribution of fixed
+rows or eigenspaces as a shift of the support function. Lean handles
+the selected rows by correcting the matrices before comparing widths.
+
+### From Gaussian to rank-one measurements
 
 The [finite comparison](../Ellipsoid/CLT/separator_transfer.lean)
-assigns each pair of strategies $(i,j)$ a matrix $X_{ij}$, a vector
-$y_{ij}$ and a constant $w_{ij}$. Its payoff against a measurement map
+assigns each index pair $(i,j)$ a matrix $X_{ij}$, a vector
+$y_{ij}$ and a constant $w_{ij}$. The entry for a measurement map
 $\mathcal B$ with rows $B_r$ is
+
 $$
 w_{ij}+\sum_r y_{ij,r}\langle B_r,X_{ij}\rangle.
 $$
-Let $\mathsf v(\mathcal B)$ be the minimum over $i$ of the maximum over $j$. To minimize
-over matrices, choose $X_{ij}=X_i$ and $y_{ij}=y_j$. To minimize over
-vectors, choose $X_{ij}=X_j$ and $y_{ij}=y_i$. In either case
-$w_{ij}=y_{ij}\cdot\eta$ incorporates a fixed shift $\eta$.
 
-For nonempty finite strategy sets with $N$ pairs, at most $d^2$ rows,
+Let $\mathsf v(\mathcal B)$ be the minimum over $i$ of the maximum over $j$.
+For escape, choose $X_{ij}=X_i$ and $y_{ij}=y_j$. For the negative
+adjoint, choose $X_{ij}=X_j$ and $y_{ij}=-y_i$. A shift $a$ contributes
+$y_j\cdot a$ in the first case and $\langle X_j,a\rangle$ in the second.
+
+For a finite array of $N$ entries, at most $d^2$ rows,
 symmetric matrices of operator norm at most $\Lambda/\sqrt d$, and
-$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, the bound in Proposition 3.5 becomes
+$\|y_{ij}\|_2\le 1$, $\|y_{ij}\|_\infty\le b$, the bound in Proposition 3.6 becomes
 $$
 |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|\le
 \frac{\log N}{\lambda}+5952\,\frac{\lambda^2 b\Lambda^3}{\sqrt d},\qquad \lambda>0.
@@ -138,9 +159,9 @@ $(\mathcal G X)_i=\operatorname{tr}(\Gamma_i X)$ for independent
 uses $K,\varepsilon,\beta$ for $\Lambda,b,\lambda$, respectively.
 The [one-sided smoothing inequalities](../Ellipsoid/CLT/game_discrete.lean)
 charge the entropy term once. The [third derivatives](../Ellipsoid/CLT/game_derivatives.lean)
-use the same Gibbs weights on strategy pairs for every row.
+use the same Gibbs weights on index pairs for every row.
 [`common_weight_bound`](../Ellipsoid/CLT/game_rows.lean) sums the
-third derivative bounds to at most $24\lambda^2b$ (Lemma 3.4).
+third derivative bounds to at most $24\lambda^2b$ (Lemma 3.5).
 Both the exact finite theorem and the separator proof use
 [`smooth_comparison`](../Ellipsoid/CLT/separator_transfer.lean).
 The separator proof applies the smooth bound directly.
@@ -148,11 +169,11 @@ The separator proof applies the smooth bound directly.
 In the machinascript, Proposition 3.13 uses a nuclear norm estimate of
 Koehler and Sohn to bound the mass of the largest weights. Proposition 3.15
 conditions on their rows and keeps their contribution as a fixed offset
-in the Gaussian game. Lean uses a Gaussian game for both stages.
+in the width bound. Lean uses Gaussian comparison at both stages.
 
-### How Lean uses the two games
+### How Lean bounds separating weights
 
-In the first game, let $g_i$ be the standard Gaussian rows. Lean uses
+For the first bound, let $g_i$ be the standard Gaussian rows. Lean uses
 the full centered adjoint
 $$
 A(w)=\frac{1}{\sqrt d}\sum_i w_i(g_i g_i^\top-I).
@@ -185,10 +206,10 @@ The spread estimate plays the role of Proposition 3.13. Sparse
 interpolation lets Lean impose the head equations exactly, including
 the trace term.
 
-In the second game, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
+For the second bound, the [margin argument](../Ellipsoid/CLT/separator_complete.lean)
 uses the corrected cone to rule out exceptional weights (the conclusion
 needed in Lemma 3.16).
-Both games invoke the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
+Both bounds use the [same Gaussian lower bound](../Ellipsoid/CLT/separator_gaussian_net.lean)
 and [same concentration inequality](../Ellipsoid/CLT/separator_concentration.lean).
 The [escape argument](../Ellipsoid/CLT/offset_loss.lean) also uses the
 simultaneous interpolation, with a shifted bounded loss and a frame.
@@ -204,7 +225,7 @@ results. The [module index](module-index.md) also lists the separate challenge.
 The historical counts below start at `EllipsoidFittingChallenge.ellipsoid_threshold_CLT`
 in `solution.lean`. They exclude Lean and Mathlib and the separately compiled challenge.
 
-| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator games | After cleanup | Earlier energy proof | Centered losses at `3e7e97a` |
+| Project source | Original at `4de4dfe` | First standalone | At `ca22fb7` | Shared separator bounds | After cleanup | Earlier energy proof | Centered losses at `3e7e97a` |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Imported modules, including the solution | 2,136 | 490 | 497 | 492 | 486 | 491 | 508 |
 | All lines in those modules | 743,640 | 81,846 | 82,727 | 80,462 | 79,747 | 80,922 | 84,049 |
@@ -212,14 +233,14 @@ in `solution.lean`. They exclude Lean and Mathlib and the separately compiled ch
 | Distinct lines covered by those declarations | 68,058 | 66,805 | 67,271 | 65,070 | 65,016 | 65,389 | 67,290 |
 
 The first standalone proof isolated the needed lemmas from larger files.
-Sharing the Gaussian comparison between the two separator games
+Sharing the Gaussian comparison between the two separator estimates
 removed the separate six-block proof, including its covering and small-ball
 estimates. This reduced the imported source by 2,265 lines relative to
 `ca22fb7`. The cleanup combined the separation arguments, used
 Gaussian symmetry for the two tails, and removed unused auxiliary results.
 
 The [audit](../scripts/check_axioms.lean) checks from the proof terms
-that both games use the common estimates. The last row counts each line
+that both arguments use the common estimates. The last row counts each line
 in a declaration range once per file. It skips constants without a range
 and excludes surrounding context.
 

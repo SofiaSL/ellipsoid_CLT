@@ -107,7 +107,7 @@ private theorem rank_int (B : MatE d) :
   exact ((KS216.integrable_quadForm_std (toMat B)).sub (integrable_const _)).const_mul _
 
 /-- Smooth comparison in either order of play.
-Paper: Proposition 3.5. -/
+Paper: Proposition 3.6. -/
 theorem smooth_comparison (hd : 0 < d) (hm : m ≤ d^2) {a ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (k : I → J → S)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -132,7 +132,7 @@ theorem smooth_comparison (hd : 0 < d) (hm : m ≤ d^2) {a ε β : ℝ}
 /-- Finite min-max comparison with explicit entropy and interpolation costs.
 The matrix can depend on the minimizing strategy, the maximizing strategy
 or both. A shift `z` contributes `w i j = ∑ r, y i j r * z r`.
-Paper: Proposition 3.5. -/
+Paper: Proposition 3.6. -/
 theorem finite_comparison (hd : 0 < d) (hm : m ≤ d^2) {K ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (k : I → J → S)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)
@@ -152,7 +152,7 @@ theorem finite_comparison (hd : 0 < d) (hm : m ≤ d^2) {K ε β : ℝ}
 /-- Rank-one versus GOE comparison for the exact finite game. Each strategy
 pair chooses its own matrix, direction and shift. Transposing the table
 exchanges the players, and negating both `w` and `y` reverses the extrema.
-Paper: Proposition 3.5. -/
+Paper: Proposition 3.6. -/
 theorem finite_game_comparison (hd : 0 < d) (hm : m ≤ d^2) {K ε β : ℝ}
     (w : I → J → ℝ) (y : I → J → Fin m → ℝ) (X : I → J → MatE d)
     (hn : ∀ i j, (∑ r, y i j r ^ 2) ≤ 1) (he : ∀ i j r, |y i j r| ≤ ε)

@@ -968,7 +968,7 @@ supporting argument applies.
 
 \lead{One rank bound suffices}
 We now put both witnesses in the same form. With
-$A_i=(g_i g_i^\top-I_d)/\sqrt2$ as in Section~\Mref{sec:p33}, write
+$A_i=(g_i g_i^\top-I_d)/\sqrt2$ as in Section~\Mref{sec:p34}, write
 \[
  \frac{Y}{\sqrt2\|w\|_1}=\mathcal A^*v+\zeta_0 I_d,\qquad
  \mathcal A^*v=\sum_{i\in[m]}v_i A_i,\qquad
@@ -1062,21 +1062,21 @@ Indeed the residual is $(\zeta_0/p)I_d$.
 \lead{Gaussian comparison for fixed head data}
 Fix $J$ and the coefficients of $H_J$ before observing the rows. Condition
 on the rows in $J$ and assume the displayed size bounds on $H_J$.
-Apply Proposition~\Mref{prop:rank-one-minimax-detail} with
-$\lambda=dL^2$ and nets of mesh $d^{-6}$
-in the three variables. The logarithm of their total cardinality is $O(d^2L)$.
-The measurement array has expected Frobenius norm $O(d^2)$, so the
-mesh error including the offset is $O(d^{-6}(d^2+d^3+\|H_J\|_F))=o(1)$.
-The minimizing label $(y,B)$ repeats
-$y$ with different deterministic offsets $\sprod X{B-H_J}$. The derivatives
-in Lemma~\Mref{lem:common-gibbs-third} use only its $y$ coordinates, so the cost is
+In \eqref{eq:spectrum-game} the maximum over $X$ is the support of
+$\mathcal X$ at $-\mathcal A_{J^c}^*y+B-H_J$.
+Use the allowed weights $y$ as $U$, take $V=\mathcal X$ and let
+$C=\{B-H_J:B\succeq0,\ \operatorname{rank}B\le k,\ \|B\|_F\le d^3\}$.
+This compact set of shifts has radius $O(d^3)$.
+By Corollary~\Mref{cor:compact-rank-one-comparison} with $\lambda=dL^2$,
+replacing the remaining rows by GOE measurements changes the conditional
+mean by at most
 \[
- O\left(d^2 L/\lambda+\lambda^2/(dF_d)\right)=o(d).
+ O\left(d^2 L/\lambda+\lambda^2/(dF_d)+d^{-2}\right)=o(d).
 \]
-Lemma~\Mref{lem:gaussian-game}, with $B$ as the label $\ell$, gives the Gaussian comparison. The set of allowed $B$ is compact.
-Both indices $X,y$ have unit norm, so the auxiliary scalar is common.
-The matrix term uses a GOE probe $G$. Bounding the pairing of a standard
-Gaussian vector with $y$ below by minus its norm gives the conditional mean lower bound
+Both $U$ and $V$ consist of unit vectors and $w(U)\le\sqrt n$.
+Applying Gordon's width inequality (Lemma~\Mref{lem:gaussian-game})
+with $q=1$, $\delta=0$ and the GOE probe $-G$ therefore bounds the
+conditional mean from below by
 \begin{equation}\label{eq:spectrum-aux}
  \E\inf_B\max_{X\in\mathcal X}\sprod X{B-H_J-G}-\sqrt n-o(d).
 \end{equation}
@@ -1128,8 +1128,8 @@ Proposition~\Mref{prop:exceptional-tail}, there are
 $\exp(\widetilde O(d))$ choices including $J$. On the
 common row event the approximation changes $H_J$ in Frobenius norm by
 $O(d^{-3})$, so we can double its size bounds at net points. For each
-point obeying those bounds, the row-norm proof of Lemma~\Mref{lem:game-concentration} applies
-because the offset is constant in the remaining rows. It gives
+point obeying those bounds, the row-norm bound of Lemma~\Mref{lem:game-concentration}
+applies because conditioning fixes the set of shifts. It gives
 conditional probability at most $2e^{-c_\eps d^2}$ of a value below
 $c''_\eps d/2$ on the good row event, since the Lipschitz constant is
 absolute. Integrate over the head, sum the exponential bounds and charge

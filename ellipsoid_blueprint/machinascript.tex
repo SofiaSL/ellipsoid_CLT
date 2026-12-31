@@ -586,13 +586,20 @@ most of the first block. Their losses on the next row are then close
 as well. Section~\ref{sec:common-levels} shows that the accumulated
 difference on scale $d$ comes from the drift alone.
 
-\lead{Testing the reserved block}On the trace-one slice, the errors in the
-reserved equations form a compact convex set. If a nonempty such set
-misses zero, separation supplies weights making the weighted error
-strictly positive throughout the set. We call such weights a
-\emph{separator}. To exclude fits at all levels we use the opposite
-sign and a single vector of weights. The maximum weighted error is
-concave in the level, so three evaluations suffice.
+\lead{Testing the reserved block}Our proof of feasibility is nonconstructive.
+On the capped trace-one slice at level $4$, the errors on the reserved
+rows form a compact convex set. We prove that it contains zero by ruling
+out every \emph{separator}, a vector of weights making the weighted error
+strictly positive throughout the set. The argument never selects a
+matrix with zero error.
+
+Our proof of infeasibility is constructive. We obtain a reference matrix
+by convex optimization on the first block and use its centered measurements
+to weight the reserved rows. Three estimates and concavity show that the
+maximum weighted error is negative at every trace level. We reverse the
+signs of these weights and solve a linear matrix inequality for the
+remaining weights to complete the dual certificate. The resulting weights
+$y_i$ sum to zero and $\sum_i y_i g_i g_i^\top$ is positive definite.
 
 At nearby levels $a\in[3,5]$ we normalize
 the nonzero first-block solutions to Frobenius norm one. With high
@@ -610,19 +617,16 @@ even when we choose the weights from the rows they multiply. On the
 surplus side a separator could put too much weight on a few rows for
 this comparison to apply.
 
-\lead{Large coordinates of a separator}The nuclear norm estimate of
-Koehler and Sohn \cite[Theorem~2.3]{KS26} limits how concentrated a
-separator can be. For each candidate set of large coordinates and each
-fixed choice of weights there, we condition on the corresponding rows.
-Their contribution stays fixed as we minimize over the remaining weights
-and maximize over matrices. The interpolation of Misiakiewicz and Wen
-\cite[Lemma~3.9]{MW26} replaces the remaining measurements by GOE
-measurements. Gordon's comparison principle \cite{Gordon85,TOH14} bounds
-the Gaussian game. A union bound then covers the possible choices.
-
-The same strategy \cite[Sections~3 and~4]{MW26} also lets us rule out
-families of candidate fits by fixing the large eigenvalues of a matrix
-before comparing its remaining measurements.
+\lead{Large coordinates of a separator}We adapt the Gaussian comparison
+of Misiakiewicz and Wen \cite[Sections~3 and~4]{MW26} to test both
+separators and candidate fits. The nuclear norm bound of Koehler and
+Sohn \cite[Theorem~2.3]{KS26} limits how much weight a separator can put
+on a few rows. We fix the large weights, condition on their rows and
+use the interpolation in \cite[Lemma~3.9]{MW26} to replace the remaining
+measurements by GOE measurements. Gordon's inequality \cite{Gordon85,TOH14}
+then compares the Gaussian widths of the matrices and the remaining
+weights. A union bound covers the choices of large weights.
+For candidate fits we fix the large eigenvalues instead.
 
 \subsection{Notation and conventions}\label{sec:notation}
 
@@ -1456,32 +1460,32 @@ $0=\sum_j y_j=\sprod{H(y)}X\ge(\varepsilon/2)\tr X>0$.
 
 \section{Escape and separation for rank-one measurements}\label{sec:probability}
 
-A candidate fit is a matrix $X$. A candidate separator is a vector
-of weights $y$ on the equations. We use the same bilinear form
-$y\cdot\mathcal A X$ to test both candidates. Here $\mathcal A$ is the
-centered measurement map of Section~\ref{sec:notation}, with
-$(\mathcal A X)_i=\sprod{A_i}X$. The order of the choices determines
-what we can rule out.
+How small can the measurements be on a compact family $\mathcal X$
+of Frobenius-unit matrices? For the centered map
+$(\mathcal A X)_i=\sprod{A_i}X$ of Section~\ref{sec:notation}, write
+\[
+ \min_{X\in\mathcal X}\|\mathcal A X\|_2
+ =\min_{X\in\mathcal X}\max_{\|y\|_2=1}y\cdot\mathcal A X .
+\]
+For Gaussian measurements, Gordon's inequality bounds the mean from
+below by the width of the unit sphere in $\R^n$, about $\sqrt n$, minus
+the width of $\mathcal X$. We use this difference of widths twice.
 
-\lead{Choose the matrix first}For fixed $X$, maximizing
-$y\cdot\mathcal A X$ over unit vectors $y$ gives $\|\mathcal A X\|_2$.
-We prove an \emph{escape} estimate in Theorem~\ref{thm:rank-one-escape}.
-If a family of unit matrices has Gaussian width sufficiently below
-$\sqrt n$, where $n$ is the number of rows, then every matrix in
-the family has large measurement norm. This rules out near-fits.
+\lead{Escape}When $w(\mathcal X)$ is sufficiently below $\sqrt n$,
+Theorem~\ref{thm:rank-one-escape} shows that even for rank-one measurements
+every matrix in $\mathcal X$ has large measurement norm with high
+probability. This rules out near-fits.
 
-\lead{Choose the weights first}A strict separator gives a positive
-weighted residual for every candidate matrix. To rule out a family of
-weights we seek, for each $y$, a matrix giving a negative weighted
-residual. A width gap in favor of the matrices lets us exclude weights
-with too much mass on large coordinates. Proposition~\ref{prop:regular-separator}
-transfers this control to the reserved rows.
+\lead{Separation}To rule out a family of separating weights, we minimize
+over $y$ and maximize over $X$ with the sign reversed. Now the width of
+the matrices must exceed that of the weights. The gap lets us find a
+matrix with negative weighted residual for each proposed separator
+whose weights concentrate too heavily on a few rows.
+Proposition~\ref{prop:regular-separator} transfers this control to the reserved rows.
 
-Both arguments compare a minimum of maxima with its GOE counterpart.
-The comparison begins in Section~\ref{sec:p33}, where readers interested
-in these two arguments can start. The next two subsections collect
-estimates for a single GOE matrix, including the initial dimension and
-variance for the sequence of cuts.
+Section~\ref{sec:p33} gives the Gaussian bound and Section~\ref{sec:p34}
+transfers it to rank-one measurements. We first collect estimates for a
+single GOE matrix, including the initial dimension and variance for the cuts.
 
 \subsection{Moments on the two halves of the GOE spectrum}\label{sec:p28}
 
@@ -1609,7 +1613,64 @@ Indeed the symmetric part of their matrix of independent standard
 normals has the law of our $G$. This gives the asserted variance.
 \end{proof}
 
-\subsection{One comparison for two orders of play}\label{sec:p33}
+\subsection{Gordon's width inequality}\label{sec:p33}
+
+\begin{samepage}
+For a nonempty compact set $V$ of unit vectors, $h_V(x)=\max_{v\in V}v\cdot x$
+tests $x$ only in the directions in $V$. Taking the whole sphere gives
+$\|x\|_2$. Let $\mathcal G$ have independent standard Gaussian entries.
+For each fixed unit vector $u$, $\mathcal G u$ is standard Gaussian, so
+$\E h_V(\mathcal G u)=w(V)$. Minimizing over a nonempty compact set $U$
+of unit vectors costs at most $w(U)$ in expectation.
+\[
+ \boxed{\displaystyle
+ \E\min_{u\in U}h_V(\mathcal G u)\ \ge\ w(V)-w(U).}
+\]
+\end{samepage}
+For escape, $U$ consists of matrices and $V$ of weights. For separation,
+we apply the same inequality to the negative adjoint, interchanging the
+two sets. Neither set needs to be convex.
+
+Some measurements must stay fixed during the Gaussian comparison.
+They contribute a shift $a$, and the part of $u$ that remains may have
+norm close to $q$ instead of one. We use a single shift in both applications
+below. The companion paper \cite{Spectrum} minimizes over a compact set
+of shifts to test a rank constraint.
+
+\begin{lemma}[Gordon's width inequality]\label{lem:gaussian-game}
+Let $U\subset\R^p$ and $V,C\subset\R^n$ be nonempty compact sets with
+$q-\delta\le\|u\|_2\le q+\delta$ for $u\in U$ and $\|v\|_2=1$ for $v\in V$,
+where $q,\delta\ge0$. For a linear map $\mathcal B:\R^p\to\R^n$ put
+\[
+ \mathsf m(\mathcal B)=\min_{u\in U,\,a\in C}h_V(\mathcal B u+a).
+\]
+For a standard Gaussian matrix $\mathcal G$ and $g\sim\mathcal N(0,I_n)$,
+\[
+ \E\mathsf m(\mathcal G)\ \ge\
+ \E\min_{a\in C}h_V(qg+a)-w(U)-\delta\,\E\|g\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $Z\in\R$ and $z\in\R^p$ be independent standard Gaussians,
+independent of $\mathcal G$ and $g$. Gordon's min--max theorem
+\cite{Gordon85} gives
+\[
+ \E\min_{u,a}\big\{h_V(\mathcal G u+a)+Z\|u\|_2\big\}
+ \ \ge\ \E\min_{u,a}\big\{h_V(\|u\|_2g+a)+z\cdot u\big\}.
+\]
+Indeed, expand $h_V$ as a maximum over $v$ and apply
+\cite[Theorem~I.1]{TOH14} with offset $v\cdot a$ and $\|v\|_2=1$. To include $a$ in
+the minimum, use $(u,\epsilon a)$ as the minimizing vector and append
+independent Gaussian columns and coordinates. Compactness gives uniform
+convergence as $\epsilon\downarrow0$, with an integrable bound.
+
+Averaging over $Z$ before minimizing can only increase the left side,
+giving $\E\mathsf m(\mathcal G)$. On the right, $h_V$ is $1$-Lipschitz,
+so replacing $\|u\|_2$ by $q$ costs at most $\delta\|g\|_2$. The minima
+now separate, and $\E\min_{u\in U}z\cdot u=-w(U)$ by symmetry.
+\end{proof}
+
+\subsection{From Gaussian to rank-one measurements}\label{sec:p34}
 
 For $n\le d^2$, take mutually independent $g_r\sim\mathcal N(0,I_d)$ and
 $\Gamma_r\sim\GOE_d$ for $r\in[n]$. In this subsection $r$ indexes rows
@@ -1619,18 +1680,21 @@ and write the two measurement maps as
  (\mathcal A X)_r=\sprod{A_r}X,\qquad
  (\mathcal G X)_r=\sprod{\Gamma_r}X .
 \]
-Consider first finite strategy sets. The first player chooses $i$ to
-minimize the maximum over $j$ of $y_{ij}\cdot\mathcal A X_{ij}+\psi_{ij}$.
-For escape we take $(X_{ij},y_{ij})=(X_i,y_j)$. For separation we
-take $(X_{ij},y_{ij})=(X_j,-y_i)$, so the matrix player maximizes the
-negative weighted residual. The offset $\psi_{ij}$ can account for
-measurements already revealed. A fixed shift $\boldsymbol\eta$ of
-the measurement vector, for instance, contributes
-$y_{ij}\cdot\boldsymbol\eta$.
+In Frobenius orthonormal coordinates $\mathcal G$ is a standard
+Gaussian matrix. To transfer Lemma~\ref{lem:gaussian-game} to $\mathcal A$,
+we compare the expected minima of support functions. We need small
+operator norms for the matrices and small coordinates for the weights.
+These restrictions explain why we set aside the large eigenvalues
+in Section~\ref{sec:p36} and the large weights in Section~\ref{sec:p37}.
+
+On finite sets both comparisons have the form
+$\min_i\max_j\{y_{ij}\cdot\mathcal A X_{ij}+\psi_{ij}\}$.
+For escape take $(X_{ij},y_{ij})=(X_i,y_j)$ and for separation take
+$(X_{ij},y_{ij})=(X_j,-y_i)$. The offset $\psi_{ij}$ includes the shift.
 
 We first smooth the two extrema, replacing a maximum by
 $\lambda^{-1}\log\sum\exp(\lambda\,\cdot)$ and a minimum by its negative
-applied to the negated payoffs. The gradient is then an average of payoff
+applied to the negated entries. The gradient is then an average of entry
 gradients with normalized exponential probabilities, called Gibbs weights.
 The GOE comparison requires the sum over rows of third derivative
 bounds. Bounding $|y_r|^3$ separately in each row would cost
@@ -1638,8 +1702,8 @@ $n\|y\|_\infty^3$. As in Misiakiewicz--Wen \cite[Lemma~3.12]{MW26},
 using the same Gibbs weights for every row lets us sum inside one
 average, where $\sum_r|y_r|^3\le\|y\|_\infty\|y\|_2^2$.
 Their estimate treats an outer minimum over $y$ with matrices
-independent of $y$. We give the argument for both orders of play,
-allowing all three coefficients to depend on the pair $(i,j)$.
+independent of $y$. We allow all three coefficients to depend on $(i,j)$, so the bound works
+in either order.
 
 \begin{lemma}[A common-weight bound for nested smooth extrema]
 \label{lem:common-gibbs-third}
@@ -1647,13 +1711,13 @@ Let $\mathcal I,\mathcal J$ be finite nonempty sets. For each
 $(i,j)\in\mathcal I\times\mathcal J$ fix $\psi_{ij}\in\mathbb R$ and
 $y_{ij}\in\mathbb R^n$ with $\|y_{ij}\|_2\le1$ and $\|y_{ij}\|_\infty\le b$.
 For a real array $u=(u_{r,ij})$, let $F(u)$ be the smooth minimum over $i$
-of the smooth maximum over $j$ of the payoffs
+of the smooth maximum over $j$ of the entries
 \[
  \sum_{r\in[n]} y_{ij,r}\,u_{r,ij}+\psi_{ij},
 \]
 with parameter $\lambda>0$. Write $D_r$ for differentiation in row $r$
 and $\|\cdot\|_1$ for the sum of the absolute entries of a tensor.
-There is one probability distribution $\pi_u$ on strategy pairs such that
+There is one probability distribution $\pi_u$ on pairs $(i,j)$ such that
 \[
  \|D_r^3 F(u)\|_1\le 24\lambda^2\E_{\pi_u}|y_{ij,r}|^3
  \quad(r\in[n]),\qquad
@@ -1664,7 +1728,7 @@ The same bounds hold with the extrema reversed.
 \begin{proof}
 Denote the outer and inner weights by $p_i$ and $q_{j\mid i}$,
 respectively, so that $\pi_u(i,j)=p_iq_{j\mid i}$. Fix a row $r$.
-The gradient of a single payoff in this row is $a=y_{ij,r}e_{ij}$,
+The gradient of entry $(i,j)$ in this row is $a=y_{ij,r}e_{ij}$,
 where $e_{ij}$ is the coordinate vector at $(i,j)$. Put
 $\mu_i=\E[a\mid i]$ and $\mu=\E a$ under $\pi_u$.
 Differentiating the weights gives
@@ -1697,10 +1761,10 @@ H\"older therefore bounds $\|D_r^3 F(u)\|_1$ by
 $(4+2\cdot6+8)\lambda^2\E_{\pi_u}|y_{ij,r}|^3$.
 Since $\pi_u$ is common to all rows, we can sum inside the expectation
 and use $\sum_r|y_{ij,r}|^3\le\|y_{ij}\|_\infty\|y_{ij}\|_2^2\le b$.
-Negating the payoffs and the result reverses both extrema.
+Negating the entries and the result reverses both extrema.
 \end{proof}
 
-\begin{proposition}[Rank-one to GOE comparison for finite games]
+\begin{proposition}[Rank-one to GOE comparison for finite arrays]
 \label{prop:rank-one-minimax-detail}
 Let $\mathcal I,\mathcal J$ be finite nonempty sets. For each pair $(i,j)$
 fix $X_{ij}\in\mathbb S^d$, $y_{ij}\in\mathbb R^n$ and $\psi_{ij}\in\mathbb R$
@@ -1721,7 +1785,7 @@ above. Writing $N=|\mathcal I||\mathcal J|$, for every $\lambda>0$ we have
  \le \frac{\log N}{\lambda}
        +C\frac{\lambda^2\Lambda^3b}{\sqrt d}.} \label{eq:original24}\tag{3}
 \]
-The same estimate holds with either order of play.
+The same estimate holds with either order of extrema.
 \end{proposition}
 \begin{proof}
 For matrix rows $B=(B_r)_{r\in[n]}$ put
@@ -1730,9 +1794,9 @@ For matrix rows $B=(B_r)_{r\in[n]}$ put
 \]
 with $F$ as in Lemma~\ref{lem:common-gibbs-third}.
 Apply Misiakiewicz--Wen \cite[Lemma~3.9, (60)]{MW26} to $\Phi$.
-Their rows $W_r=(g_r g_r^\top-I_d)/\sqrt d$ give our rank-one payoffs,
+Their rows $W_r=(g_r g_r^\top-I_d)/\sqrt d$ give our rank-one measurements,
 and their Gaussian rows have law $\sqrt{2/d}\,\Gamma_r$, giving our
-GOE payoffs. Finite smooth extrema of affine functions have bounded
+GOE measurements. Finite smooth extrema of affine functions have bounded
 first three derivatives, since all slopes are bounded and all Gibbs
 weights lie in $[0,1]$. As $n\le d^2$, their bound on the difference of
 the two expectations of $\Phi$ is
@@ -1752,151 +1816,89 @@ result by at most $\log|\mathcal I|/\lambda$. Thus for either measurement
 map the smoothed value minus the original value lies in the same interval
 $[-\log|\mathcal I|/\lambda,\log|\mathcal J|/\lambda]$.
 Its length is $\log N/\lambda$, giving \eqref{eq:original24}.
-Transposing the array exchanges the players and negating the payoffs
-reverses the extrema.
+Transposition exchanges the indices, and negation reverses the extrema.
 \end{proof}
 
-\subsection{The Gaussian game and its fluctuations}\label{sec:p34}
+\lead{Passing to compact sets}We use the same nets for both orientations.
+We identify $\mathbb S^d$ with a Euclidean space using the Frobenius
+inner product.
 
-We pass to compact strategy sets, use Gordon's theorem to bound the
-Gaussian mean, and then control fluctuations of the original game.
-For escape, part of the measurement vector will remain fixed while
-we compare the rest. We therefore record the cost of discretization
-conditional on that part.
-
-\begin{corollary}[Compact rank-one comparison and independent offsets]
-\label{cor:compact-rank-one-comparison}
-Let $\mathcal X\subset\mathbb S^d$, $\mathcal Y\subset\mathbb R^n$ be nonempty
-compact subsets of their unit balls, $n\le d^2$, with
-$\|X\|_{\mathrm{op}}\le \Lambda/\sqrt d$ and $\|y\|_\infty\le b$
-for all $X\in\mathcal X$ and $y\in\mathcal Y$.
-Use the measurement maps $\mathcal A,\mathcal G$ of
-Proposition~\ref{prop:rank-one-minimax-detail}, and fix $\lambda>0$.
-Let $\boldsymbol\eta\in\mathbb R^n$ be deterministic or independent of the
-measurements on $\mathcal X$, with $\mathbb E\|\boldsymbol\eta\|_2=O(d^2)$.
-For either order of extrema of $y\cdot(\mathcal A X+\boldsymbol\eta)$,
+\begin{corollary}[Comparison with fixed shifts]\label{cor:compact-rank-one-comparison}
+Use the definition of $\mathsf m$ from Lemma~\ref{lem:gaussian-game} with
+$(\mathcal B,\mathcal B_{\rm G})=(\mathcal A,\mathcal G)$ or
+$(-\mathcal A^*,-\mathcal G^*)$. Let $U,V$ be nonempty compact subsets
+of their unit balls. In either order assume that every matrix $X$ and
+weight vector $y$ in these sets satisfy
+$\|X\|_{\op}\le\Lambda/\sqrt d$ and $\|y\|_\infty\le b$.
+Let $C$ be a nonempty compact set of shifts with $M=\max_{a\in C}\|a\|_2$.
+For $n\le d^2$ and $\lambda>0$,
 \[
- |\mathbb E\mathsf v(\mathcal A)-\mathbb E\mathsf v(\mathcal G)|
- \le C\left(\frac{d^2\log d}{\lambda}
-                    +\frac{\lambda^2\Lambda^3b}{\sqrt d}\right)+o(1).
+ \big|\E\mathsf m(\mathcal B)-\E\mathsf m(\mathcal B_{\rm G})\big|
+ \lesssim \frac{d^2\log d}{\lambda}+\frac{\lambda^2\Lambda^3b}{\sqrt d}
+             +d^{-5}(d^2+M).
 \]
-After conditioning on independent data that specify the sets and offset,
-the error from passing to finite nets is at most
-$Cd^{-5}(d^2+\mathbb E[\|\boldsymbol\eta\|_2\mid\text{independent data}])$.
-Thus the displayed $o(1)$ holds conditionally under a uniform conditional
-moment bound, and the unconditional moment assumption gives it after
-averaging.
+The same bound holds after conditioning on data that fix $U,V,C$ and
+preserve the joint law of the measurements on the matrix set for each map.
 \end{corollary}
 \begin{proof}
-Take internal $d^{-5}$-nets in Frobenius and Euclidean norm. Their
-combined log cardinality is $O(d^2\log d)$ by
-\cite[Proposition~4.2.12]{Vershynin18}. Apply \eqref{eq:original24}
-with $\psi_{ij}=y_{ij}\cdot\boldsymbol\eta$, conditioning on the offset
-if random. Independence here means that conditioning preserves each
-measurement law on $\mathcal X$.
+Take internal nets of mesh $d^{-5}$ in $U,V$ and of mesh
+$d^{-5}(1+M)$ in $C$. Their combined log cardinality is $O(d^2\log d)$
+by \cite[Proposition~4.2.12]{Vershynin18}. Index the minimum by $(u,a)$
+and the maximum by $v$. Apply Proposition~\ref{prop:rank-one-minimax-detail}
+with offset $v\cdot a$.
 
-Rounding both strategies changes any payoff, hence either game value,
-by at most $d^{-5}(2\|\mathcal A\|_F+\|\boldsymbol\eta\|_2)$, where
-$\|\mathcal A\|_F^2=\sum_i\|A_i\|_F^2$, and likewise for
-$\mathcal G$. Since $\E\|A_r\|_F^2=\E\|\Gamma_r\|_F^2=d(d+1)/2$ and
-$n\le d^2$, both maps have expected Frobenius norm at most $d^2$. The net
-error in mean is thus at most $Cd^{-5}(d^2+\E\|\boldsymbol\eta\|_2)=o(1)$.
-
-Now condition on independent data that specify the sets and offset. Only
-the restrictions of the two maps to the span of $\mathcal X$ enter the
-payoffs. Their laws are unchanged by the conditioning, and their Frobenius
-norms are at most those of the full maps. The same calculation gives the
-stated conditional bound.
+Rounding changes $v\cdot(\mathcal B u+a)$ by at most
+$d^{-5}(2\|\mathcal B\|_F+1+2M)$, and likewise for $\mathcal B_{\rm G}$.
+Both maps have expected Frobenius norm at most $d^2$, since
+$\E\|A_i\|_F^2=\E\|\Gamma_i\|_F^2=d(d+1)/2$. For the conditional
+bound we need only the measurement maps restricted to the span of
+the matrix set. Their Frobenius norms are bounded by those of the
+full maps and their laws are unchanged.
 \end{proof}
 
-Gordon's comparison \cite{Gordon85} replaces the Gaussian bilinear
-form by two linear forms. On unit spheres this separates the two
-players' choices in the random part of the payoff.
-Let $\mathcal U\subset\mathbb R^p$ and $\mathcal V\subset\mathbb R^q$
-be nonempty compact sets. Let $\mathcal G\in\mathbb R^{q\times p}$ have
-independent $\mathcal N(0,1)$ entries, and let
-$Z\sim\mathcal N(0,1)$, $v_\circ\sim\mathcal N(0,I_q)$, and
-$u_\circ\sim\mathcal N(0,I_p)$ be independent of each other and of $\mathcal G$.
-For $u\in\mathcal U$, $v\in\mathcal V$, set
-\[
- \mathsf P(u,v)=v^\top\mathcal G u+Z\|u\|_2\|v\|_2,
- \qquad
- \mathsf Q(u,v)=\|u\|_2 v_\circ\cdot v+\|v\|_2 u_\circ\cdot u.
-\]
-In both applications here the minimizer chooses a single vector.
-We allow an additional choice $\ell$ that affects only the offset.
-The companion paper \cite{Spectrum} uses this freedom to choose a
-low-rank matrix along with the weights.
-
-\begin{lemma}[Gaussian min--max theorem]\label{lem:gaussian-game}
-Let $\mathcal L$ be a nonempty compact subset of a Euclidean space, and let
-$\psi$ be continuous on $\mathcal U\times\mathcal L\times\mathcal V$. Then
-\[
- \min_{u\in\mathcal U,\,\ell\in\mathcal L}\max_{v\in\mathcal V}
- \big\{\mathsf P(u,v)+\psi(u,\ell,v)\big\}
-\]
-stochastically dominates the same expression with $\mathsf Q$ in place of
-$\mathsf P$. The same holds with $u$ and $v$ exchanged. On unit balls,
-removing the added $Z$ term changes any of these expected values by at most
-$\mathbb E|Z|$.
-\end{lemma}
-\begin{proof}
-For a singleton $\mathcal L$ this follows from
-Thrampoulidis--Oymak--Hassibi \cite[Theorem~I.1]{TOH14}. In general
-apply that theorem to $(u,\epsilon\ell)$ with offset
-$\psi(u,\ell,v)$, coupling the extra Gaussian coordinates and columns
-across $\epsilon>0$. Compactness gives almost sure uniform convergence
-of the payoffs as $\epsilon\downarrow0$. Stochastic domination passes
-to the limit at common continuity points and hence everywhere.
-Transpose $\mathcal G$ when $v$ minimizes. On unit balls the added
-term changes each payoff by at most $|Z|$.
-\end{proof}
-
-We need two concentration bounds. A bound in terms of $b$ will let us
+\lead{Concentration}We need two concentration bounds. A bound in terms of $b$ will let us
 hold some large eigenvalues fixed in the escape argument. A bound in
 terms of $\Lambda$ will let us hold some large weights fixed in the
 separator argument.
 
-\begin{lemma}[Concentration of a rank-one game]\label{lem:game-concentration}
-Use the compact unit sets of Corollary~\ref{cor:compact-rank-one-comparison},
-with $d\le n\le d^2$, and let $P$ have rows $g_i^\top$.
-Let $\mathsf v=\mathsf v(\mathcal A)$ be the value of
-$y\cdot\mathcal A X+\psi(X,y)$ in either order of extrema, for a fixed
-continuous offset $\psi$.
-As a function of $P$, this value is $Cb\sqrt n$-Lipschitz on
-$\{\|P\|_{\mathrm{op}}\le C\sqrt n\}$
-and $C\Lambda$-Lipschitz on $\{\max_i\|g_i\|_2\le2\sqrt d\}$.
-For either positive Lipschitz constant $L_{\mathsf v}$ and every $t>0$, the game satisfies
+\begin{lemma}[Concentration for rank-one measurements]\label{lem:game-concentration}
+In Corollary~\ref{cor:compact-rank-one-comparison} take $d\le n\le d^2$
+and fixed sets $U,V,C$. Let $P$ have rows $g_i^\top$ and put
+$\mathsf v=\mathsf m(\mathcal B)$.
+As a function of $P$, this value is $O(b\sqrt n)$-Lipschitz on
+$\{\|P\|_{\mathrm{op}}\le C_0\sqrt n\}$ for a sufficiently large absolute $C_0$
+and $O(\Lambda)$-Lipschitz on $\{\max_i\|g_i\|_2\le2\sqrt d\}$.
+For either positive Lipschitz constant $L_{\mathsf v}$ and every $t>0$, we have
 \[
  \mathbb P\{|\mathsf v-\mathbb E\mathsf v|>t+o(1)\}
  \le2e^{-t^2/(2L_{\mathsf v}^2)}+p_{\mathrm{bad}},
 \]
 where $p_{\mathrm{bad}}\le2e^{-cn}$ for the first restriction and
 $p_{\mathrm{bad}}\le2ne^{-cd}$ for the second. The mean adjustment is
-uniform in the offset. A common restriction is charged only once for a
-finite collection of games. If a Lipschitz bound is zero, the corresponding
-restricted game and its constant extension have no fluctuations.
+uniform in the shifts. A common restriction is charged only once for a
+finite collection of tests. If a Lipschitz bound is zero, the restricted
+function and its constant extension have no fluctuations.
 \end{lemma}
 \begin{proof}
-The derivative of a fixed payoff in $P$ is $\sqrt2\diag(y)PX$.
+For fixed $X,y$ the derivative of $y\cdot\mathcal A X$ in $P$ is $\sqrt2\diag(y)PX$.
 Use either of the bounds
 \[
  \|\diag(y)PX\|_F\le
  \min\big\{\|y\|_\infty\|P\|_{\op}\|X\|_F,\,
  \|y\|_2\max_i\|g_i\|_2\,\|X\|_{\op}\big\}.
 \]
-Both restrictions are convex, so the
-derivative bounds give Lipschitz bounds inherited by the extrema.
+Both restrictions are convex. The shifts are fixed, so taking either
+sign and then the extrema preserves the resulting Lipschitz bounds.
 The first restriction fails with probability at most $e^{-cn}$
 by \cite[Theorem~2.13]{DS01}. For the second, apply
 Proposition~\ref{prop:gaussian-functional-inequalities} to each row norm
 and sum the $n$ tails.
 
-Extend the restricted game by McShane's theorem \cite[Theorem~1]{McShane34}.
-After subtracting their common value at $P=0$, the original game
+Extend the restricted function by McShane's theorem \cite[Theorem~1]{McShane34}.
+After subtracting their common value at $P=0$, the original function
 and the extension are bounded respectively
 by $\|P\|_F^2/\sqrt2$ and $L_{\mathsf v}\|P\|_F$, uniformly in the
-offset. We may take $b\le1$, $\Lambda\le\sqrt d$ by the unit ball
+shifts. We may take $b\le1$, $\Lambda\le\sqrt d$ by the unit ball
 assumptions. Both second moments are then polynomial in $d$, so the
 exponentially small restriction failure costs $o(1)$ in mean by
 Cauchy--Schwarz. Apply Proposition~\ref{prop:gaussian-functional-inequalities}
@@ -1909,11 +1911,11 @@ of the common restriction failing just once.
 
 \subsection{Escape under an operator norm cap}\label{sec:p35}
 
-Choose $X$ first. If $y$ ranges over the unit sphere, its best
-response gives $\|\mathcal A X\|_2$. Restricting $y$ to have small
-coordinates gives a lower bound to which we can apply the comparison.
-For a family of unit matrices of width $w$, the Gaussian game will
-give a lower bound close to $\sqrt n-w$.
+For a family $\mathcal S$ of unit matrices we want a lower bound near
+$\sqrt n-w(\mathcal S)$ on the smallest measurement norm.
+Restricting the unit vectors $y$ to have small coordinates can only
+decrease the maximum and lets us apply Corollary~\ref{cor:compact-rank-one-comparison}.
+We will check that this restriction costs little in Gaussian width.
 
 The comparison requires a bound on the operator norm of $X$. For
 the capped cones we can use it directly. To prepare for unrestricted
@@ -1940,17 +1942,18 @@ $X_{\rm lo}\in\mathcal S_{\rm lo}$ satisfies
  \left|\|X_{\rm lo}\|_F-q\right|\le 1/d.
 \]
 For a sufficiently large absolute constant $C_*$, put
-$b=C_*(\log d)/\sqrt n$ and define
+$b=C_*(\log d)/\sqrt n$ and
+$\mathcal Y=\{y\in\R^n:\|y\|_2=1,\ \|y\|_\infty\le b\}$. Define
 \[
- \mathsf v=\min_{X_{\rm lo}\in\mathcal S_{\rm lo}}\ \max_{\|y\|=1,\ \|y\|_\infty\le b}
-      y\cdot \mathcal A(X_{\rm hi}+X_{\rm lo}).
+ \mathsf v=\min_{X_{\rm lo}\in\mathcal S_{\rm lo}}
+ h_{\mathcal Y}\big(\mathcal A(X_{\rm hi}+X_{\rm lo})\big).
 \]
 Then
 \[
  \mathbb E\mathsf v\ge\sqrt n-w(\mathcal S_{\rm lo})-o(d\gamma).
 \]
-The game has the first concentration bound of Lemma~\ref{lem:game-concentration}
-with Lipschitz constant $O(\log d)$, without any additional operator cap on $X_{\rm hi}$.
+The first concentration bound of Lemma~\ref{lem:game-concentration}
+applies with Lipschitz constant $O(\log d)$, without any additional operator cap on $X_{\rm hi}$.
 \end{lemma}
 \begin{proof}
 The offset $\boldsymbol\eta=\mathcal A X_{\rm hi}$ is independent of the
@@ -1959,9 +1962,18 @@ Indeed, the offset depends only on the projections of the rows $g_i$ onto the
 range of $X_{\rm hi}$, and the array only on their projections onto
 $\ker X_{\rm hi}$. The coordinates of $\boldsymbol\eta$ are centered with
 variance $\|X_{\rm hi}\|_F^2\le1$, so $\E\|\boldsymbol\eta\|_2\le\sqrt n\le d$.
-Take the comparison Gaussian array independent of the offset as well.
-Condition on the offset and then average. With $\lambda=d\Lambda$,
-Corollary~\ref{cor:compact-rank-one-comparison} bounds the total cost by
+Condition on $\boldsymbol\eta$ and put
+$U=\mathcal S_{\rm lo}$, $V=\mathcal Y$, $C=\{\boldsymbol\eta\}$.
+For an independent Gaussian map, Lemma~\ref{lem:gaussian-game} with
+$\delta=1/d$ gives, on averaging over the shift,
+\[
+ \E\mathsf m(\mathcal G)\ge
+ \E h_{\mathcal Y}(\boldsymbol\eta+qz)-w(\mathcal S_{\rm lo})-O(1),
+ \qquad z\sim\mathcal N(0,I_n)
+\]
+with $z$ independent of $\boldsymbol\eta$, since $\E\|z\|_2/d\le1$.
+By Corollary~\ref{cor:compact-rank-one-comparison} with $\lambda=d\Lambda$,
+the cost of returning to $\E\mathsf v$ is at most
 \[
  O\!\left(\frac{d^2\log d}{\lambda}
           +\frac{\lambda^2\Lambda^3 b}{\sqrt d}\right)+o(1)
@@ -1971,46 +1983,34 @@ Corollary~\ref{cor:compact-rank-one-comparison} bounds the total cost by
 Here $db$ and $\Lambda$ grow at most polylogarithmically since
 $\sqrt n\ge d\gamma$.
 
-Apply Lemma~\ref{lem:gaussian-game} with $u=X_{\rm lo}$, $v=y$.
-The auxiliary payoff, with $v_\circ\sim\mathcal N(0,I_n)$ and
-$G\sim\GOE_d$ independent of each other and the offset, is
-\[
- y\cdot(\boldsymbol\eta+\|X_{\rm lo}\|_F v_\circ)+\sprod{G}{X_{\rm lo}}.
-\]
-Replacing $\|X_{\rm lo}\|_F$ by $q$ costs at most
-$\E\|v_\circ\|_2/d=O(1)$ in mean and separates the two extrema.
-By Gaussian symmetry the minimum of the second term has mean
-$-w(\mathcal S_{\rm lo})$. Thus the Gaussian game has mean at least
-\[
- \E\max_y y\cdot(\boldsymbol\eta+qv_\circ)-w(\mathcal S_{\rm lo})-O(1).
-\]
-
 It remains to check that the maximizing unit vector usually obeys
 the coordinate bound. The fixed head supplies exactly the variance
-missing from $qv_\circ$. Indeed, if $X_{\rm hi}$ has eigenvalues
-$\theta_k$, the entries of $\boldsymbol\eta+qv_\circ$ are independent copies of
+missing from $qz$. Indeed, if $X_{\rm hi}$ has eigenvalues
+$\theta_k$, the entries of $\boldsymbol\eta+qz$ are independent copies of
 $d_0=\sum_k\theta_k(\xi_k^2-1)/\sqrt2+q\xi_0$ for independent standard
 Gaussians $\xi_k$. Since $\sum_k\theta_k^2+q^2=1$, $d_0$ is centered
 with variance one and $\E e^{td_0}\le e^{Ct^2}$ for $|t|\le1/2$,
 even at $q=0$. Thus the tails are uniformly exponential. The fourth
-moment bound gives $\Var\|\boldsymbol\eta+qv_\circ\|_2^2=O(n)$,
+moment bound gives $\Var\|\boldsymbol\eta+qz\|_2^2=O(n)$,
 so the norm differs from $\sqrt n$ by $O(1)$ in mean absolute deviation.
 Chebyshev's inequality for the squared norm gives a norm at least
 $\sqrt n/2$ except with probability $O(1/n)$. Choose $C_*$ large
 enough that a union bound over $n\le d^2$ coordinates gives
-$\|\boldsymbol\eta+qv_\circ\|_\infty\le C_*(\log d)/2$ with the same exception probability.
+$\|\boldsymbol\eta+qz\|_\infty\le C_*(\log d)/2$ with the same exception probability.
 The normalized vector is then an allowed $y$. Cauchy--Schwarz bounds
 the loss on the excluded event by $O(1)$. Consequently
 $\E \mathsf v\ge\sqrt n-w(\mathcal S_{\rm lo})-o(d\gamma)$.
-Since $\|X_{\rm hi}+X_{\rm lo}\|_F\le2$, rescaling by a constant lets us apply the first
-concentration bound of Lemma~\ref{lem:game-concentration} with
-Lipschitz constant $O(b\sqrt n)=O(\log d)$.
+For concentration use the full matrices $(X_{\rm hi}+X_{\rm lo})/2$
+and zero shift, since $\boldsymbol\eta$ depends on the rows.
+Their Frobenius norms are at most one, so the first bound of
+Lemma~\ref{lem:game-concentration} applies. Restoring the factor of two
+gives Lipschitz constant $O(b\sqrt n)=O(\log d)$.
 \end{proof}
 
 We next exclude candidates chosen with the help of a GOE probe $G$.
 Once $G$ is fixed, the candidate set is independent of the rows,
 and a second probe $G'$ tests its width. Under the operator norm
-cap we can take $X_{\rm hi}=0$ and use a single game.
+cap we can take $X_{\rm hi}=0$ and compare widths directly.
 
 \begin{corollary}[Escape for a probe-dependent candidate set]\label{cor:history-escape}
 Take $n=\ell$ and $\gamma$ as in Lemma~\ref{lem:fixed-head-escape}.
@@ -2110,7 +2110,7 @@ For the $n$-row measurement map $\mathcal A$ and regime of
 Theorem~\ref{thm:rank-one-escape}, let $\|\mathcal A\|_{F\to2}$ be the
 operator norm of $\mathcal A$ from Frobenius to Euclidean norm. On a common
 design event with $\|\mathcal A\|_{F\to2}=O(n)$, replacing $X$ by
-$X_{\rm hi}+X_{\rm lo}$ costs $O(n\epsilon_d)$ in every unit-weight payoff.
+$X_{\rm hi}+X_{\rm lo}$ changes $y\cdot\mathcal A X$ by $O(n\epsilon_d)$ for every unit $y$.
 \end{lemma}
 \begin{proof}
 For $X\in\mathcal S$ let $X_{\rm hi}'$ be the part of $X$ on the eigenvalues
@@ -2171,8 +2171,8 @@ Taking expectations and using $\mathbb E\langle G,X_{\rm hi}\rangle=0$ and
 $\mathbb E\|G\|_F\le d$ proves
 $w(\mathcal S_{\rm lo})\le w(\mathcal S)+O(d\epsilon_d)$.
 On the common design event the measurement operator has norm $O(n)$,
-so the replacement of $X$ by $X_{\rm hi}+X_{\rm lo}$ changes every unit-weight payoff by
-$O(n\epsilon_d)=o(1)$, since $n\le d^2$.
+so the replacement changes the measurement vector by at most
+$O(n\epsilon_d)=o(1)$ in Euclidean norm, since $n\le d^2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:rank-one-escape}]
@@ -2367,10 +2367,9 @@ $y\in\mathcal Y_J$, there is $X\in\mathcal C_{\rm cap}$ with
 \]
 \end{proposition}
 \begin{proof}
-\lead{Condition on the large coordinates}In the auxiliary Gaussian game
-we can answer every $y$ with the same matrix, chosen from a GOE probe
-alone. The fixed head enters our lower bound on the mean only through
-the average of this matrix.
+\lead{Condition on the large coordinates}The fixed rows shift the
+support function of $\mathcal X$. To bound the loss in mean support,
+we can still test at a maximizer for the unshifted probe.
 
 Let $G\sim\GOE_d$ be independent of the rows and let $X_G$ be a measurable
 maximizer of $\sprod GX$ over $X\in\mathcal X$, with ties broken
@@ -2386,45 +2385,34 @@ with a union bound over the $m=O(d^2)$ rows, gives with high probability
 
 Fix $J$ with $\mathcal Y_J$ nonempty and fix $\boldsymbol c\in\R^J$ with
 $\|\boldsymbol c\|_1\le R$. Condition only on the rows in $J$ and assume
-that they satisfy these two bounds. Identifying $y$ with its restriction to
-$J^c$, consider
+that they satisfy these two bounds. Put $H_J=\mathcal A_J^*\boldsymbol c$.
+Identifying each $y$ with its restriction to $J^c$, we seek a positive
+lower bound on
 \[
- \mathsf v=\min_{y\in\mathcal Y_J}\max_{X\in\mathcal X}
- \big\{-y\cdot\mathcal A_{J^c}X-\boldsymbol c\cdot\mathcal A_J X\big\}.
+ \mathsf v=\min_{y\in\mathcal Y_J}
+ h_{\mathcal X}(-\mathcal A_{J^c}^*y-H_J).
 \]
-We want a positive lower bound on $\mathsf v$ large enough to absorb
-the level corrections in $E$. Replace the remaining map by
-$\mathcal G_{J^c}$. Both strategies have unit norm, so the auxiliary
-payoff in Lemma~\ref{lem:gaussian-game} is
-\[
- \sprod GX-z\cdot y-\boldsymbol c\cdot\mathcal A_JX,
- \qquad z\sim\mathcal N(0,I_{m-|J|})
-\]
-with $z$ independent of $G$ and the rows. Testing at $X_G$ for every
-$y$ gives the following lower bound on the conditional mean of the
-Gaussian game,
+This time the weights form $U$ and the matrices form $V$. The map
+$-\mathcal G_{J^c}^*$ is standard Gaussian in orthonormal coordinates.
+Lemma~\ref{lem:gaussian-game} with $q=1$, $\delta=0$ and $C=\{-H_J\}$
+gives the conditional bound
 \[
  \begin{aligned}
- &w(\mathcal X)-w(\mathcal Y_J)-\boldsymbol c\cdot\mathcal A_J\bar X-O(1)\\
- &\qquad\ge w(\mathcal X)-w(\mathcal Y_J)
- -R\max_{i\in J}|\sprod{A_i}{\bar X}|-O(1)\ge c_*dh^2 .
+ \E\mathsf m(-\mathcal G_{J^c}^*)
+ &\ge \E h_{\mathcal X}(G-H_J)-w(\mathcal Y_J)\\
+ &\ge w(\mathcal X)-w(\mathcal Y_J)-\sprod{H_J}{\bar X}
+ \ \ge\ c_*dh^2 .
  \end{aligned}
 \]
-The last inequality follows from the assumption
+The second inequality tests at $X_G$. For the last, use
 $w(\mathcal X)\ge\sqrt m-o(dh^2)$, Lemma~\ref{lem:exceptional-weight-width}
-and $RL=o(dh^2)$.
+and $|\sprod{H_J}{\bar X}|\le R\max_{i\in J}|\sprod{A_i}{\bar X}|=O(RL)=o(dh^2)$.
 
 \lead{Compare the remaining rows}
-The offset $-\boldsymbol c\cdot\mathcal A_JX$ depends on $X$.
-We therefore use Proposition~\ref{prop:rank-one-minimax-detail}
-directly on $d^{-5}$-nets of $\mathcal X$ and $-\mathcal Y_J$.
-Only the rounding of the offset differs from the proof of
-Corollary~\ref{cor:compact-rank-one-comparison}. The row norm bound in $J$
-gives $\|A_i\|_F=O(d)$ there, so the offset has Lipschitz constant at most
-$CdR$ in $X$. The nets therefore cost $O(d^{-5}(d^2+dR))=o(1)$ in
-conditional mean, and the logarithm of the product of their sizes is
-$O(d^2L)$. With $b=1/(\sqrt d\,F_d)$, $\lambda=d/h^4$ and $\Lambda$ fixed,
-the comparison error is
+The row norm bound on $J$ gives $\|H_J\|_F=O(dR)$.
+Apply Corollary~\ref{cor:compact-rank-one-comparison} with
+$b=1/(\sqrt d\,F_d)$, $\lambda=d/h^4$ and $\Lambda$ fixed. Since
+$d^{-5}(d^2+dR)=o(1)$, the comparison error is
 \[
  O\left(\frac{d^2L}{\lambda}+\frac{\lambda^2}{dF_d}\right)+o(1)
  =O\left(dh^4L+\frac{d}{h^8F_d}\right)+o(1)=o(dh^2),
@@ -2435,7 +2423,7 @@ therefore at least $(c_*-o(1))dh^2$.
 Apply Lemma~\ref{lem:game-concentration} conditionally to the
 $m-K_{\rm sp}\asymp d^2$ remaining rows. The fixed offset cancels from
 differences in these rows, so the second Lipschitz constant is
-$C\Lambda=O(1)$. For some fixed $c',c''>0$, the conditional probability that
+$O(\Lambda)=O(1)$. For some fixed $c',c''>0$, the conditional probability that
 $\mathsf v<c'dh^2$ and all the remaining row norms are at most $2\sqrt d$
 is at most $2e^{-c''d^2h^4}$.
 
@@ -6363,7 +6351,7 @@ $p$ & Norm of a separator tail in \S\ref{sec:p37}. In the ray calculation, $\sqr
 $q$ & Norm of a spectral remainder in \S\ref{sec:p35}, then a probe weight. & \hyperref[sec:p16]{\textcolor{sea}{\S~\ref*{sec:p16}}}\\
 $R$ & Bound on head weights in \S\ref{sec:p37}. For cut $\ell$, $R=R_\ell=\delta_d-\ell$. In \S\ref{sec:p25}, $R_j$ is a matrix. & \hyperref[sec:p15]{\textcolor{sea}{\S~\ref*{sec:p15}}}\\
 $T$ & Compact test set in \S\S\ref{sec:p3} and~\ref{sec:p29}. In the ray calculation, the cutoff in $t$. & \hyperref[sec:p7]{\textcolor{sea}{\S~\ref*{sec:p7}}}\\
-$\lambda$ & Multiplier in Lemma~\ref{lem:cut-residual}, smoothing parameter in \S\ref{sec:p33}, then expansion scale $\sqrt{d/\delta}$. & \hyperref[sec:p7]{\textcolor{sea}{\S~\ref*{sec:p7}}}\\
+$\lambda$ & Multiplier in Lemma~\ref{lem:cut-residual}, smoothing parameter in \S\ref{sec:p34}, then expansion scale $\sqrt{d/\delta}$. & \hyperref[sec:p7]{\textcolor{sea}{\S~\ref*{sec:p7}}}\\
 \noalign{\vskip 5pt}\multicolumn{3}{@{}l}{\sffamily\bfseries\color{sea}Threshold and geometry}\\*
 $N_d$ & Largest feasible prefix of the Gaussian sample. & \hyperref[thm:main]{\textcolor{sea}{Thm.~\ref*{thm:main}}}\\
 $\delta_d$ & Initial statistical dimension $d(d+1)/4$ of the PSD cone. & \hyperref[eq:constants]{\textcolor{sea}{(\ref*{eq:constants})}}\\
@@ -6403,8 +6391,8 @@ $y$, $H(y)$ & Weights summing to zero with $y_{m_0+i}=-w_i$ and the positive def
 $H=\sqrt{2}\,V=\sqrt{2/d}\,G$ & Rescaled GOE matrix whose limiting empirical law has variance one. & \hyperref[lem:gaussian-traces]{\textcolor{sea}{Lem.~\ref*{lem:gaussian-traces}}}\\
 $\mathcal A,\mathcal G,\mathcal B$ & Rank-one and GOE measurement maps, and a general measurement map. & \hyperref[prop:rank-one-minimax-detail]{\textcolor{sea}{Prop.~\ref*{prop:rank-one-minimax-detail}}}\\
 $\Lambda,b$ & Bounds on $\sqrt d\,\Vert X_{ij}\Vert_{\mathrm{op}}$ and $\Vert y_{ij}\Vert_\infty$. & \hyperref[prop:rank-one-minimax-detail]{\textcolor{sea}{Prop.~\ref*{prop:rank-one-minimax-detail}}}\\
-$\mathsf v(\mathcal A),\mathsf v(\mathcal G)$ & Unsmoothed game values for the same order of play. & \hyperref[prop:rank-one-minimax-detail]{\textcolor{sea}{Prop.~\ref*{prop:rank-one-minimax-detail}}}\\
-$\mathsf P(u,v),\mathsf Q(u,v)$, $\psi$ & Bilinear Gaussian payoff with a scalar correction, auxiliary payoff with two vector terms, and continuous common offset. & \hyperref[lem:gaussian-game]{\textcolor{sea}{Lem.~\ref*{lem:gaussian-game}}}\\
+$\mathsf v(\mathcal B)$, $\psi_{ij}$ & Finite minimum of maxima and fixed offset for pair $(i,j)$. & \hyperref[prop:rank-one-minimax-detail]{\textcolor{sea}{Prop.~\ref*{prop:rank-one-minimax-detail}}}\\
+$U,V,C$, $\mathsf m(\mathcal B)$ & Inputs, test directions, shifts and minimum of $h_V(\mathcal B u+a)$ over $u\in U$, $a\in C$. & \hyperref[lem:gaussian-game]{\textcolor{sea}{Lem.~\ref*{lem:gaussian-game}}}\\
 $X_{\mathrm{hi}},X_{\mathrm{lo}}$, $\mathcal S_{\mathrm{lo}}$ & Fixed spectral head, complementary matrix and compact family of allowed complementary matrices. & \hyperref[lem:fixed-head-escape]{\textcolor{sea}{Lem.~\ref*{lem:fixed-head-escape}}}\\
 $\Lambda$, $q$ & Scaled operator norm cutoff and target norm $\sqrt{1-\Vert X_{\mathrm{hi}}\Vert_F^2}$ of the complementary part. & \hyperref[lem:fixed-head-escape]{\textcolor{sea}{Lem.~\ref*{lem:fixed-head-escape}}}\\
 $\mathcal S$, $w(\mathcal S)$ & Compact family of Frobenius-unit matrices and its Gaussian width. & \hyperref[thm:rank-one-escape]{\textcolor{sea}{Thm.~\ref*{thm:rank-one-escape}}}\\

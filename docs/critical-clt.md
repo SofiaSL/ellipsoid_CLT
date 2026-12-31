@@ -273,15 +273,20 @@ Proposition 3.13 uses a nuclear norm estimate of Koehler and Sohn to
 split off its largest coordinates. They carry little absolute mass,
 and the normalized remainder has small maximum entry. Condition on the
 rows of those large coordinates and keep their contribution fixed in
-the Gaussian comparison. If the remainder concentrates too much mass
-on large entries, Proposition 3.15 gives a capped matrix with negative
+the Gaussian comparison. If the remaining weights concentrate too much
+mass on large entries, their Gaussian width falls below the width of
+the test matrices. By [Gordon’s inequality](../ellipsoid_blueprint/index.html#lem:gaussian-game),
+the expected minimum of the support function is at least this width gap
+minus the cost of fixing the large coordinates. Corollary 3.7 transfers
+the bound to rank-one measurements.
+Proposition 3.15 then gives a capped matrix with negative
 total weighted residual, contradicting separation. Lemma 3.16 bounds
-the resulting tail mass. The [formal proof](overview.md#how-lean-uses-the-two-games)
+the resulting tail mass. The [formal proof](overview.md#how-lean-bounds-separating-weights)
 constructs a correction that satisfies the selected equations exactly.
-For the smoothed separator, [Lemma 3.4](../Ellipsoid/CLT/game_rows.lean)
+For the smoothed separator, [Lemma 3.5](../Ellipsoid/CLT/game_rows.lean)
 bounds the sum of the third derivative costs over all rows using one
-set of weights on strategy pairs. This gives the smooth comparison
-behind [Proposition 3.5](../Ellipsoid/CLT/separator_transfer.lean).
+set of weights on index pairs. This gives the smooth comparison
+behind [Proposition 3.6](../Ellipsoid/CLT/separator_transfer.lean).
 
 Proposition 3.17 restricts the separator to a random block of $r$ rows,
 then uses exchangeability to handle the last block in the original order.

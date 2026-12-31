@@ -52,7 +52,7 @@ variable [Nonempty I] [Nonempty J]
 
 /-- The same Gibbs law is used in every row. Summing before bounding
 the mean therefore incurs no factor depending on the number of rows.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem mass3_sum {β ε : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1)
     (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (b : Fin m → K → ℝ) :
     (∑ r, mass3 w a k β b r) ≤ 24*β^2*ε := by
@@ -108,7 +108,7 @@ variable [Nonempty K]
 
 /-- Both orders of the finite game use a single comparison. A partial
 row is affine, since all other rows contribute to its constant term.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 < β) :
     RowTest (fun b => minmax β (pay w a k b)) (mass3 w a k β) (24*(1+β^2)) := by
   classical
@@ -146,7 +146,7 @@ theorem pay_rows {β : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1) (hβ : 0 
 /-- The row restrictions of a smooth finite game admit third derivative
 bounds whose sum is at most `24*β^2*ε` at every array. Taking `k i j = (i,j)`
 gives the full array of the paper. Repeated coordinates are allowed.
-Paper: Lemma 3.4. -/
+Paper: Lemma 3.5. -/
 theorem common_weight_bound {β ε : ℝ} (hn : ∀ i j, (∑ r, a i j r ^ 2) ≤ 1)
     (he : ∀ i j r, |a i j r| ≤ ε) (hε : 0 ≤ ε) (hβ : 0 < β) :
     RowTest (fun b => minmax β (pay w a k b)) (mass3 w a k β) (24*(1+β^2)) ∧
